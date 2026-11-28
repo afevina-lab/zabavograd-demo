@@ -1,5 +1,15 @@
 [
   {
+    "id": "ru-r-093",
+    "lemma": "черника",
+    "weight": 50
+  },
+  {
+    "id": "ru-r-add-d0b6d183d180d0bdd0b0d0bb",
+    "lemma": "журнал",
+    "weight": 50
+  },
+  {
     "id": "ru-r-add-d0bcd0b5d182d180d0be",
     "lemma": "метро",
     "weight": 50
@@ -187,16 +197,6 @@
   {
     "id": "ru-r-add-d183d180d0b0d0b3d0b0d0bd",
     "lemma": "ураган",
-    "weight": 30
-  },
-  {
-    "id": "ru-r-add-d18ed0bfd0b8d182d0b5d180",
-    "lemma": "юпитер",
-    "weight": 30
-  },
-  {
-    "id": "ru-r-extra-013",
-    "lemma": "двор",
     "weight": 30
   }
 ]

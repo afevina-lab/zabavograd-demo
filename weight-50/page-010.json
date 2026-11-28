@@ -26,11 +26,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 1,
+      "total": 7,
       "by_type": {
-        "part_of": 1
+        "part_of": 1,
+        "possibly_has_property": 6
       },
-      "verified": 1,
+      "verified": 7,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -65,9 +66,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 2,
+      "by_type": {
+        "typically_does": 1,
+        "typically_has_property": 1
+      },
+      "verified": 2,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -102,11 +106,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 8,
+      "total": 9,
       "by_type": {
-        "made_from": 8
+        "made_from": 8,
+        "typically_has_property": 1
       },
-      "verified": 8,
+      "verified": 9,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

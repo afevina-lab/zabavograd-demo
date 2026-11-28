@@ -184,11 +184,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 1,
+      "total": 2,
       "by_type": {
-        "typical_voice": 1
+        "typical_voice": 2
       },
-      "verified": 1,
+      "verified": 2,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -224,9 +224,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 3,
+      "by_type": {
+        "typical_voice": 3
+      },
+      "verified": 3,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -880,9 +882,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 1,
+      "by_type": {
+        "typically_does": 1
+      },
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -1230,9 +1234,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 1,
+      "by_type": {
+        "typically_does": 1
+      },
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -1268,11 +1274,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 1,
+      "total": 10,
       "by_type": {
-        "typically_does": 1
+        "typically_does": 10
       },
-      "verified": 1,
+      "verified": 10,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -1422,11 +1428,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 1,
+      "total": 2,
       "by_type": {
-        "same_root": 1
+        "same_root": 1,
+        "typically_does": 1
       },
-      "verified": 1,
+      "verified": 2,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -1503,9 +1510,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 73,
+      "by_type": {
+        "possibly_does": 73
+      },
+      "verified": 73,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -1541,9 +1550,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 2,
+      "by_type": {
+        "typical_voice": 2
+      },
+      "verified": 2,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

@@ -1,5 +1,10 @@
 [
   {
+    "id": "ru-noun-20261109-0082",
+    "lemma": "остановка",
+    "weight": 70
+  },
+  {
     "id": "ru-noun-extra-20261109-033",
     "lemma": "метель",
     "weight": 70
@@ -180,6 +185,11 @@
     "weight": 50
   },
   {
+    "id": "ru-plant-20261104-d0b8d0b3d0bed0bbd0bad0b03ad0b8d0b3d0bed0bbd0bad0b020d185d0b2d0bed0b9d0bdd0bed0b3d0be20d180d0b0d181d182d0b5d0bdd0b8d18f",
+    "lemma": "иголка",
+    "weight": 50
+  },
+  {
     "id": "ru-r-011",
     "lemma": "гамбургер",
     "weight": 50
@@ -187,16 +197,6 @@
   {
     "id": "ru-r-090",
     "lemma": "труба",
-    "weight": 50
-  },
-  {
-    "id": "ru-r-093",
-    "lemma": "черника",
-    "weight": 50
-  },
-  {
-    "id": "ru-r-add-d0b6d183d180d0bdd0b0d0bb",
-    "lemma": "журнал",
     "weight": 50
   }
 ]

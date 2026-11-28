@@ -1122,11 +1122,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 2,
+      "total": 13,
       "by_type": {
-        "same_root": 2
+        "same_root": 2,
+        "typically_does": 11
       },
-      "verified": 2,
+      "verified": 13,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

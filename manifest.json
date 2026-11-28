@@ -3,9 +3,9 @@
   "source": {
     "master": {
       "path": "generated V2 from modules",
-      "sha256": "916c334ce9c9cf4ffe5e5577013931118e99e502d59530629d572bbb51b9c3a7",
-      "git_blob": "7a3627f71474d652fdc21c0c5e5f44163dccf95e",
-      "bytes": 24127766,
+      "sha256": "9a73e7b746863cb87014cb8cd350ac51aa8a0b19119630a530b26936f070ef52",
+      "git_blob": "a10b7905b1197774699e6b55efcecb03dba6bcb2",
+      "bytes": 27054102,
       "mode": "modules"
     },
     "syllables": {
@@ -29,7 +29,7 @@
   },
   "entries": 2021,
   "categories": 234,
-  "relations": 1743,
+  "relations": 5566,
   "page_size": 40,
   "pages": [
     {
@@ -521,6 +521,10 @@
     "lexical_tasks": {
       "entries": 10,
       "value_bytes": 450
+    },
+    "semantic_review_proposals": {
+      "entries": 2,
+      "value_bytes": 2626
     },
     "public_release_snapshot": {
       "entries": 25,
@@ -1105,14 +1109,14 @@
       ]
     },
     "semantic-proposals": {
-      "count": 450,
+      "count": 453,
       "by_weight": {
-        "0": 321,
+        "0": 322,
         "20": 8,
         "30": 24,
-        "50": 40,
+        "50": 41,
         "70": 31,
-        "100": 26
+        "100": 27
       },
       "pages": [
         {
@@ -1161,7 +1165,7 @@
         },
         {
           "file": "queues/semantic-proposals/page-012.json",
-          "count": 10
+          "count": 13
         }
       ]
     },
