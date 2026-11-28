@@ -15,7 +15,7 @@ assert.equal(req.source_sha256,current.source_sha256,'Stale source; regenerate r
 fs.mkdirSync(work);fs.mkdirSync(output);
 let db=current.db,stats={};
 if(req.mode==='apply_semantic_scopes'){
- const result=require('./library-standard-relations.cjs').apply(db);db=result.db;stats.standard_relations=result.stats;
+ const result=require('./library-standard-relations.cjs').apply(db,null,{includeBulk:true});db=result.db;stats.standard_relations=result.stats;
 }else{
 const priority=req.mode==='apply_priority';
 const related=new Set(db.relations.flatMap(r=>Object.entries(r).filter(([k,v])=>!['approval','provenance'].includes(k)&&v&&typeof v==='object'&&typeof v.id==='string').map(([k,v])=>v.id)));
