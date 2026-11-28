@@ -34,12 +34,12 @@ function phonetics(p){
 }
 function fill(e,field,proposal){
  const h=e[field],isPh=field==='phonetic_tags',key=isPh?'phonetic':'morphology',metaKey=isPh?'speech':'forms';
- if(h?.status!==pending||!(h.data===null||object(h.data))||!proposal)return false;
+ if(![pending,'pending'].includes(h?.status)||!(h.data===null||object(h.data))||!proposal)return false;
  // No replacing existing candidates or curated values, even if a status is stale.
  if(own(h.data??{},'automatic_proposal')||own(h.data??{},'approved_form_subset')||e.machine_analysis?.[key]!==undefined)return false;
  if(e.metadata_completion!=null&&!object(e.metadata_completion))return false;
  const prev=e.metadata_completion?.[metaKey];
- if(prev!=null&&prev!==pending&&prev!==candidate)return false;
+ if(prev!=null&&prev!=='pending'&&prev!==pending&&prev!==candidate)return false;
  if(e.legacy_source?.raw){
   if(e.machine_analysis!=null&&!object(e.machine_analysis))return false;
   (e.machine_analysis??={})[key]=proposal;

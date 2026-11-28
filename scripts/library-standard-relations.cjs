@@ -111,28 +111,32 @@ const facts=[
 ];
 const key=(t,a,b)=>JSON.stringify([t,...(t==='synonym'||t==='antonym'?[a,b].sort():[a,b])]);
 const hash=x=>crypto.createHash('sha256').update(x).digest('hex').slice(0,24);
-const inverse={is_a:'has_instance',instance_of:'has_instance',part_of:'has_part',synonym:'synonym'};
+const inverse={is_a:'has_instance',instance_of:'has_instance',part_of:'has_part',synonym:'synonym',used_for:'purpose_of',typically_contains:'typically_found_in',made_from:'ingredient_for',typically_has_property:'typical_property_of',contrasts_with:'contrasts_with'};
+const extra=require('../editorial/priority-standard-relations.json').facts;
+const extraKey=(t,a,b)=>JSON.stringify([t,a,b]);
+const extraSet=new Set(extra.map(f=>extraKey(...f)));
+function resolvedFacts(db,target){const index=new Map();for(const e of db.entries){if(e.kind!=='word'||e.language!=='ru'||e.same_lexical_meaning_as)continue;const arr=index.get(e.lemma)||[];arr.push(e);index.set(e.lemma,arr);}return extra.flatMap(([t,al,bl])=>{const a=index.get(al)||[],b=index.get(bl)||[];if(a.length!==1||b.length!==1||a[0].id===b[0].id||!target.has(a[0].id)&&!target.has(b[0].id))return [];if(t==='used_for'&&b[0].part_of_speech!=='verb'&&b[0].legacy_source?.raw?.part_of_speech!=='verb')return [];return [[t,a[0].id,al,b[0].id,bl]];});}
 const byFact=new Map(facts.map(([t,a,al,b,bl])=>[key(t,a,b),[t,a,al,b,bl]]));
 function verify(db,r){
- const f=byFact.get(key(r.type,r.subject?.id,r.object?.id));if(!f)return false;
+ const f=byFact.get(key(r.type,r.subject?.id,r.object?.id))||(extraSet.has(extraKey(r.type,r.subject?.lemma,r.object?.lemma))?[r.type,r.subject.id,r.subject.lemma,r.object.id,r.object.lemma]:null);if(!f)return false;
  const [t,a,al,b,bl]=f;
  const entries=new Map(db.entries.map(e=>[e.id,e]));
  return r.id==='semantic-standard-'+hash(key(t,a,b))&&r.subject.id===a&&r.subject.lemma===al&&r.object.id===b&&r.object.lemma===bl&&entries.get(a)?.lemma===al&&entries.get(b)?.lemma===bl&&r.inverse_type===inverse[t]&&r.provenance?.source==='zabavograd_editorial'&&r.provenance.authorship==='independent'&&r.provenance.revision==='machine-standard-lexical-v1'&&r.approval?.review_method==='exact_standard_fact'&&r.approval.human_reviewed===false;
 }
-function apply(db){
+function apply(db,target=null){
  const out=structuredClone(db),entries=new Map(out.entries.map(e=>[e.id,e]));
  const active=new Set(out.relations.flatMap(r=>{
   const a=r.subject?.id??r.child?.id,b=r.object?.id??r.parent?.id;if(!a||!b)return[];
   return [r.type==='has_part'?key('part_of',b,a):key(r.type,a,b)];
  }));
- let added=0,resolved=0;
- for(const [t,a,al,b,bl] of facts){
+ let added=0,resolved=0;const addedRecords=[];
+ for(const [t,a,al,b,bl] of [...facts,...(target?resolvedFacts(db,target):[])]){
   const x=entries.get(a),y=entries.get(b);
   if(!x||!y||x.lemma!==al||y.lemma!==bl||x.same_lexical_meaning_as||y.same_lexical_meaning_as)continue;
   const k=key(t,a,b);
   if(!active.has(k)){
    const r={id:'semantic-standard-'+hash(k),type:t,subject:{id:a,lemma:al},object:{id:b,lemma:bl},inverse_type:inverse[t],approval:{status:'verified',usable_for_generation:true,sense_checked:true,typical_for_children:true,review_method:'exact_standard_fact',human_reviewed:false},provenance:{source:'zabavograd_editorial',authorship:'independent',revision:'machine-standard-lexical-v1'}};
-   assert(verify(out,r));out.relations.push(r);active.add(k);added++;
+   assert(verify(out,r));out.relations.push(r);active.add(k);added++;addedRecords.push([al,t,bl]);
   }
   for(const e of [x,y]){
    if(!e.external_linguistic_proposals)continue;
@@ -142,6 +146,6 @@ function apply(db){
    if(!e.external_linguistic_proposals.length)delete e.external_linguistic_proposals;
   }
  }
- return {db:out,stats:{added,resolved}};
+ return {db:out,stats:{added,resolved,addedRecords}};
 }
 module.exports={apply,verify};

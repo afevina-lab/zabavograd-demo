@@ -62,9 +62,23 @@ def run(req, dest):
     if want_ph and (accentor is None or transcriber is None):
         raise RuntimeError("Russian G2P failed to initialize; no silent partial run")
     rows = []
+    priority = req.get("priority_ids")
+    accents = {}
+    if priority is not None:
+        priority = set(priority)
+        accents = json.loads((Path(__file__).resolve().parent.parent / "editorial/priority-stress.json").read_text(encoding="utf-8"))["accents"]
+    pending = {"pending_automatic_analysis", "pending"} if priority is not None else {"pending_automatic_analysis"}
     for e in entries:
-        ph = want_ph and e.get("phonetic_tags", {}).get("status") == "pending_automatic_analysis"
-        mo = want_mo and e.get("morphology", {}).get("status") == "pending_automatic_analysis"
+        if priority is not None and (e["id"] not in priority or e.get("same_lexical_meaning_as")):
+            continue
+        explicit_accent = accents.get(e["lemma"].lower())
+        # Homographs are admitted only when spelling and local semantic category distinguish them.
+        if priority is not None and e["lemma"] == "мука" and any(c["path"].startswith("Еда и напитки") for c in e.get("categories", [])):
+            explicit_accent = "мука+"
+        if explicit_accent and (explicit_accent.replace("+", "") != e["lemma"].lower() or explicit_accent.count("+") != 1):
+            raise ValueError("Invalid editorial accent: " + e["lemma"])
+        ph = want_ph and e.get("phonetic_tags", {}).get("status") in pending
+        mo = want_mo and e.get("morphology", {}).get("status") in pending
         if not (ph or mo):
             continue
         p = analyzer.morph_proposal(e["lemma"], e) if mo else {"status": "already_filled"}
@@ -76,7 +90,7 @@ def run(req, dest):
                         p["forms"][k] = v
         rows.append({"id": e["id"], "lemma": e["lemma"], "meaning": e.get("meaning"),
                      "kind": e["kind"], "weight": e.get("selection", {}).get("base_weight"),
-                     "phonetic": analyzer.g2p_proposal(e["lemma"], accentor, transcriber) if ph else {"status": "already_filled"},
+                     "phonetic": ( {"status":"needs_review","reason":"homograph_stress_requires_sense"} if priority is not None and e["lemma"] == "замок" else analyzer.g2p_proposal(e["lemma"], accentor, transcriber, explicit_accent)) if ph else {"status": "already_filled"},
                      "morphology": p})
         if len(rows) == limit:
             break

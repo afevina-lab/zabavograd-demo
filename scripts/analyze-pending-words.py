@@ -166,7 +166,7 @@ def phonetic_features(tokens):
   "occurrences":occurrences,
  }
 
-def g2p_proposal(lemma,accentor,transcriber):
+def g2p_proposal(lemma,accentor,transcriber,explicit_accent=None):
  if not CYR.fullmatch(lemma):
   return {"status":"needs_review","reason":"multiword_or_nonlexical"}
  if not (set(lemma.lower()) & VOWELS):
@@ -174,7 +174,7 @@ def g2p_proposal(lemma,accentor,transcriber):
  if accentor is None or transcriber is None:
   return {"status":"not_processed","reason":"g2p_unavailable"}
  try:
-  accent=accentor.do_accents([[lemma.lower()]])[0][0]
+  accent=explicit_accent or accentor.do_accents([[lemma.lower()]])[0][0]
  except Exception as exc:
   return {"status":"needs_review","reason":"accent_error","detail":str(exc)[:140]}
  if accent.count("+")!=1:
