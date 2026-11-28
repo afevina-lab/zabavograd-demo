@@ -49,7 +49,7 @@
 {"id":"ru-attr-20261109-110","fields":{"phonetic_tags":{"status":"pending","data":{}}}},
 {"id":"ru-attr-20261109-117","fields":{"phonetic_tags":{"status":"pending","data":{}}}},
 {"id":"ru-attr-20261109-174","fields":{"phonetic_tags":{"status":"pending","data":{}}}},
-{"id":"ru-new-20261108-abd179e79d","fields":{"phonetic_tags":{"status":"pending","data":null}}},
+{"id":"ru-new-20261108-abd179e79d","fields":{"phonetic_tags":{"status":"automatic_candidate_needs_review","data":{"sound_tokens":["т","а","п","а","к"],"stress_syllable":1,"syllable_count":2,"stressed_vowel":"а","automatic_proposal":{"source":"nsu-ai/russian_g2p","status":"suggested","accented":"та+пок","usable_for_automatic_target_selection":"only_letter_aligned_and_not_before_soft_consonant","not_methodically_verified":true}}}}},
 {"id":"image-pack-20261114-504adad504c0","fields":{"phonetic_tags":{"status":"pending","data":{}}}},
 {"id":"image-pack-20261114-48e041871e4e","fields":{"phonetic_tags":{"status":"pending","data":{}}}},
 {"id":"image-pack-20261120-2c97720d10aa","fields":{"phonetic_tags":{"status":"pending","data":{}}}},

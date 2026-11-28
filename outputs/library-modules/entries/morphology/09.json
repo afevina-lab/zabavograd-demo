@@ -53,5 +53,5 @@
 {"id":"ru-new-20261108-c7f4dd595f","fields":{"morphology":{"status":"pending","data":null}}},
 {"id":"ru-new-20261108-b8f6c0f802","fields":{"morphology":{"status":"pending","data":null}}},
 {"id":"ru-new-20261108-c17d585bac","fields":{"morphology":{"status":"pending","data":null}}},
-{"id":"ru-pack77-20261125-roliki","fields":{"morphology":{"status":"pending","data":{}}}}
+{"id":"ru-pack77-20261125-roliki","fields":{"morphology":{"status":"automatic_candidate_needs_review","data":{"automatic_proposal":{"source":"pymorphy3","status":"suggested","usable_for_generation":false,"lemma":"ролик","part_of_speech":"NOUN","grammemes":"NOUN,inan,masc plur,accs","score":0.5556,"forms":{"nomn_sing":"ролик","gent_sing":"ролика","datv_sing":"ролику","accs_sing":"ролик","ablt_sing":"роликом","loct_sing":"ролике","nomn_plur":"ролики","gent_plur":"роликов","accs_plur":"ролики","count_1":"ролик","count_2":"ролика","count_5":"роликов","datv_plur":"роликам","ablt_plur":"роликами","loct_plur":"роликах"},"flags":["lemma_differs_from_card","countability_unverified"]}}}}}
 ]

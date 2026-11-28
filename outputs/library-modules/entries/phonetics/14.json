@@ -60,8 +60,8 @@
 {"id":"ru-attr-20261109-158","fields":{"phonetic_tags":{"status":"pending","data":{}}}},
 {"id":"ru-attr-20261109-171","fields":{"phonetic_tags":{"status":"pending","data":{}}}},
 {"id":"ru-attr-20261109-172","fields":{"phonetic_tags":{"status":"pending","data":{}}}},
-{"id":"useful-20261113-d0bcd183d0bad0b0","fields":{"phonetic_tags":{"status":"pending","data":null}}},
+{"id":"useful-20261113-d0bcd183d0bad0b0","fields":{"phonetic_tags":{"status":"automatic_candidate_needs_review","data":{"sound_tokens":["м","у","к","а"],"stress_syllable":2,"syllable_count":2,"stressed_vowel":"а","automatic_proposal":{"source":"nsu-ai/russian_g2p","status":"suggested","accented":"мука+","usable_for_automatic_target_selection":"only_letter_aligned_and_not_before_soft_consonant","not_methodically_verified":true}}}}},
 {"id":"image-pack-20261120-301d744f3f66","fields":{"phonetic_tags":{"status":"pending","data":{}}}},
-{"id":"image-pack-20261123-30fa6e611a11","fields":{"phonetic_tags":{"status":"pending","data":{}}}},
+{"id":"image-pack-20261123-30fa6e611a11","fields":{"phonetic_tags":{"status":"automatic_candidate_needs_review","data":{"sound_tokens":["а","р","к","а"],"stress_syllable":1,"syllable_count":2,"stressed_vowel":"а","automatic_proposal":{"source":"nsu-ai/russian_g2p","status":"suggested","accented":"а+рка","usable_for_automatic_target_selection":"only_letter_aligned_and_not_before_soft_consonant","not_methodically_verified":true}}}}},
 {"id":"ru-noun-import-20261115-kryuchok","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":null}}}
 ]
