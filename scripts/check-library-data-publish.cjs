@@ -5,7 +5,9 @@ const previous=read(path.join(dir,'library.json')),next=read('public/library.jso
 const ids=new Map(next.map(w=>[w.id,w]));assert.equal(ids.size,next.length);
 for(const w of previous){
  const n=ids.get(w.id);assert(n,'Old runtime word missing '+w.id);
- for(const k of ['label','meaning','weight','categories','variants'])assert.deepEqual(n[k],w[k],'Library-only publication cannot change '+w.id+' '+k);
+ for(const k of ['label','meaning','weight','categories'])assert.deepEqual(n[k],w[k],'Library-only publication cannot change '+w.id+' '+k);
+ const baseVariant=({depictedFacts,...rest})=>rest;
+ assert.deepEqual((n.variants||[]).map(baseVariant),(w.variants||[]).map(baseVariant),'Image identity changed '+w.id);
 }
 for(const w of next)for(const v of w.variants||[]){assert(v.src.startsWith('/assets/')&&!v.src.includes('..'));assert(fs.existsSync(path.join(dir,v.src)),'Asset not published '+v.src);}
 const oldGraph=read(path.join(dir,'semantic-graph.json')),newGraph=read('public/semantic-graph.json'),map=new Map(newGraph.relations.map(r=>[r.id,r]));

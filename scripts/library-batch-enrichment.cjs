@@ -10,10 +10,13 @@ function run(cmd,args){const p=spawnSync(cmd,args,{cwd:root,stdio:'inherit'});if
 const [reqFile,work,output]=process.argv.slice(2);
 const req=read(reqFile),source=readSource(),current=store.load(source.path);
 assert.deepEqual(Object.keys(req).sort(),['mode','source_sha256','version']);
-assert.equal(req.version,1);assert(['apply_standard','apply_priority'].includes(req.mode),'Unknown mode');
+assert.equal(req.version,1);assert(['apply_standard','apply_priority','apply_semantic_scopes'].includes(req.mode),'Unknown mode');
 assert.equal(req.source_sha256,current.source_sha256,'Stale source; regenerate request');
 fs.mkdirSync(work);fs.mkdirSync(output);
 let db=current.db,stats={};
+if(req.mode==='apply_semantic_scopes'){
+ const result=require('./library-standard-relations.cjs').apply(db);db=result.db;stats.standard_relations=result.stats;
+}else{
 const priority=req.mode==='apply_priority';
 const related=new Set(db.relations.flatMap(r=>Object.entries(r).filter(([k,v])=>!['approval','provenance'].includes(k)&&v&&typeof v==='object'&&typeof v.id==='string').map(([k,v])=>v.id)));
 const ph=e=>Boolean(e.phonetic_tags?.data?.sound_tokens?.length||e.machine_analysis?.phonetic?.sound_tokens?.length);
@@ -51,6 +54,7 @@ for(let i=0;i<rep.ids.length;i+=30){
 }
 assert.deepEqual(step,morph);db=morph;stats.morphology_admitted=rep.approved;
 if(priority){const afterRelated=new Set(db.relations.flatMap(r=>Object.entries(r).filter(([k,v])=>!['approval','provenance'].includes(k)&&v&&typeof v==='object'&&typeof v.id==='string').map(([k,v])=>v.id)));const beforeById=new Map(current.db.entries.map(e=>[e.id,e]));const before=current.db.entries.filter(e=>scope.has(e.id));const after=db.entries.filter(e=>scope.has(e.id));const count=(rows,rel)=>({phonetics:rows.filter(e=>!ph(e)).length,morphology:rows.filter(e=>!mo(e)).length,relations:rows.filter(e=>!rel.has(e.id)).length,any:rows.filter(e=>!ph(e)||!mo(e)||!rel.has(e.id)).length,all:rows.filter(e=>!ph(e)&&!mo(e)&&!rel.has(e.id)).length});stats.gaps={before:count(before,related),after:count(after,afterRelated),remaining:after.filter(e=>!e.same_lexical_meaning_as&&(!ph(e)||!mo(e)||!afterRelated.has(e.id))).map(e=>({id:e.id,lemma:e.lemma,weight:e.selection.base_weight,phonetics:!ph(e),morphology:!mo(e),relations:!afterRelated.has(e.id)}))};}
+}
 stats.manual_review={entries:db.entries.filter(e=>e.external_linguistic_proposals?.length).length,proposals:db.entries.reduce((n,e)=>n+(e.external_linguistic_proposals?.length||0),0),ambiguous:db.entries.reduce((n,e)=>n+(e.external_linguistic_proposals||[]).filter(p=>p.match_status==='ambiguous_sense_requires_manual_review').length,0)};
 assert.deepEqual(db.entries.map(e=>e.id),current.db.entries.map(e=>e.id));assert.deepEqual(db.categories,current.db.categories);
 assert.deepEqual(db.relations.slice(0,current.db.relations.length),current.db.relations);

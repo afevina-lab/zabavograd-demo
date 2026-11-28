@@ -10,6 +10,10 @@ const fs=require('node:fs');
 const assert=require('node:assert/strict');
 const {soundIndex,letterMap}=require('./sound-index.cjs');
 const db=require('./library-source.cjs').readSource().db;
+const scoped=require('./semantic-scopes.cjs');
+scoped.validate(db,{assetPath:src=>'public'+src});
+const scopedIndex=scoped.build(db);
+function exportVariant(v){const depictedFacts=scopedIndex.variant(v);return {id:v.id,src:v.src,bounds:v.bounds,...(depictedFacts?{depictedFacts}:{})};}
 const genericParents=new Map();
 for(const r of db.relations||[]){
  if(r.type!=='is_a'||r.approval?.status==='verified_research_only')continue;
@@ -57,10 +61,12 @@ const entries=db.entries.map(e=>{
  const sounds=Object.fromEntries(Object.entries(rawSounds).map(([key,list])=>[key==='й'?"й'":key,list.map(o=>({...o,before:o.before==='й'?"й'":o.before,after:o.after==='й'?"й'":o.after}))]));
  const senses=e.illustrations?.senses||[];
  const variants=senses.flatMap(s=>s.variants||[]).filter(v=>canReadImage(v.src))
-    .map(v=>({id:v.id,src:v.src,bounds:v.bounds}));
+    .map(exportVariant);
  const cat=category(e);
  return {
   id:e.id,label:e.lemma,meaning:e.meaning||null,
+  ...(scopedIndex.byWord.has(e.id)?{semanticFacts:scopedIndex.byWord.get(e.id)}:{}),
+  ...(e.part_of_speech==='adjective'||e.legacy_source?.raw?.part_of_speech==='adjective'?{attributeFacet:scoped.facet(e)}:{}),
   suggestedForms:{diminutive:e.morphology?.data?.diminutive,plural:e.morphology?.data?.plural_nominative},
   verifiedForms:['verified','approved','editorial_verified'].includes(e.morphology?.data?.review_status)?{diminutive:e.morphology.data.diminutive,plural:e.morphology.data.plural_nominative}:{},
   // Exact-paradigm forms are active only when separately admitted. Original
@@ -99,9 +105,10 @@ for(const word of entries){
  const senses=v2.illustrations?.senses||[];
  if(senses.length<=1){words.push(word);continue;}
  for(const s of senses){
-  const own=(s.variants||[]).filter(v=>canReadImage(v.src)).map(v=>({id:v.id,src:v.src,bounds:v.bounds}));
+  const own=(s.variants||[]).filter(v=>canReadImage(v.src)).map(exportVariant);
   const oldNumber=Math.max(1,senses.length);
-  words.push({...word,id:s.id,lemmaId:word.id,meaning:s.meaning||word.meaning,
+  const {semanticFacts,...senseWord}=word; // do not apply whole-lemma facts to unresolved homonym senses
+  words.push({...senseWord,id:s.id,lemmaId:word.id,meaning:s.meaning||word.meaning,
     label:s.meaning||word.label,variants:own,weight:word.weight/oldNumber,
     topic:s.topic||word.topic,subcategory:s.subcategory||word.subcategory});
  }

@@ -26,6 +26,7 @@ function validateLibrary(db,{assetDir}={}){
  }
  for(const relation of db.relations)for(const [key,value]of Object.entries(relation))if(value&&typeof value==='object'&&!Array.isArray(value)&&typeof value.id==='string')assert(ids.has(value.id),`Dangling relation ${relation.id}.${key}: ${value.id}`);
  require('./library-external-proposals.cjs').validate(db);
+ require('./semantic-scopes.cjs').validate(db,{assetPath:src=>path.join(require('./library-import.cjs').assetRoot(src,path.join(root,'public'),assetDir),src)});
  return {entries:ids.size,categories:categories.size,relations:db.relations.length};
 }
 if(require.main===module)console.log(validateLibrary(require('./library-source.cjs').readSource().db));

@@ -35,11 +35,15 @@ jobs:
           git show "$GITHUB_SHA:editorial/requests/library-batch.json" > "$RUNNER_TEMP/request.json"
           test "$(wc -c < "$RUNNER_TEMP/request.json")" -le 4096
           echo "source_commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          mode=$(node -p 'require(process.argv[1]).mode' "$RUNNER_TEMP/request.json")
+          [[ "$mode" =~ ^apply_(standard|priority|semantic_scopes)$ ]]
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@v4
         with:
           path: ~/.cache/pip
           key: linguistic-pip-v1-${{ runner.os }}-py311
       - name: Install pinned analyzers
+        if: steps.request.outputs.mode != 'apply_semantic_scopes'
         run: |
           python -m pip install --disable-pip-version-check pymorphy3==2.0.6 pymorphy3-dicts-ru==2.4.417150.4580142 dawg-python==0.7.2 lxml==5.3.2 ruwordnet==0.0.6 'SQLAlchemy<2'
           ruwordnet download
@@ -48,7 +52,7 @@ jobs:
           echo "PYTHONPATH=$RUNNER_TEMP/g2p" >> "$GITHUB_ENV"
       - name: Run focused contracts and analysis
         run: |
-          node --experimental-strip-types --test tests/library-initial-analysis.test.ts tests/library-analysis-writer.test.ts tests/library-external-proposals.test.ts tests/semantic-review.test.ts
+          node --experimental-strip-types --test tests/library-initial-analysis.test.ts tests/library-analysis-writer.test.ts tests/library-external-proposals.test.ts tests/semantic-review.test.ts tests/semantic-scopes.test.ts
           node scripts/library-batch-enrichment.cjs "$RUNNER_TEMP/request.json" "$RUNNER_TEMP/work" "$RUNNER_TEMP/result"
           git diff --exit-code
       - uses: actions/upload-artifact@v4

@@ -1,0 +1,32 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {semanticAnswer,eligibleSemanticNegative} from '../src/semantic-facts.ts';
+import type {Word,ImageVariant} from '../src/material-types.ts';
+const require=createRequire(import.meta.url);
+const {validate,build,facet}=require('../scripts/semantic-scopes.cjs');
+const red={id:'red',label:'красный',facet:'color'},green={id:'green',label:'зелёный',facet:'color'},moo={id:'moo',label:'мычать'};
+const v:ImageVariant={id:'v',src:'/assets/a.webp',depictedFacts:[{...green,kind:'attribute',polarity:'present'},{...red,kind:'attribute',polarity:'absent'}]};
+const w={id:'a',semanticFacts:{possibleAttributes:[red],typicalAttributes:[green],voices:[moo]},variants:[v]} as Word;
+test('possibility, typicality, voice and depicted facts do not leak across scopes',()=>{
+ assert.equal(semanticAnswer(w,'possible_attribute','red'),true);
+ assert.equal(semanticAnswer(w,'typical_attribute','red'),null);
+ assert.equal(semanticAnswer(w,'possible_attribute','green'),true);
+ assert.equal(semanticAnswer(w,'pictured_attribute','green',v),true);
+ assert.equal(semanticAnswer(w,'pictured_attribute','red',v),false);
+ assert.equal(semanticAnswer(w,'pictured_attribute','green'),null);
+ assert.equal(semanticAnswer(w,'pictured_attribute','blue',v),null);
+ assert.equal(semanticAnswer(w,'voice','moo'),true);
+ assert.equal(semanticAnswer(w,'pictured_action','moo',v),null);
+ assert.equal(eligibleSemanticNegative(w,'typical_attribute','red'),false);
+ assert.equal(eligibleSemanticNegative(w,'pictured_attribute','blue',v),false);
+});
+test('only verified image observations export and contradictory facts reject',()=>{
+ const attribute={id:'green',lemma:'зелёный',kind:'word',part_of_speech:'adjective',categories:[{path:'Признаки/Цвета'}]};
+ const observation={kind:'attribute',value_id:'green',polarity:'present',status:'suggested',source:'visual_editorial',subject:'depicted_object',usable_for_generation:false};
+ const variant={id:'v',src:'/assets/a.webp',visual_observations:{version:1,asset_sha256:'a'.repeat(64),facts:[observation]}};
+ const db={entries:[attribute,{id:'a',kind:'word',illustrations:{senses:[{variants:[variant]}]}}],relations:[]};
+ validate(db);assert.equal(facet(attribute),'color');assert.equal(build(db).variant(variant),undefined);
+ variant.visual_observations.facts.push({...observation,polarity:'absent'});
+ assert.throws(()=>validate(db));
+});

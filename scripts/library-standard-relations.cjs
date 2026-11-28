@@ -2,7 +2,7 @@
 // Independently checked ordinary facts, exact sense IDs; not a general automatic
 // approval of dictionary matches. Only these facts can use this provenance.
 const assert=require('node:assert/strict'),crypto=require('node:crypto');
-const facts=[
+const facts=[...require('../editorial/semantic-scope-seed.json').facts,
   [
     "is_a",
     "ru-new-20261102-0089",
@@ -111,7 +111,7 @@ const facts=[
 ];
 const key=(t,a,b)=>JSON.stringify([t,...(t==='synonym'||t==='antonym'?[a,b].sort():[a,b])]);
 const hash=x=>crypto.createHash('sha256').update(x).digest('hex').slice(0,24);
-const inverse={is_a:'has_instance',instance_of:'has_instance',part_of:'has_part',synonym:'synonym',used_for:'purpose_of',typically_contains:'typically_found_in',made_from:'ingredient_for',typically_has_property:'typical_property_of',contrasts_with:'contrasts_with'};
+const inverse={is_a:'has_instance',instance_of:'has_instance',part_of:'has_part',synonym:'synonym',used_for:'purpose_of',typically_contains:'typically_found_in',made_from:'ingredient_for',typically_has_property:'typical_property_of',contrasts_with:'contrasts_with',possibly_has_property:'possible_property_of',possibly_does:'possible_action_of',typically_does:'typical_action_of',typical_voice:'voice_of'};
 const extra=require('../editorial/priority-standard-relations.json').facts;
 const extraKey=(t,a,b)=>JSON.stringify([t,a,b]);
 const extraSet=new Set(extra.map(f=>extraKey(...f)));

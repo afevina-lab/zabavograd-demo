@@ -4,8 +4,8 @@
 // Never load restricted source data or unreviewed suggestions in a game build.
 const fs=require('node:fs'),crypto=require('node:crypto');
 const stable=x=>crypto.createHash('sha256').update(JSON.stringify(x)).digest('hex').slice(0,24);
-const allowed=new Set(['is_a','instance_of','part_of','has_part','made_of','produces','used_for','antonym','synonym','same_root','contrasts_with','typically_contains','dwells_in','made_from','form_of','typically_has_property']);
-const inverse={is_a:'has_instance',instance_of:'has_instance',part_of:'has_part',has_part:'part_of',made_of:'material_of',produces:'produced_by',used_for:'purpose_of',antonym:'antonym',synonym:'synonym',same_root:'same_root',contrasts_with:'contrasts_with',typically_contains:'typically_found_in',dwells_in:'dwelling_of',made_from:'ingredient_for',form_of:'has_form',typically_has_property:'typical_property_of'};
+const allowed=new Set(['is_a','instance_of','part_of','has_part','made_of','produces','used_for','antonym','synonym','same_root','contrasts_with','typically_contains','dwells_in','made_from','form_of','typically_has_property','possibly_has_property','possibly_does','typically_does','typical_voice']);
+const inverse={is_a:'has_instance',instance_of:'has_instance',part_of:'has_part',has_part:'part_of',made_of:'material_of',produces:'produced_by',used_for:'purpose_of',antonym:'antonym',synonym:'synonym',same_root:'same_root',contrasts_with:'contrasts_with',typically_contains:'typically_found_in',dwells_in:'dwelling_of',made_from:'ingredient_for',form_of:'has_form',typically_has_property:'typical_property_of',possibly_has_property:'possible_property_of',possibly_does:'possible_action_of',typically_does:'typical_action_of',typical_voice:'voice_of'};
 const symmetric=new Set(['antonym','synonym','same_root','contrasts_with']);
 function key(r){return [r.source,r.source_record_id,r.candidate_type,r.subject_id,r.object_id,r.relation_type].map(x=>x||'').join('|');}
 function catalog(db){if(!Array.isArray(db.entries)||!Array.isArray(db.relations))throw Error('Invalid V2 library');
