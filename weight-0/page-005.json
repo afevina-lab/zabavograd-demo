@@ -143,11 +143,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 4,
+      "total": 7,
       "by_type": {
-        "same_root": 4
+        "same_root": 4,
+        "used_for": 3
       },
-      "verified": 4,
+      "verified": 7,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

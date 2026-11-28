@@ -1,5 +1,70 @@
 [
   {
+    "id": "ru-plant-20261104-d181d0b5d0bcd0b5d187d0bad0be",
+    "lemma": "семечко",
+    "weight": 70
+  },
+  {
+    "id": "ru-plant-20261104-d181d0bbd0b8d0b2d0b0",
+    "lemma": "слива",
+    "weight": 70
+  },
+  {
+    "id": "ru-plant-20261104-d181d0bcd0bed180d0bed0b4d0b8d0bdd0b0",
+    "lemma": "смородина",
+    "weight": 70
+  },
+  {
+    "id": "ru-plant-20261104-d181d0bed181d0bdd0b0",
+    "lemma": "сосна",
+    "weight": 70
+  },
+  {
+    "id": "ru-plant-20261104-d181d182d0b2d0bed0bb3ad181d182d0b2d0bed0bb20d0b4d0b5d180d0b5d0b2d0b0",
+    "lemma": "ствол",
+    "weight": 70
+  },
+  {
+    "id": "ru-plant-20261104-d181d182d0b5d0b1d0b5d0bbd18c",
+    "lemma": "стебель",
+    "weight": 70
+  },
+  {
+    "id": "ru-plant-20261104-d182d18bd0bad0b2d0b0",
+    "lemma": "тыква",
+    "weight": 70
+  },
+  {
+    "id": "ru-plant-20261104-d182d18ed0bbd18cd0bfd0b0d0bd",
+    "lemma": "тюльпан",
+    "weight": 70
+  },
+  {
+    "id": "ru-plant-20261104-d187d0b5d180d0b5d188d0bdd18f",
+    "lemma": "черешня",
+    "weight": 70
+  },
+  {
+    "id": "ru-plant-20261104-d187d0b5d181d0bdd0bed0ba",
+    "lemma": "чеснок",
+    "weight": 70
+  },
+  {
+    "id": "ru-plant-20261104-d188d0b0d0bcd0bfd0b8d0bdd18cd0bed0bd",
+    "lemma": "шампиньон",
+    "weight": 70
+  },
+  {
+    "id": "ru-plant-20261104-d188d0b8d188d0bad0b0",
+    "lemma": "шишка",
+    "weight": 70
+  },
+  {
+    "id": "ru-plant-20261104-d18fd0b1d0bbd0bed0bdd18f",
+    "lemma": "яблоня",
+    "weight": 70
+  },
+  {
     "id": "ru-r-add-d0b4d180d183d0b7d18cd18f",
     "lemma": "друг",
     "weight": 70
@@ -132,71 +197,6 @@
   {
     "id": "lex-v2-d0bbd0bed0b1",
     "lemma": "лоб",
-    "weight": 50
-  },
-  {
-    "id": "lex-v2-d0bbd0bed0bad0bed182d18c",
-    "lemma": "локоть",
-    "weight": 50
-  },
-  {
-    "id": "lex-v2-d0bbd18ed0b1d0bed0b2d18c",
-    "lemma": "любовь",
-    "weight": 50
-  },
-  {
-    "id": "lex-v2-d0bcd0b5d0b4d181d0b5d181d182d180d0b0",
-    "lemma": "медсестра",
-    "weight": 50
-  },
-  {
-    "id": "lex-v2-d0bcd0bbd0b0d0b4d0b5d0bdd0b5d186",
-    "lemma": "младенец",
-    "weight": 50
-  },
-  {
-    "id": "lex-v2-d0bcd0bed180d18fd0ba",
-    "lemma": "моряк",
-    "weight": 50
-  },
-  {
-    "id": "lex-v2-d0bcd183d0b7d18bd0bad0b0d0bdd182",
-    "lemma": "музыкант",
-    "weight": 50
-  },
-  {
-    "id": "lex-v2-d0bdd0bed0b3d0bed182d18c",
-    "lemma": "ноготь",
-    "weight": 50
-  },
-  {
-    "id": "lex-v2-d0bed0b1d0b8d0b4d0b0",
-    "lemma": "обида",
-    "weight": 50
-  },
-  {
-    "id": "lex-v2-d0bed181d0b0",
-    "lemma": "оса",
-    "weight": 50
-  },
-  {
-    "id": "lex-v2-d0bed181d191d0bb",
-    "lemma": "осёл",
-    "weight": 50
-  },
-  {
-    "id": "lex-v2-d0bed184d0b8d186d0b8d0b0d0bdd182",
-    "lemma": "официант",
-    "weight": 50
-  },
-  {
-    "id": "lex-v2-d0bfd0b0d180d0b8d0bad0bcd0b0d185d0b5d180",
-    "lemma": "парикмахер",
-    "weight": 50
-  },
-  {
-    "id": "lex-v2-d0bfd0b5d0b2d0b5d186",
-    "lemma": "певец",
     "weight": 50
   }
 ]

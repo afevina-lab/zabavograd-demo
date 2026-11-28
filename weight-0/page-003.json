@@ -1191,11 +1191,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 1,
+      "total": 3,
       "by_type": {
-        "synonym": 1
+        "synonym": 1,
+        "used_for": 2
       },
-      "verified": 1,
+      "verified": 3,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

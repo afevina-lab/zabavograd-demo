@@ -1,5 +1,105 @@
 [
   {
+    "id": "ru-gen-20261104-clothes",
+    "lemma": "одежда",
+    "weight": 70
+  },
+  {
+    "id": "ru-gen-20261104-footwear",
+    "lemma": "обувь",
+    "weight": 70
+  },
+  {
+    "id": "ru-gen-20261104-insect",
+    "lemma": "насекомое",
+    "weight": 70
+  },
+  {
+    "id": "ru-home-20261105-14f98f50",
+    "lemma": "губка",
+    "weight": 70
+  },
+  {
+    "id": "ru-home-20261105-1703889",
+    "lemma": "тряпка",
+    "weight": 70
+  },
+  {
+    "id": "ru-home-20261105-20b3798c",
+    "lemma": "ваза",
+    "weight": 70
+  },
+  {
+    "id": "ru-home-20261105-2de40894",
+    "lemma": "комната",
+    "weight": 70
+  },
+  {
+    "id": "ru-home-20261105-2de93e3e",
+    "lemma": "лейка",
+    "weight": 70
+  },
+  {
+    "id": "ru-home-20261105-30af5954",
+    "lemma": "матрас",
+    "weight": 70
+  },
+  {
+    "id": "ru-home-20261105-314a1d69",
+    "lemma": "ноутбук",
+    "weight": 70
+  },
+  {
+    "id": "ru-home-20261105-316192a1",
+    "lemma": "зонт",
+    "weight": 70
+  },
+  {
+    "id": "ru-home-20261105-3f180428",
+    "lemma": "ванная",
+    "weight": 70
+  },
+  {
+    "id": "ru-home-20261105-442b0155",
+    "lemma": "вешалка",
+    "weight": 70
+  },
+  {
+    "id": "ru-home-20261105-48a3ab48",
+    "lemma": "совок",
+    "weight": 70
+  },
+  {
+    "id": "ru-home-20261105-4f96162",
+    "lemma": "блюдце",
+    "weight": 70
+  },
+  {
+    "id": "ru-home-20261105-524ccbc8",
+    "lemma": "чайник",
+    "weight": 70
+  },
+  {
+    "id": "ru-home-20261105-55ee0672",
+    "lemma": "пуговица",
+    "weight": 70
+  },
+  {
+    "id": "ru-home-20261105-57e70cf5",
+    "lemma": "будильник",
+    "weight": 70
+  },
+  {
+    "id": "ru-home-20261105-5834e39c",
+    "lemma": "таз",
+    "weight": 70
+  },
+  {
+    "id": "ru-home-20261105-589c7243",
+    "lemma": "потолок",
+    "weight": 70
+  },
+  {
     "id": "ru-home-20261105-5cb9b062",
     "lemma": "противень",
     "weight": 70
@@ -27,6 +127,11 @@
   {
     "id": "ru-home-20261105-7074370",
     "lemma": "кресло",
+    "weight": 70
+  },
+  {
+    "id": "ru-home-20261105-8330865d",
+    "lemma": "полка",
     "weight": 70
   },
   {
@@ -75,6 +180,11 @@
     "weight": 70
   },
   {
+    "id": "ru-home-20261105-a9b0740",
+    "lemma": "принтер",
+    "weight": 70
+  },
+  {
     "id": "ru-home-20261105-b19a9c36",
     "lemma": "пульт",
     "weight": 70
@@ -87,116 +197,6 @@
   {
     "id": "ru-home-20261105-b90057d6",
     "lemma": "крышка",
-    "weight": 70
-  },
-  {
-    "id": "ru-home-20261105-bfaf578c",
-    "lemma": "плоскогубцы",
-    "weight": 70
-  },
-  {
-    "id": "ru-home-20261105-c2aed056",
-    "lemma": "дача",
-    "weight": 70
-  },
-  {
-    "id": "ru-home-20261105-c68a5d59",
-    "lemma": "планшет",
-    "weight": 70
-  },
-  {
-    "id": "ru-home-20261105-cb2e8f4e",
-    "lemma": "контейнер",
-    "weight": 70
-  },
-  {
-    "id": "ru-home-20261105-d32bc8e5",
-    "lemma": "мочалка",
-    "weight": 70
-  },
-  {
-    "id": "ru-home-20261105-d3ee83c7",
-    "lemma": "лестница",
-    "weight": 70
-  },
-  {
-    "id": "ru-home-20261105-dc3c0696",
-    "lemma": "батарейка",
-    "weight": 70
-  },
-  {
-    "id": "ru-home-20261105-e43736d0",
-    "lemma": "сито",
-    "weight": 70
-  },
-  {
-    "id": "ru-home-20261105-f150bd5b",
-    "lemma": "щётка",
-    "weight": 70
-  },
-  {
-    "id": "ru-home-20261105-f197418",
-    "lemma": "тумбочка",
-    "weight": 70
-  },
-  {
-    "id": "ru-home-20261105-f84c356b",
-    "lemma": "комод",
-    "weight": 70
-  },
-  {
-    "id": "ru-home-20261105-f8734651",
-    "lemma": "прищепка",
-    "weight": 70
-  },
-  {
-    "id": "ru-home-20261105-f8dedd9d",
-    "lemma": "дрель",
-    "weight": 70
-  },
-  {
-    "id": "ru-home-20261105-f93c9433",
-    "lemma": "кухня",
-    "weight": 70
-  },
-  {
-    "id": "ru-home-20261105-fc4de587",
-    "lemma": "духовка",
-    "weight": 70
-  },
-  {
-    "id": "ru-new-20261102-0002",
-    "lemma": "день",
-    "weight": 70
-  },
-  {
-    "id": "ru-new-20261102-0003",
-    "lemma": "ночь",
-    "weight": 70
-  },
-  {
-    "id": "ru-new-20261102-0004",
-    "lemma": "вчера",
-    "weight": 70
-  },
-  {
-    "id": "ru-new-20261102-0005",
-    "lemma": "завтра",
-    "weight": 70
-  },
-  {
-    "id": "ru-new-20261102-0006",
-    "lemma": "сегодня",
-    "weight": 70
-  },
-  {
-    "id": "ru-new-20261102-0007",
-    "lemma": "праздник",
-    "weight": 70
-  },
-  {
-    "id": "ru-new-20261102-0016",
-    "lemma": "крокодил",
     "weight": 70
   }
 ]

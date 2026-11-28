@@ -131,21 +131,21 @@
       "Время и календарь/Временные представления"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
     },
     "morphology": {
-      "status": "pending",
-      "stored_candidate_forms": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "pending",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "editorial_draft",
-      "forms": "pending",
+      "forms": "automatic_candidate_needs_review",
       "prepositions": "pending",
       "descriptions": "pending"
     },
@@ -171,21 +171,21 @@
       "Природа и окружающий мир/Явления"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
     },
     "morphology": {
-      "status": "pending",
-      "stored_candidate_forms": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "pending",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "editorial_draft",
-      "forms": "pending",
+      "forms": "automatic_candidate_needs_review",
       "prepositions": "pending",
       "descriptions": "pending"
     },
@@ -211,29 +211,31 @@
       "Животный мир/Части тела животных"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
     },
     "morphology": {
-      "status": "pending",
-      "stored_candidate_forms": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "pending",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "editorial_draft",
-      "forms": "pending",
+      "forms": "automatic_candidate_needs_review",
       "prepositions": "pending",
       "descriptions": "pending"
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 2,
+      "by_type": {
+        "part_of": 2
+      },
+      "verified": 2,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -251,21 +253,21 @@
       "Животный мир/Дикие животные/Жарких стран и других регионов"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
     },
     "morphology": {
-      "status": "pending",
-      "stored_candidate_forms": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "pending",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "editorial_draft",
-      "forms": "pending",
+      "forms": "automatic_candidate_needs_review",
       "prepositions": "pending",
       "descriptions": "pending"
     },
@@ -291,29 +293,31 @@
       "Игры, творчество и увлечения/Зимние забавы"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
     },
     "morphology": {
-      "status": "pending",
-      "stored_candidate_forms": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "pending",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "editorial_draft",
-      "forms": "pending",
+      "forms": "automatic_candidate_needs_review",
       "prepositions": "pending",
       "descriptions": "pending"
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 1,
+      "by_type": {
+        "made_from": 1
+      },
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -331,29 +335,31 @@
       "Игры, творчество и увлечения/Рыбалка и принадлежности"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
     },
     "morphology": {
-      "status": "pending",
-      "stored_candidate_forms": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "pending",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "editorial_draft",
-      "forms": "pending",
+      "forms": "automatic_candidate_needs_review",
       "prepositions": "pending",
       "descriptions": "pending"
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 1,
+      "by_type": {
+        "used_for": 1
+      },
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -371,27 +377,29 @@
       "Игры, творчество и увлечения/Спортивный инвентарь"
     ],
     "phonetic": {
-      "status": "pending",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
     },
     "morphology": {
-      "status": "pending",
-      "stored_candidate_forms": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "pending",
-      "forms": "pending",
+      "speech": "automatic_candidate_needs_review",
+      "forms": "automatic_candidate_needs_review",
       "lexical": "editorial_draft"
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 1,
+      "by_type": {
+        "used_for": 1
+      },
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -847,8 +855,8 @@
       "Еда и напитки/Фрукты"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": "needs_review",
       "draft_tokens": false
@@ -859,7 +867,7 @@
       "draft_status": "candidate_needs_review"
     },
     "metadata_status": {
-      "speech": "pending_automatic_analysis",
+      "speech": "automatic_candidate_needs_review",
       "forms": "automatic_candidate_needs_review"
     },
     "syllable_type": null,

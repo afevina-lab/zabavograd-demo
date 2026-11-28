@@ -51,8 +51,8 @@
       "Игры, творчество и увлечения/Игровые понятия"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": "needs_review",
       "draft_tokens": false
@@ -63,7 +63,7 @@
       "draft_status": "candidate_needs_review"
     },
     "metadata_status": {
-      "speech": "pending_automatic_analysis",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "editorial_draft",
       "forms": "automatic_candidate_needs_review",
       "prepositions": "pending",
@@ -1022,21 +1022,21 @@
       "Игры, творчество и увлечения/Инструменты/Крепёжные и вспомогательные материалы"
     ],
     "phonetic": {
-      "status": "pending",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
     },
     "morphology": {
-      "status": "pending",
-      "stored_candidate_forms": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "pending",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "published_category",
-      "forms": "pending",
+      "forms": "automatic_candidate_needs_review",
       "prepositions": "pending",
       "riddles": "pending",
       "descriptions": "pending",
@@ -1044,9 +1044,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 1,
+      "by_type": {
+        "made_from": 1
+      },
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -1064,21 +1066,21 @@
       "Растительный мир и грибы"
     ],
     "phonetic": {
-      "status": "pending",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
     },
     "morphology": {
-      "status": "pending",
-      "stored_candidate_forms": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "pending",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "published_category",
-      "forms": "pending",
+      "forms": "automatic_candidate_needs_review",
       "prepositions": "pending",
       "riddles": "pending",
       "descriptions": "pending",
@@ -1106,21 +1108,21 @@
       "Человек/Одежда, обувь и аксессуары/Одежда"
     ],
     "phonetic": {
-      "status": "pending",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
     },
     "morphology": {
-      "status": "pending",
-      "stored_candidate_forms": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "pending",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "published_category",
-      "forms": "pending",
+      "forms": "automatic_candidate_needs_review",
       "prepositions": "pending",
       "riddles": "pending",
       "descriptions": "pending",
@@ -1128,9 +1130,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 1,
+      "by_type": {
+        "is_a": 1
+      },
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -1148,21 +1152,21 @@
       "Человек/Одежда, обувь и аксессуары/Одежда"
     ],
     "phonetic": {
-      "status": "pending",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
     },
     "morphology": {
-      "status": "pending",
-      "stored_candidate_forms": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "pending",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "published_category",
-      "forms": "pending",
+      "forms": "automatic_candidate_needs_review",
       "prepositions": "pending",
       "riddles": "pending",
       "descriptions": "pending",
@@ -1170,9 +1174,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 1,
+      "by_type": {
+        "is_a": 1
+      },
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -1190,21 +1196,21 @@
       "Человек/Одежда, обувь и аксессуары/Одежда"
     ],
     "phonetic": {
-      "status": "pending",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
     },
     "morphology": {
-      "status": "pending",
-      "stored_candidate_forms": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "pending",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "published_category",
-      "forms": "pending",
+      "forms": "automatic_candidate_needs_review",
       "prepositions": "pending",
       "riddles": "pending",
       "descriptions": "pending",
@@ -1212,9 +1218,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 1,
+      "by_type": {
+        "is_a": 1
+      },
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -1232,21 +1240,21 @@
       "Природа и окружающий мир/Космос"
     ],
     "phonetic": {
-      "status": "pending",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
     },
     "morphology": {
-      "status": "pending",
-      "stored_candidate_forms": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "pending",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "published_category",
-      "forms": "pending",
+      "forms": "automatic_candidate_needs_review",
       "prepositions": "pending",
       "riddles": "pending",
       "descriptions": "pending",
@@ -1276,21 +1284,21 @@
       "Человек/Одежда, обувь и аксессуары/Обувь"
     ],
     "phonetic": {
-      "status": "pending",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
     },
     "morphology": {
-      "status": "pending",
-      "stored_candidate_forms": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "pending",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "published_category",
-      "forms": "pending",
+      "forms": "automatic_candidate_needs_review",
       "prepositions": "pending",
       "riddles": "pending",
       "descriptions": "pending",
@@ -1298,9 +1306,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 1,
+      "by_type": {
+        "is_a": 1
+      },
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -1422,9 +1432,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 1,
+      "by_type": {
+        "is_a": 1
+      },
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -1462,9 +1474,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 1,
+      "by_type": {
+        "is_a": 1
+      },
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -1502,9 +1516,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 1,
+      "by_type": {
+        "is_a": 1
+      },
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -1542,9 +1558,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 1,
+      "by_type": {
+        "used_for": 1
+      },
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -1622,14 +1640,16 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 1,
+      "by_type": {
+        "is_a": 1
+      },
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
-    "external_review_proposals": 2,
-    "ambiguous_external_proposals": 2,
+    "external_review_proposals": 1,
+    "ambiguous_external_proposals": 1,
     "illustrations": 0
   },
   {
@@ -1662,14 +1682,16 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 1,
+      "by_type": {
+        "is_a": 1
+      },
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
-    "external_review_proposals": 2,
-    "ambiguous_external_proposals": 2,
+    "external_review_proposals": 1,
+    "ambiguous_external_proposals": 1,
     "illustrations": 0
   }
 ]

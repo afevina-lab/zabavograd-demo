@@ -1,10 +1,5 @@
 [
   {
-    "id": "ru-noun-20261109-0082",
-    "lemma": "остановка",
-    "weight": 70
-  },
-  {
     "id": "ru-noun-extra-20261109-033",
     "lemma": "метель",
     "weight": 70
@@ -190,13 +185,18 @@
     "weight": 50
   },
   {
-    "id": "ru-r-088",
-    "lemma": "тропинка",
+    "id": "ru-r-090",
+    "lemma": "труба",
     "weight": 50
   },
   {
-    "id": "ru-r-090",
-    "lemma": "труба",
+    "id": "ru-r-093",
+    "lemma": "черника",
+    "weight": 50
+  },
+  {
+    "id": "ru-r-add-d0b6d183d180d0bdd0b0d0bb",
+    "lemma": "журнал",
     "weight": 50
   }
 ]

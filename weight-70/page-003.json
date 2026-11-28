@@ -26,12 +26,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 93,
+      "total": 107,
       "by_type": {
-        "is_a": 92,
+        "is_a": 106,
         "part_of": 1
       },
-      "verified": 1,
+      "verified": 15,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -596,12 +596,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 10,
+      "total": 22,
       "by_type": {
-        "is_a": 8,
+        "is_a": 20,
         "typically_contains": 2
       },
-      "verified": 2,
+      "verified": 14,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -636,11 +636,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 1,
+      "total": 7,
       "by_type": {
-        "is_a": 1
+        "is_a": 7
       },
-      "verified": 0,
+      "verified": 6,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -932,8 +932,8 @@
       "Дом и быт/Бытовая техника и электроника/Электроника"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": "needs_review",
       "draft_tokens": false
@@ -944,7 +944,7 @@
       "draft_status": "candidate_needs_review"
     },
     "metadata_status": {
-      "speech": "pending_automatic_analysis",
+      "speech": "automatic_candidate_needs_review",
       "forms": "automatic_candidate_needs_review"
     },
     "syllable_type": null,
@@ -1023,9 +1023,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 1,
+      "by_type": {
+        "part_of": 1
+      },
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -1080,8 +1082,8 @@
       "Дом и быт/Уборка и стирка/Инвентарь для уборки"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": "needs_review",
       "draft_tokens": false
@@ -1092,14 +1094,16 @@
       "draft_status": "candidate_needs_review"
     },
     "metadata_status": {
-      "speech": "pending_automatic_analysis",
+      "speech": "automatic_candidate_needs_review",
       "forms": "automatic_candidate_needs_review"
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 1,
+      "by_type": {
+        "used_for": 1
+      },
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -1134,9 +1138,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 1,
+      "by_type": {
+        "is_a": 1
+      },
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -1287,9 +1293,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 1,
+      "by_type": {
+        "used_for": 1
+      },
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -1401,9 +1409,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 1,
+      "by_type": {
+        "is_a": 1
+      },
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -1438,9 +1448,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 2,
+      "by_type": {
+        "is_a": 1,
+        "used_for": 1
+      },
+      "verified": 2,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -1551,9 +1564,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 2,
+      "by_type": {
+        "is_a": 1,
+        "typically_contains": 1
+      },
+      "verified": 2,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

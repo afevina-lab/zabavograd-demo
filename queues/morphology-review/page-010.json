@@ -1,5 +1,35 @@
 [
   {
+    "id": "ru-noun-extra-20261109-031",
+    "lemma": "туман",
+    "weight": 70
+  },
+  {
+    "id": "ru-noun-extra-20261109-032",
+    "lemma": "лужа",
+    "weight": 70
+  },
+  {
+    "id": "ru-noun-extra-20261109-033",
+    "lemma": "метель",
+    "weight": 70
+  },
+  {
+    "id": "ru-noun-extra-20261109-034",
+    "lemma": "туча",
+    "weight": 70
+  },
+  {
+    "id": "ru-noun-extra-20261109-035",
+    "lemma": "лёд",
+    "weight": 70
+  },
+  {
+    "id": "ru-noun-extra-20261109-037",
+    "lemma": "сосулька",
+    "weight": 70
+  },
+  {
     "id": "ru-noun-extra-20261109-038",
     "lemma": "снежинка",
     "weight": 70
@@ -17,6 +47,41 @@
   {
     "id": "ru-noun-extra-20261109-046",
     "lemma": "клей",
+    "weight": 70
+  },
+  {
+    "id": "ru-noun-import-20261115-kalendar",
+    "lemma": "календарь",
+    "weight": 70
+  },
+  {
+    "id": "ru-noun-import-20261115-kaplya",
+    "lemma": "капля",
+    "weight": 70
+  },
+  {
+    "id": "ru-noun-import-20261115-lapa",
+    "lemma": "лапа",
+    "weight": 70
+  },
+  {
+    "id": "ru-noun-import-20261115-panda",
+    "lemma": "панда",
+    "weight": 70
+  },
+  {
+    "id": "ru-noun-import-20261115-snegovik",
+    "lemma": "снеговик",
+    "weight": 70
+  },
+  {
+    "id": "ru-noun-import-20261115-udochka",
+    "lemma": "удочка",
+    "weight": 70
+  },
+  {
+    "id": "ru-pack77-20261125-roliki",
+    "lemma": "ролики",
     "weight": 70
   },
   {
@@ -132,71 +197,6 @@
   {
     "id": "ru-plant-20261104-d181d0b2d191d0bad0bbd0b0",
     "lemma": "свёкла",
-    "weight": 70
-  },
-  {
-    "id": "ru-plant-20261104-d181d0b5d0bcd0b5d187d0bad0be",
-    "lemma": "семечко",
-    "weight": 70
-  },
-  {
-    "id": "ru-plant-20261104-d181d0bbd0b8d0b2d0b0",
-    "lemma": "слива",
-    "weight": 70
-  },
-  {
-    "id": "ru-plant-20261104-d181d0bcd0bed180d0bed0b4d0b8d0bdd0b0",
-    "lemma": "смородина",
-    "weight": 70
-  },
-  {
-    "id": "ru-plant-20261104-d181d0bed181d0bdd0b0",
-    "lemma": "сосна",
-    "weight": 70
-  },
-  {
-    "id": "ru-plant-20261104-d181d182d0b2d0bed0bb3ad181d182d0b2d0bed0bb20d0b4d0b5d180d0b5d0b2d0b0",
-    "lemma": "ствол",
-    "weight": 70
-  },
-  {
-    "id": "ru-plant-20261104-d181d182d0b5d0b1d0b5d0bbd18c",
-    "lemma": "стебель",
-    "weight": 70
-  },
-  {
-    "id": "ru-plant-20261104-d182d18bd0bad0b2d0b0",
-    "lemma": "тыква",
-    "weight": 70
-  },
-  {
-    "id": "ru-plant-20261104-d182d18ed0bbd18cd0bfd0b0d0bd",
-    "lemma": "тюльпан",
-    "weight": 70
-  },
-  {
-    "id": "ru-plant-20261104-d187d0b5d180d0b5d188d0bdd18f",
-    "lemma": "черешня",
-    "weight": 70
-  },
-  {
-    "id": "ru-plant-20261104-d187d0b5d181d0bdd0bed0ba",
-    "lemma": "чеснок",
-    "weight": 70
-  },
-  {
-    "id": "ru-plant-20261104-d188d0b0d0bcd0bfd0b8d0bdd18cd0bed0bd",
-    "lemma": "шампиньон",
-    "weight": 70
-  },
-  {
-    "id": "ru-plant-20261104-d188d0b8d188d0bad0b0",
-    "lemma": "шишка",
-    "weight": 70
-  },
-  {
-    "id": "ru-plant-20261104-d18fd0b1d0bbd0bed0bdd18f",
-    "lemma": "яблоня",
     "weight": 70
   }
 ]

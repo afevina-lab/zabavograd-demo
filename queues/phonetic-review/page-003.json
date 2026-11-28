@@ -1,5 +1,75 @@
 [
   {
+    "id": "ru-new-20261102-0035",
+    "lemma": "розетка",
+    "weight": 100
+  },
+  {
+    "id": "ru-new-20261102-0038",
+    "lemma": "кроссовки",
+    "weight": 100
+  },
+  {
+    "id": "ru-new-20261102-0041",
+    "lemma": "квадрат",
+    "weight": 100
+  },
+  {
+    "id": "ru-new-20261102-0044",
+    "lemma": "фломастер",
+    "weight": 100
+  },
+  {
+    "id": "ru-new-20261102-0050",
+    "lemma": "вертолёт",
+    "weight": 100
+  },
+  {
+    "id": "ru-new-20261102-0320",
+    "lemma": "кран",
+    "weight": 100
+  },
+  {
+    "id": "ru-new-20261102-0321",
+    "lemma": "мышь",
+    "weight": 100
+  },
+  {
+    "id": "ru-new-20261102-0322",
+    "lemma": "мышь",
+    "weight": 100
+  },
+  {
+    "id": "ru-new-20261108-53796f6d09",
+    "lemma": "штаны",
+    "weight": 100
+  },
+  {
+    "id": "ru-new-20261108-97b71638c2",
+    "lemma": "облако",
+    "weight": 100
+  },
+  {
+    "id": "ru-new-20261108-a88df7da50",
+    "lemma": "яйцо",
+    "weight": 100
+  },
+  {
+    "id": "ru-noun-20261109-0001",
+    "lemma": "платье",
+    "weight": 100
+  },
+  {
+    "id": "ru-noun-20261109-0003",
+    "lemma": "брюки",
+    "weight": 100
+  },
+  {
+    "id": "ru-noun-20261109-0005",
+    "lemma": "футболка",
+    "weight": 100
+  },
+  {
     "id": "ru-noun-20261109-0007",
     "lemma": "кофта",
     "weight": 100
@@ -25,6 +95,11 @@
     "weight": 100
   },
   {
+    "id": "ru-noun-20261109-0029",
+    "lemma": "носок",
+    "weight": 100
+  },
+  {
     "id": "ru-noun-20261109-0030",
     "lemma": "кукла",
     "weight": 100
@@ -37,6 +112,11 @@
   {
     "id": "ru-noun-20261109-0032",
     "lemma": "кубик",
+    "weight": 100
+  },
+  {
+    "id": "ru-noun-20261109-0055",
+    "lemma": "вода",
     "weight": 100
   },
   {
@@ -117,86 +197,6 @@
   {
     "id": "ru-noun-extra-20261109-004",
     "lemma": "макароны",
-    "weight": 100
-  },
-  {
-    "id": "ru-noun-extra-20261109-008",
-    "lemma": "хлеб",
-    "weight": 100
-  },
-  {
-    "id": "ru-noun-extra-20261109-016",
-    "lemma": "конфета",
-    "weight": 100
-  },
-  {
-    "id": "ru-noun-extra-20261109-025",
-    "lemma": "школа",
-    "weight": 100
-  },
-  {
-    "id": "ru-noun-extra-20261109-029",
-    "lemma": "снег",
-    "weight": 100
-  },
-  {
-    "id": "ru-noun-extra-20261109-030",
-    "lemma": "дождь",
-    "weight": 100
-  },
-  {
-    "id": "ru-noun-extra-20261109-040",
-    "lemma": "книга",
-    "weight": 100
-  },
-  {
-    "id": "ru-noun-extra-20261109-041",
-    "lemma": "пенал",
-    "weight": 100
-  },
-  {
-    "id": "ru-noun-extra-20261109-042",
-    "lemma": "ластик",
-    "weight": 100
-  },
-  {
-    "id": "ru-noun-extra-20261109-044",
-    "lemma": "пластилин",
-    "weight": 100
-  },
-  {
-    "id": "ru-noun-extra-20261109-047",
-    "lemma": "бумага",
-    "weight": 100
-  },
-  {
-    "id": "ru-noun-extra-20261109-048",
-    "lemma": "самолёт",
-    "weight": 100
-  },
-  {
-    "id": "ru-noun-extra-20261109-049",
-    "lemma": "машина",
-    "weight": 100
-  },
-  {
-    "id": "ru-plant-20261104-d0b0d0bfd0b5d0bbd18cd181d0b8d0bd",
-    "lemma": "апельсин",
-    "weight": 100
-  },
-  {
-    "id": "ru-plant-20261104-d0b1d0b0d0bdd0b0d0bd",
-    "lemma": "банан",
-    "weight": 100
-  },
-  {
-    "id": "ru-plant-20261104-d0b2d0b8d188d0bdd18f",
-    "lemma": "вишня",
-    "weight": 100
-  },
-  {
-    "id": "ru-plant-20261104-d0b3d180d0b8d0b1",
-    "lemma": "гриб",
     "weight": 100
   }
 ]
