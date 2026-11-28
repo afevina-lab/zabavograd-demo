@@ -67,13 +67,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 3,
+      "total": 8,
       "by_type": {
         "is_a": 1,
         "produces": 1,
-        "same_root": 1
+        "same_root": 1,
+        "possibly_has_property": 5
       },
-      "verified": 2,
+      "verified": 7,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -680,15 +681,18 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 5,
+      "total": 11,
       "by_type": {
         "animal_family": 1,
         "is_a": 1,
         "part_of": 1,
         "produces": 1,
-        "dwells_in": 1
+        "dwells_in": 1,
+        "possibly_does": 3,
+        "typically_does": 2,
+        "typical_voice": 1
       },
-      "verified": 3,
+      "verified": 9,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
