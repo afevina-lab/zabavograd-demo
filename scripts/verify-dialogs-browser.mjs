@@ -174,7 +174,7 @@ for(let i=0;i<10;i++){
  await evaluate("[...document.querySelectorAll('.transformation-actions button')].find(e=>/^Показать/.test(e.getAttribute('aria-label')||e.textContent)).click()");
  await evaluate("document.querySelector('button[aria-label=\"Пропустить анимацию\"]')?.click()");
  await until("document.body.textContent.includes('Следующее задание через 5 секунд')");
- await until("!document.body.textContent.includes('Следующее задание через 5 секунд')",8000);
+ await until("!!document.querySelector('.overlay.result')||!document.body.textContent.includes('Следующее задание через 5 секунд')",8000);
 }
 await until("document.querySelector('.overlay.result')?.textContent.includes('Игра завершена')");await sleep(250);await screenshot('transformations-completed');
 assert(await evaluate("!document.querySelector('.overlay.result button[aria-label=Продолжить]')"),'Completed transformation must not resume');
