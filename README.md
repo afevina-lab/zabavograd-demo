@@ -12,6 +12,8 @@
 
 Проверенный выпуск процесса разработки 29 ноября: [64f79df](https://github.com/afevina-lab/zabavograd-demo/commit/64f79dfdce907afacdde458022bc8aa1d1ebb52a), [успешный выпуск](https://github.com/afevina-lab/zabavograd-demo/actions/runs/46297250604). Один полный цикл — 3 мин 16 с вместо 23 мин 02 с (85.8% быстрее), одна сборка. Реализованные задачи и оставшееся наполнение описаны в [DECISIONS](outputs/DECISIONS.md) и [LEARNING_TASKS](outputs/LEARNING_TASKS.md).
 
+Фонетика пересчитана 30 ноября: [1824 размеченных записи, 281 пустая](docs/PHONETIC_REFRESH_20261130.md); неизвестные результаты не заменяются догадками.
+
 ## Как работать дальше
 
 Для точечной работы с библиотекой использовать `npm run library:tool -- find|inspect|select|gaps|inventory` и протоколы [локального инструментария](docs/LIBRARY_TOOLKIT.md) и [удалённых запросов](docs/LIBRARY_REMOTE.md). Правки — пакеты по ID с предварительной проверкой, а не редактирование производных JSON. Веса: 100 / 70 / 50 / 30 / 20 / 10; ноль исключает из базовой выдачи. Не объединять омонимы автоматически.

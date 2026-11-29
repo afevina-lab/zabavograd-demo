@@ -1,0 +1,1414 @@
+{
+  "date": "2026-11-30",
+  "source_sha256": "0525624846b69d800f8cb82f563b28999d8c446bd9d75a5c72562099d399fdf9",
+  "total_analyzed": 2105,
+  "available": 1824,
+  "unavailable_count": 281,
+  "entries": [
+    {
+      "id": "ru-r-011",
+      "lemma": "гамбургер",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-r-017",
+      "lemma": "дорога",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-r-022",
+      "lemma": "зефир",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-r-028",
+      "lemma": "кенгуру",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-r-033",
+      "lemma": "коробка",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-r-043",
+      "lemma": "кружка",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-r-057",
+      "lemma": "радио",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-r-extra-006",
+      "lemma": "ворона",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-r-extra-007",
+      "lemma": "сорока",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-r-extra-016",
+      "lemma": "ворота",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-r-add-d0b7d0b0d180d0bed181d0bbd0b8",
+      "lemma": "заросли",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-r-add-d18ed0bfd0b8d182d0b5d180",
+      "lemma": "юпитер",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-r-add-d0b2d0b5d0bdd0b5d180d0b0",
+      "lemma": "венера",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-r-add-d0bcd0b5d180d0bad183d180d0b8d0b9",
+      "lemma": "меркурий",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-r-add-d181d0b0d182d183d180d0bd",
+      "lemma": "сатурн",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-r-add-d0b4d180d0b0d0b6d0b5",
+      "lemma": "драже",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-r-add-d0bfd180d0bed0b2d0bed0b4",
+      "lemma": "провод",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-new-20261102-0011",
+      "lemma": "жара",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-new-20261102-0023",
+      "lemma": "крыло",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-new-20261102-0028",
+      "lemma": "крупа",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-new-20261102-0035",
+      "lemma": "розетка",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-new-20261102-0037",
+      "lemma": "перчатка",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-new-20261102-0038",
+      "lemma": "кроссовки",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-new-20261102-0058",
+      "lemma": "транспорт",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-new-20261102-0059",
+      "lemma": "парковка",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-new-20261102-0077",
+      "lemma": "правило",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-new-20261102-0082",
+      "lemma": "кормить",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-new-20261102-0097",
+      "lemma": "0",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "ru-new-20261102-0098",
+      "lemma": "1",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "ru-new-20261102-0099",
+      "lemma": "2",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "ru-new-20261102-0100",
+      "lemma": "3",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "ru-new-20261102-0101",
+      "lemma": "4",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "ru-new-20261102-0102",
+      "lemma": "5",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "ru-new-20261102-0103",
+      "lemma": "6",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "ru-new-20261102-0104",
+      "lemma": "7",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "ru-new-20261102-0105",
+      "lemma": "8",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "ru-new-20261102-0106",
+      "lemma": "9",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "ru-new-20261102-0132",
+      "lemma": "Армения",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-new-20261102-0133",
+      "lemma": "Австралия",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-new-20261102-0140",
+      "lemma": "Беларусь",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-new-20261102-0148",
+      "lemma": "Бразилия",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-new-20261102-0156",
+      "lemma": "Канада",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-new-20261102-0160",
+      "lemma": "Китай",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-new-20261102-0176",
+      "lemma": "Египет",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-new-20261102-0188",
+      "lemma": "Грузия",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-new-20261102-0209",
+      "lemma": "Япония",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-new-20261102-0211",
+      "lemma": "Казахстан",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-new-20261102-0234",
+      "lemma": "Мексика",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-new-20261102-0287",
+      "lemma": "Испания",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-new-20261102-0306",
+      "lemma": "Украина",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-new-20261102-0308",
+      "lemma": "Великобритания",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-new-20261102-0309",
+      "lemma": "Соединённые Штаты Америки",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "lex-v2-d0b1d0b5d0bbd0bad0b0",
+      "lemma": "белка",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "lex-v2-d0b1d0b5d0bbd18bd0b920d0bcd0b5d0b4d0b2d0b5d0b4d18c",
+      "lemma": "белый медведь",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "lex-v2-d0b1d0bed0b6d18cd18f20d0bad0bed180d0bed0b2d0bad0b0",
+      "lemma": "божья коровка",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "lex-v2-d0b2d0bdd183d187d0bad0b0",
+      "lemma": "внучка",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "lex-v2-d0b2d0bed180d0bed0b1d18cd0b8d0bdd18bd0b920d181d18bd187",
+      "lemma": "воробьиный сыч",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "lex-v2-d0b2d0bed180d0bed0bd",
+      "lemma": "ворон",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "lex-v2-d0b3d0bed0bbd183d0b1d0bad0b0",
+      "lemma": "голубка",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "lex-v2-d0b3d183d0b1d18b",
+      "lemma": "губы",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "lex-v2-d0b3d183d0bfd0bfd0b8",
+      "lemma": "гуппи",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "lex-v2-d0b4d0bed0b6d0b4d0b5d0b2d0bed0b920d187d0b5d180d0b2d18c",
+      "lemma": "дождевой червь",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "lex-v2-d0b6d183d0ba2dd0bdd0bed181d0bed180d0bed0b3",
+      "lemma": "жук-носорог",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "lex-v2-d0b6d183d0ba2dd0bed0bbd0b5d0bdd18c",
+      "lemma": "жук-олень",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "lex-v2-d0b7d0bcd0b5d18f",
+      "lemma": "змея",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "lex-v2-d0b7d0bed0bbd0bed182d0b0d18f20d180d18bd0b1d0bad0b0",
+      "lemma": "золотая рыбка",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "lex-v2-d0bad0b0d0b1d0b0d0bdd0b8d185d0b0",
+      "lemma": "кабаниха",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "lex-v2-d0bad0bed0bbd0b8d0b1d180d0b8",
+      "lemma": "колибри",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "lex-v2-d0bad0bed0bbd0bed180d0b0d0b4d181d0bad0b8d0b920d0b6d183d0ba",
+      "lemma": "колорадский жук",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "lex-v2-d0bad0bed181d0b0d182d0bad0b0",
+      "lemma": "косатка",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "lex-v2-d0bad183d0bad183d188d0bed0bdd0bed0ba",
+      "lemma": "кукушонок",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "lex-v2-d0bbd0b8d181d0b0",
+      "lemma": "лиса",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "lex-v2-d0bcd0b0d0b9d181d0bad0b8d0b920d0b6d183d0ba",
+      "lemma": "майский жук",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "lex-v2-d0bcd0b5d0b4d181d0b5d181d182d180d0b0",
+      "lemma": "медсестра",
+      "reason": "unsupported_school_analysis: Invalid phoneme tokens"
+    },
+    {
+      "id": "lex-v2-d0bcd0bed180d181d0bad0b0d18f20d0b7d0b2d0b5d0b7d0b4d0b0",
+      "lemma": "морская звезда",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "lex-v2-d0bcd0bed180d181d0bad0b0d18f20d181d0b2d0b8d0bdd0bad0b0",
+      "lemma": "морская свинка",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "lex-v2-d0bcd0bed180d181d0bad0b0d18f20d187d0b5d180d0b5d0bfd0b0d185d0b0",
+      "lemma": "морская черепаха",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "lex-v2-d0bcd0bed180d181d0bad0bed0b920d191d0b6",
+      "lemma": "морской ёж",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "lex-v2-d0bcd0bed180d181d0bad0bed0b920d0bad0bed0bdd191d0ba",
+      "lemma": "морской конёк",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "lex-v2-d0bcd0bed180d181d0bad0bed0b920d0bad0bed182d0b8d0ba",
+      "lemma": "морской котик",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "lex-v2-d0bed0bbd0b5d0bdd0b8d185d0b0",
+      "lemma": "олениха",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "lex-v2-d0bfd0b5d180d0b5d0bfd191d0bbd0bad0b0",
+      "lemma": "перепёлка",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "lex-v2-d0bfd0bed0bdd0b8",
+      "lemma": "пони",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "lex-v2-d0bfd18fd182d0bad0b0",
+      "lemma": "пятка",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "lex-v2-d180d18bd0b1d0b02dd0bad0bbd0bed183d0bd",
+      "lemma": "рыба-клоун",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "lex-v2-d180d18bd0b1d0b02dd0bcd0b5d187",
+      "lemma": "рыба-меч",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "lex-v2-d181d0b5d0b2d0b5d180d0bdd18bd0b920d0bed0bbd0b5d0bdd18c",
+      "lemma": "северный олень",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "lex-v2-d181d0bad0b0d0bbd18fd180d0b8d18f",
+      "lemma": "скалярия",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "lex-v2-d181d0bed0bbd0bed0b2d0b5d0b9",
+      "lemma": "соловей",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "lex-v2-d181d0bfd0b8d0bdd0b0",
+      "lemma": "спина",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "lex-v2-d181d182d180d0b8d0b6d0bed0bdd0bed0ba",
+      "lemma": "стрижонок",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "lex-v2-d181d183d180d0b8d0bad0b0d182",
+      "lemma": "сурикат",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "lex-v2-d182d180d0b5d181d0bad0b0",
+      "lemma": "треска",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "lex-v2-d182d180d0b8d182d0bed0bd",
+      "lemma": "тритон",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "lex-v2-d182d183d0bad0b0d0bd",
+      "lemma": "тукан",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "lex-v2-d183d182d0bad0b0",
+      "lemma": "утка",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "lex-v2-d184d0bbd0b0d0bcd0b8d0bdd0b3d0be",
+      "lemma": "фламинго",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "lex-v2-d187d0b0d0b9d0bad0b0",
+      "lemma": "чайка",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "lex-v2-d188d0b8d0bcd0bfd0b0d0bdd0b7d0b5",
+      "lemma": "шимпанзе",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-plant-20261104-d0b1d0b0d0bed0b1d0b0d0b1",
+      "lemma": "баобаб",
+      "reason": "candidate_needs_review"
+    },
+    {
+      "id": "ru-plant-20261104-d0bfd0bed0b4d181d0bdd0b5d0b6d0bdd0b8d0ba",
+      "lemma": "подснежник",
+      "reason": "unsupported_school_analysis: Invalid phoneme tokens"
+    },
+    {
+      "id": "ru-plant-20261104-d0b3d0b2d0bed0b7d0b4d0b8d0bad0b0",
+      "lemma": "гвоздика",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-plant-20261104-d0bdd0b0d180d186d0b8d181d181",
+      "lemma": "нарцисс",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-plant-20261104-d0b8d180d0b8d181",
+      "lemma": "ирис",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-plant-20261104-d0b0d0bbd0bed18d",
+      "lemma": "алоэ",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-plant-20261104-d0bcd0bed0bdd181d182d0b5d180d0b0",
+      "lemma": "монстера",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-plant-20261104-d0bad0b0d0bbd0b0d0bdd185d0bed18d",
+      "lemma": "каланхоэ",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-plant-20261104-d185d0bbd0bed180d0bed184d0b8d182d183d0bc",
+      "lemma": "хлорофитум",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-plant-20261104-d181d0b0d0bdd181d0b5d0b2d0b8d0b5d180d0b8d18f",
+      "lemma": "сансевиерия",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-plant-20261104-d182d0bed0bbd181d182d18fd0bdd0bad0b0",
+      "lemma": "толстянка",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-plant-20261104-d181d0bfd0b0d182d0b8d184d0b8d0bbd0bbd183d0bc",
+      "lemma": "спатифиллум",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-plant-20261104-d186d0b2d0b5d182d0bdd0b0d18f20d0bad0b0d0bfd183d181d182d0b0",
+      "lemma": "цветная капуста",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "ru-plant-20261104-d0b1d180d0bed0bad0bad0bed0bbd0b8",
+      "lemma": "брокколи",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-plant-20261104-d0bfd0b5d0bad0b8d0bdd181d0bad0b0d18f20d0bad0b0d0bfd183d181d182d0b0",
+      "lemma": "пекинская капуста",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "ru-plant-20261104-d0bad0b8d0b2d0b8",
+      "lemma": "киви",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-plant-20261104-d0bcd0b0d0bdd0b3d0be",
+      "lemma": "манго",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-plant-20261104-d0b0d0b2d0bed0bad0b0d0b4d0be",
+      "lemma": "авокадо",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-plant-20261104-d0bbd0b8d187d0b8",
+      "lemma": "личи",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-plant-20261104-d0b1d0b5d0bbd18bd0b920d0b3d180d0b8d0b1",
+      "lemma": "белый гриб",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "ru-plant-20261104-d0b1d0bbd0b5d0b4d0bdd0b0d18f20d0bfd0bed0b3d0b0d0bdd0bad0b0",
+      "lemma": "бледная поганка",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "ru-plant-20261104-d0b2d0b5d188d0b5d0bdd0bad0b0",
+      "lemma": "вешенка",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-plant-20261104-d185d0b2d0bed18f",
+      "lemma": "хвоя",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-images-20261105-133_kruassan",
+      "lemma": "круассан",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-home-20261105-bcf016f0",
+      "lemma": "блендер",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-r-011-sense",
+      "lemma": "бургер",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-sem-20261105-5786fd54",
+      "lemma": "взбивать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-home-20261105-5eb96006",
+      "lemma": "вилка",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-sem-20261105-c02aa5dd",
+      "lemma": "выключать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-sem-20261105-2fc0c409",
+      "lemma": "вытирать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-home-20261105-5a7d5589",
+      "lemma": "гаечный ключ",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "ru-home-20261105-d5ab07eb",
+      "lemma": "гель для душа",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "ru-home-20261105-a0e6fb39",
+      "lemma": "гладильная доска",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "ru-home-20261105-4766e3b0",
+      "lemma": "дверная ручка",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "ru-home-20261105-42e89bf4",
+      "lemma": "дверной звонок",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "ru-sem-20261105-cc0abd",
+      "lemma": "доставать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-home-20261105-4addc343",
+      "lemma": "жалюзи",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-sem-20261105-d27a67ec",
+      "lemma": "забивать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-sem-20261105-6b120a83",
+      "lemma": "закручивать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-home-20261105-dfa4b2aa",
+      "lemma": "замок",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-sem-20261105-b08d82f1",
+      "lemma": "запекать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-home-20261105-b00c041",
+      "lemma": "зарядное устройство",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "ru-home-20261105-4a814f4",
+      "lemma": "зубная паста",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "ru-home-20261105-92d7e826",
+      "lemma": "зубная щётка",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "ru-home-20261105-c69c01e1",
+      "lemma": "игровая приставка",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "ru-home-20261105-9ab6ec11",
+      "lemma": "изолента",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-home-20261105-5b1f8d61",
+      "lemma": "казан",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-home-20261105-81603ef3",
+      "lemma": "колонка",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-home-20261105-9e01d521",
+      "lemma": "креманка",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-home-20261105-59295c6c",
+      "lemma": "кухонные весы",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "ru-home-20261105-5423908",
+      "lemma": "ложка",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-home-20261105-c980618f",
+      "lemma": "микроволновая печь",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "ru-home-20261105-3ed60a01",
+      "lemma": "мультиварка",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-sem-20261105-7d0cd70c",
+      "lemma": "наливать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-home-20261105-314a1d69",
+      "lemma": "ноутбук",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-home-20261105-b663f83",
+      "lemma": "овощечистка",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-home-20261105-298c610",
+      "lemma": "органайзер",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-home-20261105-7df5f2c8",
+      "lemma": "отбеливатель",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-sem-20261105-5c588971",
+      "lemma": "открывать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-sem-20261105-9514e2",
+      "lemma": "перемешивать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-home-20261105-8330865d",
+      "lemma": "полка",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-home-20261105-27b31a5e",
+      "lemma": "половник",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-home-20261105-b6233cd5",
+      "lemma": "посудомоечная машина",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "ru-home-20261105-a9b0740",
+      "lemma": "принтер",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-sem-20261105-516202fc",
+      "lemma": "пылесосить",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-sem-20261105-df113396",
+      "lemma": "развешивать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-home-20261105-691e73d6",
+      "lemma": "разделочная доска",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "ru-sem-20261105-6e1604f",
+      "lemma": "разогревать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-sem-20261105-e1c91700",
+      "lemma": "раскатывать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-home-20261105-ce7981",
+      "lemma": "системный блок",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "ru-sem-20261105-b0dfa4bb",
+      "lemma": "складывать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-home-20261105-48a3ab48",
+      "lemma": "совок",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-home-20261105-3bc32fc",
+      "lemma": "средство для мытья посуды",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "ru-home-20261105-accfb2b4",
+      "lemma": "стена",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-home-20261105-5e049672",
+      "lemma": "стиральная машина",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "ru-home-20261105-f5cb09d3",
+      "lemma": "стиральный порошок",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "ru-sem-20261105-aca36a39",
+      "lemma": "стирать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-home-20261105-d44bce60",
+      "lemma": "сушилка для белья",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "ru-sem-20261105-b7724eeb",
+      "lemma": "упаковывать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-home-20261105-7406ced9",
+      "lemma": "флешка",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-home-20261105-931350d1",
+      "lemma": "фоторамка",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-home-20261105-345c3e46",
+      "lemma": "хлебопечка",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-home-20261105-5b28f6e6",
+      "lemma": "чайная ложка",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "ru-home-20261105-624f6b16",
+      "lemma": "швейная машина",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "ru-home-20261105-72329e61",
+      "lemma": "шуруповёрт",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0003",
+      "lemma": "благодарить",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0010",
+      "lemma": "вкручивать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0013",
+      "lemma": "встречать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0017",
+      "lemma": "выращивать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0023",
+      "lemma": "глотать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0048",
+      "lemma": "завязывать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0049",
+      "lemma": "заканчивать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0052",
+      "lemma": "запоминать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0053",
+      "lemma": "застёгивать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0055",
+      "lemma": "зашивать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0056",
+      "lemma": "защищать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0062",
+      "lemma": "измерять",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0070",
+      "lemma": "кипятить",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0089",
+      "lemma": "мастерить",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0098",
+      "lemma": "надевать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0099",
+      "lemma": "нажимать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0115",
+      "lemma": "опускать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0119",
+      "lemma": "отжимать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0120",
+      "lemma": "откручивать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0121",
+      "lemma": "откусывать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0125",
+      "lemma": "переворачивать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0128",
+      "lemma": "писать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0141",
+      "lemma": "поливать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0142",
+      "lemma": "полоскать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0148",
+      "lemma": "прибивать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0149",
+      "lemma": "приглашать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0150",
+      "lemma": "приклеивать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0155",
+      "lemma": "пришивать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0156",
+      "lemma": "пробовать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0157",
+      "lemma": "проверять",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0158",
+      "lemma": "провожать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0162",
+      "lemma": "протирать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0172",
+      "lemma": "развязывать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0175",
+      "lemma": "разливать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0177",
+      "lemma": "раскладывать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0178",
+      "lemma": "раскрашивать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0181",
+      "lemma": "расстёгивать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0185",
+      "lemma": "ремонтировать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0206",
+      "lemma": "сочинять",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0207",
+      "lemma": "спасать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0212",
+      "lemma": "сравнивать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0217",
+      "lemma": "танцевать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0221",
+      "lemma": "толкать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0224",
+      "lemma": "трогать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0229",
+      "lemma": "угощать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-action-20261109-0231",
+      "lemma": "узнавать",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-noun-20261109-0004",
+      "lemma": "джинсы",
+      "reason": "complex_or_unknown_phoneme_symbols"
+    },
+    {
+      "id": "ru-noun-20261109-0019",
+      "lemma": "тапочка",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-noun-20261109-0029",
+      "lemma": "носок",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-noun-20261109-0048",
+      "lemma": "пианино",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-noun-20261109-0052",
+      "lemma": "бубен",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-noun-20261109-0055",
+      "lemma": "вода",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-noun-20261109-0065",
+      "lemma": "пюре",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-noun-20261109-0092",
+      "lemma": "поле",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-noun-extra-20261109-018",
+      "lemma": "лото",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-noun-extra-20261109-019",
+      "lemma": "домино",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-noun-extra-20261109-026",
+      "lemma": "детский сад",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "ru-attr-20261109-004",
+      "lemma": "голубой",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-attr-20261109-107",
+      "lemma": "правильный",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-attr-20261109-120",
+      "lemma": "смело",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-attr-20261109-168",
+      "lemma": "уже",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-new-20261108-42569368f9",
+      "lemma": "водолазка",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "ru-new-20261108-370345bb3c",
+      "lemma": "носок",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "image-pack-20261114-08f02b56866a",
+      "lemma": "сладкая вата",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "image-pack-20261114-b0e3e8a40c2c",
+      "lemma": "пиджак",
+      "reason": "complex_or_unknown_phoneme_symbols"
+    },
+    {
+      "id": "image-pack-20261114-8d30681c5417",
+      "lemma": "след медведя",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "image-pack-20261114-48e041871e4e",
+      "lemma": "желе",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "image-pack-20261114-128a960b0fb1",
+      "lemma": "бочка",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "image-pack-20261120-de5275ef5c64",
+      "lemma": "дорожный знак",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "image-pack-20261120-144dd4e65cc5",
+      "lemma": "духи",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "image-pack-20261123-58f5ba4e43f3",
+      "lemma": "книжный шкаф",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "image-pack-20261123-c5fa0717ea6d",
+      "lemma": "письменный стол",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "ru-noun-import-20261115-snegovik",
+      "lemma": "снеговик",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "modular-noun-d8ae1283edd65027f404d1be",
+      "lemma": "ведьмочка",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "modular-noun-d94e5d30943ddc81fc29dcd2",
+      "lemma": "джип",
+      "reason": "complex_or_unknown_phoneme_symbols"
+    },
+    {
+      "id": "modular-noun-e8bdb5d5683af2a4b1e6e45a",
+      "lemma": "пингвинёнок",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "modular-noun-d7583047bdb49ed8c6c0226a",
+      "lemma": "пожарный шланг",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "modular-noun-0a35bff80ff4ba057e7fbc9e",
+      "lemma": "суши",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "modular-noun-60ed6213cb54e920f17aaf7b",
+      "lemma": "ручка чашки",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "modular-noun-821313ba6ce4f4addf4460a0",
+      "lemma": "носик чайника",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "modular-noun-167ab8d3a355d669a509b81f",
+      "lemma": "петля",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "modular-noun-16453926b0a24669c5bc84b9",
+      "lemma": "замочная скважина",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "modular-noun-0d34257050e046e79bf5954c",
+      "lemma": "день рождения",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "modular-noun-3a60f197e41634cccf9776ec",
+      "lemma": "Новый год",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "modular-noun-aa2c4f3d944d0fe7b97d65b3",
+      "lemma": "праздничный колпак",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "modular-noun-0933c980d18a1e578ec4cf10",
+      "lemma": "воздушный шар",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "modular-noun-58fb7a5d96253d82f5444fd9",
+      "lemma": "конфетти",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "modular-noun-12b8ac91ffa3728225326545",
+      "lemma": "новогодняя ёлка",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "modular-noun-8a18dc72abd8141b06230674",
+      "lemma": "ёлочная игрушка",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "modular-noun-35a4a967463d32d5a5a78d34",
+      "lemma": "Дед Мороз",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "modular-noun-a0978dbda5cf699e1dcdf8e1",
+      "lemma": "растительное масло",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "modular-noun-ab646207248436f800da9248",
+      "lemma": "сливочное масло",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "modular-noun-228a01b156d507f13e7d632d",
+      "lemma": "манка",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "modular-noun-f8f3d2c774368db36bb49912",
+      "lemma": "грецкий орех",
+      "reason": "multiword_or_nonlexical"
+    },
+    {
+      "id": "modular-noun-52f587b04d8dd80d4cb97048",
+      "lemma": "лекарство",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "modular-noun-9f93793ced4e91e368f5703e",
+      "lemma": "деньги",
+      "reason": "unknown_or_ambiguous_stress"
+    },
+    {
+      "id": "modular-noun-6466b4caa2fc7c3ded67d278",
+      "lemma": "весы",
+      "reason": "unknown_or_ambiguous_stress"
+    }
+  ]
+}
