@@ -6,7 +6,8 @@ export function quantityLayout(count:number,seed=0){
  return Array.from({length:n},(_,i)=>{
   const row=Math.floor(i/cols),length=Math.min(cols,n-row*cols),col=i%cols;
   const width=(1-gap*(length-1))/length,height=(1-gap*(rows-1))/rows;
-  const inset=((i+seed)%3)*.002;
-  return {x:col*(width+gap)+inset,y:row*(height+gap)+inset,width:width-inset*2,height:height-inset*2};
+  const jitter=(salt:number)=>((i*7+seed*11+salt*13)%5)/4*.08;
+  const left=col===0?0:width*jitter(1),right=col===length-1?0:width*jitter(2),top=row===0?0:height*jitter(3),bottom=row===rows-1?0:height*jitter(4);
+  return {x:col*(width+gap)+left,y:row*(height+gap)+top,width:width-left-right,height:height-top-bottom};
  });
 }
