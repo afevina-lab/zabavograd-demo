@@ -53,5 +53,9 @@
 {"id":"image-pack-20261114-504adad504c0","fields":{"morphology":{"status":"pending","data":{}}}},
 {"id":"image-pack-20261114-48e041871e4e","fields":{"morphology":{"status":"pending","data":{}}}},
 {"id":"image-pack-20261120-2c97720d10aa","fields":{"morphology":{"status":"pending","data":{}}}},
-{"id":"ru-editorial-gap-20261123-f544370d096c311e","fields":{"morphology":{"status":"machine_checked_forms_subset","data":{"review_status":"suggested","approved_form_subset":{"revision":"safe-local-morphology-20261123-v1","status":"machine_checked","usable_for_generation":true,"source":"pymorphy3_2.0.6_exact_lemma","review_method":"exact_pymorphy3_paradigm_matching","human_reviewed":false,"automatic_counting_allowed":false,"forms":{"nomn_sing":"ножка","gent_sing":"ножки","datv_sing":"ножке","accs_sing":"ножку","ablt_sing":"ножкой","loct_sing":"ножке","nomn_plur":"ножки","gent_plur":"ножек","datv_plur":"ножкам","accs_plur":"ножки","ablt_plur":"ножками","loct_plur":"ножках"}}}}}}
+{"id":"ru-editorial-gap-20261123-f544370d096c311e","fields":{"morphology":{"status":"machine_checked_forms_subset","data":{"review_status":"suggested","approved_form_subset":{"revision":"safe-local-morphology-20261123-v1","status":"machine_checked","usable_for_generation":true,"source":"pymorphy3_2.0.6_exact_lemma","review_method":"exact_pymorphy3_paradigm_matching","human_reviewed":false,"automatic_counting_allowed":false,"forms":{"nomn_sing":"ножка","gent_sing":"ножки","datv_sing":"ножке","accs_sing":"ножку","ablt_sing":"ножкой","loct_sing":"ножке","nomn_plur":"ножки","gent_plur":"ножек","datv_plur":"ножкам","accs_plur":"ножки","ablt_plur":"ножками","loct_plur":"ножках"}}}}}},
+{"id":"modular-noun-6bcc1c41c609dde8ed0067f7","fields":{"morphology":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"modular-noun-51cdccb8236d89f32d3da689","fields":{"morphology":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"modular-noun-a15c8163feaedc9930b67f19","fields":{"morphology":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"modular-noun-5b67906812f9ce35661e1b0d","fields":{"morphology":{"status":"pending_automatic_analysis","data":{}}}}
 ]

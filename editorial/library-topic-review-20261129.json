@@ -1,0 +1,7518 @@
+{
+  "version": 1,
+  "source_sha256": "3e4d603f3b2dbd1dea94c08cd0681b231b269edd7dd371429f7b2ea88bcd6290",
+  "add_categories": [
+    {
+      "path": "Природа и окружающий мир/Огонь и тепло",
+      "parent_paths": [
+        "Природа и окружающий мир"
+      ]
+    },
+    {
+      "path": "Растительный мир и грибы/Сад и огород",
+      "parent_paths": [
+        "Растительный мир и грибы"
+      ]
+    },
+    {
+      "path": "Растительный мир и грибы/Сад и огород/Предметы и сооружения",
+      "parent_paths": [
+        "Растительный мир и грибы/Сад и огород"
+      ]
+    },
+    {
+      "path": "Общество и окружающая среда/Транспорт и специальная техника/Части транспорта",
+      "parent_paths": [
+        "Общество и окружающая среда/Транспорт и специальная техника"
+      ]
+    },
+    {
+      "path": "Растительный мир и грибы/Травянистые растения",
+      "parent_paths": [
+        "Растительный мир и грибы"
+      ]
+    },
+    {
+      "path": "Игры, творчество и увлечения/Материалы для творчества",
+      "parent_paths": [
+        "Игры, творчество и увлечения"
+      ]
+    },
+    {
+      "path": "Животный мир/Жилища животных",
+      "parent_paths": [
+        "Животный мир"
+      ]
+    },
+    {
+      "path": "Расширенный словарь",
+      "parent_paths": []
+    },
+    {
+      "path": "Расширенный словарь/Старинные бытовые предметы",
+      "parent_paths": [
+        "Расширенный словарь"
+      ]
+    },
+    {
+      "path": "Общество и окружающая среда/Транспорт и специальная техника/Перевозка грузов",
+      "parent_paths": [
+        "Общество и окружающая среда/Транспорт и специальная техника"
+      ]
+    },
+    {
+      "path": "Расширенный словарь/Камни и украшения",
+      "parent_paths": [
+        "Расширенный словарь"
+      ]
+    },
+    {
+      "path": "Расширенный словарь/Специальные предметы и занятия",
+      "parent_paths": [
+        "Расширенный словарь"
+      ]
+    },
+    {
+      "path": "Растительный мир и грибы/Кустарники и заросли",
+      "parent_paths": [
+        "Растительный мир и грибы"
+      ]
+    },
+    {
+      "path": "Человек/Уход за собой",
+      "parent_paths": [
+        "Человек"
+      ]
+    },
+    {
+      "path": "Человек/Уход за собой/Косметика",
+      "parent_paths": [
+        "Человек/Уход за собой"
+      ]
+    },
+    {
+      "path": "Расширенный словарь/Материалы и детали",
+      "parent_paths": [
+        "Расширенный словарь"
+      ]
+    },
+    {
+      "path": "Игры, творчество и увлечения/Музыка и выступления",
+      "parent_paths": [
+        "Игры, творчество и увлечения"
+      ]
+    },
+    {
+      "path": "Общество и окружающая среда/Безопасность",
+      "parent_paths": [
+        "Общество и окружающая среда"
+      ]
+    },
+    {
+      "path": "Игры, творчество и увлечения/Спортивные занятия",
+      "parent_paths": [
+        "Игры, творчество и увлечения"
+      ]
+    },
+    {
+      "path": "Общество и окружающая среда/Транспорт и специальная техника/Транспортные сооружения",
+      "parent_paths": [
+        "Общество и окружающая среда/Транспорт и специальная техника"
+      ]
+    },
+    {
+      "path": "Животный мир/Уход за питомцами",
+      "parent_paths": [
+        "Животный мир"
+      ]
+    },
+    {
+      "path": "Человек/Здоровье",
+      "parent_paths": [
+        "Человек"
+      ]
+    },
+    {
+      "path": "Человек/Здоровье/Лекарства и медицинские принадлежности",
+      "parent_paths": [
+        "Человек/Здоровье"
+      ]
+    },
+    {
+      "path": "Человек/Общение и отношения",
+      "parent_paths": [
+        "Человек"
+      ]
+    },
+    {
+      "path": "Игры, творчество и увлечения/Музыкальные инструменты/Вспомогательные",
+      "parent_paths": [
+        "Игры, творчество и увлечения/Музыкальные инструменты"
+      ]
+    },
+    {
+      "path": "Игры, творчество и увлечения/Музыкальные инструменты/Вспомогательные/Части инструментов",
+      "parent_paths": [
+        "Игры, творчество и увлечения/Музыкальные инструменты/Вспомогательные"
+      ]
+    },
+    {
+      "path": "Общество и окружающая среда/Строительство",
+      "parent_paths": [
+        "Общество и окружающая среда"
+      ]
+    },
+    {
+      "path": "Еда и напитки/Приёмы пищи",
+      "parent_paths": [
+        "Еда и напитки"
+      ]
+    },
+    {
+      "path": "Математические представления/Числа и счёт/Понятия",
+      "parent_paths": [
+        "Математические представления/Числа и счёт"
+      ]
+    },
+    {
+      "path": "Расширенный словарь/Культура и религия",
+      "parent_paths": [
+        "Расширенный словарь"
+      ]
+    },
+    {
+      "path": "Животный мир/Вымершие животные",
+      "parent_paths": [
+        "Животный мир"
+      ]
+    },
+    {
+      "path": "Животный мир/Вспомогательные/Следы животных",
+      "parent_paths": [
+        "Животный мир/Вспомогательные"
+      ]
+    },
+    {
+      "path": "Дом и быт/Части предметов",
+      "parent_paths": [
+        "Дом и быт"
+      ]
+    },
+    {
+      "path": "Дом и быт/Части предметов/Части дверей и окон",
+      "parent_paths": [
+        "Дом и быт/Части предметов"
+      ]
+    },
+    {
+      "path": "Дом и быт/Части предметов/Части посуды",
+      "parent_paths": [
+        "Дом и быт/Части предметов"
+      ]
+    },
+    {
+      "path": "Дом и быт/Части предметов/Части мебели",
+      "parent_paths": [
+        "Дом и быт/Части предметов"
+      ]
+    },
+    {
+      "path": "Общество и окружающая среда/Учёба и образование/Учебные учреждения",
+      "parent_paths": [
+        "Общество и окружающая среда/Учёба и образование"
+      ]
+    },
+    {
+      "path": "Природа и окружающий мир/Космос/Космические объекты",
+      "parent_paths": [
+        "Природа и окружающий мир/Космос"
+      ]
+    },
+    {
+      "path": "Человек/Люди/Дети и взрослые",
+      "parent_paths": [
+        "Человек/Люди"
+      ]
+    },
+    {
+      "path": "Человек/Люди/Общение и социальные роли",
+      "parent_paths": [
+        "Человек/Люди"
+      ]
+    },
+    {
+      "path": "Человек/Части тела/Тело и конечности",
+      "parent_paths": [
+        "Человек/Части тела"
+      ]
+    },
+    {
+      "path": "Расширенный словарь/Строение тела",
+      "parent_paths": [
+        "Расширенный словарь"
+      ]
+    },
+    {
+      "path": "Расширенный словарь/Посуда и интерьер",
+      "parent_paths": [
+        "Расширенный словарь"
+      ]
+    },
+    {
+      "path": "Расширенный словарь/Растения",
+      "parent_paths": [
+        "Расширенный словарь"
+      ]
+    },
+    {
+      "path": "Расширенный словарь/Продукты и растения",
+      "parent_paths": [
+        "Расширенный словарь"
+      ]
+    },
+    {
+      "path": "Расширенный словарь/Животные",
+      "parent_paths": [
+        "Расширенный словарь"
+      ]
+    },
+    {
+      "path": "Расширенный словарь/Профессии и занятия",
+      "parent_paths": [
+        "Расширенный словарь"
+      ]
+    },
+    {
+      "path": "Растительный мир и грибы/Сад и огород/Выращивание растений",
+      "parent_paths": [
+        "Растительный мир и грибы/Сад и огород"
+      ]
+    },
+    {
+      "path": "Общество и окружающая среда/Учёба и образование/Люди",
+      "parent_paths": [
+        "Общество и окружающая среда/Учёба и образование"
+      ]
+    },
+    {
+      "path": "Общество и окружающая среда/Учёба и образование/Школьная жизнь",
+      "parent_paths": [
+        "Общество и окружающая среда/Учёба и образование"
+      ]
+    },
+    {
+      "path": "Еда и напитки/Мясные продукты",
+      "parent_paths": [
+        "Еда и напитки"
+      ]
+    },
+    {
+      "path": "Еда и напитки/Крупы",
+      "parent_paths": [
+        "Еда и напитки"
+      ]
+    },
+    {
+      "path": "Еда и напитки/Орехи",
+      "parent_paths": [
+        "Еда и напитки"
+      ]
+    },
+    {
+      "path": "Время и календарь/Времена года",
+      "parent_paths": [
+        "Время и календарь"
+      ]
+    },
+    {
+      "path": "Дом и быт/Уборка и стирка/Бельё",
+      "parent_paths": [
+        "Дом и быт/Уборка и стирка"
+      ]
+    },
+    {
+      "path": "Расширенный словарь/Техника",
+      "parent_paths": [
+        "Расширенный словарь"
+      ]
+    }
+  ],
+  "category_changes": [
+    {
+      "id": "ru-r-007",
+      "lemma": "веер",
+      "before": [],
+      "categories": [
+        {
+          "path": "Человек/Одежда, обувь и аксессуары/Аксессуары",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-013",
+      "lemma": "гора",
+      "before": [],
+      "categories": [
+        {
+          "path": "Природа и окружающий мир/Природные объекты",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-014",
+      "lemma": "горка",
+      "before": [],
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Город и село/Улицы и общественные пространства",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-017",
+      "lemma": "дорога",
+      "before": [],
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Транспорт и специальная техника/Дорожные понятия",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-018",
+      "lemma": "единорог",
+      "before": [],
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-020",
+      "lemma": "забор",
+      "before": [],
+      "categories": [
+        {
+          "path": "Дом и быт/Жилище/Части дома",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-026",
+      "lemma": "карман",
+      "before": [],
+      "categories": [
+        {
+          "path": "Человек/Одежда, обувь и аксессуары/Части одежды",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-035",
+      "lemma": "королева",
+      "before": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        },
+        {
+          "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-036",
+      "lemma": "корона",
+      "before": [],
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-037",
+      "lemma": "костёр",
+      "before": [],
+      "categories": [
+        {
+          "path": "Природа и окружающий мир/Огонь и тепло",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-050",
+      "lemma": "огород",
+      "before": [],
+      "categories": [
+        {
+          "path": "Растительный мир и грибы/Сад и огород/Предметы и сооружения",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-051",
+      "lemma": "озеро",
+      "before": [],
+      "categories": [
+        {
+          "path": "Природа и окружающий мир/Природные объекты",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-054",
+      "lemma": "подарок",
+      "before": [],
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Праздники и события/Праздничные атрибуты",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-058",
+      "lemma": "радуга",
+      "before": [],
+      "categories": [
+        {
+          "path": "Природа и окружающий мир/Погодные явления",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-060",
+      "lemma": "ракета",
+      "before": [
+        {
+          "path": "Природа и окружающий мир/Космос",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Природа и окружающий мир/Космос",
+          "default_selection": false
+        },
+        {
+          "path": "Природа и окружающий мир/Космос/Космические объекты",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-062",
+      "lemma": "ракушка",
+      "before": [],
+      "categories": [
+        {
+          "path": "Природа и окружающий мир/Природные объекты",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-065",
+      "lemma": "робот",
+      "before": [],
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Игрушки",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-068",
+      "lemma": "рука",
+      "before": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Части тела/Тело и конечности",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-069",
+      "lemma": "руль",
+      "before": [],
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Транспорт и специальная техника/Части транспорта",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-074",
+      "lemma": "самовар",
+      "before": [
+        {
+          "path": "Дом и быт/Посуда и кухонные принадлежности/Чайная посуда",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Дом и быт/Посуда и кухонные принадлежности/Чайная посуда",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Старинные бытовые предметы",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-075",
+      "lemma": "светофор",
+      "before": [],
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Транспорт и специальная техника/Дорожные понятия",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-084",
+      "lemma": "трава",
+      "before": [],
+      "categories": [
+        {
+          "path": "Растительный мир и грибы/Травянистые растения",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-087",
+      "lemma": "трон",
+      "before": [
+        {
+          "path": "Дом и быт/Мебель",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Дом и быт/Мебель",
+          "default_selection": false
+        },
+        {
+          "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-088",
+      "lemma": "тропинка",
+      "before": [],
+      "categories": [
+        {
+          "path": "Природа и окружающий мир/Природные объекты",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-089",
+      "lemma": "трость",
+      "before": [],
+      "categories": [
+        {
+          "path": "Человек/Одежда, обувь и аксессуары/Аксессуары",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-091",
+      "lemma": "узор",
+      "before": [],
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Материалы для творчества",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-092",
+      "lemma": "червяк",
+      "before": [],
+      "categories": [
+        {
+          "path": "Животный мир/Другие беспозвоночные",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-096",
+      "lemma": "шнурок",
+      "before": [],
+      "categories": [
+        {
+          "path": "Человек/Одежда, обувь и аксессуары/Части одежды",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-extra-004",
+      "lemma": "рама",
+      "before": [],
+      "categories": [
+        {
+          "path": "Дом и быт/Интерьер и украшения",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-extra-005",
+      "lemma": "нора",
+      "before": [],
+      "categories": [
+        {
+          "path": "Животный мир/Жилища животных",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-extra-009",
+      "lemma": "корыто",
+      "before": [],
+      "categories": [
+        {
+          "path": "Расширенный словарь/Старинные бытовые предметы",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-extra-010",
+      "lemma": "парус",
+      "before": [],
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Транспорт и специальная техника/Части транспорта",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-extra-013",
+      "lemma": "двор",
+      "before": [],
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Город и село/Улицы и общественные пространства",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-extra-016",
+      "lemma": "ворота",
+      "before": [],
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Город и село/Улицы и общественные пространства",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-extra-017",
+      "lemma": "груз",
+      "before": [],
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Транспорт и специальная техника/Перевозка грузов",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-extra-019",
+      "lemma": "трос",
+      "before": [],
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Транспорт и специальная техника/Перевозка грузов",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-extra-020",
+      "lemma": "пруд",
+      "before": [],
+      "categories": [
+        {
+          "path": "Природа и окружающий мир/Природные объекты",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-extra-023",
+      "lemma": "ров",
+      "before": [],
+      "categories": [
+        {
+          "path": "Природа и окружающий мир/Природные объекты",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-extra-024",
+      "lemma": "рукав",
+      "before": [],
+      "categories": [
+        {
+          "path": "Человек/Одежда, обувь и аксессуары/Части одежды",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-extra-028",
+      "lemma": "ручей",
+      "before": [],
+      "categories": [
+        {
+          "path": "Природа и окружающий мир/Природные объекты",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-extra-029",
+      "lemma": "рубин",
+      "before": [],
+      "categories": [
+        {
+          "path": "Расширенный словарь/Камни и украшения",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-extra-030",
+      "lemma": "горшок",
+      "before": [],
+      "categories": [
+        {
+          "path": "Растительный мир и грибы/Сад и огород/Предметы и сооружения",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-extra-031",
+      "lemma": "дракон",
+      "before": [],
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-extra-032",
+      "lemma": "карусель",
+      "before": [],
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Город и село/Улицы и общественные пространства",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-extra-033",
+      "lemma": "перо",
+      "before": [],
+      "categories": [
+        {
+          "path": "Животный мир/Вспомогательные/Покровы животных",
+          "default_selection": false
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d0bfd0b0d180",
+      "lemma": "пар",
+      "before": [],
+      "categories": [
+        {
+          "path": "Природа и окружающий мир/Погодные явления",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d180d0b0d186d0b8d18f",
+      "lemma": "рация",
+      "before": [],
+      "categories": [
+        {
+          "path": "Дом и быт/Бытовая техника и электроника/Электроника",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d180d0bed0b3d0b0d182d0bad0b0",
+      "lemma": "рогатка",
+      "before": [],
+      "categories": [
+        {
+          "path": "Расширенный словарь/Специальные предметы и занятия",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d180d0bed189d0b0",
+      "lemma": "роща",
+      "before": [],
+      "categories": [
+        {
+          "path": "Природа и окружающий мир/Природные объекты",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d180d183d0bcd18fd0bdd0b0",
+      "lemma": "румяна",
+      "before": [],
+      "categories": [
+        {
+          "path": "Человек/Уход за собой/Косметика",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d180d183d0b6d18cd191",
+      "lemma": "ружьё",
+      "before": [],
+      "categories": [
+        {
+          "path": "Расширенный словарь/Специальные предметы и занятия",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d180d183d0bbd0bed0bd",
+      "lemma": "рулон",
+      "before": [],
+      "categories": [
+        {
+          "path": "Расширенный словарь/Материалы и детали",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d180d183d181d0b0d0bbd0bad0b0",
+      "lemma": "русалка",
+      "before": [],
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d180d18bd0bdd0bed0ba",
+      "lemma": "рынок",
+      "before": [],
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Торговля и покупки",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d180d18bd186d0b0d180d18c",
+      "lemma": "рыцарь",
+      "before": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        },
+        {
+          "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d0b4d18bd180d0b0",
+      "lemma": "дыра",
+      "before": [],
+      "categories": [
+        {
+          "path": "Расширенный словарь/Материалы и детали",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d184d0b0d180d0b0",
+      "lemma": "фара",
+      "before": [],
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Транспорт и специальная техника/Части транспорта",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d0bfd0b5d189d0b5d180d0b0",
+      "lemma": "пещера",
+      "before": [],
+      "categories": [
+        {
+          "path": "Природа и окружающий мир/Природные объекты",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d0bfd0b8d180d0b0d182",
+      "lemma": "пират",
+      "before": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        },
+        {
+          "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d0b7d0b0d180d0bed181d0bbd0b8",
+      "lemma": "заросли",
+      "before": [],
+      "categories": [
+        {
+          "path": "Растительный мир и грибы/Кустарники и заросли",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d185d0bed180d0bed0b2d0bed0b4",
+      "lemma": "хоровод",
+      "before": [],
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Музыка и выступления",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d0b2d0bed0b4d0bed180d0bed181d0bbd0b8",
+      "lemma": "водоросли",
+      "before": [],
+      "categories": [
+        {
+          "path": "Растительный мир и грибы/Травянистые растения",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d0bfd180d0bed180d183d0b1d18c",
+      "lemma": "прорубь",
+      "before": [],
+      "categories": [
+        {
+          "path": "Природа и окружающий мир/Природные объекты",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d182d0b8d180",
+      "lemma": "тир",
+      "before": [],
+      "categories": [
+        {
+          "path": "Расширенный словарь/Специальные предметы и занятия",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d185d0bed180",
+      "lemma": "хор",
+      "before": [],
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Музыка и выступления",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d0bfd0bed0b6d0b0d180",
+      "lemma": "пожар",
+      "before": [],
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Безопасность",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d0b2d0b0d0bcd0bfd0b8d180",
+      "lemma": "вампир",
+      "before": [],
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d0bad180d0b0d182d0b5d180",
+      "lemma": "кратер",
+      "before": [
+        {
+          "path": "Природа и окружающий мир/Космос",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Природа и окружающий мир/Космос",
+          "default_selection": false
+        },
+        {
+          "path": "Природа и окружающий мир/Космос/Космические объекты",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d18dd181d0bad0b0d0bbd0b0d182d0bed180",
+      "lemma": "эскалатор",
+      "before": [],
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Город и село/Здания и учреждения",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d0bad0b0d180d182d0bed0bd",
+      "lemma": "картон",
+      "before": [],
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Материалы для творчества",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d0b6d183d180d0bdd0b0d0bb",
+      "lemma": "журнал",
+      "before": [],
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Учёба и образование/Школьные принадлежности",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d186d0b8d180d0ba",
+      "lemma": "цирк",
+      "before": [],
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Город и село/Здания и учреждения",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d0bad0b8d180d0bfd0b8d187",
+      "lemma": "кирпич",
+      "before": [],
+      "categories": [
+        {
+          "path": "Расширенный словарь/Материалы и детали",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d0b3d0b8d180d0bbd18fd0bdd0b4d0b0",
+      "lemma": "гирлянда",
+      "before": [
+        {
+          "path": "Дом и быт/Интерьер и украшения",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Дом и быт/Интерьер и украшения",
+          "default_selection": true
+        },
+        {
+          "path": "Общество и окружающая среда/Праздники и события/Праздничные атрибуты",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d181d0b5d180d0b4d186d0b5",
+      "lemma": "сердце",
+      "before": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Строение тела",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d181d182d0b0d180d182",
+      "lemma": "старт",
+      "before": [],
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Спортивные занятия",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d0bfd0bed180d182",
+      "lemma": "порт",
+      "before": [],
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Транспорт и специальная техника/Транспортные сооружения",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d0bad0bed180d0bc",
+      "lemma": "корм",
+      "before": [],
+      "categories": [
+        {
+          "path": "Животный мир/Уход за питомцами",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d0b1d180d0b0d181d0bbd0b5d182",
+      "lemma": "браслет",
+      "before": [],
+      "categories": [
+        {
+          "path": "Человек/Одежда, обувь и аксессуары/Аксессуары",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d0b3d180d0b0d0bcd0bed182d0b0",
+      "lemma": "грамота",
+      "before": [],
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Учёба и образование/Школьные принадлежности",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d0b3d180d0b0d0b4d183d181d0bdd0b8d0ba",
+      "lemma": "градусник",
+      "before": [],
+      "categories": [
+        {
+          "path": "Человек/Здоровье/Лекарства и медицинские принадлежности",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d182d0b5d180d0bcd0bed0bcd0b5d182d180",
+      "lemma": "термометр",
+      "before": [],
+      "categories": [
+        {
+          "path": "Человек/Здоровье/Лекарства и медицинские принадлежности",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d184d0bed182d0bed0b3d180d0b0d184d0b8d18f",
+      "lemma": "фотография",
+      "before": [],
+      "categories": [
+        {
+          "path": "Дом и быт/Интерьер и украшения",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d0b4d180d0bed0b2d0b0",
+      "lemma": "дрова",
+      "before": [],
+      "categories": [
+        {
+          "path": "Природа и окружающий мир/Огонь и тепло",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d0b4d180d0b0d0bad0b0",
+      "lemma": "драка",
+      "before": [],
+      "categories": [
+        {
+          "path": "Человек/Общение и отношения",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d0b4d180d183d0b7d18cd18f",
+      "lemma": "друг",
+      "before": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Люди/Общение и социальные роли",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d0bad180d0bed0b2d18c",
+      "lemma": "кровь",
+      "before": [],
+      "categories": [
+        {
+          "path": "Человек/Вспомогательные/Физиологические проявления",
+          "default_selection": false
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d0bfd180d183d0b6d0b8d0bdd0b0",
+      "lemma": "пружина",
+      "before": [],
+      "categories": [
+        {
+          "path": "Расширенный словарь/Материалы и детали",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d0bcd0bed0bdd181d182d180",
+      "lemma": "монстр",
+      "before": [],
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d181d182d180d183d0bdd0b0",
+      "lemma": "струна",
+      "before": [],
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Музыкальные инструменты/Вспомогательные/Части инструментов",
+          "default_selection": false
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d181d182d180d0bed0b9d0bad0b0",
+      "lemma": "стройка",
+      "before": [],
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Строительство",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d182d0b5d0b0d182d180",
+      "lemma": "театр",
+      "before": [],
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Город и село/Здания и учреждения",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d0b7d0b0d0b2d182d180d0b0d0ba",
+      "lemma": "завтрак",
+      "before": [],
+      "categories": [
+        {
+          "path": "Еда и напитки/Приёмы пищи",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d186d0b8d184d180d0b0",
+      "lemma": "цифра",
+      "before": [],
+      "categories": [
+        {
+          "path": "Математические представления/Числа и счёт/Понятия",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d185d180d183d181d182",
+      "lemma": "хруст",
+      "before": [],
+      "categories": [
+        {
+          "path": "Природа и окружающий мир/Звуки",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d185d180d0b0d0bf",
+      "lemma": "храп",
+      "before": [],
+      "categories": [
+        {
+          "path": "Человек/Вспомогательные/Физиологические проявления",
+          "default_selection": false
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d185d180d0b0d0bc",
+      "lemma": "храм",
+      "before": [],
+      "categories": [
+        {
+          "path": "Расширенный словарь/Культура и религия",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d186d0b5d180d0bad0bed0b2d18c",
+      "lemma": "церковь",
+      "before": [],
+      "categories": [
+        {
+          "path": "Расширенный словарь/Культура и религия",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-new-20261102-0013",
+      "lemma": "берлога",
+      "before": [
+        {
+          "path": "Животный мир/Вспомогательные/Жилища животных",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Животный мир/Вспомогательные/Жилища животных",
+          "default_selection": false
+        },
+        {
+          "path": "Животный мир/Жилища животных",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-new-20261102-0019",
+      "lemma": "барс",
+      "before": [
+        {
+          "path": "Животный мир/Дикие животные",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Животный мир/Дикие животные/Жарких стран и других регионов",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-new-20261102-0061",
+      "lemma": "подруга",
+      "before": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Люди/Общение и социальные роли",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-new-20261102-0063",
+      "lemma": "продавец",
+      "before": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": true
+        },
+        {
+          "path": "Общество и окружающая среда/Торговля и покупки",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0b1d0b5d0b4d180d0be",
+      "lemma": "бедро",
+      "before": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Части тела/Тело и конечности",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0b1d180d0bed0bdd0b5d0bdd0bed181d0b5d186",
+      "lemma": "броненосец",
+      "before": [
+        {
+          "path": "Животный мир/Дикие животные/Жарких стран и других регионов",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Животный мир/Дикие животные/Жарких стран и других регионов",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Животные",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0b2d0b5d0bbd0b8d0bad0b0d0bd",
+      "lemma": "великан",
+      "before": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        },
+        {
+          "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0b2d0bed0bbd188d0b5d0b1d0bdd0b8d0ba",
+      "lemma": "волшебник",
+      "before": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        },
+        {
+          "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0b2d0bed0bbd188d0b5d0b1d0bdd0b8d186d0b0",
+      "lemma": "волшебница",
+      "before": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        },
+        {
+          "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0b2d0bed180d0bed0b1d18cd0b8d0bdd18bd0b920d181d18bd187",
+      "lemma": "воробьиный сыч",
+      "before": [
+        {
+          "path": "Животный мир/Птицы/Зимующие и оседлые",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Животный мир/Птицы/Зимующие и оседлые",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Животные",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0b3d0bed0bbd0b5d0bdd18c",
+      "lemma": "голень",
+      "before": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Части тела/Тело и конечности",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0b3d0bed0bbd0bed0b2d0b0",
+      "lemma": "голова",
+      "before": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Части тела/Тело и конечности",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0b3d0bed181d182d18c",
+      "lemma": "гость",
+      "before": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Люди/Общение и социальные роли",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0b3d180d183d0b4d18c",
+      "lemma": "грудь",
+      "before": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Части тела/Тело и конечности",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0b4d0b5d0b2d0bed187d0bad0b0",
+      "lemma": "девочка",
+      "before": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Люди/Дети и взрослые",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0b6d0b5d0bbd183d0b4d0bed0ba",
+      "lemma": "желудок",
+      "before": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Строение тела",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0b6d0b5d0bdd189d0b8d0bdd0b0",
+      "lemma": "женщина",
+      "before": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Люди/Дети и взрослые",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0b6d0b8d0b2d0bed182",
+      "lemma": "живот",
+      "before": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Части тела/Тело и конечности",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0b7d0b0d0bfd18fd181d182d18cd0b5",
+      "lemma": "запястье",
+      "before": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Части тела/Тело и конечности",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0b7d180d0b8d182d0b5d0bbd18c",
+      "lemma": "зритель",
+      "before": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Люди/Общение и социальные роли",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bad0b8d181d182d18c",
+      "lemma": "кисть",
+      "before": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Части тела/Тело и конечности",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bad0bed0b6d0b0",
+      "lemma": "кожа",
+      "before": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Части тела/Тело и конечности",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bad0bed0bbd0b5d0bdd0be",
+      "lemma": "колено",
+      "before": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Части тела/Тело и конечности",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bad0bed181d182d18c",
+      "lemma": "кость",
+      "before": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        },
+        {
+          "path": "Животный мир/Уход за питомцами",
+          "default_selection": true
+        },
+        {
+          "path": "Расширенный словарь/Строение тела",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bad183d0bbd0b0d0ba",
+      "lemma": "кулак",
+      "before": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Части тела/Тело и конечности",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bbd0b0d0b4d0bed0bdd18c",
+      "lemma": "ладонь",
+      "before": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Части тела/Тело и конечности",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bbd191d0b3d0bad0b8d0b5",
+      "lemma": "лёгкие",
+      "before": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Строение тела",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bbd0b5d0bcd183d180",
+      "lemma": "лемур",
+      "before": [
+        {
+          "path": "Животный мир/Дикие животные/Жарких стран и других регионов",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Животный мир/Дикие животные/Жарких стран и других регионов",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Животные",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bbd0bed0bad0bed182d18c",
+      "lemma": "локоть",
+      "before": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Части тела/Тело и конечности",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bcd0b0d0bbd18cd187d0b8d0ba",
+      "lemma": "мальчик",
+      "before": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Люди/Дети и взрослые",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bcd0bbd0b0d0b4d0b5d0bdd0b5d186",
+      "lemma": "младенец",
+      "before": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Люди/Дети и взрослые",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bcd0bed0b7d0b3",
+      "lemma": "мозг",
+      "before": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Строение тела",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bcd183d0b6d187d0b8d0bdd0b0",
+      "lemma": "мужчина",
+      "before": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Люди/Дети и взрослые",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bcd18bd188d186d0b0",
+      "lemma": "мышца",
+      "before": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Строение тела",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bdd0b0d180d0b2d0b0d0bb",
+      "lemma": "нарвал",
+      "before": [
+        {
+          "path": "Животный мир/Дикие животные/Севера",
+          "default_selection": true
+        },
+        {
+          "path": "Животный мир/Морские обитатели",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Животный мир/Дикие животные/Севера",
+          "default_selection": false
+        },
+        {
+          "path": "Животный мир/Морские обитатели",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Животные",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bdd0b5d0b7d0bdd0b0d0bad0bed0bcd0b5d186",
+      "lemma": "незнакомец",
+      "before": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Люди/Общение и социальные роли",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bdd0bed0b3d0b0",
+      "lemma": "нога",
+      "before": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Части тела/Тело и конечности",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bdd0bed0b3d0bed182d18c",
+      "lemma": "ноготь",
+      "before": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Части тела/Тело и конечности",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bfd0b0d0bbd0b5d186",
+      "lemma": "палец",
+      "before": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Части тела/Тело и конечности",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bfd0b0d181d181d0b0d0b6d0b8d180",
+      "lemma": "пассажир",
+      "before": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Люди/Общение и социальные роли",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bfd0b5d188d0b5d185d0bed0b4",
+      "lemma": "пешеход",
+      "before": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Люди/Общение и социальные роли",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bfd0bbd0b5d187d0be",
+      "lemma": "плечо",
+      "before": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Части тела/Тело и конечности",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bfd0bed0b4d180d0bed181d182d0bed0ba",
+      "lemma": "подросток",
+      "before": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Люди/Дети и взрослые",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bfd0bed0bad183d0bfd0b0d182d0b5d0bbd18c",
+      "lemma": "покупатель",
+      "before": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        },
+        {
+          "path": "Общество и окружающая среда/Торговля и покупки",
+          "default_selection": true
+        },
+        {
+          "path": "Человек/Люди/Общение и социальные роли",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bfd180d0b8d0bdd186",
+      "lemma": "принц",
+      "before": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        },
+        {
+          "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bfd180d0b8d0bdd186d0b5d181d181d0b0",
+      "lemma": "принцесса",
+      "before": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        },
+        {
+          "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bfd183d0bfd0bed0ba",
+      "lemma": "пупок",
+      "before": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Части тела/Тело и конечности",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bfd18fd182d0bad0b0",
+      "lemma": "пятка",
+      "before": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Части тела/Тело и конечности",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d181d0bad0b5d0bbd0b5d182",
+      "lemma": "скелет",
+      "before": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Строение тела",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d181d0bed181d0b5d0b4",
+      "lemma": "сосед",
+      "before": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Люди/Общение и социальные роли",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d181d0bed181d0b5d0b4d0bad0b0",
+      "lemma": "соседка",
+      "before": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Люди/Общение и социальные роли",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d181d0bfd0b8d0bdd0b0",
+      "lemma": "спина",
+      "before": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Части тела/Тело и конечности",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d181d182d0b0d180d0b8d0ba",
+      "lemma": "старик",
+      "before": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Люди/Дети и взрослые",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d181d182d0b0d180d183d188d0bad0b0",
+      "lemma": "старушка",
+      "before": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Люди/Дети и взрослые",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d181d182d183d0bfd0bdd18f",
+      "lemma": "ступня",
+      "before": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Части тела/Тело и конечности",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d181d183d180d0b8d0bad0b0d182",
+      "lemma": "сурикат",
+      "before": [
+        {
+          "path": "Животный мир/Дикие животные/Жарких стран и других регионов",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Животный мир/Дикие животные/Жарких стран и других регионов",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Животные",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d182d0b0d180d0b0d0bdd182d183d0bb",
+      "lemma": "тарантул",
+      "before": [
+        {
+          "path": "Животный мир/Другие беспозвоночные",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Животный мир/Другие беспозвоночные",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Животные",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d182d0b5d0bbd0be",
+      "lemma": "тело",
+      "before": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Части тела/Тело и конечности",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d182d0b5d180d0bcd0b8d182",
+      "lemma": "термит",
+      "before": [
+        {
+          "path": "Животный мир/Насекомые",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Животный мир/Насекомые",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Животные",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d185d0bed0b7d18fd0b8d0bd",
+      "lemma": "хозяин",
+      "before": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Люди/Общение и социальные роли",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d187d0b0d181d0bed0b2d189d0b8d0ba",
+      "lemma": "часовщик",
+      "before": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Профессии и занятия",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d188d0b5d18f",
+      "lemma": "шея",
+      "before": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Части тела/Тело и конечности",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d0b1d0b0d0bed0b1d0b0d0b1",
+      "lemma": "баобаб",
+      "before": [
+        {
+          "path": "Растительный мир и грибы/Деревья",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Растительный мир и грибы/Деревья",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Растения",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d0bad0b8d0bfd0b0d180d0b8d181",
+      "lemma": "кипарис",
+      "before": [
+        {
+          "path": "Растительный мир и грибы/Деревья",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Растительный мир и грибы/Деревья",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Растения",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d181d0b5d0bad0b2d0bed0b9d18f",
+      "lemma": "секвойя",
+      "before": [
+        {
+          "path": "Растительный мир и грибы/Деревья",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Растительный мир и грибы/Деревья",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Растения",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d0b3d0bbd0b0d0b4d0b8d0bed0bbd183d181",
+      "lemma": "гладиолус",
+      "before": [
+        {
+          "path": "Растительный мир и грибы/Цветы",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Растительный мир и грибы/Цветы",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Растения",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d0bad180d0bed0bad183d181",
+      "lemma": "крокус",
+      "before": [
+        {
+          "path": "Растительный мир и грибы/Цветы",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Растительный мир и грибы/Цветы",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Растения",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d0bcd0bed0bdd181d182d0b5d180d0b0",
+      "lemma": "монстера",
+      "before": [
+        {
+          "path": "Растительный мир и грибы/Комнатные растения",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Растительный мир и грибы/Комнатные растения",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Растения",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d0bad0b0d0bbd0b0d0bdd185d0bed18d",
+      "lemma": "каланхоэ",
+      "before": [
+        {
+          "path": "Растительный мир и грибы/Комнатные растения",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Растительный мир и грибы/Комнатные растения",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Растения",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d185d0bbd0bed180d0bed184d0b8d182d183d0bc",
+      "lemma": "хлорофитум",
+      "before": [
+        {
+          "path": "Растительный мир и грибы/Комнатные растения",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Растительный мир и грибы/Комнатные растения",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Растения",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d0b4d180d0b0d186d0b5d0bdd0b0",
+      "lemma": "драцена",
+      "before": [
+        {
+          "path": "Растительный мир и грибы/Комнатные растения",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Растительный мир и грибы/Комнатные растения",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Растения",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d181d0b0d0bdd181d0b5d0b2d0b8d0b5d180d0b8d18f",
+      "lemma": "сансевиерия",
+      "before": [
+        {
+          "path": "Растительный мир и грибы/Комнатные растения",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Растительный мир и грибы/Комнатные растения",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Растения",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d182d0bed0bbd181d182d18fd0bdd0bad0b0",
+      "lemma": "толстянка",
+      "before": [
+        {
+          "path": "Растительный мир и грибы/Комнатные растения",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Растительный мир и грибы/Комнатные растения",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Растения",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d181d0bfd0b0d182d0b8d184d0b8d0bbd0bbd183d0bc",
+      "lemma": "спатифиллум",
+      "before": [
+        {
+          "path": "Растительный мир и грибы/Комнатные растения",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Растительный мир и грибы/Комнатные растения",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Растения",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d0bfd0b0d182d0b8d181d181d0bed0bd",
+      "lemma": "патиссон",
+      "before": [
+        {
+          "path": "Растительный мир и грибы/Овощи",
+          "default_selection": true
+        },
+        {
+          "default_selection": true,
+          "path": "Еда и напитки/Овощи"
+        }
+      ],
+      "categories": [
+        {
+          "path": "Растительный мир и грибы/Овощи",
+          "default_selection": false
+        },
+        {
+          "default_selection": false,
+          "path": "Еда и напитки/Овощи"
+        },
+        {
+          "path": "Расширенный словарь/Продукты и растения",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d181d0bfd0b0d180d0b6d0b0",
+      "lemma": "спаржа",
+      "before": [
+        {
+          "path": "Растительный мир и грибы/Овощи",
+          "default_selection": true
+        },
+        {
+          "default_selection": true,
+          "path": "Еда и напитки/Овощи"
+        }
+      ],
+      "categories": [
+        {
+          "path": "Растительный мир и грибы/Овощи",
+          "default_selection": false
+        },
+        {
+          "default_selection": false,
+          "path": "Еда и напитки/Овощи"
+        },
+        {
+          "path": "Расширенный словарь/Продукты и растения",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d0b1d0b0d182d0b0d182",
+      "lemma": "батат",
+      "before": [
+        {
+          "path": "Растительный мир и грибы/Овощи",
+          "default_selection": true
+        },
+        {
+          "default_selection": true,
+          "path": "Еда и напитки/Овощи"
+        }
+      ],
+      "categories": [
+        {
+          "path": "Растительный мир и грибы/Овощи",
+          "default_selection": false
+        },
+        {
+          "default_selection": false,
+          "path": "Еда и напитки/Овощи"
+        },
+        {
+          "path": "Расширенный словарь/Продукты и растения",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d0bfd0b0d0bfd0b0d0b9d18f",
+      "lemma": "папайя",
+      "before": [
+        {
+          "path": "Растительный мир и грибы/Фрукты",
+          "default_selection": true
+        },
+        {
+          "default_selection": true,
+          "path": "Еда и напитки/Фрукты"
+        }
+      ],
+      "categories": [
+        {
+          "path": "Растительный мир и грибы/Фрукты",
+          "default_selection": false
+        },
+        {
+          "default_selection": false,
+          "path": "Еда и напитки/Фрукты"
+        },
+        {
+          "path": "Расширенный словарь/Продукты и растения",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d0bbd0b8d187d0b8",
+      "lemma": "личи",
+      "before": [
+        {
+          "path": "Растительный мир и грибы/Фрукты",
+          "default_selection": true
+        },
+        {
+          "default_selection": true,
+          "path": "Еда и напитки/Фрукты"
+        }
+      ],
+      "categories": [
+        {
+          "path": "Растительный мир и грибы/Фрукты",
+          "default_selection": false
+        },
+        {
+          "default_selection": false,
+          "path": "Еда и напитки/Фрукты"
+        },
+        {
+          "path": "Расширенный словарь/Продукты и растения",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-images-20261105-156_lama",
+      "lemma": "лама",
+      "before": [
+        {
+          "path": "Животный мир",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Животный мир/Домашние животные/Сельскохозяйственные животные",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-home-20261105-fe09e4c3",
+      "lemma": "бидон",
+      "before": [
+        {
+          "path": "Дом и быт/Посуда и кухонные принадлежности/Ёмкости для хранения",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Дом и быт/Посуда и кухонные принадлежности/Ёмкости для хранения",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Старинные бытовые предметы",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-home-20261105-a170b5b0",
+      "lemma": "бра",
+      "before": [
+        {
+          "path": "Дом и быт/Предметы домашнего обихода/Освещение и электричество/Осветительные приборы",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Дом и быт/Предметы домашнего обихода/Освещение и электричество/Осветительные приборы",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Посуда и интерьер",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-home-20261105-87a50edd",
+      "lemma": "венок",
+      "before": [
+        {
+          "path": "Дом и быт/Интерьер и украшения",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Дом и быт/Интерьер и украшения",
+          "default_selection": true
+        },
+        {
+          "path": "Общество и окружающая среда/Праздники и события/Праздничные атрибуты",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-home-20261105-8b40485f",
+      "lemma": "гобелен",
+      "before": [
+        {
+          "path": "Дом и быт/Интерьер и украшения",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Дом и быт/Интерьер и украшения",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Посуда и интерьер",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-home-20261105-4766e3b0",
+      "lemma": "дверная ручка",
+      "before": [
+        {
+          "path": "Дом и быт/Жилище/Части дома",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Дом и быт/Жилище/Части дома",
+          "default_selection": true
+        },
+        {
+          "path": "Дом и быт/Части предметов/Части дверей и окон",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-home-20261105-5b1f8d61",
+      "lemma": "казан",
+      "before": [
+        {
+          "path": "Дом и быт/Посуда и кухонные принадлежности/Посуда для приготовления пищи",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Дом и быт/Посуда и кухонные принадлежности/Посуда для приготовления пищи",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Старинные бытовые предметы",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-home-20261105-9e01d521",
+      "lemma": "креманка",
+      "before": [
+        {
+          "path": "Дом и быт/Посуда и кухонные принадлежности/Столовая посуда",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Дом и быт/Посуда и кухонные принадлежности/Столовая посуда",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Посуда и интерьер",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-home-20261105-b90057d6",
+      "lemma": "крышка",
+      "before": [
+        {
+          "path": "Дом и быт/Посуда и кухонные принадлежности/Посуда для приготовления пищи",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Дом и быт/Посуда и кухонные принадлежности/Посуда для приготовления пищи",
+          "default_selection": true
+        },
+        {
+          "path": "Дом и быт/Части предметов/Части посуды",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-home-20261105-55ee0672",
+      "lemma": "пуговица",
+      "before": [
+        {
+          "path": "Игры, творчество и увлечения/Шитьё и рукоделие",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Шитьё и рукоделие",
+          "default_selection": true
+        },
+        {
+          "path": "Человек/Одежда, обувь и аксессуары/Части одежды",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-home-20261105-9cb8ca12",
+      "lemma": "свеча",
+      "before": [
+        {
+          "path": "Дом и быт/Интерьер и украшения",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Дом и быт/Интерьер и украшения",
+          "default_selection": true
+        },
+        {
+          "path": "Общество и окружающая среда/Праздники и события/Праздничные атрибуты",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-home-20261105-ce7981",
+      "lemma": "системный блок",
+      "before": [
+        {
+          "path": "Дом и быт/Бытовая техника и электроника/Электроника",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Дом и быт/Бытовая техника и электроника/Электроника",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Техника",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-home-20261105-9fee620d",
+      "lemma": "сотейник",
+      "before": [
+        {
+          "path": "Дом и быт/Посуда и кухонные принадлежности/Посуда для приготовления пищи",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Дом и быт/Посуда и кухонные принадлежности/Посуда для приготовления пищи",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Посуда и интерьер",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-home-20261105-6e18c351",
+      "lemma": "соусник",
+      "before": [
+        {
+          "path": "Дом и быт/Посуда и кухонные принадлежности/Столовая посуда",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Дом и быт/Посуда и кухонные принадлежности/Столовая посуда",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Посуда и интерьер",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-home-20261105-52f9ab6e",
+      "lemma": "ступка",
+      "before": [
+        {
+          "path": "Дом и быт/Посуда и кухонные принадлежности/Кухонные инструменты",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Дом и быт/Посуда и кухонные принадлежности/Кухонные инструменты",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Старинные бытовые предметы",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-home-20261105-558058ce",
+      "lemma": "фляга",
+      "before": [
+        {
+          "path": "Дом и быт/Посуда и кухонные принадлежности/Ёмкости для хранения",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Дом и быт/Посуда и кухонные принадлежности/Ёмкости для хранения",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Посуда и интерьер",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-noun-20261109-0026",
+      "lemma": "кошелёк",
+      "before": [
+        {
+          "path": "Человек/Одежда, обувь и аксессуары/Аксессуары",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Одежда, обувь и аксессуары/Аксессуары",
+          "default_selection": true
+        },
+        {
+          "path": "Общество и окружающая среда/Торговля и покупки",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-noun-20261109-0085",
+      "lemma": "магазин",
+      "before": [
+        {
+          "path": "Общество и окружающая среда/Город и село/Здания и учреждения",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Город и село/Здания и учреждения",
+          "default_selection": true
+        },
+        {
+          "path": "Общество и окружающая среда/Торговля и покупки",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-noun-extra-20261109-025",
+      "lemma": "школа",
+      "before": [
+        {
+          "path": "Общество и окружающая среда/Город и село",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Город и село/Здания и учреждения",
+          "default_selection": true
+        },
+        {
+          "path": "Общество и окружающая среда/Учёба и образование/Учебные учреждения",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-noun-extra-20261109-026",
+      "lemma": "детский сад",
+      "before": [
+        {
+          "path": "Общество и окружающая среда/Город и село",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Город и село/Здания и учреждения",
+          "default_selection": true
+        },
+        {
+          "path": "Общество и окружающая среда/Учёба и образование/Учебные учреждения",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-noun-extra-20261109-027",
+      "lemma": "музей",
+      "before": [
+        {
+          "path": "Общество и окружающая среда/Город и село",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Город и село/Здания и учреждения",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-noun-extra-20261109-028",
+      "lemma": "фонтан",
+      "before": [
+        {
+          "path": "Общество и окружающая среда/Город и село",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Город и село/Улицы и общественные пространства",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-new-20261108-0bf35cb8f9",
+      "lemma": "котёл",
+      "before": [
+        {
+          "path": "Дом и быт/Посуда и кухонные принадлежности/Посуда для приготовления пищи",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Дом и быт/Посуда и кухонные принадлежности/Посуда для приготовления пищи",
+          "default_selection": false
+        },
+        {
+          "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-new-20261108-114d668efa",
+      "lemma": "куст",
+      "before": [
+        {
+          "path": "Растительный мир и грибы",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Растительный мир и грибы/Кустарники и заросли",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-new-20261108-70a763e9e7",
+      "lemma": "планета",
+      "before": [
+        {
+          "path": "Природа и окружающий мир/Космос",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Природа и окружающий мир/Космос",
+          "default_selection": true
+        },
+        {
+          "path": "Природа и окружающий мир/Космос/Космические объекты",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-new-20261108-9e891397bc",
+      "lemma": "кость",
+      "before": [
+        {
+          "path": "Животный мир/Вспомогательные/Уход за питомцами",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Животный мир/Вспомогательные/Уход за питомцами",
+          "default_selection": false
+        },
+        {
+          "path": "Животный мир/Уход за питомцами",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "useful-20261113-d0b2d0b0d182d0b0",
+      "lemma": "вата",
+      "before": [
+        {
+          "path": "Дом и быт/Ванная комната и гигиена/Предметы личной гигиены",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Дом и быт/Ванная комната и гигиена/Предметы личной гигиены",
+          "default_selection": true
+        },
+        {
+          "path": "Человек/Здоровье/Лекарства и медицинские принадлежности",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261114-89d0807e2016",
+      "lemma": "шалаш",
+      "before": [],
+      "categories": [
+        {
+          "path": "Дом и быт/Жилище/Виды жилища",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261114-d74d8a2cf060",
+      "lemma": "фея",
+      "before": [],
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261114-7bacd0e90471",
+      "lemma": "маляр",
+      "before": [],
+      "categories": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261114-504adad504c0",
+      "lemma": "учительница",
+      "before": [],
+      "categories": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261114-0fde8ad57f8c",
+      "lemma": "жемчужина",
+      "before": [],
+      "categories": [
+        {
+          "path": "Расширенный словарь/Камни и украшения",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261114-08f02b56866a",
+      "lemma": "сладкая вата",
+      "before": [],
+      "categories": [
+        {
+          "path": "Еда и напитки/Сладости",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261114-489bdafad7ab",
+      "lemma": "бант",
+      "before": [],
+      "categories": [
+        {
+          "path": "Человек/Одежда, обувь и аксессуары/Аксессуары",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261114-dd82f061702e",
+      "lemma": "серёжка",
+      "before": [],
+      "categories": [
+        {
+          "path": "Человек/Одежда, обувь и аксессуары/Аксессуары",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261114-398c2abb61a2",
+      "lemma": "кольцо",
+      "before": [],
+      "categories": [
+        {
+          "path": "Человек/Одежда, обувь и аксессуары/Аксессуары",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261114-b0e3e8a40c2c",
+      "lemma": "пиджак",
+      "before": [],
+      "categories": [
+        {
+          "path": "Человек/Одежда, обувь и аксессуары/Одежда",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261114-11d2188a1b8f",
+      "lemma": "динозавр",
+      "before": [],
+      "categories": [
+        {
+          "path": "Животный мир/Вымершие животные",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261114-8d30681c5417",
+      "lemma": "след медведя",
+      "before": [],
+      "categories": [
+        {
+          "path": "Животный мир/Вспомогательные/Следы животных",
+          "default_selection": false
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261114-48e041871e4e",
+      "lemma": "желе",
+      "before": [],
+      "categories": [
+        {
+          "path": "Еда и напитки/Сладости",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261114-6be00f4c0878",
+      "lemma": "букет",
+      "before": [],
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Праздники и события/Праздничные атрибуты",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261114-0c3576422b7d",
+      "lemma": "вулкан",
+      "before": [],
+      "categories": [
+        {
+          "path": "Природа и окружающий мир/Природные объекты",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261114-28b5e1833f5c",
+      "lemma": "кувшинка",
+      "before": [],
+      "categories": [
+        {
+          "path": "Растительный мир и грибы/Травянистые растения",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261114-128a960b0fb1",
+      "lemma": "бочка",
+      "before": [],
+      "categories": [
+        {
+          "path": "Дом и быт/Предметы домашнего обихода/Хранение вещей",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261114-f7ad8c5b63c0",
+      "lemma": "чемодан",
+      "before": [],
+      "categories": [
+        {
+          "path": "Дом и быт/Предметы домашнего обихода/Хранение вещей",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261114-b11c136a808b",
+      "lemma": "булка",
+      "before": [],
+      "categories": [
+        {
+          "path": "Еда и напитки/Выпечка",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261114-52f08014edee",
+      "lemma": "бассейн",
+      "before": [],
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Город и село/Улицы и общественные пространства",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261114-d7b1de1ecf68",
+      "lemma": "гиря",
+      "before": [],
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Спортивный инвентарь",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261114-021e2551c399",
+      "lemma": "штанга",
+      "before": [],
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Спортивный инвентарь",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261114-2c43ed76f86c",
+      "lemma": "карета",
+      "before": [],
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261120-8bc8d5171df6",
+      "lemma": "леденец",
+      "before": [],
+      "categories": [
+        {
+          "path": "Еда и напитки/Сладости",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261120-d523dfc5bedb",
+      "lemma": "мармелад",
+      "before": [],
+      "categories": [
+        {
+          "path": "Еда и напитки/Сладости",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261120-de5275ef5c64",
+      "lemma": "дорожный знак",
+      "before": [],
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Транспорт и специальная техника/Дорожные понятия",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261120-144dd4e65cc5",
+      "lemma": "духи",
+      "before": [],
+      "categories": [
+        {
+          "path": "Человек/Уход за собой/Косметика",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261120-3deecb9cef23",
+      "lemma": "тушь",
+      "before": [],
+      "categories": [
+        {
+          "path": "Человек/Уход за собой/Косметика",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261120-33fa94f97034",
+      "lemma": "пудра",
+      "before": [],
+      "categories": [
+        {
+          "path": "Человек/Уход за собой/Косметика",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261120-f13b9379ecf4",
+      "lemma": "помада",
+      "before": [],
+      "categories": [
+        {
+          "path": "Человек/Уход за собой/Косметика",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261120-688267b382d5",
+      "lemma": "пончик",
+      "before": [],
+      "categories": [
+        {
+          "path": "Еда и напитки/Выпечка",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261120-d2c46b77a8b0",
+      "lemma": "бублик",
+      "before": [],
+      "categories": [
+        {
+          "path": "Еда и напитки/Выпечка",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261120-307d9c06abbf",
+      "lemma": "оркестр",
+      "before": [],
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Музыка и выступления",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261120-ac746bb25fd4",
+      "lemma": "художница",
+      "before": [],
+      "categories": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261120-0dfbf5e88cc6",
+      "lemma": "сантехник",
+      "before": [],
+      "categories": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261120-301d744f3f66",
+      "lemma": "электрик",
+      "before": [],
+      "categories": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261120-7ea474a52ebe",
+      "lemma": "балерина",
+      "before": [],
+      "categories": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261120-2434039d0026",
+      "lemma": "дровосек",
+      "before": [],
+      "categories": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261120-790c065a3241",
+      "lemma": "фокусник",
+      "before": [],
+      "categories": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261120-2c97720d10aa",
+      "lemma": "щит",
+      "before": [],
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261120-dcb486fa89bb",
+      "lemma": "пробирка",
+      "before": [],
+      "categories": [
+        {
+          "path": "Расширенный словарь/Специальные предметы и занятия",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261120-750cd2044ccd",
+      "lemma": "шкатулка",
+      "before": [],
+      "categories": [
+        {
+          "path": "Дом и быт/Предметы домашнего обихода/Хранение вещей",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-editorial-gap-20261123-2ba91fdab4a76ca8",
+      "lemma": "дверца",
+      "before": [
+        {
+          "path": "Дом и быт/Мебель/Вспомогательные/Части мебели",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Дом и быт/Мебель/Вспомогательные/Части мебели",
+          "default_selection": false
+        },
+        {
+          "path": "Дом и быт/Части предметов/Части мебели",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-editorial-gap-20261123-edf837b9e99a588d",
+      "lemma": "сиденье",
+      "before": [
+        {
+          "path": "Дом и быт/Мебель/Вспомогательные/Части мебели",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Дом и быт/Мебель/Вспомогательные/Части мебели",
+          "default_selection": false
+        },
+        {
+          "path": "Дом и быт/Части предметов/Части мебели",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-editorial-gap-20261123-435ddffa8137120a",
+      "lemma": "спинка",
+      "before": [
+        {
+          "path": "Дом и быт/Мебель/Вспомогательные/Части мебели",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Дом и быт/Мебель/Вспомогательные/Части мебели",
+          "default_selection": false
+        },
+        {
+          "path": "Дом и быт/Части предметов/Части мебели",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-editorial-gap-20261123-ca0f1043a4221ecf",
+      "lemma": "подлокотник",
+      "before": [
+        {
+          "path": "Дом и быт/Мебель/Вспомогательные/Части мебели",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Дом и быт/Мебель/Вспомогательные/Части мебели",
+          "default_selection": false
+        },
+        {
+          "path": "Дом и быт/Части предметов/Части мебели",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-editorial-gap-20261123-f544370d096c311e",
+      "lemma": "ножка",
+      "before": [
+        {
+          "path": "Дом и быт/Мебель/Вспомогательные/Части мебели",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Дом и быт/Мебель/Вспомогательные/Части мебели",
+          "default_selection": false
+        },
+        {
+          "path": "Дом и быт/Части предметов/Части мебели",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-editorial-gap-20261123-f64e065e73be6f67",
+      "lemma": "буфет",
+      "before": [
+        {
+          "path": "Дом и быт/Мебель",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Дом и быт/Мебель",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Старинные бытовые предметы",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-editorial-gap-20261123-1b794ffe762af4ac",
+      "lemma": "сервант",
+      "before": [
+        {
+          "path": "Дом и быт/Мебель",
+          "default_selection": true
+        }
+      ],
+      "categories": [
+        {
+          "path": "Дом и быт/Мебель",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Старинные бытовые предметы",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-editorial-gap-20261123-7ac5f106aab9ccda",
+      "lemma": "бельё",
+      "before": [
+        {
+          "path": "Дом и быт/Предметы домашнего обихода",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Дом и быт/Уборка и стирка/Бельё",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-editorial-gap-20261123-4aa311850100a8de",
+      "lemma": "будка",
+      "before": [
+        {
+          "path": "Животный мир/Вспомогательные/Места содержания животных",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Животный мир/Вспомогательные/Места содержания животных",
+          "default_selection": false
+        },
+        {
+          "path": "Животный мир/Жилища животных",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-editorial-gap-20261123-c12cd41bb4f37ba3",
+      "lemma": "курятник",
+      "before": [
+        {
+          "path": "Животный мир/Вспомогательные/Места содержания животных",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Животный мир/Вспомогательные/Места содержания животных",
+          "default_selection": false
+        },
+        {
+          "path": "Животный мир/Жилища животных",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-editorial-gap-20261123-0b20e47d49172509",
+      "lemma": "конюшня",
+      "before": [
+        {
+          "path": "Животный мир/Вспомогательные/Места содержания животных",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Животный мир/Вспомогательные/Места содержания животных",
+          "default_selection": false
+        },
+        {
+          "path": "Животный мир/Жилища животных",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-editorial-gap-20261123-d84927bcdfaf8b76",
+      "lemma": "коровник",
+      "before": [
+        {
+          "path": "Животный мир/Вспомогательные/Места содержания животных",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Животный мир/Вспомогательные/Места содержания животных",
+          "default_selection": false
+        },
+        {
+          "path": "Животный мир/Жилища животных",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-editorial-gap-20261123-fccbd49255fd8455",
+      "lemma": "свинарник",
+      "before": [
+        {
+          "path": "Животный мир/Вспомогательные/Места содержания животных",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Животный мир/Вспомогательные/Места содержания животных",
+          "default_selection": false
+        },
+        {
+          "path": "Животный мир/Жилища животных",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-editorial-gap-20261123-50b5335ce0f9d9dd",
+      "lemma": "крольчатник",
+      "before": [
+        {
+          "path": "Животный мир/Вспомогательные/Места содержания животных",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Животный мир/Вспомогательные/Места содержания животных",
+          "default_selection": false
+        },
+        {
+          "path": "Животный мир/Жилища животных",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-editorial-gap-20261123-4b2dab1fc64f76df",
+      "lemma": "улей",
+      "before": [
+        {
+          "path": "Животный мир/Вспомогательные/Места содержания животных",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Животный мир/Вспомогательные/Места содержания животных",
+          "default_selection": false
+        },
+        {
+          "path": "Животный мир/Жилища животных",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-editorial-gap-20261123-7d873ad573e2697f",
+      "lemma": "муравейник",
+      "before": [
+        {
+          "path": "Животный мир/Вспомогательные/Места содержания животных",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Животный мир/Вспомогательные/Места содержания животных",
+          "default_selection": false
+        },
+        {
+          "path": "Животный мир/Жилища животных",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "ru-editorial-gap-20261123-540ace8499d262d2",
+      "lemma": "скворечник",
+      "before": [
+        {
+          "path": "Животный мир/Вспомогательные/Места содержания животных",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Животный мир/Вспомогательные/Места содержания животных",
+          "default_selection": false
+        },
+        {
+          "path": "Животный мир/Жилища животных",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "modular-noun-4dc0aff8b16799538d5887ab",
+      "lemma": "ведьма",
+      "before": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        },
+        {
+          "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "modular-noun-d8ae1283edd65027f404d1be",
+      "lemma": "ведьмочка",
+      "before": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        },
+        {
+          "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "modular-noun-f4e1d8491b1bc73552417446",
+      "lemma": "дрессировщик",
+      "before": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Профессии и занятия",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "modular-noun-ccf302483fd6e2d057da79a3",
+      "lemma": "йог",
+      "before": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Профессии и занятия",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "modular-noun-6ae9ca619966cf72d428a9eb",
+      "lemma": "пчеловод",
+      "before": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Профессии и занятия",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "modular-noun-de1ccfdbf43938cf20d7b819",
+      "lemma": "стетоскоп",
+      "before": [
+        {
+          "path": "Дом и быт/Предметы домашнего обихода/Прочие бытовые предметы",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Дом и быт/Предметы домашнего обихода/Прочие бытовые предметы",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Здоровье/Лекарства и медицинские принадлежности",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "modular-noun-3437d18792c14db9d259b7d7",
+      "lemma": "сыщик",
+      "before": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": false
+        },
+        {
+          "path": "Расширенный словарь/Профессии и занятия",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "modular-noun-b1646280f6609ff0963aad1e",
+      "lemma": "укол",
+      "before": [
+        {
+          "path": "Дом и быт/Предметы домашнего обихода/Прочие бытовые предметы",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Дом и быт/Предметы домашнего обихода/Прочие бытовые предметы",
+          "default_selection": false
+        },
+        {
+          "path": "Человек/Здоровье/Лекарства и медицинские принадлежности",
+          "default_selection": true
+        }
+      ]
+    },
+    {
+      "id": "modular-noun-f4ec40292a1f0ff78dc3aaa5",
+      "lemma": "царь",
+      "before": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        }
+      ],
+      "categories": [
+        {
+          "path": "Человек/Люди",
+          "default_selection": false
+        },
+        {
+          "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+          "default_selection": true
+        }
+      ]
+    }
+  ],
+  "import_operations": [
+    {
+      "type": "create_noun",
+      "lemma": "ручка чашки",
+      "meaning": "Часть чашки, за которую её держат.",
+      "categories": [
+        "Дом и быт/Части предметов/Части посуды"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "носик чайника",
+      "meaning": "Часть чайника, через которую наливают жидкость.",
+      "categories": [
+        "Дом и быт/Части предметов/Части посуды"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "горлышко",
+      "meaning": "Узкая верхняя часть бутылки или другой ёмкости.",
+      "categories": [
+        "Дом и быт/Части предметов/Части посуды"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "петля",
+      "meaning": "Подвижное крепление, на котором поворачивается дверь.",
+      "categories": [
+        "Дом и быт/Части предметов/Части дверей и окон"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "замочная скважина",
+      "meaning": "Отверстие в замке для ключа.",
+      "categories": [
+        "Дом и быт/Части предметов/Части дверей и окон"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "колесо",
+      "meaning": "Круглая вращающаяся часть транспортного средства.",
+      "categories": [
+        "Общество и окружающая среда/Транспорт и специальная техника/Части транспорта"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "кабина",
+      "meaning": "Часть транспортного средства с местом водителя.",
+      "categories": [
+        "Общество и окружающая среда/Транспорт и специальная техника/Части транспорта"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "кузов",
+      "meaning": "Часть автомобиля для размещения людей или груза.",
+      "categories": [
+        "Общество и окружающая среда/Транспорт и специальная техника/Части транспорта"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "багажник",
+      "meaning": "Отделение автомобиля для вещей.",
+      "categories": [
+        "Общество и окружающая среда/Транспорт и специальная техника/Части транспорта"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "капот",
+      "meaning": "Крышка отсека двигателя автомобиля.",
+      "categories": [
+        "Общество и окружающая среда/Транспорт и специальная техника/Части транспорта"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "педаль",
+      "meaning": "Деталь велосипеда или машины, на которую нажимают ногой.",
+      "categories": [
+        "Общество и окружающая среда/Транспорт и специальная техника/Части транспорта"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "подошва",
+      "meaning": "Нижняя часть обуви, соприкасающаяся с землёй.",
+      "categories": [
+        "Человек/Одежда, обувь и аксессуары/Части одежды"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "манжета",
+      "meaning": "Край рукава у запястья.",
+      "categories": [
+        "Человек/Одежда, обувь и аксессуары/Части одежды"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "капюшон",
+      "meaning": "Часть одежды, надеваемая на голову.",
+      "categories": [
+        "Человек/Одежда, обувь и аксессуары/Части одежды"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "пряжка",
+      "meaning": "Застёжка ремня или другого предмета одежды.",
+      "categories": [
+        "Человек/Одежда, обувь и аксессуары/Части одежды"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "грядка",
+      "meaning": "Участок земли для выращивания овощей и других растений.",
+      "categories": [
+        "Растительный мир и грибы/Сад и огород/Предметы и сооружения"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "клумба",
+      "meaning": "Участок с посаженными цветами.",
+      "categories": [
+        "Растительный мир и грибы/Сад и огород/Предметы и сооружения"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "теплица",
+      "meaning": "Закрытое прозрачное сооружение для выращивания растений.",
+      "categories": [
+        "Растительный мир и грибы/Сад и огород/Предметы и сооружения"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "сад",
+      "meaning": "Участок с плодовыми деревьями и кустарниками.",
+      "categories": [
+        "Растительный мир и грибы/Сад и огород/Предметы и сооружения"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "урожай",
+      "meaning": "Выращенные и собранные плоды или другие части культурных растений.",
+      "categories": [
+        "Растительный мир и грибы/Сад и огород/Выращивание растений"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "рассада",
+      "meaning": "Молодые растения, выращенные для последующей пересадки.",
+      "categories": [
+        "Растительный мир и грибы/Сад и огород/Выращивание растений"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "ученик",
+      "meaning": "Ребёнок, который учится в школе.",
+      "categories": [
+        "Общество и окружающая среда/Учёба и образование/Люди"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "дневник",
+      "meaning": "Школьная тетрадь для записи домашних заданий и отметок.",
+      "categories": [
+        "Общество и окружающая среда/Учёба и образование/Школьные принадлежности"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "перемена",
+      "meaning": "Перерыв между школьными уроками.",
+      "categories": [
+        "Общество и окружающая среда/Учёба и образование/Школьная жизнь"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "класс",
+      "meaning": "Помещение для школьных занятий.",
+      "categories": [
+        "Общество и окружающая среда/Учёба и образование/Школьная жизнь"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "гнездо",
+      "meaning": "Жилище птицы для откладывания яиц и выращивания птенцов.",
+      "categories": [
+        "Животный мир/Жилища животных"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "дупло",
+      "meaning": "Полость в стволе дерева, где могут жить животные.",
+      "categories": [
+        "Животный мир/Жилища животных"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "логово",
+      "meaning": "Укрытие дикого зверя.",
+      "categories": [
+        "Животный мир/Жилища животных"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "аквариум",
+      "meaning": "Прозрачная ёмкость для содержания водных животных.",
+      "categories": [
+        "Животный мир/Уход за питомцами"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "клетка",
+      "meaning": "Ограждённое жилище для небольшого домашнего животного или птицы.",
+      "categories": [
+        "Животный мир/Уход за питомцами"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "поводок",
+      "meaning": "Ремень или шнур для прогулки с домашним животным.",
+      "categories": [
+        "Животный мир/Уход за питомцами"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "ошейник",
+      "meaning": "Ремешок, надеваемый на шею домашнего животного.",
+      "categories": [
+        "Животный мир/Уход за питомцами"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "кормушка",
+      "meaning": "Приспособление, в которое кладут корм птицам или животным.",
+      "categories": [
+        "Животный мир/Уход за питомцами"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "поилка",
+      "meaning": "Ёмкость или устройство с питьевой водой для животных.",
+      "categories": [
+        "Животный мир/Уход за питомцами"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "лежанка",
+      "meaning": "Место для отдыха домашнего питомца.",
+      "categories": [
+        "Животный мир/Уход за питомцами"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "переноска",
+      "meaning": "Приспособление для безопасной перевозки домашнего питомца.",
+      "categories": [
+        "Животный мир/Уход за питомцами"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "день рождения",
+      "meaning": "Праздник в день появления человека на свет.",
+      "categories": [
+        "Общество и окружающая среда/Праздники и события/Праздники"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "новый год",
+      "meaning": "Праздник наступления следующего календарного года.",
+      "categories": [
+        "Общество и окружающая среда/Праздники и события/Праздники"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "праздничный колпак",
+      "meaning": "Конусообразный головной убор для праздника.",
+      "categories": [
+        "Общество и окружающая среда/Праздники и события/Праздничные атрибуты"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "воздушный шар",
+      "meaning": "Надувная игрушка для игры и украшения праздника.",
+      "categories": [
+        "Общество и окружающая среда/Праздники и события/Праздничные атрибуты"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "хлопушка",
+      "meaning": "Праздничное устройство с конфетти.",
+      "categories": [
+        "Общество и окружающая среда/Праздники и события/Праздничные атрибуты"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "маска",
+      "meaning": "Праздничное приспособление, закрывающее лицо.",
+      "categories": [
+        "Общество и окружающая среда/Праздники и события/Праздничные атрибуты"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "открытка",
+      "meaning": "Карточка с поздравлением или изображением.",
+      "categories": [
+        "Общество и окружающая среда/Праздники и события/Праздничные атрибуты"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "конфетти",
+      "meaning": "Мелкие разноцветные бумажные кусочки для праздника.",
+      "categories": [
+        "Общество и окружающая среда/Праздники и события/Праздничные атрибуты"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "новогодняя ёлка",
+      "meaning": "Ель или её искусственное подобие, украшенные к Новому году.",
+      "categories": [
+        "Общество и окружающая среда/Праздники и события/Праздничные атрибуты"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "ёлочная игрушка",
+      "meaning": "Украшение, которое вешают на новогоднюю ёлку.",
+      "categories": [
+        "Общество и окружающая среда/Праздники и события/Праздничные атрибуты"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "дед мороз",
+      "meaning": "Традиционный сказочный персонаж новогоднего праздника.",
+      "categories": [
+        "Игры, творчество и увлечения/Сказочные персонажи и предметы"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "снегурочка",
+      "meaning": "Традиционный сказочный персонаж, спутница Деда Мороза.",
+      "categories": [
+        "Игры, творчество и увлечения/Сказочные персонажи и предметы"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "соль",
+      "meaning": "Сыпучая пищевая приправа с солёным вкусом.",
+      "categories": [
+        "Еда и напитки/Ингредиенты"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "растительное масло",
+      "meaning": "Пищевое масло, полученное из семян или плодов растений.",
+      "categories": [
+        "Еда и напитки/Ингредиенты"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "сливочное масло",
+      "meaning": "Молочный продукт, который намазывают на хлеб и используют при приготовлении еды.",
+      "categories": [
+        "Еда и напитки/Молочные продукты"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "сметана",
+      "meaning": "Густой кисломолочный продукт.",
+      "categories": [
+        "Еда и напитки/Молочные продукты"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "сливки",
+      "meaning": "Жирная часть молока, используемая в питании.",
+      "categories": [
+        "Еда и напитки/Молочные продукты"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "мясо",
+      "meaning": "Пищевой продукт животного происхождения.",
+      "categories": [
+        "Еда и напитки/Мясные продукты"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "колбаса",
+      "meaning": "Мясной продукт в оболочке.",
+      "categories": [
+        "Еда и напитки/Мясные продукты"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "сосиска",
+      "meaning": "Небольшое колбасное изделие.",
+      "categories": [
+        "Еда и напитки/Мясные продукты"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "рис",
+      "meaning": "Крупа из зёрен риса.",
+      "categories": [
+        "Еда и напитки/Крупы"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "гречка",
+      "meaning": "Крупа из зёрен гречихи.",
+      "categories": [
+        "Еда и напитки/Крупы"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "овсянка",
+      "meaning": "Овсяная крупа или хлопья для приготовления каши.",
+      "categories": [
+        "Еда и напитки/Крупы"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "манка",
+      "meaning": "Мелкая пшеничная крупа.",
+      "categories": [
+        "Еда и напитки/Крупы"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "орех",
+      "meaning": "Плод или съедобное ядро в твёрдой скорлупе.",
+      "categories": [
+        "Еда и напитки/Орехи"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "грецкий орех",
+      "meaning": "Орех с извилистым съедобным ядром в твёрдой скорлупе.",
+      "categories": [
+        "Еда и напитки/Орехи"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "фундук",
+      "meaning": "Съедобный орех лещины.",
+      "categories": [
+        "Еда и напитки/Орехи"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "арахис",
+      "meaning": "Семена арахиса, употребляемые в пищу как орехи.",
+      "categories": [
+        "Еда и напитки/Орехи"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "бинт",
+      "meaning": "Полоска ткани для медицинских повязок.",
+      "categories": [
+        "Человек/Здоровье/Лекарства и медицинские принадлежности"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "пластырь",
+      "meaning": "Клейкая медицинская полоска для небольших повреждений кожи или фиксации повязки.",
+      "categories": [
+        "Человек/Здоровье/Лекарства и медицинские принадлежности"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "сироп",
+      "meaning": "Жидкое лекарство на основе сладкого раствора.",
+      "categories": [
+        "Человек/Здоровье/Лекарства и медицинские принадлежности"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "лекарство",
+      "meaning": "Средство для лечения или предупреждения болезни.",
+      "categories": [
+        "Человек/Здоровье/Лекарства и медицинские принадлежности"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "таблетка",
+      "meaning": "Твёрдая дозированная форма лекарства.",
+      "categories": [
+        "Человек/Здоровье/Лекарства и медицинские принадлежности"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "касса",
+      "meaning": "Место или устройство для оплаты покупок.",
+      "categories": [
+        "Общество и окружающая среда/Торговля и покупки"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "деньги",
+      "meaning": "Средство оплаты товаров и услуг.",
+      "categories": [
+        "Общество и окружающая среда/Торговля и покупки"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "монета",
+      "meaning": "Металлический денежный знак.",
+      "categories": [
+        "Общество и окружающая среда/Торговля и покупки"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "купюра",
+      "meaning": "Бумажный денежный знак.",
+      "categories": [
+        "Общество и окружающая среда/Торговля и покупки"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "чек",
+      "meaning": "Документ, подтверждающий покупку.",
+      "categories": [
+        "Общество и окружающая среда/Торговля и покупки"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "покупка",
+      "meaning": "Купленный предмет или приобретение товара.",
+      "categories": [
+        "Общество и окружающая среда/Торговля и покупки"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "цена",
+      "meaning": "Количество денег, которое нужно заплатить за товар.",
+      "categories": [
+        "Общество и окружающая среда/Торговля и покупки"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "товар",
+      "meaning": "Предмет или продукт, предназначенный для продажи.",
+      "categories": [
+        "Общество и окружающая среда/Торговля и покупки"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "весы",
+      "meaning": "Прибор для определения массы.",
+      "categories": [
+        "Общество и окружающая среда/Торговля и покупки"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "тележка",
+      "meaning": "Небольшая колёсная тележка для покупок в магазине.",
+      "categories": [
+        "Общество и окружающая среда/Торговля и покупки"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "весна",
+      "meaning": "Время года между зимой и летом.",
+      "categories": [
+        "Время и календарь/Времена года"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "лето",
+      "meaning": "Время года между весной и осенью.",
+      "categories": [
+        "Время и календарь/Времена года"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "осень",
+      "meaning": "Время года между летом и зимой.",
+      "categories": [
+        "Время и календарь/Времена года"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    },
+    {
+      "type": "create_noun",
+      "lemma": "зима",
+      "meaning": "Время года между осенью и весной.",
+      "categories": [
+        "Время и календарь/Времена года"
+      ],
+      "proposed_weight": 70,
+      "reason": "Расширение повседневных лексических тем по поручению автора от 29 ноября 2026 года."
+    }
+  ],
+  "runtime_category_changes": [
+    {
+      "id": "ru-r-007",
+      "before": [],
+      "after": [
+        "Человек/Одежда, обувь и аксессуары/Аксессуары"
+      ]
+    },
+    {
+      "id": "ru-r-013",
+      "before": [],
+      "after": [
+        "Природа и окружающий мир/Природные объекты"
+      ]
+    },
+    {
+      "id": "ru-r-014",
+      "before": [],
+      "after": [
+        "Общество и окружающая среда/Город и село/Улицы и общественные пространства"
+      ]
+    },
+    {
+      "id": "ru-r-017",
+      "before": [],
+      "after": [
+        "Общество и окружающая среда/Транспорт и специальная техника/Дорожные понятия"
+      ]
+    },
+    {
+      "id": "ru-r-018",
+      "before": [],
+      "after": [
+        "Игры, творчество и увлечения/Сказочные персонажи и предметы"
+      ]
+    },
+    {
+      "id": "ru-r-020",
+      "before": [],
+      "after": [
+        "Дом и быт/Жилище/Части дома"
+      ]
+    },
+    {
+      "id": "ru-r-026",
+      "before": [],
+      "after": [
+        "Человек/Одежда, обувь и аксессуары/Части одежды"
+      ]
+    },
+    {
+      "id": "ru-r-035",
+      "before": [],
+      "after": [
+        "Игры, творчество и увлечения/Сказочные персонажи и предметы"
+      ]
+    },
+    {
+      "id": "ru-r-036",
+      "before": [],
+      "after": [
+        "Игры, творчество и увлечения/Сказочные персонажи и предметы"
+      ]
+    },
+    {
+      "id": "ru-r-037",
+      "before": [],
+      "after": [
+        "Природа и окружающий мир/Огонь и тепло"
+      ]
+    },
+    {
+      "id": "ru-r-050",
+      "before": [],
+      "after": [
+        "Растительный мир и грибы/Сад и огород/Предметы и сооружения"
+      ]
+    },
+    {
+      "id": "ru-r-051",
+      "before": [],
+      "after": [
+        "Природа и окружающий мир/Природные объекты"
+      ]
+    },
+    {
+      "id": "ru-r-054",
+      "before": [],
+      "after": [
+        "Общество и окружающая среда/Праздники и события/Праздничные атрибуты"
+      ]
+    },
+    {
+      "id": "ru-r-058",
+      "before": [],
+      "after": [
+        "Природа и окружающий мир/Погодные явления"
+      ]
+    },
+    {
+      "id": "ru-r-060",
+      "before": [],
+      "after": [
+        "Природа и окружающий мир/Космос/Космические объекты"
+      ]
+    },
+    {
+      "id": "ru-r-062",
+      "before": [],
+      "after": [
+        "Природа и окружающий мир/Природные объекты"
+      ]
+    },
+    {
+      "id": "ru-r-065",
+      "before": [],
+      "after": [
+        "Игры, творчество и увлечения/Игрушки"
+      ]
+    },
+    {
+      "id": "ru-r-068",
+      "before": [],
+      "after": [
+        "Человек/Части тела/Тело и конечности"
+      ]
+    },
+    {
+      "id": "ru-r-069",
+      "before": [],
+      "after": [
+        "Общество и окружающая среда/Транспорт и специальная техника/Части транспорта"
+      ]
+    },
+    {
+      "id": "ru-r-074",
+      "before": [
+        "Дом и быт/Посуда и кухонные принадлежности/Чайная посуда"
+      ],
+      "after": [
+        "Расширенный словарь/Старинные бытовые предметы"
+      ]
+    },
+    {
+      "id": "ru-r-075",
+      "before": [],
+      "after": [
+        "Общество и окружающая среда/Транспорт и специальная техника/Дорожные понятия"
+      ]
+    },
+    {
+      "id": "ru-r-084",
+      "before": [],
+      "after": [
+        "Растительный мир и грибы/Травянистые растения"
+      ]
+    },
+    {
+      "id": "ru-r-087",
+      "before": [
+        "Дом и быт/Мебель"
+      ],
+      "after": [
+        "Игры, творчество и увлечения/Сказочные персонажи и предметы"
+      ]
+    },
+    {
+      "id": "ru-r-088",
+      "before": [],
+      "after": [
+        "Природа и окружающий мир/Природные объекты"
+      ]
+    },
+    {
+      "id": "ru-r-089",
+      "before": [],
+      "after": [
+        "Человек/Одежда, обувь и аксессуары/Аксессуары"
+      ]
+    },
+    {
+      "id": "ru-r-091",
+      "before": [],
+      "after": [
+        "Игры, творчество и увлечения/Материалы для творчества"
+      ]
+    },
+    {
+      "id": "ru-r-092",
+      "before": [],
+      "after": [
+        "Животный мир/Другие беспозвоночные"
+      ]
+    },
+    {
+      "id": "ru-r-096",
+      "before": [],
+      "after": [
+        "Человек/Одежда, обувь и аксессуары/Части одежды"
+      ]
+    },
+    {
+      "id": "ru-r-extra-004",
+      "before": [],
+      "after": [
+        "Дом и быт/Интерьер и украшения"
+      ]
+    },
+    {
+      "id": "ru-r-extra-005",
+      "before": [],
+      "after": [
+        "Животный мир/Жилища животных"
+      ]
+    },
+    {
+      "id": "ru-r-extra-009",
+      "before": [],
+      "after": [
+        "Расширенный словарь/Старинные бытовые предметы"
+      ]
+    },
+    {
+      "id": "ru-r-extra-010",
+      "before": [],
+      "after": [
+        "Общество и окружающая среда/Транспорт и специальная техника/Части транспорта"
+      ]
+    },
+    {
+      "id": "ru-r-extra-013",
+      "before": [],
+      "after": [
+        "Общество и окружающая среда/Город и село/Улицы и общественные пространства"
+      ]
+    },
+    {
+      "id": "ru-r-extra-016",
+      "before": [],
+      "after": [
+        "Общество и окружающая среда/Город и село/Улицы и общественные пространства"
+      ]
+    },
+    {
+      "id": "ru-r-extra-017",
+      "before": [],
+      "after": [
+        "Общество и окружающая среда/Транспорт и специальная техника/Перевозка грузов"
+      ]
+    },
+    {
+      "id": "ru-r-extra-019",
+      "before": [],
+      "after": [
+        "Общество и окружающая среда/Транспорт и специальная техника/Перевозка грузов"
+      ]
+    },
+    {
+      "id": "ru-r-extra-020",
+      "before": [],
+      "after": [
+        "Природа и окружающий мир/Природные объекты"
+      ]
+    },
+    {
+      "id": "ru-r-extra-023",
+      "before": [],
+      "after": [
+        "Природа и окружающий мир/Природные объекты"
+      ]
+    },
+    {
+      "id": "ru-r-extra-024",
+      "before": [],
+      "after": [
+        "Человек/Одежда, обувь и аксессуары/Части одежды"
+      ]
+    },
+    {
+      "id": "ru-r-extra-028",
+      "before": [],
+      "after": [
+        "Природа и окружающий мир/Природные объекты"
+      ]
+    },
+    {
+      "id": "ru-r-extra-029",
+      "before": [],
+      "after": [
+        "Расширенный словарь/Камни и украшения"
+      ]
+    },
+    {
+      "id": "ru-r-extra-030",
+      "before": [],
+      "after": [
+        "Растительный мир и грибы/Сад и огород/Предметы и сооружения"
+      ]
+    },
+    {
+      "id": "ru-r-extra-031",
+      "before": [],
+      "after": [
+        "Игры, творчество и увлечения/Сказочные персонажи и предметы"
+      ]
+    },
+    {
+      "id": "ru-r-extra-032",
+      "before": [],
+      "after": [
+        "Общество и окружающая среда/Город и село/Улицы и общественные пространства"
+      ]
+    },
+    {
+      "id": "ru-r-add-d0bfd0b0d180",
+      "before": [],
+      "after": [
+        "Природа и окружающий мир/Погодные явления"
+      ]
+    },
+    {
+      "id": "ru-r-add-d180d0b0d186d0b8d18f",
+      "before": [],
+      "after": [
+        "Дом и быт/Бытовая техника и электроника/Электроника"
+      ]
+    },
+    {
+      "id": "ru-r-add-d180d0bed0b3d0b0d182d0bad0b0",
+      "before": [],
+      "after": [
+        "Расширенный словарь/Специальные предметы и занятия"
+      ]
+    },
+    {
+      "id": "ru-r-add-d180d0bed189d0b0",
+      "before": [],
+      "after": [
+        "Природа и окружающий мир/Природные объекты"
+      ]
+    },
+    {
+      "id": "ru-r-add-d180d183d0bcd18fd0bdd0b0",
+      "before": [],
+      "after": [
+        "Человек/Уход за собой/Косметика"
+      ]
+    },
+    {
+      "id": "ru-r-add-d180d183d0b6d18cd191",
+      "before": [],
+      "after": [
+        "Расширенный словарь/Специальные предметы и занятия"
+      ]
+    },
+    {
+      "id": "ru-r-add-d180d183d0bbd0bed0bd",
+      "before": [],
+      "after": [
+        "Расширенный словарь/Материалы и детали"
+      ]
+    },
+    {
+      "id": "ru-r-add-d180d183d181d0b0d0bbd0bad0b0",
+      "before": [],
+      "after": [
+        "Игры, творчество и увлечения/Сказочные персонажи и предметы"
+      ]
+    },
+    {
+      "id": "ru-r-add-d180d18bd0bdd0bed0ba",
+      "before": [],
+      "after": [
+        "Общество и окружающая среда/Торговля и покупки"
+      ]
+    },
+    {
+      "id": "ru-r-add-d180d18bd186d0b0d180d18c",
+      "before": [],
+      "after": [
+        "Игры, творчество и увлечения/Сказочные персонажи и предметы"
+      ]
+    },
+    {
+      "id": "ru-r-add-d0b4d18bd180d0b0",
+      "before": [],
+      "after": [
+        "Расширенный словарь/Материалы и детали"
+      ]
+    },
+    {
+      "id": "ru-r-add-d184d0b0d180d0b0",
+      "before": [],
+      "after": [
+        "Общество и окружающая среда/Транспорт и специальная техника/Части транспорта"
+      ]
+    },
+    {
+      "id": "ru-r-add-d0bfd0b5d189d0b5d180d0b0",
+      "before": [],
+      "after": [
+        "Природа и окружающий мир/Природные объекты"
+      ]
+    },
+    {
+      "id": "ru-r-add-d0bfd0b8d180d0b0d182",
+      "before": [],
+      "after": [
+        "Игры, творчество и увлечения/Сказочные персонажи и предметы"
+      ]
+    },
+    {
+      "id": "ru-r-add-d0b7d0b0d180d0bed181d0bbd0b8",
+      "before": [],
+      "after": [
+        "Растительный мир и грибы/Кустарники и заросли"
+      ]
+    },
+    {
+      "id": "ru-r-add-d185d0bed180d0bed0b2d0bed0b4",
+      "before": [],
+      "after": [
+        "Игры, творчество и увлечения/Музыка и выступления"
+      ]
+    },
+    {
+      "id": "ru-r-add-d0b2d0bed0b4d0bed180d0bed181d0bbd0b8",
+      "before": [],
+      "after": [
+        "Растительный мир и грибы/Травянистые растения"
+      ]
+    },
+    {
+      "id": "ru-r-add-d0bfd180d0bed180d183d0b1d18c",
+      "before": [],
+      "after": [
+        "Природа и окружающий мир/Природные объекты"
+      ]
+    },
+    {
+      "id": "ru-r-add-d182d0b8d180",
+      "before": [],
+      "after": [
+        "Расширенный словарь/Специальные предметы и занятия"
+      ]
+    },
+    {
+      "id": "ru-r-add-d185d0bed180",
+      "before": [],
+      "after": [
+        "Игры, творчество и увлечения/Музыка и выступления"
+      ]
+    },
+    {
+      "id": "ru-r-add-d0bfd0bed0b6d0b0d180",
+      "before": [],
+      "after": [
+        "Общество и окружающая среда/Безопасность"
+      ]
+    },
+    {
+      "id": "ru-r-add-d0b2d0b0d0bcd0bfd0b8d180",
+      "before": [],
+      "after": [
+        "Игры, творчество и увлечения/Сказочные персонажи и предметы"
+      ]
+    },
+    {
+      "id": "ru-r-add-d0bad180d0b0d182d0b5d180",
+      "before": [],
+      "after": [
+        "Природа и окружающий мир/Космос/Космические объекты"
+      ]
+    },
+    {
+      "id": "ru-r-add-d18dd181d0bad0b0d0bbd0b0d182d0bed180",
+      "before": [],
+      "after": [
+        "Общество и окружающая среда/Город и село/Здания и учреждения"
+      ]
+    },
+    {
+      "id": "ru-r-add-d0bad0b0d180d182d0bed0bd",
+      "before": [],
+      "after": [
+        "Игры, творчество и увлечения/Материалы для творчества"
+      ]
+    },
+    {
+      "id": "ru-r-add-d0b6d183d180d0bdd0b0d0bb",
+      "before": [],
+      "after": [
+        "Общество и окружающая среда/Учёба и образование/Школьные принадлежности"
+      ]
+    },
+    {
+      "id": "ru-r-add-d186d0b8d180d0ba",
+      "before": [],
+      "after": [
+        "Общество и окружающая среда/Город и село/Здания и учреждения"
+      ]
+    },
+    {
+      "id": "ru-r-add-d0bad0b8d180d0bfd0b8d187",
+      "before": [],
+      "after": [
+        "Расширенный словарь/Материалы и детали"
+      ]
+    },
+    {
+      "id": "ru-r-add-d0b3d0b8d180d0bbd18fd0bdd0b4d0b0",
+      "before": [
+        "Дом и быт/Интерьер и украшения"
+      ],
+      "after": [
+        "Дом и быт/Интерьер и украшения",
+        "Общество и окружающая среда/Праздники и события/Праздничные атрибуты"
+      ]
+    },
+    {
+      "id": "ru-r-add-d181d0b5d180d0b4d186d0b5",
+      "before": [],
+      "after": [
+        "Расширенный словарь/Строение тела"
+      ]
+    },
+    {
+      "id": "ru-r-add-d181d182d0b0d180d182",
+      "before": [],
+      "after": [
+        "Игры, творчество и увлечения/Спортивные занятия"
+      ]
+    },
+    {
+      "id": "ru-r-add-d0bfd0bed180d182",
+      "before": [],
+      "after": [
+        "Общество и окружающая среда/Транспорт и специальная техника/Транспортные сооружения"
+      ]
+    },
+    {
+      "id": "ru-r-add-d0bad0bed180d0bc",
+      "before": [],
+      "after": [
+        "Животный мир/Уход за питомцами"
+      ]
+    },
+    {
+      "id": "ru-r-add-d0b1d180d0b0d181d0bbd0b5d182",
+      "before": [],
+      "after": [
+        "Человек/Одежда, обувь и аксессуары/Аксессуары"
+      ]
+    },
+    {
+      "id": "ru-r-add-d0b3d180d0b0d0bcd0bed182d0b0",
+      "before": [],
+      "after": [
+        "Общество и окружающая среда/Учёба и образование/Школьные принадлежности"
+      ]
+    },
+    {
+      "id": "ru-r-add-d0b3d180d0b0d0b4d183d181d0bdd0b8d0ba",
+      "before": [],
+      "after": [
+        "Человек/Здоровье/Лекарства и медицинские принадлежности"
+      ]
+    },
+    {
+      "id": "ru-r-add-d182d0b5d180d0bcd0bed0bcd0b5d182d180",
+      "before": [],
+      "after": [
+        "Человек/Здоровье/Лекарства и медицинские принадлежности"
+      ]
+    },
+    {
+      "id": "ru-r-add-d184d0bed182d0bed0b3d180d0b0d184d0b8d18f",
+      "before": [],
+      "after": [
+        "Дом и быт/Интерьер и украшения"
+      ]
+    },
+    {
+      "id": "ru-r-add-d0b4d180d0bed0b2d0b0",
+      "before": [],
+      "after": [
+        "Природа и окружающий мир/Огонь и тепло"
+      ]
+    },
+    {
+      "id": "ru-r-add-d0b4d180d0b0d0bad0b0",
+      "before": [],
+      "after": [
+        "Человек/Общение и отношения"
+      ]
+    },
+    {
+      "id": "ru-r-add-d0b4d180d183d0b7d18cd18f",
+      "before": [],
+      "after": [
+        "Человек/Люди/Общение и социальные роли"
+      ]
+    },
+    {
+      "id": "ru-r-add-d0bfd180d183d0b6d0b8d0bdd0b0",
+      "before": [],
+      "after": [
+        "Расширенный словарь/Материалы и детали"
+      ]
+    },
+    {
+      "id": "ru-r-add-d0bcd0bed0bdd181d182d180",
+      "before": [],
+      "after": [
+        "Игры, творчество и увлечения/Сказочные персонажи и предметы"
+      ]
+    },
+    {
+      "id": "ru-r-add-d181d182d180d0bed0b9d0bad0b0",
+      "before": [],
+      "after": [
+        "Общество и окружающая среда/Строительство"
+      ]
+    },
+    {
+      "id": "ru-r-add-d182d0b5d0b0d182d180",
+      "before": [],
+      "after": [
+        "Общество и окружающая среда/Город и село/Здания и учреждения"
+      ]
+    },
+    {
+      "id": "ru-r-add-d0b7d0b0d0b2d182d180d0b0d0ba",
+      "before": [],
+      "after": [
+        "Еда и напитки/Приёмы пищи"
+      ]
+    },
+    {
+      "id": "ru-r-add-d186d0b8d184d180d0b0",
+      "before": [],
+      "after": [
+        "Математические представления/Числа и счёт/Понятия"
+      ]
+    },
+    {
+      "id": "ru-r-add-d185d180d183d181d182",
+      "before": [],
+      "after": [
+        "Природа и окружающий мир/Звуки"
+      ]
+    },
+    {
+      "id": "ru-r-add-d185d180d0b0d0bc",
+      "before": [],
+      "after": [
+        "Расширенный словарь/Культура и религия"
+      ]
+    },
+    {
+      "id": "ru-r-add-d186d0b5d180d0bad0bed0b2d18c",
+      "before": [],
+      "after": [
+        "Расширенный словарь/Культура и религия"
+      ]
+    },
+    {
+      "id": "ru-new-20261102-0013",
+      "before": [],
+      "after": [
+        "Животный мир/Жилища животных"
+      ]
+    },
+    {
+      "id": "ru-new-20261102-0019",
+      "before": [],
+      "after": [
+        "Животный мир/Дикие животные/Жарких стран и других регионов"
+      ]
+    },
+    {
+      "id": "ru-new-20261102-0061",
+      "before": [],
+      "after": [
+        "Человек/Люди/Общение и социальные роли"
+      ]
+    },
+    {
+      "id": "ru-new-20261102-0063",
+      "before": [
+        "Человек/Профессии"
+      ],
+      "after": [
+        "Человек/Профессии",
+        "Общество и окружающая среда/Торговля и покупки"
+      ]
+    },
+    {
+      "id": "lex-v2-d0b1d0b5d0b4d180d0be",
+      "before": [],
+      "after": [
+        "Человек/Части тела/Тело и конечности"
+      ]
+    },
+    {
+      "id": "lex-v2-d0b1d180d0bed0bdd0b5d0bdd0bed181d0b5d186",
+      "before": [
+        "Животный мир/Дикие животные/Жарких стран и других регионов"
+      ],
+      "after": [
+        "Расширенный словарь/Животные"
+      ]
+    },
+    {
+      "id": "lex-v2-d0b2d0b5d0bbd0b8d0bad0b0d0bd",
+      "before": [],
+      "after": [
+        "Игры, творчество и увлечения/Сказочные персонажи и предметы"
+      ]
+    },
+    {
+      "id": "lex-v2-d0b2d0bed0bbd188d0b5d0b1d0bdd0b8d0ba",
+      "before": [],
+      "after": [
+        "Игры, творчество и увлечения/Сказочные персонажи и предметы"
+      ]
+    },
+    {
+      "id": "lex-v2-d0b2d0bed0bbd188d0b5d0b1d0bdd0b8d186d0b0",
+      "before": [],
+      "after": [
+        "Игры, творчество и увлечения/Сказочные персонажи и предметы"
+      ]
+    },
+    {
+      "id": "lex-v2-d0b2d0bed180d0bed0b1d18cd0b8d0bdd18bd0b920d181d18bd187",
+      "before": [
+        "Животный мир/Птицы/Зимующие и оседлые"
+      ],
+      "after": [
+        "Расширенный словарь/Животные"
+      ]
+    },
+    {
+      "id": "lex-v2-d0b3d0bed0bbd0b5d0bdd18c",
+      "before": [],
+      "after": [
+        "Человек/Части тела/Тело и конечности"
+      ]
+    },
+    {
+      "id": "lex-v2-d0b3d0bed0bbd0bed0b2d0b0",
+      "before": [],
+      "after": [
+        "Человек/Части тела/Тело и конечности"
+      ]
+    },
+    {
+      "id": "lex-v2-d0b3d0bed181d182d18c",
+      "before": [],
+      "after": [
+        "Человек/Люди/Общение и социальные роли"
+      ]
+    },
+    {
+      "id": "lex-v2-d0b3d180d183d0b4d18c",
+      "before": [],
+      "after": [
+        "Человек/Части тела/Тело и конечности"
+      ]
+    },
+    {
+      "id": "lex-v2-d0b4d0b5d0b2d0bed187d0bad0b0",
+      "before": [],
+      "after": [
+        "Человек/Люди/Дети и взрослые"
+      ]
+    },
+    {
+      "id": "lex-v2-d0b6d0b5d0bbd183d0b4d0bed0ba",
+      "before": [],
+      "after": [
+        "Расширенный словарь/Строение тела"
+      ]
+    },
+    {
+      "id": "lex-v2-d0b6d0b5d0bdd189d0b8d0bdd0b0",
+      "before": [],
+      "after": [
+        "Человек/Люди/Дети и взрослые"
+      ]
+    },
+    {
+      "id": "lex-v2-d0b6d0b8d0b2d0bed182",
+      "before": [],
+      "after": [
+        "Человек/Части тела/Тело и конечности"
+      ]
+    },
+    {
+      "id": "lex-v2-d0b7d0b0d0bfd18fd181d182d18cd0b5",
+      "before": [],
+      "after": [
+        "Человек/Части тела/Тело и конечности"
+      ]
+    },
+    {
+      "id": "lex-v2-d0b7d180d0b8d182d0b5d0bbd18c",
+      "before": [],
+      "after": [
+        "Человек/Люди/Общение и социальные роли"
+      ]
+    },
+    {
+      "id": "lex-v2-d0bad0b8d181d182d18c",
+      "before": [],
+      "after": [
+        "Человек/Части тела/Тело и конечности"
+      ]
+    },
+    {
+      "id": "lex-v2-d0bad0bed0b6d0b0",
+      "before": [],
+      "after": [
+        "Человек/Части тела/Тело и конечности"
+      ]
+    },
+    {
+      "id": "lex-v2-d0bad0bed0bbd0b5d0bdd0be",
+      "before": [],
+      "after": [
+        "Человек/Части тела/Тело и конечности"
+      ]
+    },
+    {
+      "id": "lex-v2-d0bad0bed181d182d18c",
+      "before": [],
+      "after": [
+        "Животный мир/Уход за питомцами",
+        "Расширенный словарь/Строение тела"
+      ]
+    },
+    {
+      "id": "lex-v2-d0bad183d0bbd0b0d0ba",
+      "before": [],
+      "after": [
+        "Человек/Части тела/Тело и конечности"
+      ]
+    },
+    {
+      "id": "lex-v2-d0bbd0b0d0b4d0bed0bdd18c",
+      "before": [],
+      "after": [
+        "Человек/Части тела/Тело и конечности"
+      ]
+    },
+    {
+      "id": "lex-v2-d0bbd191d0b3d0bad0b8d0b5",
+      "before": [],
+      "after": [
+        "Расширенный словарь/Строение тела"
+      ]
+    },
+    {
+      "id": "lex-v2-d0bbd0b5d0bcd183d180",
+      "before": [
+        "Животный мир/Дикие животные/Жарких стран и других регионов"
+      ],
+      "after": [
+        "Расширенный словарь/Животные"
+      ]
+    },
+    {
+      "id": "lex-v2-d0bbd0bed0bad0bed182d18c",
+      "before": [],
+      "after": [
+        "Человек/Части тела/Тело и конечности"
+      ]
+    },
+    {
+      "id": "lex-v2-d0bcd0b0d0bbd18cd187d0b8d0ba",
+      "before": [],
+      "after": [
+        "Человек/Люди/Дети и взрослые"
+      ]
+    },
+    {
+      "id": "lex-v2-d0bcd0bbd0b0d0b4d0b5d0bdd0b5d186",
+      "before": [],
+      "after": [
+        "Человек/Люди/Дети и взрослые"
+      ]
+    },
+    {
+      "id": "lex-v2-d0bcd0bed0b7d0b3",
+      "before": [],
+      "after": [
+        "Расширенный словарь/Строение тела"
+      ]
+    },
+    {
+      "id": "lex-v2-d0bcd183d0b6d187d0b8d0bdd0b0",
+      "before": [],
+      "after": [
+        "Человек/Люди/Дети и взрослые"
+      ]
+    },
+    {
+      "id": "lex-v2-d0bcd18bd188d186d0b0",
+      "before": [],
+      "after": [
+        "Расширенный словарь/Строение тела"
+      ]
+    },
+    {
+      "id": "lex-v2-d0bdd0b0d180d0b2d0b0d0bb",
+      "before": [
+        "Животный мир/Дикие животные/Севера",
+        "Животный мир/Морские обитатели"
+      ],
+      "after": [
+        "Расширенный словарь/Животные"
+      ]
+    },
+    {
+      "id": "lex-v2-d0bdd0b5d0b7d0bdd0b0d0bad0bed0bcd0b5d186",
+      "before": [],
+      "after": [
+        "Человек/Люди/Общение и социальные роли"
+      ]
+    },
+    {
+      "id": "lex-v2-d0bdd0bed0b3d0b0",
+      "before": [],
+      "after": [
+        "Человек/Части тела/Тело и конечности"
+      ]
+    },
+    {
+      "id": "lex-v2-d0bdd0bed0b3d0bed182d18c",
+      "before": [],
+      "after": [
+        "Человек/Части тела/Тело и конечности"
+      ]
+    },
+    {
+      "id": "lex-v2-d0bfd0b0d0bbd0b5d186",
+      "before": [],
+      "after": [
+        "Человек/Части тела/Тело и конечности"
+      ]
+    },
+    {
+      "id": "lex-v2-d0bfd0b0d181d181d0b0d0b6d0b8d180",
+      "before": [],
+      "after": [
+        "Человек/Люди/Общение и социальные роли"
+      ]
+    },
+    {
+      "id": "lex-v2-d0bfd0b5d188d0b5d185d0bed0b4",
+      "before": [],
+      "after": [
+        "Человек/Люди/Общение и социальные роли"
+      ]
+    },
+    {
+      "id": "lex-v2-d0bfd0bbd0b5d187d0be",
+      "before": [],
+      "after": [
+        "Человек/Части тела/Тело и конечности"
+      ]
+    },
+    {
+      "id": "lex-v2-d0bfd0bed0b4d180d0bed181d182d0bed0ba",
+      "before": [],
+      "after": [
+        "Человек/Люди/Дети и взрослые"
+      ]
+    },
+    {
+      "id": "lex-v2-d0bfd0bed0bad183d0bfd0b0d182d0b5d0bbd18c",
+      "before": [],
+      "after": [
+        "Общество и окружающая среда/Торговля и покупки",
+        "Человек/Люди/Общение и социальные роли"
+      ]
+    },
+    {
+      "id": "lex-v2-d0bfd180d0b8d0bdd186",
+      "before": [],
+      "after": [
+        "Игры, творчество и увлечения/Сказочные персонажи и предметы"
+      ]
+    },
+    {
+      "id": "lex-v2-d0bfd180d0b8d0bdd186d0b5d181d181d0b0",
+      "before": [],
+      "after": [
+        "Игры, творчество и увлечения/Сказочные персонажи и предметы"
+      ]
+    },
+    {
+      "id": "lex-v2-d0bfd183d0bfd0bed0ba",
+      "before": [],
+      "after": [
+        "Человек/Части тела/Тело и конечности"
+      ]
+    },
+    {
+      "id": "lex-v2-d0bfd18fd182d0bad0b0",
+      "before": [],
+      "after": [
+        "Человек/Части тела/Тело и конечности"
+      ]
+    },
+    {
+      "id": "lex-v2-d181d0bad0b5d0bbd0b5d182",
+      "before": [],
+      "after": [
+        "Расширенный словарь/Строение тела"
+      ]
+    },
+    {
+      "id": "lex-v2-d181d0bed181d0b5d0b4",
+      "before": [],
+      "after": [
+        "Человек/Люди/Общение и социальные роли"
+      ]
+    },
+    {
+      "id": "lex-v2-d181d0bed181d0b5d0b4d0bad0b0",
+      "before": [],
+      "after": [
+        "Человек/Люди/Общение и социальные роли"
+      ]
+    },
+    {
+      "id": "lex-v2-d181d0bfd0b8d0bdd0b0",
+      "before": [],
+      "after": [
+        "Человек/Части тела/Тело и конечности"
+      ]
+    },
+    {
+      "id": "lex-v2-d181d182d0b0d180d0b8d0ba",
+      "before": [],
+      "after": [
+        "Человек/Люди/Дети и взрослые"
+      ]
+    },
+    {
+      "id": "lex-v2-d181d182d0b0d180d183d188d0bad0b0",
+      "before": [],
+      "after": [
+        "Человек/Люди/Дети и взрослые"
+      ]
+    },
+    {
+      "id": "lex-v2-d181d182d183d0bfd0bdd18f",
+      "before": [],
+      "after": [
+        "Человек/Части тела/Тело и конечности"
+      ]
+    },
+    {
+      "id": "lex-v2-d181d183d180d0b8d0bad0b0d182",
+      "before": [
+        "Животный мир/Дикие животные/Жарких стран и других регионов"
+      ],
+      "after": [
+        "Расширенный словарь/Животные"
+      ]
+    },
+    {
+      "id": "lex-v2-d182d0b0d180d0b0d0bdd182d183d0bb",
+      "before": [
+        "Животный мир/Другие беспозвоночные"
+      ],
+      "after": [
+        "Расширенный словарь/Животные"
+      ]
+    },
+    {
+      "id": "lex-v2-d182d0b5d0bbd0be",
+      "before": [],
+      "after": [
+        "Человек/Части тела/Тело и конечности"
+      ]
+    },
+    {
+      "id": "lex-v2-d182d0b5d180d0bcd0b8d182",
+      "before": [
+        "Животный мир/Насекомые"
+      ],
+      "after": [
+        "Расширенный словарь/Животные"
+      ]
+    },
+    {
+      "id": "lex-v2-d185d0bed0b7d18fd0b8d0bd",
+      "before": [],
+      "after": [
+        "Человек/Люди/Общение и социальные роли"
+      ]
+    },
+    {
+      "id": "lex-v2-d187d0b0d181d0bed0b2d189d0b8d0ba",
+      "before": [
+        "Человек/Профессии"
+      ],
+      "after": [
+        "Расширенный словарь/Профессии и занятия"
+      ]
+    },
+    {
+      "id": "lex-v2-d188d0b5d18f",
+      "before": [],
+      "after": [
+        "Человек/Части тела/Тело и конечности"
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d0b1d0b0d0bed0b1d0b0d0b1",
+      "before": [
+        "Растительный мир и грибы/Деревья"
+      ],
+      "after": [
+        "Расширенный словарь/Растения"
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d0bad0b8d0bfd0b0d180d0b8d181",
+      "before": [
+        "Растительный мир и грибы/Деревья"
+      ],
+      "after": [
+        "Расширенный словарь/Растения"
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d181d0b5d0bad0b2d0bed0b9d18f",
+      "before": [
+        "Растительный мир и грибы/Деревья"
+      ],
+      "after": [
+        "Расширенный словарь/Растения"
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d0b3d0bbd0b0d0b4d0b8d0bed0bbd183d181",
+      "before": [
+        "Растительный мир и грибы/Цветы"
+      ],
+      "after": [
+        "Расширенный словарь/Растения"
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d0bad180d0bed0bad183d181",
+      "before": [
+        "Растительный мир и грибы/Цветы"
+      ],
+      "after": [
+        "Расширенный словарь/Растения"
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d0bcd0bed0bdd181d182d0b5d180d0b0",
+      "before": [
+        "Растительный мир и грибы/Комнатные растения"
+      ],
+      "after": [
+        "Расширенный словарь/Растения"
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d0bad0b0d0bbd0b0d0bdd185d0bed18d",
+      "before": [
+        "Растительный мир и грибы/Комнатные растения"
+      ],
+      "after": [
+        "Расширенный словарь/Растения"
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d185d0bbd0bed180d0bed184d0b8d182d183d0bc",
+      "before": [
+        "Растительный мир и грибы/Комнатные растения"
+      ],
+      "after": [
+        "Расширенный словарь/Растения"
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d0b4d180d0b0d186d0b5d0bdd0b0",
+      "before": [
+        "Растительный мир и грибы/Комнатные растения"
+      ],
+      "after": [
+        "Расширенный словарь/Растения"
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d181d0b0d0bdd181d0b5d0b2d0b8d0b5d180d0b8d18f",
+      "before": [
+        "Растительный мир и грибы/Комнатные растения"
+      ],
+      "after": [
+        "Расширенный словарь/Растения"
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d182d0bed0bbd181d182d18fd0bdd0bad0b0",
+      "before": [
+        "Растительный мир и грибы/Комнатные растения"
+      ],
+      "after": [
+        "Расширенный словарь/Растения"
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d181d0bfd0b0d182d0b8d184d0b8d0bbd0bbd183d0bc",
+      "before": [
+        "Растительный мир и грибы/Комнатные растения"
+      ],
+      "after": [
+        "Расширенный словарь/Растения"
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d0bfd0b0d182d0b8d181d181d0bed0bd",
+      "before": [
+        "Растительный мир и грибы/Овощи",
+        "Еда и напитки/Овощи"
+      ],
+      "after": [
+        "Расширенный словарь/Продукты и растения"
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d181d0bfd0b0d180d0b6d0b0",
+      "before": [
+        "Растительный мир и грибы/Овощи",
+        "Еда и напитки/Овощи"
+      ],
+      "after": [
+        "Расширенный словарь/Продукты и растения"
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d0b1d0b0d182d0b0d182",
+      "before": [
+        "Растительный мир и грибы/Овощи",
+        "Еда и напитки/Овощи"
+      ],
+      "after": [
+        "Расширенный словарь/Продукты и растения"
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d0bfd0b0d0bfd0b0d0b9d18f",
+      "before": [
+        "Растительный мир и грибы/Фрукты",
+        "Еда и напитки/Фрукты"
+      ],
+      "after": [
+        "Расширенный словарь/Продукты и растения"
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d0bbd0b8d187d0b8",
+      "before": [
+        "Растительный мир и грибы/Фрукты",
+        "Еда и напитки/Фрукты"
+      ],
+      "after": [
+        "Расширенный словарь/Продукты и растения"
+      ]
+    },
+    {
+      "id": "ru-images-20261105-156_lama",
+      "before": [],
+      "after": [
+        "Животный мир/Домашние животные/Сельскохозяйственные животные"
+      ]
+    },
+    {
+      "id": "ru-home-20261105-fe09e4c3",
+      "before": [
+        "Дом и быт/Посуда и кухонные принадлежности/Ёмкости для хранения"
+      ],
+      "after": [
+        "Расширенный словарь/Старинные бытовые предметы"
+      ]
+    },
+    {
+      "id": "ru-home-20261105-a170b5b0",
+      "before": [
+        "Дом и быт/Предметы домашнего обихода/Освещение и электричество/Осветительные приборы"
+      ],
+      "after": [
+        "Расширенный словарь/Посуда и интерьер"
+      ]
+    },
+    {
+      "id": "ru-home-20261105-87a50edd",
+      "before": [
+        "Дом и быт/Интерьер и украшения"
+      ],
+      "after": [
+        "Дом и быт/Интерьер и украшения",
+        "Общество и окружающая среда/Праздники и события/Праздничные атрибуты"
+      ]
+    },
+    {
+      "id": "ru-home-20261105-8b40485f",
+      "before": [
+        "Дом и быт/Интерьер и украшения"
+      ],
+      "after": [
+        "Расширенный словарь/Посуда и интерьер"
+      ]
+    },
+    {
+      "id": "ru-home-20261105-4766e3b0",
+      "before": [
+        "Дом и быт/Жилище/Части дома"
+      ],
+      "after": [
+        "Дом и быт/Жилище/Части дома",
+        "Дом и быт/Части предметов/Части дверей и окон"
+      ]
+    },
+    {
+      "id": "ru-home-20261105-5b1f8d61",
+      "before": [
+        "Дом и быт/Посуда и кухонные принадлежности/Посуда для приготовления пищи"
+      ],
+      "after": [
+        "Расширенный словарь/Старинные бытовые предметы"
+      ]
+    },
+    {
+      "id": "ru-home-20261105-9e01d521",
+      "before": [
+        "Дом и быт/Посуда и кухонные принадлежности/Столовая посуда"
+      ],
+      "after": [
+        "Расширенный словарь/Посуда и интерьер"
+      ]
+    },
+    {
+      "id": "ru-home-20261105-b90057d6",
+      "before": [
+        "Дом и быт/Посуда и кухонные принадлежности/Посуда для приготовления пищи"
+      ],
+      "after": [
+        "Дом и быт/Посуда и кухонные принадлежности/Посуда для приготовления пищи",
+        "Дом и быт/Части предметов/Части посуды"
+      ]
+    },
+    {
+      "id": "ru-home-20261105-55ee0672",
+      "before": [
+        "Игры, творчество и увлечения/Шитьё и рукоделие"
+      ],
+      "after": [
+        "Игры, творчество и увлечения/Шитьё и рукоделие",
+        "Человек/Одежда, обувь и аксессуары/Части одежды"
+      ]
+    },
+    {
+      "id": "ru-home-20261105-9cb8ca12",
+      "before": [
+        "Дом и быт/Интерьер и украшения"
+      ],
+      "after": [
+        "Дом и быт/Интерьер и украшения",
+        "Общество и окружающая среда/Праздники и события/Праздничные атрибуты"
+      ]
+    },
+    {
+      "id": "ru-home-20261105-ce7981",
+      "before": [
+        "Дом и быт/Бытовая техника и электроника/Электроника"
+      ],
+      "after": [
+        "Расширенный словарь/Техника"
+      ]
+    },
+    {
+      "id": "ru-home-20261105-9fee620d",
+      "before": [
+        "Дом и быт/Посуда и кухонные принадлежности/Посуда для приготовления пищи"
+      ],
+      "after": [
+        "Расширенный словарь/Посуда и интерьер"
+      ]
+    },
+    {
+      "id": "ru-home-20261105-6e18c351",
+      "before": [
+        "Дом и быт/Посуда и кухонные принадлежности/Столовая посуда"
+      ],
+      "after": [
+        "Расширенный словарь/Посуда и интерьер"
+      ]
+    },
+    {
+      "id": "ru-home-20261105-52f9ab6e",
+      "before": [
+        "Дом и быт/Посуда и кухонные принадлежности/Кухонные инструменты"
+      ],
+      "after": [
+        "Расширенный словарь/Старинные бытовые предметы"
+      ]
+    },
+    {
+      "id": "ru-home-20261105-558058ce",
+      "before": [
+        "Дом и быт/Посуда и кухонные принадлежности/Ёмкости для хранения"
+      ],
+      "after": [
+        "Расширенный словарь/Посуда и интерьер"
+      ]
+    },
+    {
+      "id": "ru-noun-20261109-0026",
+      "before": [
+        "Человек/Одежда, обувь и аксессуары/Аксессуары"
+      ],
+      "after": [
+        "Человек/Одежда, обувь и аксессуары/Аксессуары",
+        "Общество и окружающая среда/Торговля и покупки"
+      ]
+    },
+    {
+      "id": "ru-noun-20261109-0085",
+      "before": [
+        "Общество и окружающая среда/Город и село/Здания и учреждения"
+      ],
+      "after": [
+        "Общество и окружающая среда/Город и село/Здания и учреждения",
+        "Общество и окружающая среда/Торговля и покупки"
+      ]
+    },
+    {
+      "id": "ru-noun-extra-20261109-025",
+      "before": [
+        "Общество и окружающая среда/Город и село"
+      ],
+      "after": [
+        "Общество и окружающая среда/Город и село/Здания и учреждения",
+        "Общество и окружающая среда/Учёба и образование/Учебные учреждения"
+      ]
+    },
+    {
+      "id": "ru-noun-extra-20261109-026",
+      "before": [
+        "Общество и окружающая среда/Город и село"
+      ],
+      "after": [
+        "Общество и окружающая среда/Город и село/Здания и учреждения",
+        "Общество и окружающая среда/Учёба и образование/Учебные учреждения"
+      ]
+    },
+    {
+      "id": "ru-noun-extra-20261109-027",
+      "before": [
+        "Общество и окружающая среда/Город и село"
+      ],
+      "after": [
+        "Общество и окружающая среда/Город и село/Здания и учреждения"
+      ]
+    },
+    {
+      "id": "ru-noun-extra-20261109-028",
+      "before": [
+        "Общество и окружающая среда/Город и село"
+      ],
+      "after": [
+        "Общество и окружающая среда/Город и село/Улицы и общественные пространства"
+      ]
+    },
+    {
+      "id": "ru-new-20261108-0bf35cb8f9",
+      "before": [
+        "Дом и быт/Посуда и кухонные принадлежности/Посуда для приготовления пищи"
+      ],
+      "after": [
+        "Игры, творчество и увлечения/Сказочные персонажи и предметы"
+      ]
+    },
+    {
+      "id": "ru-new-20261108-114d668efa",
+      "before": [
+        "Растительный мир и грибы"
+      ],
+      "after": [
+        "Растительный мир и грибы/Кустарники и заросли"
+      ]
+    },
+    {
+      "id": "ru-new-20261108-70a763e9e7",
+      "before": [
+        "Природа и окружающий мир/Космос"
+      ],
+      "after": [
+        "Природа и окружающий мир/Космос",
+        "Природа и окружающий мир/Космос/Космические объекты"
+      ]
+    },
+    {
+      "id": "ru-new-20261108-9e891397bc",
+      "before": [],
+      "after": [
+        "Животный мир/Уход за питомцами"
+      ]
+    },
+    {
+      "id": "useful-20261113-d0b2d0b0d182d0b0",
+      "before": [
+        "Дом и быт/Ванная комната и гигиена/Предметы личной гигиены"
+      ],
+      "after": [
+        "Дом и быт/Ванная комната и гигиена/Предметы личной гигиены",
+        "Человек/Здоровье/Лекарства и медицинские принадлежности"
+      ]
+    },
+    {
+      "id": "image-pack-20261114-89d0807e2016",
+      "before": [],
+      "after": [
+        "Дом и быт/Жилище/Виды жилища"
+      ]
+    },
+    {
+      "id": "image-pack-20261114-d74d8a2cf060",
+      "before": [],
+      "after": [
+        "Игры, творчество и увлечения/Сказочные персонажи и предметы"
+      ]
+    },
+    {
+      "id": "image-pack-20261114-7bacd0e90471",
+      "before": [],
+      "after": [
+        "Человек/Профессии"
+      ]
+    },
+    {
+      "id": "image-pack-20261114-504adad504c0",
+      "before": [],
+      "after": [
+        "Человек/Профессии"
+      ]
+    },
+    {
+      "id": "image-pack-20261114-0fde8ad57f8c",
+      "before": [],
+      "after": [
+        "Расширенный словарь/Камни и украшения"
+      ]
+    },
+    {
+      "id": "image-pack-20261114-08f02b56866a",
+      "before": [],
+      "after": [
+        "Еда и напитки/Сладости"
+      ]
+    },
+    {
+      "id": "image-pack-20261114-489bdafad7ab",
+      "before": [],
+      "after": [
+        "Человек/Одежда, обувь и аксессуары/Аксессуары"
+      ]
+    },
+    {
+      "id": "image-pack-20261114-dd82f061702e",
+      "before": [],
+      "after": [
+        "Человек/Одежда, обувь и аксессуары/Аксессуары"
+      ]
+    },
+    {
+      "id": "image-pack-20261114-398c2abb61a2",
+      "before": [],
+      "after": [
+        "Человек/Одежда, обувь и аксессуары/Аксессуары"
+      ]
+    },
+    {
+      "id": "image-pack-20261114-b0e3e8a40c2c",
+      "before": [],
+      "after": [
+        "Человек/Одежда, обувь и аксессуары/Одежда"
+      ]
+    },
+    {
+      "id": "image-pack-20261114-11d2188a1b8f",
+      "before": [],
+      "after": [
+        "Животный мир/Вымершие животные"
+      ]
+    },
+    {
+      "id": "image-pack-20261114-48e041871e4e",
+      "before": [],
+      "after": [
+        "Еда и напитки/Сладости"
+      ]
+    },
+    {
+      "id": "image-pack-20261114-6be00f4c0878",
+      "before": [],
+      "after": [
+        "Общество и окружающая среда/Праздники и события/Праздничные атрибуты"
+      ]
+    },
+    {
+      "id": "image-pack-20261114-0c3576422b7d",
+      "before": [],
+      "after": [
+        "Природа и окружающий мир/Природные объекты"
+      ]
+    },
+    {
+      "id": "image-pack-20261114-28b5e1833f5c",
+      "before": [],
+      "after": [
+        "Растительный мир и грибы/Травянистые растения"
+      ]
+    },
+    {
+      "id": "image-pack-20261114-128a960b0fb1",
+      "before": [],
+      "after": [
+        "Дом и быт/Предметы домашнего обихода/Хранение вещей"
+      ]
+    },
+    {
+      "id": "image-pack-20261114-f7ad8c5b63c0",
+      "before": [],
+      "after": [
+        "Дом и быт/Предметы домашнего обихода/Хранение вещей"
+      ]
+    },
+    {
+      "id": "image-pack-20261114-b11c136a808b",
+      "before": [],
+      "after": [
+        "Еда и напитки/Выпечка"
+      ]
+    },
+    {
+      "id": "image-pack-20261114-52f08014edee",
+      "before": [],
+      "after": [
+        "Общество и окружающая среда/Город и село/Улицы и общественные пространства"
+      ]
+    },
+    {
+      "id": "image-pack-20261114-d7b1de1ecf68",
+      "before": [],
+      "after": [
+        "Игры, творчество и увлечения/Спортивный инвентарь"
+      ]
+    },
+    {
+      "id": "image-pack-20261114-021e2551c399",
+      "before": [],
+      "after": [
+        "Игры, творчество и увлечения/Спортивный инвентарь"
+      ]
+    },
+    {
+      "id": "image-pack-20261114-2c43ed76f86c",
+      "before": [],
+      "after": [
+        "Игры, творчество и увлечения/Сказочные персонажи и предметы"
+      ]
+    },
+    {
+      "id": "image-pack-20261120-8bc8d5171df6",
+      "before": [],
+      "after": [
+        "Еда и напитки/Сладости"
+      ]
+    },
+    {
+      "id": "image-pack-20261120-d523dfc5bedb",
+      "before": [],
+      "after": [
+        "Еда и напитки/Сладости"
+      ]
+    },
+    {
+      "id": "image-pack-20261120-de5275ef5c64",
+      "before": [],
+      "after": [
+        "Общество и окружающая среда/Транспорт и специальная техника/Дорожные понятия"
+      ]
+    },
+    {
+      "id": "image-pack-20261120-144dd4e65cc5",
+      "before": [],
+      "after": [
+        "Человек/Уход за собой/Косметика"
+      ]
+    },
+    {
+      "id": "image-pack-20261120-3deecb9cef23",
+      "before": [],
+      "after": [
+        "Человек/Уход за собой/Косметика"
+      ]
+    },
+    {
+      "id": "image-pack-20261120-33fa94f97034",
+      "before": [],
+      "after": [
+        "Человек/Уход за собой/Косметика"
+      ]
+    },
+    {
+      "id": "image-pack-20261120-f13b9379ecf4",
+      "before": [],
+      "after": [
+        "Человек/Уход за собой/Косметика"
+      ]
+    },
+    {
+      "id": "image-pack-20261120-688267b382d5",
+      "before": [],
+      "after": [
+        "Еда и напитки/Выпечка"
+      ]
+    },
+    {
+      "id": "image-pack-20261120-d2c46b77a8b0",
+      "before": [],
+      "after": [
+        "Еда и напитки/Выпечка"
+      ]
+    },
+    {
+      "id": "image-pack-20261120-307d9c06abbf",
+      "before": [],
+      "after": [
+        "Игры, творчество и увлечения/Музыка и выступления"
+      ]
+    },
+    {
+      "id": "image-pack-20261120-ac746bb25fd4",
+      "before": [],
+      "after": [
+        "Человек/Профессии"
+      ]
+    },
+    {
+      "id": "image-pack-20261120-0dfbf5e88cc6",
+      "before": [],
+      "after": [
+        "Человек/Профессии"
+      ]
+    },
+    {
+      "id": "image-pack-20261120-301d744f3f66",
+      "before": [],
+      "after": [
+        "Человек/Профессии"
+      ]
+    },
+    {
+      "id": "image-pack-20261120-7ea474a52ebe",
+      "before": [],
+      "after": [
+        "Человек/Профессии"
+      ]
+    },
+    {
+      "id": "image-pack-20261120-2434039d0026",
+      "before": [],
+      "after": [
+        "Человек/Профессии"
+      ]
+    },
+    {
+      "id": "image-pack-20261120-790c065a3241",
+      "before": [],
+      "after": [
+        "Человек/Профессии"
+      ]
+    },
+    {
+      "id": "image-pack-20261120-2c97720d10aa",
+      "before": [],
+      "after": [
+        "Игры, творчество и увлечения/Сказочные персонажи и предметы"
+      ]
+    },
+    {
+      "id": "image-pack-20261120-dcb486fa89bb",
+      "before": [],
+      "after": [
+        "Расширенный словарь/Специальные предметы и занятия"
+      ]
+    },
+    {
+      "id": "image-pack-20261120-750cd2044ccd",
+      "before": [],
+      "after": [
+        "Дом и быт/Предметы домашнего обихода/Хранение вещей"
+      ]
+    },
+    {
+      "id": "ru-editorial-gap-20261123-2ba91fdab4a76ca8",
+      "before": [],
+      "after": [
+        "Дом и быт/Части предметов/Части мебели"
+      ]
+    },
+    {
+      "id": "ru-editorial-gap-20261123-edf837b9e99a588d",
+      "before": [],
+      "after": [
+        "Дом и быт/Части предметов/Части мебели"
+      ]
+    },
+    {
+      "id": "ru-editorial-gap-20261123-435ddffa8137120a",
+      "before": [],
+      "after": [
+        "Дом и быт/Части предметов/Части мебели"
+      ]
+    },
+    {
+      "id": "ru-editorial-gap-20261123-ca0f1043a4221ecf",
+      "before": [],
+      "after": [
+        "Дом и быт/Части предметов/Части мебели"
+      ]
+    },
+    {
+      "id": "ru-editorial-gap-20261123-f544370d096c311e",
+      "before": [],
+      "after": [
+        "Дом и быт/Части предметов/Части мебели"
+      ]
+    },
+    {
+      "id": "ru-editorial-gap-20261123-f64e065e73be6f67",
+      "before": [
+        "Дом и быт/Мебель"
+      ],
+      "after": [
+        "Расширенный словарь/Старинные бытовые предметы"
+      ]
+    },
+    {
+      "id": "ru-editorial-gap-20261123-1b794ffe762af4ac",
+      "before": [
+        "Дом и быт/Мебель"
+      ],
+      "after": [
+        "Расширенный словарь/Старинные бытовые предметы"
+      ]
+    },
+    {
+      "id": "ru-editorial-gap-20261123-7ac5f106aab9ccda",
+      "before": [
+        "Дом и быт/Предметы домашнего обихода"
+      ],
+      "after": [
+        "Дом и быт/Уборка и стирка/Бельё"
+      ]
+    },
+    {
+      "id": "ru-editorial-gap-20261123-4aa311850100a8de",
+      "before": [],
+      "after": [
+        "Животный мир/Жилища животных"
+      ]
+    },
+    {
+      "id": "ru-editorial-gap-20261123-c12cd41bb4f37ba3",
+      "before": [],
+      "after": [
+        "Животный мир/Жилища животных"
+      ]
+    },
+    {
+      "id": "ru-editorial-gap-20261123-0b20e47d49172509",
+      "before": [],
+      "after": [
+        "Животный мир/Жилища животных"
+      ]
+    },
+    {
+      "id": "ru-editorial-gap-20261123-d84927bcdfaf8b76",
+      "before": [],
+      "after": [
+        "Животный мир/Жилища животных"
+      ]
+    },
+    {
+      "id": "ru-editorial-gap-20261123-fccbd49255fd8455",
+      "before": [],
+      "after": [
+        "Животный мир/Жилища животных"
+      ]
+    },
+    {
+      "id": "ru-editorial-gap-20261123-50b5335ce0f9d9dd",
+      "before": [],
+      "after": [
+        "Животный мир/Жилища животных"
+      ]
+    },
+    {
+      "id": "ru-editorial-gap-20261123-4b2dab1fc64f76df",
+      "before": [],
+      "after": [
+        "Животный мир/Жилища животных"
+      ]
+    },
+    {
+      "id": "ru-editorial-gap-20261123-7d873ad573e2697f",
+      "before": [],
+      "after": [
+        "Животный мир/Жилища животных"
+      ]
+    },
+    {
+      "id": "ru-editorial-gap-20261123-540ace8499d262d2",
+      "before": [],
+      "after": [
+        "Животный мир/Жилища животных"
+      ]
+    },
+    {
+      "id": "modular-noun-4dc0aff8b16799538d5887ab",
+      "before": [
+        "Человек/Люди"
+      ],
+      "after": [
+        "Человек/Люди",
+        "Игры, творчество и увлечения/Сказочные персонажи и предметы"
+      ]
+    },
+    {
+      "id": "modular-noun-d8ae1283edd65027f404d1be",
+      "before": [
+        "Человек/Люди"
+      ],
+      "after": [
+        "Человек/Люди",
+        "Игры, творчество и увлечения/Сказочные персонажи и предметы"
+      ]
+    },
+    {
+      "id": "modular-noun-f4e1d8491b1bc73552417446",
+      "before": [
+        "Человек/Профессии"
+      ],
+      "after": [
+        "Человек/Профессии",
+        "Расширенный словарь/Профессии и занятия"
+      ]
+    },
+    {
+      "id": "modular-noun-ccf302483fd6e2d057da79a3",
+      "before": [
+        "Человек/Люди"
+      ],
+      "after": [
+        "Человек/Люди",
+        "Расширенный словарь/Профессии и занятия"
+      ]
+    },
+    {
+      "id": "modular-noun-6ae9ca619966cf72d428a9eb",
+      "before": [
+        "Человек/Профессии"
+      ],
+      "after": [
+        "Человек/Профессии",
+        "Расширенный словарь/Профессии и занятия"
+      ]
+    },
+    {
+      "id": "modular-noun-de1ccfdbf43938cf20d7b819",
+      "before": [
+        "Дом и быт/Предметы домашнего обихода/Прочие бытовые предметы"
+      ],
+      "after": [
+        "Дом и быт/Предметы домашнего обихода/Прочие бытовые предметы",
+        "Человек/Здоровье/Лекарства и медицинские принадлежности"
+      ]
+    },
+    {
+      "id": "modular-noun-3437d18792c14db9d259b7d7",
+      "before": [
+        "Человек/Профессии"
+      ],
+      "after": [
+        "Человек/Профессии",
+        "Расширенный словарь/Профессии и занятия"
+      ]
+    },
+    {
+      "id": "modular-noun-b1646280f6609ff0963aad1e",
+      "before": [
+        "Дом и быт/Предметы домашнего обихода/Прочие бытовые предметы"
+      ],
+      "after": [
+        "Дом и быт/Предметы домашнего обихода/Прочие бытовые предметы",
+        "Человек/Здоровье/Лекарства и медицинские принадлежности"
+      ]
+    },
+    {
+      "id": "modular-noun-f4ec40292a1f0ff78dc3aaa5",
+      "before": [
+        "Человек/Люди"
+      ],
+      "after": [
+        "Человек/Люди",
+        "Игры, творчество и увлечения/Сказочные персонажи и предметы"
+      ]
+    }
+  ]
+}

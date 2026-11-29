@@ -64,5 +64,10 @@
 {"id":"image-pack-20261120-301d744f3f66","fields":{"morphology":{"status":"pending","data":{}}}},
 {"id":"image-pack-20261123-30fa6e611a11","fields":{"morphology":{"status":"automatic_candidate_needs_review","data":{"automatic_proposal":{"source":"pymorphy3","status":"suggested","usable_for_generation":false,"lemma":"арка","part_of_speech":"NOUN","grammemes":"NOUN,inan,femn sing,nomn","score":0.3333,"forms":{"nomn_sing":"арка","gent_sing":"арки","datv_sing":"арке","accs_sing":"арку","ablt_sing":"аркой","loct_sing":"арке","nomn_plur":"арки","gent_plur":"арок","accs_plur":"арки","count_1":"арка","count_2":"арки","count_5":"арок","datv_plur":"аркам","ablt_plur":"арками","loct_plur":"арках"},"flags":["homograph_or_ambiguous_analysis","countability_unverified"]}}}}},
 {"id":"ru-noun-import-20261115-kryuchok","fields":{"morphology":{"status":"pending","data":{}}}},
-{"id":"ru-attr-20261129-cunning","fields":{"morphology":{"status":"pending_automatic_analysis","data":{}}}}
+{"id":"ru-attr-20261129-cunning","fields":{"morphology":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"modular-noun-167ab8d3a355d669a509b81f","fields":{"morphology":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"modular-noun-f0dd6315c85b71c705f426c6","fields":{"morphology":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"modular-noun-03cf8634624472a060488428","fields":{"morphology":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"modular-noun-228a01b156d507f13e7d632d","fields":{"morphology":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"modular-noun-a8f306e066031554470585fc","fields":{"morphology":{"status":"pending_automatic_analysis","data":{}}}}
 ]

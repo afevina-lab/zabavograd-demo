@@ -44,5 +44,7 @@
 {"id":"ru-attr-20261109-155","fields":{"phonetic_tags":{"status":"pending","data":{}}}},
 {"id":"ru-new-20261108-04e7f5b890","fields":{"phonetic_tags":{"status":"pending","data":null}}},
 {"id":"ru-new-20261108-370345bb3c","fields":{"phonetic_tags":{"status":"pending","data":null}}},
-{"id":"ru-new-20261108-70a763e9e7","fields":{"phonetic_tags":{"status":"automatic_candidate_needs_review","data":{"sound_tokens":["п","л","а","н'","э","т","а"],"stress_syllable":2,"syllable_count":3,"stressed_vowel":"э","automatic_proposal":{"source":"nsu-ai/russian_g2p","status":"suggested","accented":"плане+та","usable_for_automatic_target_selection":"only_letter_aligned_and_not_before_soft_consonant","not_methodically_verified":true}}}}}
+{"id":"ru-new-20261108-70a763e9e7","fields":{"phonetic_tags":{"status":"automatic_candidate_needs_review","data":{"sound_tokens":["п","л","а","н'","э","т","а"],"stress_syllable":2,"syllable_count":3,"stressed_vowel":"э","automatic_proposal":{"source":"nsu-ai/russian_g2p","status":"suggested","accented":"плане+та","usable_for_automatic_target_selection":"only_letter_aligned_and_not_before_soft_consonant","not_methodically_verified":true}}}}},
+{"id":"modular-noun-cc7025dedb001fa7aa5f22db","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"modular-noun-0d34257050e046e79bf5954c","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}}
 ]
