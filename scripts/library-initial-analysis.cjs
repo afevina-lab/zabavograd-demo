@@ -52,12 +52,31 @@ function plan(db,draft,expected){
  assert(Array.isArray(draft.entries),'Missing draft entries');
  const out=structuredClone(db),byId=new Map(out.entries.map(e=>[e.id,e])),seen=new Set();
  assert.equal(byId.size,out.entries.length,'Duplicate source ID');
- const stats={changed:0,phonetic_candidates:0,morphology_candidates:0,protected_or_unusable:0};
+ const refresh=draft.scope?.refresh_phonetics===true;
+ const stats={changed:0,phonetic_candidates:0,morphology_candidates:0,protected_or_unusable:0,...(refresh?{phonetic_unavailable:0}: {})};
  for(const row of draft.entries){
   assert(row&&typeof row.id==='string'&&!seen.has(row.id),'Duplicate/invalid draft ID');seen.add(row.id);
   const e=byId.get(row.id);assert(e,'Unknown draft ID '+row.id);
   assert.equal(row.lemma,e.lemma,'Draft lemma differs '+row.id);
   assert.deepEqual(row.meaning??null,e.meaning??null,'Draft meaning differs '+row.id);
+  if(refresh){
+   assert(draft.scope.domain==='phonetics','Refresh must not alter morphology');
+   const before=JSON.stringify(e),p=phonetics(row.phonetic);
+   if(p){
+    require('./library-phonetic-review.cjs').validateSoundData(p);
+    const accented=p.accented,letter=accented?.[accented.indexOf('+')-1]??null;
+    e.phonetic_tags={status:candidate,data:{sound_tokens:p.sound_tokens,stress_syllable:p.stress_syllable,syllable_count:p.syllable_count,stressed_vowel:p.stressed_vowel,stressed_letter:letter,sound_count:p.sound_tokens.length,consonant_count:p.sound_tokens.length-p.syllable_count,stress_status:'automatic_g2p',automatic_proposal:{source:p.source,status:'suggested',accented,usable_for_automatic_target_selection:'only_letter_aligned_and_not_before_soft_consonant'}}};
+    stats.phonetic_candidates++;
+   }else{
+    assert(row.phonetic?.status!=='candidate_needs_review','Invalid analyzer output '+row.id);
+    e.phonetic_tags={status:pending,data:null,analysis:{source:'nsu-ai/russian_g2p',status:'unavailable',reason:row.phonetic?.reason||row.phonetic?.status||'no_result'}};
+    stats.phonetic_unavailable++;
+   }
+   if(e.machine_analysis){delete e.machine_analysis.phonetic;if(!Object.keys(e.machine_analysis).length)delete e.machine_analysis;}
+   (e.metadata_completion??={}).speech=e.phonetic_tags.status;
+   if(JSON.stringify(e)!==before)stats.changed++;
+   continue;
+  }
   if(e.kind==='digit'||e.kind==='country'){stats.protected_or_unusable++;continue;}
   const m=fill(e,'morphology',morphology(e,row.morphology));
   const p=fill(e,'phonetic_tags',phonetics(row.phonetic));

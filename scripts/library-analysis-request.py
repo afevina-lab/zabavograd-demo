@@ -14,7 +14,7 @@ def module(name, filename):
     return mod
 
 def selected(entry, req):
-    return (entry.get("language") == "ru" and entry.get("kind") == "word"
+    return (entry.get("language") == "ru" and (entry.get("kind") == "word" or req.get("refresh_phonetics", False))
             and (req.get("weight") is None or entry.get("selection", {}).get("base_weight") == req["weight"])
             and (req.get("part_of_speech") is None or entry.get("part_of_speech") == req["part_of_speech"])
             and (req.get("category") is None or any(c.get("path") == req["category"] or

@@ -9,7 +9,7 @@ const writer=require('./library-analysis-writer.cjs');
 const root=path.resolve(__dirname,'..');
 function validate(r){
  assert(r&&typeof r==='object'&&!Array.isArray(r),'Expected request object');
- const allowed=['version','source_sha256','mode','domain','weight','part_of_speech','category','limit','validate_candidate','ids','pending_only'];
+ const allowed=['version','source_sha256','mode','domain','weight','part_of_speech','category','limit','validate_candidate','ids','pending_only','refresh_phonetics'];
  assert(Object.keys(r).every(k=>allowed.includes(k)),'Unexpected request key');
  assert.equal(r.version,1);assert(/^[a-f0-9]{64}$/.test(r.source_sha256||''),'Exact source fingerprint required');
  assert(['initial','extend','constructicon','framebank','ruwordnet'].includes(r.mode),'Unknown analysis mode');
@@ -20,6 +20,7 @@ function validate(r){
  if(r.limit!==undefined)assert(Number.isInteger(r.limit)&&r.limit>=1&&r.limit<=2500,'Invalid limit');
  if(r.ids!==undefined)assert(Array.isArray(r.ids)&&r.ids.length>0&&r.ids.length<=2500&&new Set(r.ids).size===r.ids.length&&r.ids.every(id=>typeof id==='string'),'Invalid selected IDs');
  if(r.pending_only!==undefined)assert(typeof r.pending_only==='boolean','Invalid pending_only');
+ if(r.refresh_phonetics!==undefined)assert(typeof r.refresh_phonetics==='boolean'&&r.mode==='initial'&&r.domain==='phonetics','Phonetic refresh requires phonetics-only analysis');
  if(r.validate_candidate!==undefined)assert(typeof r.validate_candidate==='boolean','Invalid validation option');
  if(['constructicon','framebank','ruwordnet'].includes(r.mode))assert(Object.keys(r).every(k=>['version','source_sha256','mode'].includes(k)),'External sources use full library');
  return r;
