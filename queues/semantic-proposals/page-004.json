@@ -1,15 +1,5 @@
 [
   {
-    "id": "ru-r-add-d18ed0bfd0b8d182d0b5d180",
-    "lemma": "юпитер",
-    "weight": 30
-  },
-  {
-    "id": "ru-r-extra-013",
-    "lemma": "двор",
-    "weight": 30
-  },
-  {
     "id": "ru-r-extra-024",
     "lemma": "рукав",
     "weight": 30
@@ -197,6 +187,16 @@
   {
     "id": "ru-action-20261109-0028",
     "lemma": "давать",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0029",
+    "lemma": "дарить",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0030",
+    "lemma": "двигать",
     "weight": 0
   }
 ]

@@ -27,11 +27,9 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 57,
-      "by_type": {
-        "possibly_has_property": 57
-      },
-      "verified": 57,
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -225,11 +223,9 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 66,
-      "by_type": {
-        "possibly_has_property": 66
-      },
-      "verified": 66,
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -535,11 +531,9 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 45,
-      "by_type": {
-        "possibly_has_property": 45
-      },
-      "verified": 45,
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -845,14 +839,13 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 19,
+      "total": 10,
       "by_type": {
         "antonym": 1,
         "same_root": 1,
-        "possibly_has_property": 9,
         "typically_has_property": 8
       },
-      "verified": 19,
+      "verified": 10,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -888,14 +881,13 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 13,
+      "total": 4,
       "by_type": {
         "antonym": 1,
         "same_root": 1,
-        "possibly_has_property": 9,
         "typically_has_property": 2
       },
-      "verified": 13,
+      "verified": 4,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -1421,12 +1413,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 17,
+      "total": 1,
       "by_type": {
-        "same_root": 1,
-        "possibly_has_property": 16
+        "same_root": 1
       },
-      "verified": 17,
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

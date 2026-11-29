@@ -3,9 +3,9 @@
   "source": {
     "master": {
       "path": "generated V2 from modules",
-      "sha256": "9a73e7b746863cb87014cb8cd350ac51aa8a0b19119630a530b26936f070ef52",
-      "git_blob": "a10b7905b1197774699e6b55efcecb03dba6bcb2",
-      "bytes": 27054102,
+      "sha256": "3e4d603f3b2dbd1dea94c08cd0681b231b269edd7dd371429f7b2ea88bcd6290",
+      "git_blob": "50aa48d60feb2a68be6c6ae91d9ef20fb4fe53cf",
+      "bytes": 25232869,
       "mode": "modules"
     },
     "syllables": {
@@ -27,9 +27,9 @@
       "bytes": 5054
     }
   },
-  "entries": 2021,
+  "entries": 2022,
   "categories": 234,
-  "relations": 5566,
+  "relations": 3194,
   "page_size": 40,
   "pages": [
     {
@@ -401,25 +401,25 @@
       "weight": 0,
       "count": 40,
       "first_id": "ru-attr-20261109-157",
-      "last_id": "ru-new-20261102-0103"
+      "last_id": "ru-new-20261102-0102"
     },
     {
       "file": "weight-0/page-014.json",
       "weight": 0,
       "count": 40,
-      "first_id": "ru-new-20261102-0104",
-      "last_id": "ru-sem-20261105-87f58e97"
+      "first_id": "ru-new-20261102-0103",
+      "last_id": "ru-sem-20261105-86d3d4dc"
     },
     {
       "file": "weight-0/page-015.json",
       "weight": 0,
-      "count": 38,
-      "first_id": "ru-sem-20261105-8c7cc097",
+      "count": 39,
+      "first_id": "ru-sem-20261105-87f58e97",
       "last_id": "ru-sem-20261105-f84f7551"
     }
   ],
   "weights": {
-    "0": 598,
+    "0": 599,
     "10": 13,
     "20": 253,
     "30": 247,
@@ -431,7 +431,7 @@
     "automatic_candidate_needs_review": 1337,
     "filled_with_explicit_extended_cases": 259,
     "pending": 240,
-    "pending_automatic_analysis": 185
+    "pending_automatic_analysis": 186
   },
   "morphology_status": {
     "automatic_candidate_needs_review": 1426,
@@ -439,60 +439,60 @@
     "filled_with_explicit_extended_cases": 259,
     "machine_checked_forms_subset": 22,
     "pending": 61,
-    "pending_automatic_analysis": 72
+    "pending_automatic_analysis": 73
   },
   "fields": {
     "id": {
-      "entries": 2021,
-      "value_bytes": 59467
+      "entries": 2022,
+      "value_bytes": 59493
     },
     "lemma": {
-      "entries": 2021,
-      "value_bytes": 31335
+      "entries": 2022,
+      "value_bytes": 31349
     },
     "language": {
-      "entries": 2021,
-      "value_bytes": 8084
+      "entries": 2022,
+      "value_bytes": 8088
     },
     "meaning": {
-      "entries": 2021,
-      "value_bytes": 14475
+      "entries": 2022,
+      "value_bytes": 14601
     },
     "kind": {
-      "entries": 2021,
-      "value_bytes": 12202
+      "entries": 2022,
+      "value_bytes": 12208
     },
     "selection": {
-      "entries": 2021,
-      "value_bytes": 170840
+      "entries": 2022,
+      "value_bytes": 170929
     },
     "categories": {
-      "entries": 2021,
-      "value_bytes": 218947
+      "entries": 2022,
+      "value_bytes": 219043
     },
     "phonetic_tags": {
-      "entries": 2021,
-      "value_bytes": 1039923
+      "entries": 2022,
+      "value_bytes": 1039972
     },
     "morphology": {
-      "entries": 2021,
-      "value_bytes": 2755286
+      "entries": 2022,
+      "value_bytes": 2755335
     },
     "illustrations": {
-      "entries": 2021,
-      "value_bytes": 401606
+      "entries": 2022,
+      "value_bytes": 401685
     },
     "metadata_completion": {
       "entries": 1976,
       "value_bytes": 243287
     },
     "legacy_source": {
-      "entries": 1960,
-      "value_bytes": 1865606
+      "entries": 1961,
+      "value_bytes": 1865610
     },
     "editorial": {
-      "entries": 2021,
-      "value_bytes": 311330
+      "entries": 2022,
+      "value_bytes": 311569
     },
     "external_linguistic_proposals": {
       "entries": 450,
@@ -503,16 +503,16 @@
       "value_bytes": 5771
     },
     "part_of_speech": {
-      "entries": 767,
-      "value_bytes": 5479
+      "entries": 768,
+      "value_bytes": 5490
     },
     "machine_analysis": {
       "entries": 1434,
       "value_bytes": 2773409
     },
     "lexical_eligible_by_default": {
-      "entries": 760,
-      "value_bytes": 3610
+      "entries": 761,
+      "value_bytes": 3615
     },
     "usage_modes": {
       "entries": 10,
@@ -521,10 +521,6 @@
     "lexical_tasks": {
       "entries": 10,
       "value_bytes": 450
-    },
-    "semantic_review_proposals": {
-      "entries": 2,
-      "value_bytes": 2626
     },
     "public_release_snapshot": {
       "entries": 25,
@@ -539,9 +535,9 @@
   "draft_source_verified": false,
   "queues": {
     "phonetic-gaps": {
-      "count": 400,
+      "count": 401,
       "by_weight": {
-        "0": 292,
+        "0": 293,
         "10": 6,
         "20": 30,
         "30": 31,
@@ -589,6 +585,10 @@
         {
           "file": "queues/phonetic-gaps/page-010.json",
           "count": 40
+        },
+        {
+          "file": "queues/phonetic-gaps/page-011.json",
+          "count": 1
         }
       ]
     },
@@ -743,9 +743,9 @@
       ]
     },
     "morphology-gaps": {
-      "count": 40,
+      "count": 41,
       "by_weight": {
-        "0": 1,
+        "0": 2,
         "20": 4,
         "30": 10,
         "50": 10,
@@ -756,6 +756,10 @@
         {
           "file": "queues/morphology-gaps/page-001.json",
           "count": 40
+        },
+        {
+          "file": "queues/morphology-gaps/page-002.json",
+          "count": 1
         }
       ]
     },
@@ -947,9 +951,9 @@
       ]
     },
     "illustration-review": {
-      "count": 1444,
+      "count": 1445,
       "by_weight": {
-        "0": 518,
+        "0": 519,
         "10": 13,
         "20": 236,
         "30": 198,
@@ -1104,19 +1108,19 @@
         },
         {
           "file": "queues/illustration-review/page-037.json",
-          "count": 4
+          "count": 5
         }
       ]
     },
     "semantic-proposals": {
-      "count": 453,
+      "count": 450,
       "by_weight": {
-        "0": 322,
+        "0": 321,
         "20": 8,
         "30": 24,
-        "50": 41,
+        "50": 40,
         "70": 31,
-        "100": 27
+        "100": 26
       },
       "pages": [
         {
@@ -1165,7 +1169,7 @@
         },
         {
           "file": "queues/semantic-proposals/page-012.json",
-          "count": 13
+          "count": 10
         }
       ]
     },

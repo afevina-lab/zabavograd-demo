@@ -1,15 +1,5 @@
 [
   {
-    "id": "ru-attr-20261109-103",
-    "lemma": "сильный",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-104",
-    "lemma": "слабый",
-    "weight": 0
-  },
-  {
     "id": "ru-attr-20261109-111",
     "lemma": "долгий",
     "weight": 0
@@ -165,11 +155,6 @@
     "weight": 0
   },
   {
-    "id": "ru-sem-20261105-ab4c872f",
-    "lemma": "тупой",
-    "weight": 0
-  },
-  {
     "id": "ru-sem-20261105-aca36a39",
     "lemma": "стирать",
     "weight": 0
@@ -197,6 +182,21 @@
   {
     "id": "ru-sem-20261105-c02aa5dd",
     "lemma": "выключать",
+    "weight": 0
+  },
+  {
+    "id": "ru-sem-20261105-c3103cb9",
+    "lemma": "хрустальный",
+    "weight": 0
+  },
+  {
+    "id": "ru-sem-20261105-c390b4f",
+    "lemma": "полный",
+    "weight": 0
+  },
+  {
+    "id": "ru-sem-20261105-cc0abd",
+    "lemma": "доставать",
     "weight": 0
   }
 ]

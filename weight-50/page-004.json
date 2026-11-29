@@ -27,12 +27,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 6,
+      "total": 2,
       "by_type": {
         "typically_has_property": 1,
-        "possibly_has_property": 5
+        "possibly_has_property": 1
       },
-      "verified": 6,
+      "verified": 2,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -148,12 +148,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 6,
+      "total": 2,
       "by_type": {
         "typically_has_property": 1,
-        "possibly_has_property": 5
+        "possibly_has_property": 1
       },
-      "verified": 6,
+      "verified": 2,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -261,12 +261,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 7,
+      "total": 1,
       "by_type": {
-        "part_of": 1,
-        "possibly_has_property": 6
+        "part_of": 1
       },
-      "verified": 7,
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -300,13 +299,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 7,
+      "total": 2,
       "by_type": {
         "used_for": 1,
-        "possibly_has_property": 5,
         "typically_has_property": 1
       },
-      "verified": 7,
+      "verified": 2,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -378,12 +376,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 6,
+      "total": 1,
       "by_type": {
-        "used_for": 1,
-        "possibly_has_property": 5
+        "used_for": 1
       },
-      "verified": 6,
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -535,11 +532,9 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 8,
-      "by_type": {
-        "possibly_has_property": 8
-      },
-      "verified": 8,
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -687,11 +682,9 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 2,
-      "by_type": {
-        "possibly_has_property": 2
-      },
-      "verified": 2,
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -766,12 +759,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 5,
+      "total": 1,
       "by_type": {
-        "used_for": 1,
-        "possibly_has_property": 4
+        "used_for": 1
       },
-      "verified": 5,
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -885,11 +877,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 13,
+      "total": 1,
       "by_type": {
-        "possibly_has_property": 13
+        "possibly_has_property": 1
       },
-      "verified": 13,
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -961,14 +953,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 13,
+      "total": 5,
       "by_type": {
         "is_a": 1,
-        "possibly_has_property": 10,
+        "possibly_has_property": 2,
         "typically_has_property": 1,
         "possibly_does": 1
       },
-      "verified": 13,
+      "verified": 5,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -1003,12 +995,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 9,
+      "total": 1,
       "by_type": {
-        "typically_contains": 1,
-        "possibly_has_property": 8
+        "typically_contains": 1
       },
-      "verified": 9,
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -1082,12 +1073,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 14,
+      "total": 1,
       "by_type": {
-        "typically_contains": 1,
-        "possibly_has_property": 13
+        "typically_contains": 1
       },
-      "verified": 14,
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -1260,12 +1250,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 9,
+      "total": 3,
       "by_type": {
         "is_a": 1,
-        "possibly_has_property": 8
+        "possibly_has_property": 2
       },
-      "verified": 8,
+      "verified": 2,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -1305,12 +1295,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 7,
+      "total": 1,
       "by_type": {
-        "used_for": 1,
-        "possibly_has_property": 6
+        "used_for": 1
       },
-      "verified": 7,
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -1350,14 +1339,13 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 12,
+      "total": 4,
       "by_type": {
         "is_a": 1,
-        "possibly_has_property": 8,
         "typically_does": 1,
         "possibly_does": 2
       },
-      "verified": 11,
+      "verified": 3,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
