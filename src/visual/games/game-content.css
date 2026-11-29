@@ -19,3 +19,4 @@
 .matching-anchor[data-appearance=word]>.matching-word-text{font-size:clamp(14px,3vw,32px)}
 
 .matching-word-card,.matching-anchor[data-appearance=word]{background:var(--ui-paper);border:1px solid var(--ui-field-edge);border-image:none;border-radius:12px;box-shadow:0 2px 5px #0002}
+.matching-word-card[aria-pressed=true]{border-color:var(--ui-accent)}

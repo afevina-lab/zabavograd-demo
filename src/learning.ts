@@ -4,7 +4,7 @@ import {mathMaterial,type MathSettings} from './math-material.ts';
 import {contentKinds,effectivePatterns,matchesReading,materialCandidates,type ReadingOptions,type ContentKind,type Pattern} from './reading.ts';
 import type {Word,Filters,SoundOccurrence as MaterialSoundOccurrence} from './material-types.ts';
 import {pickWords} from './material-selection.ts';
-import {canSelectAutomatically,isCanonicalMaterial,materialWeight} from './material-policy.ts';
+import {hasROpposition,canSelectAutomatically,isCanonicalMaterial,materialWeight} from './material-policy.ts';
 export const groups:Record<string,string[]>={'Ранний онтогенез':['м',"м'",'н',"н'",'п',"п'",'б',"б'",'т',"т'",'д',"д'",'к',"к'",'г',"г'",'х',"х'",'в',"в'",'ф',"ф'"],'Гласные':['а','о','у','ы','э','и'],'Свистящие':['с',"с'",'з',"з'",'ц'],'Шипящие':['ш','ж',"ч'","щ'"],'Соноры':["й'",'р',"р'",'л',"л'"]};
 export const positions=['начало','середина','конец','после согласного','перед согласным','несколько вхождений'];
 export type SoundOccurrence=MaterialSoundOccurrence;
@@ -71,7 +71,7 @@ function matchesMaterial(w:Word,f:Filters,l:Learning):boolean {
  const base=contentAllowed&&(l.mode==='reading'?matchesReading(w,l)&&(!!w.materialKind||!l.sounds.length||l.sounds.some(s=>matchesSound(w,s,l))):l.mode==='any'?true:l.mode==='lexical'?lexical:l.mode==='structure'?structure:(w.materialKind==='syllables'||structure)&&l.sounds.some(s=>matchesSound(w,s,l)));
  const forbidden=(l.excludedSounds||[]).filter(s=>!l.sounds.includes(s));
  const soundAllowed=l.mode==='reading'&&!l.sounds.length||!forbidden.length||(!!w.phonemes&&!forbidden.some(s=>containsExcludedSound(w,s)));
- const allowed=base&&(!f.noOpposition||l.mode!=='automation'||l.sounds[0]!=='р'||w.opposition.length===0);
+ const allowed=base&&(!f.noOpposition||l.mode!=='automation'||l.sounds[0]!=='р'||!hasROpposition(w));
  return soundAllowed&&(allowed||(l.additional||[]).some(r=>matchesMaterial(w,r.filters,r.learning)))&&!(l.exclusions||[]).some(r=>matchesMaterial(w,r.filters,r.learning));
 }
 export function learningPool(words:Word[],f:Filters,l:Learning,automatic=true){if(l.mode==='exercise'){if(!l.exercise)return [];const approved=l.selectionMode==='approved'?new Set((l.approvedWordIds||[]).map(id=>words.find(w=>w.id===id)?.aliasOf||id)):null;const material=words.filter(w=>(!approved||approved.has(w.id))&&(!l.categoryPaths?.length||w.categories?.some(p=>l.categoryPaths!.includes(p))));return generateExerciseWords(material,l.exercise);}if(l.mode==='math')return mathMaterial(l.math);const aliases=new Map(words.filter(w=>w.aliasOf).map(w=>[w.id,w.aliasOf!]));const approved=l.selectionMode==='approved'?new Set((l.approvedWordIds||[]).map(id=>aliases.get(id)??id)):null;const candidates=materialCandidates(words,l).filter(w=>isCanonicalMaterial(w)&&matchesMaterial(w,f,l)&&(!approved||approved.has(w.id))).map(w=>l.mode==='lexical'?{...w,weight:materialWeight(w,true)}:w).filter(w=>!automatic||canSelectAutomatically(w)||Boolean(approved?.has(w.id)));

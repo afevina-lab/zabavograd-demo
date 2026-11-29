@@ -9,6 +9,11 @@ export function hasMaterial(word:Word,pictures=false):boolean {
 export function canSelectAutomatically(word:Word):boolean {
  return isCanonicalMaterial(word)&&Number.isFinite(word.weight)&&word.weight>0;
 }
+/** Compatibility filter for the existing R practice option, using current sounds. */
+export function hasROpposition(word:Word):boolean {
+ if(word.phonemes===null)return true;
+ return word.phonemes?word.phonemes.some(s=>["р'",'л',"л'",'й',"й'"].includes(s)):word.opposition.length>0;
+}
 export function materialWeight(word:Word,lexical=false):number {
  return lexical?(word.taskWeights?.lexical_topic??word.weight):word.weight;
 }
