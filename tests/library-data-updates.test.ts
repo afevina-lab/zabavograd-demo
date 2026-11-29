@@ -29,3 +29,10 @@ test('bulk updates retain structural and duplicate protections',()=>{
  assert.throws(()=>prepare(current,request([{...op,id:'missing'}])),/Unknown entry/);
  assert.doesNotThrow(()=>validate(request(Array.from({length:100},(_,i)=>({...op,id:String(i)})))));
 });
+test('partial animal families remain valid while binary self-relations do not',()=>{
+ const {validateLibrary}=require('../scripts/validate-library-contract.cjs');
+ const d={schema_version:2,categories:[],entries:db.entries.map(e=>({...structuredClone(e),categories:[],selection:{base_weight:100},morphology:{},illustrations:{senses:[]}})),relations:[{id:'partial-family',type:'animal_family',male:null,female:null,offspring:{id:'a'}}]};
+ assert.doesNotThrow(()=>validateLibrary(d));
+ d.relations=[{id:'bad',type:'is_a',subject:{id:'a'},object:{id:'a'}}] as any;
+ assert.throws(()=>validateLibrary(d),/two distinct entries/);
+});

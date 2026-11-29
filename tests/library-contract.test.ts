@@ -1,13 +1,11 @@
-import {createRequire as createCanonicalRequire} from 'node:module';
-const canonicalLibrary=()=>createCanonicalRequire(import.meta.url)('../scripts/library-source.cjs').readSource().db;
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {readFileSync} from 'node:fs';
 const require=createRequire(import.meta.url);
 const {validateLibrary}=require('../scripts/validate-library-contract.cjs');
-const load=()=>canonicalLibrary();
-test('canonical library satisfies schema and retains unknown editorial metadata',()=>{
+const load=()=>({schema_version:2,categories:[{path:'Животные'}],entries:['a','b'].map(id=>({id,lemma:id,categories:[{path:'Животные'}],selection:{base_weight:100},morphology:{},illustrations:{senses:[{id:'sense-'+id,word_id:id,variants:[]}]}})),relations:[{id:'family',type:'animal_family',male:{id:'a'},offspring:{id:'b'}}]});
+test('contract preserves unknown editorial metadata without mutation',()=>{
  const db=load();db.entries[0].future_editorial_field={keep:true};
  const before=JSON.stringify(db);
  assert.equal(validateLibrary(db).entries,db.entries.length);

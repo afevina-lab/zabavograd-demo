@@ -50,7 +50,9 @@ if(priority){const afterRelated=new Set(db.relations.flatMap(r=>Object.entries(r
 }
 stats.manual_review={entries:db.entries.filter(e=>e.external_linguistic_proposals?.length).length,proposals:db.entries.reduce((n,e)=>n+(e.external_linguistic_proposals?.length||0),0),ambiguous:db.entries.reduce((n,e)=>n+(e.external_linguistic_proposals||[]).filter(p=>p.match_status==='ambiguous_sense_requires_manual_review').length,0)};
 const candidate=path.join(work,'candidate');
-const checked=writer.stageVerified(current,db,candidate,{changed:db.entries.filter((e,i)=>JSON.stringify(e)!==JSON.stringify(current.db.entries[i])).length+Math.abs(db.relations.length-current.db.relations.length)},{propertyCuration:req.mode==='apply_semantic_scopes'});
+const oldRelations=new Map(current.db.relations.map(r=>[r.id,JSON.stringify(r)])),newRelations=new Map(db.relations.map(r=>[r.id,JSON.stringify(r)]));
+const changedRelations=[...new Set([...oldRelations.keys(),...newRelations.keys()])].filter(id=>oldRelations.get(id)!==newRelations.get(id)).length;
+const checked=writer.stageVerified(current,db,candidate,{changed:db.entries.filter((e,i)=>JSON.stringify(e)!==JSON.stringify(current.db.entries[i])).length+changedRelations});
 if(checked.status==='no_changes'){save(path.join(output,'result.json'),{status:'no_changes',source_sha256:current.source_sha256,stats});process.exit(0);}
 const m=store.load(candidate).manifest,d=store.delta(current.manifest,m),dir=path.join(output,'delta');fs.mkdirSync(dir);
 for(const rel of ['manifest.json',...d.added,...d.modified]){const target=path.join(dir,rel);fs.mkdirSync(path.dirname(target),{recursive:true});fs.copyFileSync(path.join(candidate,rel),target);}

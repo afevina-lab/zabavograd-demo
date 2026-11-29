@@ -24,7 +24,7 @@ function validateLibrary(db,{assetDir}={}){
   for(const category of entry.categories)assert(categories.has(category.path),`Unknown category ${entry.id}: ${category.path}`);
   for(const sense of entry.illustrations.senses||[]){assert.equal(sense.word_id,entry.id,`Sense owner ${sense.id}`);for(const image of sense.variants){assert(image.src.startsWith('/assets/')&&!image.src.includes('..'),`Unsafe image ${image.src}`);const publicDir=require('./library-import.cjs').assetRoot(image.src,path.join(root,'public'),assetDir);assert(fs.existsSync(path.join(publicDir,image.src)),`Missing image ${image.src}`);}}
  }
- for(const relation of db.relations){const endpoints=Object.values(relation).filter(v=>v&&typeof v==='object'&&typeof v.id==='string');assert(new Set(endpoints.map(v=>v.id)).size>=2,'Relation needs two distinct entries '+relation.id);}
+ for(const relation of db.relations)if(relation.subject||relation.object||relation.child||relation.parent){const endpoints=[relation.subject||relation.child,relation.object||relation.parent];assert(endpoints.every(v=>v&&typeof v.id==='string')&&endpoints[0].id!==endpoints[1].id,'Binary relation needs two distinct entries '+relation.id);}
  for(const relation of db.relations)for(const [key,value]of Object.entries(relation))if(value&&typeof value==='object'&&!Array.isArray(value)&&typeof value.id==='string')assert(ids.has(value.id),`Dangling relation ${relation.id}.${key}: ${value.id}`);
  require('./library-external-proposals.cjs').validate(db);
  require('./semantic-scopes.cjs').validate(db,{assetPath:src=>path.join(require('./library-import.cjs').assetRoot(src,path.join(root,'public'),assetDir),src)});
