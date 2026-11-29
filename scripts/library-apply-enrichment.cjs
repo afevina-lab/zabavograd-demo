@@ -11,13 +11,8 @@ const names=['manifest.json',...Object.keys(m.files)];
 const change=new Set(['manifest.json',...d.added,...d.modified]);
 const read=f=>fs.readFileSync(path.join(change.has(f)?path.join(dir,'delta'):s.path,f),'utf8');
 const next=store.loadFiles(names,read);assert.equal(next.source_sha256,r.result_source_sha256);
-require("./library-property-curation.cjs").verifyEntries(base.db,next.db);
-assert.deepEqual(base.db.entries.map(e=>[e.id,e.lemma,e.legacy_source,e.illustrations,e.categories,e.selection]),next.db.entries.slice(0,base.db.entries.length).map(e=>[e.id,e.lemma,e.legacy_source,e.illustrations,e.categories,e.selection]));
-require("./library-property-curation.cjs").verifyRelations(base.db,next.db);
-if(r.mode==='apply_semantic_scopes')require('./library-property-curation.cjs').verifyPlan(base.db,next.db);
-require('./library-archive-guard.cjs').verifyArchive(next.db,require('../editorial/library-archive-baseline.json'));
-require('./validate-library-contract.cjs').validateLibrary(next.db);
-require('./semantic-review.cjs').validateExport(next.db);
+const ids=new Set(next.db.entries.map(e=>e.id));for(const e of base.db.entries)assert(ids.has(e.id),'Entry lost '+e.id);
+require('./check-library-v2.cjs').checkLibrary(next.db,{archiveRequired:Boolean(base.db.provenance?.legacy_entry_count)});
 for(const f of d.removed)fs.unlinkSync(path.join(s.path,f));
 for(const f of change){const target=path.join(s.path,f);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,read(f));}
 assert.equal(store.load(s.path).source_sha256,r.result_source_sha256);

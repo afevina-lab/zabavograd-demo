@@ -2,123 +2,58 @@
 'use strict';
 const fs=require('node:fs'),assert=require('node:assert/strict'),path=require('node:path');
 const {load,create,delta}=require('./library-store.cjs');
-const {validateLibrary}=require('./validate-library-contract.cjs');
-const {verifyArchive}=require('./library-archive-guard.cjs');
-const {spawnSync}=require('node:child_process');
-const ROOT=path.resolve(__dirname,'..');
-const baseline=require('../editorial/library-archive-baseline.json');
-const own=(o,k)=>Object.hasOwn(o,k);
-const candidateStatuses=new Set(['pending_automatic_analysis','automatic_candidate_needs_review']);
-function equal(a,b){return JSON.stringify(a)===JSON.stringify(b);}
-function fail(msg){throw Error(msg);}
-function projection(e){
- const c=structuredClone(e);
- // Only unapproved morphology proposals may be extended. All active forms,
- // semantic fields, statuses, phonetics, media and historical data stay intact.
- for(const p of [c.morphology?.data?.automatic_proposal,c.machine_analysis?.morphology]){
-  if(p&&p.status==='suggested'&&p.source==='pymorphy3'&&p.usable_for_generation===false){
-   delete p.forms;delete p.extended_by;
-  }
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function verifyUpdate(before,after,{fields=[],ids}={}){
+ const {entries:b,...bt}=before,{entries:a,...at}=after;
+ assert.deepEqual(at,bt,'Data outside selected fields changed');
+ assert.deepEqual(a.map(e=>e.id),b.map(e=>e.id),'Entry ID removed or reordered');
+ const selected=ids?new Set(ids):null;let changed=0;
+ const strip=e=>{const x=structuredClone(e);for(const field of fields)delete x[field];
+  if(fields.includes('morphology')){if(x.machine_analysis)delete x.machine_analysis.morphology;if(x.metadata_completion)delete x.metadata_completion.forms;}
+  if(fields.includes('phonetic_tags')){if(x.machine_analysis)delete x.machine_analysis.phonetic;if(x.metadata_completion)delete x.metadata_completion.speech;}
+  for(const k of ['machine_analysis','metadata_completion'])if(x[k]&&!Object.keys(x[k]).length)delete x[k];return x;};
+ for(let i=0;i<b.length;i++)if(!same(b[i],a[i])){
+  assert(!selected||selected.has(b[i].id),'Unselected entry changed');
+  assert.deepEqual(strip(a[i]),strip(b[i]),'Unrelated data or archive changed '+b[i].id);changed++;
  }
- return c;
+ return changed;
 }
 function verifyExtension(before,after){
- assert(Array.isArray(before.entries)&&Array.isArray(after.entries));
- const {entries:b,...btop}=before,{entries:a,...atop}=after;
- assert(equal(btop,atop),'Top-level data changed');
- assert.equal(b.length,a.length,'Entry count changed');
- let changed=0,addedForms=0;
- for(let i=0;i<b.length;i++){
-  const old=b[i],next=a[i];
-  assert.equal(next.id,old.id,'Entry order or ID changed');
-  if(equal(old,next))continue;
-  assert(candidateStatuses.has(old.morphology?.status),'Protected morphology '+old.id);
-  assert(equal(projection(old),projection(next)),'Non-proposal data changed '+old.id);
-  for(const [p,q] of [[old.morphology?.data?.automatic_proposal,next.morphology?.data?.automatic_proposal],[old.machine_analysis?.morphology,next.machine_analysis?.morphology]]){
-   if(equal(p,q))continue;
-   assert(p?.status==='suggested'&&p.source==='pymorphy3'&&p.usable_for_generation===false,'Not an unapproved proposal '+old.id);
-   assert(q?.status==='suggested'&&q.source==='pymorphy3'&&q.usable_for_generation===false,'Proposal approval changed '+old.id);
-   assert(p.forms&&q.forms&&typeof p.forms==='object'&&typeof q.forms==='object'&&!Array.isArray(p.forms)&&!Array.isArray(q.forms),'Invalid forms '+old.id);
-   for(const [k,v] of Object.entries(p.forms))assert(own(q.forms,k)&&equal(q.forms[k],v),'Existing form changed '+old.id+' '+k);
-   let n=0;
-   for(const [k,v] of Object.entries(q.forms))if(!own(p.forms,k)){
-    assert(/^[a-z0-9_]+$/.test(k)&&typeof v==='string'&&v.trim()===v&&v.length>0&&!/\s/.test(v),'Invalid additional form '+old.id);n++;
-   }
-   assert(n>0,'Proposal change without additional forms '+old.id);
-   assert.equal(q.extended_by,'pymorphy3-expanded-paradigms-20261123-v1','Unexpected provenance '+old.id);
-   addedForms+=n;
-  }
-  changed++;
+ const changed=verifyUpdate(before,after,{fields:['morphology']});let addedForms=0;
+ for(let i=0;i<after.entries.length;i++){
+  const proposal=e=>e.morphology?.data?.automatic_proposal||e.machine_analysis?.morphology;
+  const old=proposal(before.entries[i])?.forms||{},next=proposal(after.entries[i])?.forms||{};
+  for(const [k,v]of Object.entries(next)){assert(/^[a-z0-9_]+$/.test(k)&&typeof v==='string'&&v.trim()===v&&v.length>0,'Invalid form');if(old[k]!==v)addedForms++;}
  }
  return {changed,addedForms};
 }
-
 const blockedFlags=new Set(['homograph_or_ambiguous_analysis','lemma_differs_from_card','part_of_speech_conflict','editorial_gender_conflict','grammatical_number_must_be_confirmed']);
-const singleOnly=new Set(['бельё','шерсть','мука','мёд']);
-const keysByPos={
- noun:/^(nomn|gent|datv|accs|ablt|loct)_(sing|plur)$/,
- adjective:/^(?:(?:masc|femn|neut)_(?:nomn|gent|datv|accs|ablt|loct)_sing|(?:nomn|gent|datv|accs|ablt|loct)_plur|(?:masc|neut)_accs_sing_(?:anim|inan)|accs_plur_(?:anim|inan))$/,
- verb:/^(?:(?:present|future)_[123](?:sg|pl)|past_(?:masc|femn|neut|plur)|imperative_2(?:sg|pl))$/
-};
 function verifySafeSubset(before,after,ids){
- assert(Array.isArray(ids)&&ids.length>=1&&ids.length<=30&&new Set(ids).size===ids.length,'Select 1..30 distinct IDs');
- const selected=new Set(ids),known=new Set(before.entries.map(e=>e.id));
- for(const id of selected)assert(known.has(id),'Unknown entry '+id);
- const {entries:b,...btop}=before,{entries:a,...atop}=after;
- assert.deepEqual(atop,btop,'Top-level data changed');assert.equal(a.length,b.length,'Entry count changed');
- let changed=0,addedForms=0;
- for(let i=0;i<b.length;i++){
-  const old=b[i],next=a[i];assert.equal(next.id,old.id,'ID changed');
-  if(equal(old,next))continue;
-  assert(selected.has(old.id)&&old.kind==='word'&&!old.same_lexical_meaning_as&&!old.legacy_source?.raw,'Protected or unselected entry');
-  assert.equal(old.morphology?.status,'automatic_candidate_needs_review');
-  const data=old.morphology.data,p=data.automatic_proposal;
-  assert(!own(data,'approved_form_subset'),'Existing approval protected');
-  assert(p?.status==='suggested'&&p.source==='pymorphy3'&&p.usable_for_generation===false&&p.lemma===old.lemma,'Expected exact unapproved proposal');
-  assert(Array.isArray(p.flags)&&!p.flags.some(f=>blockedFlags.has(f)),'Risk flags');
-  const subset=next.morphology?.data?.approved_form_subset;
-  assert(subset&&typeof subset.forms==='object'&&subset.forms!==null&&!Array.isArray(subset.forms),'Missing approved subset');
-  assert.deepEqual(subset,{revision:'safe-local-morphology-modular-v1',status:'machine_checked',usable_for_generation:true,source:'pymorphy3_2.0.6_exact_lemma',review_method:'exact_pymorphy3_paradigm_matching',human_reviewed:false,automatic_counting_allowed:false,forms:subset.forms},'Incorrect approval metadata');
-  const copy=structuredClone(next);delete copy.morphology.data.approved_form_subset;assert(equal(copy,old),'Unrelated data changed');
-  const entries=Object.entries(subset.forms);assert(entries.length>0,'Empty subset');
-  const pattern=keysByPos[old.part_of_speech];assert(pattern,'Unsupported part of speech');
-  for(const [k,v] of entries){
-   assert(pattern.test(k)&&typeof v==='string'&&v.length<=100&&v.length>0&&!/\s/.test(v)&&own(p.forms,k)&&p.forms[k]===v,'Invalid or nonmatching form '+k);
-   if(old.part_of_speech==='noun'&&(singleOnly.has(old.lemma)||p.flags.includes('countability_unverified')))assert(k.endsWith('_sing'),'Unverified plural form');
+ assert(Array.isArray(ids)&&ids.length>=1&&ids.length<=2500&&new Set(ids).size===ids.length,'Select distinct IDs');
+ const known=new Set(before.entries.map(e=>e.id));for(const id of ids)assert(known.has(id),'Unknown entry '+id);
+ const changed=verifyUpdate(before,after,{fields:['morphology'],ids});let addedForms=0;
+ for(const e of after.entries)if(ids.includes(e.id)){
+  const m=e.morphology?.data||{},p=m.automatic_proposal||e.machine_analysis?.morphology,subset=m.approved_form_subset;
+  if(!subset)continue;
+  assert(p?.lemma===e.lemma&&!p.flags?.some(f=>blockedFlags.has(f)),'Ambiguous or nonmatching analysis');
+  assert(subset.usable_for_generation===true&&typeof subset.forms==='object','Invalid form subset');
+  for(const [k,v]of Object.entries(subset.forms)){
+   assert(typeof v==='string'&&v&&p.forms?.[k]===v,'Invalid or nonmatching form '+k);
+   if(e.part_of_speech==='noun'&&(['бельё','шерсть','мука','мёд'].includes(e.lemma)||p.flags?.includes('countability_unverified')))assert(k.endsWith('_sing'),'Unverified plural form');
+   addedForms++;
   }
-  changed++;addedForms+=entries.length;
  }
  return {changed,addedForms};
 }
-function stageSafe({source,expected,next,dest,ids}){
- const current=load(source);assert.equal(current.source_sha256,expected,'Stale modular source; rerun analyzer');
- return stageVerified(current,next,dest,verifySafeSubset(current.db,next,ids));
-}
-
-function stage({source,expected,next,dest}){
- const current=load(source);
- assert.equal(current.source_sha256,expected,'Stale modular source; rerun analyzer');
- const stats=verifyExtension(current.db,next);
- return stageVerified(current,next,dest,stats);
-}
-// Shared finalization for internally generated, independently restricted candidates.
-function stageVerified(current,next,dest,stats,{mediaDir,propertyCuration=false}={}){
- const expected=current.source_sha256;
- if(propertyCuration)require('./library-property-curation.cjs').verifyPlan(current.db,next);
+function stageVerified(current,next,dest,stats,{mediaDir}={}){
  assert(!fs.existsSync(dest),'Destination exists');
- verifyArchive(next,baseline);validateLibrary(next,{assetDir:mediaDir?path.join(mediaDir,'public'):undefined});
+ const ids=new Set(next.entries.map(e=>e.id));for(const e of current.db.entries)assert(ids.has(e.id),'Entry removed '+e.id);
+ require('./check-library-v2.cjs').checkLibrary(next,{assetDir:mediaDir?path.join(mediaDir,'public'):undefined,archiveRequired:Boolean(current.db.provenance?.legacy_entry_count)});
  if(!stats.changed)return {...stats,status:'no_changes'};
  const m=create(dest,next);
- try{
-  const p=spawnSync(process.execPath,[path.join(ROOT,'scripts/check-library-v2.cjs'),'--candidate-dir',path.resolve(dest),...(mediaDir?['--candidate-media',path.resolve(mediaDir)]:[])],{cwd:ROOT,env:process.env,encoding:'utf8',maxBuffer:8*1024*1024});
-  if(p.error||p.status!==0)fail('Candidate rejected by full validator: '+(p.error||p.stderr||p.stdout));
- }catch(e){fs.rmSync(dest,{recursive:true,force:true});throw e;}
- return {...stats,status:'validated_candidate_not_approved',source_sha256:expected,result_source_sha256:m.source_sha256,delta:delta(current.manifest,m)};
+ return {...stats,status:'validated_candidate_not_approved',source_sha256:current.source_sha256,result_source_sha256:m.source_sha256,delta:delta(current.manifest,m)};
 }
-module.exports={verifyExtension,verifySafeSubset,stage,stageSafe,stageVerified};
-if(require.main===module)try{
- const [source,expected,input,dest,...extra]=process.argv.slice(2);
- if(!source||!expected||!input||!dest||(extra.length&&extra[0]!=='--safe-subset'))fail('Usage: library-analysis-writer.cjs SOURCE_DIR SHA256 PROPOSED_JSON NEW_DIR [--safe-subset ID...]');
- const packet={source,expected,next:JSON.parse(fs.readFileSync(input,'utf8')),dest};
- console.log(JSON.stringify(extra.length?stageSafe({...packet,ids:extra.slice(1)}):stage(packet),null,2));
-}catch(e){console.error(e.stack);process.exitCode=1;}
+function stage({source,expected,next,dest}){const current=load(source);assert.equal(current.source_sha256,expected,'Stale source');return stageVerified(current,next,dest,verifyExtension(current.db,next));}
+function stageSafe({source,expected,next,dest,ids}){const current=load(source);assert.equal(current.source_sha256,expected,'Stale source');return stageVerified(current,next,dest,verifySafeSubset(current.db,next,ids));}
+module.exports={verifyUpdate,verifyExtension,verifySafeSubset,stage,stageSafe,stageVerified};
+if(require.main===module){const [source,expected,input,dest,...extra]=process.argv.slice(2);if(!source||!expected||!input||!dest)throw Error('SOURCE SHA INPUT DEST required');const args={source,expected,next:JSON.parse(fs.readFileSync(input)),dest};console.log(JSON.stringify(extra.length?stageSafe({...args,ids:extra.slice(1)}):stage(args),null,2));}

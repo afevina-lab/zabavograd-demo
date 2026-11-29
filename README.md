@@ -21,12 +21,10 @@
 ```sh
 npm install
 npm run dev
-npm test
-npm run check:library
-npm run check:design-system
-npm run build
 npm run library:refresh
 ```
+
+Проверки выбирает единый workflow по затронутым компонентам; полный набор нужен только при широких изменениях. Одна сборка, одна необходимая проверка библиотеки, тот же артефакт в браузере и публикации. Повторный анализ заполненных данных разрешён. Подробности: [процесс разработки](docs/DEVELOPMENT_PROCESS.md).
 
 HTML-просмотр библиотеки генерируется из канонического источника локально (`node scripts/build-library-v2-view.cjs`), не хранится в `main`. Проверенный HTML доступен в [library-index/preview](https://github.com/afevina-lab/zabavograd-demo/tree/library-index/preview) и артефакте `library-index` после успешного запуска. Для актуальности сверять SHA источника. Остальные локальные редакторские HTML не удалены. `scripts/export-library.cjs` формирует игровой JSON. Публикация `gh-pages` собирается из проверенного `main`.
 

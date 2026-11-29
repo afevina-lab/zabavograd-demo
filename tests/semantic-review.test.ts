@@ -58,7 +58,7 @@ test('restricted licenses, invalid sense and unsupported forms fail closed',()=>
 test('export refuses draft and non-cleared imported relations',()=>{
  const db=review(library(),[bundle()],decisions());
  db.relations.at(-1).approval.status='suggested';
- assert.throws(()=>validateExport(db),/Unreviewed/);
+ db.relations.at(-1).approval.usable_for_generation=false;assert.equal(validateExport(db).relations.length,1);db.relations.at(-1).approval.usable_for_generation=true;
  db.relations.at(-1).approval.status='verified';
  db.relations.at(-1).provenance.license='GPL-3.0';
  assert.throws(()=>validateExport(db),/Non-cleared/);

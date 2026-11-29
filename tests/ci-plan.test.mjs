@@ -1,15 +1,12 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {planChecks} from '../scripts/ci-plan.mjs';
-test('documentation uses FAST but keeps mandatory gates',()=>{const p=planChecks(['docs/guide.md']);assert.equal(p.mode,'FAST');assert(p.mandatory.includes('build-once'));assert.equal(p.deploymentEnabled,false)});
-test('a local game includes its dependent scene',()=>{assert.deepEqual(planChecks(['src/sorting.ts']).games,['sorting'])});
-test('shared components include all five consumers',()=>{assert.equal(planChecks(['src/WordPicker.tsx']).games.length,5)});
-test('global CSS and unknown files force FULL even when FAST is requested',()=>{for(const path of ['src/style.css','unknown.bin','.github/workflows/visual-publish.yml'])assert.equal(planChecks([path],'FAST').mode,'FULL')});
-test('theme assets limit themes, not game consumers',()=>{const p=planChecks(['public/assets/themes/forest/front.webp']);assert.equal(p.games.length,5);assert.deepEqual(p.themes,['forest'])});
-test('mixing a shared source with a theme asset expands themes',()=>{assert.equal(planChecks(['public/assets/themes/forest/front.webp','src/WordPicker.tsx']).themes.length,3)});
-test('missing diff fails closed and explicit FULL escalates documentation',()=>{assert.equal(planChecks([]).mode,'FULL');assert.equal(planChecks(['README.md'],'FULL').mode,'FULL')});
-import {execFileSync} from 'node:child_process';
-test('command-line planner emits machine-readable JSON',()=>{const p=JSON.parse(execFileSync(process.execPath,['scripts/ci-plan.mjs','tests/fixtures/ci-doc-paths.json'],{encoding:'utf8'}));assert.equal(p.mode,'FAST')});
-test('shared model changes cover every consumer',()=>{assert.equal(planChecks(['src/model.ts']).games.length,5)});
-
-test('manual TARGETED on documentation never produces an empty browser scope',()=>{const p=planChecks(['docs/guide.md'],'TARGETED');assert.equal(p.mode,'TARGETED');assert.equal(p.games.length,5);assert.equal(p.themes.length,3)});
+test('documentation does not install, build or publish',()=>{const p=planChecks(['docs/guide.md','README.md']);assert.equal(p.mode,'DOCS');assert.equal(p.build,false);assert.equal(p.publish,false);assert.deepEqual(p.tests,[]);assert.deepEqual(p.themes,[])});
+test('a game edit selects its real consumers and one representative theme',()=>{const p=planChecks(['src/sorting.ts']);assert.equal(p.mode,'TARGETED');assert.deepEqual(p.games,['sorting']);assert.deepEqual(p.themes,['neutral'])});
+test('local styles do not force the full unit suite',()=>{const p=planChecks(['src/visual/games/matching-bank.css']);assert.equal(p.mode,'TARGETED');assert(p.games.includes('matching'));assert.equal(p.library,false)});
+test('shared leaves cover consumers without escalating to full',()=>{const p=planChecks(['src/WordPicker.tsx']);assert.equal(p.mode,'TARGETED');assert(p.games.length>1);assert.equal(p.themes.length,1)});
+test('theme assets select only their theme and do not compile UI',()=>{const p=planChecks(['public/assets/themes/forest/front.webp']);assert.equal(p.kind,'static');assert.equal(p.build,false);assert.deepEqual(p.themes,['forest'])});
+test('data edits use one integrity check without a UI build',()=>{const p=planChecks(['outputs/library-modules/entries/phonetics/01.json']);assert.equal(p.kind,'data');assert(p.library);assert.equal(p.build,false);assert.deepEqual(p.games,['memory'])});
+test('wide or build-contract edits receive full verification and four parallel themes',()=>{for(const paths of [['.github/workflows/visual-publish.yml'],['src/main.tsx','src/Sorting.tsx','src/Matching.tsx'],['unknown.bin']]){const p=planChecks(paths);assert.equal(p.mode,'FULL');assert.equal(p.themes.length,4);assert(p.build)}});
+test('explicit full can escalate but fast cannot hide a broad change',()=>{assert.equal(planChecks(['README.md'],'FULL').mode,'FULL');assert.equal(planChecks(['package.json'],'FAST').mode,'FULL');assert.equal(planChecks([]).mode,'FULL')});
+test('editor changes do not exercise unrelated games',()=>{const p=planChecks(['public/editor/modular-ui.mjs']);assert(p.editor);assert.equal(p.games.length,0);assert(p.tests.some(p=>p.startsWith('editor-service/')))});

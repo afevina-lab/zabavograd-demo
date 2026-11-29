@@ -1,162 +1,215 @@
 name: Verify and publish public visual UI
-
 on:
-  pull_request:
-    branches: [main]
   push:
     branches: [main, 'library-publish-request/**']
+    paths-ignore: ['**/*.md']
+  pull_request:
+    branches: [main]
+    paths-ignore: ['**/*.md']
   workflow_dispatch:
     inputs:
+      mode:
+        type: choice
+        options: [AUTO, TARGETED, FULL]
+        default: AUTO
       library_only:
         type: boolean
         default: false
       library_source_sha256:
         type: string
         required: false
-
 permissions:
-  contents: write
-
+  contents: read
 concurrency:
-  # PR smoke runs must not cancel or block a production release.
-  group: public-ui-${{ github.event_name == 'pull_request' && 'pr-checks' || 'main-release' }}
-  cancel-in-progress: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-
+  group: public-ui-${{ github.event_name == 'pull_request' && github.ref || 'main-release' }}
+  cancel-in-progress: true
 jobs:
-  verify-and-publish:
-    # Only pull requests may preview an alternate branch. Published assets
-    # must always be built from the unique canonical main source.
-    if: github.event_name == 'pull_request' || (github.ref == 'refs/heads/main' && !inputs.library_only)
+  plan:
     runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.plan.outputs.mode }}
+      kind: ${{ steps.plan.outputs.kind }}
+      publish: ${{ steps.plan.outputs.publish }}
+      browser: ${{ steps.plan.outputs.browser }}
+      themes: ${{ steps.plan.outputs.themes }}
+      source: ${{ steps.plan.outputs.source }}
+      library_changed: ${{ steps.plan.outputs.library_changed }}
     steps:
-      - name: Checkout public visual source
-        uses: actions/checkout@v4
-      - name: Node for Vite and TS
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ startsWith(github.ref, 'refs/heads/library-publish-request/') && 'main' || github.sha }}
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Python for transparent card contours
-        uses: actions/setup-python@v5
+      - name: Select checks from changes since the published source
+        id: plan
+        env:
+          REQUESTED_MODE: ${{ inputs.mode || 'AUTO' }}
+          LIBRARY_ONLY: ${{ inputs.library_only || startsWith(github.ref, 'refs/heads/library-publish-request/') }}
+          EXPECTED_LIBRARY: ${{ inputs.library_source_sha256 }}
+        run: |
+          git fetch --no-tags --depth=1 origin gh-pages:refs/remotes/origin/gh-pages
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          import {planChecks} from './scripts/ci-plan.mjs';
+          const git=(...a)=>execFileSync('git',a,{encoding:'utf8'}).trim();
+          let base;
+          try{base=JSON.parse(git('show','origin/gh-pages:release.json')).source_commit}
+          catch{base=git('show','origin/gh-pages:index.html').match(/name="zabavograd-ui-release" content="([a-f0-9]{40})"/)?.[1]}
+          if(base)git('fetch','--no-tags','--depth=1','origin',base);
+          const paths=git('diff','--name-only',base||'HEAD~1','HEAD').split('\n').filter(Boolean);
+          const p=planChecks(paths,process.env.REQUESTED_MODE);
+          p.source_commit=git('rev-parse','HEAD');p.base_commit=base;
+          p.removedPublic=base?git('diff','--diff-filter=D','--name-only',base,'HEAD','--','public/').split('\n').filter(Boolean).map(p=>p.slice(7)):[];
+          if(process.env.LIBRARY_ONLY==='true'){
+            if(!['data','docs'].includes(p.kind))throw Error('Unpublished UI changes require a UI release');
+            let expected=process.env.EXPECTED_LIBRARY;
+            if(process.env.GITHUB_REF.startsWith('refs/heads/library-publish-request/')){
+              git('fetch','--no-tags','--depth=1','origin',process.env.GITHUB_SHA);
+              const r=JSON.parse(git('show',process.env.GITHUB_SHA+':editorial/requests/library-publish.json'));
+              if(r.version!==1)throw Error('Invalid library request');expected=r.source_sha256;
+            }
+            const {createRequire}=await import('node:module'),require=createRequire(import.meta.url);
+            if(require('./scripts/library-source.cjs').readSource().sha256!==expected)throw Error('Stale library request');
+          }
+          fs.writeFileSync('ci-plan.json',JSON.stringify(p,null,2));
+          for(const [k,v] of Object.entries({mode:p.mode,kind:p.kind,publish:p.publish,browser:p.themes.length>0,themes:JSON.stringify(p.themes),source:p.source_commit,library_changed:p.libraryChanged}))fs.appendFileSync(process.env.GITHUB_OUTPUT,k+'='+v+'\n');
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'## Selected checks\n\n'+JSON.stringify(p,null,2)+'\n');
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: steps.plan.outputs.mode != 'DOCS'
         with:
-          python-version: '3.12'
-      - name: Install tools
-        run: |
-          npm install --no-package-lock --ignore-scripts
-          python -m pip install --disable-pip-version-check pillow
-      - name: Validate canonical library and regenerate runtime
-        run: |
-          npm run check:library
-          npm run library:refresh
-          node scripts/check-library-preview.cjs
-          node scripts/verify-consolidated-library.cjs
-      - name: Test gameplay and theme registry
-        run: |
-          npm test
-          node --test editor-service/modular-read-cache.test.mjs
-          python -m py_compile scripts/library_source.py scripts/analyze-pending-words.py scripts/extend-morphology-20261123.py
-          npm run check:design-system
-      - name: Build local-base UI and check image alpha
-        run: |
-          npm run build
-          python scripts/prepare-card-skins.py dist
-      - name: Check autonomous release
-        run: node scripts/check-offline-release.cjs dist
-      - name: Browser smoke test across games, themes, sizes
-        run: |
-          GEOMETRY_ONLY=1 node scripts/verify-dialogs-browser.mjs
-          UI_DIST_ROOT=dist UI_THEME=neutral node scripts/verify-compact-toolbar.mjs
-          node scripts/verify-viewport-fit.mjs
-          node scripts/verify-task-search-browser.mjs
-          node scripts/verify-material-flow-browser.mjs
-          ROADMAP_ALL_THEMES=1 node scripts/verify-roadmap-browser.mjs
-          for theme in neutral forest space children-room; do
-            UI_THEME="$theme" node scripts/verify-settings-browser.mjs
-            UI_THEME="$theme" node scripts/verify-dialogs-browser.mjs
-          done
-      - name: Browser screenshots and report
-        if: always()
-        uses: actions/upload-artifact@v4
+          name: check-plan
+          path: ci-plan.json
+          retention-days: 7
+  build:
+    needs: plan
+    if: needs.plan.outputs.mode != 'DOCS'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
         with:
-          name: public-ui-visual-smoke
-          path: ui-smoke/
-          if-no-files-found: ignore
-          retention-days: 14
-
-      - name: Checkout published gh-pages separately
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/checkout@v4
+          ref: ${{ needs.plan.outputs.source }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: check-plan
+      - uses: actions/checkout@v4
+        if: needs.plan.outputs.kind == 'data' || needs.plan.outputs.kind == 'static'
         with:
           ref: gh-pages
           path: _published
-      - name: Build public-base UI from this very same source
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+      - uses: actions/cache@v4
+        if: needs.plan.outputs.kind == 'ui' || needs.plan.outputs.kind == 'static'
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/pip
+          key: release-tools-${{ runner.os }}-${{ hashFiles('package.json','scripts/prepare-card-skins.py') }}
+      - name: Install only the tools needed for this release
         run: |
-          ./node_modules/.bin/vite build --base /zabavograd-demo/
-          python scripts/prepare-card-skins.py dist
-          python - <<'PY'
-          from pathlib import Path
-          p=Path('dist/index.html')
-          html=p.read_text()
-          html=html.replace('</head>','<meta name="zabavograd-ui-release" content="${{ github.sha }}"></head>')
-          p.write_text(html)
-          PY
-      - name: Replace only generated public UI and delete obsolete patches
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+          if [ "$(node -p "require('./ci-plan.json').typescript")" = true ]; then npm install --no-package-lock --ignore-scripts; fi
+          if [ "${{ needs.plan.outputs.kind }}" = ui ] || [ "${{ needs.plan.outputs.kind }}" = static ]; then python -m pip install --disable-pip-version-check pillow; fi
+      - name: Generate runtime once
+        run: node scripts/sync-runtime.cjs
+      - name: Run the selected independent checks in parallel
         shell: bash
         run: |
           set -euo pipefail
-          find _published/assets -maxdepth 1 -type f \( -name 'index-*.js' -o -name 'index-*.css' \) -delete
-          rm -f _published/assets/match-camera-20261111.js
-          rm -f _published/assets/neutral-polish-20261111.css
-          rm -f _published/assets/visual-unification-20261111.css
-          rm -f _published/assets/zabavograd-ui-20261111.css
-          rm -f _published/assets/zabavograd-ui-20261111.js
-          rm -f _published/assets/neutral/approved-watercolor.css
-          rm -f _published/assets/themes/shared-components.css
-          # Legacy source-side CSS/JS patch generators are no longer used by the public build.
-          rm -rf _published/release _published/scripts
-          rsync -a dist/ _published/
-          # Remove superseded skins also from the persistent publication branch.
-          rm -f _published/assets/neutral/approved-back.webp _published/assets/neutral/approved-front.webp
-          rm -f _published/assets/space/card-back-v2.webp _published/assets/space/card-front-v2.webp
-          rm -f _published/assets/flashcards/neutral-back.webp _published/assets/flashcards/neutral-front.webp
-          rm -f _published/assets/themes/neutral-header.webp
-          rm -f _published/assets/neutral/card-back-v2.webp _published/assets/neutral/card-front-v2.webp
-          test -s _published/library.json
-          test -s _published/semantic-graph.json
-          test -s _published/home.html
-          test -f _published/assets/themes/forest/front.webp
-          test -f _published/assets/neutral/approved-paper-4k.webp
-          git -C _published config user.name 'github-actions[bot]'
-          git -C _published config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git -C _published add -A
-          if ! git -C _published diff --cached --quiet; then
-            git -C _published commit -m "Publish public visual source ${{ github.sha }}"
-            git -C _published push origin HEAD:gh-pages
-          fi
-      - name: Verify real published site version
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        shell: bash
+          pids=()
+          python -c "import ast,json,pathlib; [ast.parse(pathlib.Path(p).read_text(encoding='utf-8')) for p in json.load(open('ci-plan.json'))['paths'] if p.endswith('.py') and pathlib.Path(p).is_file()]" > "$RUNNER_TEMP/check-python.log" 2>&1 & pids+=($!)
+          mapfile -t tests < <(node -e "console.log(require('./ci-plan.json').tests.join('\n'))")
+          if [ -n "${tests[0]:-}" ]; then node --experimental-strip-types --test "${tests[@]}" > "$RUNNER_TEMP/check-unit.log" 2>&1 & pids+=($!); fi
+          if [ "$(node -p "require('./ci-plan.json').typescript")" = true ]; then node node_modules/typescript/bin/tsc --noEmit > "$RUNNER_TEMP/check-types.log" 2>&1 & pids+=($!); fi
+          if [ "$(node -p "require('./ci-plan.json').library")" = true ]; then node scripts/check-library-v2.cjs > "$RUNNER_TEMP/check-library.log" 2>&1 & pids+=($!); fi
+          if [ "$(node -p "require('./ci-plan.json').architecture")" = true ]; then node scripts/check-architecture.cjs > "$RUNNER_TEMP/check-architecture.log" 2>&1 & pids+=($!); fi
+          if [ "$(node -p "require('./ci-plan.json').design")" = true ]; then node scripts/check-design-system.cjs > "$RUNNER_TEMP/check-design.log" 2>&1 & pids+=($!); fi
+          status=0
+          for pid in "${pids[@]}"; do wait "$pid" || status=1; done
+          for log in "$RUNNER_TEMP"/check-*.log; do [ ! -f "$log" ] || cat "$log"; done
+          exit "$status"
+      - name: Check data-only release retains entries and image assets
+        if: needs.plan.outputs.kind == 'data'
+        run: node scripts/check-library-data-publish.cjs _published
+      - name: Prepare the single release artifact
+        if: needs.plan.outputs.publish == 'true'
         run: |
-          for attempt in $(seq 1 20); do
-            if node scripts/verify-deployed-version.mjs https://afevina-lab.github.io/zabavograd-demo/index.html '${{ github.sha }}'; then exit 0; fi
-            sleep 15
-          done
-          echo 'Published site did not reach the expected source commit'
-          exit 1
-
-  library-data-only:
-    if: (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.library_only) || (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/library-publish-request/'))
+          case "${{ needs.plan.outputs.kind }}" in
+            ui) node node_modules/vite/bin/vite.js build --base /zabavograd-demo/ ;;
+            data) mkdir dist; rsync -a --exclude=.git _published/ dist/; for f in library.json semantic-graph.json grammar-frames.json; do cp "public/$f" "dist/$f"; done ;;
+            static) mkdir dist; rsync -a --exclude=.git _published/ dist/; rsync -a public/ dist/ ;;
+          esac
+          if [ "${{ needs.plan.outputs.kind }}" != data ]; then python scripts/prepare-card-skins.py dist; fi
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';import {createHash} from 'node:crypto';
+          const p=JSON.parse(fs.readFileSync('ci-plan.json'));
+          if(p.build){const f='dist/index.html';fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace('</head>','<meta name="zabavograd-ui-release" content="'+p.source_commit+'"></head>'))}
+          const hashes=Object.fromEntries(['library.json','semantic-graph.json','grammar-frames.json'].map(f=>[f,createHash('sha256').update(fs.readFileSync('dist/'+f)).digest('hex')]));
+          fs.writeFileSync('dist/release.json',JSON.stringify({source_commit:p.source_commit,kind:p.kind,builds:p.build?1:0,library_checks:p.library?1:0,data_sha256:hashes,removed_public:p.removedPublic},null,2));
+          NODE
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';import path from 'node:path';
+          for(const f of JSON.parse(fs.readFileSync('ci-plan.json')).removedPublic){const dest=path.resolve('dist',f);if(!dest.startsWith(path.resolve('dist')+path.sep))throw Error('Unsafe deletion');fs.rmSync(dest,{force:true});}
+          NODE
+          node scripts/check-offline-release.cjs dist
+      - uses: actions/upload-artifact@v4
+        if: needs.plan.outputs.publish == 'true'
+        with:
+          name: validated-site
+          path: dist/
+          retention-days: 7
+  browser:
+    needs: [plan,build]
+    if: needs.plan.outputs.browser == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        theme: ${{ fromJSON(needs.plan.outputs.themes) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.plan.outputs.source }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: check-plan
+      - uses: actions/download-artifact@v4
+        with:
+          name: validated-site
+          path: dist
+      - name: Exercise only the selected games and behaviors
+        env:
+          UI_THEME: ${{ matrix.theme }}
+        run: node scripts/verify-critical-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: functional-${{ matrix.theme }}
+          path: ui-smoke/critical/
+          if-no-files-found: ignore
+          retention-days: 7
+  publish:
+    needs: [plan,build,browser]
+    if: always() && needs.build.result == 'success' && (needs.browser.result == 'success' || needs.browser.result == 'skipped') && needs.plan.outputs.publish == 'true' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/library-publish-request/'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
     permissions:
       contents: write
       actions: write
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
-          fetch-depth: 1
+          ref: ${{ needs.plan.outputs.source }}
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -164,60 +217,35 @@ jobs:
         with:
           ref: gh-pages
           path: _published
-      - name: Validate requested library and published UI compatibility
-        env:
-          INPUT_SHA: ${{ inputs.library_source_sha256 }}
-        shell: bash
+      - uses: actions/download-artifact@v4
+        with:
+          name: validated-site
+          path: dist
+      - name: Publish the tested artifact without rebuilding
         run: |
           set -euo pipefail
-          if [[ "$GITHUB_EVENT_NAME" = push ]]; then
-            [[ "$GITHUB_REF_NAME" =~ ^library-publish-request/[a-z0-9][a-z0-9-]{0,47}$ ]]
-            git fetch --no-tags --depth=1 origin "$GITHUB_SHA"
-            git show "$GITHUB_SHA:editorial/requests/library-publish.json" > "$RUNNER_TEMP/publish.json"
-            test "$(wc -c < "$RUNNER_TEMP/publish.json")" -le 1024
-            expected=$(node -e 'const a=require("node:assert/strict"),r=require(process.argv[1]);a.deepEqual(Object.keys(r).sort(),["source_sha256","version"]);a.equal(r.version,1);console.log(r.source_sha256)' "$RUNNER_TEMP/publish.json")
-          else expected="$INPUT_SHA"; fi
-          [[ "$expected" =~ ^[a-f0-9]{64}$ ]]
-          actual=$(node -p 'require("./scripts/library-source.cjs").readSource().sha256')
-          test "$actual" = "$expected"
-          old=$(node -e 'const s=require("fs").readFileSync("_published/index.html","utf8");const m=s.match(/<meta name="zabavograd-ui-release" content="([a-f0-9]{40})">/);if(!m)process.exit(1);console.log(m[1])')
-          git fetch --no-tags --depth=1 origin "$old"
-          git diff --name-only "$old" HEAD > "$RUNNER_TEMP/changes.txt"
-          node -e 'const fs=require("fs"),a=require("node:assert/strict");const changed=fs.readFileSync(process.argv[1],"utf8").trim().split("\n").filter(Boolean);const allowed=/^(outputs\/library-modules\/|editorial\/(library-(topic-review-20261129|image-exceptions)|priority-(stress|standard-relations)|semantic-(scope-(seed|bulk)|property-retirements))\.json$|docs\/LIBRARY_|scripts\/(check-architecture\.cjs$|library-|ruwordnet-|analyze-pending-words\.py$|semantic-(review|scopes)\.cjs$|export-library\.cjs$|validate-library-contract\.cjs$|build-library-(index|v2-view)\.cjs$|check-library-(v2|preview|data-publish)\.cjs$)|tests\/(library-|semantic-review|semantic-scopes)|src\/(material-types|semantic-facts)\.ts$|\.github\/workflows\/(library-|visual-publish\.yml$))/;a(changed.every(p=>allowed.test(p)),"UI/assets changed: full publication required: "+changed.filter(p=>!allowed.test(p)).join(", "))' "$RUNNER_TEMP/changes.txt"
-          node scripts/check-library-v2.cjs
-          node scripts/sync-runtime.cjs
-          node scripts/verify-consolidated-library.cjs
-          node scripts/check-library-data-publish.cjs _published
-          node scripts/library-image-audit.cjs
-          node --experimental-strip-types --test tests/library-topic-review.test.ts tests/library-apply-bundle.test.ts tests/library-import.test.ts
-      - name: Publish only three game data files
-        shell: bash
-        run: |
-          set -euo pipefail
+          test "$(node -p "require('./dist/release.json').source_commit")" = "${{ needs.plan.outputs.source }}"
           git fetch --no-tags --depth=1 origin main
-          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
-          for f in library.json semantic-graph.json grammar-frames.json; do cp "public/$f" "_published/$f"; done
-          git -C _published add -- library.json semantic-graph.json grammar-frames.json
+          test "$(git rev-parse FETCH_HEAD)" = "${{ needs.plan.outputs.source }}"
+          if [ "${{ needs.plan.outputs.kind }}" = ui ]; then find _published/assets -maxdepth 1 -type f \( -name 'index-*.js' -o -name 'index-*.css' \) -delete; fi
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';import path from 'node:path';
+          for(const f of JSON.parse(fs.readFileSync('dist/release.json')).removed_public){const dest=path.resolve('_published',f);if(!dest.startsWith(path.resolve('_published')+path.sep))throw Error('Unsafe deletion');fs.rmSync(dest,{force:true});}
+          NODE
+          rsync -a dist/ _published/
           git -C _published config user.name 'github-actions[bot]'
           git -C _published config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          if ! git -C _published diff --cached --quiet; then
-            git -C _published commit -m "Publish verified library data from $(git rev-parse HEAD)"
-            git -C _published push origin HEAD:gh-pages
-          fi
-      - name: Refresh existing editorial index
+          git -C _published add -A
+          if ! git -C _published diff --cached --quiet; then git -C _published commit -m "Publish tested source ${{ needs.plan.outputs.source }}"; git -C _published push origin HEAD:gh-pages; fi
+      - name: Refresh the derived library index after a data change
+        if: needs.plan.outputs.library_changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run library-index.yml --ref main
-      - name: Verify public data hashes
-        shell: bash
+      - name: Verify the actual published version and data
         run: |
-          set -euo pipefail
-          for attempt in $(seq 1 12); do
-            ok=1
-            for f in library.json semantic-graph.json grammar-frames.json; do
-              if ! curl -fsSL --max-time 12 "https://afevina-lab.github.io/zabavograd-demo/$f?library=$(git rev-parse HEAD)&attempt=$attempt" -o "$RUNNER_TEMP/deployed-$f" || ! cmp -s "public/$f" "$RUNNER_TEMP/deployed-$f"; then ok=0; fi
-            done
-            if [ "$ok" = 1 ]; then echo 'PASS public game data hashes'; exit 0; fi
+          for attempt in $(seq 1 18); do
+            if node scripts/verify-deployed-version.mjs https://afevina-lab.github.io/zabavograd-demo/index.html '${{ needs.plan.outputs.source }}'; then exit 0; fi
             sleep 5
           done
-          echo 'Public data not yet verified'; exit 1
+          exit 1

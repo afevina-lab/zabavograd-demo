@@ -1,33 +1,75 @@
-import {createGameSetup} from './browser-game-setup.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {runBrowserProbe} from './browser-probe.mjs';
-const plan=JSON.parse(readFileSync('ci-plan.json','utf8'));
-const theme=process.env.UI_THEME||'neutral';
-assert(plan.themes.includes(theme),'Theme outside selected plan');
-const report=[];
-await runBrowserProbe({theme,outputDirectory:`ui-smoke/critical/${theme}`},async({cmd,evaluate,until,screenshot,origin,themeIndex})=>{
- const setup=createGameSetup({cmd,evaluate,until,origin,themeIndex});
- for(const [width,height] of plan.sizes){
+import {createGameSetup} from './browser-game-setup.mjs';
+const plan=JSON.parse(readFileSync('ci-plan.json','utf8')),theme=process.env.UI_THEME||'neutral',report=[];
+assert(plan.themes.includes(theme),'Theme outside selected scope');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+await runBrowserProbe({theme,outputDirectory:'ui-smoke/critical/'+theme},async api=>{
+ const {cmd,evaluate,until,screenshot}=api,setup=createGameSetup(api);
+ for(const [width,height]of plan.sizes){
   await cmd('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<600});
+  await cmd('Emulation.setTouchEmulationEnabled',{enabled:width<600});
   for(const game of plan.games){
-   await cmd('Page.navigate',{url:origin+'?game='+game});
-   await until("!!document.querySelector('.unified-settings-content')");
-   await evaluate(`document.querySelectorAll('.themes button')[${themeIndex}]?.click()`);
-   await until("[...document.images].filter(e=>e.getBoundingClientRect().width>0).every(e=>e.complete&&e.naturalWidth>0)");
-   assert(await evaluate("(()=>{const e=document.querySelector('.unified-settings-content');return e.clientWidth>0&&e.scrollWidth<=e.clientWidth+2&&document.documentElement.scrollWidth<=innerWidth+2})()"),'Settings overflow: '+game+' '+width);
-   assert(await evaluate("!![...document.querySelectorAll('.setup-footer button')].find(e=>e.textContent.includes('Начать'))"),'Missing launch control: '+game);
-   await screenshot(`${game}-${width}x${height}`);
-   await setup(game);
-   await until("!!document.querySelector('button[aria-label=Пауза]')");
+   console.log('Checking',theme,game,width,height);
+   const tasks={memory:'one-many',matching:plan.phonetics?'sound-analysis':'composition',sorting:'parity',conveyor:'comparison',transformations:'speech-count'};
+   await setup(game,{exerciseTask:plan.exercises?tasks[game]:undefined,captionMatching:game==='matching'&&!plan.exercises});
+   assert(await evaluate('document.documentElement.scrollWidth<=innerWidth+2'),'Horizontal overflow '+game+' '+width);
    await evaluate("document.querySelector('button[aria-label=Пауза]').click()");
    await until("!!document.querySelector('.overlay button[aria-label=Продолжить]')");
-   assert(await evaluate("(()=>{const r=document.querySelector('.overlay>div').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight+1})()"),'Pause overflow: '+game);
+   assert(await evaluate("(()=>{const r=document.querySelector('.overlay .v-dialog-panel').getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&r.top>=-1&&r.bottom<=innerHeight+1})()"),'Pause outside viewport');
    await evaluate("document.querySelector('.overlay button[aria-label=Продолжить]').click()");
-   await until("!document.querySelector('.overlay')&&!!document.querySelector('.app.game-active')");
-   report.push({game,theme,width,height,route:true,visibleImages:true,settingsBounds:true,launchControl:true,startPauseResume:true});
+   await until("!document.querySelector('.overlay')");
+   if(game==='memory'){
+    const pairs=await evaluate("(()=>{const m={};for(const e of document.querySelectorAll('[data-card-key]')){const k=e.dataset.cardKey;(m[k.slice(0,-2)]||=[]).push(k)}return Object.values(m).slice(0,2)})()");
+    for(const pair of pairs){
+     for(const key of pair){const sel='[data-card-key='+JSON.stringify(key)+']';await until('!document.querySelector('+JSON.stringify(sel)+').disabled');await evaluate('document.querySelector('+JSON.stringify(sel)+').click()');}
+     await until("document.querySelectorAll('.found').length>=2");
+     assert(await evaluate("[...document.querySelectorAll('.found .v-flip-inner')].every(e=>e.dataset.revealed==='true')"),'A matched pair turned back');
+    }
+   }else if(game==='matching'){
+    await sleep(450);
+    const id=await evaluate("document.querySelector('[data-match-card]').dataset.matchCard"),group=id.slice(0,-2),selector='[data-match-group='+JSON.stringify(group)+']';
+    const before=await evaluate("[...document.querySelectorAll('.v-matching-bank [data-match-card]')].map(e=>({id:e.dataset.matchCard,x:e.getBoundingClientRect().x,y:e.getBoundingClientRect().y}))");
+    await evaluate('document.querySelector('+JSON.stringify('[data-match-card='+JSON.stringify(id)+']')+').click()');
+    await until("!!document.querySelector('[data-match-card][aria-pressed=true]')");
+    await evaluate('document.querySelector('+JSON.stringify(selector+' .v-card-slot')+').click()');
+    await until('!!document.querySelector('+JSON.stringify(selector+' [data-match-card]')+')');await sleep(450);
+    const after=await evaluate("[...document.querySelectorAll('.v-matching-bank [data-match-card]')].map(e=>({id:e.dataset.matchCard,x:e.getBoundingClientRect().x,y:e.getBoundingClientRect().y}))");
+    for(const a of after){const b=before.find(b=>b.id===a.id);assert(Math.abs(a.x-b.x)<2&&Math.abs(a.y-b.y)<2,'Remaining bank moved '+JSON.stringify({before:b,after:a}));}
+   }else if(game==='sorting'){
+    const id=await evaluate("document.querySelector('.v-sorting-bank [data-motion-id]').dataset.motionId");
+    for(let target=0;target<2;target++){
+     const selector='.v-sorting-bank [data-motion-id='+JSON.stringify(id)+']';
+     await evaluate('document.querySelector('+JSON.stringify(selector)+').click()');
+     await until("!!document.querySelector('.v-sorting-bank [aria-pressed=true]')");
+     await evaluate("document.querySelectorAll('.v-sort-target')["+target+"].click()");await sleep(100);
+     if(await evaluate("!!document.querySelector('[data-sort-group] [data-motion-id='+CSS.escape("+JSON.stringify(id)+")+']')"))break;
+    }
+    assert(await evaluate("!!document.querySelector('[data-sort-group] [data-motion-id='+CSS.escape("+JSON.stringify(id)+")+']')"),'Valid placement not accepted');
+   }else if(game==='conveyor'){
+    await until("!!document.querySelector('.conveyor-card.is-current')&&!document.querySelector('.conveyor-answer .answer-yes').disabled");
+    const text=await evaluate("document.querySelector('.conveyor-card.is-current').textContent.trim()");
+    const m=text.match(/(\d+)\s*([<=>])\s*(\d+)/),yes=m?(m[2]==='<'?+m[1]<+m[3]:m[2]==='>'?+m[1]>+m[3]:+m[1]===+m[3]):true;
+    await evaluate("document.querySelector('.conveyor-answer .answer-"+(yes?'yes':'no')+"').click()");
+    await until("!!document.querySelector('.conveyor-card[data-feedback=correct]')");
+   }else if(game==='transformations'){
+    await evaluate("document.querySelector('.transformation-actions button[aria-label^=Показать]').click()");
+    await until("document.body.textContent.includes('Следующее задание через 5 секунд')");
+    if(theme===plan.themes[0]&&width===plan.sizes[0][0]){
+     await evaluate("document.querySelector('button[aria-label=Пауза]').click()");
+     const status=await evaluate("document.querySelector('.v-toolbar-counters').textContent");await sleep(5100);
+     assert.equal(await evaluate("document.querySelector('.v-toolbar-counters').textContent"),status,'Paused step advanced');
+     await evaluate("document.querySelector('.overlay button[aria-label=Продолжить]').click()");
+    }
+    await until("!!document.querySelector('.transformation-actions button[aria-label^=Показать]')",8000);
+    assert(await evaluate("document.querySelector('.v-toolbar-counters').textContent.includes('2 /')"),'Automatic transition did not reach step 2');
+    if(plan.exercises)assert.equal(await evaluate("document.querySelectorAll('.exercise-quantity>div').length"),2,'Double transition');
+   }
+   if(width===plan.sizes[0][0])await screenshot(game);
+   report.push({game,theme,width,height,started:true,pauseResume:true,action:true});
   }
  }
 });
-writeFileSync(`ui-smoke/critical/${theme}/report.json`,JSON.stringify(report,null,2));
-console.log(JSON.stringify({mode:plan.mode,scenarios:report.length,report},null,2));
+writeFileSync('ui-smoke/critical/'+theme+'/report.json',JSON.stringify(report,null,2));
+console.log(JSON.stringify({theme,scenarios:report.length,actualActions:true}));

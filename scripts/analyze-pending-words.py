@@ -242,8 +242,8 @@ def run():
   if args.weight is not None and (entry.get("selection") or {}).get("base_weight")!=args.weight: continue
   if args.limit is not None and len(proposals)>=args.limit: break
   pending_statuses=("pending_automatic_analysis",) if args.initial_only else ("pending_automatic_analysis","automatic_candidate_needs_review")
-  pending_ph=(entry.get("phonetic_tags") or {}).get("status") in pending_statuses
-  pending_mo=(entry.get("morphology") or {}).get("status") in pending_statuses
+  pending_ph=not args.initial_only or (entry.get("phonetic_tags") or {}).get("status") in pending_statuses
+  pending_mo=not args.initial_only or (entry.get("morphology") or {}).get("status") in pending_statuses
   if args.morphology_only: pending_ph=False
   if not(pending_ph or pending_mo):
    continue

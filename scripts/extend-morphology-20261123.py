@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Extend existing *unapproved* pymorphy3 forms in canonical V2.
-Neither previously approved data nor relation IDs change; --write is opt-in.
+"""Refresh exact pymorphy3 forms in canonical V2, including obsolete forms.
+Entry IDs and relations remain intact; --write is opt-in.
 """
 import argparse
 import copy
@@ -14,17 +14,12 @@ PERSONS = ('1per', '2per', '3per')
 
 
 def proposal_for(entry):
-    if entry.get('morphology', {}).get('status') != 'automatic_candidate_needs_review':
-        return None
-    if (entry.get('legacy_source') or {}).get('raw'):
-        return entry.get('machine_analysis', {}).get('morphology')
-    return entry.get('morphology', {}).get('data', {}).get('automatic_proposal')
+    data = entry.get('morphology', {}).get('data') or {}
+    return data.get('automatic_proposal') or entry.get('machine_analysis', {}).get('morphology')
 
 
 def exact_parse(morph, entry, proposal):
-    if not isinstance(proposal, dict) or proposal.get('source') != 'pymorphy3' or proposal.get('status') != 'suggested':
-        return None
-    if proposal.get('usable_for_generation') is not False:
+    if not isinstance(proposal, dict) or proposal.get('source') != 'pymorphy3':
         return None
     # Matching the original analyzer tag is not semantic approval.
     exact = [p for p in morph.parse(entry.get('lemma', '')) if str(p.tag) == proposal.get('grammemes')
@@ -97,7 +92,7 @@ def enrich(db, morph):
             stats['invalid_forms'] += 1
             continue
         additional = all_forms(parse)
-        new = {k: v for k, v in additional.items() if not forms.get(k)}
+        new = {k: v for k, v in additional.items() if forms.get(k) != v}
         conflicts = sorted(k for k, v in additional.items() if forms.get(k) and forms[k] != v)
         if conflicts:
             stats['entries_with_conflicts'] += 1
@@ -130,12 +125,10 @@ BLOCKED_FLAGS = {'homograph_or_ambiguous_analysis', 'lemma_differs_from_card',
 
 def safe_forms(entry, morph):
     """Reconstruct only exact, already proposed inflections, never counting forms."""
-    if entry.get('kind') != 'word' or entry.get('same_lexical_meaning_as') or (entry.get('legacy_source') or {}).get('raw'):
+    if entry.get('kind') != 'word' or entry.get('same_lexical_meaning_as'):
         return {}, 'protected_entry'
     p = proposal_for(entry)
     data = entry.get('morphology', {}).get('data') or {}
-    if 'approved_form_subset' in data:
-        return {}, 'existing_approval'
     if not isinstance(p, dict) or not isinstance(p.get('forms'), dict):
         return {}, 'missing_proposal'
     if p.get('lemma') != entry.get('lemma') or not isinstance(p.get('flags'), list):
@@ -145,7 +138,7 @@ def safe_forms(entry, morph):
         return {}, 'risk_flags'
     parse = exact_parse(morph, entry, p)
     expected = {'noun': {'NOUN'}, 'adjective': {'ADJF', 'ADJS'}, 'verb': {'INFN', 'VERB'}}
-    pos = entry.get('part_of_speech')
+    pos = entry.get('part_of_speech') or (entry.get('legacy_source') or {}).get('raw', {}).get('part_of_speech')
     if parse is None or parse.tag.POS not in expected.get(pos, set()):
         return {}, 'no_exact_parse'
     forms = {k: v for k, v in all_forms(parse).items()

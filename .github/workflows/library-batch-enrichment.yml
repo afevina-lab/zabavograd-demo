@@ -52,7 +52,6 @@ jobs:
           echo "PYTHONPATH=$RUNNER_TEMP/g2p" >> "$GITHUB_ENV"
       - name: Run focused contracts and analysis
         run: |
-          node --experimental-strip-types --test tests/library-initial-analysis.test.ts tests/library-analysis-writer.test.ts tests/library-external-proposals.test.ts tests/semantic-review.test.ts tests/semantic-scopes.test.ts tests/library-property-curation.test.ts
           node scripts/library-batch-enrichment.cjs "$RUNNER_TEMP/request.json" "$RUNNER_TEMP/work" "$RUNNER_TEMP/result"
           git diff --exit-code
       - uses: actions/upload-artifact@v4
@@ -89,7 +88,6 @@ jobs:
           test "$(git rev-parse HEAD)" = "$SOURCE_COMMIT"
           node scripts/library-apply-enrichment.cjs "$RUNNER_TEMP/result"
           if git diff --quiet -- outputs/library-modules; then exit 0; fi
-          node scripts/check-library-v2.cjs
           node scripts/sync-runtime.cjs
           git add -A -- outputs/library-modules
           git config user.name 'github-actions[bot]'

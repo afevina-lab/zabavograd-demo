@@ -15,16 +15,20 @@ function stored(e){
  const v=h?.status==='filled_with_explicit_extended_cases'?d?.sound_tokens:(e.machine_analysis?.phonetic?.sound_tokens||d?.sound_tokens);
  return {status:h?.status??null,sound_tokens:Array.isArray(v)?v:[]};
 }
-function validateProposal(p){
- keys(p,['source','status','usable_for_generation','base','sound_tokens','stress_syllable','syllable_count','stressed_vowel','reason']);
- keys(p.base,['status','sound_tokens']);
- assert(statuses.has(p.base.status)&&Array.isArray(p.base.sound_tokens),'Invalid prior phonetic state');
- assert(p.source==='editorial_review'&&p.status==='suggested'&&p.usable_for_generation===false,'Review must remain unapproved');
+function validateSoundData(p){
  assert(Array.isArray(p.sound_tokens)&&p.sound_tokens.length>=1&&p.sound_tokens.length<=64&&p.sound_tokens.every(t=>tokens.has(t)),'Invalid phoneme tokens');
  const vowels=p.sound_tokens.filter(t=>VOWELS.has(t));
  assert(vowels.length>0&&p.syllable_count===vowels.length,'Syllable count mismatch');
  assert(Number.isInteger(p.stress_syllable)&&p.stress_syllable>=1&&p.stress_syllable<=vowels.length,'Invalid stress syllable');
  assert.equal(p.stressed_vowel,vowels[p.stress_syllable-1],'Stressed vowel mismatch');
+ return p;
+}
+function validateProposal(p){
+ keys(p,['source','status','usable_for_generation','base','sound_tokens','stress_syllable','syllable_count','stressed_vowel','reason']);
+ keys(p.base,['status','sound_tokens']);
+ assert((p.base.status===null||typeof p.base.status==='string')&&Array.isArray(p.base.sound_tokens),'Invalid prior phonetic state');
+ assert(p.source==='editorial_review'&&p.status==='suggested'&&p.usable_for_generation===false,'Review must remain unapproved');
+ validateSoundData(p);
  assert(typeof p.reason==='string'&&p.reason.trim()===p.reason&&p.reason.length>=5&&p.reason.length<=500,'Review reason required');
  return p;
 }
@@ -32,11 +36,10 @@ function inspect(e,p){
  validateProposal(p);
  assert(e.kind==='word'&&/^[а-яё]+$/iu.test(e.lemma),'Pilot supports single Russian words only');
  assert.deepEqual(p.base,stored(e),'Stored phonetics changed; inspect the current entry');
- assert(!Object.hasOwn(e.phonetic_tags,'review_proposal'),'Review proposal already exists; resolve it before adding another');
  const before=soundIndex(e.lemma,p.base.sound_tokens,{approved:false});
  const after=soundIndex(e.lemma,p.sound_tokens,{approved:false});
  // Diagnostic only: alignment is not linguistic verification.
  const summarize=idx=>Object.fromEntries(Object.entries(idx).map(([s,rows])=>[s,rows.map(({index,letter,alignment,eligibility})=>({index,letter,alignment,eligibility}))]));
  return {id:e.id,lemma:e.lemma,before:summarize(before),after:summarize(after),status:'review_only_not_generation_eligible'};
 }
-module.exports={PROPOSAL_PATH,stored,validateProposal,inspect};
+module.exports={PROPOSAL_PATH,stored,validateSoundData,validateProposal,inspect};

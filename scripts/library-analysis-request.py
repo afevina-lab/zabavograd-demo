@@ -27,6 +27,8 @@ def run(req, dest):
     entries = sorted((e for e in db["entries"] if selected(e, req)),
                      key=lambda e: (-e.get("selection", {}).get("base_weight", 0), e["id"]))
     limit = req.get("limit", 500)
+    if req.get("ids"):
+        entries = [e for e in entries if e["id"] in set(req["ids"])]
     mode = req["mode"]
     if mode == "extend":
         import pymorphy3
@@ -41,7 +43,7 @@ def run(req, dest):
             parse = extender.exact_parse(morph, e, p)
             if parse is None or not isinstance(p.get("forms"), dict):
                 continue
-            if any(k not in p["forms"] for k in extender.all_forms(parse)):
+            if any(p["forms"].get(k) != v for k, v in extender.all_forms(parse).items()):
                 chosen.append(e)
             if len(chosen) == limit:
                 break
@@ -55,6 +57,9 @@ def run(req, dest):
         return
     analyzer = module("initial_analysis", "analyze-pending-words.py")
     extender = module("morphology_extension", "extend-morphology-20261123.py")
+    if req.get("ids"):
+        selected_ids = set(req["ids"])
+        entries = [e for e in entries if e["id"] in selected_ids]
     domain = req.get("domain", "both")
     want_ph = domain in ("both", "phonetics")
     want_mo = domain in ("both", "morphology")
@@ -77,8 +82,8 @@ def run(req, dest):
             explicit_accent = "мука+"
         if explicit_accent and (explicit_accent.replace("+", "") != e["lemma"].lower() or explicit_accent.count("+") != 1):
             raise ValueError("Invalid editorial accent: " + e["lemma"])
-        ph = want_ph and e.get("phonetic_tags", {}).get("status") in pending
-        mo = want_mo and e.get("morphology", {}).get("status") in pending
+        ph = want_ph and (not req.get("pending_only", False) or e.get("phonetic_tags", {}).get("status") in pending)
+        mo = want_mo and (not req.get("pending_only", False) or e.get("morphology", {}).get("status") in pending)
         if not (ph or mo):
             continue
         p = analyzer.morph_proposal(e["lemma"], e) if mo else {"status": "already_filled"}

@@ -21,13 +21,13 @@ test('rejects stale draft, wrong sense, duplicates and invalid V phoneme',()=>{
  const dup=structuredClone(draft);dup.entries.push(dup.entries[0]);assert.throws(()=>plan(db,dup,'source'),/Duplicate/);
  const bad=structuredClone(draft);bad.entries[0].phonetic.sound_tokens=['V','у','к'];assert.equal(plan(db,bad,'source').stats.phonetic_candidates,0);
 });
-test('legacy history and existing proposals are not overwritten',()=>{
+test('legacy history is retained while filled analyses and proposals can be replaced',()=>{
  const orig=structuredClone(db);orig.entries[0].legacy_source={raw:{grammar:{x:1}}};
  orig.entries[0].morphology.data={x:1};
  const r=plan(orig,draft,'source');
  assert.deepEqual(r.db.entries[0].legacy_source,orig.entries[0].legacy_source);
- assert.deepEqual(r.db.entries[0].morphology.data,{x:1});
- assert.equal(r.db.entries[0].machine_analysis.morphology.usable_for_generation,false);
+ assert.equal(r.db.entries[0].morphology.data.x,1);assert(r.db.entries[0].morphology.data.automatic_proposal);
+ assert.equal(r.db.entries[0].morphology.data.automatic_proposal.usable_for_generation,false);
  const protectedDb=structuredClone(db);protectedDb.entries[0].morphology.data.automatic_proposal={forms:{nomn_sing:'лук'}};
- assert.equal(plan(protectedDb,draft,'source').stats.morphology_candidates,0);
+ protectedDb.entries[0].morphology.status='filled';assert.equal(plan(protectedDb,draft,'source').stats.morphology_candidates,1);
 });

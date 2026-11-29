@@ -9,7 +9,7 @@ const writer=require('./library-analysis-writer.cjs');
 const root=path.resolve(__dirname,'..');
 function validate(r){
  assert(r&&typeof r==='object'&&!Array.isArray(r),'Expected request object');
- const allowed=['version','source_sha256','mode','domain','weight','part_of_speech','category','limit','validate_candidate'];
+ const allowed=['version','source_sha256','mode','domain','weight','part_of_speech','category','limit','validate_candidate','ids','pending_only'];
  assert(Object.keys(r).every(k=>allowed.includes(k)),'Unexpected request key');
  assert.equal(r.version,1);assert(/^[a-f0-9]{64}$/.test(r.source_sha256||''),'Exact source fingerprint required');
  assert(['initial','extend','constructicon','framebank','ruwordnet'].includes(r.mode),'Unknown analysis mode');
@@ -18,11 +18,13 @@ function validate(r){
  if(r.part_of_speech!==undefined)assert(['noun','verb','adjective'].includes(r.part_of_speech),'Invalid part of speech');
  if(r.category!==undefined)assert(typeof r.category==='string'&&r.category.trim()===r.category&&r.category.length>0&&r.category.length<=300,'Invalid category');
  if(r.limit!==undefined)assert(Number.isInteger(r.limit)&&r.limit>=1&&r.limit<=2500,'Invalid limit');
+ if(r.ids!==undefined)assert(Array.isArray(r.ids)&&r.ids.length>0&&r.ids.length<=2500&&new Set(r.ids).size===r.ids.length&&r.ids.every(id=>typeof id==='string'),'Invalid selected IDs');
+ if(r.pending_only!==undefined)assert(typeof r.pending_only==='boolean','Invalid pending_only');
  if(r.validate_candidate!==undefined)assert(typeof r.validate_candidate==='boolean','Invalid validation option');
  if(['constructicon','framebank','ruwordnet'].includes(r.mode))assert(Object.keys(r).every(k=>['version','source_sha256','mode'].includes(k)),'External sources use full library');
  return r;
 }
-function readRequest(file){const b=fs.readFileSync(file);assert(b.length<=16384,'Request too large');return validate(JSON.parse(b));}
+function readRequest(file){const b=fs.readFileSync(file);assert(b.length<=512*1024,'Request too large');return validate(JSON.parse(b));}
 function run(cmd,args){const p=spawnSync(cmd,args,{cwd:root,stdio:'inherit'});if(p.error||p.status!==0)throw p.error||Error(cmd+' failed: '+p.status);}
 function json(file,v){fs.writeFileSync(file,JSON.stringify(v,null,2)+'\n',{flag:'wx'});}
 function processRequest(requestFile,out,work){
@@ -71,19 +73,15 @@ function processRequest(requestFile,out,work){
    Object.assign(report,{stats,status:'no_changes'});
    if(stats.changed){
      const candidate=path.join(work,'candidate');
-     // The inexpensive canonical roundtrip, archive and schema gates are mandatory.
-     // Full library validator is optional for accumulated drafts; no full site CI here.
-     require('./library-archive-guard.cjs').verifyArchive(next,require('../editorial/library-archive-baseline.json'));
-     require('./validate-library-contract.cjs').validateLibrary(next);
-     if(r.validate_candidate)writer.stageVerified(current,next,candidate,stats);
-     else store.create(candidate,next);
+     // One integrity check at the candidate boundary; no full site CI here.
+     writer.stageVerified(current,next,candidate,stats);
      const m=store.load(candidate).manifest,d=store.delta(current.manifest,m);
      const deltaDir=path.join(out,'delta');fs.mkdirSync(deltaDir);
      for(const rel of ['manifest.json',...d.added,...d.modified]){
        const dest=path.join(deltaDir,rel);fs.mkdirSync(path.dirname(dest),{recursive:true});
        fs.copyFileSync(path.join(candidate,rel),dest);
      }
-     Object.assign(report,{status:r.validate_candidate?'validated_candidate_not_approved':'candidate_requires_full_validation',result_source_sha256:m.source_sha256,delta:d});
+     Object.assign(report,{status:'validated_candidate_not_approved',result_source_sha256:m.source_sha256,delta:d});
    }
  }
  assert.equal(readSource().sha256,current.source_sha256,'Canonical source changed during analysis');

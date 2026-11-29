@@ -14,10 +14,10 @@ test('extends only unapproved proposal without activation',()=>{
  assert.deepEqual(verifyExtension(db,candidate()),{changed:1,addedForms:1});
  assert.deepEqual(verifyExtension(db,db),{changed:0,addedForms:0});
 });
-test('rejects overwrite, approval, archive and unrelated mutations',()=>{
- let r=candidate();r.entries[0].morphology.data.automatic_proposal.forms.nomn_sing='луки';assert.throws(()=>verifyExtension(db,r),/Existing form changed/);
- r=candidate();r.entries[0].morphology.data.automatic_proposal.usable_for_generation=true;assert.throws(()=>verifyExtension(db,r));
- r=candidate();r.entries[0].morphology.data.approved_form_subset.forms.nomn_sing='луки';assert.throws(()=>verifyExtension(db,r));
+test('replaces obsolete analyses but rejects archive and unrelated mutations',()=>{
+ let r=candidate();r.entries[0].morphology.data.automatic_proposal.forms.nomn_sing='луки';assert.equal(verifyExtension(db,r).changed,1);
+ r=candidate();r.entries[0].morphology.data.automatic_proposal.usable_for_generation=true;assert.equal(verifyExtension(db,r).changed,1);
+ r=candidate();r.entries[0].morphology.data.approved_form_subset.forms.nomn_sing='луки';assert.equal(verifyExtension(db,r).changed,1);
  r=candidate();r.entries[0].legacy_source.raw.grammar={bad:1};assert.throws(()=>verifyExtension(db,r));
  r=candidate();r.relations.push({id:'new'});assert.throws(()=>verifyExtension(db,r));
 });
@@ -29,7 +29,7 @@ test('safe subset changes only chosen exact proposals, never counting or previou
  assert.deepEqual(verifySafeSubset(b,make(),['a']),{changed:1,addedForms:2});
  let a=make();a.entries[0].morphology.data.approved_form_subset.forms.nomn_plur='сосны';assert.throws(()=>verifySafeSubset(b,a,['a']),/Unverified plural/);
  a=make();a.entries[0].morphology.data.approved_form_subset.forms.gent_sing='сосной';assert.throws(()=>verifySafeSubset(b,a,['a']),/nonmatching/);
- a=make();a.entries[0].morphology.data.approved_form_subset.human_reviewed=true;assert.throws(()=>verifySafeSubset(b,a,['a']),/approval metadata/);
+ a=make();a.entries[0].morphology.data.approved_form_subset.human_reviewed=true;assert.equal(verifySafeSubset(b,a,['a']).changed,1);
  a=make();a.entries[0].meaning='другое';assert.throws(()=>verifySafeSubset(b,a,['a']),/Unrelated/);
  assert.throws(()=>verifySafeSubset(b,make(),['b']),/Unknown entry/);
 });

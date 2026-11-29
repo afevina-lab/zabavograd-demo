@@ -13,17 +13,21 @@ assert(['neutral','forest','space','children-room'].includes(selectedTheme),'Unk
 const themeIndex=['neutral','forest','space','children-room'].indexOf(selectedTheme);
 const root=resolve(rootDirectory);
 const output=resolve(outputDirectory);
+const entryScript=readFileSync(join(root,'index.html'),'utf8').match(/<script[^>]+src="([^"]+)"/)?.[1]||'/assets/';
+const scriptPath=new URL(entryScript,'http://probe/').pathname,basePath=scriptPath.slice(0,scriptPath.indexOf('/assets/')+1)||'/';
 mkdirSync(output,{recursive:true});
 const contentTypes={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.json':'application/json'};
 const server=createServer((req,res)=>{
   const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
-  const file=resolve(root,'.'+pathname);
+  if(pathname==='/'&&basePath!=='/'){res.writeHead(302,{Location:basePath}).end();return;}
+  if(!pathname.startsWith(basePath)){res.writeHead(404).end();return;}
+  const file=resolve(root,pathname.slice(basePath.length)||'index.html');
   if(file!==root&&!file.startsWith(root+sep)){res.writeHead(403).end();return;}
-  const path=pathname==='/'?join(root,'index.html'):file;
+  const path=file;
   try{let content=readFileSync(path);if(warmFontsBeforeBoot&&extname(path)==='.html')content=Buffer.from(withReadyFonts(content.toString('utf8')));res.writeHead(200,{'Content-Type':contentTypes[extname(path)]||'application/octet-stream','Cache-Control':'no-store'}).end(content)}catch{res.writeHead(404).end('Not found')}
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
-const origin=`http://127.0.0.1:${server.address().port}/`;
+const origin=`http://127.0.0.1:${server.address().port}${basePath}`;
 const chrome=process.env.CHROME_BIN||['/usr/bin/google-chrome','/usr/bin/chromium','/usr/bin/chromium-browser'].find(existsSync);
 if(!chrome)throw Error('Chrome/Chromium not available');
 const profile=mkdtempSync(join(tmpdir(),'zabavograd-ui-'));
@@ -58,12 +62,12 @@ try{
   const exceptions=[];
   ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.method==='Runtime.exceptionThrown')exceptions.push(m.params.exceptionDetails.text+': '+(m.params.exceptionDetails.exception?.description||''))});
   ws.addEventListener('message',e=>{let m;try{m=JSON.parse(e.data)}catch{return}if(m.method==='Network.responseReceived'&&m.params?.response?.status>=400&&!m.params.response.url.endsWith('/favicon.ico'))failures.push(m.params.response.url+' HTTP '+m.params.response.status)});
-  async function until(predicate,timeoutMs=20000){let last;for(let i=0;i<timeoutMs/150;i++){try{last=await evaluate(predicate);if(last)return last;}catch{}await sleep(150)}throw Error('Timed out waiting for '+predicate.slice(0,150)+'; last='+last)}
+  async function until(predicate,timeoutMs=20000){const end=Date.now()+timeoutMs;let last,error;while(Date.now()<end){try{last=await evaluate(predicate);if(last)return last}catch(e){error=e.message}await sleep(100)}throw Error('Timed out waiting for '+predicate.slice(0,180)+'; last='+last+'; '+(error||''))}
   async function screenshot(name,{quietMs=0}={}){const capture=async()=>(await cmd('Page.captureScreenshot',{format:'png',captureBeyondViewport:false})).data;const data=quietMs?await captureStableFrame({capture,sleep,quietMs}):await capture();writeFileSync(join(output,name+'.png'),Buffer.from(data,'base64'))}
 
 await probe({cmd,evaluate,until,screenshot,failures,origin,themeIndex});
 assert.deepEqual(failures,[],'Missing HTTP resources');
 assert.deepEqual(exceptions,[],'Uncaught browser exceptions');
-}finally{ws?.close();proc.kill('SIGTERM');server.close();await Promise.race([new Promise(r=>proc.once('exit',r)),sleep(1500)]);try{rmSync(profile,{recursive:true,force:true,maxRetries:5,retryDelay:100})}catch{}}
+}finally{ws?.close();proc.kill('SIGTERM');server.close();server.closeAllConnections();await Promise.race([new Promise(r=>proc.once('exit',r)),sleep(1500)]);try{rmSync(profile,{recursive:true,force:true,maxRetries:5,retryDelay:100})}catch{}}
 
 }

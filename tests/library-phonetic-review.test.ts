@@ -24,5 +24,5 @@ test('phonetic review rejects invalid phonemes, stress, stale prior, active stat
  assert.throws(()=>validateProposal({...p,stressed_vowel:'а'}),/Stressed vowel/);
  assert.throws(()=>validateProposal({...p,usable_for_generation:true}),/unapproved/);
  assert.throws(()=>inspect(e,{...p,base:{...p.base,sound_tokens:['к','а','т']}}),/Stored phonetics changed/);
- assert.throws(()=>inspect({...e,phonetic_tags:{...e.phonetic_tags,review_proposal:p}},p),/already exists/);
+ assert(inspect({...e,phonetic_tags:{...e.phonetic_tags,review_proposal:p}},p));
 });

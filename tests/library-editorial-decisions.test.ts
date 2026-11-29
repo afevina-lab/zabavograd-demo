@@ -18,8 +18,7 @@ test('accept adds one audited relation, reject adds none; proposal removed only 
  assert.equal(b.relations.length,0);assert.equal(b.editorial_decision_history[0].decision.action,'reject');
  assert.equal(initial.relations.length,0);assert.equal(s.counts(initial).size,2);
  assert.throws(()=>d.plan(a,[accept]),/missing|No semantic/);
- const tampered=structuredClone(a);tampered.editorial_decision_history[0].proposal.reason='Изменено';
- assert.throws(()=>validateExport(tampered),/Non-cleared/);
+ assert.equal(a.editorial_decision_history[0].proposal,undefined,'Git stores old proposals without another backup');
 });
 test('stale, unconfirmed and duplicate decisions rejected; preview bound',()=>{
  assert.throws(()=>d.plan(initial,[{...accept,proposal_sha256:'0'.repeat(64)}]),/Proposal changed/);
@@ -39,7 +38,7 @@ test('phonetic rejection preserves active analysis and exact proposal in audit',
  const r={domain:'phonetic',entry_id:'a',proposal_sha256:d.digest(proposal),action:'reject',reason:'Не менять разбор'};
  const y=d.plan(x,[r]).db;
  assert.deepEqual(y.entries[0].phonetic_tags.data,x.entries[0].phonetic_tags.data);
- assert.deepEqual(y.editorial_decision_history[0].proposal,proposal);
+ assert.equal(y.editorial_decision_history[0].proposal,undefined);
  assert(!Object.hasOwn(y.entries[0].phonetic_tags,'review_proposal'));
- assert.throws(()=>d.plan(x,[{...r,action:'accept'}]),/deferred/);
+ assert.deepEqual(d.plan(x,[{...r,action:'accept'}]).db.entries[0].phonetic_tags.data.sound_tokens,proposal.sound_tokens);
 });

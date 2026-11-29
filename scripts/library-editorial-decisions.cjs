@@ -17,7 +17,7 @@ function validate(d){
  if(d.domain==='semantic'){
   assert(typeof d.proposal_id==='string'&&/^semantic-proposal-[a-f0-9]{24}$/.test(d.proposal_id),'Invalid proposal ID');
   if(d.action==='accept')assert(d.sense_checked===true&&d.typical_for_children===true&&d.independently_authored===true,'Explicit sense, suitability and authorship confirmations required');
- }else assert(d.action==='reject','Phonetic activation deferred until derived-field reconciliation');
+ }
  return d;
 }
 function plan(db,decisions){
@@ -51,10 +51,16 @@ function plan(db,decisions){
   }else{
    p=e.phonetic_tags?.review_proposal;assert(p,'Proposal missing or already resolved');
    phonetics.validateProposal(p);assert.equal(digest(p),d.proposal_sha256,'Proposal changed; review again');
+   if(d.action==='accept'){
+    assert.deepEqual(p.base,phonetics.stored(e),'Phonetics changed since proposal');
+    Object.assign(e.phonetic_tags.data??={},{sound_tokens:p.sound_tokens,stress_syllable:p.stress_syllable,syllable_count:p.syllable_count,stressed_vowel:p.stressed_vowel});
+    e.phonetic_tags.status='filled_with_explicit_extended_cases';
+    if(e.machine_analysis)delete e.machine_analysis.phonetic;
+   }
    delete e.phonetic_tags.review_proposal;
   }
   const id='decision-'+digest(d).slice(0,24);assert(!events.has(id),'Duplicate decision');events.add(id);
-  history.push({id,decision:structuredClone(d),proposal:structuredClone(p),relation_id:relation?.id??null});
+  history.push({id,decision:structuredClone(d),relation_id:relation?.id??null});
   changes.push({id:e.id,lemma:e.lemma,path:d.domain==='semantic'?'/'+proposals.FIELD:phonetics.PROPOSAL_PATH,action:d.action,decision_id:id,proposal_sha256:d.proposal_sha256,relation_id:relation?.id??null});
  }
  out[HISTORY]=history;
