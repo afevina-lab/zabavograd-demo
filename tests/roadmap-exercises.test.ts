@@ -3,9 +3,11 @@ import assert from 'node:assert/strict';
 import {generateExerciseWords,availableExerciseTasks,countedPhrase} from '../src/exercise-generator.ts';
 import {compatibleTask,exerciseTasks} from '../src/task-registry.ts';
 import {matchesReading} from '../src/reading.ts';
-import {initialLearning} from '../src/learning.ts';
+import {defaultFilters} from '../src/model.ts';
+import {initialLearning,learningPool} from '../src/learning.ts';
 import {pairCamera} from '../src/memory-camera.ts';
 import {quantityLayout} from '../src/quantity-layout.ts';
+import {makeSorting} from '../src/sorting.ts';
 import {starsForScore} from '../src/result-score.ts';
 import type {Word} from '../src/material-types.ts';
 const word=(label:string,phonemes:string[]=[]):Word=>({id:label,label,phonemes,topic:null,subcategory:null,position:'',type:null,opposition:[],weight:70,images:0});
@@ -83,4 +85,13 @@ test('translation articles use explicit language data and leave uncountable word
  const cat={...word('кот'),translations:{en:{text:'cat',article:'a',countable:true},fr:{text:'chat',article:'un',countable:true}}};
  assert.equal(generateExerciseWords([cat],{task:'translation',game:'transformations',language:'fr',article:true})[0].answer,'un chat');
  assert.equal(generateExerciseWords([{...cat,translations:{en:{text:'cat',countable:true}}}],{task:'translation',game:'transformations',article:true}).length,0);
+});
+test('reverse semantic sorting identifies the pictured prompt and accepts every valid target',()=>{
+ const glass={...word('стекло'),relations:[{type:'typically_has_property',targetId:'clear',label:'прозрачный'},{type:'typically_has_property',targetId:'hard',label:'твёрдый'}]},water={...word('вода'),relations:[{type:'typically_has_property',targetId:'clear',label:'прозрачный'},{type:'typically_has_property',targetId:'wet',label:'мокрый'}]};
+ const a=generateExerciseWords([glass,water],{task:'property-object',game:'sorting',target:'стекло'}),b=generateExerciseWords([glass,water],{task:'property-object',game:'sorting',target:'вода'});
+ assert.equal(new Set(a.map(w=>w.id)).size,2);assert.equal(a.find(w=>w.label==='прозрачный')!.id,b.find(w=>w.label==='прозрачный')!.id);assert.equal(a.find(w=>w.label==='прозрачный')!.exercise!.sourceId,'clear');const items=makeSorting([a,b],[2,1],()=>.5);assert.equal(items.length,3);assert.deepEqual(items.find(i=>i.word.label==='прозрачный')!.accepted,[0,1]);
+});
+test('saved approved source IDs constrain exercise generation without blocking unrelated words',()=>{
+ const a={...word('кот',['к','о','т']),gender:'м'},b={...word('роза',['р','о','з','а']),gender:'ж'};
+ const rows=learningPool([a,b],defaultFilters,{...initialLearning,mode:'exercise',exercise:{task:'gender',game:'transformations'},selectionMode:'approved',approvedWordIds:['роза']});assert.deepEqual(rows.map(w=>w.exercise?.sourceId),['роза']);
 });

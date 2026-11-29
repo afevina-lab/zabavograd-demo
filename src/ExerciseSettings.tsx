@@ -31,7 +31,7 @@ export function ExerciseSettings({words,l,setL,game,groupIndex=0}:{words:Word[];
  {o.task==='speech-count'&&<><GameSelect label="Предмет" value={o.sourceId||''} onChange={sourceId=>update({sourceId})}><option value="">Первый подходящий</option>{words.filter(w=>w.countForms&&countingImage(w)).map(w=><option key={w.id} value={w.id}>{w.label}</option>)}</GameSelect><Choice label="С подписями" checked={!!o.captions} onChange={captions=>update({captions})}/></>}
  {game==='sorting'&&<GameSelect label="Группа ответов" value={o.target||answers[0]||''} onChange={target=>update({target})}>{answers.map(answer=><option key={answer} value={answer}>{answer}</option>)}</GameSelect>}
  {game==='conveyor'&&o.task==='comparison'&&<p>Оцениваем показанное сравнение: верно или неверно.</p>}
- {task?.module!=='Математика'&&<GameSelect label="Материал задания" value={o.presentation||'word'} onChange={presentation=>update({presentation:presentation as ExerciseOptions['presentation'],target:undefined})}><option value="word">Слово</option><option value="image">Картинка</option></GameSelect>}
+ {task?.module!=='Математика'&&!['one-many','speech-count'].includes(o.task)&&<GameSelect label="Материал задания" value={o.presentation||'word'} onChange={presentation=>update({presentation:presentation as ExerciseOptions['presentation'],target:undefined})}><option value="word">Слово</option><option value="image">Картинка</option></GameSelect>}
  {task?.module!=='Математика'&&<details><summary>Лексическая тема — необязательно</summary><CategoryPicker words={words} selected={l.categoryPaths||[]} onChange={categoryPaths=>setL({...l,categoryPaths})}/></details>}
  </div>;
 }

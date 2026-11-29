@@ -1,6 +1,6 @@
 import type {ExerciseTask,Mechanic} from './exercise-types.ts';
 const pair:Mechanic[]=['memory','matching','transformations'],classify:Mechanic[]=['matching','sorting'];
-const task=(id:string,module:string,category:string,title:string,games:Mechanic[],requires:string[]=[],status:ExerciseTask['status']='available'):ExerciseTask=>({id,module,category,title,games,requires,status,materialParameters:['categoryPaths','sourceId'],assignmentParameters:['target','sound','level','limit','reverse'],displayParameters:['presentation','captions','quantityPictures','heterogeneous'],presentations:['word','image'],answerCheck:'explicit-target'});
+const task=(id:string,module:string,category:string,title:string,games:Mechanic[],requires:string[]=[],status:ExerciseTask['status']='available'):ExerciseTask=>({id,module,category,title,games,requires,status,materialParameters:['categoryPaths','sourceId'],assignmentParameters:['target','sound','level','limit','reverse'],displayParameters:['presentation','captions','quantityPictures','heterogeneous'],presentations:['one-many','speech-count'].includes(id)?['image']:['word','image'],answerCheck:'explicit-target'});
 /** One stable task ID; topics are material parameters, and games are compatibility. */
 export const exerciseTasks:ExerciseTask[]=[
  task('sound-analysis','Фонематические процессы','Звуковой анализ','Звуковой анализ',classify,['phonemes']),

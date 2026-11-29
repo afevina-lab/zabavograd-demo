@@ -28,6 +28,7 @@ export function SavedMaterialSets({words,learning,filters,setLearning,setFilters
   if(!selected.length){setMessage('Отметьте хотя бы один набор.');return;}
   const modes=new Set(selected.map(s=>s.learning.mode));
   if(modes.size>1){setMessage('Для объединения выберите наборы одной учебной задачи.');return;}
+  if(selected.length>1&&selected[0].learning.mode==='exercise'){setMessage('Для упражнений применяйте сохранённые наборы по одному: у них могут различаться задания и группы ответов.');return;}
   const first=selected[0],other=selected.slice(1);
   const approved=[...new Set(selected.flatMap(s=>s.learning.approvedWordIds||[]))];
   const learningNext:Learning={...structuredClone(first.learning),

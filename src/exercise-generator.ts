@@ -64,16 +64,17 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions):Word[]{
   for(const c of candidates){
    if(o.game!=='sorting'&&chosen.some(p=>p.word.id===c.word.id))continue;
    if(['memory','matching'].includes(o.game)&&chosen.some(p=>p.target===c.target||p.all.has(c.target)||c.all.has(p.target)))continue;
-   chosen.push(c);const p=wordDisplay(c.word,o),r=text(c.label);
-   add(c.word,(!!o.reverse!== (o.task==='property-object'))?r:p,(!!o.reverse!== (o.task==='property-object'))?p:r,o.game==='sorting'?'':':'+c.target);
+   chosen.push(c);const p=wordDisplay(c.word,o),r=text(c.label),reverse=!!o.reverse!==(o.task==='property-object');
+   if(o.game==='sorting'){const row=entry(o.task,reverse?c.target:c.word.id,reverse?r:p,reverse?p:r,c.word);row.exercise!.sourceId=reverse?c.target:c.word.id;result.push(row);}
+   else add(c.word,reverse?r:p,reverse?p:r,':'+c.target);
   }
  }else for(const w of source){
   const p=wordDisplay(w,o),sounds=w.phonemes||[],syllables=w.syllableCount??sounds.filter(s=>vowels.includes(clean(s))).length;
   const first=sounds[0],last=sounds.at(-1),target=o.sound||'с';
   if(o.task==='sound-analysis'&&sounds.length){
    const positions=[...new Set(sounds.flatMap((s,i)=>s===target?[i===0?0:i===sounds.length-1?2:1]:[]))];
-   if((o.level??'sounds')==='positions'&&!positions.length)continue;
-   add(w,p,{kind:'sounds',tokens:sounds,level:o.level??'sounds',positions,targetSound:target,stress:w.stressSyllable});
+   if((o.level??'positions')==='positions'&&!positions.length)continue;
+   add(w,p,{kind:'sounds',tokens:sounds,level:o.level??'positions',positions,targetSound:target,stress:w.stressSyllable});
   }
   if(o.task==='sound-count'&&sounds.length)add(w,p,text(String(sounds.length)));
   if(o.task==='syllable-count'&&syllables>0)add(w,p,text(String(syllables)));
