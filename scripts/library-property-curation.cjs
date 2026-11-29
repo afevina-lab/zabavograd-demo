@@ -58,4 +58,15 @@ function entryCount(db){
  for(const entry of additions){const e=db.entries.find(x=>x.id===entry.id);if(e){assert.equal(e.lemma,entry.lemma);assert.equal(e.part_of_speech,'adjective');count++;}}
  return count;
 }
-module.exports={clean,removable,removableProposal,verifyRelations,verifyEntries,verifyPlan,entryCount};
+function verifyPublishedRelations(before,after){
+ const next=new Map(after.relations.map(r=>[r.id,r]));let removed=0;
+ assert.equal(next.size,after.relations.length,'Duplicate published edge');
+ for(const r of before.relations){
+  if(next.has(r.id)){assert.deepEqual(next.get(r.id),r,'Existing game relation changed '+r.id);continue;}
+  const pinned=retired.get(r.id);
+  assert(pinned&&pinned.game_sha256===digest(r)&&properties.has(r.type)&&r.provenance?.revision==='machine-standard-lexical-v1','Protected published relation removed '+r.id);
+  removed++;
+ }
+ return {removed,added:after.relations.filter(r=>!before.relations.some(p=>p.id===r.id)).length};
+}
+module.exports={clean,removable,removableProposal,verifyRelations,verifyEntries,verifyPlan,entryCount,verifyPublishedRelations};

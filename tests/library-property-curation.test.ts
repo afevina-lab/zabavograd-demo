@@ -38,3 +38,11 @@ test('editorial examples and absence semantics survive cleanup',()=>{
  const bulk=require('../editorial/semantic-scope-bulk.json');
  assert(bulk.groups.filter(g=>g.type.endsWith("_has_property")).every(g=>g.subjects.length===1&&g.values.length===1));
 });
+
+test('publication permits exact retired projections only',()=>{
+ const r={id:retired.id,type:retired.type,subject_id:retired.subject.id,object_id:retired.object.id,inverse_type:retired.inverse_type,provenance:retired.provenance};
+ assert.deepEqual(c.verifyPublishedRelations({relations:[r]},{relations:[]}),{removed:1,added:0});
+ assert.throws(()=>c.verifyPublishedRelations({relations:[{...r,object_id:'other'}]},{relations:[]}));
+ assert.throws(()=>c.verifyPublishedRelations({relations:[{...r,provenance:{source:'manual'}}]},{relations:[]}));
+ assert.throws(()=>c.verifyPublishedRelations({relations:[r]},{relations:[{...r,object_id:'other'}]}));
+});
