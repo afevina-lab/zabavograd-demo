@@ -61,15 +61,14 @@ function plan(db,draft,expected){
   assert.deepEqual(row.meaning??null,e.meaning??null,'Draft meaning differs '+row.id);
   if(refresh){
    assert(draft.scope.domain==='phonetics','Refresh must not alter morphology');
-   const before=JSON.stringify(e),p=phonetics(row.phonetic);
+   const before=JSON.stringify(e);let p=phonetics(row.phonetic),unavailableReason=row.phonetic?.reason||row.phonetic?.status||'no_result';
+   if(p)try{require('./library-phonetic-review.cjs').validateSoundData(p);}catch(error){p=null;unavailableReason='unsupported_school_analysis: '+error.message;}
    if(p){
-    require('./library-phonetic-review.cjs').validateSoundData(p);
     const accented=p.accented,letter=accented?.[accented.indexOf('+')-1]??null;
     e.phonetic_tags={status:candidate,data:{sound_tokens:p.sound_tokens,stress_syllable:p.stress_syllable,syllable_count:p.syllable_count,stressed_vowel:p.stressed_vowel,stressed_letter:letter,sound_count:p.sound_tokens.length,consonant_count:p.sound_tokens.length-p.syllable_count,stress_status:'automatic_g2p',automatic_proposal:{source:p.source,status:'suggested',accented,usable_for_automatic_target_selection:'only_letter_aligned_and_not_before_soft_consonant'}}};
     stats.phonetic_candidates++;
    }else{
-    assert(row.phonetic?.status!=='candidate_needs_review','Invalid analyzer output '+row.id);
-    e.phonetic_tags={status:pending,data:null,analysis:{source:'nsu-ai/russian_g2p',status:'unavailable',reason:row.phonetic?.reason||row.phonetic?.status||'no_result'}};
+    e.phonetic_tags={status:pending,data:null,analysis:{source:'nsu-ai/russian_g2p',status:'unavailable',reason:unavailableReason}};
     stats.phonetic_unavailable++;
    }
    if(e.machine_analysis){delete e.machine_analysis.phonetic;if(!Object.keys(e.machine_analysis).length)delete e.machine_analysis;}

@@ -17,6 +17,8 @@ test('phonetic refresh clears unsupported stale data and refreshes sounds withou
  assert.deepEqual(next.morphology,old.entries[0].morphology);assert.deepEqual(next.legacy_source,(old.entries[0] as any).legacy_source);
  const unknown=structuredClone(request);unknown.entries[0].phonetic={status:'needs_review',reason:'unknown_or_ambiguous_stress'} as any;
  const result=plan(old,unknown,'source');assert.equal(result.stats.phonetic_unavailable,1);assert.equal(result.db.entries[0].phonetic_tags.data,null);
+ const unsupported=structuredClone(request);unsupported.entries[0].phonetic.sound_tokens=["ж'",'у','к'];
+ assert.equal(plan(old,unsupported,'source').db.entries[0].phonetic_tags.data,null);
  const country=structuredClone(old);country.entries[0].kind='country';assert.equal(plan(country,request,'source').stats.phonetic_candidates,1);
 });
 test('initial candidate preserves identity, no form activation, no original mutation',()=>{
