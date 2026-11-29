@@ -9,7 +9,6 @@ export function readingPhenomena(label:string,tokens:string[]|null|undefined){
  let remainingY=extraY;
  const actual=sounds.filter(c=>consonants.includes(c)).filter(c=>{if(c==='й'&&remainingY){remainingY--;return false;}return true;});
  const expected=letters.filter(c=>consonants.includes(c));
- const pairs=['бп','вф','гк','дт','жш','зс'];
- const consonantChange=actual.length<expected.length||expected.length===actual.length&&expected.some((c,i)=>c!==actual[i]&&pairs.some(p=>p.includes(c)&&p.includes(actual[i])));
+ const consonantChange=actual.length!==expected.length||expected.some((c,i)=>c!==actual[i]);
  return {vowelReduction:reduction,consonantChange};
 }

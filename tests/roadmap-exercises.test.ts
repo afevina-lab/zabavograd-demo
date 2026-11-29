@@ -95,3 +95,9 @@ test('saved approved source IDs constrain exercise generation without blocking u
  const a={...word('кот',['к','о','т']),gender:'м'},b={...word('роза',['р','о','з','а']),gender:'ж'};
  const rows=learningPool([a,b],defaultFilters,{...initialLearning,mode:'exercise',exercise:{task:'gender',game:'transformations'},selectionMode:'approved',approvedWordIds:['роза']});assert.deepEqual(rows.map(w=>w.exercise?.sourceId),['роза']);
 });
+test('composition covers every missing part and bounded tasks keep every shown number in range',()=>{
+ const rows=generateExerciseWords([],{task:'composition',game:'matching',limit:7});assert.deepEqual(rows.map(w=>Number(w.answer)).sort((a,b)=>a-b),[1,2,3,4,5,6]);
+ for(const row of generateExerciseWords([],{task:'comparison',game:'transformations',limit:5})){const d=row.exercise!.prompt;assert.equal(d.kind,'comparison');if(d.kind==='comparison')assert(d.left<=5&&d.right<=5);}
+ for(const row of generateExerciseWords([],{task:'neighbors',game:'transformations',limit:5}))assert([...row.label.matchAll(/\d+/g)].every(m=>Number(m[0])<=5));
+ const plain={...initialLearning,mode:'reading' as const,reading:{available:[...'абвгдеёжзийклмнопрстуфхцчшщъыьэюя'],required:[],min:2,max:30,excludeClusters:false,withoutConsonantChanges:true}};assert.equal(matchesReading(word('мягкий',["м'",'а','х',"к'",'и',"й'"]),plain),false);
+});

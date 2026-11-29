@@ -24,7 +24,7 @@ const figures:Record<string,string>={'круг':'circle','квадрат':'squar
 export function generateExerciseWords(words:Word[],o:ExerciseOptions):Word[]{
  if(!compatibleTask(o.task,o.game))return [];
  const source=words.filter(w=>!w.aliasOf&&!w.dataDisputed&&!w.exercise&&(o.presentation!=='image'||!!w.variants?.length));
- const result:Word[]=[],limit=Math.max(2,Math.min(20,o.limit??10)),seed=o.seed??0;
+ const result:Word[]=[],limit=Math.max(2,Math.min(20,o.limit??(o.task==='composition'?7:10))),seed=o.seed??0;
  const add=(w:Word,p:Display,r:Display,suffix='',expected?:boolean)=>result.push(entry(o.task,w.id+suffix,p,r,w,expected));
  if(['composition','neighbors','comparison','parity','number-quantity'].includes(o.task)){
   const pictures=source.filter(w=>countingImage(w)).map(w=>({...w,variants:[countingImage(w)!]}));
@@ -35,13 +35,13 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions):Word[]{
     for(let a=1;a<n;a++){
      if(o.game==='conveyor'){
       for(const valid of [true,false]){const b=n-a+(valid?0:1),expected=a+b===(o.limit??7);add(w,{kind:'composition',whole:null,parts:[a,b]},text(expected?'Да':'Нет'),':'+a+':'+b,expected);}
-     }else{const missing=(a+seed)%2;add(w,{kind:'composition',whole:n,parts:missing?[a,null]:[null,n-a]},text(String(missing?n-a:a)),':'+a);}
+     }else{const missing=(a+seed)%2;add(w,{kind:'composition',whole:n,parts:missing?[n-a,null]:[null,n-a]},text(String(a)),':'+a);}
     }
    }
-   if(o.task==='neighbors'&&n>1)add(w,text((n-1)+'  ?  '+(n+1)),text(String(n)));
+   if(o.task==='neighbors'&&n<limit)add(w,text((n-1)+'  ?  '+(n+1)),text(String(n)));
    if(o.task==='parity')add(w,text(String(n)),text(n%2?'Нечётные':'Чётные'));
    if(o.task==='number-quantity'&&pictures.length&&n<=10){const q=quantity(n);add(w,o.reverse?text(String(n)):q,o.reverse?q:text(String(n)));}
-   if(o.task==='comparison')for(const other of [Math.max(0,n-1),n,n+1]){
+   if(o.task==='comparison')for(const other of [Math.max(0,n-1),n,n+1].filter(value=>value<=limit)){
     if(o.quantityPictures&&!pictures.length)continue;
     const sign=n<other?'<':n>other?'>':'=';
     // Both the comparison and its answer remain explicit; NO is never inferred from a missing fact.
