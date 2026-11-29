@@ -890,8 +890,8 @@
       "Игры, творчество и увлечения/Сказочные персонажи и предметы"
     ],
     "phonetic": {
-      "status": "pending",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -902,7 +902,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "pending",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "published_category",
       "forms": "pending",
       "prepositions": "pending",
@@ -1535,8 +1535,8 @@
       "Игры, творчество и увлечения/Рыбалка и принадлежности"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -1547,7 +1547,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "pending",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "editorial_draft",
       "forms": "pending",
       "prepositions": "pending",
@@ -1575,8 +1575,8 @@
       "Общество и окружающая среда/Торговля и покупки"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -1587,7 +1587,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "pending",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "editorial_draft",
       "forms": "pending",
       "prepositions": "pending",

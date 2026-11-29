@@ -128,8 +128,8 @@
       "Общество и окружающая среда/Праздники и события/Праздничные атрибуты"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -139,7 +139,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -173,7 +175,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "pending_automatic_analysis"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -207,7 +211,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "pending_automatic_analysis"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -230,8 +236,8 @@
       "Общество и окружающая среда/Учёба и образование/Школьные принадлежности"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -241,7 +247,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -275,7 +283,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "pending_automatic_analysis"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -309,7 +319,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "pending_automatic_analysis"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -343,7 +355,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "pending_automatic_analysis"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -366,8 +380,8 @@
       "Общество и окружающая среда/Транспорт и специальная техника/Части транспорта"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -377,7 +391,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -400,8 +416,8 @@
       "Человек/Одежда, обувь и аксессуары/Части одежды"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -411,7 +427,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -434,8 +452,8 @@
       "Общество и окружающая среда/Учёба и образование/Школьная жизнь"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -445,7 +463,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -468,8 +488,8 @@
       "Время и календарь/Времена года"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -479,7 +499,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -502,8 +524,8 @@
       "Растительный мир и грибы/Сад и огород/Предметы и сооружения"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -513,7 +535,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -536,8 +560,8 @@
       "Человек/Одежда, обувь и аксессуары/Части одежды"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -547,7 +571,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -581,7 +607,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "pending_automatic_analysis"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -604,8 +632,8 @@
       "Животный мир/Жилища животных"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -615,7 +643,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -638,8 +668,8 @@
       "Животный мир/Уход за питомцами"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -649,7 +679,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -672,8 +704,8 @@
       "Человек/Здоровье/Лекарства и медицинские принадлежности"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -683,7 +715,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -706,8 +740,8 @@
       "Еда и напитки/Молочные продукты"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -717,7 +751,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -740,8 +776,8 @@
       "Время и календарь/Времена года"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -751,7 +787,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -785,7 +823,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "pending_automatic_analysis"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -808,8 +848,8 @@
       "Еда и напитки/Мясные продукты"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -819,7 +859,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -842,8 +884,8 @@
       "Общество и окружающая среда/Транспорт и специальная техника/Части транспорта"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -853,7 +895,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -887,7 +931,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "pending_automatic_analysis"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -910,8 +956,8 @@
       "Общество и окружающая среда/Торговля и покупки"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -921,7 +967,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -944,8 +992,8 @@
       "Еда и напитки/Орехи"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -955,7 +1003,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -978,8 +1028,8 @@
       "Еда и напитки/Крупы"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -989,7 +1039,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -1012,8 +1064,8 @@
       "Еда и напитки/Орехи"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -1023,7 +1075,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -1046,8 +1100,8 @@
       "Еда и напитки/Крупы"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -1057,7 +1111,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -1080,8 +1136,8 @@
       "Общество и окружающая среда/Учёба и образование/Школьная жизнь"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -1091,7 +1147,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -1125,7 +1183,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "pending_automatic_analysis"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -1148,8 +1208,8 @@
       "Общество и окружающая среда/Торговля и покупки"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -1159,7 +1219,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -1182,8 +1244,8 @@
       "Общество и окружающая среда/Торговля и покупки"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -1193,7 +1255,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -1227,7 +1291,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "pending_automatic_analysis"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -1250,8 +1316,8 @@
       "Еда и напитки/Ингредиенты"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -1261,7 +1327,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -1284,8 +1352,8 @@
       "Животный мир/Уход за питомцами"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -1295,7 +1363,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -1329,7 +1399,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "pending_automatic_analysis"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -1352,8 +1424,8 @@
       "Животный мир/Уход за питомцами"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -1363,7 +1435,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,

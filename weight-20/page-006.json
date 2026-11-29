@@ -95,8 +95,8 @@
       "Игры, творчество и увлечения/Сказочные персонажи и предметы"
     ],
     "phonetic": {
-      "status": "pending",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -107,7 +107,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "pending",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "published_category",
       "forms": "pending",
       "prepositions": "pending",
@@ -138,8 +138,8 @@
       "Животный мир/Уход за питомцами"
     ],
     "phonetic": {
-      "status": "pending",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -150,7 +150,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "pending",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "published_category",
       "forms": "pending",
       "prepositions": "pending",
@@ -301,8 +301,8 @@
       "Расширенный словарь/Растения"
     ],
     "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
       "review_proposal": false,
       "draft_status": "candidate_needs_review",
       "draft_tokens": true
@@ -313,7 +313,7 @@
       "draft_status": "candidate_needs_review"
     },
     "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
+      "speech": "pending_automatic_analysis",
       "forms": "automatic_candidate_needs_review"
     },
     "syllable_type": null,
@@ -1052,7 +1052,7 @@
       "Животный мир/Дикие животные/Лесные"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
+      "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
@@ -1064,7 +1064,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",
@@ -1096,7 +1096,7 @@
       "Животный мир/Пресмыкающиеся и земноводные"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
+      "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
@@ -1108,7 +1108,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",
@@ -1140,7 +1140,7 @@
       "Игры, творчество и увлечения/Сказочные персонажи и предметы"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
+      "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
@@ -1152,7 +1152,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",
@@ -1182,7 +1182,7 @@
       "Общество и окружающая среда/Учёба и образование/Школьные принадлежности"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
+      "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
@@ -1194,7 +1194,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",
@@ -1224,7 +1224,7 @@
       "Природа и окружающий мир/Погодные явления"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
+      "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
@@ -1236,7 +1236,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",
@@ -1266,7 +1266,7 @@
       "Человек/Профессии"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
+      "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
@@ -1278,7 +1278,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",
@@ -1310,8 +1310,8 @@
       "Еда и напитки/Сладости"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_tokens": true,
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -1322,7 +1322,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "pending_automatic_analysis",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",
@@ -1354,7 +1354,7 @@
       "Животный мир/Птицы/Перелётные"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
+      "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
@@ -1366,7 +1366,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",
@@ -1398,7 +1398,7 @@
       "Еда и напитки/Приёмы пищи"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
+      "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
@@ -1410,7 +1410,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",
@@ -1440,8 +1440,8 @@
       "Растительный мир и грибы/Кустарники и заросли"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_tokens": true,
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -1452,7 +1452,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "pending_automatic_analysis",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",
@@ -1482,7 +1482,7 @@
       "Игры, творчество и увлечения/Музыкальные инструменты/Духовые"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
+      "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
@@ -1494,7 +1494,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",
@@ -1524,7 +1524,7 @@
       "Растительный мир и грибы/Цветы"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
+      "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
@@ -1536,7 +1536,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",
@@ -1568,7 +1568,7 @@
       "Человек/Вспомогательные/Физиологические проявления"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
+      "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
@@ -1580,7 +1580,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",
@@ -1610,7 +1610,7 @@
       "Человек/Профессии"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
+      "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
@@ -1622,7 +1622,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",

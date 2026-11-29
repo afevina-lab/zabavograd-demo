@@ -1,85 +1,5 @@
 [
   {
-    "id": "lex-v2-d0b6d183d0ba2dd0bed0bbd0b5d0bdd18c",
-    "lemma": "жук-олень",
-    "weight": 20
-  },
-  {
-    "id": "lex-v2-d0bad0b0d0b1d0b0d0bdd0b8d185d0b0",
-    "lemma": "кабаниха",
-    "weight": 20
-  },
-  {
-    "id": "lex-v2-d0bad0bed0bbd0bed180d0b0d0b4d181d0bad0b8d0b920d0b6d183d0ba",
-    "lemma": "колорадский жук",
-    "weight": 20
-  },
-  {
-    "id": "lex-v2-d0bad183d0bad183d188d0bed0bdd0bed0ba",
-    "lemma": "кукушонок",
-    "weight": 20
-  },
-  {
-    "id": "lex-v2-d0bcd0bed180d181d0bad0b0d18f20d181d0b2d0b8d0bdd0bad0b0",
-    "lemma": "морская свинка",
-    "weight": 20
-  },
-  {
-    "id": "lex-v2-d0bed0bbd0b5d0bdd0b8d185d0b0",
-    "lemma": "олениха",
-    "weight": 20
-  },
-  {
-    "id": "lex-v2-d0bfd0b5d180d0b5d0bfd191d0bbd0bad0b0",
-    "lemma": "перепёлка",
-    "weight": 20
-  },
-  {
-    "id": "lex-v2-d180d18bd0b1d0b02dd0bcd0b5d187",
-    "lemma": "рыба-меч",
-    "weight": 20
-  },
-  {
-    "id": "lex-v2-d181d0bad0b0d0bbd18fd180d0b8d18f",
-    "lemma": "скалярия",
-    "weight": 20
-  },
-  {
-    "id": "lex-v2-d181d182d180d0b8d0b6d0bed0bdd0bed0ba",
-    "lemma": "стрижонок",
-    "weight": 20
-  },
-  {
-    "id": "lex-v2-d181d183d180d0b8d0bad0b0d182",
-    "lemma": "сурикат",
-    "weight": 20
-  },
-  {
-    "id": "lex-v2-d182d180d0b5d181d0bad0b0",
-    "lemma": "треска",
-    "weight": 20
-  },
-  {
-    "id": "lex-v2-d182d180d0b8d182d0bed0bd",
-    "lemma": "тритон",
-    "weight": 20
-  },
-  {
-    "id": "lex-v2-d182d183d0bad0b0d0bd",
-    "lemma": "тукан",
-    "weight": 20
-  },
-  {
-    "id": "ru-home-20261105-345c3e46",
-    "lemma": "хлебопечка",
-    "weight": 20
-  },
-  {
-    "id": "ru-home-20261105-4addc343",
-    "lemma": "жалюзи",
-    "weight": 20
-  },
-  {
     "id": "ru-home-20261105-7df5f2c8",
     "lemma": "отбеливатель",
     "weight": 20
@@ -100,13 +20,8 @@
     "weight": 20
   },
   {
-    "id": "ru-new-20261108-47a03e0704",
-    "lemma": "гном",
-    "weight": 20
-  },
-  {
-    "id": "ru-new-20261108-9e891397bc",
-    "lemma": "кость",
+    "id": "ru-plant-20261104-d0b1d0b0d0bed0b1d0b0d0b1",
+    "lemma": "баобаб",
     "weight": 20
   },
   {
@@ -122,6 +37,16 @@
   {
     "id": "ru-plant-20261104-d185d0b2d0bed18f",
     "lemma": "хвоя",
+    "weight": 20
+  },
+  {
+    "id": "ru-r-add-d0b4d180d0b0d0b6d0b5",
+    "lemma": "драже",
+    "weight": 20
+  },
+  {
+    "id": "ru-r-add-d0b7d0b0d180d0bed181d0bbd0b8",
+    "lemma": "заросли",
     "weight": 20
   },
   {
@@ -155,28 +80,8 @@
     "weight": 10
   },
   {
-    "id": "image-pack-20261114-021e2551c399",
-    "lemma": "штанга",
-    "weight": 0
-  },
-  {
     "id": "image-pack-20261114-08f02b56866a",
     "lemma": "сладкая вата",
-    "weight": 0
-  },
-  {
-    "id": "image-pack-20261114-0c3576422b7d",
-    "lemma": "вулкан",
-    "weight": 0
-  },
-  {
-    "id": "image-pack-20261114-0fde8ad57f8c",
-    "lemma": "жемчужина",
-    "weight": 0
-  },
-  {
-    "id": "image-pack-20261114-11d2188a1b8f",
-    "lemma": "динозавр",
     "weight": 0
   },
   {
@@ -185,18 +90,113 @@
     "weight": 0
   },
   {
-    "id": "image-pack-20261114-28b5e1833f5c",
-    "lemma": "кувшинка",
+    "id": "image-pack-20261114-48e041871e4e",
+    "lemma": "желе",
     "weight": 0
   },
   {
-    "id": "image-pack-20261114-2c43ed76f86c",
-    "lemma": "карета",
+    "id": "image-pack-20261114-8d30681c5417",
+    "lemma": "след медведя",
     "weight": 0
   },
   {
-    "id": "image-pack-20261114-398c2abb61a2",
-    "lemma": "кольцо",
+    "id": "image-pack-20261114-b0e3e8a40c2c",
+    "lemma": "пиджак",
+    "weight": 0
+  },
+  {
+    "id": "image-pack-20261120-144dd4e65cc5",
+    "lemma": "духи",
+    "weight": 0
+  },
+  {
+    "id": "image-pack-20261120-de5275ef5c64",
+    "lemma": "дорожный знак",
+    "weight": 0
+  },
+  {
+    "id": "modular-noun-0a35bff80ff4ba057e7fbc9e",
+    "lemma": "суши",
+    "weight": 0
+  },
+  {
+    "id": "modular-noun-d7583047bdb49ed8c6c0226a",
+    "lemma": "пожарный шланг",
+    "weight": 0
+  },
+  {
+    "id": "modular-noun-d8ae1283edd65027f404d1be",
+    "lemma": "ведьмочка",
+    "weight": 0
+  },
+  {
+    "id": "modular-noun-d94e5d30943ddc81fc29dcd2",
+    "lemma": "джип",
+    "weight": 0
+  },
+  {
+    "id": "modular-noun-e8bdb5d5683af2a4b1e6e45a",
+    "lemma": "пингвинёнок",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0003",
+    "lemma": "благодарить",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0010",
+    "lemma": "вкручивать",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0013",
+    "lemma": "встречать",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0017",
+    "lemma": "выращивать",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0023",
+    "lemma": "глотать",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0048",
+    "lemma": "завязывать",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0049",
+    "lemma": "заканчивать",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0052",
+    "lemma": "запоминать",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0053",
+    "lemma": "застёгивать",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0055",
+    "lemma": "зашивать",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0056",
+    "lemma": "защищать",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0062",
+    "lemma": "измерять",
     "weight": 0
   }
 ]

@@ -1164,8 +1164,8 @@
       "Человек/Части тела/Тело и конечности"
     ],
     "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
       "review_proposal": false,
       "draft_status": "needs_review",
       "draft_tokens": false
@@ -1176,7 +1176,7 @@
       "draft_status": "candidate_needs_review"
     },
     "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
+      "speech": "pending_automatic_analysis",
       "forms": "automatic_candidate_needs_review"
     },
     "syllable_type": null,
@@ -1477,8 +1477,8 @@
       "Животный мир/Птицы/Водоплавающие и околоводные"
     ],
     "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
       "review_proposal": false,
       "draft_status": "needs_review",
       "draft_tokens": false
@@ -1489,7 +1489,7 @@
       "draft_status": "candidate_needs_review"
     },
     "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
+      "speech": "pending_automatic_analysis",
       "forms": "automatic_candidate_needs_review"
     },
     "syllable_type": null,

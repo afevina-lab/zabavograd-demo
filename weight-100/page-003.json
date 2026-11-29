@@ -305,8 +305,8 @@
       "Дом и быт/Предметы домашнего обихода/Освещение и электричество/Электрические принадлежности"
     ],
     "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
       "review_proposal": false,
       "draft_status": "needs_review",
       "draft_tokens": false
@@ -317,7 +317,7 @@
       "draft_status": "candidate_needs_review"
     },
     "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
+      "speech": "pending_automatic_analysis",
       "lexical": "editorial_draft",
       "forms": "automatic_candidate_needs_review",
       "prepositions": "pending",
@@ -349,8 +349,8 @@
       "Человек/Одежда, обувь и аксессуары/Обувь"
     ],
     "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
       "review_proposal": false,
       "draft_status": "needs_review",
       "draft_tokens": false
@@ -361,7 +361,7 @@
       "draft_status": "candidate_needs_review"
     },
     "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
+      "speech": "pending_automatic_analysis",
       "lexical": "editorial_draft",
       "forms": "automatic_candidate_needs_review",
       "prepositions": "pending",
@@ -660,8 +660,8 @@
       "Человек/Одежда, обувь и аксессуары/Одежда"
     ],
     "phonetic": {
-      "status": "pending",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -672,7 +672,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "pending",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "published_category",
       "forms": "pending",
       "prepositions": "pending",
@@ -702,8 +702,8 @@
       "Игры, творчество и увлечения/Игрушки"
     ],
     "phonetic": {
-      "status": "pending",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -714,7 +714,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "pending",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "published_category",
       "forms": "pending",
       "prepositions": "pending",
@@ -790,8 +790,8 @@
       "Человек/Одежда, обувь и аксессуары/Одежда"
     ],
     "phonetic": {
-      "status": "pending",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -802,7 +802,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "pending",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "published_category",
       "forms": "pending",
       "prepositions": "pending",
@@ -832,8 +832,8 @@
       "Человек/Одежда, обувь и аксессуары/Одежда"
     ],
     "phonetic": {
-      "status": "pending",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -844,7 +844,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "pending",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "published_category",
       "forms": "pending",
       "prepositions": "pending",
@@ -874,8 +874,8 @@
       "Игры, творчество и увлечения/Спортивный инвентарь"
     ],
     "phonetic": {
-      "status": "pending",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -886,7 +886,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "pending",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "published_category",
       "forms": "pending",
       "prepositions": "pending",
@@ -1003,8 +1003,8 @@
       "Еда и напитки/Молочные продукты"
     ],
     "phonetic": {
-      "status": "pending",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -1015,7 +1015,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "pending",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "published_category",
       "forms": "pending",
       "prepositions": "pending",
@@ -1392,8 +1392,8 @@
       "Человек/Одежда, обувь и аксессуары/Одежда"
     ],
     "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
       "review_proposal": false,
       "draft_status": "needs_review",
       "draft_tokens": false
@@ -1404,7 +1404,7 @@
       "draft_status": "candidate_needs_review"
     },
     "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
+      "speech": "pending_automatic_analysis",
       "lexical": "editorial_draft",
       "forms": "automatic_candidate_needs_review",
       "prepositions": "pending",
@@ -1562,8 +1562,8 @@
       "Еда и напитки/Напитки"
     ],
     "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
       "review_proposal": false,
       "draft_status": "needs_review",
       "draft_tokens": false
@@ -1574,7 +1574,7 @@
       "draft_status": "candidate_needs_review"
     },
     "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
+      "speech": "pending_automatic_analysis",
       "lexical": "editorial_draft",
       "forms": "automatic_candidate_needs_review",
       "prepositions": "pending",

@@ -15,11 +15,6 @@
     "weight": 100
   },
   {
-    "id": "lex-v2-d0b1d0b5d0bbd0bad0b0",
-    "lemma": "белка",
-    "weight": 100
-  },
-  {
     "id": "lex-v2-d0b2d0bed0bbd0ba",
     "lemma": "волк",
     "weight": 100
@@ -27,11 +22,6 @@
   {
     "id": "lex-v2-d0b7d0b0d18fd186",
     "lemma": "заяц",
-    "weight": 100
-  },
-  {
-    "id": "lex-v2-d0b7d0bcd0b5d18f",
-    "lemma": "змея",
     "weight": 100
   },
   {
@@ -52,11 +42,6 @@
   {
     "id": "lex-v2-d0bbd0b5d0b2",
     "lemma": "лев",
-    "weight": 100
-  },
-  {
-    "id": "lex-v2-d0bbd0b8d181d0b0",
-    "lemma": "лиса",
     "weight": 100
   },
   {
@@ -185,11 +170,6 @@
     "weight": 100
   },
   {
-    "id": "ru-home-20261105-5423908",
-    "lemma": "ложка",
-    "weight": 100
-  },
-  {
     "id": "ru-home-20261105-57fec3cd",
     "lemma": "ванна",
     "weight": 100
@@ -197,6 +177,26 @@
   {
     "id": "ru-home-20261105-5a54a27c",
     "lemma": "выключатель",
+    "weight": 100
+  },
+  {
+    "id": "ru-home-20261105-5db28abf",
+    "lemma": "банка",
+    "weight": 100
+  },
+  {
+    "id": "ru-home-20261105-62ced432",
+    "lemma": "ножницы",
+    "weight": 100
+  },
+  {
+    "id": "ru-home-20261105-67d50378",
+    "lemma": "кастрюля",
+    "weight": 100
+  },
+  {
+    "id": "ru-home-20261105-6f1d7df8",
+    "lemma": "чашка",
     "weight": 100
   }
 ]

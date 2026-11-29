@@ -55,7 +55,7 @@
       "Животный мир/Птицы/Перелётные"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
+      "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
@@ -67,7 +67,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",
@@ -103,7 +103,7 @@
       "Дом и быт/Интерьер и украшения"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
+      "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
@@ -115,7 +115,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",
@@ -147,7 +147,7 @@
       "Дом и быт/Бытовая техника и электроника/Кухонная техника"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
+      "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
@@ -159,7 +159,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",
@@ -192,7 +192,7 @@
       "Еда и напитки/Выпечка"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
+      "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
@@ -204,7 +204,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",
@@ -237,8 +237,8 @@
       "Дом и быт/Предметы домашнего обихода/Освещение и электричество/Электрические принадлежности"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_tokens": true,
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -249,7 +249,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "pending_automatic_analysis",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",
@@ -281,7 +281,7 @@
       "Дом и быт/Предметы домашнего обихода/Постельные принадлежности"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
+      "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
@@ -293,7 +293,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",
@@ -325,7 +325,7 @@
       "Растительный мир и грибы/Цветы"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
+      "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
@@ -337,7 +337,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",
@@ -371,7 +371,7 @@
       "Человек/Люди/Семья"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
+      "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
@@ -383,7 +383,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",
@@ -416,7 +416,7 @@
       "Дом и быт/Посуда и кухонные принадлежности/Кухонные инструменты"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
+      "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
@@ -428,7 +428,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",
@@ -461,7 +461,7 @@
       "Игры, творчество и увлечения/Инструменты/Крепёжные и вспомогательные материалы"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
+      "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
@@ -473,7 +473,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",
@@ -506,7 +506,7 @@
       "Растительный мир и грибы/Грибы"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
+      "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
@@ -518,7 +518,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",
@@ -552,7 +552,7 @@
       "Животный мир/Дикие животные/Лесные"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
+      "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
@@ -564,7 +564,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",
@@ -599,8 +599,8 @@
       "Животный мир/Птицы/Зимующие и оседлые"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_tokens": true,
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -611,7 +611,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "pending_automatic_analysis",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",
@@ -646,8 +646,8 @@
       "Животный мир/Птицы/Зимующие и оседлые"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_tokens": true,
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -658,7 +658,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "pending_automatic_analysis",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",
@@ -694,7 +694,7 @@
       "Животный мир/Птицы/Зимующие и оседлые"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
+      "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
@@ -706,7 +706,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",
@@ -744,7 +744,7 @@
       "Дом и быт/Предметы домашнего обихода/Домашний текстиль"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
+      "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
@@ -756,7 +756,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",
@@ -786,7 +786,7 @@
       "Человек/Части тела/Лицо"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
+      "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
@@ -798,7 +798,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",

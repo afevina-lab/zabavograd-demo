@@ -3,9 +3,9 @@
   "source": {
     "master": {
       "path": "generated V2 from modules",
-      "sha256": "b5489590e6e193c30a4ce95f3b78ee5864b5d7073b39bf7bb4a80aa925130559",
-      "git_blob": "7057415709d89eccaff266475dd79c0e5d3f6927",
-      "bytes": 25420416,
+      "sha256": "0525624846b69d800f8cb82f563b28999d8c446bd9d75a5c72562099d399fdf9",
+      "git_blob": "cc5180327b363ddc483123559475c351e75d349e",
+      "bytes": 25083800,
       "mode": "modules"
     },
     "syllables": {
@@ -442,10 +442,8 @@
     "100": 206
   },
   "phonetic_status": {
-    "automatic_candidate_needs_review": 1337,
-    "filled_with_explicit_extended_cases": 259,
-    "pending": 240,
-    "pending_automatic_analysis": 269
+    "automatic_candidate_needs_review": 1824,
+    "pending_automatic_analysis": 281
   },
   "morphology_status": {
     "automatic_candidate_needs_review": 1426,
@@ -486,7 +484,7 @@
     },
     "phonetic_tags": {
       "entries": 2105,
-      "value_bytes": 1044039
+      "value_bytes": 863052
     },
     "morphology": {
       "entries": 2105,
@@ -497,8 +495,8 @@
       "value_bytes": 410283
     },
     "metadata_completion": {
-      "entries": 1976,
-      "value_bytes": 243287
+      "entries": 2105,
+      "value_bytes": 252938
     },
     "legacy_source": {
       "entries": 2044,
@@ -522,7 +520,7 @@
     },
     "machine_analysis": {
       "entries": 1434,
-      "value_bytes": 2773409
+      "value_bytes": 2741474
     },
     "lexical_eligible_by_default": {
       "entries": 844,
@@ -553,15 +551,15 @@
   "draft_source_verified": false,
   "queues": {
     "phonetic-gaps": {
-      "count": 484,
+      "count": 256,
       "by_weight": {
-        "0": 293,
+        "0": 80,
         "10": 6,
-        "20": 30,
-        "30": 31,
-        "50": 12,
-        "70": 98,
-        "100": 14
+        "20": 31,
+        "30": 32,
+        "50": 35,
+        "70": 51,
+        "100": 21
       },
       "pages": [
         {
@@ -590,44 +588,20 @@
         },
         {
           "file": "queues/phonetic-gaps/page-007.json",
-          "count": 40
-        },
-        {
-          "file": "queues/phonetic-gaps/page-008.json",
-          "count": 40
-        },
-        {
-          "file": "queues/phonetic-gaps/page-009.json",
-          "count": 40
-        },
-        {
-          "file": "queues/phonetic-gaps/page-010.json",
-          "count": 40
-        },
-        {
-          "file": "queues/phonetic-gaps/page-011.json",
-          "count": 40
-        },
-        {
-          "file": "queues/phonetic-gaps/page-012.json",
-          "count": 40
-        },
-        {
-          "file": "queues/phonetic-gaps/page-013.json",
-          "count": 4
+          "count": 16
         }
       ]
     },
     "phonetic-review": {
-      "count": 1337,
+      "count": 1824,
       "by_weight": {
-        "0": 293,
+        "0": 509,
         "10": 7,
-        "20": 196,
-        "30": 146,
-        "50": 272,
-        "70": 273,
-        "100": 150
+        "20": 222,
+        "30": 200,
+        "50": 334,
+        "70": 367,
+        "100": 185
       },
       "pages": [
         {
@@ -764,7 +738,55 @@
         },
         {
           "file": "queues/phonetic-review/page-034.json",
-          "count": 17
+          "count": 40
+        },
+        {
+          "file": "queues/phonetic-review/page-035.json",
+          "count": 40
+        },
+        {
+          "file": "queues/phonetic-review/page-036.json",
+          "count": 40
+        },
+        {
+          "file": "queues/phonetic-review/page-037.json",
+          "count": 40
+        },
+        {
+          "file": "queues/phonetic-review/page-038.json",
+          "count": 40
+        },
+        {
+          "file": "queues/phonetic-review/page-039.json",
+          "count": 40
+        },
+        {
+          "file": "queues/phonetic-review/page-040.json",
+          "count": 40
+        },
+        {
+          "file": "queues/phonetic-review/page-041.json",
+          "count": 40
+        },
+        {
+          "file": "queues/phonetic-review/page-042.json",
+          "count": 40
+        },
+        {
+          "file": "queues/phonetic-review/page-043.json",
+          "count": 40
+        },
+        {
+          "file": "queues/phonetic-review/page-044.json",
+          "count": 40
+        },
+        {
+          "file": "queues/phonetic-review/page-045.json",
+          "count": 40
+        },
+        {
+          "file": "queues/phonetic-review/page-046.json",
+          "count": 24
         }
       ]
     },

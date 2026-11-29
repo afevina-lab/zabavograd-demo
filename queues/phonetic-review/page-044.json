@@ -1,5 +1,75 @@
 [
   {
+    "id": "ru-attr-20261109-143",
+    "lemma": "далеко",
+    "weight": 0
+  },
+  {
+    "id": "ru-attr-20261109-144",
+    "lemma": "близко",
+    "weight": 0
+  },
+  {
+    "id": "ru-attr-20261109-145",
+    "lemma": "внутри",
+    "weight": 0
+  },
+  {
+    "id": "ru-attr-20261109-146",
+    "lemma": "снаружи",
+    "weight": 0
+  },
+  {
+    "id": "ru-attr-20261109-147",
+    "lemma": "сюда",
+    "weight": 0
+  },
+  {
+    "id": "ru-attr-20261109-148",
+    "lemma": "туда",
+    "weight": 0
+  },
+  {
+    "id": "ru-attr-20261109-149",
+    "lemma": "здесь",
+    "weight": 0
+  },
+  {
+    "id": "ru-attr-20261109-150",
+    "lemma": "там",
+    "weight": 0
+  },
+  {
+    "id": "ru-attr-20261109-151",
+    "lemma": "вокруг",
+    "weight": 0
+  },
+  {
+    "id": "ru-attr-20261109-152",
+    "lemma": "высоко",
+    "weight": 0
+  },
+  {
+    "id": "ru-attr-20261109-153",
+    "lemma": "низко",
+    "weight": 0
+  },
+  {
+    "id": "ru-attr-20261109-154",
+    "lemma": "сейчас",
+    "weight": 0
+  },
+  {
+    "id": "ru-attr-20261109-155",
+    "lemma": "потом",
+    "weight": 0
+  },
+  {
+    "id": "ru-attr-20261109-156",
+    "lemma": "раньше",
+    "weight": 0
+  },
+  {
     "id": "ru-attr-20261109-157",
     "lemma": "позже",
     "weight": 0
@@ -52,11 +122,6 @@
   {
     "id": "ru-attr-20261109-167",
     "lemma": "скоро",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-168",
-    "lemma": "уже",
     "weight": 0
   },
   {
@@ -130,73 +195,8 @@
     "weight": 0
   },
   {
-    "id": "ru-new-20261102-0082",
-    "lemma": "кормить",
-    "weight": 0
-  },
-  {
-    "id": "ru-sem-20261105-2fc0c409",
-    "lemma": "вытирать",
-    "weight": 0
-  },
-  {
-    "id": "ru-sem-20261105-516202fc",
-    "lemma": "пылесосить",
-    "weight": 0
-  },
-  {
-    "id": "ru-sem-20261105-5786fd54",
-    "lemma": "взбивать",
-    "weight": 0
-  },
-  {
-    "id": "ru-sem-20261105-5c588971",
-    "lemma": "открывать",
-    "weight": 0
-  },
-  {
-    "id": "ru-sem-20261105-6b120a83",
-    "lemma": "закручивать",
-    "weight": 0
-  },
-  {
-    "id": "ru-sem-20261105-6e1604f",
-    "lemma": "разогревать",
-    "weight": 0
-  },
-  {
-    "id": "ru-sem-20261105-7d0cd70c",
-    "lemma": "наливать",
-    "weight": 0
-  },
-  {
-    "id": "ru-sem-20261105-9514e2",
-    "lemma": "перемешивать",
-    "weight": 0
-  },
-  {
-    "id": "ru-sem-20261105-aca36a39",
-    "lemma": "стирать",
-    "weight": 0
-  },
-  {
-    "id": "ru-sem-20261105-b08d82f1",
-    "lemma": "запекать",
-    "weight": 0
-  },
-  {
-    "id": "ru-sem-20261105-b0dfa4bb",
-    "lemma": "складывать",
-    "weight": 0
-  },
-  {
-    "id": "ru-sem-20261105-b7724eeb",
-    "lemma": "упаковывать",
-    "weight": 0
-  },
-  {
-    "id": "ru-sem-20261105-c02aa5dd",
-    "lemma": "выключать",
+    "id": "ru-editorial-gap-20261123-5c3fa7dc418a782c",
+    "lemma": "хранить",
     "weight": 0
   }
 ]

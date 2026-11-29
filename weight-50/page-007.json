@@ -568,8 +568,8 @@
       "Растительный мир и грибы/Цветы"
     ],
     "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
       "review_proposal": false,
       "draft_status": "needs_review",
       "draft_tokens": false
@@ -580,7 +580,7 @@
       "draft_status": "candidate_needs_review"
     },
     "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
+      "speech": "pending_automatic_analysis",
       "forms": "automatic_candidate_needs_review"
     },
     "syllable_type": null,
@@ -1213,7 +1213,7 @@
       "Животный мир/Домашние животные/Сельскохозяйственные животные"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
+      "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
@@ -1225,7 +1225,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",
@@ -1261,7 +1261,7 @@
       "Человек/Одежда, обувь и аксессуары/Аксессуары"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
+      "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
@@ -1273,7 +1273,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",
@@ -1303,7 +1303,7 @@
       "Человек/Профессии"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
+      "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
@@ -1315,7 +1315,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",
@@ -1349,8 +1349,8 @@
       "Еда и напитки/Прочие продукты"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_tokens": true,
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -1361,7 +1361,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "pending_automatic_analysis",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",
@@ -1394,8 +1394,8 @@
       "Еда и напитки/Прочие продукты"
     ],
     "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
       "review_proposal": false,
       "draft_status": "needs_review",
       "draft_tokens": false
@@ -1406,7 +1406,7 @@
       "draft_status": "candidate_needs_review"
     },
     "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
+      "speech": "pending_automatic_analysis",
       "forms": "automatic_candidate_needs_review"
     },
     "syllable_type": null,
@@ -1434,7 +1434,7 @@
       "Игры, творчество и увлечения/Музыкальные инструменты/Струнные"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
+      "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
@@ -1446,7 +1446,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",
@@ -1479,7 +1479,7 @@
       "Игры, творчество и увлечения/Сказочные персонажи и предметы"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
+      "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
@@ -1491,7 +1491,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",
@@ -1521,8 +1521,8 @@
       "Еда и напитки/Сладости"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_tokens": true,
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -1533,7 +1533,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "pending_automatic_analysis",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",
@@ -1566,7 +1566,7 @@
       "Еда и напитки/Молочные продукты"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
+      "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
@@ -1578,7 +1578,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",
@@ -1612,7 +1612,7 @@
       "Игры, творчество и увлечения/Сказочные персонажи и предметы"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
+      "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
@@ -1624,7 +1624,7 @@
       "draft_status": null
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
+      "speech": "automatic_candidate_needs_review",
       "lexical": "project_taxonomy",
       "forms": "editorial_draft_with_explicit_gaps",
       "prepositions": "pending",

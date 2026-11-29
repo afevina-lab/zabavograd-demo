@@ -1,25 +1,5 @@
 [
   {
-    "id": "ru-noun-extra-20261109-008",
-    "lemma": "хлеб",
-    "weight": 100
-  },
-  {
-    "id": "ru-noun-extra-20261109-016",
-    "lemma": "конфета",
-    "weight": 100
-  },
-  {
-    "id": "ru-noun-extra-20261109-025",
-    "lemma": "школа",
-    "weight": 100
-  },
-  {
-    "id": "ru-noun-extra-20261109-029",
-    "lemma": "снег",
-    "weight": 100
-  },
-  {
     "id": "ru-noun-extra-20261109-030",
     "lemma": "дождь",
     "weight": 100
@@ -145,58 +125,78 @@
     "weight": 100
   },
   {
-    "id": "ru-sense-20261105-kist-tool",
-    "lemma": "кисть",
+    "id": "ru-r-001",
+    "lemma": "арбуз",
     "weight": 100
   },
   {
-    "id": "lex-v2-d0b0d0b8d181d182",
-    "lemma": "аист",
-    "weight": 70
+    "id": "ru-r-003",
+    "lemma": "барабан",
+    "weight": 100
   },
   {
-    "id": "lex-v2-d0b0d0bad183d0bbd0b0",
-    "lemma": "акула",
-    "weight": 70
+    "id": "ru-r-006",
+    "lemma": "ведро",
+    "weight": 100
   },
   {
-    "id": "lex-v2-d0b1d0b0d0b1d0bed187d0bad0b0",
-    "lemma": "бабочка",
-    "weight": 70
+    "id": "ru-r-014",
+    "lemma": "горка",
+    "weight": 100
   },
   {
-    "id": "lex-v2-d0b1d0b0d0b1d183d188d0bad0b0",
-    "lemma": "бабушка",
-    "weight": 70
+    "id": "ru-r-016",
+    "lemma": "груша",
+    "weight": 100
   },
   {
-    "id": "lex-v2-d0b1d0b5d0b3d0b5d0bcd0bed182",
-    "lemma": "бегемот",
-    "weight": 70
+    "id": "ru-r-019",
+    "lemma": "жираф",
+    "weight": 100
   },
   {
-    "id": "lex-v2-d0b1d0bed0b1d180",
-    "lemma": "бобр",
-    "weight": 70
+    "id": "ru-r-020",
+    "lemma": "забор",
+    "weight": 100
   },
   {
-    "id": "lex-v2-d0b2d0b5d180d0b1d0bbd18ed0b4",
-    "lemma": "верблюд",
-    "weight": 70
+    "id": "ru-r-025",
+    "lemma": "карандаш",
+    "weight": 100
   },
   {
-    "id": "lex-v2-d0b2d0bed0b4d0b8d182d0b5d0bbd18c",
-    "lemma": "водитель",
-    "weight": 70
+    "id": "ru-r-027",
+    "lemma": "картошка",
+    "weight": 100
   },
   {
-    "id": "lex-v2-d0b2d0bed0bbd0bed181d18b",
-    "lemma": "волосы",
-    "weight": 70
+    "id": "ru-r-031",
+    "lemma": "компьютер",
+    "weight": 100
   },
   {
-    "id": "lex-v2-d0b2d0bed181d0bfd0b8d182d0b0d182d0b5d0bbd18c",
-    "lemma": "воспитатель",
-    "weight": 70
+    "id": "ru-r-034",
+    "lemma": "корова",
+    "weight": 100
+  },
+  {
+    "id": "ru-r-036",
+    "lemma": "корона",
+    "weight": 100
+  },
+  {
+    "id": "ru-r-040",
+    "lemma": "краски",
+    "weight": 100
+  },
+  {
+    "id": "ru-r-045",
+    "lemma": "куртка",
+    "weight": 100
+  },
+  {
+    "id": "ru-r-046",
+    "lemma": "морковь",
+    "weight": 100
   }
 ]

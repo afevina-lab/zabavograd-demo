@@ -528,8 +528,8 @@
       "Дом и быт/Посуда и кухонные принадлежности/Кухонные инструменты"
     ],
     "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
       "review_proposal": false,
       "draft_status": "needs_review",
       "draft_tokens": false
@@ -540,7 +540,7 @@
       "draft_status": "candidate_needs_review"
     },
     "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
+      "speech": "pending_automatic_analysis",
       "forms": "automatic_candidate_needs_review"
     },
     "syllable_type": null,
@@ -568,8 +568,8 @@
       "Дом и быт/Предметы домашнего обихода/Хранение вещей"
     ],
     "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
       "review_proposal": false,
       "draft_status": "needs_review",
       "draft_tokens": false
@@ -580,7 +580,7 @@
       "draft_status": "candidate_needs_review"
     },
     "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
+      "speech": "pending_automatic_analysis",
       "forms": "automatic_candidate_needs_review"
     },
     "syllable_type": null,
@@ -797,8 +797,8 @@
       "Дом и быт/Бытовая техника и электроника/Кухонная техника"
     ],
     "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
       "review_proposal": false,
       "draft_status": "needs_review",
       "draft_tokens": false
@@ -809,7 +809,7 @@
       "draft_status": "candidate_needs_review"
     },
     "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
+      "speech": "pending_automatic_analysis",
       "forms": "automatic_candidate_needs_review"
     },
     "syllable_type": null,
@@ -1228,8 +1228,8 @@
       "Игры, творчество и увлечения/Инструменты/Электроинструменты"
     ],
     "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
       "review_proposal": false,
       "draft_status": "needs_review",
       "draft_tokens": false
@@ -1240,7 +1240,7 @@
       "draft_status": "candidate_needs_review"
     },
     "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
+      "speech": "pending_automatic_analysis",
       "forms": "automatic_candidate_needs_review"
     },
     "syllable_type": null,
@@ -1346,8 +1346,8 @@
       "Дом и быт/Бытовая техника и электроника/Электроника"
     ],
     "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
       "review_proposal": false,
       "draft_status": "needs_review",
       "draft_tokens": false
@@ -1358,7 +1358,7 @@
       "draft_status": "candidate_needs_review"
     },
     "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
+      "speech": "pending_automatic_analysis",
       "forms": "automatic_candidate_needs_review"
     },
     "syllable_type": null,
@@ -1498,8 +1498,8 @@
       "Дом и быт/Интерьер и украшения"
     ],
     "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
       "review_proposal": false,
       "draft_status": "needs_review",
       "draft_tokens": false
@@ -1510,7 +1510,7 @@
       "draft_status": "candidate_needs_review"
     },
     "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
+      "speech": "pending_automatic_analysis",
       "forms": "automatic_candidate_needs_review"
     },
     "syllable_type": null,
