@@ -1,3 +1,4 @@
+import {readingPhenomena} from './reading-phenomena.ts';
 import type {Word,MemoryMode} from './material-types.ts';
 import type {Learning} from './learning.ts';
 
@@ -14,7 +15,7 @@ export const syllablePatterns={
 } as const;
 export type Pattern=keyof typeof syllablePatterns;
 export type ContentKind='letters'|'words'|'syllables';
-export type ReadingOptions={splitSyllables?:boolean;available:string[];required:string[];min:number;max:number;excludeClusters:boolean};
+export type ReadingOptions={splitSyllables?:boolean;available:string[];required:string[];min:number;max:number;excludeClusters:boolean;withoutVowelReduction?:boolean;withoutConsonantChanges?:boolean};
 export const textOf=(s:string)=>s.normalize('NFC').toLocaleLowerCase('ru').replace(/\u0301/g,'');
 export const wordLength=(s:string)=>[...textOf(s)].length;
 export const maxWordLength=(words:Word[])=>Math.max(3,...words.filter(w=>/^[а-яё]+$/i.test(textOf(w.label))).map(w=>wordLength(w.label)));
@@ -24,6 +25,8 @@ export const effectivePatterns=(l:Learning):Pattern[]=>(l.syllablePatterns??['CV
 export const hasClusters=(s:string)=>new RegExp('['+consonants.join('')+']{2}').test(textOf(s));
 export function matchesReading(w:Word,l:Learning){
  const r=readingOptions(l),text=textOf(w.label),letters=[...text];
+ const phenomena=w.readingPhenomena??readingPhenomena(w.label,w.phonemes);
+ if(!w.materialKind&&((r.withoutVowelReduction&&(!phenomena||phenomena.vowelReduction))||(r.withoutConsonantChanges&&(!phenomena||phenomena.consonantChange))))return false;
  return /^[а-яё]+$/.test(text)&&letters.every(c=>r.available.includes(c))&&
  (w.materialKind==='letters'||r.required.every(c=>letters.includes(c)))&&(!r.excludeClusters||!hasClusters(text))&&
  (!!w.materialKind||(letters.length>=r.min&&letters.length<=r.max));
@@ -31,7 +34,7 @@ export function matchesReading(w:Word,l:Learning){
 export function includesReading(l:Learning):boolean{return l.mode==='reading'||(l.additional||[]).some(r=>includesReading(r.learning));}
 export function includesSyllables(l:Learning):boolean{return (['reading','automation','differentiation'].includes(l.mode)&&contentKinds(l).some(k=>k==='syllables'||k==='letters'))||(l.additional||[]).some(r=>includesSyllables(r.learning));}
 export function compatibleMemoryMode(mode:MemoryMode,l:Learning):MemoryMode{
- return l.mode==='math'?'word-word':includesSyllables(l)?'word-word':includesReading(l)&&mode.startsWith('image-')?'word-word':mode;
+ return l.mode==='math'||l.mode==='exercise'?'word-word':includesSyllables(l)?'word-word':includesReading(l)&&mode.startsWith('image-')?'word-word':mode;
 }
 
 // These are pronounced teaching combinations, not lexical phonetic analyses.

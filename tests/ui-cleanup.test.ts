@@ -17,8 +17,8 @@ test('Retired cascade and whole-stage matching scaling cannot return',()=>{
 test('Every replacement stylesheet is free of priority patches and legacy theme selectors',()=>{
  for(const file of walk('src/visual').filter(file=>file.endsWith('.css'))){assert.doesNotMatch(read(file),/!important|\.app\b|\[data-theme\s*=/,file)}
 });
-test('All five games use the shared settings, toolbar, preview and round plan',()=>{
- for(const game of games){const source=read('src/'+game+'.tsx');for(const contract of ['SettingsWindow','GameToolbar','SetupPreview','useRoundPlan','enterGameViewport()'])assert.ok(source.includes(contract),game+': '+contract);assert.doesNotMatch(source,/<select\b/,game)}
+test('All five games use the shared settings, toolbar, preview with rounds only in finite board games',()=>{
+ for(const game of games){const source=read('src/'+game+'.tsx');for(const contract of ['SettingsWindow','GameToolbar','SetupPreview','enterGameViewport()'])assert.ok(source.includes(contract),game+': '+contract);assert.equal(source.includes('useRoundPlan'),['main','Sorting','Matching'].includes(game),game);assert.doesNotMatch(source,/<select\b/,game)}
 });
 test('Settings are explicit slots with no runtime child routing',()=>{
  const source=read('src/design-system/SettingsWindow.tsx');assert.doesNotMatch(source,/Children|cloneElement|game===/);
@@ -89,7 +89,7 @@ test('Chromium scenarios retain all-game navigation counters and accessible rang
  const script=read('scripts/verify-dialogs-browser.mjs');assert.match(script,/Emulation\.setTouchEmulationEnabled/);assert.match(script,/Shared toolbar must keep responsive actions/);assert.match(script,/Desktop counter contract failed/);assert.match(script,/Compact timed toolbar geometry failed/);assert.match(read('scripts/verify-settings-browser.mjs'),/Word length must use one accessible two-ended track/);
 });
 test('Discarded previous-card and replay-card actions cannot return',()=>{
- assert.doesNotMatch(read('src/Transformations.tsx'),/Предыдущая карточка|>Повторить</);assert.match(read('src/Transformations.tsx'),/roundPlan.repeat/);
+ assert.doesNotMatch(read('src/Transformations.tsx'),/Предыдущая карточка|>Повторить</);assert.match(read('src/Transformations.tsx'),/loadRound\(\[\.\.\.session\]\)/);
 });
 
 test('Touch fullscreen keeps orientation lock and failure fallback',()=>{

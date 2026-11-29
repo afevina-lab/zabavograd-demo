@@ -1,7 +1,7 @@
 import type {Word} from './material-types.ts';
 
 /** Historical aliases are references, not selectable material. */
-export function isCanonicalMaterial(word:Word):boolean {return !word.aliasOf;}
+export function isCanonicalMaterial(word:Word):boolean {return !word.aliasOf&&!word.dataDisputed;}
 /** Availability is independent of teaching eligibility and random selection weight. */
 export function hasMaterial(word:Word,pictures=false):boolean {
  return isCanonicalMaterial(word)&&(!pictures||Boolean(word.variants?.length));

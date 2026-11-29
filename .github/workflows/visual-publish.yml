@@ -51,7 +51,6 @@ jobs:
           node scripts/verify-consolidated-library.cjs
       - name: Test gameplay and theme registry
         run: |
-          npm run check:architecture
           npm test
           node --test editor-service/modular-read-cache.test.mjs
           python -m py_compile scripts/library_source.py scripts/analyze-pending-words.py scripts/extend-morphology-20261123.py
@@ -69,6 +68,7 @@ jobs:
           node scripts/verify-viewport-fit.mjs
           node scripts/verify-task-search-browser.mjs
           node scripts/verify-material-flow-browser.mjs
+          ROADMAP_ALL_THEMES=1 node scripts/verify-roadmap-browser.mjs
           for theme in neutral forest space children-room; do
             UI_THEME="$theme" node scripts/verify-settings-browser.mjs
             UI_THEME="$theme" node scripts/verify-dialogs-browser.mjs

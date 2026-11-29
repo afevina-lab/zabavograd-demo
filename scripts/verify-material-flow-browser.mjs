@@ -9,7 +9,7 @@ await runBrowserProbe({rootDirectory:'dist',outputDirectory:'.build-tools/materi
  assert(await evaluate("[...document.querySelectorAll('.v-task-suggestions strong')].every(e=>/^Р/.test(e.textContent))"));await screenshot('letter-suggestions');
  await select("Р' автоматизация в слогах");await until("document.querySelector('select[aria-label=\"Учебная задача\"]').value==='automation'");
  assert(await evaluate("[...document.querySelectorAll('.v-reading-kinds input')].filter(e=>e.checked).length===1"));
- await search('состав');await until("document.querySelectorAll('.v-task-suggestions button').length===8");assert.deepEqual(await evaluate("[...document.querySelectorAll('.v-task-suggestions strong')].map(e=>e.textContent)"),[3,4,5,6,7,8,9,10].map(n=>'Состав числа '+n));await select('Состав числа 4');await until("!!document.querySelector('input[aria-label=\"Состав числа — точное количество\"]')");assert.equal(await evaluate("document.querySelector('input[aria-label=\"Состав числа — точное количество\"]').value"),'4');
+ await search('состав');assert.equal(await evaluate("document.querySelectorAll('.v-task-suggestions button').length"),0,'Composition is incompatible with memory');
  await search('дом и быт');assert.equal(await evaluate("document.querySelectorAll('.v-task-suggestions button').length"),0);
  await search('мебель');await until("!!document.querySelector('.v-task-suggestions button')");assert(await evaluate("document.querySelector('.v-task-suggestions strong').textContent==='Мебель'"));
  await load('sorting');await evaluate("document.querySelectorAll('.group-count-choice button')[1].click()");await until("document.querySelectorAll('.sort-group-settings>section').length===3");

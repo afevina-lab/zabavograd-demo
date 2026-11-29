@@ -57,6 +57,7 @@
 @import './games/transformation.css' layer(games);
 @import './games/fitted-grid.css' layer(games);
 @import './primitives/scrollbar.css' layer(primitives);
+@import './games/exercise.css' layer(games);
 @layer motion{
  @media(prefers-reduced-motion:reduce){.v-root *,.v-root *::before,.v-root *::after{animation-duration:0s;transition-duration:0s;scroll-behavior:auto}}
 }

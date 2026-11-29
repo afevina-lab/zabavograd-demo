@@ -1,0 +1,86 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {generateExerciseWords,availableExerciseTasks,countedPhrase} from '../src/exercise-generator.ts';
+import {compatibleTask,exerciseTasks} from '../src/task-registry.ts';
+import {matchesReading} from '../src/reading.ts';
+import {initialLearning} from '../src/learning.ts';
+import {pairCamera} from '../src/memory-camera.ts';
+import {quantityLayout} from '../src/quantity-layout.ts';
+import {starsForScore} from '../src/result-score.ts';
+import type {Word} from '../src/material-types.ts';
+const word=(label:string,phonemes:string[]=[]):Word=>({id:label,label,phonemes,topic:null,subcategory:null,position:'',type:null,opposition:[],weight:70,images:0});
+test('reading filters are independent and do not reject iotated vowels or regular softness',()=>{
+ const base={...initialLearning,mode:'reading' as const,reading:{available:[...'абвгдеёжзийклмнопрстуфхцчшщъыьэюя'],required:[],min:2,max:30,excludeClusters:false}};
+ const reduction={...base,reading:{...base.reading,withoutVowelReduction:true}},changes={...base,reading:{...base.reading,withoutConsonantChanges:true}};
+ for(const w of [word('яма',["й'",'а','м','а']),word('ёлка',["й'",'о','л','к','а']),word('мяч',["м'",'а',"ч'"])]){assert(matchesReading(w,reduction));assert(matchesReading(w,changes));}
+ const water=word('вода',['в','а','д','а']);assert(!matchesReading(water,reduction));assert(matchesReading(water,changes));
+ const hedgehog=word('ёж',["й'",'о','ш']);assert(matchesReading(hedgehog,reduction));assert(!matchesReading(hedgehog,changes));
+ assert(!matchesReading(word('солнце',['с','о','н','ц','э']),changes));
+});
+test('task compatibility follows approved mechanics and unfinished tasks remain hidden',()=>{
+ assert.equal(new Set(exerciseTasks.map(t=>t.id)).size,exerciseTasks.length);
+ for(const id of ['sound-analysis','sound-count','syllable-count'])assert(!compatibleTask(id,'memory'));
+ for(const id of ['one-many','diminutive'])for(const game of ['sorting','conveyor'] as const)assert(!compatibleTask(id,game));
+ for(const id of ['neighbors','comparison','parity'])assert(!compatibleTask(id,'memory'));
+ assert(!availableExerciseTasks([],'memory').some(t=>t.id==='translation'));
+ assert(!availableExerciseTasks([],'sorting').some(t=>t.status==='disabled'));
+});
+test('phonetic analysis uses sound tokens, supports multiple positions and excludes only initial Е Ё Ю Я',()=>{
+ const fox=word('сосна',['с','а','с','н','а']);
+ const r=generateExerciseWords([fox],{task:'sound-analysis',game:'matching',level:'positions',sound:'с'});
+ assert.equal(r.length,1);assert.deepEqual(r[0].exercise!.response,{kind:'sounds',tokens:fox.phonemes,level:'positions',positions:[0,1],targetSound:'с',stress:undefined});
+ const samples=[word('яма',["й'",'а','м','а']),word('ива',['и',"в'",'а']),word('мяч',["м'",'а',"ч'"])];
+ const sorted=generateExerciseWords(samples,{task:'vowel-consonant',game:'sorting'});
+ assert(!sorted.some(w=>w.exercise?.sourceId==='яма'));assert(sorted.some(w=>w.exercise?.sourceId==='ива'));assert(sorted.some(w=>w.exercise?.sourceId==='мяч'));
+ assert.equal(generateExerciseWords(samples,{task:'sound-count',game:'matching'})[0].answer,'4');
+});
+test('ordinary composition always knows the whole, neighbors hide only the middle, comparisons evaluate actual numbers',()=>{
+ const rows=generateExerciseWords([],{task:'composition',game:'transformations',limit:7});assert(rows.length>0);
+ for(const w of rows){const p=w.exercise!.prompt;assert.equal(p.kind,'composition');if(p.kind!=='composition')continue;assert.equal(p.whole,7);assert.equal(p.parts.filter(v=>v===null).length,1);assert.equal(p.parts.reduce((a,v)=>a+(v??Number(w.answer)),0),7);}
+ assert(generateExerciseWords([],{task:'neighbors',game:'matching',limit:7}).some(w=>w.label==='5  ?  7'&&w.answer==='6'));
+ const checks=generateExerciseWords([],{task:'comparison',game:'conveyor',limit:7});for(const w of checks){const p=w.exercise!.prompt;assert.equal(p.kind,'comparison');if(p.kind==='comparison')assert.equal(w.exercise?.expected,p.operator==='='?p.left===p.right:p.operator==='<'?p.left<p.right:p.left>p.right);}
+});
+test('part-whole pair sets avoid cross-correct matches and sorting preserves all valid memberships',()=>{
+ const handle={...word('ручка чашки'),relations:[{type:'part_of',targetId:'cup',label:'чашка'}]},door={...word('ручка двери'),relations:[{type:'part_of',targetId:'door',label:'дверь'}]},shared={...word('крышка'),relations:[{type:'part_of',targetId:'cup',label:'чашка'},{type:'part_of',targetId:'pan',label:'кастрюля'}]};
+ const pairs=generateExerciseWords([handle,door,shared],{task:'part-whole',game:'matching'});assert.equal(pairs.length,2);
+ const a=generateExerciseWords([shared],{task:'part-whole',game:'sorting',target:'чашка'}),b=generateExerciseWords([shared],{task:'part-whole',game:'sorting',target:'кастрюля'});assert.equal(a.length,1);assert.equal(b.length,1);assert.equal(a[0].id,b[0].id);
+});
+test('speech counting uses exact forms, gender and one object, with counts one through five',()=>{
+ const rose={...word('роза'),gender:'ж',countForms:{one:'роза',two:'розы',five:'роз'},variants:[{id:'r',src:'/r.webp'}]};
+ assert.equal(countedPhrase(rose,1),'одна роза');assert.equal(countedPhrase(rose,2),'две розы');assert.equal(countedPhrase(rose,5),'пять роз');
+ const rows=generateExerciseWords([rose],{task:'speech-count',game:'transformations'});assert.equal(rows.length,5);assert(rows.every(w=>w.exercise?.sourceId==='роза'));
+ const unknown={...rose,countForms:undefined};assert.equal(generateExerciseWords([unknown],{task:'speech-count',game:'transformations'}).length,0);
+});
+test('quantity groups occupy the square and never overlap or crop objects',()=>{
+ for(let count=1;count<=10;count++)for(let seed=0;seed<3;seed++){
+  const boxes=quantityLayout(count,seed);assert.equal(boxes.length,count);
+  for(const b of boxes){assert(b.x>=0&&b.y>=0&&b.width>0&&b.height>0);assert(b.x+b.width<=1.0001&&b.y+b.height<=1.0001);}
+  for(let i=0;i<boxes.length;i++)for(let j=0;j<i;j++){const a=boxes[i],b=boxes[j];assert(Math.min(a.x+a.width,b.x+b.width)<=Math.max(a.x,b.x)+.0001||Math.min(a.y+a.height,b.y+b.height)<=Math.max(a.y,b.y)+.0001);}
+  assert(Math.max(...boxes.map(b=>b.x+b.width))>.99);assert(Math.max(...boxes.map(b=>b.y+b.height))>.99);
+ }
+});
+test('camera fits border pairs and uses measured geometry rather than a fixed maximum zoom',()=>{
+ const field={width:1000,height:600};
+ for(const boxes of [[{x:0,y:0,width:100,height:100},{x:900,y:500,width:100,height:100}],[{x:0,y:0,width:100,height:100},{x:110,y:0,width:100,height:100}],[{x:850,y:400,width:50,height:50},{x:900,y:450,width:50,height:50}]]){
+  const c=pairCamera(field,boxes);for(const b of boxes){assert(c.x+c.scale*b.x>=0);assert(c.y+c.scale*b.y>=0);assert(c.x+c.scale*(b.x+b.width)<=field.width);assert(c.y+c.scale*(b.y+b.height)<=field.height);}
+ }
+ assert(pairCamera(field,[{x:450,y:250,width:30,height:30},{x:490,y:250,width:30,height:30}]).scale>1.28);
+});
+test('reward thresholds use exact fractions and never round across a boundary',()=>{
+ assert.equal(starsForScore(1,7),0);assert.equal(starsForScore(1,24),0);assert.equal(starsForScore(0,7),0);assert.equal(starsForScore(795,1000),2);assert.equal(starsForScore(80,100),3);assert.equal(starsForScore(60,100),2);assert.equal(starsForScore(30,100),1);
+});
+import {createRequire} from 'node:module';
+const {generationData}=createRequire(import.meta.url)('../scripts/library-generation-data.cjs');
+test('automatic forms remain usable while a disputed form only disables its dependent tasks',()=>{
+ const entry={lemma:'кот',morphology:{data:{automatic_proposal:{lemma:'кот',grammemes:'NOUN anim masc',forms:{nomn_sing:'кот',nomn_plur:'коты',gent_sing:'кота',gent_plur:'котов'}},form_reviews:{nomn_plur:{status:'disputed'}}}}};
+ const a=generationData(entry);assert.equal(a.disputed,false);assert.equal(a.forms.nomn_sing,'кот');assert.equal(a.forms.nomn_plur,undefined);assert.deepEqual(a.countForms,{one:'кот',two:'кота',five:'котов'});
+ entry.morphology.data.form_reviews.gent_plur={status:'rejected'};assert.equal(generationData(entry).countForms,undefined);
+ assert.equal(generationData({...entry,editorial:{status:'disputed'}}).disputed,true);
+});
+test('translation articles use explicit language data and leave uncountable words bare',()=>{
+ const w={...word('молоко'),translations:{en:{text:'milk',countable:false},fr:{text:'lait',countable:false}}};
+ assert.equal(generateExerciseWords([w],{task:'translation',game:'transformations',language:'en',article:true})[0].answer,'milk');
+ const cat={...word('кот'),translations:{en:{text:'cat',article:'a',countable:true},fr:{text:'chat',article:'un',countable:true}}};
+ assert.equal(generateExerciseWords([cat],{task:'translation',game:'transformations',language:'fr',article:true})[0].answer,'un chat');
+ assert.equal(generateExerciseWords([{...cat,translations:{en:{text:'cat',countable:true}}}],{task:'translation',game:'transformations',article:true}).length,0);
+});

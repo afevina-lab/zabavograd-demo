@@ -17,7 +17,7 @@ export function updateGroup(groups:SortGroup[],index:number,section:'learning'|'
 export type SortItem={word:Word;accepted:number[]};
 export function sortingPools(words:Word[],groups:SortGroup[],exclusions:{learning:Learning;filters:Filters}[],pictures:boolean){
  const banned=new Set(exclusions.flatMap(e=>learningPool(words,e.filters,e.learning,false).map(w=>w.id)));
- const pools=groups.map(g=>learningPool(words,g.filters,{...g.learning,exclusions:[...(g.learning.exclusions||[]),...exclusions]}).filter(w=>!banned.has(w.id)&&hasMaterial(w,pictures)));
+ const pools=groups.map(g=>learningPool(words,g.filters,{...g.learning,exclusions:[...(g.learning.exclusions||[]),...exclusions]}).filter(w=>!banned.has(w.id)&&!banned.has(w.exercise?.sourceId||'')&&hasMaterial(w,pictures&&g.learning.mode!=='exercise')));
  const soundGroup=(i:number)=>['automation','differentiation'].includes(groups[i].learning.mode)&&groups[i].learning.sounds.length>0;
  const membership=new Map<string,number[]>();
  pools.forEach((pool,i)=>{if(soundGroup(i))for(const word of pool)membership.set(word.id,[...(membership.get(word.id)||[]),i]);});
@@ -59,6 +59,7 @@ export function changeCount(groups:SortGroup[],index:number,count:number){return
 export function groupTitle(g:SortGroup){
  if(g.edited.includes('name'))return g.name;
  const l=g.learning;
+ if(l.mode==='exercise')return l.exercise?.target||'Выберите группу ответов';
  if(l.mode==='math')return (l.math?.kind==='composition'?'Состав числа ':'Ответ: ')+(l.math?.target??10);
  if(l.mode==='lexical')return (l.categoryPaths||[]).map(p=>p.split('/').at(-1)).join(', ')||'Выберите тему';
  if(l.sounds.length){const position=l.rules[l.sounds[0]]?.positions||[];const names:Record<string,string>={'начало':'в начале слова','середина':'в середине слова','конец':'в конце слова'};return 'Звук '+l.sounds.map(s=>s.toUpperCase()).join(', ')+(position.length===1?' '+(names[position[0]]||position[0]):'');}

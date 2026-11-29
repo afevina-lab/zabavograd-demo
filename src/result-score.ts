@@ -1,1 +1,1 @@
-export function starsForScore(correct:number,total:number){const percent=total?Math.round(correct/total*100):0;return percent>=81?3:percent>=51?2:percent>=30?1:0;}
+export function starsForScore(correct:number,total:number){return total>0&&correct*100>=80*total?3:total>0&&correct*100>=60*total?2:total>0&&correct*100>=30*total?1:0;}

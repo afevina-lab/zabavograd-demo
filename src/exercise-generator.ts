@@ -1,0 +1,134 @@
+import type {Word} from './material-types.ts';
+import type {Display,ExerciseOptions} from './exercise-types.ts';
+import {compatibleTask,exerciseTasks} from './task-registry.ts';
+const vowels='аэоуыи',clean=(s:string)=>s.replace(/[’']/g,'');
+const text=(value:string):Display=>({kind:'text',text:value});
+export function displayText(d:Display):string{
+ switch(d.kind){case 'text':return d.text;case 'image':return d.label;case 'sounds':return d.level==='positions'?(d.positions||[]).map(n=>['Начало','Середина','Конец'][n]).join(', '):d.tokens.map(s=>vowels.includes(clean(s))?'🟥':(s.endsWith("'")||['ч','щ','й'].includes(clean(s)))?'🟩':'🟦').join(' ');case 'syllables':return Array.from({length:d.count},(_,i)=>i+1===d.stress?'▬́':'▬').join(' ');case 'quantity':return String(d.count);case 'composition':return (d.whole??'?')+' = '+(d.parts[0]??'?')+' + '+(d.parts[1]??'?');case 'comparison':return d.left+' '+(d.operator||'?')+' '+d.right;case 'shape':return d.shape;}
+}
+function visualKey(d:Display){if(d.kind==='quantity')return JSON.stringify([d.kind,d.count,d.srcs]);if(d.kind==='image')return d.src;return displayText(d).toLocaleLowerCase('ru');}
+const base=(id:string):Word=>({id,label:'',topic:null,subcategory:null,position:'',type:null,opposition:[],weight:70,images:0});
+const wordDisplay=(w:Word,o:ExerciseOptions):Display=>o.presentation==='image'&&w.variants?.[0]?{kind:'image',src:w.variants[0].src,label:w.label}:text(w.label);
+function entry(task:string,id:string,prompt:Display,response:Display,source?:Word,expected?:boolean):Word{
+ return {...(source||base(id)),id:'exercise:'+task+':'+id,label:displayText(prompt),answer:displayText(response),exercise:{task,prompt,response,group:displayText(response),sourceId:source?.id,expected},materialKind:undefined,weight:Math.max(1,source?.weight||70)};
+}
+function genderOf(w:Word){return ['м','masc','мужской'].includes(w.gender||'')?'м': ['ж','femn','женский'].includes(w.gender||'')?'ж':['ср','neut','средний'].includes(w.gender||'')?'ср':null;}
+export function countedPhrase(w:Word,n:number){
+ if(!w.countForms)return null;const gender=genderOf(w);if(!gender)return null;
+ const number=n===1?gender==='ж'?'одна':gender==='ср'?'одно':'один':n===2?gender==='ж'?'две':'два':n===3?'три':n===4?'четыре':'пять';
+ return number+' '+(n===1?w.countForms.one:n<5?w.countForms.two:w.countForms.five);
+}
+const relationType:Record<string,string[]>={'part-whole':['part_of'],'dwelling':['dwells_in'],'nutrition':['eats','feeds_on'],'voice':['typical_voice'],'offspring':['offspring'],'produces':['produces'],'purpose':['used_for'],'source-product':['made_from'],'profession-tool':['needs_tool'],'property-object':['typically_has_property'],'synonyms':['synonym'],'antonyms':['antonym']};
+const figures:Record<string,string>={'круг':'circle','квадрат':'square','треугольник':'triangle','прямоугольник':'rectangle','овал':'oval','ромб':'rhombus','трапеция':'trapezoid','пятиугольник':'pentagon','шестиугольник':'hexagon'};
+export function generateExerciseWords(words:Word[],o:ExerciseOptions):Word[]{
+ if(!compatibleTask(o.task,o.game))return [];
+ const source=words.filter(w=>!w.aliasOf&&!w.dataDisputed&&!w.exercise&&(o.presentation!=='image'||!!w.variants?.length));
+ const result:Word[]=[],limit=Math.max(2,Math.min(20,o.limit??10)),seed=o.seed??0;
+ const add=(w:Word,p:Display,r:Display,suffix='',expected?:boolean)=>result.push(entry(o.task,w.id+suffix,p,r,w,expected));
+ if(['composition','neighbors','comparison','parity','number-quantity'].includes(o.task)){
+  const pictures=source.filter(w=>w.variants?.length);
+  const quantity=(n:number):Display=>({kind:'quantity',count:n,srcs:Array.from({length:Math.max(1,n)},(_,i)=>pictures[o.heterogeneous?(i+seed)%pictures.length:seed%pictures.length]?.variants?.[0].src).filter((src):src is string=>Boolean(src)),seed});
+  for(let n=o.task==='composition'?limit:1;n<=limit;n++){
+   const w=base(String(n));
+   if(o.task==='composition'){
+    for(let a=1;a<n;a++){
+     if(o.game==='conveyor'){
+      for(const valid of [true,false]){const b=n-a+(valid?0:1),expected=a+b===(o.limit??7);add(w,{kind:'composition',whole:null,parts:[a,b]},text(expected?'Да':'Нет'),':'+a+':'+b,expected);}
+     }else{const missing=(a+seed)%2;add(w,{kind:'composition',whole:n,parts:missing?[a,null]:[null,n-a]},text(String(missing?n-a:a)),':'+a);}
+    }
+   }
+   if(o.task==='neighbors'&&n>1)add(w,text((n-1)+'  ?  '+(n+1)),text(String(n)));
+   if(o.task==='parity')add(w,text(String(n)),text(n%2?'Нечётные':'Чётные'));
+   if(o.task==='number-quantity'&&pictures.length&&n<=10){const q=quantity(n);add(w,o.reverse?text(String(n)):q,o.reverse?q:text(String(n)));}
+   if(o.task==='comparison')for(const other of [Math.max(0,n-1),n,n+1]){
+    if(o.quantityPictures&&!pictures.length)continue;
+    const sign=n<other?'<':n>other?'>':'=';
+    // Both the comparison and its answer remain explicit; NO is never inferred from a missing fact.
+    const prompt:Display={kind:'comparison',left:n,right:other,srcs:o.quantityPictures?pictures.map(w=>w.variants![0].src):undefined,seed};
+    if(o.game==='conveyor')for(const candidate of ['<','=','>'])add(w,{...prompt,operator:candidate},text(candidate===sign?'Да':'Нет'),':'+other+candidate,candidate===sign);
+    else add(w,prompt,text(sign),':'+other);
+   }
+  }
+ }else if(relationType[o.task]){
+  const candidates:Array<{word:Word;target:string;label:string;all:Set<string>}>=[];
+  for(const w of source){
+   const relations=(w.relations||[]).filter(r=>relationType[o.task].includes(r.type));
+   for(const r of relations){
+    let label=r.label;
+    if(o.task==='voice'){label=r.forms?.present_3sg||'';if(!label)continue;}
+    candidates.push({word:w,target:r.targetId,label,all:new Set(relations.map(x=>x.targetId))});
+   }
+  }
+  const chosen:typeof candidates=[];
+  for(const c of candidates){
+   if(o.game!=='sorting'&&chosen.some(p=>p.word.id===c.word.id))continue;
+   if(['memory','matching'].includes(o.game)&&chosen.some(p=>p.target===c.target||p.all.has(c.target)||c.all.has(p.target)))continue;
+   chosen.push(c);const p=wordDisplay(c.word,o),r=text(c.label);
+   add(c.word,(!!o.reverse!== (o.task==='property-object'))?r:p,(!!o.reverse!== (o.task==='property-object'))?p:r,o.game==='sorting'?'':':'+c.target);
+  }
+ }else for(const w of source){
+  const p=wordDisplay(w,o),sounds=w.phonemes||[],syllables=w.syllableCount??sounds.filter(s=>vowels.includes(clean(s))).length;
+  const first=sounds[0],last=sounds.at(-1),target=o.sound||'с';
+  if(o.task==='sound-analysis'&&sounds.length){
+   const positions=[...new Set(sounds.flatMap((s,i)=>s===target?[i===0?0:i===sounds.length-1?2:1]:[]))];
+   if((o.level??'sounds')==='positions'&&!positions.length)continue;
+   add(w,p,{kind:'sounds',tokens:sounds,level:o.level??'sounds',positions,targetSound:target,stress:w.stressSyllable});
+  }
+  if(o.task==='sound-count'&&sounds.length)add(w,p,text(String(sounds.length)));
+  if(o.task==='syllable-count'&&syllables>0)add(w,p,text(String(syllables)));
+  if(o.task==='syllable-schema'&&syllables>0)add(w,p,{kind:'syllables',count:syllables,stress:w.stressSyllable});
+  if(o.task==='stressed-vowel'&&w.stressedVowel){const vowel=text('['+w.stressedVowel.toLocaleLowerCase('ru')+']');const classify=['sorting','transformations'].includes(o.game);add(w,classify?p:vowel,classify?vowel:p);}
+  if(o.task==='first-sound'&&first)add(w,p,text('['+first+']'));
+  if(o.task==='last-sound'&&last)add(w,p,text('['+last+']'));
+  if(o.task==='vowel-consonant'&&first&&(o.includeIotated||!['е','ё','ю','я'].includes(w.label[0]?.toLocaleLowerCase('ru'))))add(w,p,text(vowels.includes(clean(first))?'Гласный':'Согласный'));
+  if(o.task==='sound-presence'&&sounds.length)add(w,p,text(sounds.includes(target)?'Есть звук':'Нет звука'),'',sounds.includes(target));
+  if(o.task==='hard-soft'&&sounds.length){const hard=sounds.includes(clean(target)),soft=sounds.includes(clean(target)+"'");if(hard!==soft)add(w,p,text(hard?'Твёрдый':'Мягкий'));}
+  if(o.task==='voiced-voiceless'&&sounds.length){const pairs:Record<string,string>={б:'п',в:'ф',г:'к',д:'т',ж:'ш',з:'с'},voiced=clean(target),voiceless=pairs[voiced]||'с',a=sounds.some(s=>clean(s)===voiced),b=sounds.some(s=>clean(s)===voiceless);if(a!==b)add(w,p,text(a?'Звонкий':'Глухой'));}
+  if(o.task==='one-many'){
+   const plural=w.verifiedForms?.plural||w.suggestedForms?.plural||w.inflections?.nomn_plur;
+   if(plural&&w.variants?.length)add(w,{kind:'image',src:w.variants[0].src,label:w.label},{kind:'quantity',count:7,srcs:[w.variants[0].src],seed});
+   if(result.at(-1)?.exercise?.sourceId===w.id){result.at(-1)!.answer=plural!;result.at(-1)!.exercise!.group=plural!;}
+  }
+  if(o.task==='diminutive'){
+   const form=w.verifiedForms?.diminutive||w.suggestedForms?.diminutive;
+   if(form&&w.variants?.length)add(w,p,text(form));
+  }
+  if(o.task==='gender'){
+   const gender=genderOf(w),plural=w.gender==='мн'||(!w.inflections?.nomn_sing&&!!w.inflections?.nomn_plur);
+   if(plural&&o.genderDisplay==='possessive'&&o.includePlural)add(w,p,text('Мои'));
+   else if(gender)add(w,p,text(o.genderDisplay==='possessive'?{м:'Мой',ж:'Моя',ср:'Моё'}[gender]:{м:'Мужской род',ж:'Женский род',ср:'Средний род'}[gender]));
+  }
+  if(o.task==='speech-count'&&w.variants?.length&&w.countForms&&genderOf(w)&&(o.sourceId?w.id===o.sourceId:w.id===source.find(s=>s.countForms&&s.variants?.length&&genderOf(s))?.id)){
+   for(let n=1;n<=5;n++){const phrase=countedPhrase(w,n);if(phrase)add(w,{kind:'quantity',count:n,srcs:[w.variants[0].src],seed},text(phrase),':'+n);}
+  }
+  if(o.task==='figure-name'&&figures[w.label])for(let i=0;i<(o.game==='sorting'?3:1);i++)add(w,{kind:'shape',shape:figures[w.label],color:['#d88a38','#498ba8','#9766ab'][i],scale:.75+i*.1},text(w.label),':'+i);
+  if(o.task==='object-shape')for(const v of w.variants||[])for(const fact of v.depictedFacts||[]){if(fact.kind==='attribute'&&fact.polarity==='present'&&fact.facet==='shape'){
+   const names:Record<string,string>={'круглый':'circle','квадратный':'square','треугольный':'triangle','прямоугольный':'rectangle','овальный':'oval'};if(names[fact.label])add(w,{kind:'image',src:v.src,label:w.label},{kind:'shape',shape:names[fact.label]},':'+v.id);
+  }}
+  if(o.task==='translation'){
+   const t=w.translations?.[o.language||'en'];if(!t||t.disputed||!t.text)continue;
+   const articleAllowed=t.countable!==false&&(t.number!=='plural'||['fr','es'].includes(o.language||'en'));
+   if(o.article&&articleAllowed&&!t.article)continue;
+   const answer=text((o.article&&articleAllowed?t.article+' ':'')+t.text);add(w,o.reverse?answer:p,o.reverse?p:answer);
+  }
+ }
+ if(o.task==='same-first'||o.task==='same-last'){
+  const index=new Map<string,Word[]>();for(const w of source){const sound=o.task==='same-first'?w.phonemes?.[0]:w.phonemes?.at(-1);if(sound)(index.get(sound)||index.set(sound,[]).get(sound)!).push(w);}
+  for(const [sound,values]of index)if(values.length>=2)add(values[0],wordDisplay(values[0],o),wordDisplay(values[1],o),':'+sound);
+ }
+ const filtered=result.filter(w=>!o.target||w.exercise!.group===o.target);
+ if(o.game==='memory'||o.game==='matching'){
+  const prompts=new Set<string>(),responses=new Set<string>();
+  return filtered.filter(w=>{const p=visualKey(w.exercise!.prompt),r=visualKey(w.exercise!.response);if(prompts.has(p)||responses.has(r))return false;prompts.add(p);responses.add(r);return true;});
+ }
+ return filtered;
+}
+export function availableExerciseTasks(words:Word[],game:ExerciseOptions['game']){
+ return exerciseTasks.filter(t=>{if(!compatibleTask(t.id,game))return false;const rows=generateExerciseWords(words,{task:t.id,game,level:'positions',sound:t.id==='voiced-voiceless'?'б':'с',limit:7});if(game==='sorting'){const counts=new Map<string,number>();for(const w of rows)counts.set(w.exercise!.group,(counts.get(w.exercise!.group)||0)+1);return [...counts.values()].filter(n=>n>=2).length>=2;}if(game==='conveyor')return rows.some(w=>w.exercise?.expected===true)&&rows.some(w=>w.exercise?.expected===false);return rows.length>=(game==='memory'?3:game==='matching'?2:1);});
+}
+
+/** The catalog remains inspectable even when a task is hidden for lack of data. */
+export function exerciseCatalog(words:Word[],game:ExerciseOptions['game']){
+ const available=new Set(availableExerciseTasks(words,game).map(t=>t.id));
+ return exerciseTasks.map(t=>({...t,status:t.status==='disabled'?'disabled' as const:available.has(t.id)?'available' as const:'planned' as const,unavailableReason:t.status==='disabled'?'Резерв без подключения':!t.games.includes(game)?'Несовместимая механика':!available.has(t.id)?'Недостаточно подходящих данных':undefined}));
+}

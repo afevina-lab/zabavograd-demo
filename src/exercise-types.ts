@@ -1,0 +1,4 @@
+import type {Mechanic} from './material-types.ts';
+export type {Mechanic,Display,Exercise} from './material-types.ts';
+export type ExerciseOptions={task:string;game:Mechanic;sourceId?:string;level?:'positions'|'sounds'|'school';sound?:string;target?:string;includeIotated?:boolean;includePlural?:boolean;genderDisplay?:'gender'|'possessive';presentation?:'word'|'image';reverse?:boolean;language?:'en'|'fr'|'de'|'es';article?:boolean;limit?:number;quantityPictures?:boolean;heterogeneous?:boolean;captions?:boolean;seed?:number};
+export type ExerciseTask={id:string;module:string;category:string;title:string;games:Mechanic[];status:'available'|'planned'|'disabled';requires:string[];materialParameters:string[];assignmentParameters:string[];displayParameters:string[];presentations:('word'|'image')[];answerCheck:'explicit-target';};

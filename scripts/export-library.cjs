@@ -13,6 +13,10 @@ const db=require('./library-source.cjs').readSource().db;
 const scoped=require('./semantic-scopes.cjs');
 scoped.validate(db,{assetPath:src=>'public'+src});
 const scopedIndex=scoped.build(db);
+const semantic=require('./semantic-review.cjs').validateExport(db);
+const relationIndex=new Map(),entryIndex=new Map(db.entries.map(e=>[e.id,e]));
+for(const r of semantic.relations){const rows=relationIndex.get(r.subject_id)||[];const target=entryIndex.get(r.object_id);rows.push({type:r.type,targetId:r.object_id,label:target.lemma,forms:require('./library-generation-data.cjs').generationData(target).forms});relationIndex.set(r.subject_id,rows);}
+for(const family of semantic.families)for(const adult of [family.male_id,family.female_id])if(adult&&family.offspring_id){const rows=relationIndex.get(adult)||[],target=entryIndex.get(family.offspring_id);rows.push({type:'offspring',targetId:target.id,label:target.lemma});relationIndex.set(adult,rows);}
 function exportVariant(v){const depictedFacts=scopedIndex.variant(v);return {id:v.id,src:v.src,bounds:v.bounds,...(depictedFacts?{depictedFacts}:{})};}
 const genericParents=new Map();
 for(const r of db.relations||[]){
@@ -47,6 +51,7 @@ function category(e){
  };
 }
 const entries=db.entries.map(e=>{
+ const generated=require('./library-generation-data.cjs').generationData(e);
  const editorial=e.phonetic_tags?.data||null;
  const fromEditorial=e.phonetic_tags?.status==='filled_with_explicit_extended_cases'&&
   Array.isArray(editorial?.sound_tokens)&&editorial.sound_tokens.length>0;
@@ -64,19 +69,17 @@ const entries=db.entries.map(e=>{
     .map(exportVariant);
  const cat=category(e);
  return {
-  id:e.id,label:e.lemma,meaning:e.meaning||null,
+  id:e.id,label:e.lemma,meaning:e.meaning||null,relations:relationIndex.get(e.id)||[],translations:e.translations,
+  stressSyllable:editorial?.stress_syllable??null,stressedVowel:editorial?.stressed_vowel?.toLocaleLowerCase('ru')??null,syllableCount:editorial?.syllable_count??null,
+  dataDisputed:generated.disputed,
   ...(scopedIndex.byWord.has(e.id)?{semanticFacts:scopedIndex.byWord.get(e.id)}:{}),
   ...(e.part_of_speech==='adjective'||e.legacy_source?.raw?.part_of_speech==='adjective'?{attributeFacet:scoped.facet(e)}:{}),
   suggestedForms:{diminutive:e.morphology?.data?.diminutive,plural:e.morphology?.data?.plural_nominative},
   verifiedForms:['verified','approved','editorial_verified'].includes(e.morphology?.data?.review_status)?{diminutive:e.morphology.data.diminutive,plural:e.morphology.data.plural_nominative}:{},
-  // Exact-paradigm forms are active only when separately admitted. Original
-  // machine proposals remain unverified; external research is never exported.
-  inflections:(e.morphology?.data?.approved_form_subset?.status==='machine_checked'&&
-    e.morphology?.data?.approved_form_subset?.usable_for_generation===true)?
-    e.morphology.data.approved_form_subset.forms:{},
-  inflectionStatus:e.morphology?.data?.approved_form_subset?.status==='machine_checked'?
-    'machine_checked':'not_available',
-  inflectionAutomaticCounting:e.morphology?.data?.approved_form_subset?.automatic_counting_allowed===true,
+  // Exact, undisputed automatic paradigms are usable without a human-review gate.
+  // Provenance and disputed analyses remain in the editorial source.
+  inflections:generated.forms,inflectionStatus:Object.keys(generated.forms).length?'machine_checked':'not_available',
+  inflectionAutomaticCounting:!!generated.countForms,countForms:generated.countForms,gender:generated.gender,
   categories:e.categories.filter(c=>(c.default_selection||e.lexical_eligible_by_default===false)&&!c.path.includes('/Вспомогательные')).map(c=>c.path),
   phonemes:tokens.length?tokens.map(t=>t==='й'?"й'":t):null,
   ...cat,position:editorial?.selection_position||'',

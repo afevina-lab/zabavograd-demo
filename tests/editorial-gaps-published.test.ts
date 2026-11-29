@@ -29,7 +29,7 @@ test('new relationships are verified independently, bidirectional and never copi
  }
  assert(!db.relations.some((r:any)=>r.provenance?.source==='framebank'&&r.approval?.usable_for_generation===true));
 });
-test('only admitted machine-checked paradigms are published, never raw proposals or unreviewed count forms',()=>{
+test('published paradigms match safe generation projection, preserving explicit disputes',()=>{
  const byId=new Map(runtime.map((w:any)=>[w.id,w]));
  const activeEntries=db.entries.filter((e:any)=>e.morphology?.data?.approved_form_subset?.usable_for_generation===true);
  assert(activeEntries.length>0);
@@ -37,9 +37,9 @@ test('only admitted machine-checked paradigms are published, never raw proposals
   const entry:any=byId.get(row.id);
   assert(entry,'Not in runtime '+row.id);
   assert.equal(entry.inflectionStatus,'machine_checked');
-  assert.deepEqual(entry.inflections,row.morphology.data.approved_form_subset.forms);
-  assert(!Object.keys(entry.inflections).some(k=>k.startsWith('count_')),'Unapproved count forms');
-  assert.equal(entry.inflectionAutomaticCounting,false);
+  const expected=createCanonicalRequire(import.meta.url)('../scripts/library-generation-data.cjs').generationData(row);
+  assert.deepEqual(entry.inflections,expected.forms);
+  assert.equal(entry.inflectionAutomaticCounting,!!expected.countForms);
  }
  assert(active.statistics.active_forms_existing>=0);
 });

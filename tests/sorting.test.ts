@@ -20,7 +20,7 @@ test('propagation preserves manual field overrides',()=>{
  assert.deepEqual(gs[1].learning.sounds,['с']);assert.deepEqual(gs[1].learning.contentKinds,['syllables']);
 });
 import {starsForScore,changeCount,groupTitle} from '../src/sorting.ts';
-test('sorting stars cover threshold boundaries',()=>{for(const [percent,stars] of [[0,0],[29,0],[30,1],[50,1],[51,2],[80,2],[81,3],[100,3]])assert.equal(starsForScore(percent,100),stars)});
+test('sorting stars cover threshold boundaries',()=>{for(const [percent,stars] of [[0,0],[29,0],[30,1],[50,1],[59,1],[60,2],[79,2],[80,3],[100,3]])assert.equal(starsForScore(percent,100),stars)});
 test('counts propagate until manually overridden and titles follow rules',()=>{
  let gs=changeCount([newGroup(0),newGroup(1)],0,8);assert.equal(gs[1].count,8);
  gs=changeCount(gs,1,5);gs=changeCount(gs,0,10);assert.equal(gs[1].count,5);

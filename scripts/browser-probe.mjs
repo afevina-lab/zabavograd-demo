@@ -9,8 +9,8 @@ import {createServer} from 'node:http';
 
 export async function runBrowserProbe({theme='neutral',outputDirectory='ui-smoke/critical',rootDirectory='dist',warmFontsBeforeBoot=false}={},probe){
 const selectedTheme=theme;
-assert(['neutral','forest','space'].includes(selectedTheme),'Unknown UI_THEME');
-const themeIndex=['neutral','forest','space'].indexOf(selectedTheme);
+assert(['neutral','forest','space','children-room'].includes(selectedTheme),'Unknown UI_THEME');
+const themeIndex=['neutral','forest','space','children-room'].indexOf(selectedTheme);
 const root=resolve(rootDirectory);
 const output=resolve(outputDirectory);
 mkdirSync(output,{recursive:true});
