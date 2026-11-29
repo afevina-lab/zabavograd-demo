@@ -3,9 +3,9 @@
   "source": {
     "master": {
       "path": "generated V2 from modules",
-      "sha256": "11890aa75d34ac00b6091fee492ce75518f045abc603d886f65c52518d592ee1",
-      "git_blob": "920e2232853a0067a015287ba0849b188d494cdf",
-      "bytes": 25418990,
+      "sha256": "228e514c4b5a407d6c6a57b8a583accc202aca83d5f24c0f8cff1ae26581ba9b",
+      "git_blob": "b21613892cd3ed5dae796204e2522a396995906d",
+      "bytes": 25419080,
       "mode": "modules"
     },
     "syllables": {
@@ -543,6 +543,10 @@
     "same_lexical_meaning_as": {
       "entries": 12,
       "value_bytes": 276
+    },
+    "is_proper_noun": {
+      "entries": 3,
+      "value_bytes": 12
     }
   },
   "syllable_index_fresh": false,
