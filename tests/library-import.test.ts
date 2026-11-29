@@ -39,3 +39,9 @@ test('image association uses exact sense, reviewed path and byte hash; no overwr
   assert.throws(()=>m.plan(db,[{...link,sha256:'0'.repeat(64)}],tmp),/SHA differs/);
  }finally{fs.rmSync(tmp,{recursive:true,force:true});}
 });
+
+test('proper names retain capitalization only with explicit flag and stable normalized ID',()=>{
+ const o={...op,lemma:'Дед Мороз',proper_name:true};
+ const e=m.plan(db,[o]).db.entries.at(-1);assert.equal(e.lemma,'Дед Мороз');assert.equal(e.is_proper_noun,true);assert.equal(e.id,m.nounId('дед мороз'));
+ const absent={...o};delete absent.proper_name;assert.throws(()=>m.plan(db,[absent]));assert.throws(()=>m.plan(db,[{...o,proper_name:false}]));assert.throws(()=>m.plan(db,[{...o,lemma:'дед мороз'}]));
+});

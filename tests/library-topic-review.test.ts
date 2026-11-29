@@ -41,3 +41,9 @@ test('all word illustrations are linked except the two explicit author exclusion
  const r=require('../scripts/library-image-audit.cjs').audit(require('../scripts/library-source.cjs').readSource().db);
  assert.equal(r.missing.length,0);assert.equal(r.unexpected_unlinked.length,0);assert.equal(r.unexpected_links.length,0);assert.equal(r.unlinked.length,2);
 });
+
+test('published spelling correction permits only explicit proper-name capitalization',()=>{
+ const p={import_operations:[{lemma:'Дед Мороз',proper_name:true}]},id=require('../scripts/library-import.cjs').nounId('Дед Мороз');
+ const verify=require('../scripts/library-topic-review.cjs').verifyPublishedLabel;verify(id,'дед мороз','Дед Мороз',p);
+ assert.throws(()=>verify(id,'дед мороз','другой',p));assert.throws(()=>verify('other','дед мороз','Дед Мороз',p));assert.throws(()=>verify(id,'другой','Дед Мороз',p));
+});

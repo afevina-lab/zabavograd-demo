@@ -5,7 +5,8 @@ const previous=read(path.join(dir,'library.json')),next=read('public/library.jso
 const ids=new Map(next.map(w=>[w.id,w]));assert.equal(ids.size,next.length);
 for(const w of previous){
  const n=ids.get(w.id);assert(n,'Old runtime word missing '+w.id);
- for(const k of ['label','meaning','weight'])assert.deepEqual(n[k],w[k],'Library-only publication cannot change '+w.id+' '+k);
+ for(const k of ['meaning','weight'])assert.deepEqual(n[k],w[k],'Library-only publication cannot change '+w.id+' '+k);
+ require('./library-topic-review.cjs').verifyPublishedLabel(w.id,w.label,n.label,require('../editorial/library-topic-review-20261129.json'));
  require('./library-topic-review.cjs').verifyPublishedCategories(w.id,w.categories,n.categories,require('../editorial/library-topic-review-20261129.json'));
  const baseVariant=({depictedFacts,...rest})=>rest;
  assert.deepEqual((n.variants||[]).map(baseVariant),(w.variants||[]).map(baseVariant),'Image identity changed '+w.id);

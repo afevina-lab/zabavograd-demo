@@ -47,4 +47,9 @@ function verifyPublishedCategories(id,before,after,packet){
  assert.deepEqual(before,op.before,'Published category snapshot differs '+id);
  assert.deepEqual(after,op.after,'Unexpected published category result '+id);
 }
-module.exports={plan,verifyPublishedCategories};
+function verifyPublishedLabel(id,before,after,packet){
+ if(before===after)return;
+ const op=packet.import_operations.find(o=>o.proper_name===true&&importer.nounId(o.lemma)===id);
+ assert(op&&before===op.lemma.toLocaleLowerCase('ru')&&after===op.lemma,'Unreviewed published label '+id);
+}
+module.exports={plan,verifyPublishedCategories,verifyPublishedLabel};

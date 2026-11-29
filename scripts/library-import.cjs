@@ -10,8 +10,10 @@ const srcPattern=/^\/assets\/words\/[a-z0-9][a-z0-9_-]*\.webp$/;
 function keys(x,allowed){assert(x&&typeof x==='object'&&!Array.isArray(x),'Expected import operation');assert.deepEqual(Object.keys(x).sort(),allowed.sort(),'Unknown import fields');}
 function validate(o){
  if(o?.type==='create_noun'){
-  keys(o,['type','lemma','meaning','categories','proposed_weight','reason']);
-  assert(txt(o.lemma,100)&&/^[а-яё]+(?:[ -][а-яё]+)*$/u.test(o.lemma),'Expected lowercase Russian noun');
+  keys(o,['type','lemma','meaning','categories','proposed_weight','reason',...(Object.hasOwn(o,'proper_name')?['proper_name']:[])]);
+  if(Object.hasOwn(o,'proper_name'))assert(o.proper_name===true,'Explicit proper-name flag required');
+  const spelling=o.proper_name?/^[А-ЯЁа-яё]+(?:[ -][А-ЯЁа-яё]+)*$/u:/^[а-яё]+(?:[ -][а-яё]+)*$/u;
+  assert(txt(o.lemma,100)&&spelling.test(o.lemma)&&(!o.proper_name||/[А-ЯЁ]/u.test(o.lemma)),'Expected Russian noun with explicit proper-name spelling');
   assert(txt(o.meaning,300),'Explicit meaning required');
   assert(Array.isArray(o.categories)&&o.categories.length>=1&&o.categories.length<=8&&new Set(o.categories).size===o.categories.length&&o.categories.every(x=>txt(x,300)),'Invalid categories');
   assert([10,20,30,50,70,100].includes(o.proposed_weight),'Invalid proposed weight');
@@ -53,6 +55,7 @@ function plan(db,ops,publicDir=root,overlay){
    assert(o.categories.every(c=>cats.has(c)),'Unknown category');
    const id=nounId(o.lemma);assert(!ids.has(id),'ID collision');
    const e={id,lemma:o.lemma,meaning:o.meaning,language:'ru',kind:'word',part_of_speech:'noun',selection:{base_weight:0,scope:'general',weight_source:REVISION},lexical_eligible_by_default:false,categories:o.categories.map(p=>({path:p,default_selection:false})),phonetic_tags:{status:'pending_automatic_analysis',data:{}},morphology:{status:'pending_automatic_analysis',data:{}},illustrations:{policy:'illustration_planned',planned_variants:1,art_status:'not_assigned',senses:[]},legacy_source:null,editorial:{source:REVISION,status:'needs_review',proposed_weight:o.proposed_weight,note:o.reason}};
+   if(o.proper_name)e.is_proper_noun=true;
    out.entries.push(e);ids.set(id,e);
    changes.push({id,lemma:e.lemma,action:'create_noun',active_weight:0,proposed_weight:o.proposed_weight});
   }else{
