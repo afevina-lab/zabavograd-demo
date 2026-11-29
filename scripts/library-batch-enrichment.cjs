@@ -56,12 +56,12 @@ assert.deepEqual(step,morph);db=morph;stats.morphology_admitted=rep.approved;
 if(priority){const afterRelated=new Set(db.relations.flatMap(r=>Object.entries(r).filter(([k,v])=>!['approval','provenance'].includes(k)&&v&&typeof v==='object'&&typeof v.id==='string').map(([k,v])=>v.id)));const beforeById=new Map(current.db.entries.map(e=>[e.id,e]));const before=current.db.entries.filter(e=>scope.has(e.id));const after=db.entries.filter(e=>scope.has(e.id));const count=(rows,rel)=>({phonetics:rows.filter(e=>!ph(e)).length,morphology:rows.filter(e=>!mo(e)).length,relations:rows.filter(e=>!rel.has(e.id)).length,any:rows.filter(e=>!ph(e)||!mo(e)||!rel.has(e.id)).length,all:rows.filter(e=>!ph(e)&&!mo(e)&&!rel.has(e.id)).length});stats.gaps={before:count(before,related),after:count(after,afterRelated),remaining:after.filter(e=>!e.same_lexical_meaning_as&&(!ph(e)||!mo(e)||!afterRelated.has(e.id))).map(e=>({id:e.id,lemma:e.lemma,weight:e.selection.base_weight,phonetics:!ph(e),morphology:!mo(e),relations:!afterRelated.has(e.id)}))};}
 }
 stats.manual_review={entries:db.entries.filter(e=>e.external_linguistic_proposals?.length).length,proposals:db.entries.reduce((n,e)=>n+(e.external_linguistic_proposals?.length||0),0),ambiguous:db.entries.reduce((n,e)=>n+(e.external_linguistic_proposals||[]).filter(p=>p.match_status==='ambiguous_sense_requires_manual_review').length,0)};
-assert.deepEqual(db.entries.map(e=>e.id),current.db.entries.map(e=>e.id));assert.deepEqual(db.categories,current.db.categories);
-assert.deepEqual(db.relations.slice(0,current.db.relations.length),current.db.relations);
+require("./library-property-curation.cjs").verifyEntries(current.db,db);assert.deepEqual(db.categories,current.db.categories);
+require("./library-property-curation.cjs").verifyRelations(current.db,db);
 verifyArchive(db,require('../editorial/library-archive-baseline.json'));
 const candidate=path.join(work,'candidate');
-const checked=writer.stageVerified(current,db,candidate,{changed:db.entries.filter((e,i)=>JSON.stringify(e)!==JSON.stringify(current.db.entries[i])).length+(db.relations.length-current.db.relations.length)});
+const checked=writer.stageVerified(current,db,candidate,{changed:db.entries.filter((e,i)=>JSON.stringify(e)!==JSON.stringify(current.db.entries[i])).length+Math.abs(db.relations.length-current.db.relations.length)},{propertyCuration:req.mode==='apply_semantic_scopes'});
 if(checked.status==='no_changes'){save(path.join(output,'result.json'),{status:'no_changes',source_sha256:current.source_sha256,stats});process.exit(0);}
 const m=store.load(candidate).manifest,d=store.delta(current.manifest,m),dir=path.join(output,'delta');fs.mkdirSync(dir);
 for(const rel of ['manifest.json',...d.added,...d.modified]){const target=path.join(dir,rel);fs.mkdirSync(path.dirname(target),{recursive:true});fs.copyFileSync(path.join(candidate,rel),target);}
-save(path.join(output,'result.json'),{status:'validated_candidate',source_sha256:current.source_sha256,result_source_sha256:m.source_sha256,delta:d,stats});
+save(path.join(output,'result.json'),{status:'validated_candidate',mode:req.mode,source_sha256:current.source_sha256,result_source_sha256:m.source_sha256,delta:d,stats});

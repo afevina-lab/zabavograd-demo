@@ -102,8 +102,9 @@ function stage({source,expected,next,dest}){
  return stageVerified(current,next,dest,stats);
 }
 // Shared finalization for internally generated, independently restricted candidates.
-function stageVerified(current,next,dest,stats,{mediaDir}={}){
+function stageVerified(current,next,dest,stats,{mediaDir,propertyCuration=false}={}){
  const expected=current.source_sha256;
+ if(propertyCuration)require('./library-property-curation.cjs').verifyPlan(current.db,next);
  assert(!fs.existsSync(dest),'Destination exists');
  verifyArchive(next,baseline);validateLibrary(next,{assetDir:mediaDir?path.join(mediaDir,'public'):undefined});
  if(!stats.changed)return {...stats,status:'no_changes'};

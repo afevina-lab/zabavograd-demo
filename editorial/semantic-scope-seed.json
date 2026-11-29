@@ -51,41 +51,6 @@
       "кислый"
     ],
     [
-      "possibly_has_property",
-      "ru-home-20261105-6f1d7df8",
-      "чашка",
-      "ru-r-add-d0bad180d0b0d181d0bdd18bd0b9",
-      "красный"
-    ],
-    [
-      "possibly_has_property",
-      "ru-home-20261105-6f1d7df8",
-      "чашка",
-      "ru-attr-20261109-005",
-      "зелёный"
-    ],
-    [
-      "possibly_has_property",
-      "ru-home-20261105-6f1d7df8",
-      "чашка",
-      "ru-attr-20261109-006",
-      "жёлтый"
-    ],
-    [
-      "possibly_has_property",
-      "ru-home-20261105-6f1d7df8",
-      "чашка",
-      "ru-attr-20261109-003",
-      "синий"
-    ],
-    [
-      "possibly_has_property",
-      "ru-home-20261105-6f1d7df8",
-      "чашка",
-      "ru-attr-20261109-001",
-      "белый"
-    ],
-    [
       "possibly_does",
       "ru-r-034",
       "корова",
@@ -127,5 +92,47 @@
       "ru-action-20261109-0095",
       "мычать"
     ]
+  ],
+  "entries": [
+    {
+      "id": "ru-attr-20261129-cunning",
+      "lemma": "хитрый",
+      "meaning": "Сказочная характеристика лисы: умеющий добиваться своего уловками.",
+      "language": "ru",
+      "kind": "word",
+      "part_of_speech": "adjective",
+      "selection": {
+        "base_weight": 0,
+        "scope": "general",
+        "weight_source": "semantic_property_curation_20261129"
+      },
+      "lexical_eligible_by_default": false,
+      "categories": [
+        {
+          "path": "Признаки/Характер и настроение",
+          "default_selection": false
+        }
+      ],
+      "phonetic_tags": {
+        "status": "pending_automatic_analysis",
+        "data": {}
+      },
+      "morphology": {
+        "status": "pending_automatic_analysis",
+        "data": {}
+      },
+      "illustrations": {
+        "policy": null,
+        "planned_variants": null,
+        "art_status": "not_assigned",
+        "senses": []
+      },
+      "legacy_source": null,
+      "editorial": {
+        "source": "semantic_property_curation_20261129",
+        "status": "editorial_draft",
+        "note": "Добавлено по прямому указанию автора: лиса — хитрая. Формы и фонетика не утверждены."
+      }
+    }
   ]
 }

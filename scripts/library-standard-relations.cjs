@@ -126,7 +126,8 @@ function verify(db,r){
  return r.id==='semantic-standard-'+hash(key(t,a,b))&&r.subject.id===a&&r.subject.lemma===al&&r.object.id===b&&r.object.lemma===bl&&entries.get(a)?.lemma===al&&entries.get(b)?.lemma===bl&&r.inverse_type===inverse[t]&&r.provenance?.source==='zabavograd_editorial'&&r.provenance.authorship==='independent'&&r.provenance.revision==='machine-standard-lexical-v1'&&r.approval?.review_method==='exact_standard_fact'&&r.approval.human_reviewed===false;
 }
 function apply(db,target=null,{includeBulk=false}={}){
- const out=structuredClone(db),entries=new Map(out.entries.map(e=>[e.id,e]));
+ const cleanup=includeBulk?require("./library-property-curation.cjs").clean(db):{db:structuredClone(db),stats:{removed:0,removedProposals:0}};
+ const out=cleanup.db,entries=new Map(out.entries.map(e=>[e.id,e]));
  const active=new Set(out.relations.flatMap(r=>{
   const a=r.subject?.id??r.child?.id,b=r.object?.id??r.parent?.id;if(!a||!b)return[];
   return [r.type==='has_part'?key('part_of',b,a):key(r.type,a,b)];
@@ -150,6 +151,6 @@ function apply(db,target=null,{includeBulk=false}={}){
   }
  }
  const reviewed=batch?bulk.addReview(out,batch.ambiguous):{db:out,added:0};
- return {db:reviewed.db,stats:{added,resolved,addedRecords,...(batch?{bulk:{resolved:batch.facts.length,ambiguous:batch.ambiguous.length,manual_added:reviewed.added,missing_pairs:batch.missing.length,affected_subjects:new Set(addedRecords.map(r=>r[0])).size,by_type:addedRecords.reduce((a,r)=>(a[r[1]]=(a[r[1]]||0)+1,a),{})}}:{})}};
+ return {db:reviewed.db,stats:{added,resolved,addedRecords,curation:cleanup.stats,...(batch?{bulk:{resolved:batch.facts.length,ambiguous:batch.ambiguous.length,manual_added:reviewed.added,missing_pairs:batch.missing.length,affected_subjects:new Set(addedRecords.map(r=>r[0])).size,by_type:addedRecords.reduce((a,r)=>(a[r[1]]=(a[r[1]]||0)+1,a),{})}}:{})}};
 }
 module.exports={apply,verify};
