@@ -10,7 +10,7 @@
 
 История объединения: [отчёт сверки 12 ноября](docs/consolidation-audit-20261112.json), [переход на модульное хранение](docs/LIBRARY_CUTOVER.md). Приватный предшественник не является источником разработки; резервные точки объединения описаны в истории Git и отчётах.
 
-Проверенный игровой выпуск 29 ноября: [d6b857a](https://github.com/afevina-lab/zabavograd-demo/commit/d6b857a919cf63b8c2807f5bef2840dcb48b034c), [успешный выпуск](https://github.com/afevina-lab/zabavograd-demo/actions/runs/46287477642). Реализованные задачи и оставшееся наполнение описаны в [DECISIONS](outputs/DECISIONS.md) и [LEARNING_TASKS](outputs/LEARNING_TASKS.md).
+Проверенный выпуск процесса разработки 29 ноября: [64f79df](https://github.com/afevina-lab/zabavograd-demo/commit/64f79dfdce907afacdde458022bc8aa1d1ebb52a), [успешный выпуск](https://github.com/afevina-lab/zabavograd-demo/actions/runs/46297250604). Один полный цикл — 3 мин 16 с вместо 23 мин 02 с (85.8% быстрее), одна сборка. Реализованные задачи и оставшееся наполнение описаны в [DECISIONS](outputs/DECISIONS.md) и [LEARNING_TASKS](outputs/LEARNING_TASKS.md).
 
 ## Как работать дальше
 

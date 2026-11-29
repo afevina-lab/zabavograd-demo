@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "run": 46297250604,
+  "source": "64f79dfdce907afacdde458022bc8aa1d1ebb52a",
+  "conclusion": "success",
+  "start": "2026-11-29T18:47:51Z",
+  "end": "2026-11-29T18:51:07Z",
+  "seconds": 196,
+  "baselineRun": 46287477642,
+  "baselineStart": "2026-11-29T17:03:54Z",
+  "baselineEnd": "2026-11-29T17:26:56Z",
+  "baselineSeconds": 1382,
+  "initialRun": 46296972677,
+  "initialConclusion": "failure",
+  "totalSeconds": 373,
+  "attempts": 2,
+  "uiBuildsAcrossAttempts": 1,
+  "tests": 294,
+  "browserScenarios": 40,
+  "liveVerified": true,
+  "liveVerificationTime": "2026-11-29T18:51:03.8719450Z",
+  "publishedCommit": "3b3c975",
+  "release": {
+    "source_commit": "64f79dfdce907afacdde458022bc8aa1d1ebb52a",
+    "kind": "ui",
+    "builds": 1,
+    "library_checks": 1,
+    "data_sha256": {
+      "library.json": "2ef7d0fcd00d07dc926b71ee0fc511ef6e9b35e21a3f3d9319dad92fd484db5c",
+      "semantic-graph.json": "89563a47e7ba5973e314169eaeed6775d36d606fb84e0d49316c837155a16621",
+      "grammar-frames.json": "756ff2f387f9e4a6ee1464333380ad45230cba543ff36542f194f72b0c1826d3"
+    },
+    "removed_public": []
+  },
+  "jobs": [
+    {
+      "name": "plan",
+      "conclusion": "success",
+      "start": "2026-11-29T18:47:54Z",
+      "end": "2026-11-29T18:48:09Z"
+    },
+    {
+      "name": "build",
+      "conclusion": "success",
+      "start": "2026-11-29T18:48:11Z",
+      "end": "2026-11-29T18:48:51Z"
+    },
+    {
+      "name": "browser (space)",
+      "conclusion": "success",
+      "start": "2026-11-29T18:48:54Z",
+      "end": "2026-11-29T18:49:49Z"
+    },
+    {
+      "name": "browser (forest)",
+      "conclusion": "success",
+      "start": "2026-11-29T18:48:53Z",
+      "end": "2026-11-29T18:49:39Z"
+    },
+    {
+      "name": "browser (neutral)",
+      "conclusion": "success",
+      "start": "2026-11-29T18:48:53Z",
+      "end": "2026-11-29T18:49:50Z"
+    },
+    {
+      "name": "browser (children-room)",
+      "conclusion": "success",
+      "start": "2026-11-29T18:48:54Z",
+      "end": "2026-11-29T18:50:06Z"
+    },
+    {
+      "name": "publish",
+      "conclusion": "success",
+      "start": "2026-11-29T18:50:08Z",
+      "end": "2026-11-29T18:51:06Z"
+    }
+  ],
+  "canonical": {
+    "entries": 2105,
+    "relations": 3194,
+    "categories": 290,
+    "source_sha256": "b5489590e6e193c30a4ce95f3b78ee5864b5d7073b39bf7bb4a80aa925130559"
+  }
+}
