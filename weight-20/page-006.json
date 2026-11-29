@@ -134,7 +134,8 @@
     "kind": "word",
     "pos": "noun",
     "categories": [
-      "Животный мир/Вспомогательные/Уход за питомцами"
+      "Животный мир/Вспомогательные/Уход за питомцами",
+      "Животный мир/Уход за питомцами"
     ],
     "phonetic": {
       "status": "pending",
@@ -296,7 +297,8 @@
     "kind": "word",
     "pos": null,
     "categories": [
-      "Растительный мир и грибы/Деревья"
+      "Растительный мир и грибы/Деревья",
+      "Расширенный словарь/Растения"
     ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
@@ -336,7 +338,8 @@
     "pos": null,
     "categories": [
       "Растительный мир и грибы/Овощи",
-      "Еда и напитки/Овощи"
+      "Еда и напитки/Овощи",
+      "Расширенный словарь/Продукты и растения"
     ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
@@ -453,7 +456,8 @@
     "kind": "word",
     "pos": null,
     "categories": [
-      "Растительный мир и грибы/Деревья"
+      "Растительный мир и грибы/Деревья",
+      "Расширенный словарь/Растения"
     ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
@@ -492,7 +496,8 @@
     "kind": "word",
     "pos": null,
     "categories": [
-      "Растительный мир и грибы/Цветы"
+      "Растительный мир и грибы/Цветы",
+      "Расширенный словарь/Растения"
     ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
@@ -531,7 +536,8 @@
     "kind": "word",
     "pos": null,
     "categories": [
-      "Растительный мир и грибы/Комнатные растения"
+      "Растительный мир и грибы/Комнатные растения",
+      "Расширенный словарь/Растения"
     ],
     "phonetic": {
       "status": "pending_automatic_analysis",
@@ -571,7 +577,8 @@
     "pos": null,
     "categories": [
       "Растительный мир и грибы/Фрукты",
-      "Еда и напитки/Фрукты"
+      "Еда и напитки/Фрукты",
+      "Расширенный словарь/Продукты и растения"
     ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
@@ -650,7 +657,8 @@
     "pos": null,
     "categories": [
       "Растительный мир и грибы/Овощи",
-      "Еда и напитки/Овощи"
+      "Еда и напитки/Овощи",
+      "Расширенный словарь/Продукты и растения"
     ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
@@ -883,7 +891,8 @@
     "pos": null,
     "categories": [
       "Растительный мир и грибы/Овощи",
-      "Еда и напитки/Овощи"
+      "Еда и напитки/Овощи",
+      "Расширенный словарь/Продукты и растения"
     ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
@@ -1127,7 +1136,9 @@
     "weight": 20,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Игры, творчество и увлечения/Сказочные персонажи и предметы"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,
@@ -1167,7 +1178,9 @@
     "weight": 20,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Общество и окружающая среда/Учёба и образование/Школьные принадлежности"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,
@@ -1381,7 +1394,9 @@
     "weight": 20,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Еда и напитки/Приёмы пищи"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,
@@ -1421,7 +1436,9 @@
     "weight": 20,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Растительный мир и грибы/Кустарники и заросли"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,
@@ -1547,7 +1564,9 @@
     "weight": 20,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Человек/Вспомогательные/Физиологические проявления"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,

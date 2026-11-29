@@ -135,7 +135,9 @@
     "weight": 30,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Человек/Здоровье/Лекарства и медицинские принадлежности"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,
@@ -178,7 +180,9 @@
     "weight": 30,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Человек/Общение и отношения"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,
@@ -218,7 +222,9 @@
     "weight": 30,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Расширенный словарь/Материалы и детали"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,
@@ -434,7 +440,9 @@
     "weight": 30,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Игры, творчество и увлечения/Материалы для творчества"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,
@@ -521,7 +529,9 @@
     "weight": 30,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Расширенный словарь/Материалы и детали"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,
@@ -561,7 +571,9 @@
     "weight": 30,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Животный мир/Уход за питомцами"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,
@@ -602,7 +614,8 @@
     "kind": "word",
     "pos": null,
     "categories": [
-      "Природа и окружающий мир/Космос"
+      "Природа и окружающий мир/Космос",
+      "Природа и окружающий мир/Космос/Космические объекты"
     ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
@@ -909,7 +922,9 @@
     "weight": 30,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Общество и окружающая среда/Безопасность"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,
@@ -996,7 +1011,9 @@
     "weight": 30,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Расширенный словарь/Материалы и детали"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,
@@ -1036,7 +1053,9 @@
     "weight": 30,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Природа и окружающий мир/Природные объекты"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,
@@ -1076,7 +1095,9 @@
     "weight": 30,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Расширенный словарь/Специальные предметы и занятия"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,
@@ -1116,7 +1137,9 @@
     "weight": 30,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Расширенный словарь/Материалы и детали"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,
@@ -1156,7 +1179,9 @@
     "weight": 30,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Человек/Уход за собой/Косметика"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,
@@ -1284,7 +1309,9 @@
     "weight": 30,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Человек/Здоровье/Лекарства и медицинские принадлежности"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,
@@ -1416,7 +1443,9 @@
     "weight": 30,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Общество и окружающая среда/Транспорт и специальная техника/Части транспорта"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,
@@ -1502,7 +1531,9 @@
     "weight": 30,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Дом и быт/Интерьер и украшения"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,
@@ -1545,7 +1576,9 @@
     "weight": 30,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Человек/Вспомогательные/Физиологические проявления"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,
@@ -1627,7 +1660,9 @@
     "weight": 30,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Общество и окружающая среда/Город и село/Здания и учреждения"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,

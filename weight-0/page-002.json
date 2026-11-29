@@ -5,7 +5,9 @@
     "weight": 0,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Общество и окружающая среда/Транспорт и специальная техника/Дорожные понятия"
+    ],
     "phonetic": {
       "status": "pending",
       "stored_tokens": false,
@@ -37,7 +39,9 @@
     "weight": 0,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Человек/Уход за собой/Косметика"
+    ],
     "phonetic": {
       "status": "pending",
       "stored_tokens": false,
@@ -254,7 +258,8 @@
     "kind": "word",
     "pos": "noun",
     "categories": [
-      "Человек/Профессии"
+      "Человек/Профессии",
+      "Расширенный словарь/Профессии и занятия"
     ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
@@ -291,7 +296,8 @@
     "kind": "word",
     "pos": "noun",
     "categories": [
-      "Человек/Люди"
+      "Человек/Люди",
+      "Игры, творчество и увлечения/Сказочные персонажи и предметы"
     ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
@@ -439,7 +445,8 @@
     "kind": "word",
     "pos": "noun",
     "categories": [
-      "Человек/Профессии"
+      "Человек/Профессии",
+      "Расширенный словарь/Профессии и занятия"
     ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
@@ -513,7 +520,8 @@
     "kind": "word",
     "pos": "noun",
     "categories": [
-      "Дом и быт/Предметы домашнего обихода/Прочие бытовые предметы"
+      "Дом и быт/Предметы домашнего обихода/Прочие бытовые предметы",
+      "Человек/Здоровье/Лекарства и медицинские принадлежности"
     ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
@@ -698,7 +706,8 @@
     "kind": "word",
     "pos": "noun",
     "categories": [
-      "Человек/Люди"
+      "Человек/Люди",
+      "Расширенный словарь/Профессии и занятия"
     ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
@@ -769,7 +778,8 @@
     "kind": "word",
     "pos": "noun",
     "categories": [
-      "Человек/Люди"
+      "Человек/Люди",
+      "Игры, творчество и увлечения/Сказочные персонажи и предметы"
     ],
     "phonetic": {
       "status": "pending_automatic_analysis",
@@ -843,7 +853,8 @@
     "kind": "word",
     "pos": "noun",
     "categories": [
-      "Дом и быт/Предметы домашнего обихода/Прочие бытовые предметы"
+      "Дом и быт/Предметы домашнего обихода/Прочие бытовые предметы",
+      "Человек/Здоровье/Лекарства и медицинские принадлежности"
     ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
@@ -990,7 +1001,8 @@
     "kind": "word",
     "pos": "noun",
     "categories": [
-      "Человек/Профессии"
+      "Человек/Профессии",
+      "Расширенный словарь/Профессии и занятия"
     ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
@@ -1027,7 +1039,8 @@
     "kind": "word",
     "pos": "noun",
     "categories": [
-      "Человек/Люди"
+      "Человек/Люди",
+      "Игры, творчество и увлечения/Сказочные персонажи и предметы"
     ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",

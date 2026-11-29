@@ -1,13 +1,12 @@
 [
   {
-    "id": "ru-plant-20261104-d182d18bd0bad0b2d0b0",
-    "lemma": "тыква",
+    "id": "ru-noun-20261109-0028",
+    "lemma": "очки",
     "weight": 70,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
-      "Растительный мир и грибы/Овощи",
-      "Еда и напитки/Овощи"
+      "Человек/Одежда, обувь и аксессуары/Аксессуары"
     ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
@@ -23,1527 +22,10 @@
     },
     "metadata_status": {
       "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 3,
-      "by_type": {
-        "is_a": 1,
-        "part_of": 1,
-        "typically_has_property": 1
-      },
-      "verified": 2,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
-    "id": "ru-plant-20261104-d182d18ed0bbd18cd0bfd0b0d0bd",
-    "lemma": "тюльпан",
-    "weight": 70,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Растительный мир и грибы/Цветы"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 3,
-      "by_type": {
-        "is_a": 1,
-        "typically_does": 2
-      },
-      "verified": 2,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "ru-plant-20261104-d187d0b5d180d0b5d188d0bdd18f",
-    "lemma": "черешня",
-    "weight": 70,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Растительный мир и грибы/Ягоды/Садовые",
-      "Еда и напитки/Ягоды"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 1,
-      "by_type": {
-        "is_a": 1
-      },
-      "verified": 0,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "ru-plant-20261104-d187d0b5d181d0bdd0bed0ba",
-    "lemma": "чеснок",
-    "weight": 70,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Растительный мир и грибы/Овощи",
-      "Еда и напитки/Овощи"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 2,
-      "by_type": {
-        "is_a": 1,
-        "typically_has_property": 1
-      },
-      "verified": 1,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
-    "id": "ru-plant-20261104-d188d0b0d0bcd0bfd0b8d0bdd18cd0bed0bd",
-    "lemma": "шампиньон",
-    "weight": 70,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Растительный мир и грибы/Грибы"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 2,
-      "by_type": {
-        "is_a": 1,
-        "typically_does": 1
-      },
-      "verified": 1,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "ru-plant-20261104-d188d0b8d188d0bad0b0",
-    "lemma": "шишка",
-    "weight": 70,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Растительный мир и грибы/Вспомогательные/Части растений"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 2,
-      "by_type": {
-        "part_of": 2
-      },
-      "verified": 2,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
-    "id": "ru-plant-20261104-d18fd0b1d0bbd0bed0bdd18f",
-    "lemma": "яблоня",
-    "weight": 70,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Растительный мир и грибы/Деревья"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 4,
-      "by_type": {
-        "is_a": 1,
-        "produces": 1,
-        "same_root": 1,
-        "typically_does": 1
-      },
-      "verified": 3,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "ru-r-008",
-    "lemma": "виноград",
-    "weight": 70,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Растительный мир и грибы/Ягоды/Садовые",
-      "Растительный мир и грибы/Фрукты",
-      "Еда и напитки/Ягоды",
-      "Еда и напитки/Фрукты"
-    ],
-    "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
-      "lexical": "project_taxonomy",
-      "forms": "editorial_draft_with_explicit_gaps",
+      "lexical": "editorial_draft",
+      "forms": "automatic_candidate_needs_review",
       "prepositions": "pending",
-      "riddles": "pending",
-      "descriptions": "pending",
-      "antonym_attributes": "pending"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 4,
-      "by_type": {
-        "is_a": 2,
-        "possibly_has_property": 2
-      },
-      "verified": 2,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 1,
-    "ambiguous_external_proposals": 1,
-    "illustrations": 1
-  },
-  {
-    "id": "ru-r-009",
-    "lemma": "шар",
-    "weight": 70,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Общество и окружающая среда/Транспорт и специальная техника/Воздушный транспорт"
-    ],
-    "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
-      "lexical": "project_taxonomy",
-      "forms": "editorial_draft_with_explicit_gaps",
-      "prepositions": "pending",
-      "riddles": "pending",
-      "descriptions": "pending",
-      "antonym_attributes": "pending"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 1,
-      "by_type": {
-        "is_a": 1
-      },
-      "verified": 0,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
-    "id": "ru-r-013",
-    "lemma": "гора",
-    "weight": 70,
-    "kind": "word",
-    "pos": null,
-    "categories": [],
-    "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
-      "lexical": "project_taxonomy",
-      "forms": "editorial_draft_with_explicit_gaps",
-      "prepositions": "pending",
-      "riddles": "pending",
-      "descriptions": "pending",
-      "antonym_attributes": "pending"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 1,
-      "by_type": {
-        "same_root": 1
-      },
-      "verified": 1,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 1,
-    "ambiguous_external_proposals": 1,
-    "illustrations": 1
-  },
-  {
-    "id": "ru-r-015",
-    "lemma": "горох",
-    "weight": 70,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Растительный мир и грибы/Овощи",
-      "Еда и напитки/Овощи"
-    ],
-    "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
-      "lexical": "project_taxonomy",
-      "forms": "editorial_draft_with_explicit_gaps",
-      "prepositions": "pending",
-      "riddles": "pending",
-      "descriptions": "pending",
-      "antonym_attributes": "pending"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 3,
-      "by_type": {
-        "is_a": 1,
-        "typically_has_property": 2
-      },
-      "verified": 2,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 2,
-    "ambiguous_external_proposals": 2,
-    "illustrations": 1
-  },
-  {
-    "id": "ru-r-021",
-    "lemma": "зебра",
-    "weight": 70,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Животный мир/Дикие животные/Жарких стран и других регионов"
-    ],
-    "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
-      "lexical": "project_taxonomy",
-      "forms": "editorial_draft_with_explicit_gaps",
-      "prepositions": "pending",
-      "riddles": "pending",
-      "descriptions": "pending",
-      "antonym_attributes": "pending"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 7,
-      "by_type": {
-        "is_a": 1,
-        "possibly_does": 6
-      },
-      "verified": 6,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
-    "id": "ru-r-028",
-    "lemma": "кенгуру",
-    "weight": 70,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Животный мир/Дикие животные/Жарких стран и других регионов"
-    ],
-    "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
-      "lexical": "project_taxonomy",
-      "forms": "editorial_draft_with_explicit_gaps",
-      "prepositions": "pending",
-      "riddles": "pending",
-      "descriptions": "pending",
-      "antonym_attributes": "pending"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 8,
-      "by_type": {
-        "is_a": 1,
-        "possibly_does": 6,
-        "typically_does": 1
-      },
-      "verified": 7,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
-    "id": "ru-r-030",
-    "lemma": "комар",
-    "weight": 70,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Животный мир/Насекомые"
-    ],
-    "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
-      "lexical": "project_taxonomy",
-      "forms": "editorial_draft_with_explicit_gaps",
-      "prepositions": "pending",
-      "riddles": "pending",
-      "descriptions": "pending",
-      "antonym_attributes": "pending"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 4,
-      "by_type": {
-        "is_a": 2,
-        "typically_does": 1,
-        "typically_has_property": 1
-      },
-      "verified": 2,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
-    "id": "ru-r-032",
-    "lemma": "корзина",
-    "weight": 70,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Дом и быт/Предметы домашнего обихода/Хранение вещей"
-    ],
-    "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
-      "lexical": "project_taxonomy",
-      "forms": "editorial_draft_with_explicit_gaps",
-      "prepositions": "pending",
-      "riddles": "pending",
-      "descriptions": "pending",
-      "antonym_attributes": "pending"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 3,
-      "by_type": {
-        "typically_contains": 1,
-        "possibly_has_property": 2
-      },
-      "verified": 3,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 1,
-    "ambiguous_external_proposals": 1,
-    "illustrations": 1
-  },
-  {
-    "id": "ru-r-038",
-    "lemma": "краб",
-    "weight": 70,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Животный мир/Морские обитатели"
-    ],
-    "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
-      "lexical": "project_taxonomy",
-      "forms": "editorial_draft_with_explicit_gaps",
-      "prepositions": "pending",
-      "riddles": "pending",
-      "descriptions": "pending",
-      "antonym_attributes": "pending"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 1,
-      "by_type": {
-        "is_a": 1
-      },
-      "verified": 0,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
-    "id": "ru-r-039",
-    "lemma": "кран",
-    "weight": 70,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Общество и окружающая среда/Транспорт и специальная техника/Строительная техника"
-    ],
-    "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
-      "lexical": "project_taxonomy",
-      "forms": "editorial_draft_with_explicit_gaps",
-      "prepositions": "pending",
-      "riddles": "pending",
-      "descriptions": "pending",
-      "antonym_attributes": "pending"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 1,
-      "by_type": {
-        "part_of": 1
-      },
-      "verified": 1,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
-    "id": "ru-r-041",
-    "lemma": "кролик",
-    "weight": 70,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Животный мир/Домашние животные/Домашние питомцы",
-      "Животный мир/Домашние животные/Сельскохозяйственные животные"
-    ],
-    "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
-      "lexical": "project_taxonomy",
-      "forms": "editorial_draft_with_explicit_gaps",
-      "prepositions": "pending",
-      "riddles": "pending",
-      "descriptions": "pending",
-      "antonym_attributes": "pending"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 12,
-      "by_type": {
-        "is_a": 1,
-        "same_root": 2,
-        "dwells_in": 1,
-        "possibly_does": 6,
-        "typically_has_property": 1,
-        "typically_does": 1
-      },
-      "verified": 11,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
-    "id": "ru-r-044",
-    "lemma": "кукуруза",
-    "weight": 70,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Растительный мир и грибы/Овощи",
-      "Еда и напитки/Овощи"
-    ],
-    "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
-      "lexical": "project_taxonomy",
-      "forms": "editorial_draft_with_explicit_gaps",
-      "prepositions": "pending",
-      "riddles": "pending",
-      "descriptions": "pending",
-      "antonym_attributes": "pending"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 2,
-      "by_type": {
-        "is_a": 1,
-        "part_of": 1
-      },
-      "verified": 1,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 1,
-    "ambiguous_external_proposals": 1,
-    "illustrations": 1
-  },
-  {
-    "id": "ru-r-048",
-    "lemma": "муравей",
-    "weight": 70,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Животный мир/Насекомые"
-    ],
-    "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
-      "lexical": "project_taxonomy",
-      "forms": "editorial_draft_with_explicit_gaps",
-      "prepositions": "pending",
-      "riddles": "pending",
-      "descriptions": "pending",
-      "antonym_attributes": "pending"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 5,
-      "by_type": {
-        "is_a": 2,
-        "dwells_in": 1,
-        "typically_does": 1,
-        "typically_has_property": 1
-      },
-      "verified": 3,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
-    "id": "ru-r-049",
-    "lemma": "носорог",
-    "weight": 70,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Животный мир/Дикие животные/Жарких стран и других регионов"
-    ],
-    "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
-      "lexical": "project_taxonomy",
-      "forms": "editorial_draft_with_explicit_gaps",
-      "prepositions": "pending",
-      "riddles": "pending",
-      "descriptions": "pending",
-      "antonym_attributes": "pending"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 9,
-      "by_type": {
-        "is_a": 1,
-        "possibly_does": 6,
-        "typically_has_property": 2
-      },
-      "verified": 8,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
-    "id": "ru-r-051",
-    "lemma": "озеро",
-    "weight": 70,
-    "kind": "word",
-    "pos": null,
-    "categories": [],
-    "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
-      "lexical": "project_taxonomy",
-      "forms": "editorial_draft_with_explicit_gaps",
-      "prepositions": "pending",
-      "riddles": "pending",
-      "descriptions": "pending",
-      "antonym_attributes": "pending"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 1,
-      "by_type": {
-        "typically_contains": 1
-      },
-      "verified": 1,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
-    "id": "ru-r-052",
-    "lemma": "персик",
-    "weight": 70,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Растительный мир и грибы/Фрукты",
-      "Еда и напитки/Фрукты"
-    ],
-    "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
-      "lexical": "project_taxonomy",
-      "forms": "editorial_draft_with_explicit_gaps",
-      "prepositions": "pending",
-      "riddles": "pending",
-      "descriptions": "pending",
-      "antonym_attributes": "pending"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 4,
-      "by_type": {
-        "is_a": 1,
-        "typically_has_property": 1,
-        "possibly_has_property": 2
-      },
-      "verified": 3,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
-    "id": "ru-r-053",
-    "lemma": "повар",
-    "weight": 70,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Человек/Профессии"
-    ],
-    "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
-      "lexical": "project_taxonomy",
-      "forms": "editorial_draft_with_explicit_gaps",
-      "prepositions": "pending",
-      "riddles": "pending",
-      "descriptions": "pending",
-      "antonym_attributes": "pending"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 7,
-      "by_type": {
-        "is_a": 1,
-        "same_root": 2,
-        "typically_does": 4
-      },
-      "verified": 6,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
-    "id": "ru-r-059",
-    "lemma": "рак",
-    "weight": 70,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Животный мир/Другие беспозвоночные",
-      "Животный мир/Пресноводные обитатели"
-    ],
-    "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
-      "lexical": "project_taxonomy",
-      "forms": "editorial_draft_with_explicit_gaps",
-      "prepositions": "pending",
-      "riddles": "pending",
-      "descriptions": "pending",
-      "antonym_attributes": "pending"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 1,
-      "by_type": {
-        "is_a": 1
-      },
-      "verified": 0,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
-    "id": "ru-r-062",
-    "lemma": "ракушка",
-    "weight": 70,
-    "kind": "word",
-    "pos": null,
-    "categories": [],
-    "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
-      "lexical": "project_taxonomy",
-      "forms": "editorial_draft_with_explicit_gaps",
-      "prepositions": "pending",
-      "riddles": "pending",
-      "descriptions": "pending",
-      "antonym_attributes": "pending"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 1,
-    "ambiguous_external_proposals": 1,
-    "illustrations": 1
-  },
-  {
-    "id": "ru-r-066",
-    "lemma": "роза",
-    "weight": 70,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Растительный мир и грибы/Цветы"
-    ],
-    "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
-      "lexical": "project_taxonomy",
-      "forms": "editorial_draft_with_explicit_gaps",
-      "prepositions": "pending",
-      "riddles": "pending",
-      "descriptions": "pending",
-      "antonym_attributes": "pending"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 4,
-      "by_type": {
-        "is_a": 1,
-        "typically_does": 2,
-        "typically_has_property": 1
-      },
-      "verified": 3,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 1,
-    "ambiguous_external_proposals": 1,
-    "illustrations": 1
-  },
-  {
-    "id": "ru-r-067",
-    "lemma": "рубашка",
-    "weight": 70,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Человек/Одежда, обувь и аксессуары/Одежда"
-    ],
-    "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
-      "lexical": "project_taxonomy",
-      "forms": "editorial_draft_with_explicit_gaps",
-      "prepositions": "pending",
-      "riddles": "pending",
-      "descriptions": "pending",
-      "antonym_attributes": "pending"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 6,
-      "by_type": {
-        "is_a": 1,
-        "part_of": 3,
-        "made_of": 1,
-        "typically_contains": 1
-      },
-      "verified": 5,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 1,
-    "ambiguous_external_proposals": 1,
-    "illustrations": 1
-  },
-  {
-    "id": "ru-r-069",
-    "lemma": "руль",
-    "weight": 70,
-    "kind": "word",
-    "pos": null,
-    "categories": [],
-    "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
-      "lexical": "project_taxonomy",
-      "forms": "editorial_draft_with_explicit_gaps",
-      "prepositions": "pending",
-      "riddles": "pending",
-      "descriptions": "pending",
-      "antonym_attributes": "pending"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 4,
-      "by_type": {
-        "part_of": 4
-      },
-      "verified": 4,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
-    "id": "ru-r-070",
-    "lemma": "ручка",
-    "weight": 70,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Общество и окружающая среда/Учёба и образование/Школьные принадлежности"
-    ],
-    "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
-      "lexical": "project_taxonomy",
-      "forms": "editorial_draft_with_explicit_gaps",
-      "prepositions": "pending",
-      "riddles": "pending",
-      "descriptions": "pending",
-      "antonym_attributes": "pending"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 6,
-      "by_type": {
-        "used_for": 1,
-        "typically_contains": 2,
-        "same_root": 3
-      },
-      "verified": 6,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
-    "id": "ru-r-078",
-    "lemma": "страус",
-    "weight": 70,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Животный мир/Вспомогательные/Самки",
-      "Животный мир/Птицы/Другие"
-    ],
-    "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
-      "lexical": "project_taxonomy",
-      "forms": "editorial_draft_with_explicit_gaps",
-      "prepositions": "pending",
-      "riddles": "pending",
-      "descriptions": "pending",
-      "antonym_attributes": "pending"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 11,
-      "by_type": {
-        "animal_family": 1,
-        "is_a": 2,
-        "same_root": 1,
-        "possibly_does": 5,
-        "typically_does": 1,
-        "typically_has_property": 1
-      },
-      "verified": 8,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
-    "id": "ru-r-081",
-    "lemma": "тигр",
-    "weight": 70,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Животный мир/Дикие животные/Жарких стран и других регионов"
-    ],
-    "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
-      "lexical": "project_taxonomy",
-      "forms": "editorial_draft_with_explicit_gaps",
-      "prepositions": "pending",
-      "riddles": "pending",
-      "descriptions": "pending",
-      "antonym_attributes": "pending"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 13,
-      "by_type": {
-        "animal_family": 1,
-        "is_a": 1,
-        "same_root": 2,
-        "possibly_does": 6,
-        "typically_has_property": 1,
-        "typically_does": 1,
-        "typical_voice": 1
-      },
-      "verified": 11,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
-    "id": "ru-r-082",
-    "lemma": "топор",
-    "weight": 70,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Дом и быт/Инструменты/Ручные инструменты",
-      "Игры, творчество и увлечения/Инструменты/Ручные инструменты"
-    ],
-    "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
-      "lexical": "project_taxonomy",
-      "forms": "editorial_draft_with_explicit_gaps",
-      "prepositions": "pending",
-      "riddles": "pending",
-      "descriptions": "pending",
-      "antonym_attributes": "pending"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 3,
-      "by_type": {
-        "typically_has_property": 1,
-        "possibly_has_property": 2
-      },
-      "verified": 3,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
-    "id": "ru-r-086",
-    "lemma": "трамвай",
-    "weight": 70,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Общество и окружающая среда/Транспорт и специальная техника/Общественный транспорт"
-    ],
-    "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
-      "lexical": "project_taxonomy",
-      "forms": "editorial_draft_with_explicit_gaps",
-      "prepositions": "pending",
-      "riddles": "pending",
-      "descriptions": "pending",
-      "antonym_attributes": "pending"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 4,
-      "by_type": {
-        "is_a": 1,
-        "typically_does": 1,
-        "possibly_does": 2
-      },
-      "verified": 3,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 1,
-    "ambiguous_external_proposals": 1,
-    "illustrations": 1
-  },
-  {
-    "id": "ru-r-add-d0b3d0b8d180d0bbd18fd0bdd0b4d0b0",
-    "lemma": "гирлянда",
-    "weight": 70,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Дом и быт/Интерьер и украшения"
-    ],
-    "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
-      "lexical": "project_taxonomy",
-      "forms": "editorial_draft_with_explicit_gaps",
-      "prepositions": "pending",
-      "riddles": "pending",
-      "descriptions": "pending",
-      "antonym_attributes": "pending"
+      "descriptions": "pending"
     },
     "syllable_type": null,
     "relation_counts": {
@@ -1558,35 +40,366 @@
     "illustrations": 1
   },
   {
-    "id": "ru-r-add-d0b3d180d0b0d0b1d0bbd0b8",
-    "lemma": "грабли",
+    "id": "ru-noun-20261109-0033",
+    "lemma": "пирамидка",
     "weight": 70,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
-      "Дом и быт/Инструменты/Садовые инструменты",
-      "Игры, творчество и увлечения/Инструменты/Садовые инструменты"
+      "Игры, творчество и увлечения/Игрушки"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
+      "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
       "review_proposal": false,
-      "draft_status": null,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft",
+      "forms": "automatic_candidate_needs_review",
+      "prepositions": "pending",
+      "descriptions": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 3,
+      "by_type": {
+        "is_a": 1,
+        "possibly_has_property": 2
+      },
+      "verified": 3,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 1,
+    "ambiguous_external_proposals": 1,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-noun-20261109-0034",
+    "lemma": "погремушка",
+    "weight": 70,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Игры, творчество и увлечения/Игрушки"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft",
+      "forms": "automatic_candidate_needs_review",
+      "prepositions": "pending",
+      "descriptions": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 1,
+      "by_type": {
+        "is_a": 1
+      },
+      "verified": 1,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 1
+  },
+  {
+    "id": "ru-noun-20261109-0038",
+    "lemma": "ведёрко",
+    "weight": 70,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Игры, творчество и увлечения/Игрушки"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft",
+      "forms": "automatic_candidate_needs_review",
+      "prepositions": "pending",
+      "descriptions": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 1,
+      "by_type": {
+        "is_a": 1
+      },
+      "verified": 1,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-noun-20261109-0039",
+    "lemma": "матрёшка",
+    "weight": 70,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Игры, творчество и увлечения/Игрушки"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft",
+      "forms": "automatic_candidate_needs_review",
+      "prepositions": "pending",
+      "descriptions": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 3,
+      "by_type": {
+        "is_a": 1,
+        "possibly_has_property": 2
+      },
+      "verified": 3,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-noun-20261109-0040",
+    "lemma": "пазл",
+    "weight": 70,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Игры, творчество и увлечения/Игрушки"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft",
+      "forms": "automatic_candidate_needs_review",
+      "prepositions": "pending",
+      "descriptions": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 1,
+      "by_type": {
+        "is_a": 1
+      },
+      "verified": 1,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 1,
+    "ambiguous_external_proposals": 1,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-noun-20261109-0042",
+    "lemma": "скакалка",
+    "weight": 70,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Игры, творчество и увлечения/Спортивный инвентарь"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft",
+      "forms": "automatic_candidate_needs_review",
+      "prepositions": "pending",
+      "descriptions": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 1,
+      "by_type": {
+        "used_for": 1
+      },
+      "verified": 1,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 1
+  },
+  {
+    "id": "ru-noun-20261109-0043",
+    "lemma": "обруч",
+    "weight": 70,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Игры, творчество и увлечения/Спортивный инвентарь"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft",
+      "forms": "automatic_candidate_needs_review",
+      "prepositions": "pending",
+      "descriptions": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 1
+  },
+  {
+    "id": "ru-noun-20261109-0044",
+    "lemma": "лыжа",
+    "weight": 70,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Игры, творчество и увлечения/Спортивный инвентарь"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft",
+      "forms": "automatic_candidate_needs_review",
+      "prepositions": "pending",
+      "descriptions": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-noun-20261109-0048",
+    "lemma": "пианино",
+    "weight": 70,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Игры, творчество и увлечения/Музыкальные инструменты/Клавишные"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "needs_review",
       "draft_tokens": false
     },
     "morphology": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_candidate_forms": false,
-      "draft_status": null
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
-      "lexical": "project_taxonomy",
-      "forms": "editorial_draft_with_explicit_gaps",
+      "speech": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft",
+      "forms": "automatic_candidate_needs_review",
       "prepositions": "pending",
-      "riddles": "pending",
-      "descriptions": "pending",
-      "antonym_attributes": "pending"
+      "descriptions": "pending"
     },
     "syllable_type": null,
     "relation_counts": {
@@ -1603,48 +416,206 @@
     "illustrations": 0
   },
   {
-    "id": "ru-r-add-d0b3d180d0b0d187",
-    "lemma": "грач",
+    "id": "ru-noun-20261109-0058",
+    "lemma": "чай",
     "weight": 70,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
-      "Животный мир/Вспомогательные/Самки",
-      "Животный мир/Птицы/Перелётные"
+      "Еда и напитки/Напитки"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
+      "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
       "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
     },
     "morphology": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_candidate_forms": false,
-      "draft_status": null
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
-      "lexical": "project_taxonomy",
-      "forms": "editorial_draft_with_explicit_gaps",
+      "speech": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft",
+      "forms": "automatic_candidate_needs_review",
       "prepositions": "pending",
-      "riddles": "pending",
-      "descriptions": "pending",
-      "antonym_attributes": "pending"
+      "descriptions": "pending"
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 12,
+      "total": 4,
       "by_type": {
-        "animal_family": 1,
-        "is_a": 2,
-        "same_root": 1,
-        "typically_does": 2,
-        "possibly_does": 5,
+        "typically_contains": 3,
         "typically_has_property": 1
       },
-      "verified": 9,
+      "verified": 4,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-noun-20261109-0059",
+    "lemma": "компот",
+    "weight": 70,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Еда и напитки/Напитки"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft",
+      "forms": "automatic_candidate_needs_review",
+      "prepositions": "pending",
+      "descriptions": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 4,
+      "by_type": {
+        "made_from": 2,
+        "possibly_has_property": 2
+      },
+      "verified": 4,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-noun-20261109-0063",
+    "lemma": "салат",
+    "weight": 70,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Еда и напитки/Готовые блюда"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft",
+      "forms": "automatic_candidate_needs_review",
+      "prepositions": "pending",
+      "descriptions": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 1,
+      "by_type": {
+        "typically_contains": 1
+      },
+      "verified": 1,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-noun-20261109-0065",
+    "lemma": "пюре",
+    "weight": 70,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Еда и напитки/Готовые блюда"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "needs_review",
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft",
+      "forms": "automatic_candidate_needs_review",
+      "prepositions": "pending",
+      "descriptions": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-noun-20261109-0066",
+    "lemma": "котлета",
+    "weight": 70,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Еда и напитки/Готовые блюда"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft",
+      "forms": "automatic_candidate_needs_review",
+      "prepositions": "pending",
+      "descriptions": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -1653,13 +624,518 @@
     "illustrations": 1
   },
   {
-    "id": "ru-r-add-d0b4d180d183d0b7d18cd18f",
-    "lemma": "друг",
+    "id": "ru-noun-20261109-0071",
+    "lemma": "самокат",
     "weight": 70,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
-      "Человек/Люди"
+      "Общество и окружающая среда/Транспорт и специальная техника/Личный транспорт"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft",
+      "forms": "automatic_candidate_needs_review",
+      "prepositions": "pending",
+      "descriptions": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 4,
+      "by_type": {
+        "part_of": 1,
+        "typically_does": 1,
+        "possibly_does": 2
+      },
+      "verified": 4,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 2,
+    "ambiguous_external_proposals": 2,
+    "illustrations": 1
+  },
+  {
+    "id": "ru-noun-20261109-0072",
+    "lemma": "мотоцикл",
+    "weight": 70,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Общество и окружающая среда/Транспорт и специальная техника/Личный транспорт"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft",
+      "forms": "automatic_candidate_needs_review",
+      "prepositions": "pending",
+      "descriptions": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 4,
+      "by_type": {
+        "part_of": 1,
+        "typically_does": 1,
+        "possibly_does": 2
+      },
+      "verified": 4,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-noun-20261109-0073",
+    "lemma": "такси",
+    "weight": 70,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Общество и окружающая среда/Транспорт и специальная техника/Общественный транспорт"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft",
+      "forms": "automatic_candidate_needs_review",
+      "prepositions": "pending",
+      "descriptions": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 4,
+      "by_type": {
+        "is_a": 1,
+        "typically_does": 1,
+        "possibly_does": 2
+      },
+      "verified": 4,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 1
+  },
+  {
+    "id": "ru-noun-20261109-0077",
+    "lemma": "лодка",
+    "weight": 70,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Общество и окружающая среда/Транспорт и специальная техника/Водный транспорт"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft",
+      "forms": "automatic_candidate_needs_review",
+      "prepositions": "pending",
+      "descriptions": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 3,
+      "by_type": {
+        "is_a": 1,
+        "part_of": 1,
+        "typically_does": 1
+      },
+      "verified": 3,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 1
+  },
+  {
+    "id": "ru-noun-20261109-0078",
+    "lemma": "вагон",
+    "weight": 70,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Общество и окружающая среда/Транспорт и специальная техника/Железнодорожный транспорт"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft",
+      "forms": "automatic_candidate_needs_review",
+      "prepositions": "pending",
+      "descriptions": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 3,
+      "by_type": {
+        "part_of": 1,
+        "possibly_does": 2
+      },
+      "verified": 3,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 1,
+    "ambiguous_external_proposals": 1,
+    "illustrations": 1
+  },
+  {
+    "id": "ru-noun-20261109-0080",
+    "lemma": "мост",
+    "weight": 70,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Общество и окружающая среда/Город и село/Улицы и общественные пространства"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft",
+      "forms": "automatic_candidate_needs_review",
+      "prepositions": "pending",
+      "descriptions": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-noun-20261109-0082",
+    "lemma": "остановка",
+    "weight": 70,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Общество и окружающая среда/Город и село/Улицы и общественные пространства"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft",
+      "forms": "automatic_candidate_needs_review",
+      "prepositions": "pending",
+      "descriptions": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 1,
+      "by_type": {
+        "typically_contains": 1
+      },
+      "verified": 1,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 1,
+    "ambiguous_external_proposals": 1,
+    "illustrations": 1
+  },
+  {
+    "id": "ru-noun-20261109-0084",
+    "lemma": "парк",
+    "weight": 70,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Общество и окружающая среда/Город и село/Улицы и общественные пространства"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft",
+      "forms": "automatic_candidate_needs_review",
+      "prepositions": "pending",
+      "descriptions": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 1
+  },
+  {
+    "id": "ru-noun-20261109-0086",
+    "lemma": "аптека",
+    "weight": 70,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Общество и окружающая среда/Город и село/Здания и учреждения"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft",
+      "forms": "automatic_candidate_needs_review",
+      "prepositions": "pending",
+      "descriptions": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-noun-20261109-0087",
+    "lemma": "больница",
+    "weight": 70,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Общество и окружающая среда/Город и село/Здания и учреждения"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft",
+      "forms": "automatic_candidate_needs_review",
+      "prepositions": "pending",
+      "descriptions": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 1,
+      "by_type": {
+        "typically_contains": 1
+      },
+      "verified": 1,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-noun-20261109-0089",
+    "lemma": "деревня",
+    "weight": 70,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Общество и окружающая среда/Город и село/Сельская местность"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft",
+      "forms": "automatic_candidate_needs_review",
+      "prepositions": "pending",
+      "descriptions": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-noun-20261109-0092",
+    "lemma": "поле",
+    "weight": 70,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Природа и окружающий мир/Природные объекты"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "needs_review",
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft",
+      "forms": "automatic_candidate_needs_review",
+      "prepositions": "pending",
+      "descriptions": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 1,
+      "by_type": {
+        "typically_contains": 1
+      },
+      "verified": 1,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-noun-extra-20261109-001",
+    "lemma": "пельмени",
+    "weight": 70,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Еда и напитки/Готовые блюда"
     ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
@@ -1676,68 +1152,13 @@
     "metadata_status": {
       "speech": "automatic_candidate_needs_review",
       "forms": "automatic_candidate_needs_review",
-      "lexical": "editorial",
-      "riddles": "pending",
-      "descriptions": "pending"
+      "lexical": "editorial_draft"
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 14,
-      "by_type": {
-        "is_a": 1,
-        "same_root": 2,
-        "possibly_does": 11
-      },
-      "verified": 13,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "ru-r-add-d0b6d183d180d0b0d0b2d0bbd18c",
-    "lemma": "журавль",
-    "weight": 70,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Животный мир/Вспомогательные/Самки",
-      "Животный мир/Птицы/Перелётные"
-    ],
-    "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
-      "lexical": "project_taxonomy",
-      "forms": "editorial_draft_with_explicit_gaps",
-      "prepositions": "pending",
-      "riddles": "pending",
-      "descriptions": "pending",
-      "antonym_attributes": "pending"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 10,
-      "by_type": {
-        "animal_family": 1,
-        "is_a": 2,
-        "same_root": 1,
-        "typically_does": 1,
-        "possibly_does": 5
-      },
-      "verified": 7,
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -1746,34 +1167,389 @@
     "illustrations": 1
   },
   {
-    "id": "ru-r-add-d0bad0b0d180d182d0b8d0bdd0b0",
-    "lemma": "картина",
+    "id": "ru-noun-extra-20261109-003",
+    "lemma": "блин",
     "weight": 70,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
-      "Дом и быт/Интерьер и украшения"
+      "Еда и напитки/Готовые блюда"
     ],
     "phonetic": {
-      "status": "filled_with_explicit_extended_cases",
+      "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
       "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
     },
     "morphology": {
-      "status": "filled_with_explicit_extended_cases",
-      "stored_candidate_forms": false,
-      "draft_status": null
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
     },
     "metadata_status": {
-      "speech": "filled_with_explicit_extended_cases",
-      "lexical": "project_taxonomy",
-      "forms": "editorial_draft_with_explicit_gaps",
-      "prepositions": "pending",
-      "riddles": "pending",
-      "descriptions": "pending",
-      "antonym_attributes": "pending"
+      "speech": "automatic_candidate_needs_review",
+      "forms": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 1,
+      "by_type": {
+        "made_from": 1
+      },
+      "verified": 1,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 2
+  },
+  {
+    "id": "ru-noun-extra-20261109-009",
+    "lemma": "булочка",
+    "weight": 70,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Еда и напитки/Выпечка"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "forms": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-noun-extra-20261109-011",
+    "lemma": "печенье",
+    "weight": 70,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Еда и напитки/Выпечка"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "forms": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 1,
+      "by_type": {
+        "made_from": 1
+      },
+      "verified": 1,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-noun-extra-20261109-015",
+    "lemma": "шоколад",
+    "weight": 70,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Еда и напитки/Сладости"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "forms": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 2,
+      "by_type": {
+        "made_from": 1,
+        "typically_has_property": 1
+      },
+      "verified": 2,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 1
+  },
+  {
+    "id": "ru-noun-extra-20261109-017",
+    "lemma": "варенье",
+    "weight": 70,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Еда и напитки/Сладости"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "forms": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 4,
+      "by_type": {
+        "made_from": 1,
+        "same_root": 2,
+        "typically_has_property": 1
+      },
+      "verified": 4,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-noun-extra-20261109-020",
+    "lemma": "санки",
+    "weight": 70,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Игры, творчество и увлечения/Спортивный инвентарь"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "forms": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 1,
+      "by_type": {
+        "used_for": 1
+      },
+      "verified": 1,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-noun-extra-20261109-021",
+    "lemma": "лыжи",
+    "weight": 70,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Игры, творчество и увлечения/Спортивный инвентарь"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "forms": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 1,
+      "by_type": {
+        "used_for": 1
+      },
+      "verified": 1,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 1
+  },
+  {
+    "id": "ru-noun-extra-20261109-022",
+    "lemma": "коньки",
+    "weight": 70,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Игры, творчество и увлечения/Спортивный инвентарь"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "forms": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 1,
+      "by_type": {
+        "used_for": 1
+      },
+      "verified": 1,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-noun-extra-20261109-031",
+    "lemma": "туман",
+    "weight": 70,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Природа и окружающий мир/Погодные явления"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "forms": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-noun-extra-20261109-032",
+    "lemma": "лужа",
+    "weight": 70,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Природа и окружающий мир/Погодные явления"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "forms": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft"
     },
     "syllable_type": null,
     "relation_counts": {
@@ -1785,8 +1561,86 @@
       "suggested": 0
     },
     "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-noun-extra-20261109-033",
+    "lemma": "метель",
+    "weight": 70,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Природа и окружающий мир/Погодные явления"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "forms": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
     "external_review_proposals": 1,
-    "ambiguous_external_proposals": 1,
-    "illustrations": 1
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-noun-extra-20261109-034",
+    "lemma": "туча",
+    "weight": 70,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Природа и окружающий мир/Погодные явления"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "forms": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 1,
+      "by_type": {
+        "typically_contains": 1
+      },
+      "verified": 1,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 2,
+    "ambiguous_external_proposals": 2,
+    "illustrations": 0
   }
 ]

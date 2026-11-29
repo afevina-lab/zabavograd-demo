@@ -1257,7 +1257,9 @@
     "weight": 50,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Человек/Одежда, обувь и аксессуары/Аксессуары"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,
@@ -1473,7 +1475,9 @@
     "weight": 50,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Игры, творчество и увлечения/Сказочные персонажи и предметы"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,
@@ -1604,7 +1608,8 @@
     "kind": "word",
     "pos": null,
     "categories": [
-      "Человек/Люди"
+      "Человек/Люди",
+      "Игры, творчество и увлечения/Сказочные персонажи и предметы"
     ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",

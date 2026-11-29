@@ -263,7 +263,9 @@
     "weight": 100,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Общество и окружающая среда/Город и село/Улицы и общественные пространства"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,
@@ -351,7 +353,9 @@
     "weight": 100,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Общество и окружающая среда/Транспорт и специальная техника/Дорожные понятия"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,
@@ -441,7 +445,9 @@
     "weight": 100,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Дом и быт/Жилище/Части дома"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,
@@ -714,7 +720,9 @@
     "weight": 100,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Игры, творчество и увлечения/Сказочные персонажи и предметы"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,
@@ -983,7 +991,9 @@
     "weight": 100,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Общество и окружающая среда/Праздники и события/Праздничные атрибуты"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,
@@ -1069,7 +1079,9 @@
     "weight": 100,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Природа и окружающий мир/Погодные явления"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,
@@ -1112,7 +1124,8 @@
     "kind": "word",
     "pos": null,
     "categories": [
-      "Природа и окружающий мир/Космос"
+      "Природа и окружающий мир/Космос",
+      "Природа и окружающий мир/Космос/Космические объекты"
     ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
@@ -1239,7 +1252,9 @@
     "weight": 100,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Игры, творчество и увлечения/Игрушки"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,
@@ -1280,7 +1295,8 @@
     "kind": "word",
     "pos": null,
     "categories": [
-      "Человек/Части тела"
+      "Человек/Части тела",
+      "Человек/Части тела/Тело и конечности"
     ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
@@ -1369,7 +1385,9 @@
     "weight": 100,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Общество и окружающая среда/Транспорт и специальная техника/Дорожные понятия"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,
@@ -1639,7 +1657,9 @@
     "weight": 100,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Растительный мир и грибы/Травянистые растения"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,

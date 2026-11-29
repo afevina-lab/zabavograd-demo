@@ -3,9 +3,9 @@
   "source": {
     "master": {
       "path": "generated V2 from modules",
-      "sha256": "3e4d603f3b2dbd1dea94c08cd0681b231b269edd7dd371429f7b2ea88bcd6290",
-      "git_blob": "50aa48d60feb2a68be6c6ae91d9ef20fb4fe53cf",
-      "bytes": 25232869,
+      "sha256": "11890aa75d34ac00b6091fee492ce75518f045abc603d886f65c52518d592ee1",
+      "git_blob": "920e2232853a0067a015287ba0849b188d494cdf",
+      "bytes": 25418990,
       "mode": "modules"
     },
     "syllables": {
@@ -27,8 +27,8 @@
       "bytes": 5054
     }
   },
-  "entries": 2022,
-  "categories": 234,
+  "entries": 2105,
+  "categories": 290,
   "relations": 3194,
   "page_size": 40,
   "pages": [
@@ -93,48 +93,62 @@
       "weight": 70,
       "count": 40,
       "first_id": "lex-v2-d187d0b5d0bbd0bed0b2d0b5d0ba",
-      "last_id": "ru-home-20261105-6a956b2a"
+      "last_id": "modular-noun-62c5896dd1317b211206a3ec"
     },
     {
       "file": "weight-70/page-004.json",
       "weight": 70,
       "count": 40,
-      "first_id": "ru-home-20261105-6e538a00",
-      "last_id": "ru-new-20261102-0006"
+      "first_id": "modular-noun-6466b4caa2fc7c3ded67d278",
+      "last_id": "modular-noun-f45af69fe471b36198b4c93b"
     },
     {
       "file": "weight-70/page-005.json",
       "weight": 70,
       "count": 40,
-      "first_id": "ru-new-20261102-0007",
-      "last_id": "ru-noun-20261109-0034"
+      "first_id": "modular-noun-f575b2da80a798b9cc83e367",
+      "last_id": "ru-home-20261105-5cb9b062"
     },
     {
       "file": "weight-70/page-006.json",
       "weight": 70,
       "count": 40,
-      "first_id": "ru-noun-20261109-0038",
-      "last_id": "ru-noun-extra-20261109-038"
+      "first_id": "ru-home-20261105-614f581c",
+      "last_id": "ru-new-20261102-0003"
     },
     {
       "file": "weight-70/page-007.json",
       "weight": 70,
       "count": 40,
-      "first_id": "ru-noun-extra-20261109-043",
-      "last_id": "ru-plant-20261104-d181d182d0b5d0b1d0b5d0bbd18c"
+      "first_id": "ru-new-20261102-0004",
+      "last_id": "ru-noun-20261109-0022"
     },
     {
       "file": "weight-70/page-008.json",
       "weight": 70,
       "count": 40,
-      "first_id": "ru-plant-20261104-d182d18bd0bad0b2d0b0",
-      "last_id": "ru-r-add-d0bad0b0d180d182d0b8d0bdd0b0"
+      "first_id": "ru-noun-20261109-0028",
+      "last_id": "ru-noun-extra-20261109-034"
     },
     {
       "file": "weight-70/page-009.json",
       "weight": 70,
-      "count": 15,
-      "first_id": "ru-r-add-d0bcd0b8d0bad181d0b5d180",
+      "count": 40,
+      "first_id": "ru-noun-extra-20261109-035",
+      "last_id": "ru-plant-20261104-d181d0bcd0bed180d0bed0b4d0b8d0bdd0b0"
+    },
+    {
+      "file": "weight-70/page-010.json",
+      "weight": 70,
+      "count": 40,
+      "first_id": "ru-plant-20261104-d181d0bed181d0bdd0b0",
+      "last_id": "ru-r-add-d0b3d180d0b0d187"
+    },
+    {
+      "file": "weight-70/page-011.json",
+      "weight": 70,
+      "count": 18,
+      "first_id": "ru-r-add-d0b4d180d183d0b7d18cd18f",
       "last_id": "ru-r-extra-025"
     },
     {
@@ -424,14 +438,14 @@
     "20": 253,
     "30": 247,
     "50": 369,
-    "70": 335,
+    "70": 418,
     "100": 206
   },
   "phonetic_status": {
     "automatic_candidate_needs_review": 1337,
     "filled_with_explicit_extended_cases": 259,
     "pending": 240,
-    "pending_automatic_analysis": 186
+    "pending_automatic_analysis": 269
   },
   "morphology_status": {
     "automatic_candidate_needs_review": 1426,
@@ -439,60 +453,60 @@
     "filled_with_explicit_extended_cases": 259,
     "machine_checked_forms_subset": 22,
     "pending": 61,
-    "pending_automatic_analysis": 73
+    "pending_automatic_analysis": 156
   },
   "fields": {
     "id": {
-      "entries": 2022,
-      "value_bytes": 59493
+      "entries": 2105,
+      "value_bytes": 62730
     },
     "lemma": {
-      "entries": 2022,
-      "value_bytes": 31349
+      "entries": 2105,
+      "value_bytes": 32714
     },
     "language": {
-      "entries": 2022,
-      "value_bytes": 8088
+      "entries": 2105,
+      "value_bytes": 8420
     },
     "meaning": {
-      "entries": 2022,
-      "value_bytes": 14601
+      "entries": 2105,
+      "value_bytes": 21389
     },
     "kind": {
-      "entries": 2022,
-      "value_bytes": 12208
+      "entries": 2105,
+      "value_bytes": 12706
     },
     "selection": {
-      "entries": 2022,
-      "value_bytes": 170929
+      "entries": 2105,
+      "value_bytes": 176905
     },
     "categories": {
-      "entries": 2022,
-      "value_bytes": 219043
+      "entries": 2105,
+      "value_bytes": 260776
     },
     "phonetic_tags": {
-      "entries": 2022,
-      "value_bytes": 1039972
+      "entries": 2105,
+      "value_bytes": 1044039
     },
     "morphology": {
-      "entries": 2022,
-      "value_bytes": 2755335
+      "entries": 2105,
+      "value_bytes": 2759402
     },
     "illustrations": {
-      "entries": 2022,
-      "value_bytes": 401685
+      "entries": 2105,
+      "value_bytes": 409487
     },
     "metadata_completion": {
       "entries": 1976,
       "value_bytes": 243287
     },
     "legacy_source": {
-      "entries": 1961,
-      "value_bytes": 1865610
+      "entries": 2044,
+      "value_bytes": 1865942
     },
     "editorial": {
-      "entries": 2022,
-      "value_bytes": 311569
+      "entries": 2105,
+      "value_bytes": 347010
     },
     "external_linguistic_proposals": {
       "entries": 450,
@@ -503,16 +517,16 @@
       "value_bytes": 5771
     },
     "part_of_speech": {
-      "entries": 768,
-      "value_bytes": 5490
+      "entries": 851,
+      "value_bytes": 5988
     },
     "machine_analysis": {
       "entries": 1434,
       "value_bytes": 2773409
     },
     "lexical_eligible_by_default": {
-      "entries": 761,
-      "value_bytes": 3615
+      "entries": 844,
+      "value_bytes": 3947
     },
     "usage_modes": {
       "entries": 10,
@@ -535,14 +549,14 @@
   "draft_source_verified": false,
   "queues": {
     "phonetic-gaps": {
-      "count": 401,
+      "count": 484,
       "by_weight": {
         "0": 293,
         "10": 6,
         "20": 30,
         "30": 31,
         "50": 12,
-        "70": 15,
+        "70": 98,
         "100": 14
       },
       "pages": [
@@ -588,7 +602,15 @@
         },
         {
           "file": "queues/phonetic-gaps/page-011.json",
-          "count": 1
+          "count": 40
+        },
+        {
+          "file": "queues/phonetic-gaps/page-012.json",
+          "count": 40
+        },
+        {
+          "file": "queues/phonetic-gaps/page-013.json",
+          "count": 4
         }
       ]
     },
@@ -743,13 +765,13 @@
       ]
     },
     "morphology-gaps": {
-      "count": 41,
+      "count": 124,
       "by_weight": {
         "0": 2,
         "20": 4,
         "30": 10,
         "50": 10,
-        "70": 10,
+        "70": 93,
         "100": 5
       },
       "pages": [
@@ -759,7 +781,15 @@
         },
         {
           "file": "queues/morphology-gaps/page-002.json",
-          "count": 1
+          "count": 40
+        },
+        {
+          "file": "queues/morphology-gaps/page-003.json",
+          "count": 40
+        },
+        {
+          "file": "queues/morphology-gaps/page-004.json",
+          "count": 4
         }
       ]
     },
@@ -922,43 +952,19 @@
       ]
     },
     "category-review": {
-      "count": 129,
-      "by_weight": {
-        "0": 42,
-        "20": 10,
-        "30": 25,
-        "50": 39,
-        "70": 4,
-        "100": 9
-      },
-      "pages": [
-        {
-          "file": "queues/category-review/page-001.json",
-          "count": 40
-        },
-        {
-          "file": "queues/category-review/page-002.json",
-          "count": 40
-        },
-        {
-          "file": "queues/category-review/page-003.json",
-          "count": 40
-        },
-        {
-          "file": "queues/category-review/page-004.json",
-          "count": 9
-        }
-      ]
+      "count": 0,
+      "by_weight": {},
+      "pages": []
     },
     "illustration-review": {
-      "count": 1445,
+      "count": 1528,
       "by_weight": {
         "0": 519,
         "10": 13,
         "20": 236,
         "30": 198,
         "50": 225,
-        "70": 168,
+        "70": 251,
         "100": 86
       },
       "pages": [
@@ -1108,7 +1114,15 @@
         },
         {
           "file": "queues/illustration-review/page-037.json",
-          "count": 5
+          "count": 40
+        },
+        {
+          "file": "queues/illustration-review/page-038.json",
+          "count": 40
+        },
+        {
+          "file": "queues/illustration-review/page-039.json",
+          "count": 8
         }
       ]
     },

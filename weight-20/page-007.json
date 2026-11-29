@@ -91,7 +91,9 @@
     "weight": 20,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Общество и окружающая среда/Транспорт и специальная техника/Транспортные сооружения"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,
@@ -176,7 +178,8 @@
     "kind": "word",
     "pos": null,
     "categories": [
-      "Человек/Люди"
+      "Человек/Люди",
+      "Игры, творчество и увлечения/Сказочные персонажи и предметы"
     ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
@@ -265,7 +268,9 @@
     "weight": 20,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Игры, творчество и увлечения/Музыкальные инструменты/Вспомогательные/Части инструментов"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,
@@ -307,7 +312,9 @@
     "weight": 20,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Расширенный словарь/Специальные предметы и занятия"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,
@@ -391,7 +398,9 @@
     "weight": 20,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Игры, творчество и увлечения/Музыка и выступления"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,
@@ -431,7 +440,9 @@
     "weight": 20,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Игры, творчество и увлечения/Музыка и выступления"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,

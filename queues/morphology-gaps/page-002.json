@@ -1,7 +1,202 @@
 [
   {
-    "id": "ru-attr-20261129-cunning",
-    "lemma": "хитрый",
-    "weight": 0
+    "id": "modular-noun-5855ad0b18913f89d3cbf54c",
+    "lemma": "покупка",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-58fb7a5d96253d82f5444fd9",
+    "lemma": "конфетти",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-5b67906812f9ce35661e1b0d",
+    "lemma": "соль",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-604102caafe6b54355e70b46",
+    "lemma": "клетка",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-60ed6213cb54e920f17aaf7b",
+    "lemma": "ручка чашки",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-62c5896dd1317b211206a3ec",
+    "lemma": "поводок",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-6466b4caa2fc7c3ded67d278",
+    "lemma": "весы",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-683ac6a96f662a5b2135ddb9",
+    "lemma": "гнездо",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-6bcc1c41c609dde8ed0067f7",
+    "lemma": "кузов",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-77479dac39d86666cbcc4bb9",
+    "lemma": "урожай",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-79a2b0fa18b77d1eac2311e4",
+    "lemma": "ученик",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-7c822f029bc5f33aa9626db9",
+    "lemma": "купюра",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-7cf94eaacaee97f59973dc0b",
+    "lemma": "фундук",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-821313ba6ce4f4addf4460a0",
+    "lemma": "носик чайника",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-87903bf976af58e5d5e455d6",
+    "lemma": "горлышко",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-8a18dc72abd8141b06230674",
+    "lemma": "ёлочная игрушка",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-8e2b04dc36463383c8d11c2f",
+    "lemma": "осень",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-8f871b39f044ba793fe4c12b",
+    "lemma": "кормушка",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-8ff85ede1dcfddd9d933193d",
+    "lemma": "лежанка",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-95f88c10693dae3dd83bdb4f",
+    "lemma": "ошейник",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-9f93793ced4e91e368f5703e",
+    "lemma": "деньги",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-a0978dbda5cf699e1dcdf8e1",
+    "lemma": "растительное масло",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-a15c8163feaedc9930b67f19",
+    "lemma": "логово",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-a30603c4fa2b00297c395db9",
+    "lemma": "капот",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-a5e49b2e7c25389445cc1b93",
+    "lemma": "таблетка",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-a8f306e066031554470585fc",
+    "lemma": "сироп",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-a905fe14867ee0e390d67776",
+    "lemma": "хлопушка",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-aa2c4f3d944d0fe7b97d65b3",
+    "lemma": "праздничный колпак",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-ab646207248436f800da9248",
+    "lemma": "сливочное масло",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-b91626a52dbb2f02267b2b02",
+    "lemma": "сметана",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-ba272c37779f3e32e46ea1b2",
+    "lemma": "цена",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-be1529175d30a3c3126c28e2",
+    "lemma": "мясо",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-c7fe574e557212f7bbba7ae6",
+    "lemma": "багажник",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-cc7025dedb001fa7aa5f22db",
+    "lemma": "капюшон",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-d816cdfc48b8eafaf7f5b4e7",
+    "lemma": "рассада",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-e3f93117a4a1ec6c7822e508",
+    "lemma": "тележка",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-e4b16ee4be9e8cdeab4548ad",
+    "lemma": "сад",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-e9693d582998baffb250aed3",
+    "lemma": "снегурочка",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-ec2f763fe6e323c8bd51c9c5",
+    "lemma": "монета",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-eefeded1774d6c56124c96d3",
+    "lemma": "касса",
+    "weight": 70
   }
 ]

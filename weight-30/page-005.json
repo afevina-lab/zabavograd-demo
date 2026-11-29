@@ -241,7 +241,8 @@
     "kind": "word",
     "pos": null,
     "categories": [
-      "Растительный мир и грибы/Цветы"
+      "Растительный мир и грибы/Цветы",
+      "Расширенный словарь/Растения"
     ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
@@ -1356,7 +1357,9 @@
     "weight": 30,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Человек/Одежда, обувь и аксессуары/Части одежды"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,
@@ -1444,7 +1447,9 @@
     "weight": 30,
     "kind": "word",
     "pos": null,
-    "categories": [],
+    "categories": [
+      "Человек/Одежда, обувь и аксессуары/Части одежды"
+    ],
     "phonetic": {
       "status": "filled_with_explicit_extended_cases",
       "stored_tokens": true,
