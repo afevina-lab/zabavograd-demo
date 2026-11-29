@@ -54,6 +54,7 @@ await runBrowserProbe({theme,outputDirectory:'ui-smoke/critical/'+theme},async a
     await evaluate("document.querySelector('.conveyor-answer .answer-"+(yes?'yes':'no')+"').click()");
     await until("!!document.querySelector('.conveyor-card[data-feedback=correct]')");
    }else if(game==='transformations'){
+    assert(await evaluate("!!document.querySelector('.v-transformation-chamber')"),'Transformation backdrop is missing');
     await evaluate("document.querySelector('.transformation-actions button[aria-label^=Показать]').click()");
     await until("document.body.textContent.includes('Следующее задание через 5 секунд')");
     if(theme===plan.themes[0]&&width===plan.sizes[0][0]){
@@ -66,6 +67,9 @@ await runBrowserProbe({theme,outputDirectory:'ui-smoke/critical/'+theme},async a
     assert(await evaluate("document.querySelector('.v-toolbar-counters').textContent.includes('2 /')"),'Automatic transition did not reach step 2');
     if(plan.exercises)assert.equal(await evaluate("document.querySelectorAll('.exercise-quantity>div').length"),2,'Double transition');
    }
+   await sleep(120);
+   assert(await evaluate("[...document.querySelectorAll('.v-game-copy')].filter(e=>e.getBoundingClientRect().width>0).every(e=>{const t=e.firstElementChild;return t&&t.scrollWidth<=e.clientWidth+2&&t.scrollHeight<=e.clientHeight+2})"),'Game text does not fit '+game);
+   if(game==='memory')assert(await evaluate("getComputedStyle(document.querySelector('.v-scene-camera')).backgroundImage!=='none'&&getComputedStyle(document.querySelector('.zg-memory-stage')).backgroundImage==='none'"),'Background must belong to the optical camera');
    if(width===plan.sizes[0][0])await screenshot(game);
    report.push({game,theme,width,height,started:true,pauseResume:true,action:true});
   }

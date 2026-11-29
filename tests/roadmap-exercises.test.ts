@@ -67,6 +67,8 @@ test('camera fits border pairs and uses measured geometry rather than a fixed ma
   const c=pairCamera(field,boxes);for(const b of boxes){assert(c.x+c.scale*b.x>=0);assert(c.y+c.scale*b.y>=0);assert(c.x+c.scale*(b.x+b.width)<=field.width);assert(c.y+c.scale*(b.y+b.height)<=field.height);}
  }
  assert(pairCamera(field,[{x:450,y:250,width:30,height:30},{x:490,y:250,width:30,height:30}]).scale>1.28);
+ const boxes=[{x:100,y:120,width:80,height:80},{x:190,y:140,width:80,height:80}],c=pairCamera(field,boxes);
+ const centre={x:185,y:170};assert(Math.abs(c.x+c.scale*centre.x-centre.x)<1e-8);assert(Math.abs(c.y+c.scale*centre.y-centre.y)<1e-8);
 });
 test('reward thresholds use exact fractions and never round across a boundary',()=>{
  assert.equal(starsForScore(1,7),0);assert.equal(starsForScore(1,24),0);assert.equal(starsForScore(0,7),0);assert.equal(starsForScore(795,1000),2);assert.equal(starsForScore(80,100),3);assert.equal(starsForScore(60,100),2);assert.equal(starsForScore(30,100),1);

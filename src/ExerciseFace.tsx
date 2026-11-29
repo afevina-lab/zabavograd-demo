@@ -1,12 +1,14 @@
+import {FitCopy} from './visual/primitives/FitCopy.tsx';
 import {CardArtwork} from './CardArtwork.tsx';
 import {quantityLayout} from './quantity-layout.ts';
 import {displayText} from './exercise-generator.ts';
 import type {Display} from './exercise-types.ts';
 import type {Word} from './material-types.ts';
 export function TaskDisplay({display:d}:{display:Display}){
- if(d.kind==='text')return <span className="exercise-text">{d.text}</span>;
+ if(d.kind==='text')return <FitCopy game>{d.text}</FitCopy>;
  if(d.kind==='image')return <CardArtwork image={{id:d.src,src:d.src}} label={d.label}/>;
- if(d.kind==='comparison')return <div className="exercise-comparison"><div><TaskDisplay display={d.srcs?.length?{kind:'quantity',count:d.left,srcs:d.srcs,seed:d.seed}:{kind:'text',text:String(d.left)}}/></div><span>{d.operator||'?'}</span><div><TaskDisplay display={d.srcs?.length?{kind:'quantity',count:d.right,srcs:d.srcs,seed:d.seed}:{kind:'text',text:String(d.right)}}/></div></div>;
+ if(d.kind==='comparison'&&!d.srcs?.length)return <FitCopy game nowrap>{`${d.left} ${d.operator||'?'} ${d.right}`}</FitCopy>;
+ if(d.kind==='comparison')return <div className="exercise-comparison"><div><TaskDisplay display={d.srcs?.length?{kind:'quantity',count:d.left,srcs:d.srcs,seed:d.seed}:{kind:'text',text:String(d.left)}}/></div><div className="exercise-operator"><FitCopy game nowrap>{d.operator||'?'}</FitCopy></div><div><TaskDisplay display={d.srcs?.length?{kind:'quantity',count:d.right,srcs:d.srcs,seed:d.seed}:{kind:'text',text:String(d.right)}}/></div></div>;
  if(d.kind==='quantity')return <div className="exercise-quantity" role="img" aria-label={d.count+' предметов'}>{quantityLayout(d.count,d.seed).map((box,i)=><div key={i} style={{left:box.x*100+'%',top:box.y*100+'%',width:box.width*100+'%',height:box.height*100+'%'}}><CardArtwork image={{id:d.srcs[i%d.srcs.length],src:d.srcs[i%d.srcs.length]}} label=""/></div>)}</div>;
  if(d.kind==='composition')return <svg className="exercise-schema" viewBox="0 0 200 160" role="img" aria-label={displayText(d)}><path d="M88 55L48 104M112 55L152 104" stroke="currentColor" strokeWidth="3" fill="none"/>{[d.whole,...d.parts].map((n,i)=><g key={i}><circle cx={i===0?100:i===1?40:160} cy={i===0?30:130} r="26" fill="var(--ui-paper)" stroke="currentColor" strokeWidth="2"/><text x={i===0?100:i===1?40:160} y={i===0?39:139} textAnchor="middle" fontSize="30" fill={n===null?'#bf2538':'currentColor'}>{n??'?'}</text></g>)}</svg>;
  if(d.kind==='shape'){
