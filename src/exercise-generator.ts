@@ -8,6 +8,7 @@ export function displayText(d:Display):string{
 }
 function visualKey(d:Display){if(d.kind==='quantity')return JSON.stringify([d.kind,d.count,d.srcs]);if(d.kind==='image')return d.src;return displayText(d).toLocaleLowerCase('ru');}
 const base=(id:string):Word=>({id,label:'',topic:null,subcategory:null,position:'',type:null,opposition:[],weight:70,images:0});
+export const countingImage=(w:Word)=>w.variants?.find(v=>v.depictedCount===1);
 const wordDisplay=(w:Word,o:ExerciseOptions):Display=>o.presentation==='image'&&w.variants?.[0]?{kind:'image',src:w.variants[0].src,label:w.label}:text(w.label);
 function entry(task:string,id:string,prompt:Display,response:Display,source?:Word,expected?:boolean):Word{
  return {...(source||base(id)),id:'exercise:'+task+':'+id,label:displayText(prompt),answer:displayText(response),exercise:{task,prompt,response,group:displayText(response),sourceId:source?.id,expected},materialKind:undefined,weight:Math.max(1,source?.weight||70)};
@@ -26,7 +27,7 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions):Word[]{
  const result:Word[]=[],limit=Math.max(2,Math.min(20,o.limit??10)),seed=o.seed??0;
  const add=(w:Word,p:Display,r:Display,suffix='',expected?:boolean)=>result.push(entry(o.task,w.id+suffix,p,r,w,expected));
  if(['composition','neighbors','comparison','parity','number-quantity'].includes(o.task)){
-  const pictures=source.filter(w=>w.variants?.length);
+  const pictures=source.filter(w=>countingImage(w)).map(w=>({...w,variants:[countingImage(w)!]}));
   const quantity=(n:number):Display=>({kind:'quantity',count:n,srcs:Array.from({length:Math.max(1,n)},(_,i)=>pictures[o.heterogeneous?(i+seed)%pictures.length:seed%pictures.length]?.variants?.[0].src).filter((src):src is string=>Boolean(src)),seed});
   for(let n=o.task==='composition'?limit:1;n<=limit;n++){
    const w=base(String(n));
@@ -86,7 +87,7 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions):Word[]{
   if(o.task==='voiced-voiceless'&&sounds.length){const pairs:Record<string,string>={б:'п',в:'ф',г:'к',д:'т',ж:'ш',з:'с'},voiced=clean(target),voiceless=pairs[voiced]||'с',a=sounds.some(s=>clean(s)===voiced),b=sounds.some(s=>clean(s)===voiceless);if(a!==b)add(w,p,text(a?'Звонкий':'Глухой'));}
   if(o.task==='one-many'){
    const plural=w.verifiedForms?.plural||w.suggestedForms?.plural||w.inflections?.nomn_plur;
-   if(plural&&w.variants?.length)add(w,{kind:'image',src:w.variants[0].src,label:w.label},{kind:'quantity',count:7,srcs:[w.variants[0].src],seed});
+   const image=countingImage(w);if(plural&&image)add(w,{kind:'image',src:image.src,label:w.label},{kind:'quantity',count:7,srcs:[image.src],seed});
    if(result.at(-1)?.exercise?.sourceId===w.id){result.at(-1)!.answer=plural!;result.at(-1)!.exercise!.group=plural!;}
   }
   if(o.task==='diminutive'){
@@ -98,8 +99,8 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions):Word[]{
    if(plural&&o.genderDisplay==='possessive'&&o.includePlural)add(w,p,text('Мои'));
    else if(gender)add(w,p,text(o.genderDisplay==='possessive'?{м:'Мой',ж:'Моя',ср:'Моё'}[gender]:{м:'Мужской род',ж:'Женский род',ср:'Средний род'}[gender]));
   }
-  if(o.task==='speech-count'&&w.variants?.length&&w.countForms&&genderOf(w)&&(o.sourceId?w.id===o.sourceId:w.id===source.find(s=>s.countForms&&s.variants?.length&&genderOf(s))?.id)){
-   for(let n=1;n<=5;n++){const phrase=countedPhrase(w,n);if(phrase)add(w,{kind:'quantity',count:n,srcs:[w.variants[0].src],seed},text(phrase),':'+n);}
+  if(o.task==='speech-count'&&countingImage(w)&&w.countForms&&genderOf(w)&&(o.sourceId?w.id===o.sourceId:w.id===source.find(s=>s.countForms&&countingImage(s)&&genderOf(s))?.id)){
+   for(let n=1;n<=5;n++){const phrase=countedPhrase(w,n);if(phrase)add(w,{kind:'quantity',count:n,srcs:[countingImage(w)!.src],seed},text(phrase),':'+n);}
   }
   if(o.task==='figure-name'&&figures[w.label])for(let i=0;i<(o.game==='sorting'?3:1);i++)add(w,{kind:'shape',shape:figures[w.label],color:['#d88a38','#498ba8','#9766ab'][i],scale:.75+i*.1},text(w.label),':'+i);
   if(o.task==='object-shape')for(const v of w.variants||[])for(const fact of v.depictedFacts||[]){if(fact.kind==='attribute'&&fact.polarity==='present'&&fact.facet==='shape'){

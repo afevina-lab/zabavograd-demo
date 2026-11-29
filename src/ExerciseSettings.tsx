@@ -2,7 +2,7 @@ import {useEffect,useMemo} from 'react';
 import {GameSelect} from './GameSelect.tsx';
 import {Choice} from './visual/primitives/Choice.tsx';
 import {CategoryPicker} from './CategoryPicker.tsx';
-import {availableExerciseTasks,generateExerciseWords} from './exercise-generator.ts';
+import {availableExerciseTasks,generateExerciseWords,countingImage} from './exercise-generator.ts';
 import {taskById,compatibleTask} from './task-registry.ts';
 import type {Learning} from './learning.ts';
 import type {Word} from './material-types.ts';
@@ -28,7 +28,7 @@ export function ExerciseSettings({words,l,setL,game,groupIndex=0}:{words:Word[];
  {['number-quantity','comparison'].includes(o.task)&&<Choice label={o.task==='comparison'?'Показывать предметы':'Разные предметы в группе'} checked={o.task==='comparison'?!!o.quantityPictures:!!o.heterogeneous} onChange={checked=>update(o.task==='comparison'?{quantityPictures:checked}:{heterogeneous:checked})}/>}
  {o.task==='translation'&&<><GameSelect label="Язык" value={o.language||'en'} onChange={language=>update({language:language as ExerciseOptions['language']})}><option value="en">Английский</option><option value="fr">Французский</option><option value="de">Немецкий</option><option value="es">Испанский</option></GameSelect><Choice label="С артиклем" checked={!!o.article} onChange={article=>update({article})}/></>}
  {(['number-quantity','translation','part-whole','dwelling','source-product','synonyms','antonyms'].includes(o.task))&&<Choice label="Обратное направление" checked={!!o.reverse} onChange={reverse=>update({reverse})}/>}
- {o.task==='speech-count'&&<><GameSelect label="Предмет" value={o.sourceId||''} onChange={sourceId=>update({sourceId})}><option value="">Первый подходящий</option>{words.filter(w=>w.countForms&&w.variants?.length).map(w=><option key={w.id} value={w.id}>{w.label}</option>)}</GameSelect><Choice label="С подписями" checked={!!o.captions} onChange={captions=>update({captions})}/></>}
+ {o.task==='speech-count'&&<><GameSelect label="Предмет" value={o.sourceId||''} onChange={sourceId=>update({sourceId})}><option value="">Первый подходящий</option>{words.filter(w=>w.countForms&&countingImage(w)).map(w=><option key={w.id} value={w.id}>{w.label}</option>)}</GameSelect><Choice label="С подписями" checked={!!o.captions} onChange={captions=>update({captions})}/></>}
  {game==='sorting'&&<GameSelect label="Группа ответов" value={o.target||answers[0]||''} onChange={target=>update({target})}>{answers.map(answer=><option key={answer} value={answer}>{answer}</option>)}</GameSelect>}
  {game==='conveyor'&&o.task==='comparison'&&<p>Оцениваем показанное сравнение: верно или неверно.</p>}
  {task?.module!=='Математика'&&<GameSelect label="Материал задания" value={o.presentation||'word'} onChange={presentation=>update({presentation:presentation as ExerciseOptions['presentation'],target:undefined})}><option value="word">Слово</option><option value="image">Картинка</option></GameSelect>}

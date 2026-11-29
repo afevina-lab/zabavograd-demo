@@ -46,9 +46,9 @@ test('part-whole pair sets avoid cross-correct matches and sorting preserves all
  const a=generateExerciseWords([shared],{task:'part-whole',game:'sorting',target:'чашка'}),b=generateExerciseWords([shared],{task:'part-whole',game:'sorting',target:'кастрюля'});assert.equal(a.length,1);assert.equal(b.length,1);assert.equal(a[0].id,b[0].id);
 });
 test('speech counting uses exact forms, gender and one object, with counts one through five',()=>{
- const rose={...word('роза'),gender:'ж',countForms:{one:'роза',two:'розы',five:'роз'},variants:[{id:'r',src:'/r.webp'}]};
+ const rose={...word('роза'),gender:'ж',countForms:{one:'роза',two:'розы',five:'роз'},variants:[{id:'r',src:'/r.webp',depictedCount:1}]};
  assert.equal(countedPhrase(rose,1),'одна роза');assert.equal(countedPhrase(rose,2),'две розы');assert.equal(countedPhrase(rose,5),'пять роз');
- const rows=generateExerciseWords([rose],{task:'speech-count',game:'transformations'});assert.equal(rows.length,5);assert(rows.every(w=>w.exercise?.sourceId==='роза'));
+ const rows=generateExerciseWords([rose],{task:'speech-count',game:'transformations'});assert.equal(rows.length,5);assert.equal(generateExerciseWords([{...rose,variants:[{id:'group',src:'/group.webp'}]}],{task:'speech-count',game:'transformations'}).length,0);assert(rows.every(w=>w.exercise?.sourceId==='роза'));
  const unknown={...rose,countForms:undefined};assert.equal(generateExerciseWords([unknown],{task:'speech-count',game:'transformations'}).length,0);
 });
 test('quantity groups occupy the square and never overlap or crop objects',()=>{

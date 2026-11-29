@@ -17,7 +17,7 @@ const semantic=require('./semantic-review.cjs').validateExport(db);
 const relationIndex=new Map(),entryIndex=new Map(db.entries.map(e=>[e.id,e]));
 for(const r of semantic.relations){const rows=relationIndex.get(r.subject_id)||[];const target=entryIndex.get(r.object_id);rows.push({type:r.type,targetId:r.object_id,label:target.lemma,forms:require('./library-generation-data.cjs').generationData(target).forms});relationIndex.set(r.subject_id,rows);}
 for(const family of semantic.families)for(const adult of [family.male_id,family.female_id])if(adult&&family.offspring_id){const rows=relationIndex.get(adult)||[],target=entryIndex.get(family.offspring_id);rows.push({type:'offspring',targetId:target.id,label:target.lemma});relationIndex.set(adult,rows);}
-function exportVariant(v){const depictedFacts=scopedIndex.variant(v);return {id:v.id,src:v.src,bounds:v.bounds,...(depictedFacts?{depictedFacts}:{})};}
+function exportVariant(v){const depictedFacts=scopedIndex.variant(v);return {id:v.id,src:v.src,bounds:v.bounds,depictedCount:require('./library-quantity-observations.cjs').depictedCount(v),...(depictedFacts?{depictedFacts}:{})};}
 const genericParents=new Map();
 for(const r of db.relations||[]){
  if(r.type!=='is_a'||r.approval?.status==='verified_research_only')continue;
