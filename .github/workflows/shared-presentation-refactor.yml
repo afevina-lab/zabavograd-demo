@@ -1,0 +1,30 @@
+name: Apply shared presentation refactor
+on:
+  push:
+    branches: ['refactor/shared-presentation-request']
+    paths: ['.unification/**', '.github/workflows/shared-presentation-refactor.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-package-lock --ignore-scripts
+      - name: Extract shared modules and write candidate
+        run: |
+          node .unification/apply.mjs
+          git rm -r .unification .github/workflows/shared-presentation-refactor.yml
+          git add src scripts tests docs outputs/DECISIONS.md
+          tree=$(git write-tree)
+          candidate=$(git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit-tree "$tree" -p bd94e91fa4998615bffdc9ecfc244c86e1ad72ce -m "Unify game presentation, safe card geometry and lazy settings")
+          git push origin "$candidate":refs/heads/refactor/shared-presentation-result
+          echo "Candidate: $candidate" >> "$GITHUB_STEP_SUMMARY"
+      - name: Check candidate types without rebuilding
+        run: |
+          node scripts/sync-runtime.cjs
+          node node_modules/typescript/bin/tsc --noEmit
