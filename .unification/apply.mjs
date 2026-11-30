@@ -54,7 +54,7 @@ const union=games.map(([_f,_fn,n,id])=>"{game:'"+id+"';context:ReturnType<typeof
 const cases=games.map(([_f,_fn,n,id])=>"case '"+id+"':return <"+n+" context={props.context}/>;").join('\n');
 fs.writeFileSync('src/settings/GameSettings.tsx',"import {lazy,Suspense} from 'react';\n"+registryImports+"\ntype Props="+union+";\nfunction SelectedSettings(props:Props){switch(props.game){"+cases+"}}\n/** Load only the requested settings; session state stays in the controller. */\nexport function GameSettings(props:Props){return <Suspense fallback={<div role=\"status\" className=\"v-settings-loading\">Загружаем настройки…</div>}><SelectedSettings {...props}/></Suspense>}\n");
 const arch='scripts/check-architecture.cjs';let s=fs.readFileSync(arch,'utf8');
-s=s.replace('code.includes("from \\'./design-system/SettingsWindow.tsx\\'")','code.includes("from \\'./settings/GameSettings.tsx\\'")').replace("code.includes('<SettingsWindow')","code.includes('<GameSettings')");
+s=s.replace("./design-system/SettingsWindow.tsx","./settings/GameSettings.tsx").replace("code.includes('<SettingsWindow')","code.includes('<GameSettings')");
 fs.writeFileSync(arch,s);
 const ds='scripts/check-design-system.cjs';s=fs.readFileSync(ds,'utf8').replace("assert(source.includes('useTheme()')","assert((source+read('src/game-controllers/'+(file.endsWith('main.tsx')?'Memory':file.split('/').pop().replace('.tsx',''))+'Controller.tsx')).includes('useTheme()')");
 fs.writeFileSync(ds,s);

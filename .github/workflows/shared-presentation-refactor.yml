@@ -17,6 +17,7 @@ jobs:
       - run: npm install --no-package-lock --ignore-scripts
       - name: Extract shared modules and write candidate
         run: |
+          git fetch --depth=1 origin bd94e91fa4998615bffdc9ecfc244c86e1ad72ce
           node .unification/apply.mjs
           git rm -r .unification .github/workflows/shared-presentation-refactor.yml
           git add src scripts tests docs outputs/DECISIONS.md
