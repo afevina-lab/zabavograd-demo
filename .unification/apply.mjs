@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import ts from 'typescript';
+import ts from '/tmp/zabavograd-ast/node_modules/typescript/lib/typescript.js';
 const changes=JSON.parse(fs.readFileSync('.unification/changes.json','utf8'));
 for(const [file,content]of Object.entries(changes)){fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,content)}
 const games=[['main','App','Memory','memory'],['Sorting','Sorting','Sorting','sorting'],['Matching','Matching','Matching','matching'],['Conveyor','Conveyor','Conveyor','conveyor'],['Transformations','Transformations','Transformations','transformations']];

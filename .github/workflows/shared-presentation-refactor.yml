@@ -14,7 +14,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: npm install --no-package-lock --ignore-scripts
+      - run: |
+          npm install --no-package-lock --ignore-scripts
+          npm install --prefix /tmp/zabavograd-ast --no-package-lock --ignore-scripts typescript@5.9.3
       - name: Extract shared modules and write candidate
         run: |
           git fetch --depth=1 origin bd94e91fa4998615bffdc9ecfc244c86e1ad72ce
