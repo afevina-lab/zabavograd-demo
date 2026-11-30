@@ -32,6 +32,7 @@
 @import './compositions/task-search.css' layer(compositions);
 @import './compositions/settings.css' layer(compositions);
 @import './compositions/material-settings.css' layer(compositions);
+@import './compositions/spacing.css' layer(compositions);
 @import './compositions/sound-workshop.css' layer(compositions);
 @import './compositions/letter-syllable-settings.css' layer(compositions);
 @import './compositions/material-rule.css' layer(compositions);

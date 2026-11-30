@@ -1,3 +1,4 @@
+import {TYPE_POLICY} from '../foundation/typography.ts';
 import {useLayoutEffect,useRef,type ReactNode} from 'react';
 
 /** Fit the actual word list into two lines. Default to 18px, shrink only when needed. */
@@ -19,15 +20,15 @@ export function FitCopy({children,game=false,nowrap=false,classNames}:{children:
     if(availableWidth<=0||availableHeight<=0)return;
     inner.style.whiteSpace=nowrap||!inner.textContent?.trim().includes(' ')?'nowrap':'normal';
     let low=1,high=Math.max(availableWidth,availableHeight),best=1;
-    for(let i=0;i<14;i++){const size=(low+high)/2;inner.style.fontSize=size+'px';if(inner.scrollWidth<=availableWidth+.5&&inner.scrollHeight<=Math.min(availableHeight,size*1.1*3)+.5){best=size;low=size;}else high=size;}
+    for(let i=0;i<TYPE_POLICY.precision;i++){const size=(low+high)/2;inner.style.fontSize=size+'px';if(inner.scrollWidth<=availableWidth+.5&&inner.scrollHeight<=Math.min(availableHeight,size*TYPE_POLICY.gameLineHeight*TYPE_POLICY.gameLines)+.5){best=size;low=size;}else high=size;}
     inner.style.fontSize=Math.floor(best)+'px';return;
    }
-   for(let size=18;size>=12;size--){
+   for(let size=TYPE_POLICY.previewMax;size>=TYPE_POLICY.previewMin;size--){
     inner.style.fontSize=size+'px';
     if(inner.scrollHeight<=availableHeight+1&&inner.scrollWidth<=availableWidth+1)break;
    }
    inner.style.display='-webkit-box';
-   inner.style.webkitLineClamp='2';
+   inner.style.webkitLineClamp=String(TYPE_POLICY.previewLines);
    inner.style.overflow='hidden';
   };
   const schedule=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(measure)};

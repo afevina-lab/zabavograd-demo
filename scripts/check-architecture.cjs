@@ -47,8 +47,8 @@ const settingsShell=fs.readFileSync(path.join(source,'design-system/SettingsWind
 assert(/export function SettingsWindow\b/.test(settingsShell),'Missing canonical settings shell');
 for(const file of ['main.tsx','Matching.tsx','Sorting.tsx','Conveyor.tsx','Transformations.tsx']){
  const code=fs.readFileSync(path.join(source,file),'utf8');
- assert(code.includes("from './design-system/SettingsWindow.tsx'"),file+': use canonical SettingsWindow');
- assert(code.includes('<SettingsWindow'),file+': missing canonical settings shell');
+ assert(code.includes("from './settings/GameSettings.tsx'"),file+': use canonical SettingsWindow');
+ assert(code.includes('<GameSettings'),file+': missing canonical settings shell');
 }
 const visualPublish=fs.readFileSync(path.join(workflows,'visual-publish.yml'),'utf8');
 assert(/  publish:\n[\s\S]*?    if:.*github.ref == 'refs\/heads\/main'/.test(visualPublish),'Publishing job must be restricted to canonical main');

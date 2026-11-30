@@ -1,135 +1,38 @@
-import {FitCopy} from './visual/primitives/FitCopy.tsx';
-import {taskById} from './task-registry.ts';
-import {ExerciseFace} from './ExerciseFace.tsx';
-import {TaskSearch} from './TaskSearch.tsx';
-import {FittedGrid} from './visual/games/FittedGrid.tsx';
-import {PickerDialog} from './design-system/PickerDialog.tsx';
-import {MatchingGroup} from './visual/games/MatchingGroup.tsx';
-import {visualThemeVars} from './visual/foundation/visualThemeVars.ts';
-import {CardSlot} from './visual/primitives/CardSlot.tsx';
-import {MatchingBank} from './visual/games/MatchingBank.tsx';
-import {IconButton} from './visual/primitives/Buttons.tsx';
-import {MatchingLayout} from './visual/games/MatchingLayout.tsx';
-import {CardButton,CardSurface} from './visual/primitives/Card.tsx';
-import {useRoundPlan} from './design-system/useRoundPlan.tsx';
-import {starsForScore} from './result-score.ts';
-import {playGameSound,useGameSoundOutcome,resetSoundCombo} from './design-system/game-audio.ts';
-import {SetupAddButton} from './design-system/SetupAddButton.tsx';
-import {SelectControl,selectIcon} from './design-system/SelectControl.tsx';
-import {MaterialSummary} from './design-system/MaterialSummary.tsx';
-import {SettingsWindow} from './design-system/SettingsWindow.tsx';
-import {SetupPreview} from './design-system/SetupPreview.tsx';
-import {GameDialog} from './design-system/GameDialog.tsx';
-import {useGameViewport,enterGameViewport} from './design-system/useGameViewport.ts';
-import {GameSelect} from './GameSelect.tsx';
-import {TextDisplaySettings} from './TextDisplaySettings.tsx';
-import {readingLabel} from './reading.ts';
-import {useGameLimits} from './design-system/GameLimits.tsx';
-import {usePreparedMaterial} from './design-system/usePreparedMaterial.tsx';
-import {MaterialSettings} from './MaterialSettings.tsx';
-import {WordPicker} from './WordPicker.tsx';
-import {initialLearning,learningPool,balancedPick} from './learning.ts';
-import {defaultFilters} from './model.ts';
-import {useCardDrag} from './design-system/useCardDrag.tsx';
-import {useEffect,useMemo,useRef,useState} from 'react';
-import {useLibrary,useFamilies} from './useLibrary.ts';
-import {familyGroups,visualGroups,validateGroups,checkMatching,shuffled,type MatchGroup,type MatchElement} from './matching.ts';
-import {CardArtwork} from './CardArtwork.tsx';
-import {DerivedArtwork} from './design-system/DerivedArtwork.tsx';
-import {GameToolbar} from './GameToolbar.tsx';
-import {QuantitySlider} from './QuantitySlider.tsx';
-import {Icon} from './visual/primitives/Icon.tsx';
-import {Scenery} from './design-system/Scenery.tsx';
-import {ThemePicker} from './design-system/ThemePicker.tsx';
-import {useTheme} from './design-system/useTheme.ts';
-import {themeAttributes,themeVars} from './design-system/themes.ts';
+import { surfaceForWord } from "./visual/primitives/cardSurface.ts";
+import { FitCopy } from "./visual/primitives/FitCopy.tsx";
+import { taskById } from "./task-registry.ts";
+import { ExerciseFace } from "./ExerciseFace.tsx";
+import { FittedGrid } from "./visual/games/FittedGrid.tsx";
+import { MatchingGroup } from "./visual/games/MatchingGroup.tsx";
+import { visualThemeVars } from "./visual/foundation/visualThemeVars.ts";
+import { CardSlot } from "./visual/primitives/CardSlot.tsx";
+import { MatchingBank } from "./visual/games/MatchingBank.tsx";
+import { IconButton } from "./visual/primitives/Buttons.tsx";
+import { MatchingLayout } from "./visual/games/MatchingLayout.tsx";
+import { CardButton, CardSurface } from "./visual/primitives/Card.tsx";
+import { GameDialog } from "./design-system/GameDialog.tsx";
+import { readingLabel } from "./reading.ts";
+import { type MatchElement } from "./matching.ts";
+import { CardArtwork } from "./CardArtwork.tsx";
+import { DerivedArtwork } from "./design-system/DerivedArtwork.tsx";
+import { GameToolbar } from "./GameToolbar.tsx";
+import { Scenery } from "./design-system/Scenery.tsx";
+import { themeAttributes } from "./design-system/themes.ts";
+import {useMatchingController} from './game-controllers/MatchingController.tsx';
+import {GameSettings} from './settings/GameSettings.tsx';
 export function Matching(){
- const roundPlan=useRoundPlan<MatchGroup>('matching');
- const {words,error}=useLibrary(),{families,error:familyError}=useFamilies();
- const [learning,setLearning]=useState({...initialLearning,mode:'lexical' as typeof initialLearning.mode}),[filters,setFilters]=useState(defaultFilters);
- const [theme,setTheme]=useTheme(),[mode,setMode]=useState('family'),[size,setSize]=useState(2),[count,setCount]=useState(4);
- const [manual,setManual]=useState<string[][]>([Array(2).fill('')]),[session,setSession]=useState<MatchGroup[]>([]),[bank,setBank]=useState<MatchElement[]>([]);
- const [placements,setPlacements]=useState<Record<string,string[]>>({}),[selected,setSelected]=useState<string|null>(null),[message,setMessage]=useState(''),[paused,setPaused]=useState(false);
- const [checkMode,setCheckMode]=useState('instant'),[verdict,setVerdict]=useState<Record<string,boolean>>({}),[finished,setFinished]=useState(false),[captions,setCaptions]=useState(false);
- const limits=useGameLimits(session.length>0&&!finished,paused);
- const drag=useCardDrag(paused||finished||!!limits.lost);
- const [displayMode,setDisplayMode]=useState('image-image');
- const groupDialog=useRef<HTMLDialogElement>(null);
-
-
- const available=useMemo(()=>learningPool(words,filters,learning),[words,filters,learning]);
- const kind=(learning.mode==='math'||learning.mode==='exercise')?null:mode==='shadow'?'silhouette':mode==='outline'?'outline':null;
- const captionMode=!kind&&(displayMode==='word-image'||displayMode==='image-word');
- const visualWords=useMemo(()=>available.filter(w=>w.variants?.length),[available]);
- const prepared=usePreparedMaterial(visualWords,kind,count);const busy=prepared.busy;
- const [shuffleKey,setShuffleKey]=useState(0),[chosenGroups,setChosenGroups]=useState<{source:MatchGroup[];ids:string[]}|null>(null);
- const familyCandidates=useMemo(()=>learning.mode==='lexical'&&learning.categoryPaths?.length?familyGroups(words,families,'Животный мир',size).filter(g=>g.elements.slice(0,-1).some(e=>available.some(w=>w.id===e.word.id))):[],[words,families,learning,available,size]);
- const familyAvailable=familyCandidates.length>0;
- useEffect(()=>{if(learning.mode==='exercise'){setMode('reading');setDisplayMode('word-word');setSize(2);setCount(Math.max(1,Math.min(4,available.length)))}},[learning.mode,learning.exercise?.task,available.length]);
- const candidates=useMemo<MatchGroup[]>(()=>learning.mode==='math'||learning.mode==='exercise'?available.map(w=>({id:w.id,elements:[{id:w.id+':0',word:w,appearance:'word' as const},{id:w.id+':1',word:{...w,label:w.answer!,exercise:w.exercise?{...w.exercise,side:'response' as const}:undefined},appearance:'word' as const}]})):mode==='family'?familyCandidates:mode==='manual'?manual.map((row,i)=>({id:'manual-'+i,elements:row.flatMap((id,j)=>{const w=available.find(w=>w.id===id);return w?[{id:'manual-'+i+':'+j,word:w,appearance:'original' as const}]:[]})})):mode==='reading'?available.map(w=>({id:w.id,elements:[{id:w.id+':0',word:w,appearance:'word'},{id:w.id+':1',word:w,appearance:'original'}]})):visualGroups(visualWords,'',kind||'outline',size),[mode,familyCandidates,manual,available,visualWords,kind,learning.mode,size]);
- const displayCandidates=useMemo(()=>candidates.filter(g=>g.elements.every((e,i)=>(learning.mode==='math'||displayMode==='word-word'||(displayMode==='word-image'&&i===0)||(displayMode==='image-word'&&i>0))||!!e.word.variants?.length)).map(g=>({...g,elements:g.elements.map((e,i)=>({...e,appearance:displayMode==='word-word'||(displayMode==='word-image'&&i===0)||(displayMode==='image-word'&&i>0)?'word' as const:kind?e.appearance:'original' as const}))})),[candidates,displayMode,learning.mode]);
- const selectedGroups=useMemo(()=>chosenGroups?.source===candidates?displayCandidates.filter(g=>chosenGroups.ids.includes(g.id)):learning.mode==='reading'?balancedPick(displayCandidates.map(g=>({...g.elements[0].word,id:g.id})),Math.min(count,displayCandidates.length),learning).map(w=>displayCandidates.find(g=>g.id===w.id)!):shuffled(displayCandidates).slice(0,count),[displayCandidates,candidates,chosenGroups,count,shuffleKey]);
- const groups=kind?visualGroups(prepared.words,'',kind,size):selectedGroups;
- const maxCount=Math.min(8,kind&&!prepared.busy&&prepared.words.length<count?prepared.words.length:displayCandidates.length);
- const setupError=validateGroups(groups,learning.mode==='math'?2:size)||(groups.length!==count&&(learning.mode==='math'||mode!=='manual')?'Недостаточно полных групп: уменьшите количество или измените материал.':'')||(learning.mode!=='math'&&mode==='manual'&&manual.some(row=>new Set(row).size!==row.length)?'Внутри одной группы выберите разные слова.':'');
- const placed=new Set(Object.values(placements).flat()),remaining=bank.filter(e=>!placed.has(e.id)),complete=remaining.length===0;
- useGameSoundOutcome(limits.lost?'lose':finished&&roundPlan.isLast?(Object.values(checkMatching(session,placements)).filter(Boolean).length>=bank.length*.3?'win':'lose'):null);
- function loadRound(next:MatchGroup[]){resetSoundCombo();enterGameViewport();limits.reset();setSession(next);setBank(shuffled(next.flatMap(g=>g.elements.slice(1))));setPlacements({});setVerdict({});setSelected(null);setFinished(false);setPaused(false);setMessage('');}
- function start(){if(setupError||prepared.busy)return;roundPlan.request(groups,loadRound,{text:displayMode==='word-word',groupSize:size,maxRounds:groups.length});}
- useEffect(()=>{if(!finished||limits.lost)return;const next=roundPlan.advance(limits.stars(Object.values(checkMatching(session,placements)).filter(Boolean).length,bank.length));if(next)loadRound(next)},[finished]);
-
- function place(id:string,groupId:string){
- if(paused||finished||limits.lost)return;
- const existing=placements[groupId]||[],g=session.find(g=>g.id===groupId);
- if(!g||existing.length>=g.elements.length-1||placed.has(id))return;
- const next={...placements,[groupId]:[...existing,id]},v=checkMatching(session,next);
- if(checkMode==='instant'&&!v[id]){playGameSound('wrong');limits.mistake();setMessage('Попробуй другую группу.');setVerdict({[id]:false});setSelected(null);return;}
- if(checkMode==='instant')playGameSound('match');setPlacements(next);setVerdict({});setMessage('');setSelected(null);
- if(checkMode==='instant'&&Object.values(next).flat().length===bank.length){setFinished(true);setMessage('Все элементы на своих местах!');}
- }
- function check(){
- if(!complete||paused||finished||limits.lost||Object.keys(verdict).length)return;const v=checkMatching(session,placements);setVerdict(v);
- const correct=Object.values(v).filter(Boolean).length;playGameSound(correct===bank.length?'match':'wrong');limits.mistake(bank.length-correct);setMessage('Верно: '+correct+' из '+bank.length+'.');
- if(checkMode==='finish'||correct===bank.length)setFinished(true);
- }
- function retry(){setPlacements(p=>Object.fromEntries(Object.entries(p).map(([id,ids])=>[id,ids.filter(id=>verdict[id])])));setVerdict({});setMessage('Исправьте оставшиеся соответствия.');}
- function remove(id:string){if(paused||finished||limits.lost)return;setPlacements(p=>Object.fromEntries(Object.entries(p).map(([g,ids])=>[g,ids.filter(x=>x!==id)])));setVerdict({});setSelected(null);}
- function artwork(e:MatchElement,size=132){if(e.word.exercise)return <ExerciseFace word={e.word}/>;const image=e.appearance==='word'?undefined:e.word.variants?.[0];return <>{image?(e.appearance==='silhouette'||e.appearance==='outline'?<DerivedArtwork image={image} outline={e.appearance==='outline'}/>:<CardArtwork image={image} label={e.word.label}/>):<FitCopy game>{readingLabel(e.word.label,learning)}</FitCopy>}{captions&&displayMode==='image-image'&&!kind&&image&&e.appearance==='original'&&<small>{readingLabel(e.word.label,learning)}</small>}</>;}
- function card(e:MatchElement,isPlaced=false,size=132){return <CardButton feedback={verdict[e.id]===false?"wrong":verdict[e.id]===true?"correct":"idle"} style={{width:e.appearance==='word'?'100%':size,height:e.appearance==='word'?(isPlaced?40:size/4):size,padding:e.appearance==='word'?'4px 8px':size*.105,transition:'width 420ms,height 420ms'}} type="button" key={e.id} aria-pressed={selected===e.id} data-match-card={e.id} disabled={paused||finished||!!limits.lost} className={'matching-card '+(e.appearance==='word'?'matching-word-card ':'')+(selected===e.id?'chosen ':'')+(verdict[e.id]===false?'verdict-bad':verdict[e.id]===true?'verdict-good':'')} aria-label={e.appearance==='original'||e.appearance==='word'?e.word.label:e.appearance==='outline'?'Контур':'Тень'} onClick={()=>{if(drag.suppressClick())return;if(isPlaced)remove(e.id);else setSelected(e.id)}} onPointerDown={event=>{if(!isPlaced)drag.begin(event,'[data-match-group]',target=>place(e.id,target.dataset.matchGroup!));}}>{artwork(e,size)}</CardButton>;}
- function resize(n:number){setSize(n);setManual(rows=>rows.map(row=>Array.from({length:n},(_,i)=>row[i]||'')));if(n>3)setMode('manual');}
- useGameViewport(session.length>0);
- return <div className={'app v-root v-game-screen '+(session.length?'game-active':'')} {...themeAttributes(theme)} style={visualThemeVars(theme,import.meta.env.BASE_URL)}>
- {roundPlan.confirmation}{!session.length?<SettingsWindow game="Соотнесение" layout={{
- taskSearch:<TaskSearch game="matching" words={words} onPick={preset=>{setLearning(preset.learning);setFilters({...preset.filters||defaultFilters});setMode('reading');setSize(2);setDisplayMode(preset.presentation==='pictures'?'image-image':'word-word');setChosenGroups(null);setCount(Math.max(1,Math.min(8,preset.count)))}}/>,
- contentAs:"main",contentClassName:"matching-setup settings",
- primary:<><section className="v-settings-section settings-block" data-setup-section="material"><h2>Учебный материал</h2><MaterialSettings game="matching" textDisplayProvided={!kind&&(displayMode!=='image-image'||captions)} words={words} l={learning} setL={l=>{setLearning(l);if(l.mode==='math'){setSize(2);setDisplayMode('word-word')}else if(l.mode!=='lexical'&&mode==='family'){setMode('reading');setSize(2)}if(l.mode==='reading'&&(learning.mode!=='reading'||l.contentKinds?.some(k=>k!=='words'))){setMode('reading');setSize(2);setDisplayMode(l.contentKinds?.includes('syllables')?'word-word':'word-image')}}} f={filters} setF={part=>setFilters(f=>({...f,...part}))}/></section><section className="v-settings-section settings-block" data-setup-section="rules"><h2>Правила игры</h2><label>Проверка<SelectControl icon={selectIcon("Проверка")} aria-label="Проверка" value={checkMode} onChange={e=>setCheckMode(e.target.value)}><option value="instant">Сразу</option><option value="correct">В конце с исправлением</option><option value="finish">В конце с результатом</option></SelectControl></label>
- {roundPlan.settings(Math.max(1,count))}{limits.settings}
- </section></>,
- secondary:<><section className="v-settings-section settings-block" data-setup-section="task"><h2>Задание</h2>{learning.mode!=='math'&&learning.mode!=='exercise'&&!kind&&<GameSelect label="Режим карточек" ariaLabel="Режим карточек" value={displayMode} onChange={value=>setDisplayMode(value)}><option value="image-image">Картинка — картинка</option><option value="word-word">Слово — слово</option><option value="word-image">Слово — картинка</option><option value="image-word">Картинка — слово</option></GameSelect>}{learning.mode!=='math'&&learning.mode!=='exercise'&&!kind&&displayMode==='image-image'&&<label className="v-choice check"><input type="checkbox" role="switch" checked={captions} onChange={e=>setCaptions(e.target.checked)}/>Подписи к исходным картинкам</label>}{learning.mode!=='math'&&learning.mode!=='exercise'&&!kind&&(displayMode!=='image-image'||captions)&&<TextDisplaySettings l={learning} setL={setLearning}/>}{learning.mode!=='math'&&learning.mode!=='exercise'&&<label>Соотнести<SelectControl icon={selectIcon("Задание")} aria-label="Задание" aria-invalid={mode==='family'&&!familyAvailable||undefined} value={mode} onChange={e=>{setMode(e.target.value);setMessage('');if(e.target.value==='reading')resize(2);else if(e.target.value!=='manual'&&size>3)resize(3)}}>{familyAvailable&&<option value="family">{size===3?'Самец — самка — детёныш':'Животное — детёныш'}</option>}{mode==='family'&&!familyAvailable&&<option value="family" disabled>Выберите условия</option>}<option value="shadow">{size===3?'Картинка — контур — силуэт':'Картинка — силуэт'}</option><option value="outline">{size===3?'Картинка — контур — силуэт':'Картинка — контур'}</option><option value="reading">Одинаковые элементы</option><option value="manual">Свои группы</option></SelectControl></label>}
- {learning.mode!=='math'&&(mode==='family'||mode==='manual'||!!kind)&&<QuantitySlider label="Элементов в группе (включая опору)" value={size} min={2} max={mode==='manual'?5:3} disabled={busy} onChange={resize}/>}
- {learning.mode!=='math'&&mode==='manual'?<section><SetupAddButton data-field-state={setupError?'required':'ready'} className={setupError?'is-required':''} aria-invalid={!!setupError} onClick={()=>groupDialog.current?.showModal()}>Настроить группы</SetupAddButton><PickerDialog ref={groupDialog} label="Настроить группы" onConfirm={()=>groupDialog.current?.close()} onCancel={()=>groupDialog.current?.close()} cancelLabel={null}><h2>Настроить группы</h2>{manual.map((row,i)=><fieldset className="v-settings-section settings-block" key={i}><legend>Группа {i+1}</legend><div className="v-matching-manual matching-manual">{row.map((id,j)=><label key={j}>{j===0?'Опора':'Ответ '+j}<SelectControl value={id} disabled={busy} onChange={e=>setManual(rows=>rows.map((r,k)=>k===i?r.map((v,l)=>l===j?e.target.value:v):r))}><option value="">Выберите слово</option>{available.map(w=><option key={w.id} value={w.id}>{w.label}</option>)}</SelectControl></label>)}</div><button type="button" className="v-control-button v-button v-button--secondary secondary" disabled={busy||manual.length===1} onClick={()=>setManual(rows=>rows.filter((_,j)=>j!==i))}>Удалить группу</button></fieldset>)}<button type="button" className="v-control-button v-button v-button--secondary secondary" disabled={busy||manual.length>=8} onClick={()=>setManual(rows=>[...rows,Array(size).fill('')])}>Добавить группу</button></PickerDialog></section>:<QuantitySlider label="Количество групп" value={count} min={1} max={Math.max(1,learning.mode==='math'?Math.min(8,available.length):maxCount)} onChange={setCount}/>}
- </section></>,
- appearance:<section className="v-settings-section settings-block" data-setup-section="appearance"><h2>Оформление</h2><ThemePicker theme={theme} setTheme={setTheme}/></section>,
- footer:<><SetupPreview
- actions={<><button type="button" className="v-control-button v-icon-button icon-button" onClick={()=>{if(kind)prepared.shuffle();else{setChosenGroups(null);setShuffleKey(k=>k+1)}}} aria-label="Перемешать состав" title="Перемешать состав"><Icon name="Return1"/></button><WordPicker max={8} words={kind?visualWords:displayCandidates.map(g=>({...g.elements[0]?.word,id:g.id,label:g.elements.map(e=>e.word.label).join(' — ')}))} selected={kind?groups.map(g=>g.id):selectedGroups.map(g=>g.id)} onConfirm={ids=>{setCount(ids.length);if(kind)prepared.select(ids);else setChosenGroups({source:candidates,ids})}}/></>}
- message={error||familyError||setupError||(prepared.busy?'Подбираем '+count+' групп, проверено '+prepared.done:!groups.length?(message||'Нет полных групп. Измените тему или составьте группы вручную.'):undefined)}>
- <MaterialSummary items={groups.flatMap(g=>g.elements.map(e=>({label:e.word.label})))} empty="Нет полных групп. Измените тему или составьте группы вручную."/>
- </SetupPreview><button className="v-control-button v-button v-button--primary primary" disabled={prepared.busy||!!setupError||!!error} data-size="launch" onClick={start}>Начать игру</button></>,
- supplementary:(prepared.busy||prepared.cancelled)?<>{prepared.busy&&<button className="v-control-button v-button v-button--secondary secondary" onClick={prepared.cancel}>Отменить подготовку</button>}{prepared.cancelled&&<button className="v-control-button v-button v-button--secondary secondary" onClick={prepared.retry}>Подготовить снова</button>}</>:undefined
- }}/>:<section className="v-play-area play-area"><GameToolbar task={learning.mode==='exercise'?(taskById(learning.exercise?.task||'')?.title||'Упражнение'):learning.mode==='math'?'Реши и соотнеси':learning.mode==='reading'?'Прочитай и соотнеси':'Найди пару'}
+const controller=useMatchingController();
+const {roundPlan,words,error,families,familyError,learning,setLearning,filters,setFilters,theme,setTheme,mode,setMode,size,setSize,count,setCount,manual,setManual,session,setSession,bank,setBank,placements,setPlacements,selected,setSelected,message,setMessage,paused,setPaused,checkMode,setCheckMode,verdict,setVerdict,finished,setFinished,captions,setCaptions,limits,drag,displayMode,setDisplayMode,groupDialog,available,kind,captionMode,visualWords,prepared,busy,shuffleKey,setShuffleKey,chosenGroups,setChosenGroups,familyCandidates,familyAvailable,candidates,displayCandidates,selectedGroups,groups,maxCount,setupError,placed,remaining,complete,loadRound,start,place,check,retry,remove,resize}=controller;
+function artwork(e:MatchElement,size=132){if(e.word.exercise)return <ExerciseFace word={e.word}/>;const image=e.appearance==='word'?undefined:e.word.variants?.[0];return <>{image?(e.appearance==='silhouette'||e.appearance==='outline'?<DerivedArtwork image={image} outline={e.appearance==='outline'}/>:<CardArtwork image={image} label={e.word.label}/>):<FitCopy game>{readingLabel(e.word.label,learning)}</FitCopy>}{captions&&displayMode==='image-image'&&!kind&&image&&e.appearance==='original'&&<small>{readingLabel(e.word.label,learning)}</small>}</>;}
+function card(e:MatchElement,isPlaced=false,size=132){return <CardButton surface={surfaceForWord(e.word,e.appearance!=='word')} feedback={verdict[e.id]===false?"wrong":verdict[e.id]===true?"correct":"idle"} style={{width:e.appearance==='word'?'100%':size,height:e.appearance==='word'?(isPlaced?40:size/4):size}} type="button" key={e.id} aria-pressed={selected===e.id} data-match-card={e.id} disabled={paused||finished||!!limits.lost} className={'matching-card '+(e.appearance==='word'?'matching-word-card ':'')+(selected===e.id?'chosen ':'')+(verdict[e.id]===false?'verdict-bad':verdict[e.id]===true?'verdict-good':'')} aria-label={e.appearance==='original'||e.appearance==='word'?e.word.label:e.appearance==='outline'?'Контур':'Тень'} onClick={()=>{if(drag.suppressClick())return;if(isPlaced)remove(e.id);else setSelected(e.id)}} onPointerDown={event=>{if(!isPlaced)drag.begin(event,'[data-match-group]',target=>place(e.id,target.dataset.matchGroup!));}}>{artwork(e,size)}</CardButton>;}
+return <div className={'app v-root v-game-screen '+(session.length?'game-active':'')} {...themeAttributes(theme)} style={visualThemeVars(theme,import.meta.env.BASE_URL)}>
+ {roundPlan.confirmation}{!session.length?<GameSettings game="matching" context={controller}/>:<section className="v-play-area play-area"><GameToolbar task={learning.mode==='exercise'?(taskById(learning.exercise?.task||'')?.title||'Упражнение'):learning.mode==='math'?'Реши и соотнеси':learning.mode==='reading'?'Прочитай и соотнеси':'Найди пару'}
  pause={<IconButton size="toolbar" label={paused?'Продолжить':'Пауза'} icon={paused?'Play':'Pause'} className="icon-button toolbar-pause"  onClick={()=>setPaused(v=>!v)}/>}
  status={<><span>{placed.size} / {bank.length}</span>{limits.status}</>}
  />
- <div className={'v-live-stage stage matching-stage '+(captionMode?'matching-stage-caption ':'')+(displayMode==='image-word'?'matching-bank-words':'')}><Scenery theme={theme}/>{(paused||finished&&roundPlan.isLast||limits.lost)&&<GameDialog stars={limits.lost?0:finished?roundPlan.award:undefined} onRepeat={()=>roundPlan.repeat(loadRound)} title={limits.lost||(finished?(roundPlan.count>1?'Игра завершена':message):'Пауза')} onContinue={paused&&!finished&&!limits.lost?()=>setPaused(false):undefined} onSettings={()=>{setSession([]);setMessage('')}}/>}<MatchingLayout count={session.length} longest={Math.max(1,...session.flatMap(g=>g.elements.map(e=>e.word.label.length)))} wordBank={displayMode==='image-word'||displayMode==='word-word'} groups={<><FittedGrid groups items={session} label="Группы соотнесения" render={(g,_index,_total,groupWidth,_size,groupHeight)=><MatchingGroup captionPosition={captionMode?(displayMode==="word-image"?"above":"below"):undefined} className={'matching-group '+(captionMode?'matching-group-caption '+(displayMode==='word-image'?'caption-above':'caption-below'):'')} key={g.id} data-match-group={g.id}>{captionMode&&g.elements.length===2?<div className="matching-caption-pair"><CardSurface data-compact={!!placements[g.id]?.length} data-appearance={g.elements[0].appearance} className="matching-anchor" style={{width:g.elements[0].appearance==='word'?'100%':Math.max(40,Math.min(groupWidth-16,groupHeight-56)),height:g.elements[0].appearance==='word'?(placements[g.id]?.length?40:48):Math.max(40,Math.min(groupWidth-16,groupHeight-56)),padding:g.elements[0].appearance==='word'?'4px 8px':Math.max(40,Math.min(groupWidth-16,groupHeight-56))*.105}}>{artwork(g.elements[0],groupWidth)}</CardSurface>{placements[g.id]?.[0]?card(bank.find(e=>e.id===placements[g.id][0])!,true,Math.max(40,Math.min(groupWidth-16,groupHeight-56))):<CardSlot style={{width:'100%',flex:1,minHeight:40}} aria-label={'Поместить под '+g.elements[0].word.label} disabled={!selected||paused||finished||!!limits.lost} onClick={()=>selected&&place(selected,g.id)}>+</CardSlot>}</div>:<FittedGrid items={g.elements} preferred={280} label="Карточки группы" render={(element,index,total,width,size)=>index===0?<CardSurface style={{width:size,height:size,padding:size*.105}} className="matching-anchor">{artwork(element,size)}</CardSurface>:(placements[g.id]||[])[index-1]?card(bank.find(e=>e.id===(placements[g.id]||[])[index-1])!,true,size):<CardSlot style={{width:size,height:size,minWidth:0,minHeight:0}} aria-label={'Поместить под '+g.elements[0].word.label} disabled={!selected||paused||finished||!!limits.lost} onClick={()=>selected&&place(selected,g.id)}>+</CardSlot>}/>}</MatchingGroup>}/></>} bank={<> {!finished&&<MatchingBank><FittedGrid items={bank} preferred={Math.max(280,...bank.map(e=>e.word.label.length*12))} aspectRatio={bank.every(e=>e.appearance==='word')?4:1} label="Банк карточек" render={(e,index,total,width,size)=>placed.has(e.id)?<span aria-hidden="true"/>:card(e,false,size)}/></MatchingBank>}
+ <div className={'v-live-stage stage matching-stage '+(captionMode?'matching-stage-caption ':'')+(displayMode==='image-word'?'matching-bank-words':'')}><Scenery theme={theme}/>{(paused||finished&&roundPlan.isLast||limits.lost)&&<GameDialog stars={limits.lost?0:finished?roundPlan.award:undefined} onRepeat={()=>roundPlan.repeat(loadRound)} title={limits.lost||(finished?(roundPlan.count>1?'Игра завершена':message):'Пауза')} onContinue={paused&&!finished&&!limits.lost?()=>setPaused(false):undefined} onSettings={()=>{setSession([]);setMessage('')}}/>}<MatchingLayout count={session.length} longest={Math.max(1,...session.flatMap(g=>g.elements.map(e=>e.word.label.length)))} wordBank={displayMode==='image-word'||displayMode==='word-word'} groups={<><FittedGrid groups items={session} label="Группы соотнесения" render={(g,_index,_total,groupWidth,_size,groupHeight)=><MatchingGroup captionPosition={captionMode?(displayMode==="word-image"?"above":"below"):undefined} className={'matching-group '+(captionMode?'matching-group-caption '+(displayMode==='word-image'?'caption-above':'caption-below'):'')} key={g.id} data-match-group={g.id}>{captionMode&&g.elements.length===2?<div className="matching-caption-pair"><CardSurface surface={surfaceForWord(g.elements[0].word,g.elements[0].appearance!=='word')} data-compact={!!placements[g.id]?.length} data-appearance={g.elements[0].appearance} className="matching-anchor" style={{width:g.elements[0].appearance==='word'?'100%':Math.max(40,Math.min(groupWidth-16,groupHeight-56)),height:g.elements[0].appearance==='word'?(placements[g.id]?.length?40:48):Math.max(40,Math.min(groupWidth-16,groupHeight-56))}}>{artwork(g.elements[0],groupWidth)}</CardSurface>{placements[g.id]?.[0]?card(bank.find(e=>e.id===placements[g.id][0])!,true,Math.max(40,Math.min(groupWidth-16,groupHeight-56))):<CardSlot style={{width:'100%',flex:1,minHeight:40}} aria-label={'Поместить под '+g.elements[0].word.label} disabled={!selected||paused||finished||!!limits.lost} onClick={()=>selected&&place(selected,g.id)}>+</CardSlot>}</div>:<FittedGrid items={g.elements} preferred={280} label="Карточки группы" render={(element,index,total,width,size)=>index===0?<CardSurface surface={surfaceForWord(element.word,element.appearance!=='word')} style={{width:size,height:size}} className="matching-anchor">{artwork(element,size)}</CardSurface>:(placements[g.id]||[])[index-1]?card(bank.find(e=>e.id===(placements[g.id]||[])[index-1])!,true,size):<CardSlot style={{width:size,height:size,minWidth:0,minHeight:0}} aria-label={'Поместить под '+g.elements[0].word.label} disabled={!selected||paused||finished||!!limits.lost} onClick={()=>selected&&place(selected,g.id)}>+</CardSlot>}/>}</MatchingGroup>}/></>} bank={<> {!finished&&<MatchingBank><FittedGrid items={bank} preferred={Math.max(280,...bank.map(e=>e.word.label.length*12))} aspectRatio={bank.every(e=>e.appearance==='word')?4:1} label="Банк карточек" render={(e,index,total,width,size)=>placed.has(e.id)?<span aria-hidden="true"/>:card(e,false,size)}/></MatchingBank>}
  </>} actions={<> {!paused&&!finished&&!limits.lost&&message&&<p role="status">{message}</p>}{checkMode!=='instant'&&!finished&&<button className="v-control-button v-button v-button--primary primary" disabled={!complete||paused||!!limits.lost||Object.keys(verdict).length>0} onClick={check}>Проверить</button>}{checkMode==='correct'&&Object.values(verdict).some(v=>!v)&&<button className="v-control-button v-button v-button--primary primary" disabled={paused} onClick={retry}>Вернуть ошибки в банк</button>}
 </>}/></div></section>}
  </div>;
 }
-
-
-
-
-
-
-
 

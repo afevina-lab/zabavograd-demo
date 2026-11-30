@@ -28,7 +28,7 @@ async function run(){
  for(const file of ['src/main.tsx','src/Sorting.tsx','src/Matching.tsx','src/Conveyor.tsx','src/Transformations.tsx']){
   const source=read(file);
   assert(source.includes('themeAttributes(theme)')&&source.includes('visualThemeVars(theme,'),'Registry-backed visual root missing: '+file);
-  assert(source.includes('useTheme()'),'Shared theme persistence missing: '+file);
+  assert((source+read('src/game-controllers/'+(file.endsWith('main.tsx')?'Memory':file.split('/').pop().replace('.tsx',''))+'Controller.tsx')).includes('useTheme()'),'Shared theme persistence missing: '+file);
   assert(source.includes('<GameDialog '),'Shared game dialog missing: '+file);
   assert(!/theme\s*===\s*['"](?:space|neutral|forest)['"]/.test(source),'Theme-specific gameplay behavior: '+file);
  }

@@ -7,3 +7,6 @@
 .v-transformation-glass{z-index:3}
 .v-transformation-frame{z-index:4}
 .v-transformation-rays{position:absolute;inset:0;z-index:0;pointer-events:none}
+
+.v-transformation-scene[data-programmatic=true] .v-transformation-content{inset:10%}
+.v-transformation-programmatic{width:100%;height:100%;aspect-ratio:auto}

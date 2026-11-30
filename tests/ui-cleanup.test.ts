@@ -4,7 +4,7 @@ import {existsSync,readFileSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {sortingLayout,balancedGrid,balancedCardStyle} from '../src/visual/games/geometry.ts';
 import {numericScale} from '../src/visual/primitives/numericScale.ts';
-const read=(file:string)=>readFileSync(file,'utf8');
+const read=(file:string)=>{const text=readFileSync(file,'utf8');const m=file.match(/^src\/(main|Sorting|Matching|Conveyor|Transformations)\.tsx$/);if(!m)return text;const n=m[1]==='main'?'Memory':m[1];return text+readFileSync('src/game-controllers/'+n+'Controller.tsx','utf8')+readFileSync('src/settings/'+n+'Settings.tsx','utf8')};
 const visual=(file:string)=>read('src/visual/'+file);
 const games=['main','Sorting','Matching','Conveyor','Transformations'];
 const walk=(dir:string):string[]=>readdirSync(dir,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(join(dir,entry.name)):[join(dir,entry.name)]);
@@ -77,7 +77,7 @@ test('Letter and syllable choices remain button tiles with checkbox Select all',
  const reading=read('src/ReadingSettings.tsx'),syllables=read('src/SyllableStructurePicker.tsx');assert.match(reading,/v-letter-choice/);assert.match(reading,/aria-pressed=/);assert.match(reading,/Выбрать всё/);assert.match(syllables,/v-syllable-option/);assert.match(syllables,/<PopoverTip/);assert.doesNotMatch(syllables,/title=\{descriptions/);
 });
 test('Footer previews share one framed well and measured text fitting',()=>{
- assert.match(read('src/design-system/SetupPreview.tsx'),/export \{MaterialPreview as SetupPreview\}/);const fit=visual('primitives/FitCopy.tsx');assert.match(fit,/ResizeObserver/);assert.match(fit,/for\(let size=18;size>=12;size--\)/);assert.match(fit,/inner\.scrollHeight<=availableHeight/);assert.match(fit,/document.fonts/);assert.match(visual('primitives/fit-copy.css'),/height:var\(--v-preview-height\)/);
+ assert.match(read('src/design-system/SetupPreview.tsx'),/export \{MaterialPreview as SetupPreview\}/);const fit=visual('primitives/FitCopy.tsx');assert.match(fit,/ResizeObserver/);assert.match(fit,/TYPE_POLICY.previewMax/);assert.match(fit,/inner\.scrollHeight<=availableHeight/);assert.match(fit,/document.fonts/);assert.match(visual('primitives/fit-copy.css'),/height:var\(--v-preview-height\)/);
 });
 test('Theme switching uses one registry-backed choice list',()=>{
  assert.match(visual('primitives/ThemeChoice.tsx'),/THEME_IDS\.map/);assert.match(visual('primitives/ThemeChoice.tsx'),/onChange\(id\)/);assert.match(visual('primitives/selection.css'),/repeat\(3,minmax\(0,1fr\)\)/);

@@ -68,6 +68,9 @@ await runBrowserProbe({theme,outputDirectory:'ui-smoke/critical/'+theme},async a
     if(plan.exercises)assert.equal(await evaluate("document.querySelectorAll('.exercise-quantity>div').length"),2,'Double transition');
    }
    await sleep(120);
+   assert(await evaluate("(()=>{const host=document.createElement('div');host.className='v-stack';host.style.cssText='position:absolute;visibility:hidden;width:200px';host.innerHTML='<div style=\"height:10px;--v-space-after:12px\"></div><div style=\"height:10px;--v-space-before:20px\"></div>';document.querySelector('.v-root').append(host);const [a,b]=host.children;const gap=b.getBoundingClientRect().top-a.getBoundingClientRect().bottom;host.remove();return Math.abs(gap-20)<1})()"),'Adjacent spacing must collapse to maximum');
+   assert(await evaluate("[...document.querySelectorAll('.v-card[data-surface=programmatic]:not([data-card-key]),.v-card-surface[data-surface=programmatic],.v-flip-front[data-surface=programmatic]')].every(e=>getComputedStyle(e).backgroundImage.indexOf('.webp')===-1)"),'Text must use programmatic surfaces');
+
    assert(await evaluate("[...document.querySelectorAll('.v-game-copy')].filter(e=>e.getBoundingClientRect().width>0).every(e=>{const t=e.firstElementChild;return t&&t.scrollWidth<=e.clientWidth+2&&t.scrollHeight<=e.clientHeight+2})"),'Game text does not fit '+game);
    if(game==='memory')assert(await evaluate("getComputedStyle(document.querySelector('.v-scene-camera')).backgroundImage!=='none'&&getComputedStyle(document.querySelector('.zg-memory-stage')).backgroundImage==='none'"),'Background must belong to the optical camera');
    if(width===plan.sizes[0][0])await screenshot(game);

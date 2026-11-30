@@ -1,0 +1,66 @@
+import { useRoundPlan } from "../design-system/useRoundPlan.tsx";
+import { playGameSound, useGameSoundOutcome, resetSoundCombo } from "../design-system/game-audio.ts";
+import { useGameViewport, enterGameViewport } from "../design-system/useGameViewport.ts";
+import { useGameLimits } from "../design-system/GameLimits.tsx";
+import { usePreparedMaterial } from "../design-system/usePreparedMaterial.tsx";
+import { initialLearning, learningPool, balancedPick } from "../learning.ts";
+import { defaultFilters } from "../model.ts";
+import { useCardDrag } from "../design-system/useCardDrag.tsx";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useLibrary, useFamilies } from "../useLibrary.ts";
+import { familyGroups, visualGroups, validateGroups, checkMatching, shuffled, type MatchGroup, type MatchElement } from "../matching.ts";
+import { useTheme } from "../design-system/useTheme.ts";
+
+export function useMatchingController(){
+const roundPlan=useRoundPlan<MatchGroup>('matching');
+const {words,error}=useLibrary(),{families,error:familyError}=useFamilies();
+const [learning,setLearning]=useState({...initialLearning,mode:'lexical' as typeof initialLearning.mode}),[filters,setFilters]=useState(defaultFilters);
+const [theme,setTheme]=useTheme(),[mode,setMode]=useState('family'),[size,setSize]=useState(2),[count,setCount]=useState(4);
+const [manual,setManual]=useState<string[][]>([Array(2).fill('')]),[session,setSession]=useState<MatchGroup[]>([]),[bank,setBank]=useState<MatchElement[]>([]);
+const [placements,setPlacements]=useState<Record<string,string[]>>({}),[selected,setSelected]=useState<string|null>(null),[message,setMessage]=useState(''),[paused,setPaused]=useState(false);
+const [checkMode,setCheckMode]=useState('instant'),[verdict,setVerdict]=useState<Record<string,boolean>>({}),[finished,setFinished]=useState(false),[captions,setCaptions]=useState(false);
+const limits=useGameLimits(session.length>0&&!finished,paused);
+const drag=useCardDrag(paused||finished||!!limits.lost);
+const [displayMode,setDisplayMode]=useState('image-image');
+const groupDialog=useRef<HTMLDialogElement>(null);
+const available=useMemo(()=>learningPool(words,filters,learning),[words,filters,learning]);
+const kind=(learning.mode==='math'||learning.mode==='exercise')?null:mode==='shadow'?'silhouette':mode==='outline'?'outline':null;
+const captionMode=!kind&&(displayMode==='word-image'||displayMode==='image-word');
+const visualWords=useMemo(()=>available.filter(w=>w.variants?.length),[available]);
+const prepared=usePreparedMaterial(visualWords,kind,count);
+const busy=prepared.busy;
+const [shuffleKey,setShuffleKey]=useState(0),[chosenGroups,setChosenGroups]=useState<{source:MatchGroup[];ids:string[]}|null>(null);
+const familyCandidates=useMemo(()=>learning.mode==='lexical'&&learning.categoryPaths?.length?familyGroups(words,families,'Животный мир',size).filter(g=>g.elements.slice(0,-1).some(e=>available.some(w=>w.id===e.word.id))):[],[words,families,learning,available,size]);
+const familyAvailable=familyCandidates.length>0;
+useEffect(()=>{if(learning.mode==='exercise'){setMode('reading');setDisplayMode('word-word');setSize(2);setCount(Math.max(1,Math.min(4,available.length)))}},[learning.mode,learning.exercise?.task,available.length]);
+const candidates=useMemo<MatchGroup[]>(()=>learning.mode==='math'||learning.mode==='exercise'?available.map(w=>({id:w.id,elements:[{id:w.id+':0',word:w,appearance:'word' as const},{id:w.id+':1',word:{...w,label:w.answer!,exercise:w.exercise?{...w.exercise,side:'response' as const}:undefined},appearance:'word' as const}]})):mode==='family'?familyCandidates:mode==='manual'?manual.map((row,i)=>({id:'manual-'+i,elements:row.flatMap((id,j)=>{const w=available.find(w=>w.id===id);return w?[{id:'manual-'+i+':'+j,word:w,appearance:'original' as const}]:[]})})):mode==='reading'?available.map(w=>({id:w.id,elements:[{id:w.id+':0',word:w,appearance:'word'},{id:w.id+':1',word:w,appearance:'original'}]})):visualGroups(visualWords,'',kind||'outline',size),[mode,familyCandidates,manual,available,visualWords,kind,learning.mode,size]);
+const displayCandidates=useMemo(()=>candidates.filter(g=>g.elements.every((e,i)=>(learning.mode==='math'||displayMode==='word-word'||(displayMode==='word-image'&&i===0)||(displayMode==='image-word'&&i>0))||!!e.word.variants?.length)).map(g=>({...g,elements:g.elements.map((e,i)=>({...e,appearance:displayMode==='word-word'||(displayMode==='word-image'&&i===0)||(displayMode==='image-word'&&i>0)?'word' as const:kind?e.appearance:'original' as const}))})),[candidates,displayMode,learning.mode]);
+const selectedGroups=useMemo(()=>chosenGroups?.source===candidates?displayCandidates.filter(g=>chosenGroups.ids.includes(g.id)):learning.mode==='reading'?balancedPick(displayCandidates.map(g=>({...g.elements[0].word,id:g.id})),Math.min(count,displayCandidates.length),learning).map(w=>displayCandidates.find(g=>g.id===w.id)!):shuffled(displayCandidates).slice(0,count),[displayCandidates,candidates,chosenGroups,count,shuffleKey]);
+const groups=kind?visualGroups(prepared.words,'',kind,size):selectedGroups;
+const maxCount=Math.min(8,kind&&!prepared.busy&&prepared.words.length<count?prepared.words.length:displayCandidates.length);
+const setupError=validateGroups(groups,learning.mode==='math'?2:size)||(groups.length!==count&&(learning.mode==='math'||mode!=='manual')?'Недостаточно полных групп: уменьшите количество или измените материал.':'')||(learning.mode!=='math'&&mode==='manual'&&manual.some(row=>new Set(row).size!==row.length)?'Внутри одной группы выберите разные слова.':'');
+const placed=new Set(Object.values(placements).flat()),remaining=bank.filter(e=>!placed.has(e.id)),complete=remaining.length===0;
+useGameSoundOutcome(limits.lost?'lose':finished&&roundPlan.isLast?(Object.values(checkMatching(session,placements)).filter(Boolean).length>=bank.length*.3?'win':'lose'):null);
+function loadRound(next:MatchGroup[]){resetSoundCombo();enterGameViewport();limits.reset();setSession(next);setBank(shuffled(next.flatMap(g=>g.elements.slice(1))));setPlacements({});setVerdict({});setSelected(null);setFinished(false);setPaused(false);setMessage('');}
+function start(){if(setupError||prepared.busy)return;roundPlan.request(groups,loadRound,{text:displayMode==='word-word',groupSize:size,maxRounds:groups.length});}
+useEffect(()=>{if(!finished||limits.lost)return;const next=roundPlan.advance(limits.stars(Object.values(checkMatching(session,placements)).filter(Boolean).length,bank.length));if(next)loadRound(next)},[finished]);
+function place(id:string,groupId:string){
+ if(paused||finished||limits.lost)return;
+ const existing=placements[groupId]||[],g=session.find(g=>g.id===groupId);
+ if(!g||existing.length>=g.elements.length-1||placed.has(id))return;
+ const next={...placements,[groupId]:[...existing,id]},v=checkMatching(session,next);
+ if(checkMode==='instant'&&!v[id]){playGameSound('wrong');limits.mistake();setMessage('Попробуй другую группу.');setVerdict({[id]:false});setSelected(null);return;}
+ if(checkMode==='instant')playGameSound('match');setPlacements(next);setVerdict({});setMessage('');setSelected(null);
+ if(checkMode==='instant'&&Object.values(next).flat().length===bank.length){setFinished(true);setMessage('Все элементы на своих местах!');}
+ }
+function check(){
+ if(!complete||paused||finished||limits.lost||Object.keys(verdict).length)return;const v=checkMatching(session,placements);setVerdict(v);
+ const correct=Object.values(v).filter(Boolean).length;playGameSound(correct===bank.length?'match':'wrong');limits.mistake(bank.length-correct);setMessage('Верно: '+correct+' из '+bank.length+'.');
+ if(checkMode==='finish'||correct===bank.length)setFinished(true);
+ }
+function retry(){setPlacements(p=>Object.fromEntries(Object.entries(p).map(([id,ids])=>[id,ids.filter(id=>verdict[id])])));setVerdict({});setMessage('Исправьте оставшиеся соответствия.');}
+function remove(id:string){if(paused||finished||limits.lost)return;setPlacements(p=>Object.fromEntries(Object.entries(p).map(([g,ids])=>[g,ids.filter(x=>x!==id)])));setVerdict({});setSelected(null);}
+function resize(n:number){setSize(n);setManual(rows=>rows.map(row=>Array.from({length:n},(_,i)=>row[i]||'')));if(n>3)setMode('manual');}
+useGameViewport(session.length>0);
+return {roundPlan,words,error,families,familyError,learning,setLearning,filters,setFilters,theme,setTheme,mode,setMode,size,setSize,count,setCount,manual,setManual,session,setSession,bank,setBank,placements,setPlacements,selected,setSelected,message,setMessage,paused,setPaused,checkMode,setCheckMode,verdict,setVerdict,finished,setFinished,captions,setCaptions,limits,drag,displayMode,setDisplayMode,groupDialog,available,kind,captionMode,visualWords,prepared,busy,shuffleKey,setShuffleKey,chosenGroups,setChosenGroups,familyCandidates,familyAvailable,candidates,displayCandidates,selectedGroups,groups,maxCount,setupError,placed,remaining,complete,loadRound,start,place,check,retry,remove,resize};
+}

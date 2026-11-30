@@ -81,6 +81,9 @@
 @keyframes v-background-drift{0%,100%{background-position:40% 45%}50%{background-position:60% 55%}}
 @media(prefers-reduced-motion:reduce){.v-root[data-scene-motion=drift] .v-live-stage{animation:none}}
 
-.matching-caption-pair>[data-match-card]{animation:v-caption-arrive 420ms ease-out both;transform-origin:center}
+.matching-caption-pair>[data-match-card]{animation:v-caption-arrive var(--v-layout-duration) ease-out both;transform-origin:center}
 @keyframes v-caption-arrive{from{transform:scale(1.18);opacity:.6}to{transform:scale(1);opacity:1}}
 @media(prefers-reduced-motion:reduce){.matching-caption-pair>[data-match-card]{animation:none}}
+
+.v-card[data-match-card],.matching-caption-pair>.matching-anchor{transition:width var(--v-layout-duration) var(--v-layout-easing),height var(--v-layout-duration) var(--v-layout-easing)}
+.v-artwork-group-item{transition:left var(--v-layout-duration),top var(--v-layout-duration),width var(--v-layout-duration),height var(--v-layout-duration)}

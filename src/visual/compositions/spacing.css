@@ -1,0 +1,6 @@
+/* Each sibling declares its requirement; normal-flow margins collapse to max,
+ * including through unframed nested stacks. Grid/flex gaps never add to margins. */
+:where(.v-stack,.v-settings-section,.v-material-fields,.v-material-rule-group,.v-reading-settings,.v-math-settings,.v-card-presentation,.v-material-preparation,.v-settings-fieldset,.v-disclosure-body){display:block;gap:0}
+:where(.v-stack,.v-settings-section,.v-material-fields,.v-material-rule-group,.v-reading-settings,.v-math-settings,.v-card-presentation,.v-material-preparation,.v-settings-fieldset,.v-disclosure-body)>*{margin-block:var(--v-space-before,var(--v-space-3)) var(--v-space-after,var(--v-space-3))}
+:where(.v-stack,.v-settings-section,.v-material-fields,.v-material-rule-group,.v-reading-settings,.v-math-settings,.v-card-presentation,.v-material-preparation,.v-settings-fieldset,.v-disclosure-body)>:first-child{margin-block-start:0}
+:where(.v-stack,.v-settings-section,.v-material-fields,.v-material-rule-group,.v-reading-settings,.v-math-settings,.v-card-presentation,.v-material-preparation,.v-settings-fieldset,.v-disclosure-body)>:last-child{margin-block-end:0}

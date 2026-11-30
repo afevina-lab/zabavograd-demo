@@ -5,5 +5,5 @@
 
 .v-material-preview>.v-fit-copy{grid-area:words}
 
-.v-preview-label{width:100%;text-align:center;font-size:14px;font-weight:650;line-height:1.2}
+.v-preview-label{width:100%;text-align:center;font-size:var(--v-font-note);font-weight:650;line-height:1.2}
 @media(max-width:1179px),(max-height:559px){.v-preview-label{display:none}.v-preview-actions{--v-icon-size:44px;--v-icon-padding:10px}}

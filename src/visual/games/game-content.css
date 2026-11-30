@@ -14,9 +14,6 @@
 .v-matching-manual>label{display:flex;flex-direction:column;gap:var(--v-space-2);min-width:0;line-height:1.4}
 
 .matching-word-text{white-space:nowrap;overflow-wrap:normal;max-width:100%;line-height:1.15}
-.matching-caption-pair{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:0}
-.matching-caption-pair>.matching-anchor{flex:none;min-height:0;transition:height 420ms}
-.matching-anchor[data-appearance=word]>.matching-word-text{font-size:clamp(14px,3vw,32px)}
+.matching-caption-pair{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;gap:var(--v-card-content-gap,var(--v-space-2));min-height:0}
+.matching-caption-pair>.matching-anchor{flex:none;min-height:0}
 
-.matching-word-card,.matching-anchor[data-appearance=word]{background:var(--ui-paper);border:1px solid var(--ui-field-edge);border-image:none;border-radius:12px;box-shadow:0 2px 5px #0002}
-.matching-word-card[aria-pressed=true]{border-color:var(--ui-accent)}
