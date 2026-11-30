@@ -1,8 +1,8 @@
 {
-  "source_commit": "c0fbd714e868a051fa84089439e75773eeaa69b7",
+  "source_commit": "d76146cff0bb541361d73d4cdca28088519d8dad",
   "kind": "ui",
   "builds": 1,
-  "library_checks": 0,
+  "library_checks": 1,
   "data_sha256": {
     "library.json": "38ba59ea2cf796f3f947c8498e9e3c6da85f5d073f2d41e9e0f6cd2b0ea3846d",
     "semantic-graph.json": "89563a47e7ba5973e314169eaeed6775d36d606fb84e0d49316c837155a16621",
