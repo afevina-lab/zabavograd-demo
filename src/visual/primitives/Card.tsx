@@ -11,10 +11,11 @@ export function CardButton({feedback='idle',entering=false,surface='picture',ref
 }
 export function CardSurface({feedback='idle',entering=false,surface='picture',ref,className='v-card-surface',...props}:HTMLAttributes<HTMLDivElement>&CardState&{ref?:Ref<HTMLDivElement>}){
  const measuredRef=useCardGeometry(ref);
- return <div {...props} ref={measuredRef} data-surface={surface} className={['v-card-surface',className].filter(Boolean).filter((value,index,array)=>array.indexOf(value)===index).join(' ')} data-feedback={feedback} data-entering={entering||undefined}/>;
+ return <div {...props} ref={measuredRef} data-requested-surface={surface} data-surface={surface} className={['v-card-surface',className].filter(Boolean).filter((value,index,array)=>array.indexOf(value)===index).join(' ')} data-feedback={feedback} data-entering={entering||undefined}/>;
 }
 export function Card({children,label,selected=false,onClick}:{children:ReactNode;label:string;selected?:boolean;onClick?:()=>void}){
  return <CardButton aria-label={label} aria-pressed={selected} onClick={onClick}>{children}</CardButton>;
 }
+
 
 
