@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {runBrowserProbe} from './browser-probe.mjs';
+import {verifySettingsAlbum} from './settings-album-probe.mjs';
 import {createGameSetup} from './browser-game-setup.mjs';
 const plan=JSON.parse(readFileSync('ci-plan.json','utf8')),theme=process.env.UI_THEME||'neutral',report=[];
 assert(plan.themes.includes(theme),'Theme outside selected scope');
@@ -10,6 +11,7 @@ await runBrowserProbe({theme,outputDirectory:'ui-smoke/critical/'+theme},async a
  for(const [width,height]of plan.sizes){
   await cmd('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<600});
   await cmd('Emulation.setTouchEmulationEnabled',{enabled:width<600});
+  if(plan.games.includes('memory'))await verifySettingsAlbum(api);
   for(const game of plan.games){
    console.log('Checking',theme,game,width,height);
    const tasks={memory:'one-many',matching:plan.phonetics?'sound-analysis':'composition',sorting:'parity',conveyor:'comparison',transformations:'speech-count'};

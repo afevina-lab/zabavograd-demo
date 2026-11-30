@@ -1,10 +1,21 @@
+import assert from 'node:assert/strict';
 // Shared real-UI setup for CI probes; no application state injection.
-export function createGameSetup({cmd,evaluate,until,origin,themeIndex}){
+export function createGameSetup({cmd,evaluate,until,origin,themeIndex,screenshot}){
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function choose(selector,value){await evaluate("(()=>{const e=document.querySelector("+JSON.stringify(selector)+");if(!e)throw Error('Missing select');e.value="+JSON.stringify(value)+";e.dispatchEvent(new Event('change',{bubbles:true}))})()");await sleep(100)}
 async function setup(game,{timed=false,rounds=1,lives=5,maxMaterial=false,exerciseTask,captionMatching=false}={}){
- await cmd('Page.navigate',{url:origin+'?game='+game});await until("!!document.querySelector(':is(.v-settings-scroll,.unified-settings-content)')");
+ await cmd('Page.navigate',{url:origin+'?game='+game});await until("!!document.querySelector('.v-task-tile')");
  await evaluate("document.querySelectorAll(':is(.v-theme-choice,.themes) button')["+themeIndex+"]?.click()");
+ assert(await evaluate("!!document.querySelector('.v-task-catalog')&&document.querySelectorAll('.v-difficulty.is-required').length===2"),'Menu must start at task catalog with both difficulties unselected');
+ assert(await evaluate("[...document.querySelectorAll('.v-task-tile')].every(e=>e.querySelector('img,svg image'))"),'Every task category needs a library picture');
+ if(screenshot)await screenshot('menu-'+game+'-'+await evaluate('innerWidth'));
+ await evaluate("document.querySelector('.v-lesson-toggle')?.click();document.querySelector('button[aria-label=\"Сложность материала: Средняя\"]')?.click()");
+ assert.equal(await evaluate("document.querySelectorAll('.v-difficulty.is-required').length"),1,'Only selected difficulty loses red frame');
+ await evaluate("document.querySelector('button[aria-label=\"Сложность игры: Средняя\"]')?.click();document.querySelector('[data-settings-open-editor]')?.click()");
+ assert.equal(await evaluate("document.querySelectorAll('.v-difficulty.is-required').length"),0);
+ if(!exerciseTask&&!captionMatching&&['memory','conveyor','transformations'].includes(game)){
+ await evaluate("document.querySelector('input[aria-label=\"Поиск задачи\"]').focus()");await cmd('Input.insertText',{text:'грибы'});await until("[...document.querySelectorAll('.v-task-suggestions button')].some(e=>e.querySelector('strong')?.textContent==='Грибы')");await evaluate("[...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent==='Грибы').click()");
+ }
  if(game==='sorting'&&!exerciseTask){
  for(let i=0;i<2;i++){
  await evaluate("(()=>{const e=document.querySelectorAll('.sort-group-settings>:is(.v-settings-section,.settings-block)')["+i+"].querySelector('select[aria-label=\"Учебная задача\"]');e.value='lexical';e.dispatchEvent(new Event('change',{bubbles:true}))})()");
@@ -25,9 +36,11 @@ async function setup(game,{timed=false,rounds=1,lives=5,maxMaterial=false,exerci
  await evaluate("document.querySelector('input[aria-label=\"Поиск задачи\"]').focus()");await cmd('Input.insertText',{text:'грибы'});
  await until("[...document.querySelectorAll('.v-task-suggestions button')].some(e=>e.querySelector('strong')?.textContent==='Грибы')");
  await evaluate("[...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent==='Грибы').click()");
- await choose('select[aria-label="Режим карточек"]','word-image');}
+ await evaluate("[...document.querySelectorAll('[role=tab]')].find(e=>e.textContent==='Задание')?.click()");await choose('select[aria-label="Режим карточек"]','word-image');}
+ await evaluate("[...document.querySelectorAll('[role=tab]')].find(e=>e.textContent==='Задание')?.click()");
  if(maxMaterial&&game==='sorting')await evaluate("(()=>{for(const e of document.querySelectorAll('select')){if([...e.options].some(o=>o.value==='all')){e.value='all';e.dispatchEvent(new Event('change',{bubbles:true}));}if([...e.options].some(o=>o.value==='finish')){e.value='finish';e.dispatchEvent(new Event('change',{bubbles:true}));}}})()");
  if(maxMaterial)await evaluate("(async()=>{for(const q of document.querySelectorAll('.v-quantity')){if(!/^(Количество пар|Количество групп|Элементов)$/.test(q.querySelector('label')?.textContent||''))continue;for(let n=0;n<40;n++){const plus=q.querySelector('button[aria-label^=Увеличить]');if(!plus||plus.disabled)break;plus.click();await new Promise(r=>setTimeout(r,10));}}})()");
+ await evaluate("[...document.querySelectorAll('[role=tab]')].find(e=>e.textContent==='Правила')?.click()");
  await evaluate("(()=>{const d=document.querySelector('.challenge');d.open=true;const label=[...d.querySelectorAll('label')].find(e=>e.textContent==='Жизни');const e=label.querySelector('input');if(!e.checked)e.click()})()");
  for(let value=5;value<lives;value++)await evaluate("document.querySelector('button[aria-label=\"Увеличить: Количество жизней\"]').click()");
  if(timed)await evaluate("(()=>{const d=document.querySelector('.challenge');const label=[...d.querySelectorAll('label')].find(e=>e.textContent.startsWith('На время'));if(!label)throw Error('Missing timer toggle');const e=label.querySelector('input');if(!e.checked)e.click()})()");
@@ -43,3 +56,4 @@ async function setup(game,{timed=false,rounds=1,lives=5,maxMaterial=false,exerci
 }
 return setup;
 }
+

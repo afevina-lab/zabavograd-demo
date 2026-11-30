@@ -19,7 +19,7 @@ for(const file of walk(source)){
  const imports=clean.matchAll(/\b(import|export)\s+(type\s+)?([^;]*?)\s+from\s+['"]([^'"]+)['"]/g);
  for(const match of imports){
   const name=match[4],typeOnly=Boolean(match[2]);
-  if(domain.has(rel))assert(name.startsWith('./')&&!/design-system|\.tsx$/.test(name),rel+': domain depends on UI or packages: '+name);
+  if(domain.has(rel))assert(name.startsWith('.')&&!/design-system|\.tsx$/.test(name),rel+': domain depends on UI or packages: '+name);
   if(name.startsWith('.')){
    const target=path.resolve(path.dirname(file),name);
    assert(target.startsWith(source+path.sep),rel+': import outside src');

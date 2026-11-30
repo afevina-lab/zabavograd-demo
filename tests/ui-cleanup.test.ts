@@ -20,14 +20,13 @@ test('Every replacement stylesheet is free of priority patches and legacy theme 
 test('All five games use the shared settings, toolbar, preview with rounds only in finite board games',()=>{
  for(const game of games){const source=read('src/'+game+'.tsx');for(const contract of ['SettingsWindow','GameToolbar','SetupPreview','enterGameViewport()'])assert.ok(source.includes(contract),game+': '+contract);assert.equal(source.includes('useRoundPlan'),['main','Sorting','Matching'].includes(game),game);assert.doesNotMatch(source,/<select\b/,game)}
 });
-test('Settings are explicit slots with no runtime child routing',()=>{
- const source=read('src/design-system/SettingsWindow.tsx');assert.doesNotMatch(source,/Children|cloneElement|game===/);
- const layout=visual('compositions/SettingsLayout.tsx');for(const slot of ['primary','secondary','appearance','footer','supplementary'])assert.ok(layout.includes(slot));
- assert.ok(layout.indexOf('className={classNames.footer}')>layout.indexOf('className={classNames.workspace}'));
+test('Settings album receives explicit material, task and rules slots',()=>{
+ const layout=visual('compositions/SettingsLayout.tsx');assert.doesNotMatch(layout,/function section\(|function counts\(|removeCounts/);for(const slot of ['material','task','rules','appearance','footer'])assert.ok(read('src/design-system/SettingsWindow.tsx').includes('layout.'+slot));
 });
-test('Settings columns align and appearance belongs to the scrollable settings',()=>{
- const css=visual('compositions/settings.css');assert.match(css,/\.v-settings-columns\{[^}]*align-items:start/);assert.match(css,/\.v-appearance-scroll\{[^}]*overflow:auto/);assert.match(css,/\.v-settings-scroll\{[^}]*min-height:0[^}]*overflow:auto/);assert.match(css,/\.v-settings-footer\{[^}]*grid-template-areas:"actions words start"/);
+test('Settings album uses responsive columns and scrolling page and theme rail',()=>{
+ const css=visual('compositions/settings.css');assert.match(css,/\.v-settings-workspace\{[^}]*grid-template-columns/);assert.match(css,/\.v-appearance-scroll\{[^}]*overflow:auto/);assert.match(css,/\.v-settings-scroll\{[^}]*min-height:0[^}]*overflow:auto/);assert.match(css,/grid-template-areas:"actions words start"/);
 });
+
 test('Only themes are sent to the appearance rail in sorting',()=>{
  const source=read('src/Sorting.tsx'),start=source.indexOf('appearance:'),end=source.indexOf('footer:',start),rail=source.slice(start,end);assert.match(rail,/ThemePicker/);assert.doesNotMatch(rail,/Показ карточек|GameSelect/);
 });
