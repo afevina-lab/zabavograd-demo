@@ -8,7 +8,7 @@ import { automaticLives, manualLives, spendLives, type LifeMode } from "../life-
 import { useCardDrag } from "../design-system/useCardDrag.tsx";
 import { sortingLayout } from "../board-layout.ts";
 import { useLibrary } from "../useLibrary.ts";
-import { useCardMotion } from "../useCardMotion.ts";
+import { useCardMotion } from "../design-system/useCardMotion.ts";
 import { useTheme } from "../design-system/useTheme.ts";
 import { MOTION } from "../design-system/motion.ts";
 import { useEffect, useMemo, useRef, useState } from "react";

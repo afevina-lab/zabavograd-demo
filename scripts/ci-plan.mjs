@@ -6,13 +6,14 @@ const themes=['neutral','forest','space','children-room'];
 const roots={memory:'src/main.tsx',sorting:'src/Sorting.tsx',matching:'src/Matching.tsx',conveyor:'src/Conveyor.tsx',transformations:'src/Transformations.tsx'};
 const walk=dir=>fs.existsSync(dir)?fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(dir+'/'+e.name):[dir+'/'+e.name]):[];
 const documentation=p=>/\.md$|^docs\//.test(p);
-function dependencies(file,seen=new Set()){
+function dependencies(file,seen=new Set(),game){
+ if(file==='src/settings/GameSettings.tsx'&&game){seen.add(file);return dependencies('src/settings/'+({memory:'Memory',sorting:'Sorting',matching:'Matching',conveyor:'Conveyor',transformations:'Transformations'}[game])+'Settings.tsx',seen,game)}
  if(seen.has(file)||!fs.existsSync(file))return seen;seen.add(file);
  for(const m of fs.readFileSync(file,'utf8').matchAll(/(?:from\s*|import\s*|@import\s*)['"]([^'"]+)['"]/g)){
   if(!m[1].startsWith('.'))continue;
   const next=path.posix.normalize(path.posix.join(path.posix.dirname(file),m[1]));
   if(file===roots.memory&&Object.entries(roots).some(([g,p])=>g!=='memory'&&p===next))continue;
-  dependencies(next,seen);
+  dependencies(next,seen,game);
  }
  return seen;
 }
@@ -27,7 +28,7 @@ export function planChecks(paths,requested='AUTO'){
  let mode=requested==='FULL'||broad?'FULL':active.length?'TARGETED':'DOCS';
 
  const kind=mode==='DOCS'?'docs':runtime.length||infra||unknown.length||!changed.length||requested==='FULL'?'ui':staticFiles.length?'static':library?'data':'none';
- const affected=new Set(),skins=new Set(),consumers=runtime.length?Object.fromEntries(games.map(g=>[g,dependencies(roots[g])])):{};
+ const affected=new Set(),skins=new Set(),consumers=runtime.length?Object.fromEntries(games.map(g=>[g,dependencies(roots[g],new Set(),g)])):{};
  for(const p of active){
   if(/^src\/visual\/games\/.*\.css$/.test(p))for(const g of games)if(path.basename(p).includes(g))affected.add(g);
   const skin=p.match(/^public\/assets\/(?:themes\/|locations\/)?(neutral|forest|space|children-room)(?:\/|-)/);if(skin)skins.add(skin[1]);

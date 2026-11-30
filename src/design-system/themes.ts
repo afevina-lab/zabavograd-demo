@@ -119,7 +119,7 @@ export function themeVars(id:ThemeId,base='/'):CSSProperties{
  const t=THEMES[id],p=t.palette,c=t.skin,frame=CARD_FRAMES[id==='children-room'?'neutral':id];
  const kit=(dir:string,name:string)=>url(`assets/theme-ui/${dir}/${name}.webp`,base);
  return {
-  '--v-card-slice-ratio':String(frame.slice),'--v-card-safe-ratio':String(frame.safe),
+  '--v-card-slice-percent':frame.slice*100+'%','--v-card-slice-ratio':String(frame.slice),'--v-card-safe-ratio':String(frame.safe),
   '--ui-accent':p.accent,'--ui-deep':p.deep,'--ui-pale':p.pale,
   ...setupSurfaces[id],'--ui-required':'#c63b32','--ui-required-dark':'#86281f','--ui-outline':p.outline,'--ui-text':p.text,'--ui-paper':p.paper,
   '--zg-page':p.page,'--zg-stage-fill':t.scene.fill,'--zg-stage-text':p.stageText,

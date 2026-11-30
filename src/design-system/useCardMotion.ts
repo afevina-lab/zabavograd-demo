@@ -1,5 +1,5 @@
 import {useLayoutEffect,useRef,type RefObject} from 'react';
-import {MOTION} from './design-system/motion.ts';
+import {MOTION} from './motion.ts';
 /** Animate persistent card identities between containers without changing layout. */
 export function useCardMotion(root:RefObject<HTMLElement|null>,selector:string,skip:()=>boolean=()=>false){
  const previous=useRef(new Map<string,DOMRect>());

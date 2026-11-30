@@ -134,3 +134,23 @@ Workflow `build-public-ui.yml` после проверки формирует в
 ## 28 ноября 2026 — логотип «Город под аркой»
 
 Название: Забавоград / Zabavograd. Утверждённые файлы из Zabavoville_arch_logo.zip перенесены без перерисовки: public/assets/brand/zabavograd-logo.webp — основной логотип; public/assets/brand/zabavograd-favicon.svg — favicon. PNG сохранены в исходном архиве вне Git. Прочее оформление сохранено.
+
+
+## 30 ноября 2026 — актуальные владельцы общего представления
+
+Этот раздел заменяет исторические ссылки на удалённые theme.css, controls.css, GameUI.tsx и layout.css.
+
+| Назначение | Исходник |
+| --- | --- |
+| Палитры и материалы окон, ресурсы и пропорции рамок | src/design-system/themes.ts |
+| Шрифты, размеры и шкала интерфейса | src/visual/foundation/tokens.css |
+| Измеряемая подгонка игрового текста | src/visual/foundation/typography.ts, src/visual/primitives/FitCopy.tsx |
+| Пропорции рамки, 9-slice и безопасные поля | src/visual/foundation/cardGeometry.ts, src/visual/primitives/useCardGeometry.ts |
+| Общая карточка и выбор поверхности по содержимому | src/visual/primitives/Card.tsx, cardSurface.ts, card.css |
+| Схлопывание смежных интервалов настроек | src/visual/compositions/spacing.css |
+| Общие анимации и измерение перемещений/камеры | src/design-system/motion.ts, useCardMotion.ts, usePairCamera.ts; src/visual/motion/motion.css |
+| Настройки по запросу | src/settings/GameSettings.tsx и отдельные модули пяти игр |
+| Состояние и обработчики игры | src/game-controllers/ |
+| Раскладка игровых экранов | src/main.tsx, Sorting.tsx, Matching.tsx, Conveyor.tsx, Transformations.tsx |
+
+Подробные правила и пропорции: [SHARED_PRESENTATION](../docs/SHARED_PRESENTATION.md). Текстовые и математические карточки используют материал и контур окон темы, без растрового 9-slice.
