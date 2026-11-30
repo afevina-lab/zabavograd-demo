@@ -7,7 +7,7 @@ export type CardFeedback='idle'|'wrong'|'correct'|'matched';
 type CardState={feedback?:CardFeedback;entering?:boolean;surface?:CardSurfaceKind};
 export function CardButton({feedback='idle',entering=false,surface='picture',ref,className='v-card',...props}:ButtonHTMLAttributes<HTMLButtonElement>&CardState&{ref?:Ref<HTMLButtonElement>}){
  const measuredRef=useCardGeometry(ref);
- return <button type="button" {...props} ref={measuredRef} data-surface={surface} className={['v-card',className].filter(Boolean).filter((value,index,array)=>array.indexOf(value)===index).join(' ')} data-feedback={feedback} data-entering={entering||undefined}/>;
+ return <button type="button" {...props} ref={measuredRef} data-requested-surface={surface} data-surface={surface} className={['v-card',className].filter(Boolean).filter((value,index,array)=>array.indexOf(value)===index).join(' ')} data-feedback={feedback} data-entering={entering||undefined}/>;
 }
 export function CardSurface({feedback='idle',entering=false,surface='picture',ref,className='v-card-surface',...props}:HTMLAttributes<HTMLDivElement>&CardState&{ref?:Ref<HTMLDivElement>}){
  const measuredRef=useCardGeometry(ref);

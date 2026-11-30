@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {runBrowserProbe} from './browser-probe.mjs';
+import {verifyTaskGateways} from './task-gateways-probe.mjs';
 import {verifySettingsAlbum} from './settings-album-probe.mjs';
 import {createGameSetup} from './browser-game-setup.mjs';
 const plan=JSON.parse(readFileSync('ci-plan.json','utf8')),theme=process.env.UI_THEME||'neutral',report=[];
@@ -12,6 +13,7 @@ await runBrowserProbe({theme,outputDirectory:'ui-smoke/critical/'+theme},async a
   await cmd('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<600});
   await cmd('Emulation.setTouchEmulationEnabled',{enabled:width<600});
   if(plan.games.includes('memory'))await verifySettingsAlbum(api);
+  if(theme===plan.themes[0]&&width===plan.sizes[0][0])await verifyTaskGateways(api);
   for(const game of plan.games){
    console.log('Checking',theme,game,width,height);
    const tasks={memory:'one-many',matching:plan.phonetics?'sound-analysis':'composition',sorting:'parity',conveyor:'comparison',transformations:'speech-count'};
@@ -58,10 +60,10 @@ await runBrowserProbe({theme,outputDirectory:'ui-smoke/critical/'+theme},async a
    }else if(game==='transformations'){
     assert(await evaluate("!!document.querySelector('.v-transformation-chamber')"),'Transformation backdrop is missing');
     await evaluate("document.querySelector('.transformation-actions button[aria-label^=Показать]').click()");
-    await until("document.body.textContent.includes('Следующее задание через 5 секунд')");
+    await until("document.body.textContent.includes('Следующее задание через 3 секунды')");
     if(theme===plan.themes[0]&&width===plan.sizes[0][0]){
      await evaluate("document.querySelector('button[aria-label=Пауза]').click()");
-     const status=await evaluate("document.querySelector('.v-toolbar-counters').textContent");await sleep(5100);
+     const status=await evaluate("document.querySelector('.v-toolbar-counters').textContent");await sleep(3100);
      assert.equal(await evaluate("document.querySelector('.v-toolbar-counters').textContent"),status,'Paused step advanced');
      await evaluate("document.querySelector('.overlay button[aria-label=Продолжить]').click()");
     }
@@ -71,9 +73,11 @@ await runBrowserProbe({theme,outputDirectory:'ui-smoke/critical/'+theme},async a
    }
    await sleep(120);
    assert(await evaluate("(()=>{const host=document.createElement('div');host.className='v-stack';host.style.cssText='position:absolute;visibility:hidden;width:200px';host.innerHTML='<div style=\"height:10px;--v-space-after:12px\"></div><div style=\"height:10px;--v-space-before:20px\"></div>';document.querySelector('.v-root').append(host);const [a,b]=host.children;const gap=b.getBoundingClientRect().top-a.getBoundingClientRect().bottom;host.remove();return Math.abs(gap-20)<1})()"),'Adjacent spacing must collapse to maximum');
-   assert(await evaluate("[...document.querySelectorAll('.v-card[data-surface=programmatic]:not([data-card-key]),.v-card-surface[data-surface=programmatic],.v-flip-front[data-surface=programmatic]')].every(e=>getComputedStyle(e).backgroundImage.indexOf('.webp')===-1)"),'Text must use programmatic surfaces');
+   assert(await evaluate("[...document.querySelectorAll('.v-card[data-surface=programmatic]:not([data-card-key]),.v-card-surface[data-surface=programmatic],.v-flip-front[data-surface=programmatic]')].every(e=>getComputedStyle(e).backgroundImage.indexOf('.webp')===-1)"),'Narrow text uses programmatic surfaces');
 
    assert(await evaluate("[...document.querySelectorAll('.v-game-copy')].filter(e=>e.getBoundingClientRect().width>0).every(e=>{const t=e.firstElementChild;return t&&t.scrollWidth<=e.clientWidth+2&&t.scrollHeight<=e.clientHeight+2})"),'Game text does not fit '+game);
+   assert(await evaluate("[...document.querySelectorAll('.v-card[data-surface=programmatic],.v-card-surface[data-surface=programmatic]')].every(e=>{const r=e.getBoundingClientRect();return r.width/r.height>1.6})"),'Programmatic skin on a square card');
+   if(game==='memory'){assert(await evaluate("[...document.querySelectorAll('.v-flip-front')].every(e=>e.dataset.surface==='picture'&&getComputedStyle(e,'::before').borderImageSource.includes('.webp'))"),'Memory uses themed nine-slice fronts');assert(await evaluate("[...document.querySelectorAll('.v-flip-back')].every(e=>parseFloat(getComputedStyle(e).webkitTextStrokeWidth)>0&&parseFloat(getComputedStyle(e.querySelector('.v-game-copy-text')).fontSize)>e.clientWidth*.4)"),'Back labels are adaptive and outlined');}
    if(game==='memory')assert(await evaluate("getComputedStyle(document.querySelector('.v-scene-camera')).backgroundImage!=='none'&&getComputedStyle(document.querySelector('.zg-memory-stage')).backgroundImage==='none'"),'Background must belong to the optical camera');
    if(width===plan.sizes[0][0])await screenshot(game);
    report.push({game,theme,width,height,started:true,pauseResume:true,action:true});

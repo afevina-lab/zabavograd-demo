@@ -8,7 +8,7 @@ import { QuantitySlider } from "../QuantitySlider.tsx";
 import { Icon } from "../visual/primitives/Icon.tsx";
 import { ThemePicker } from "../design-system/ThemePicker.tsx";
 import { ChallengeSettings as Challenges } from "../design-system/ChallengeSettings.tsx";
-import { includesReading, includesSyllables } from "../reading.ts";
+import { compatibleMemoryMode, includesReading, includesSyllables } from "../reading.ts";
 import { CardArtwork } from "../CardArtwork.tsx";
 import { defaultFilters, type MemoryMode } from "../model.ts";
 import { MaterialSettings } from "../MaterialSettings.tsx";
@@ -16,7 +16,7 @@ import type {useMemoryController} from '../game-controllers/MemoryController.tsx
 export default function MemorySettings({context}:{context:ReturnType<typeof useMemoryController>}){
  const {readPrefs,prefs,formatTime,lifeCount,setLifeCount,lifeMode,setLifeMode,stageRef,cameraRef,board,setBoard,requestedMode,setMode,captions,setCaptions,learning,setLearning,settingsOpen,setSettingsOpen,mode,derivedKind,gameRoot,deal,setDeal,soundOn,setSoundOn,roundPlan,rounds,setRounds,sessionStats,playSound,nextRound,words,loadError,filters,setFilters,pairs,setPairs,theme,setTheme,preview,setPreview,timed,setTimed,seconds,setSeconds,withLives,setWithLives,selectionOverride,setSelectionOverride,round,setRound,paused,setPaused,previewLeft,setPreviewLeft,showPicker,setShowPicker,chosen,setChosen,search,setSearch,message,setMessage,pairAnimating,setPairAnimating,matchedKey,undo,pausedRef,rawPool,rawManualPool,prepared,manualPool,pool,automaticSelection,overrideCurrent,selection,manual,cardCount,best,active,setFilter,launchMemory,start,shuffle,openPicker}=context;
  return <SettingsWindow game="Мемори" layout={{
- taskSearch:<TaskSearch game="memory" words={words} onPick={preset=>{setLearning(preset.learning);setFilters({...preset.filters||defaultFilters});setMode(preset.presentation==='pictures'?'image-image':'word-word');setPairs(Math.max(3,Math.min(8,preset.count)))}}/>,
+ taskSearch:<TaskSearch game="memory" words={words} onPick={preset=>{setLearning(preset.learning);setFilters({...preset.filters||defaultFilters});setMode(compatibleMemoryMode('image-image',preset.learning));setPairs(Math.max(3,Math.min(8,preset.count)))}}/>,
  contentAs:"aside",contentClassName:"settings",
  material:<><SettingsGroup disabled={!!active}><section className="v-settings-section settings-block" data-setup-section="material"><MaterialSettings game="memory" textDisplayProvided={mode==='word-word'||mode==='word-image'||captions} words={words} f={filters} setF={setFilter} l={learning} setL={setLearning}/>
 

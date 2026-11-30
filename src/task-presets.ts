@@ -5,7 +5,7 @@ import {initialLearning,defaultSoundRule,confirmSoundSelection,groups,type Learn
 import {alphabet,type ContentKind} from './reading.ts';
 import {defaultFilters} from './model.ts';
 import type {Filters,Word} from './material-types.ts';
-export type TaskPreset={id:string;title:string;description:string;kind?:'topic'|'phonetic'|'structure'|'math';letter?:string;filters?:Filters;learning:Learning;presentation:'pictures'|'words';count:number;sorting?:{name:string;learning:Learning;count:number;filters?:Filters}[]};
+export type TaskPreset={editor?:'sounds'|'letters'|'standard';id:string;title:string;description:string;kind?:'topic'|'phonetic'|'structure'|'math';letter?:string;filters?:Filters;learning:Learning;presentation:'pictures'|'words';count:number;sorting?:{name:string;learning:Learning;count:number;filters?:Filters}[]};
 const normalize=(value:string)=>value.toLocaleLowerCase('ru').replaceAll('ё','е').replaceAll('’',"'").trim();
 const settings=(types:number[],untyped=false):Filters=>({...defaultFilters,types,untyped});
 export function buildTaskPresets(words:Word[],game:Mechanic='memory'):TaskPreset[]{
@@ -38,6 +38,12 @@ export function buildTaskPresets(words:Word[],game:Mechanic='memory'):TaskPreset
   const sorting=game==='sorting'?answers.filter(answer=>rows.filter(w=>w.exercise!.group===answer).length>=2).slice(0,4).map(answer=>({name:answer,learning:{...learning,exercise:{...options,target:answer}},count:Math.min(4,rows.filter(w=>w.exercise!.group===answer).length)})):undefined;
   presets.push({id:'exercise:'+task.id,title:task.title,description:task.module+' · '+task.category,learning,presentation:'words',count:Math.min(task.id==='speech-count'?5:8,rows.length),sorting});
  }
+ presets.push(
+ {id:'setup:automation',title:'Автоматизация звуков',description:'Выбор звуков и позиций',editor:'sounds',learning:{...initialLearning,mode:'automation',contentKinds:['words']},filters:{...defaultFilters},presentation:'pictures',count:6},
+ {id:'setup:differentiation',title:'Дифференциация звуков',description:'Выбор целевых звуков',editor:'sounds',learning:{...initialLearning,mode:'differentiation',contentKinds:['words']},filters:{...defaultFilters},presentation:'pictures',count:6},
+ {id:'setup:reading',title:'Буквы, слоги и слова',description:'Чтение: выбор букв и материала',editor:'letters',learning:{...initialLearning,mode:'reading',contentKinds:['words']},filters:{...defaultFilters},presentation:'words',count:6},
+ {id:'setup:structure',title:'Слоговая структура',description:'Выбор типов слоговой структуры',editor:'standard',learning:{...initialLearning,mode:'structure'},filters:settings([]),presentation:'pictures',count:6},
+ {id:'setup:arithmetic',title:'Арифметические действия',description:'Выбор операций и числового диапазона',editor:'standard',learning:{...initialLearning,mode:'math',math:{kind:'examples',target:10,add:true,subtract:true,multiply:false,divide:false}},filters:{...defaultFilters},presentation:'words',count:6});
  return presets;
 }
 export function findTaskPresets(presets:TaskPreset[],query:string){
