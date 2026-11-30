@@ -1,37 +1,27 @@
 import assert from 'node:assert/strict';
-import {setDifficulty} from './browser-game-setup.mjs';
-/** Exercise the shared menu through its visible controls before playing. */
-export async function verifySettingsAlbum({cmd,evaluate,until,origin,themeIndex,screenshot}){
+import {setDifficulty,setThemeChoice,openAlbumTab} from './browser-game-setup.mjs';
+export async function verifySettingsAlbum(api){
+ const {cmd,evaluate,until,origin,themeIndex,screenshot}=api;
  const click=async text=>{await evaluate(`[...document.querySelectorAll('button')].find(e=>e.textContent.trim()===${JSON.stringify(text)})?.click()`)};
- await cmd('Page.navigate',{url:origin+'?game=memory'});await until("!!document.querySelector('.v-task-tile')");
- await evaluate("document.querySelectorAll('.v-theme-choice button')["+themeIndex+"].click()");
+ await cmd('Page.navigate',{url:origin+'?game=memory'});await until("document.querySelectorAll('.v-task-tile').length===6");await setThemeChoice(api,themeIndex);
+ assert.deepEqual(await evaluate("[...document.querySelectorAll('.v-task-tile strong')].map(e=>e.textContent)"),['Окружающий мир','Грамота и чтение','Развитие речи','Математика','Русский язык','Иностранные языки']);
+ assert(await evaluate("!document.body.innerText.includes('Настроить параметры вручную')"));
+ if(await evaluate('innerWidth<=780')){assert(await evaluate("!document.querySelector('.v-lesson-card,.v-settings-appearance')&&[...document.querySelectorAll('[role=tab]')].some(e=>e.textContent==='Предпросмотр')"));await openAlbumTab(api,'Предпросмотр');}
  assert.equal(await evaluate("document.querySelectorAll('.v-difficulty.is-required').length"),2);
- assert(await evaluate("document.querySelectorAll('.v-settings-workspace>.v-surface--panel,.v-settings-workspace>.v-album-editor.v-surface--panel').length===3&&!document.querySelector('.v-settings.v-surface--panel')"),'Three independent framed fields');
- assert(await evaluate("!document.querySelector('.v-difficulty button,.v-difficulty input[type=number]')"),'Difficulty uses sliders only');
- await evaluate("document.querySelector('input[aria-label=\"Поиск задачи\"]').focus()");await cmd('Input.insertText',{text:'грибы'});
- await until("[...document.querySelectorAll('.v-task-suggestions button')].some(e=>e.querySelector('strong')?.textContent==='Грибы')");
- await evaluate("[...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent==='Грибы').click();document.querySelector('.v-lesson-toggle').click()");
- await setDifficulty({cmd,evaluate},'Сложность материала',3);await setDifficulty({cmd,evaluate},'Сложность игры',3);
- await click('Задание');await evaluate("document.querySelector('button[aria-label=\"Уменьшить: Количество пар\"]').click()");
- const quantity=await evaluate("document.querySelector('input[aria-label=\"Количество пар — точное количество\"]').value");
- await setDifficulty({cmd,evaluate},'Сложность материала',2);
- assert.equal(await evaluate("document.querySelector('input[aria-label=\"Количество пар — точное количество\"]').value"),quantity,'Material difficulty must not overwrite manual game quantity');
- await click('Правила');await evaluate("document.querySelector('.challenge').open=true;[...document.querySelectorAll('.challenge label')].find(e=>e.textContent.startsWith('На время')).querySelector('input').click()");
- await evaluate("document.querySelector('button[aria-label=\"Увеличить: Лимит времени, мин.\"]').click()");
- const timer=await evaluate("document.querySelector('input[aria-label=\"Лимит времени, мин. — точное количество\"]').value");
- await setDifficulty({cmd,evaluate},'Сложность игры',4);
- assert(await evaluate("document.querySelector('.v-lesson-parameters').textContent.includes('Количество: "+quantity+"')"),'Manual quantity must survive a game profile change');
- await evaluate("document.querySelectorAll('.v-theme-choice button')["+((themeIndex+1)%4)+"].click()");
- assert.equal(await evaluate("document.querySelector('input[aria-label=\"Лимит времени, мин. — точное количество\"]').value"),timer,'Manual timer must survive profile and theme changes');
- await evaluate("document.querySelectorAll('.v-theme-choice button')["+themeIndex+"].click()");
- await click('Материал');await click('＋ Дополнительные условия');
- assert(await evaluate("!![...document.querySelectorAll('[data-rule-kind=additional] button')].find(e=>e.offsetWidth&&e.textContent.includes('Новое правило'))"));
- await click('‹ К параметрам материала');await click('− Исключения');
- assert(await evaluate("!![...document.querySelectorAll('[data-rule-kind=exclusions] button')].find(e=>e.offsetWidth&&e.textContent.includes('Добавить исключение'))"));
- await click('‹ К параметрам материала');
+ await setDifficulty(api,'Сложность материала',3);assert.equal(await evaluate("document.querySelectorAll('.v-difficulty.is-required').length"),1);await setDifficulty(api,'Сложность игры',3);
+ await openAlbumTab(api,'Материал');
+ assert(await evaluate("[...document.querySelectorAll('.v-task-tile')].every(e=>{const r=e.getBoundingClientRect();return Math.abs(r.width-r.height)<2&&r.width>=108})"),'Square comfortable tiles');
+
+ const tile=async title=>{await evaluate('[...document.querySelectorAll(\'.v-task-tile\')].find(e=>e.querySelector(\'strong\')?.textContent==='+JSON.stringify(title)+').click()')};
+ await tile('Окружающий мир');await click('Далее');await tile('Растительный мир и грибы');await click('Далее');await tile('Фрукты');await tile('Грибы');assert.equal(await evaluate("document.querySelectorAll('.v-task-tile[aria-pressed=true]').length"),2);await click('Далее');await until("!document.querySelector('.v-task-catalog')");
+ if(await evaluate('innerWidth<=780'))await openAlbumTab(api,'Предпросмотр');assert.equal(await evaluate("document.querySelector('.v-lesson-task strong').textContent"),'Растительный мир и грибы');assert(await evaluate("document.querySelector('.v-selected-subtopics').textContent.includes('Фрукты')&&document.querySelector('.v-selected-subtopics').textContent.includes('Грибы')"));await openAlbumTab(api,'Материал');
+ await evaluate("document.querySelector('input[aria-label=\"Поиск задачи\"]').focus()");await cmd('Input.insertText',{text:'грибы'});await until("[...document.querySelectorAll('.v-task-suggestions button')].some(e=>e.querySelector('strong')?.textContent==='Грибы')");await evaluate("[...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent==='Грибы').click()");
+ await openAlbumTab(api,'Задание');assert.equal(await evaluate("document.querySelectorAll('.v-settings-body h2').length"),1,'One assignment heading');
+ await evaluate("document.querySelector('button[aria-label=\"Уменьшить: Количество пар\"]').click()");const quantity=await evaluate("document.querySelector('input[aria-label=\"Количество пар — точное количество\"]').value");await setDifficulty(api,'Сложность материала',2);assert.equal(await evaluate("document.querySelector('input[aria-label=\"Количество пар — точное количество\"]').value"),quantity);
+ await openAlbumTab(api,'Правила');assert(await evaluate("document.querySelector('.challenge').tagName==='SECTION'&&!document.querySelector('.challenge summary')"),'Time and lives are always visible');
+ await evaluate("[...document.querySelectorAll('.challenge label')].find(e=>e.textContent.startsWith('На время')).querySelector('input').click();document.querySelector('button[aria-label=\"Увеличить: Лимит времени, мин.\"]').click()");const timer=await evaluate("document.querySelector('input[aria-label=\"Лимит времени, мин. — точное количество\"]').value");await setDifficulty(api,'Сложность игры',4);await setThemeChoice(api,(themeIndex+1)%4);assert.equal(await evaluate("document.querySelector('input[aria-label=\"Лимит времени, мин. — точное количество\"]').value"),timer);await setThemeChoice(api,themeIndex);
+ await openAlbumTab(api,'Материал');await click('＋ Дополнительные условия');assert(await evaluate("!![...document.querySelectorAll('[data-rule-kind=additional] button')].find(e=>e.offsetWidth&&e.textContent.includes('Новое правило'))"));await click('‹ К параметрам материала');await click('− Исключения');assert(await evaluate("!![...document.querySelectorAll('[data-rule-kind=exclusions] button')].find(e=>e.offsetWidth&&e.textContent.includes('Добавить исключение'))"));await click('‹ К параметрам материала');
  if(screenshot)await screenshot('album-configured-'+await evaluate('innerWidth'));
- await evaluate("(()=>{const e=document.querySelector('select[aria-label=Игра]');e.value='matching';e.dispatchEvent(new Event('change',{bubbles:true}))})()");
- await until("document.querySelector('.v-settings')?.dataset.settingsGame==='matching'&&document.querySelector('.v-lesson-task strong')?.textContent==='Грибы'");
- assert.equal(await evaluate("document.querySelectorAll('.v-difficulty.is-required').length"),0,'Compatible game handoff retains chosen levels');
- assert(await evaluate("document.querySelector('.v-lesson-parameters').textContent.includes('Грибы')"));
+ if(await evaluate('innerWidth<=780'))await openAlbumTab(api,'Предпросмотр');
+ await evaluate("(()=>{const e=document.querySelector('select[aria-label=Игра]');e.value='matching';e.dispatchEvent(new Event('change',{bubbles:true}))})()");await until("document.querySelector('.v-settings')?.dataset.settingsGame==='matching'");if(await evaluate('innerWidth<=780'))await openAlbumTab(api,'Предпросмотр');await until("document.querySelector('.v-lesson-task strong')?.textContent==='Грибы'");assert.equal(await evaluate("document.querySelectorAll('.v-difficulty.is-required').length"),0);
 }

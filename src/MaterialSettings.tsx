@@ -23,7 +23,7 @@ export function MaterialSettings({game='memory',groupIndex=0,words,f,setF,l,setL
   if(mode==='saved'){setUsingSaved(true);return;}
   setUsingSaved(false);setF({topic:'',subcategory:'',noOpposition:false});
   if(mode==='structure')setF({types:[],untyped:false});
-  setL({...initialLearning,mode,...(mode==='exercise'?{exercise:{task:availableExerciseTasks(words,game)[0]?.id||'',game,level:'positions' as const,sound:'с'}}:{}),reading:{splitSyllables:l.reading?.splitSyllables}});
+  setL({...initialLearning,mode,categoryPaths:mode==='math'?undefined:l.categoryPaths,materialDifficulty:l.materialDifficulty,...(mode==='exercise'?{exercise:{task:availableExerciseTasks(words,game)[0]?.id||'',game,level:'positions' as const,sound:'с'}}:{}),reading:{splitSyllables:l.reading?.splitSyllables}});
  };
  return <div className="v-material-fields setup-material-fields" data-material-editor={editor}>{!hideTask&&<GameSelect invalid={required} hideLabel label="Учебная задача" value={usingSaved?'saved':l.mode==='differentiation'?'automation':l.mode} onChange={mode=>changeMode(mode as Learning['mode']|'saved')}>{learningModes.map(([mode,label])=><option key={mode} value={mode}>{label}</option>)}</GameSelect>}{usingSaved&&!nested?<SavedMaterialSets words={words} learning={l} filters={f} setLearning={setL} setFilters={setF}/>:<>{l.mode==='exercise'&&<ExerciseSettings words={words} l={l} setL={setL} game={game} groupIndex={groupIndex}/>}
 {l.mode==='math'&&<MathSettingsPanel allowComposition={!['memory','sorting'].includes(game)} l={l} setL={setL}/>}

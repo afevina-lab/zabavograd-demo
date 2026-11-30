@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {buildTaskPresets} from '../src/task-presets.ts';
-import {buildTaskCatalog} from '../src/settings/task-catalog.ts';
+import {buildTaskCatalog,combineTaskPresets,sharedTaskTitle} from '../src/settings/task-catalog.ts';
 import {gameRecommendations,materialPreference,recommendedSeconds} from '../src/settings/difficulty.ts';
 import {learningPool,initialLearning} from '../src/learning.ts';
 import {defaultFilters} from '../src/model.ts';
@@ -21,3 +21,7 @@ test('Reading by topic keeps reading mode and restricts the actual pool to that 
 test('Memory time accounts for nonlinear pair search; profiles distinguish mechanics',()=>{
  const six=recommendedSeconds('memory',6,3,3),twelve=recommendedSeconds('memory',12,3,3);assert(twelve>six*2);assert(recommendedSeconds('memory',6,3,3,true)<six);assert(recommendedSeconds('sorting',6,3,3)!==six);assert(gameRecommendations('memory',1).quantity<gameRecommendations('memory',5).quantity);
 });
+
+test('Several topics merge into ordinary criteria and use the shared parent title',()=>{const presets=buildTaskPresets(words),p=presets.filter(p=>p.id==='category:Животные/Домашние/Кошки'||p.id==='category:Животные/Домашние/Коровы');const nodes=p.map(p=>({id:'Окружающий мир/'+p.id.slice(9),title:p.title,children:[]}));const title=sharedTaskTitle(nodes);assert.equal(title,'Домашние');const combined=combineTaskPresets(p,title)!;assert.equal(combined.title,title);assert.equal(learningPool(words,defaultFilters,combined.learning).length,12);assert.equal(combineTaskPresets([p[0],presets.find(p=>p.learning.mode==='math')!],title),null)});
+
+test('Multiple sorting topics never introduce an unselected peer category',()=>{const more=[...words,...words.slice(0,3).map((w,i)=>({...w,id:'dog'+i,categories:['Животные/Домашние/Собаки']}))];const p=buildTaskPresets(more,'sorting').filter(p=>['category:Животные/Домашние/Коровы','category:Животные/Домашние/Собаки'].includes(p.id));const merged=combineTaskPresets(p,'Домашние')!;assert.deepEqual(merged.sorting!.map(g=>g.name),['Коровы','Собаки']);assert.equal(sharedTaskTitle([{id:'Окружающий мир/Животный мир/Дикие животные',title:'Дикие животные',children:[]},{id:'Окружающий мир/Животный мир/Животные севера',title:'Животные севера',children:[]}]),'Животные')});

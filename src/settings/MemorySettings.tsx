@@ -18,7 +18,7 @@ export default function MemorySettings({context}:{context:ReturnType<typeof useM
  return <SettingsWindow game="Мемори" layout={{
  taskSearch:<TaskSearch game="memory" words={words} onPick={preset=>{setLearning(preset.learning);setFilters({...preset.filters||defaultFilters});setMode(preset.presentation==='pictures'?'image-image':'word-word');setPairs(Math.max(3,Math.min(8,preset.count)))}}/>,
  contentAs:"aside",contentClassName:"settings",
- material:<><SettingsGroup disabled={!!active}><section className="v-settings-section settings-block" data-setup-section="material"><h2>Учебный материал</h2><MaterialSettings game="memory" textDisplayProvided={mode==='word-word'||mode==='word-image'||captions} words={words} f={filters} setF={setFilter} l={learning} setL={setLearning}/>
+ material:<><SettingsGroup disabled={!!active}><section className="v-settings-section settings-block" data-setup-section="material"><MaterialSettings game="memory" textDisplayProvided={mode==='word-word'||mode==='word-image'||captions} words={words} f={filters} setF={setFilter} l={learning} setL={setLearning}/>
 
  </section></SettingsGroup></>,
  task:<><SettingsGroup disabled={!!active}><section className="v-settings-section settings-block" data-setup-section="task"><h2>Задание</h2><QuantitySlider label="Количество пар" value={pairs} min={3} max={Math.max(3,Math.min(10,Math.floor(rawPool.length/rounds)))} onChange={setPairs}/>
