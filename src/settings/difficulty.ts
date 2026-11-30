@@ -4,7 +4,7 @@ export type Difficulty=1|2|3|4|5;
 export const DIFFICULTY_LABELS=['Очень простая','Простая','Средняя','Сложная','Очень сложная'] as const;
 export function gameRecommendations(game:string,level:Difficulty){
  const n=level-1;
- return {quantity:(game==='memory'?[3,4,6,8,10]:game==='sorting'?[2,3,4,6,8]:game==='matching'?[2,3,4,6,8]:[6,8,12,18,24])[n],speed:n<2?'easy':n===2?'medium':'hard'} as const;
+ return {level,quantity:(game==='memory'?[3,4,6,8,10]:game==='sorting'?[2,3,4,6,8]:game==='matching'?[2,3,4,6,8]:[6,8,12,18,24])[n],speed:n<2?'easy':n===2?'medium':'hard'} as const;
 }
 /** Recommendations only: never remove an explicitly requested topic, sound or form. */
 export function materialPreference(w:Word,l:Learning):number{

@@ -58,14 +58,16 @@ const preparation=useMemo(()=>{try{if(!legal)throw Error('Выберите со�
  },[legal,material,condition,count,max,learning,positives,negatives,words,shuffleKey,manualIds,mathKind,add,subtract,multiply,divide,includeZero]);
 useEffect(()=>setGameSound(sound),[sound]);
 useGameSoundOutcome(limits.lost?'lose':state?.finished?(limits.stars(state.correct,deck.length)>0?'win':'lose'):null);
-function loadRound(next:ConveyorCard[]){resetSoundCombo();enterGameViewport();limits.reset();setDeck(next);const initial=startConveyor(next);latest.current=initial;setState(initial);setPaused(false);setMessage('');}
+const countedMisses=useRef(0);
+useEffect(()=>{const count=state?.missed||0;if(count>countedMisses.current&&(learning.mode==='exercise'||condition!=='none'))limits.mistake(count-countedMisses.current,'missed:'+count);countedMisses.current=count},[state?.missed]);
+function loadRound(next:ConveyorCard[]){countedMisses.current=0;resetSoundCombo();enterGameViewport();limits.reset();setDeck(next);const initial=startConveyor(next);latest.current=initial;setState(initial);setPaused(false);setMessage('');}
 function start(){if(preparation.error)return;loadRound(preparation.deck);}
 useEffect(()=>{
   if(!state||state.finished||paused||limits.lost)return;
   let frame=0,last=0;const move=(now:number)=>{const elapsed=last?(now-last)/1000:0;if(last)setState(s=>s?stepConveyor(s,deck,level,elapsed,(learning.mode==='exercise'||condition!=='none')):s);last=now;frame=requestAnimationFrame(move)};frame=requestAnimationFrame(move);return()=>cancelAnimationFrame(frame);
  },[Boolean(state),state?.finished,paused,deck,level,condition,limits.lost]);
 useEffect(()=>{const handler=()=>{if(document.hidden)setPaused(true)};document.addEventListener('visibilitychange',handler);return()=>document.removeEventListener('visibilitychange',handler)},[]);
-function answer(yes:boolean){const current=latest.current;if(!current||paused||current.finished||limits.lost)return;const active=conveyorTarget(current);if(!active)return;const conditional=learning.mode==='exercise'||condition!=='none';const correct=conditional?yes===active.card.expected:yes;if(!correct)limits.mistake();const next=answerConveyor(current,yes,conditional,MOTION.conveyorFeedbackMs/1000);latest.current=next;setState(next);playGameSound(correct?'match':'wrong',theme,sound);}
+function answer(yes:boolean){const current=latest.current;if(!current||paused||current.finished||limits.lost)return;const active=conveyorTarget(current);if(!active)return;const conditional=learning.mode==='exercise'||condition!=='none';const correct=conditional?yes===active.card.expected:yes;if(!correct)limits.mistake(1,'answer:'+active.card.id);const next=answerConveyor(current,yes,conditional,MOTION.conveyorFeedbackMs/1000);latest.current=next;setState(next);playGameSound(correct?'match':'wrong',theme,sound);}
 useEffect(()=>{const handler=(e:KeyboardEvent)=>{if((e.target as HTMLElement).closest('input,select,textarea,button')||e.repeat)return;if(e.key==='ArrowRight'){e.preventDefault();answer(true)}if(e.key==='ArrowLeft'){e.preventDefault();answer(false)}};window.addEventListener('keydown',handler);return()=>window.removeEventListener('keydown',handler)});
 const active=state?conveyorTarget(state):undefined;
 useGameViewport(!!state);

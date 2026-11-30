@@ -2,7 +2,7 @@ import { usePairCamera } from "../design-system/usePairCamera.ts";
 import { useRoundPlan } from "../design-system/useRoundPlan.tsx";
 import { playGameSound, useGameSoundOutcome, setGameSound } from "../design-system/game-audio.ts";
 import { useGameViewport, enterGameViewport } from "../design-system/useGameViewport.ts";
-import { manualLives, type LifeMode } from "../life-policy.ts";
+import { automaticLives,memoryStars,memoryOpeningLimit,manualLives, type LifeMode } from "../life-policy.ts";
 import { usePreparedMaterial } from "../design-system/usePreparedMaterial.tsx";
 import { memoryLayout } from "../board-layout.ts";
 import { useLibrary } from "../useLibrary.ts";
@@ -18,7 +18,7 @@ const prefs=readPrefs();
 const formatTime=(n:number)=>`${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`;
 export function useMemoryController(){
 const [lifeCount,setLifeCount]=useState(5);
-const [lifeMode,setLifeMode]=useState<LifeMode>('manual');
+const [lifeMode,setLifeMode]=useState<LifeMode>('mistakes');
 const stageRef=useRef<HTMLDivElement>(null);
 const cameraRef=useRef<HTMLDivElement>(null);
 const [board,setBoard]=useState({width:800,height:560});
@@ -32,9 +32,9 @@ const [deal,setDeal]=useState(0);
 const [soundOn,setSoundOn]=useState(true);
 const roundPlan=useRoundPlan<Word>('memory');
 const {rounds,setRounds}=roundPlan;
-const sessionStats=useRef({matched:0,turns:0,elapsed:0});
+const sessionStats=useRef({matched:0,turns:0,elapsed:0,excess:0,manual:0});
 function playSound(name:string){playGameSound(name,theme,soundOn)}
-function nextRound(){const next=roundPlan.advance(3);if(!next)return;if(round){sessionStats.current.matched+=round.matched.length;sessionStats.current.turns+=round.turns;sessionStats.current.elapsed+=round.elapsed;}playSound('deal');setPaused(false);undo.current=null;setMessage('');setRound(newRound(next,preview,timed?seconds:null,withLives?lifeCount:null,mode));setPreviewLeft(20);setDeal(n=>n+1);}
+function nextRound(){const next=roundPlan.advance(memoryStars(round?.matched.length||0,round?round.deck.length/2:0,round?.excess,round?.manualPenalties));if(!next)return;if(round){sessionStats.current.matched+=round.matched.length;sessionStats.current.turns+=round.turns;sessionStats.current.elapsed+=round.elapsed;sessionStats.current.excess+=round.excess||0;sessionStats.current.manual+=round.manualPenalties||0;}playSound('deal');setPaused(false);undo.current=null;setMessage('');setRound(newRound(next,preview,timed?seconds:null,withLives?lifeCount:null,mode,{openingLimit:memoryOpeningLimit(next.length,learning.gameDifficulty,preview,learning.materialDifficulty,mode),automaticLives:automaticLives(lifeMode)}));setPreviewLeft(20);setDeal(n=>n+1);}
 const {words,error:loadError}=useLibrary();
 const [filters,setFilters]=useState<Filters>(defaultFilters),[pairs,setPairs]=useState<number>(typeof prefs.pairs==='number'&&Number.isInteger(prefs.pairs)&&prefs.pairs>=3&&prefs.pairs<=10?prefs.pairs:6);
 const [theme,setTheme]=useTheme();
@@ -48,7 +48,7 @@ const [pairAnimating,setPairAnimating]=useState(false);
 useEffect(()=>{if(!pairAnimating)return;const t=setTimeout(()=>setPairAnimating(false),MOTION.matchMs);return()=>clearTimeout(t)},[pairAnimating]);
 const matchedKey=round?.matched.join('|')??'';
 usePairCamera(cameraRef,stageRef,round);
-const undo=useRef<number|null>(null);
+const undo=useRef<{lives:number;manualPenalties:number}|null>(null);
 const pausedRef=useRef(paused);
 pausedRef.current=paused;
 const rawPool=useMemo(()=>(mode==='image-image'?learningPool(words,filters,learning):distinctCaptions(learningPool(words,filters,learning))).filter(w=>hasMaterial(w,mode!=='word-word')),[words,filters,learning,mode]);
@@ -65,12 +65,12 @@ const cardCount=round?.deck.length||pairs*2;
 const best=memoryLayout(cardCount,board.width,board.height);
 const active=round?.phase==='playing'||round?.phase==='preview';
 useEffect(()=>{try{localStorage.setItem('zabavograd.preferences',JSON.stringify({...readPrefs(),pairs,theme,preview}))}catch{}},[pairs,theme,preview]);
-useEffect(()=>{if(!round||paused)return;if(round.phase==='preview'){const timer=setInterval(()=>setPreviewLeft(n=>Math.max(0,n-1)),1000);return()=>clearInterval(timer);}if(round.phase==='playing'){const timer=setInterval(()=>setRound(s=>s?tick(s):s),1000);return()=>clearInterval(timer);}},[round?.phase,paused]);
+useEffect(()=>{if(!round||paused||pairAnimating||round.open.length===2)return;if(round.phase==='preview'){const timer=setInterval(()=>setPreviewLeft(n=>Math.max(0,n-1)),1000);return()=>clearInterval(timer);}if(round.phase==='playing'){const timer=setInterval(()=>setRound(s=>s?tick(s):s),1000);return()=>clearInterval(timer);}},[round?.phase,paused,pairAnimating,round?.open.length]);
 useEffect(()=>{if(round?.phase==='preview'&&previewLeft===0)setRound(s=>s?{...s,phase:'playing'}:s)},[previewLeft,round?.phase]);
 useEffect(()=>{if(round?.open.length!==2||paused||round.phase!=='playing')return;const timer=setTimeout(()=>setRound(s=>s?{...s,open:[]}:s),MOTION.flipBackMs);return()=>clearTimeout(timer)},[round?.open,round?.phase,paused]);
-useEffect(()=>{function key(e:KeyboardEvent){const target=e.target as HTMLElement;if(target.matches('input,textarea,select')||target.isContentEditable||showPicker||settingsOpen||pausedRef.current||e.repeat)return;if(e.key==='F8'&&manualLives(lifeMode)){e.preventDefault();setRound(s=>{if(!s||s.phase!=='playing'||s.lives===null)return s;undo.current=s.lives;return removeLife(s)});}if(e.key==='F9'){e.preventDefault();setRound(s=>{if(!s||undo.current===null||s.lives===null||s.phase==='won'||(s.phase==='lost'&&s.remaining===0))return s;const lives=undo.current;undo.current=null;return {...s,lives,phase:'playing'}});}}window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[showPicker,settingsOpen,lifeMode]);
+useEffect(()=>{function key(e:KeyboardEvent){const target=e.target as HTMLElement;if(target.matches('input,textarea,select')||target.isContentEditable||showPicker||settingsOpen||pausedRef.current||e.repeat)return;if(e.key==='F8'&&manualLives(lifeMode)){e.preventDefault();setRound(s=>{if(!s||s.phase!=='playing'||s.lives===null)return s;undo.current={lives:s.lives,manualPenalties:s.manualPenalties||0};return removeLife(s)});}if(e.key==='F9'){e.preventDefault();setRound(s=>{if(!s||undo.current===null||s.lives===null||s.phase==='won'||(s.phase==='lost'&&s.remaining===0))return s;const {lives,manualPenalties}=undo.current;undo.current=null;return {...s,lives,manualPenalties,phase:'playing'}});}}window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[showPicker,settingsOpen,lifeMode]);
 const setFilter=(part:Partial<Filters>)=>setFilters(f=>({...f,...part}));
-function launchMemory(first:Word[]){enterGameViewport();sessionStats.current={matched:0,turns:0,elapsed:0};playSound('deal');setSettingsOpen(false);setDeal(n=>n+1);setRound(newRound(first,preview,timed?seconds:null,withLives?lifeCount:null,mode));setPreviewLeft(20);setPaused(false);undo.current=null;setMessage('');}
+function launchMemory(first:Word[]){enterGameViewport();sessionStats.current={matched:0,turns:0,elapsed:0,excess:0,manual:0};playSound('deal');setSettingsOpen(false);setDeal(n=>n+1);setRound(newRound(first,preview,timed?seconds:null,withLives?lifeCount:null,mode,{openingLimit:memoryOpeningLimit(first.length,learning.gameDifficulty,preview,learning.materialDifficulty,mode),automaticLives:automaticLives(lifeMode)}));setPreviewLeft(20);setPaused(false);undo.current=null;setMessage('');}
 function start(chosenWords:Word[]=selection){const permittedIds=new Set((manual?manualPool:pool).map(w=>w.id));if(chosenWords.length!==pairs*rounds||chosenWords.some(w=>!permittedIds.has(w.id))){setMessage('Недостаточно подходящего материала.');return;}roundPlan.request(chosenWords,first=>{setSelectionOverride({pool,pairs,rounds,words:chosenWords,manual});launchMemory(first)},{text:mode==='word-word',maxRounds:Math.max(1,Math.floor(chosenWords.length/3))});}
 function shuffle(){if(derivedKind){prepared.shuffle();return;}if(pool.length<pairs*rounds)return;setSelectionOverride({pool,pairs,rounds,words:balancedPick(pool,pairs*rounds,learning),manual:false});}
 function openPicker(){setChosen(selection.map(w=>w.id));setSearch('');setShowPicker(true);}

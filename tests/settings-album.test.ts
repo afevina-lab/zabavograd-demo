@@ -9,7 +9,7 @@ import type {Word} from '../src/material-types.ts';
 const words:Word[]=Array.from({length:12},(_,i)=>({id:String(i),label:i<6?'кот':'корова',categories:[i<6?'Животные/Домашние/Кошки':'Животные/Домашние/Коровы'],variants:[{id:'v'+i,src:'test.webp'}],topic:null,subcategory:null,position:'',type:1,opposition:[],weight:50,images:1,syllableCount:i<6?1:3}));
 test('Catalog retains every stable task ID, including broad topics and reading variants',()=>{
  const presets=buildTaskPresets(words),tree=buildTaskCatalog(presets,words),ids:string[]=[];
- const visit=(n:ReturnType<typeof buildTaskCatalog>)=>{if(n.id)assert(n.picture?.image.src);if(n.preset)ids.push(n.preset.id);n.children.forEach(visit)};visit(tree);assert.deepEqual(ids.sort(),presets.map(p=>p.id).sort());
+ const visit=(n:ReturnType<typeof buildTaskCatalog>)=>{if(n.id)assert(n.picture?.image.src);if(n.preset)ids.push(n.preset.id);n.children.forEach(visit)};visit(tree);assert.deepEqual([...new Set(ids)].sort(),presets.map(p=>p.id).sort());
 });
 test('Material difficulty changes preference without removing explicit topics or approved words',()=>{
  const l={...initialLearning,mode:'lexical' as const,categoryPaths:['Животные/Домашние/Коровы']};

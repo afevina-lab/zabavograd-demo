@@ -19,6 +19,7 @@ const [theme,setTheme]=useTheme(),[mode,setMode]=useState('family'),[size,setSiz
 const [manual,setManual]=useState<string[][]>([Array(2).fill('')]),[session,setSession]=useState<MatchGroup[]>([]),[bank,setBank]=useState<MatchElement[]>([]);
 const [placements,setPlacements]=useState<Record<string,string[]>>({}),[selected,setSelected]=useState<string|null>(null),[message,setMessage]=useState(''),[paused,setPaused]=useState(false);
 const [checkMode,setCheckMode]=useState('instant'),[verdict,setVerdict]=useState<Record<string,boolean>>({}),[finished,setFinished]=useState(false),[captions,setCaptions]=useState(false);
+const errorIds=useRef(new Set<string>());
 const limits=useGameLimits(session.length>0&&!finished,paused);
 const drag=useCardDrag(paused||finished||!!limits.lost);
 const [displayMode,setDisplayMode]=useState('image-image');
@@ -41,26 +42,26 @@ const maxCount=Math.min(8,kind&&!prepared.busy&&prepared.words.length<count?prep
 const setupError=validateGroups(groups,learning.mode==='math'?2:size)||(groups.length!==count&&(learning.mode==='math'||mode!=='manual')?'Недостаточно полных групп: уменьшите количество или измените материал.':'')||(learning.mode!=='math'&&mode==='manual'&&manual.some(row=>new Set(row).size!==row.length)?'Внутри одной группы выберите разные слова.':'');
 const placed=new Set(Object.values(placements).flat()),remaining=bank.filter(e=>!placed.has(e.id)),complete=remaining.length===0;
 useGameSoundOutcome(limits.lost?'lose':finished&&roundPlan.isLast?(Object.values(checkMatching(session,placements)).filter(Boolean).length>=bank.length*.3?'win':'lose'):null);
-function loadRound(next:MatchGroup[]){resetSoundCombo();enterGameViewport();limits.reset();setSession(next);setBank(shuffled(next.flatMap(g=>g.elements.slice(1))));setPlacements({});setVerdict({});setSelected(null);setFinished(false);setPaused(false);setMessage('');}
+function loadRound(next:MatchGroup[]){errorIds.current.clear();resetSoundCombo();enterGameViewport();limits.reset();setSession(next);setBank(shuffled(next.flatMap(g=>g.elements.slice(1))));setPlacements({});setVerdict({});setSelected(null);setFinished(false);setPaused(false);setMessage('');}
 function start(){if(setupError||prepared.busy)return;roundPlan.request(groups,loadRound,{text:displayMode==='word-word',groupSize:size,maxRounds:groups.length});}
-useEffect(()=>{if(!finished||limits.lost)return;const next=roundPlan.advance(limits.stars(Object.values(checkMatching(session,placements)).filter(Boolean).length,bank.length));if(next)loadRound(next)},[finished]);
+useEffect(()=>{if(!finished||limits.lost)return;const next=roundPlan.advance(limits.stars(bank.length-errorIds.current.size,bank.length));if(next)loadRound(next)},[finished]);
 function place(id:string,groupId:string){
  if(paused||finished||limits.lost)return;
  const existing=placements[groupId]||[],g=session.find(g=>g.id===groupId);
  if(!g||existing.length>=g.elements.length-1||placed.has(id))return;
  const next={...placements,[groupId]:[...existing,id]},v=checkMatching(session,next);
- if(checkMode==='instant'&&!v[id]){playGameSound('wrong');limits.mistake();setMessage('Попробуй другую группу.');setVerdict({[id]:false});setSelected(null);return;}
+ if(checkMode==='instant'&&!v[id]){playGameSound('wrong');errorIds.current.add(id);limits.mistake(1,'placement:'+id+':'+groupId);setMessage('Попробуй другую группу.');setVerdict({[id]:false});setSelected(null);return;}
  if(checkMode==='instant')playGameSound('match');setPlacements(next);setVerdict({});setMessage('');setSelected(null);
  if(checkMode==='instant'&&Object.values(next).flat().length===bank.length){setFinished(true);setMessage('Все элементы на своих местах!');}
  }
 function check(){
  if(!complete||paused||finished||limits.lost||Object.keys(verdict).length)return;const v=checkMatching(session,placements);setVerdict(v);
- const correct=Object.values(v).filter(Boolean).length;playGameSound(correct===bank.length?'match':'wrong');limits.mistake(bank.length-correct);setMessage('Верно: '+correct+' из '+bank.length+'.');
+ const correct=Object.values(v).filter(Boolean).length;playGameSound(correct===bank.length?'match':'wrong');for(const [id,ok]of Object.entries(v))if(!ok){errorIds.current.add(id);limits.mistake(1,'placement:'+id+':'+Object.keys(placements).find(g=>placements[g].includes(id)));}setMessage('Верно: '+correct+' из '+bank.length+'.');
  if(checkMode==='finish'||correct===bank.length)setFinished(true);
  }
 function retry(){setPlacements(p=>Object.fromEntries(Object.entries(p).map(([id,ids])=>[id,ids.filter(id=>verdict[id])])));setVerdict({});setMessage('Исправьте оставшиеся соответствия.');}
 function remove(id:string){if(paused||finished||limits.lost)return;setPlacements(p=>Object.fromEntries(Object.entries(p).map(([g,ids])=>[g,ids.filter(x=>x!==id)])));setVerdict({});setSelected(null);}
 function resize(n:number){setSize(n);setManual(rows=>rows.map(row=>Array.from({length:n},(_,i)=>row[i]||'')));if(n>3)setMode('manual');}
 useGameViewport(session.length>0);
-return {roundPlan,words,error,families,familyError,learning,setLearning,filters,setFilters,theme,setTheme,mode,setMode,size,setSize,count,setCount,manual,setManual,session,setSession,bank,setBank,placements,setPlacements,selected,setSelected,message,setMessage,paused,setPaused,checkMode,setCheckMode,verdict,setVerdict,finished,setFinished,captions,setCaptions,limits,drag,displayMode,setDisplayMode,groupDialog,available,kind,captionMode,visualWords,prepared,busy,shuffleKey,setShuffleKey,chosenGroups,setChosenGroups,familyCandidates,familyAvailable,candidates,displayCandidates,selectedGroups,groups,maxCount,setupError,placed,remaining,complete,loadRound,start,place,check,retry,remove,resize};
+return {errorIds,roundPlan,words,error,families,familyError,learning,setLearning,filters,setFilters,theme,setTheme,mode,setMode,size,setSize,count,setCount,manual,setManual,session,setSession,bank,setBank,placements,setPlacements,selected,setSelected,message,setMessage,paused,setPaused,checkMode,setCheckMode,verdict,setVerdict,finished,setFinished,captions,setCaptions,limits,drag,displayMode,setDisplayMode,groupDialog,available,kind,captionMode,visualWords,prepared,busy,shuffleKey,setShuffleKey,chosenGroups,setChosenGroups,familyCandidates,familyAvailable,candidates,displayCandidates,selectedGroups,groups,maxCount,setupError,placed,remaining,complete,loadRound,start,place,check,retry,remove,resize};
 }

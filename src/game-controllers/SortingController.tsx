@@ -4,7 +4,7 @@ import { useRoundPlan } from "../design-system/useRoundPlan.tsx";
 import { playGameSound, useGameSoundOutcome, setGameSound } from "../design-system/game-audio.ts";
 import { useGameViewport, enterGameViewport } from "../design-system/useGameViewport.ts";
 import { useElapsedTime } from "../design-system/GameLimits.tsx";
-import { automaticLives, manualLives, spendLives, type LifeMode } from "../life-policy.ts";
+import { recordErrors,automaticLives, manualLives, spendLives, type LifeMode } from "../life-policy.ts";
 import { useCardDrag } from "../design-system/useCardDrag.tsx";
 import { sortingLayout } from "../board-layout.ts";
 import { useLibrary } from "../useLibrary.ts";
@@ -29,7 +29,7 @@ const [lifeCount,setLifeCount]=useState(5);
 const [timed,setTimed]=useState(false),[seconds,setSeconds]=useState(120),[withLives,setWithLives]=useState(false),[remaining,setRemaining]=useState(120),[lives,setLives]=useState(5);
 const [items,setItems]=useState<SortItem[]>([]),[placements,setPlacements]=useState<Record<string,number>>({}),[selected,setSelected]=useState<string|null>(null),[wrong,setWrong]=useState<string[]>([]);
 const [running,setRunning]=useState(false),[paused,setPaused]=useState(false),[result,setResult]=useState(''),[sound,setSound]=useState(true);
-const [lifeMode,setLifeMode]=useState<LifeMode>('manual');
+const [lifeMode,setLifeMode]=useState<LifeMode>('mistakes');
 const instant=checkingMode==='instant';
 const field=useRef<HTMLDivElement>(null);
 const [fieldSize,setFieldSize]=useState({width:1200,height:650});
@@ -46,8 +46,9 @@ useEffect(()=>setGameSound(sound),[sound]);
 useGameSoundOutcome(result&&(roundPlan.isLast||withLives&&lives===0||timed&&remaining===0)?(stars>0?'win':'lose'):null);
 const clock=useElapsedTime(running&&!result,paused||checking);
 useEffect(()=>{if(!running||paused||result||checking||!timed)return;const t=setInterval(()=>setRemaining(v=>Math.max(0,v-1)),1000);return()=>clearInterval(t)},[running,paused,result,timed,checking]);
-useEffect(()=>{if(running&&!result&&((timed&&remaining===0)||(withLives&&lives===0)))setResult(timed&&remaining===0?'Время закончилось':'Жизни закончились')},[remaining,lives,running,result,timed,withLives]);
+useEffect(()=>{if(running&&!result&&((timed&&remaining===0)||(withLives&&lives===0))){if(checkTimer.current)clearTimeout(checkTimer.current);setChecking(false);setStars(starsForScore(items.filter(i=>i.accepted.includes(placements[i.word.id])&&!errorIds.current.has(i.word.id)).length,items.length));setResult(timed&&remaining===0?'Время закончилось':'Жизни закончились')}},[remaining,lives,running,result,timed,withLives]);
 useEffect(()=>{const handler=(e:KeyboardEvent)=>{if(!running||checking||paused||!withLives||e.repeat||(e.target as HTMLElement).closest('input,textarea,select,[contenteditable=true]'))return;if(e.key==='F8'&&manualLives(lifeMode)&&!result){e.preventDefault();undo.current=lives;setLives(Math.max(0,lives-.5));}if(e.key==='F9'&&undo.current!==null&&result!=='Все карточки на своих местах!'&&!(timed&&remaining===0)){e.preventDefault();setLives(undo.current);undo.current=null;setResult('');}};window.addEventListener('keydown',handler);return()=>window.removeEventListener('keydown',handler)},[running,checking,paused,withLives,lives,result,timed,remaining,lifeMode]);
+const seenErrors=useRef(new Set<string>()),errorIds=useRef(new Set<string>());
 const pools=useMemo(()=>sortingPools(words,groups,exclusions,pictures),[words,groups,exclusions,pictures]);
 const preparation=useMemo(()=>{try{return {items:makeSorting(pools,groups.map(g=>g.count)),error:''}}catch(e){return {items:[],error:(e as Error).message}}},[pools,groups]);
 const previewItems=previewOverride?.source===preparation?previewOverride.items:preparation.items;
@@ -56,20 +57,20 @@ function applyManual(){
   try{const picked=makeSorting(pools.map(p=>p.filter(w=>chosen.includes(w.id))),groups.map(g=>g.count));setPreviewOverride({source:preparation,items:picked});window.dispatchEvent(new CustomEvent('zg:manual-word-selection',{detail:{ids:chosen}}));setPicker(false);setError('');}catch(e){setError((e as Error).message)}
  }
 function audio(name:string){playGameSound(name,theme,sound)}
-function loadRound(next:SortItem[]){clock.reset();enterGameViewport();setItems(shuffled(next));setStars(0);setScore('');setVerdict({});setChecking(false);setPlacements({});setSelected(null);setWrong([]);setResult('');setPaused(false);setRemaining(seconds);setLives(lifeCount);undo.current=null;setRunning(true);audio('deal')}
+function loadRound(next:SortItem[]){seenErrors.current.clear();errorIds.current.clear();clock.reset();enterGameViewport();setItems(shuffled(next));setStars(0);setScore('');setVerdict({});setChecking(false);setPlacements({});setSelected(null);setWrong([]);setResult('');setPaused(false);setRemaining(seconds);setLives(lifeCount);undo.current=null;setRunning(true);audio('deal')}
 function start(){if(preparation.error)return;roundPlan.request(previewItems,loadRound,{text:!pictures,maxRounds:Math.max(1,Math.min(...groups.map(g=>g.count))),key:item=>String(item.accepted[0])});}
 useEffect(()=>{if(!result||timed&&remaining===0||withLives&&lives===0)return;const next=roundPlan.advance(stars);if(next)loadRound(next);},[result]);
-function place(id:string,g:number){if(paused||result||checking)return;const item=items.find(i=>i.word.id===id);if(!item)return;if(instant&&!item.accepted.includes(g)){if(withLives&&automaticLives(lifeMode)){undo.current=lives;setLives(spendLives(lives));}setWrong([id]);setSelected(null);audio('wrong');setTimeout(()=>setWrong([]),MOTION.sortRetryMs);return;}const next={...placements,[id]:g};setPlacements(next);setSelected(null);audio(instant?'match':'click');if(instant&&items.every(i=>next[i.word.id]!==undefined)){setStars(withLives?starsForScore(lives,lifeCount):3);setResult('Все карточки на своих местах!');}}
+function place(id:string,g:number){if(paused||result||checking)return;const item=items.find(i=>i.word.id===id);if(!item)return;if(instant&&!item.accepted.includes(g)){errorIds.current.add(id);const fresh=recordErrors(seenErrors.current,[id+':'+g]);if(fresh&&withLives&&automaticLives(lifeMode)){undo.current=lives;setLives(spendLives(lives));}setWrong([id]);setSelected(null);audio('wrong');setTimeout(()=>setWrong([]),MOTION.sortRetryMs);return;}const next={...placements,[id]:g};setPlacements(next);setSelected(null);audio(instant?'match':'click');if(instant&&items.every(i=>next[i.word.id]!==undefined)){setStars(starsForScore(items.length-errorIds.current.size,items.length));setResult('Все карточки на своих местах!');}}
 function check(){
  if(checking||paused||result||items.some(i=>placements[i.word.id]===undefined))return;
   setChecking(true);setVerdict({});setSelected(null);
-  const bad=items.filter(i=>!i.accepted.includes(placements[i.word.id]));if(withLives&&automaticLives(lifeMode)&&bad.length){undo.current=lives;setLives(spendLives(lives,bad.length));}
+  const bad=items.filter(i=>!i.accepted.includes(placements[i.word.id]));bad.forEach(i=>errorIds.current.add(i.word.id));const fresh=recordErrors(seenErrors.current,bad.map(i=>i.word.id+':'+placements[i.word.id]));if(withLives&&automaticLives(lifeMode)&&fresh){undo.current=lives;setLives(spendLives(lives,fresh));}
   const ordered=groups.flatMap((_,g)=>items.filter(item=>placements[item.word.id]===g));
   let index=0;
   const reveal=()=>{
    if(index<ordered.length){const item=ordered[index++],ok=!bad.includes(item);setVerdict(v=>({...v,[item.word.id]:ok}));audio(ok?'match':'wrong');checkTimer.current=setTimeout(reveal,MOTION.sortVerdictMs);return;}
 
-   if(checkingMode==='finish'||!bad.length){setChecking(false);setStars(withLives?starsForScore(lives,lifeCount):starsForScore(items.length-bad.length,items.length));setScore('Верно: '+(items.length-bad.length)+' из '+items.length);setResult(bad.length?'Игра завершена':'Все карточки на своих местах!');}
+   if(checkingMode==='finish'||!bad.length){setChecking(false);setStars(starsForScore(items.length-errorIds.current.size,items.length));setScore('Верно: '+(items.length-bad.length)+' из '+items.length);setResult(bad.length?'Игра завершена':'Все карточки на своих местах!');}
    else{setWrong(bad.map(i=>i.word.id));checkTimer.current=setTimeout(()=>{setPlacements(p=>Object.fromEntries(Object.entries(p).filter(([id])=>!bad.some(i=>i.word.id===id))));setWrong([]);setVerdict({});setChecking(false);},MOTION.sortRetryMs);}
   };reveal();
  }

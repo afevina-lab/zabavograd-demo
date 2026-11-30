@@ -10,7 +10,7 @@ import {buildTaskPresets,type TaskPreset} from '../../task-presets.ts';
 import {buildTaskCatalog,combineTaskPresets,sharedTaskTitle,presetPath,type CatalogNode} from '../../settings/task-catalog.ts';
 import {useSettingsAlbum,MaterialEditorContext} from '../../settings/SettingsAlbumContext.tsx';
 import {DIFFICULTY_LABELS,type Difficulty} from '../../settings/difficulty.ts';
-export type SettingsSlots={title:string;taskSearch?:ReactNode;headerActions?:ReactNode;leading?:ReactNode;body?:ReactNode;primary?:ReactNode;material?:ReactNode;exclusions?:ReactNode;task?:ReactNode;rules?:ReactNode;secondary?:ReactNode;appearance?:ReactNode;footer:ReactNode;supplementary?:ReactNode};
+export type SettingsSlots={title:string;taskSearch?:ReactNode;headerActions?:ReactNode;headerLeading?:ReactNode;leading?:ReactNode;body?:ReactNode;primary?:ReactNode;material?:ReactNode;exclusions?:ReactNode;task?:ReactNode;rules?:ReactNode;secondary?:ReactNode;appearance?:ReactNode;footer:ReactNode;supplementary?:ReactNode};
 export type SettingsClasses={backdrop:string;frame:string;heading:string;actions:string;workspace:string;content:string;columns:string;column:string;notes:string;appearance:string;toggle:string;appearanceScroll:string;expanded:string;footer:string};
 export type SettingsLayoutProps=SettingsSlots&{classNames?:SettingsClasses;heading?:ReactNode;contentAs?:'main'|'div'|'aside'|'section';contentClassName?:string;overlay?:ReactNode};
 type NodeProps={children?:ReactNode;className?:string;disabled?:boolean;'data-setup-section'?:string;'data-size'?:string};
@@ -21,7 +21,7 @@ function DifficultyField({label,value,onChange}:{label:string;value:Difficulty|n
 
 const gameNames:Record<string,string>={memory:'Мемори',sorting:'Сортировка',matching:'Соотнесение',conveyor:'Конвейер',transformations:'Превращения'};
 const instructions:Record<string,string>={memory:'Открывай карточки и находи пары.',sorting:'Разложи карточки по подходящим группам.',matching:'Подбери к каждому заданию ответ.',conveyor:'Рассмотри карточку и выбери ответ.',transformations:'Рассмотри задание и назови ответ.'};
-export function SettingsLayout({title,taskSearch,headerActions,leading,body,primary,secondary,material,task,rules,exclusions,appearance,footer,supplementary,contentAs:Content='div',contentClassName='',overlay}:SettingsLayoutProps){
+export function SettingsLayout({title,taskSearch,headerActions,headerLeading,leading,body,primary,secondary,material,task,rules,exclusions,appearance,footer,supplementary,contentAs:Content='div',contentClassName='',overlay}:SettingsLayoutProps){
  const album=useSettingsAlbum(),titleId=useId(),[tab,setTab]=useState<AlbumTab>('material'),[catalog,setCatalog]=useState(true),[editor,setEditor]=useState<'main'|'additional'|'exclusions'>('main'),[chosen,setChosen]=useState(''),[note,setNote]=useState('');
  const [compact,setCompact]=useState(()=>matchMedia('(max-width:780px)').matches);
  useEffect(()=>{const media=matchMedia('(max-width:780px)'),change=()=>{setCompact(media.matches);if(!media.matches&&(tab==='preview'||tab==='appearance'))setTab('material')};media.addEventListener('change',change);return()=>media.removeEventListener('change',change)},[tab]);
@@ -31,18 +31,19 @@ export function SettingsLayout({title,taskSearch,headerActions,leading,body,prim
  const presets=useMemo(()=>buildTaskPresets(words,album?.game||search?.props.game||'memory').filter(search?.props.accept||(()=>true)),[words,album?.game,search?.props.accept]);
  const tree=useMemo(()=>words.length?buildTaskCatalog(presets,words):{id:'',title:'Загружаем учебные задачи…',children:[] as CatalogNode[]},[presets,words]);
  const current=step||{nodes:tree.children,selected:[],picked:[],title:tree.title};
- const toggle=(node:CatalogNode)=>setStep({...current,selected:current.selected.includes(node.id)?current.selected.filter(id=>id!==node.id):history.length&&current.title!=='Выберите учебную задачу'? [...current.selected,node.id]:[node.id]});
+ const available=current.nodes.filter(n=>n.preset||n.children.length);
+ const singleChoice=history.length===0||current.title==='Выберите учебную задачу'||available.length===1||available.every(n=>n.preset&&n.preset.kind!=='topic');
+ const toggle=(node:CatalogNode)=>{if(singleChoice){advanceCatalog([node]);return;}setStep({...current,selected:current.selected.includes(node.id)?current.selected.filter(id=>id!==node.id):[...current.selected,node.id]})};
  const learning=album?.learning,hasTask=Boolean(chosen||learning&&learning.mode!=='any');
  const ready=hasTask&&(!album||album.material!==null&&album.play!==null);
  const materialSections=material??body??primary,taskSections=task??secondary,ruleSections=rules;
  const openEditor=(next:'main'|'additional'|'exclusions'='main')=>{setTab('material');setCatalog(false);setEditor(next)};
  const choose=(p:TaskPreset)=>{search?.props.onPick(structuredClone(p));album?.taskSelected();setChosen(p.title);setChosenId(p.id);setSelectedLabels([]);setNote('');setCatalog(false);setEditor('main');setTab('material')};
  const taskTitle=chosen||(learning?.mode==='automation'?'Автоматизация звуков':learning?.mode==='reading'?'Чтение':learning?.mode==='lexical'?'Лексическая тема':learning?.mode==='math'?'Математика':learning?.mode==='exercise'?'Учебное задание':learning?.mode==='structure'?'Слоговая структура':'Выберите учебную задачу');
- const advanceCatalog=()=>{
- const nodes=current.nodes.filter(n=>current.selected.includes(n.id));if(!nodes.length)return;
- const picked=[...current.picked,...nodes.filter(n=>!n.children.length&&n.preset).map(n=>n.preset!)],children=nodes.flatMap(n=>n.children);
- if(children.length){setHistory(h=>[...h,current]);setStep({nodes:children,selected:[],picked,title:sharedTaskTitle(nodes,current.title)});return;}
- const label=sharedTaskTitle(picked.map(p=>({id:presetPath(p).join('/'),title:p.title,children:[]})),current.title),preset=combineTaskPresets(picked,label);
+ const advanceCatalog=(nodes=current.nodes.filter(n=>current.selected.includes(n.id)),state=current)=>{if(!nodes.length)return;
+ const picked=[...state.picked,...nodes.filter(n=>!n.children.length&&n.preset).map(n=>n.preset!)],children=nodes.flatMap(n=>n.children);
+ if(children.length){const next={nodes:children,selected:[],picked,title:sharedTaskTitle(nodes,state.title)};setHistory(h=>[...h,state]);setStep(next);const active=children.filter(n=>n.preset||n.children.length);if(active.length===1)advanceCatalog(active,next);return;}
+ const label=picked.length===1&&nodes.length===1?nodes[0].title:sharedTaskTitle(picked.map(p=>({id:presetPath(p).join('/'),title:p.title,children:[]})),current.title),preset=combineTaskPresets(picked,label);
  if(preset){choose(preset);setChosen(label);setSelectedLabels(picked.map(p=>p.title));return;}
  setHistory(h=>[...h,current]);setStep({nodes:picked.map(p=>({id:p.id,title:p.title,preset:p,children:[],picture:current.nodes.find(n=>n.preset?.id===p.id)?.picture||tree.picture})),selected:[],picked:[],title:'Выберите учебную задачу'});
  };
@@ -56,7 +57,7 @@ export function SettingsLayout({title,taskSearch,headerActions,leading,body,prim
       {album&&<><DifficultyField label="Сложность материала" value={album.material} onChange={album.chooseMaterial}/><DifficultyField label="Сложность игры" value={album.play} onChange={album.choosePlay}/></>}
       <section className="v-lesson-parameters"><h3>Основные параметры</h3>
        {!!learning?.sounds.length&&<Button tone="quiet" type="button" onClick={()=>openEditor()}>Звуки: {learning.sounds.map(s=>s.toUpperCase()).join(', ')} ›</Button>}
-       {!!learning?.sounds.length&&<Button tone="quiet" type="button" onClick={()=>openEditor()}>Позиция звука: {[...new Set(learning.sounds.flatMap(s=>learning.rules[s]?.positions||[]))].join(', ')||'любая'} ›</Button>}
+       {!!learning?.sounds.length&&<Button tone="quiet" type="button" onClick={()=>openEditor()}>Позиция звука: {new Set(learning.sounds.flatMap(s=>learning.rules[s]?.positions||[])).size>=5?'Все позиции':[...new Set(learning.sounds.flatMap(s=>learning.rules[s]?.positions||[]))].join(', ')||'любая'} ›</Button>}
        {album&&album.filters.types.length<14&&<Button tone="quiet" type="button" onClick={()=>openEditor()}>Слоговые типы: {album.filters.types.join(', ')||'не выбраны'} ›</Button>}
        {!!learning?.categoryPaths?.length&&<Button tone="quiet" type="button" onClick={()=>openEditor()}>Темы: {learning.categoryPaths.map(p=>p.split('/').at(-1)).join(', ')} ›</Button>}
        {!!learning?.excludedSounds?.length&&<Button tone="quiet" type="button" onClick={()=>openEditor('exclusions')}>Исключения: {learning.excludedSounds.join(', ')} ›</Button>}
@@ -67,9 +68,9 @@ export function SettingsLayout({title,taskSearch,headerActions,leading,body,prim
      </div>);
  return <div className="v-settings-backdrop">
   <section className="v-settings v-settings-album" role="dialog" aria-modal="true" aria-labelledby={titleId} data-settings-game={album?.game}>
-   <header className="v-settings-heading"><div id={titleId} className="v-settings-label"><SettingsTitle title="Настройки"/></div><div className="v-action-row">{headerActions}<IconButton size="heading" label="Полный экран" icon="Sight" onClick={()=>{if(document.fullscreenElement)void document.exitFullscreen();else void document.documentElement.requestFullscreen().catch(()=>setNote('Полный экран недоступен'))}}/></div></header>
+   <header className="v-settings-heading"><div className="v-settings-heading-start"><div id={titleId} className="v-settings-label"><SettingsTitle title="Настройки"/></div>{headerLeading}</div><div className="v-action-row">{headerActions}<IconButton size="heading" label="Полный экран" icon="Sight" onClick={()=>{if(document.fullscreenElement)void document.exitFullscreen();else void document.documentElement.requestFullscreen().catch(()=>setNote('Полный экран недоступен'))}}/></div></header>
    <div className="v-settings-workspace">
-    {!compact&&<aside className="v-lesson-card v-surface--panel" aria-label="Карточка занятия">{lesson}</aside>}
+    {!compact&&<aside className="v-lesson-card v-surface--panel" aria-label="Карточка занятия"><div className="v-lesson-scroll">{lesson}</div></aside>}
     <div className="v-album-editor">
      <AlbumTabs value={tab} onChange={setTab} compact={compact} id={titleId}/>
      <div className="v-album-page v-surface--panel">
@@ -94,7 +95,7 @@ export function SettingsLayout({title,taskSearch,headerActions,leading,body,prim
        {tab==='appearance'&&appearance}
       </div>
      </Content>
-     <footer className="v-settings-footer">{lockLaunch(footer,!ready||catalog)}{(catalog||!ready)&&<Button tone="primary" size="launch" className="v-album-next" disabled={catalog&&!current.selected.length} onClick={catalog?advanceCatalog:finishMissing}>Далее</Button>}</footer>
+     <footer className="v-settings-footer">{lockLaunch(footer,!ready||catalog)}{(catalog||!ready)&&<Button tone="primary" size="launch" className="v-album-next" disabled={catalog&&!current.selected.length} onClick={()=>catalog?advanceCatalog():finishMissing()}>Далее</Button>}</footer>
      <div className="v-album-notice" role="status">{note}</div>
      </div>
     </div>
