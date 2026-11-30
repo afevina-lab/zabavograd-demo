@@ -11,3 +11,5 @@
 .v-stepper input::-webkit-inner-spin-button,.v-stepper input::-webkit-outer-spin-button{appearance:none;margin:0}
 .v-quantity>input[type=range]::-webkit-slider-runnable-track{height:12px;border:1px solid var(--ui-field-edge);border-radius:12px;background:linear-gradient(to right,var(--ui-accent) var(--quantity-fill),var(--ui-pale) var(--quantity-fill))}
 .v-quantity>input[type=range]::-moz-range-track{height:10px;border:1px solid var(--ui-field-edge);border-radius:12px;background:var(--ui-pale)}
+
+.v-quantity[data-slider-only]>output{font-size:var(--v-font-note);font-weight:650;text-align:right;color:var(--ui-text)}

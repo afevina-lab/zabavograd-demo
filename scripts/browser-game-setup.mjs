@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 // Shared real-UI setup for CI probes; no application state injection.
+export async function setDifficulty({cmd,evaluate},label,level){await evaluate('document.querySelector('+JSON.stringify('input[aria-label="'+label+'"]')+').focus()');for(const key of ['Home',...Array(level-1).fill('ArrowRight')]){await cmd('Input.dispatchKeyEvent',{type:'keyDown',key});await cmd('Input.dispatchKeyEvent',{type:'keyUp',key});}}
 export function createGameSetup({cmd,evaluate,until,origin,themeIndex,screenshot}){
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function choose(selector,value){await evaluate("(()=>{const e=document.querySelector("+JSON.stringify(selector)+");if(!e)throw Error('Missing select');e.value="+JSON.stringify(value)+";e.dispatchEvent(new Event('change',{bubbles:true}))})()");await sleep(100)}
@@ -9,9 +10,9 @@ async function setup(game,{timed=false,rounds=1,lives=5,maxMaterial=false,exerci
  assert(await evaluate("!!document.querySelector('.v-task-catalog')&&document.querySelectorAll('.v-difficulty.is-required').length===2"),'Menu must start at task catalog with both difficulties unselected');
  assert(await evaluate("[...document.querySelectorAll('.v-task-tile')].every(e=>e.querySelector('img,svg image'))"),'Every task category needs a library picture');
  if(screenshot)await screenshot('menu-'+game+'-'+await evaluate('innerWidth'));
- await evaluate("document.querySelector('.v-lesson-toggle')?.click();document.querySelector('button[aria-label=\"Сложность материала: Средняя\"]')?.click()");
+ await evaluate("document.querySelector('.v-lesson-toggle')?.click()");await setDifficulty({cmd,evaluate},'Сложность материала',3);
  assert.equal(await evaluate("document.querySelectorAll('.v-difficulty.is-required').length"),1,'Only selected difficulty loses red frame');
- await evaluate("document.querySelector('button[aria-label=\"Сложность игры: Средняя\"]')?.click();document.querySelector('[data-settings-open-editor]')?.click()");
+ await setDifficulty({cmd,evaluate},'Сложность игры',3);await evaluate("document.querySelector('[data-settings-open-editor]')?.click()");
  assert.equal(await evaluate("document.querySelectorAll('.v-difficulty.is-required').length"),0);
  if(!exerciseTask&&!captionMatching&&['memory','conveyor','transformations'].includes(game)){
  await evaluate("document.querySelector('input[aria-label=\"Поиск задачи\"]').focus()");await cmd('Input.insertText',{text:'грибы'});await until("[...document.querySelectorAll('.v-task-suggestions button')].some(e=>e.querySelector('strong')?.textContent==='Грибы')");await evaluate("[...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent==='Грибы').click()");
