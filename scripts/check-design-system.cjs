@@ -18,7 +18,7 @@ async function run(){
  assert(animation.includes('v-camera-zoom'),'Shared scene camera motion missing');
  assert(animation.includes('prefers-reduced-motion'),'Reduced motion support missing');
  assert(animation.includes('var(--zg-match-duration)'),'Registry motion timing missing');
- assert(read('src/main.tsx').includes('<SceneCamera '),'Memory must use the shared camera');
+ assert(read('src/design-system/GameShell.tsx').includes('<SceneCamera '),'Shell must own the shared camera');
  assert(read('src/visual/primitives/score-stars.css').includes('var(--zg-award-stars-image)'),'Approved award artwork missing');
  assert(fs.existsSync(path.join(root,'public/assets/neutral/approved-stars.webp')),'Missing approved star atlas');
  const entry=read('src/main.tsx');
@@ -27,7 +27,8 @@ async function run(){
  assert(read('src/visual/index.css').includes('@layer reset, foundation, primitives, compositions, games, motion;'),'Missing explicit cascade order');
  for(const file of ['src/main.tsx','src/Sorting.tsx','src/Matching.tsx','src/Conveyor.tsx','src/Transformations.tsx']){
   const source=read(file);
-  assert(source.includes('themeAttributes(theme)')&&source.includes('visualThemeVars(theme,'),'Registry-backed visual root missing: '+file);
+  assert(source.includes('<GameScreen ')&&source.includes('<GameStage '),'Shared game shell missing: '+file);
+  assert(!source.includes('themeAttributes(theme)')&&!source.includes('<Scenery '),'Visual ownership duplicated: '+file);
   assert((source+read('src/game-controllers/'+(file.endsWith('main.tsx')?'Memory':file.split('/').pop().replace('.tsx',''))+'Controller.tsx')).includes('useTheme()'),'Shared theme persistence missing: '+file);
   assert(source.includes('<GameDialog '),'Shared game dialog missing: '+file);
   assert(!/theme\s*===\s*['"](?:space|neutral|forest)['"]/.test(source),'Theme-specific gameplay behavior: '+file);
@@ -46,3 +47,4 @@ async function run(){
  console.log('Validated replacement visual registry and contracts:',THEME_IDS.join(', '));
 }
 run().catch(error=>{console.error(error);process.exitCode=1});
+
