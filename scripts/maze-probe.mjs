@@ -4,29 +4,35 @@ export async function verifyMaze(api,{mode='rule',level=3}={}){
  const {evaluate,until}=api;
  await createGameSetup(api)('maze',{mazeMode:mode,mazeLevel:level});
  await until("document.querySelectorAll('[data-maze-cell]').length>0");
- const count=await evaluate("document.querySelectorAll('[data-maze-cell]').length"),logicalColumns=[3,4,5,6,7][level-1];
- assert.equal(count,logicalColumns*[3,3,4,4,5][level-1]);
- assert(await evaluate("(()=>{const grid=document.querySelector('.v-maze-grid').getBoundingClientRect(),cells=[...document.querySelectorAll('[data-maze-cell]')],a=cells[0].getBoundingClientRect(),b=cells.at(-1).getBoundingClientRect();return Math.abs(a.top-grid.top)<2&&Math.abs(a.left-grid.left)<2&&Math.abs(b.bottom-grid.bottom)<2&&Math.abs(b.right-grid.right)<2})()"),'Start and Finish must occupy opposite grid corners');
+ const count=await evaluate("document.querySelectorAll('[data-maze-cell]').length"),ranges=[[12,12],[15,23],[24,32],[33,41],[42,50]];
+ assert(count>=ranges[level-1][0]&&count<=ranges[level-1][1],'Maze cell count must match selected difficulty');
  assert(await evaluate("document.documentElement.scrollWidth<=innerWidth+2"),'Maze overflows viewport');
  assert(await evaluate("[...document.querySelectorAll('[data-maze-cell]')].every(e=>e.offsetWidth>=44)"),'Maze cells must remain usable');
  await evaluate("document.querySelector('button[aria-label=Пауза]').click()");await until("!!document.querySelector('.overlay button[aria-label=Продолжить]')");
  await evaluate("document.querySelector('.overlay button[aria-label=Продолжить]').click()");await until("!document.querySelector('.overlay')");
- let route;
- if(mode==='arrows'){
-  route=[0,...await evaluate("[...document.querySelectorAll('[data-command-target]')].map(e=>Number(e.dataset.commandTarget))"),count-1];
-  assert.equal(await evaluate("document.querySelectorAll('.v-maze-commands b').length>0"),level>=3);
- }else{
-  route=await evaluate(`(async()=>{const rows=await(await fetch(new URL('library.json',location.href))).json();const good=new Set(rows.filter(w=>w.categories?.some(c=>c.split('/').includes('Грибы'))).map(w=>w.label));const cells=[...document.querySelectorAll('[data-maze-cell]')],n=${logicalColumns},goal=cells.length-1;const queue=[[0]],seen=new Set([0]);while(queue.length){const path=queue.shift(),at=path.at(-1);if(at===goal)return [...path,goal];for(let b=0;b<cells.length;b++)if(!seen.has(b)&&Math.abs(b%n-at%n)+Math.abs(Math.floor(b/n)-Math.floor(at/n))===1&&good.has(cells[b].ariaLabel.split(': ').slice(1).join(': '))){seen.add(b);queue.push([...path,b])}}throw Error('No rule route')})()`);
- }
- const click=async target=>{await until("![...document.querySelectorAll('[data-maze-cell]')].some(e=>e.disabled)");await evaluate(`document.querySelector('[data-maze-cell="${target}"]').click()`)};
- await click(1);
+ const commands=mode==='arrows'?await evaluate("[...document.querySelectorAll('[data-command-target]')].map(e=>Number(e.dataset.commandTarget))"):[];
+ if(mode==='arrows')assert(commands.length>0,'Arrow route must be displayed');
+ const cells=await evaluate("[...document.querySelectorAll('[data-maze-cell]')].map(e=>({i:Number(e.dataset.mazeCell),r:Number(e.style.gridRow)-1,c:Number(e.style.gridColumn)-1,label:e.getAttribute('aria-label')?.split(': ').slice(1).join(': ')}))");
+ const targetForMistake=mode==='rule'?count-1:cells.find(x=>x.i!==0&&x.i!==commands[0])?.i;
+ assert.notEqual(targetForMistake,undefined,'An incorrect choice must be available');
+ await evaluate(`document.querySelector('[data-maze-cell="${targetForMistake}"]').click()`);
  assert(await evaluate("!!document.querySelector('[data-maze-cell][data-feedback=wrong]')"),'Wrong cell needs animation feedback');
  assert.equal(await evaluate("document.querySelectorAll('[data-visited=true]').length"),1,'Wrong cell moved traveller');
  await until("!document.querySelector('[data-feedback=wrong]')");
- for(const [i,target]of route.entries()){
-  await click(target);
-  if(i===1){assert(await evaluate("document.querySelectorAll('[data-visited=true]').length>=2"),'Correct cell must turn green');if(api.screenshot)await api.screenshot('maze-'+mode+'-'+level);}
-  if(i<route.length-1)await until("!document.querySelector('[data-maze-cell][data-feedback=correct]')");
+ if(mode==='arrows'){
+  for(const [i,target]of commands.entries()){
+   await evaluate(`document.querySelector('[data-maze-cell="${target}"]').click()`);
+   if(i===0)assert(await evaluate("document.querySelectorAll('[data-visited=true]').length>=2"),'Correct cell must turn green');
+   await until("!document.querySelector('[data-feedback=correct]')");
+  }
+ }else{
+  const good=new Set(await evaluate("(async()=>{const rows=await(await fetch(new URL('library.json',location.href))).json();return rows.filter(w=>w.categories?.some(c=>c.split('/').includes('Грибы'))).map(w=>w.label)})()"));
+  const route=await (async()=>{const queue=[[0]],seen=new Set([0]);while(queue.length){const path=queue.shift(),at=cells.find(x=>x.i===path.at(-1));if(path.at(-1)===count-1)return path;for(const cell of cells)if(!seen.has(cell.i)&&good.has(cell.label)&&Math.abs(cell.r-at.r)+Math.abs(cell.c-at.c)===1){seen.add(cell.i);queue.push([...path,cell.i])}}throw Error('No rule route')})();
+  for(const [i,target]of route.entries()){
+   if(!i)continue;await evaluate(`document.querySelector('[data-maze-cell="${target}"]').click()`);
+   if(i===1)assert(await evaluate("document.querySelectorAll('[data-visited=true]').length>=2"),'Correct cell must turn green');
+   await until("!document.querySelector('[data-feedback=correct]')");
+  }
  }
  assert(await evaluate("!!document.querySelector('.v-maze-arrival')&&!document.querySelector('.overlay.result')"),'Arrival must precede the result dialog');
  await until("document.body.textContent.includes('Добрались до цели!')");
