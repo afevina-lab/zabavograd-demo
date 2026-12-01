@@ -20,6 +20,7 @@ await runBrowserProbe({theme,outputDirectory:'ui-smoke/critical/'+theme},async a
    if(game==='maze'){for(const options of [{mode:'rule',level:5},{mode:'arrows',level:1},{mode:'arrows',level:3},{mode:'arrows',level:5}])report.push({game,theme,width,height,...await verifyMaze(api,options)});continue;}
    const tasks={memory:'one-many',matching:plan.phonetics?'sound-analysis':'composition',sorting:'parity',conveyor:'comparison',transformations:'speech-count'};
    await setup(game,{exerciseTask:plan.exercises?tasks[game]:undefined,captionMatching:game==='matching'&&!plan.exercises});
+   await evaluate('document.fonts.ready.then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))');
    assert(await evaluate('document.documentElement.scrollWidth<=innerWidth+2'),'Horizontal overflow '+game+' '+width);
    await evaluate("document.querySelector('button[aria-label=Пауза]').click()");
    await until("!!document.querySelector('.overlay button[aria-label=Продолжить]')");

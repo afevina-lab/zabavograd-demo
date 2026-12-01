@@ -41,3 +41,7 @@ export function moveMaze<T>(board:MazeBoard<T>,state:MazeProgress,target:number,
  if(!correct)return {state:{...state,errors:state.errors+1},correct:false};
  return {state:{...state,current:target,visited:exit?state.visited:[...state.visited,...(mode==='arrows'?command.cells:[target])],command:state.command+1,finished:exit},correct:true};
 }
+
+/** Rotate presentation clockwise; logical moves and saved progress stay unchanged. */
+export function mazePosition(index:number,size:number,portrait:boolean){const row=Math.floor(index/size),column=index%size;return portrait?{row:column,column:size-1-row}:{row,column}}
+export function mazeDirection(value:Direction,portrait:boolean):Direction{return portrait?({'↑':'→','→':'↓','↓':'←','←':'↑','↖':'↗','↗':'↘','↘':'↙','↙':'↖'} as const)[value]:value}

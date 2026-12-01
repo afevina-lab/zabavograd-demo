@@ -4,6 +4,7 @@ export async function verifyMaze(api,{mode='rule',level=3}={}){
  const {evaluate,until}=api;
  await createGameSetup(api)('maze',{mazeMode:mode,mazeLevel:level});
  await until("document.querySelectorAll('[data-maze-cell]').length>0");
+ assert(await evaluate("(()=>{const map=document.querySelector('.v-maze-map'),grid=document.querySelector('.v-maze-grid').getBoundingClientRect(),start=document.querySelector('[data-maze-start]').getBoundingClientRect(),goal=document.querySelector('[data-maze-goal]').getBoundingClientRect();return map.dataset.portrait==='true'?start.bottom<=grid.top+1&&goal.top>=grid.bottom-1:start.right<=grid.left+1&&goal.left>=grid.right-1})()"),'Traveller and goal must follow screen orientation');
  const size=await evaluate("Math.sqrt(document.querySelectorAll('[data-maze-cell]').length)");
  assert.equal(size,[3,3,4,5,6][level-1]);
  assert(await evaluate("document.documentElement.scrollWidth<=innerWidth+2"),'Maze overflows viewport');
@@ -15,7 +16,7 @@ export async function verifyMaze(api,{mode='rule',level=3}={}){
   route=await evaluate("[...document.querySelectorAll('[data-command-target]')].map(e=>Number(e.dataset.commandTarget))");
   assert.equal(await evaluate("document.querySelectorAll('.v-maze-commands b').length>0"),level>=3);
  }else{
-  route=await evaluate(`(async()=>{const rows=await(await fetch(new URL('library.json',location.href))).json();const good=new Set(rows.filter(w=>w.categories?.some(c=>c.split('/').includes('Грибы'))).map(w=>w.label));const cells=[...document.querySelectorAll('[data-maze-cell]')],n=Math.sqrt(cells.length),start=(Number(document.querySelector('.v-maze-start').style.gridRow)-1)*n,goal=(Number(document.querySelector('[data-maze-goal]').style.gridRow)-1)*n+n-1;const queue=[[start]],seen=new Set([start]);while(queue.length){const path=queue.shift(),at=path.at(-1);if(at===goal)return [...path,n*n];for(let b=0;b<n*n;b++)if(!seen.has(b)&&Math.abs(b%n-at%n)+Math.abs(Math.floor(b/n)-Math.floor(at/n))===1&&good.has(cells[b].ariaLabel.split(': ').slice(1).join(': '))){seen.add(b);queue.push([...path,b])}}throw Error('No rule route')})()`);
+  route=await evaluate(`(async()=>{const rows=await(await fetch(new URL('library.json',location.href))).json();const good=new Set(rows.filter(w=>w.categories?.some(c=>c.split('/').includes('Грибы'))).map(w=>w.label));const cells=[...document.querySelectorAll('[data-maze-cell]')],n=Math.sqrt(cells.length),start=Number(document.querySelector('[data-maze-start]').dataset.mazeStart),goal=Number(document.querySelector('[data-maze-goal]').dataset.mazeGoal);const queue=[[start]],seen=new Set([start]);while(queue.length){const path=queue.shift(),at=path.at(-1);if(at===goal)return [...path,n*n];for(let b=0;b<n*n;b++)if(!seen.has(b)&&Math.abs(b%n-at%n)+Math.abs(Math.floor(b/n)-Math.floor(at/n))===1&&good.has(cells[b].ariaLabel.split(': ').slice(1).join(': '))){seen.add(b);queue.push([...path,b])}}throw Error('No rule route')})()`);
  }
  const click=async target=>{await until("![...document.querySelectorAll('[data-maze-cell]')].some(e=>e.disabled)");await evaluate(`document.querySelector('${target===size*size?'[data-maze-goal]':'[data-maze-cell="'+target+'"]'}').click()`)};
  await click((route[0]+1)%(size*size));

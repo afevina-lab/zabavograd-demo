@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {adjacent,createMaze,initialMaze,mazeCommands,mazeSize,moveMaze} from '../src/maze.ts';
+import {adjacent,mazePosition,mazeDirection,createMaze,initialMaze,mazeCommands,mazeSize,moveMaze} from '../src/maze.ts';
 function seeded(seed:number){return ()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296)}
 test('rules always have an orthogonal, solvable route for every grid and seed',()=>{
  for(let size=3;size<=6;size++)for(let seed=1;seed<=80;seed++){
@@ -28,3 +28,5 @@ test('wrong cells, diagonal jumps and wrong arrow endpoints never move the trave
  const arrows=createMaze(4,['x'],[],'arrows',3,seeded(4)),a=moveMaze(arrows,initialMaze(),(arrows.path[0]+1)%16,'arrows');assert(!a.correct);assert.equal(a.state.current,-1);
  assert.throws(()=>createMaze(3,['yes'],[],'rule'),/Нужны/);assert.throws(()=>createMaze(3,[],[],'arrows'),/Нет подходящего/);
 });
+
+test('portrait rotates positions and every arrow without changing the route',()=>{for(const n of [3,4,5,6]){for(let row=0;row<n;row++){assert.equal(mazePosition(row*n,n,true).row,0);assert.equal(mazePosition(row*n+n-1,n,true).row,n-1)}for(let i=0;i<n*n;i++)assert.deepEqual(mazePosition(i,n,false),{row:Math.floor(i/n),column:i%n})}assert.equal(mazeDirection('→',true),'↓');assert.equal(mazeDirection('↗',true),'↘');assert.equal(mazeDirection('→',false),'→')});

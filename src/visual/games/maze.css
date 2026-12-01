@@ -13,3 +13,8 @@
 .v-maze-commands li[aria-current=step]{border-color:var(--ui-accent);background:var(--ui-setup-field)}
 .v-maze-commands li[data-completed=true]{color:var(--ui-positive)}
 .v-maze-status,.v-maze-instruction{position:relative;z-index:1;margin:0;padding:4px 10px;text-align:center;background:var(--ui-setup-paper);color:var(--ui-text);border-radius:var(--v-card-radius);font-size:var(--v-font-caption)}
+
+@media(orientation:portrait){
+ .v-maze-map{grid-template-columns:minmax(0,1fr);grid-template-rows:44px minmax(0,1fr) 44px;width:min(100%,max(280px,calc(100dvh - 380px)));max-width:620px}
+ .v-maze-edge{grid-template-columns:repeat(var(--maze-size),minmax(0,1fr));grid-template-rows:44px}
+}
