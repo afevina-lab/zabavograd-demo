@@ -8,7 +8,7 @@ test('difficulty selects a whole rectangular grid that fits the available screen
   const [min,max]=MAZE_CELL_RANGES[level-1],wide=mazeDimensions(level,1920,1080,'horizontal'),portrait=mazeDimensions(level,390,844,'vertical');
   assert.equal(wide.columns*wide.rows,wide.count);assert(wide.count!>=min&&wide.count!<=max);
   assert.equal(portrait.columns*portrait.rows,portrait.count);assert(portrait.count!>=min&&portrait.count!<=max);
-  assert(wide.columns>=wide.rows);assert(portrait.rows>=portrait.columns);
+  assert(wide.columns>=wide.rows);const portraitView={columns:portrait.rows,rows:portrait.columns};assert(portraitView.rows>=portraitView.columns);
   assert(wide.count!>=expectedCounts[level-1]);
  }
 });

@@ -3,7 +3,6 @@ export type MazeLayout='auto'|'horizontal'|'vertical';
 export type MazeArrowPresentation='sequential'|'counted'|'diagonal';
 export type MazeDirectionDisplay='arrows'|'letters';
 export const MAZE_CELL_RANGES:readonly [number,number][]=[[12,12],[15,23],[24,32],[33,41],[42,50]];
-export const MAZE_CELL_DEFAULTS=[12,20,28,40,45] as const;
 export type Direction='↑'|'↓'|'←'|'→'|'↖'|'↗'|'↙'|'↘';
 export type MazeDimensions={columns:number;rows:number;count?:number};
 export function mazeCellCount(dim:MazeDimensions){return dim.columns*dim.rows}
@@ -27,10 +26,10 @@ function snakePath(dim:MazeDimensions,horizontal=true):number[]{
 }
 function diagonalPath(dim:MazeDimensions,rng=Math.random,horizontal=true):number[]{
  const count=mazeCellCount(dim),goal=count-1,route=[0],seen=new Set(route);let budget=count*500;
- const minimumMoves=Math.ceil(count*.5);
- const visit=(at:number):boolean=>{if(at===goal)return route.length-1>=minimumMoves;if(--budget<=0)return false;
-  const choices=Array.from({length:count},(_,n)=>n).filter(n=>adjacent(at,n,dim,true)&&!seen.has(n)&&route.every(previous=>previous===at||!adjacent(previous,n,dim,true))).map(n=>({n,key:rng()})).sort((a,b)=>a.key-b.key);
-  for(const {n}of choices){seen.add(n);route.push(n);if(visit(n))return true;route.pop();seen.delete(n)}return false;
+ const minimumMoves=Math.ceil(count*.5);let diagonalMoves=0;
+ const visit=(at:number):boolean=>{if(at===goal)return route.length-1>=minimumMoves&&diagonalMoves>0;if(--budget<=0)return false;
+  const choices=Array.from({length:count},(_,n)=>n).filter(n=>adjacent(at,n,dim,true)&&!seen.has(n)).map(n=>({n,key:rng(),diagonal:Math.abs(Math.floor(n/dim.columns)-Math.floor(at/dim.columns))===1&&Math.abs(n%dim.columns-at%dim.columns)===1})).sort((a,b)=>a.key-b.key);
+  for(const {n,diagonal}of choices){seen.add(n);route.push(n);if(diagonal)diagonalMoves++;if(visit(n))return true;if(diagonal)diagonalMoves--;route.pop();seen.delete(n)}return false;
  };
  return visit(0)?route:snakePath(dim,horizontal);
 }

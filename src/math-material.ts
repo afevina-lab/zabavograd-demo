@@ -5,7 +5,7 @@ export const defaultMath:MathSettings={includeZero:true,kind:'examples',target:1
 export const MATH_STOPS=[...Array.from({length:20},(_,i)=>i+1),30,40,50,60,70,80,90,100,200,300,400,500,1000];
 export const maxMathTarget=1000;
 export function mathMaterial(options:Partial<MathSettings>={}):Word[]{
- const o={...defaultMath,...options},limit=Math.max(1,Math.min(maxMathTarget,Number.isFinite(o.target)?Math.trunc(o.target):defaultMath.target)),from=Math.max(2,Math.min(limit,Number.isFinite(o.from)?Math.trunc(o.from!):2));
+ const o={...defaultMath,...options},limit=Math.max(1,Math.min(maxMathTarget,Number.isFinite(o.target)?Math.trunc(o.target):defaultMath.target)),from=Math.max(1,Math.min(limit,Number.isFinite(o.from)?Math.trunc(o.from!):2));
  const includeZero=o.includeZero!==false,rows:Array<[string,number]>=[];
  if(o.kind==='composition'){
   for(let total=from;total<=limit;total++)for(let a=includeZero?0:1;a<=total-(includeZero?0:1);a++)rows.push([total+' = '+a+' + ?',total-a]);
