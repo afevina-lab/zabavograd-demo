@@ -65,5 +65,7 @@
 {"id":"modular-noun-37cb3331ccb5114ae960013a","fields":{"morphology":{"status":"pending_automatic_analysis","data":{}}}},
 {"id":"modular-noun-62c5896dd1317b211206a3ec","fields":{"morphology":{"status":"pending_automatic_analysis","data":{}}}},
 {"id":"modular-noun-faecb50c90bd5cb411609993","fields":{"morphology":{"status":"pending_automatic_analysis","data":{}}}},
-{"id":"modular-noun-e3f93117a4a1ec6c7822e508","fields":{"morphology":{"status":"pending_automatic_analysis","data":{}}}}
+{"id":"modular-noun-e3f93117a4a1ec6c7822e508","fields":{"morphology":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"modular-noun-8a79120c5418508a5460f079","fields":{"morphology":{"status":"filled","data":{"approved_form_subset":{"status":"machine_checked","usable_for_generation":true,"forms":{"nomn_sing":"стрела","nomn_plur":"стрелы"}}}}}},
+{"id":"modular-noun-13fe8fe36c33f27548aebe58","fields":{"morphology":{"status":"filled","data":{"approved_form_subset":{"status":"machine_checked","usable_for_generation":true,"forms":{"nomn_sing":"шиповник"}}}}}}
 ]

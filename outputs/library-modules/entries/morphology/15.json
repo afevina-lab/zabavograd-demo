@@ -86,5 +86,6 @@
 {"id":"modular-noun-ccf302483fd6e2d057da79a3","fields":{"morphology":{"status":"automatic_candidate_needs_review","data":{"automatic_proposal":{"source":"pymorphy3","status":"suggested","usable_for_generation":false,"lemma":"йог","part_of_speech":"NOUN","grammemes":"NOUN,anim,masc sing,nomn","score":0.75,"forms":{"nomn_sing":"йог","gent_sing":"йога","datv_sing":"йогу","accs_sing":"йога","ablt_sing":"йогом","loct_sing":"йоге","nomn_plur":"йоги","gent_plur":"йогов","accs_plur":"йогов","count_1":"йог","count_2":"йога","count_5":"йогов","datv_plur":"йогам","ablt_plur":"йогами","loct_plur":"йогах"},"flags":["homograph_or_ambiguous_analysis","countability_unverified"]}}}}},
 {"id":"modular-noun-9f93793ced4e91e368f5703e","fields":{"morphology":{"status":"pending_automatic_analysis","data":{}}}},
 {"id":"modular-noun-8e2b04dc36463383c8d11c2f","fields":{"morphology":{"status":"pending_automatic_analysis","data":{}}}},
-{"id":"modular-noun-1c76dc1f7979ef34ee06294d","fields":{"morphology":{"status":"pending_automatic_analysis","data":{}}}}
+{"id":"modular-noun-1c76dc1f7979ef34ee06294d","fields":{"morphology":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"modular-noun-ff24ba8e29e73cec17ae6339","fields":{"morphology":{"status":"filled","data":{"approved_form_subset":{"status":"machine_checked","usable_for_generation":true,"forms":{"nomn_sing":"боксёр","nomn_plur":"боксёры"}}}}}}
 ]

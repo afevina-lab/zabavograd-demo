@@ -57,5 +57,7 @@
 {"id":"modular-noun-52f587b04d8dd80d4cb97048","fields":{"morphology":{"status":"pending_automatic_analysis","data":{}}}},
 {"id":"modular-noun-a5e49b2e7c25389445cc1b93","fields":{"morphology":{"status":"pending_automatic_analysis","data":{}}}},
 {"id":"modular-noun-eefeded1774d6c56124c96d3","fields":{"morphology":{"status":"pending_automatic_analysis","data":{}}}},
-{"id":"modular-noun-419d46dd1fbed78e187b8515","fields":{"morphology":{"status":"pending_automatic_analysis","data":{}}}}
+{"id":"modular-noun-419d46dd1fbed78e187b8515","fields":{"morphology":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"modular-noun-111763ea88c452752a58215e","fields":{"morphology":{"status":"filled","data":{"approved_form_subset":{"status":"machine_checked","usable_for_generation":true,"forms":{"nomn_sing":"берет","nomn_plur":"береты"}}}}}},
+{"id":"modular-noun-cf299fffcf93928028913542","fields":{"morphology":{"status":"filled","data":{"approved_form_subset":{"status":"machine_checked","usable_for_generation":true,"forms":{"nomn_sing":"сеть","nomn_plur":"сети"}}}}}}
 ]

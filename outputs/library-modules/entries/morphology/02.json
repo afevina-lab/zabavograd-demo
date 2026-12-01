@@ -62,5 +62,8 @@
 {"id":"ru-attr-20261109-178","fields":{"morphology":{"status":"editorial_draft","data":{"lemma":"тепло","part_of_speech":"ADVB","indeclinable":true,"base_form":"тепло","review_status":"editorial_draft","comparative_form":"not_assigned","usable_for_generation":false}}}},
 {"id":"ru-new-20261108-7f2d7d1d30","fields":{"morphology":{"status":"pending","data":null}}},
 {"id":"image-pack-20261114-dd82f061702e","fields":{"morphology":{"status":"pending","data":{}}}},
-{"id":"image-pack-20261120-7ea474a52ebe","fields":{"morphology":{"status":"pending","data":{}}}}
+{"id":"image-pack-20261120-7ea474a52ebe","fields":{"morphology":{"status":"pending","data":{}}}},
+{"id":"modular-noun-d4231fc05e54e956ecd0b03d","fields":{"morphology":{"status":"filled","data":{"approved_form_subset":{"status":"machine_checked","usable_for_generation":true,"forms":{"nomn_sing":"каска","nomn_plur":"каски"}}}}}},
+{"id":"modular-noun-be7bcaf5f8bac7dbde17ac38","fields":{"morphology":{"status":"filled","data":{"approved_form_subset":{"status":"machine_checked","usable_for_generation":true,"forms":{"nomn_sing":"точилка","nomn_plur":"точилки"}}}}}},
+{"id":"modular-noun-dc267f15d090c85b96b7e31e","fields":{"morphology":{"status":"filled","data":{"approved_form_subset":{"status":"machine_checked","usable_for_generation":true,"forms":{"nomn_sing":"шашлык"}}}}}}
 ]
