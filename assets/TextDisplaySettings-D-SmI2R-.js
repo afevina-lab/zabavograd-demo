@@ -1,0 +1,1 @@
+import{$ as e,R as t}from"./index-Bum3xc64.js";var n=e();function r({l:e,setL:r}){return(0,n.jsx)(t,{className:`v-choice v-text-display-setting check text-display-setting`,kind:`switch`,label:`Разделить на слоги`,checked:!!e.reading?.splitSyllables,onChange:t=>r({...e,reading:{...e.reading,splitSyllables:t}})})}export{r as t};
