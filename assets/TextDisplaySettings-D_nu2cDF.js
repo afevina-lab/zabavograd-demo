@@ -1,0 +1,1 @@
+import{et as e,z as t}from"./index-D3L9BONT.js";var n=e();function r({l:e,setL:r}){return(0,n.jsx)(t,{className:`v-choice v-text-display-setting check text-display-setting`,kind:`switch`,label:`Разделить на слоги`,checked:!!e.reading?.splitSyllables,onChange:t=>r({...e,reading:{...e.reading,splitSyllables:t}})})}export{r as t};
