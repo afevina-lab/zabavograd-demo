@@ -1,110 +1,5 @@
 [
   {
-    "id": "ru-noun-20261109-0097",
-    "lemma": "холм",
-    "weight": 30
-  },
-  {
-    "id": "ru-noun-20261109-0099",
-    "lemma": "болото",
-    "weight": 30
-  },
-  {
-    "id": "ru-plant-20261104-d0b0d0b2d0bed0bad0b0d0b4d0be",
-    "lemma": "авокадо",
-    "weight": 30
-  },
-  {
-    "id": "ru-plant-20261104-d0b0d0bbd0bed18d",
-    "lemma": "алоэ",
-    "weight": 30
-  },
-  {
-    "id": "ru-plant-20261104-d0b1d0b0d180d185d0b0d182d186d18b",
-    "lemma": "бархатцы",
-    "weight": 30
-  },
-  {
-    "id": "ru-plant-20261104-d0b1d180d0bed0bad0bad0bed0bbd0b8",
-    "lemma": "брокколи",
-    "weight": 30
-  },
-  {
-    "id": "ru-plant-20261104-d0b2d0b5d182d0b2d18c",
-    "lemma": "ветвь",
-    "weight": 30
-  },
-  {
-    "id": "ru-plant-20261104-d0b2d0b5d188d0b5d0bdd0bad0b0",
-    "lemma": "вешенка",
-    "weight": 30
-  },
-  {
-    "id": "ru-plant-20261104-d0b3d0b5d0bed180d0b3d0b8d0bd",
-    "lemma": "георгин",
-    "weight": 30
-  },
-  {
-    "id": "ru-plant-20261104-d0b3d0b5d180d0b0d0bdd18c",
-    "lemma": "герань",
-    "weight": 30
-  },
-  {
-    "id": "ru-plant-20261104-d0b3d0bbd0b0d0b4d0b8d0bed0bbd183d181",
-    "lemma": "гладиолус",
-    "weight": 30
-  },
-  {
-    "id": "ru-plant-20261104-d0b3d180d0b5d0b9d0bfd184d180d183d182",
-    "lemma": "грейпфрут",
-    "weight": 30
-  },
-  {
-    "id": "ru-plant-20261104-d0b8d180d0b8d181",
-    "lemma": "ирис",
-    "weight": 30
-  },
-  {
-    "id": "ru-plant-20261104-d0bad0b0d0bbd0b8d0bdd0b0",
-    "lemma": "калина",
-    "weight": 30
-  },
-  {
-    "id": "ru-plant-20261104-d0bad0b5d0b4d180",
-    "lemma": "кедр",
-    "weight": 30
-  },
-  {
-    "id": "ru-plant-20261104-d0bad0bbd183d0b1d0b5d0bdd18c",
-    "lemma": "клубень",
-    "weight": 30
-  },
-  {
-    "id": "ru-plant-20261104-d0bbd0b0d0b2d0b0d0bdd0b4d0b0",
-    "lemma": "лаванда",
-    "weight": 30
-  },
-  {
-    "id": "ru-plant-20261104-d0bbd0b0d0b9d0bc",
-    "lemma": "лайм",
-    "weight": 30
-  },
-  {
-    "id": "ru-plant-20261104-d0bbd0b8d181d182d0b2d0b5d0bdd0bdd0b8d186d0b0",
-    "lemma": "лиственница",
-    "weight": 30
-  },
-  {
-    "id": "ru-plant-20261104-d0bcd0b0d0bdd0b3d0be",
-    "lemma": "манго",
-    "weight": 30
-  },
-  {
-    "id": "ru-plant-20261104-d0bcd0b0d181d0bbd191d0bdd0bed0ba",
-    "lemma": "маслёнок",
-    "weight": 30
-  },
-  {
     "id": "ru-plant-20261104-d0bdd0b5d0b7d0b0d0b1d183d0b4d0bad0b0",
     "lemma": "незабудка",
     "weight": 30
@@ -197,6 +92,111 @@
   {
     "id": "ru-r-add-d0b2d180d0b0d182d0b0d180d18c",
     "lemma": "вратарь",
+    "weight": 30
+  },
+  {
+    "id": "ru-r-add-d0b2d18bd0b4d180d0b0",
+    "lemma": "выдра",
+    "weight": 30
+  },
+  {
+    "id": "ru-r-add-d0b3d180d0b0d0b4",
+    "lemma": "град",
+    "weight": 30
+  },
+  {
+    "id": "ru-r-add-d0b3d180d0b0d0b4d183d181d0bdd0b8d0ba",
+    "lemma": "градусник",
+    "weight": 30
+  },
+  {
+    "id": "ru-r-add-d0b4d180d0b0d0bad0b0",
+    "lemma": "драка",
+    "weight": 30
+  },
+  {
+    "id": "ru-r-add-d0b4d18bd180d0b0",
+    "lemma": "дыра",
+    "weight": 30
+  },
+  {
+    "id": "ru-r-add-d0b6d0b0d0b2d0bed180d0bed0bdd0bed0ba",
+    "lemma": "жаворонок",
+    "weight": 30
+  },
+  {
+    "id": "ru-r-add-d0b7d0b5d180d0bdd0be",
+    "lemma": "зерно",
+    "weight": 30
+  },
+  {
+    "id": "ru-r-add-d0bad0b0d0bbd18cd0bcd0b0d180",
+    "lemma": "кальмар",
+    "weight": 30
+  },
+  {
+    "id": "ru-r-add-d0bad0b0d180d0b0d0bcd0b5d0bbd18c",
+    "lemma": "карамель",
+    "weight": 30
+  },
+  {
+    "id": "ru-r-add-d0bad0b0d180d182d0bed0bd",
+    "lemma": "картон",
+    "weight": 30
+  },
+  {
+    "id": "ru-r-add-d0bad0b5d184d0b8d180",
+    "lemma": "кефир",
+    "weight": 30
+  },
+  {
+    "id": "ru-r-add-d0bad0b8d180d0bfd0b8d187",
+    "lemma": "кирпич",
+    "weight": 30
+  },
+  {
+    "id": "ru-r-add-d0bad0bed180d0bc",
+    "lemma": "корм",
+    "weight": 30
+  },
+  {
+    "id": "ru-r-add-d0bad180d0b0d182d0b5d180",
+    "lemma": "кратер",
+    "weight": 30
+  },
+  {
+    "id": "ru-r-add-d0bad180d18bd0b6d0bed0b2d0bdd0b8d0ba",
+    "lemma": "крыжовник",
+    "weight": 30
+  },
+  {
+    "id": "ru-r-add-d0bcd0b0d180d181",
+    "lemma": "марс",
+    "weight": 30
+  },
+  {
+    "id": "ru-r-add-d0bcd0b0d180d182d18bd188d0bad0b0",
+    "lemma": "мартышка",
+    "weight": 30
+  },
+  {
+    "id": "ru-r-add-d0bcd0b5d180d0bad183d180d0b8d0b9",
+    "lemma": "меркурий",
+    "weight": 30
+  },
+  {
+    "id": "ru-r-add-d0bfd0b8d180d0b0d0bcd0b8d0b4d0b0",
+    "lemma": "пирамида",
+    "weight": 30
+  },
+  {
+    "id": "ru-r-add-d180d0bed189d0b0",
+    "lemma": "роща",
+    "weight": 30
+  },
+  {
+    "id": "ru-r-add-d180d183d0b6d18cd191",
+    "lemma": "ружьё",
     "weight": 30
   }
 ]

@@ -1,85 +1,5 @@
 [
   {
-    "id": "lex-v2-d0bcd0bbd0b0d0b4d0b5d0bdd0b5d186",
-    "lemma": "младенец",
-    "weight": 50
-  },
-  {
-    "id": "lex-v2-d0bcd0bed180d18fd0ba",
-    "lemma": "моряк",
-    "weight": 50
-  },
-  {
-    "id": "lex-v2-d0bcd183d0b7d18bd0bad0b0d0bdd182",
-    "lemma": "музыкант",
-    "weight": 50
-  },
-  {
-    "id": "lex-v2-d0bdd0bed0b3d0bed182d18c",
-    "lemma": "ноготь",
-    "weight": 50
-  },
-  {
-    "id": "lex-v2-d0bed0b1d0b8d0b4d0b0",
-    "lemma": "обида",
-    "weight": 50
-  },
-  {
-    "id": "lex-v2-d0bed181d0b0",
-    "lemma": "оса",
-    "weight": 50
-  },
-  {
-    "id": "lex-v2-d0bed181d191d0bb",
-    "lemma": "осёл",
-    "weight": 50
-  },
-  {
-    "id": "lex-v2-d0bfd0b5d0bad0b0d180d18c",
-    "lemma": "пекарь",
-    "weight": 50
-  },
-  {
-    "id": "lex-v2-d0bfd0b5d188d0b5d185d0bed0b4",
-    "lemma": "пешеход",
-    "weight": 50
-  },
-  {
-    "id": "lex-v2-d0bfd0b8d0bbd0bed182",
-    "lemma": "пилот",
-    "weight": 50
-  },
-  {
-    "id": "lex-v2-d0bfd0bbd0b5d187d0be",
-    "lemma": "плечо",
-    "weight": 50
-  },
-  {
-    "id": "lex-v2-d0bfd0bed0b4d0b1d0bed180d0bed0b4d0bed0ba",
-    "lemma": "подбородок",
-    "weight": 50
-  },
-  {
-    "id": "lex-v2-d0bfd0bed0b4d180d0bed181d182d0bed0ba",
-    "lemma": "подросток",
-    "weight": 50
-  },
-  {
-    "id": "lex-v2-d0bfd0bed0bdd0b8",
-    "lemma": "пони",
-    "weight": 50
-  },
-  {
-    "id": "lex-v2-d0bfd0bed187d182d0b0d0bbd18cd0bed0bd",
-    "lemma": "почтальон",
-    "weight": 50
-  },
-  {
-    "id": "lex-v2-d0bfd180d0b8d0bdd186",
-    "lemma": "принц",
-    "weight": 50
-  },
-  {
     "id": "lex-v2-d0bfd182d0b5d0bdd0b5d186",
     "lemma": "птенец",
     "weight": 50
@@ -197,6 +117,86 @@
   {
     "id": "lex-v2-d189d0b5d0bad0b0",
     "lemma": "щека",
+    "weight": 50
+  },
+  {
+    "id": "ru-editorial-gap-20261123-50b5335ce0f9d9dd",
+    "lemma": "крольчатник",
+    "weight": 50
+  },
+  {
+    "id": "ru-editorial-gap-20261123-edf837b9e99a588d",
+    "lemma": "сиденье",
+    "weight": 50
+  },
+  {
+    "id": "ru-home-20261105-123fc782",
+    "lemma": "морозильник",
+    "weight": 50
+  },
+  {
+    "id": "ru-home-20261105-13068448",
+    "lemma": "рулетка",
+    "weight": 50
+  },
+  {
+    "id": "ru-home-20261105-14a95e4d",
+    "lemma": "плечики",
+    "weight": 50
+  },
+  {
+    "id": "ru-home-20261105-1e54fdb5",
+    "lemma": "ковш",
+    "weight": 50
+  },
+  {
+    "id": "ru-home-20261105-210d2b10",
+    "lemma": "прихожая",
+    "weight": 50
+  },
+  {
+    "id": "ru-home-20261105-2758eb99",
+    "lemma": "занавеска",
+    "weight": 50
+  },
+  {
+    "id": "ru-home-20261105-27b31a5e",
+    "lemma": "половник",
+    "weight": 50
+  },
+  {
+    "id": "ru-home-20261105-298c610",
+    "lemma": "органайзер",
+    "weight": 50
+  },
+  {
+    "id": "ru-home-20261105-2bbb94e0",
+    "lemma": "спицы",
+    "weight": 50
+  },
+  {
+    "id": "ru-home-20261105-3014d984",
+    "lemma": "салатник",
+    "weight": 50
+  },
+  {
+    "id": "ru-home-20261105-30acb53a",
+    "lemma": "кондиционер",
+    "weight": 50
+  },
+  {
+    "id": "ru-home-20261105-3bc32fc",
+    "lemma": "средство для мытья посуды",
+    "weight": 50
+  },
+  {
+    "id": "ru-home-20261105-3ed60a01",
+    "lemma": "мультиварка",
+    "weight": 50
+  },
+  {
+    "id": "ru-home-20261105-4079ae16",
+    "lemma": "спички",
     "weight": 50
   }
 ]

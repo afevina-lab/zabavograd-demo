@@ -1,125 +1,5 @@
 [
   {
-    "id": "ru-attr-20261109-138",
-    "lemma": "слева",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-139",
-    "lemma": "справа",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-140",
-    "lemma": "впереди",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-141",
-    "lemma": "сзади",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-142",
-    "lemma": "рядом",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-143",
-    "lemma": "далеко",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-144",
-    "lemma": "близко",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-145",
-    "lemma": "внутри",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-146",
-    "lemma": "снаружи",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-147",
-    "lemma": "сюда",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-148",
-    "lemma": "туда",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-149",
-    "lemma": "здесь",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-150",
-    "lemma": "там",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-151",
-    "lemma": "вокруг",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-152",
-    "lemma": "высоко",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-153",
-    "lemma": "низко",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-154",
-    "lemma": "сейчас",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-155",
-    "lemma": "потом",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-156",
-    "lemma": "раньше",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-157",
-    "lemma": "позже",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-158",
-    "lemma": "утром",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-159",
-    "lemma": "вечером",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-160",
-    "lemma": "ночью",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-161",
-    "lemma": "днём",
-    "weight": 0
-  },
-  {
     "id": "ru-attr-20261109-162",
     "lemma": "всегда",
     "weight": 0
@@ -197,6 +77,126 @@
   {
     "id": "ru-attr-20261109-177",
     "lemma": "совсем",
+    "weight": 0
+  },
+  {
+    "id": "ru-attr-20261109-178",
+    "lemma": "тепло",
+    "weight": 0
+  },
+  {
+    "id": "ru-attr-20261109-179",
+    "lemma": "холодно",
+    "weight": 0
+  },
+  {
+    "id": "ru-attr-20261109-180",
+    "lemma": "жарко",
+    "weight": 0
+  },
+  {
+    "id": "ru-attr-20261109-181",
+    "lemma": "прохладно",
+    "weight": 0
+  },
+  {
+    "id": "ru-attr-20261129-cunning",
+    "lemma": "хитрый",
+    "weight": 0
+  },
+  {
+    "id": "ru-editorial-gap-20261123-5c3fa7dc418a782c",
+    "lemma": "хранить",
+    "weight": 0
+  },
+  {
+    "id": "ru-editorial-gap-20261123-e77ad0485e6c6c5c",
+    "lemma": "смотреться",
+    "weight": 0
+  },
+  {
+    "id": "ru-new-20261102-0079",
+    "lemma": "рычать",
+    "weight": 0
+  },
+  {
+    "id": "ru-new-20261102-0080",
+    "lemma": "строить",
+    "weight": 0
+  },
+  {
+    "id": "ru-new-20261102-0081",
+    "lemma": "прыгать",
+    "weight": 0
+  },
+  {
+    "id": "ru-new-20261102-0082",
+    "lemma": "кормить",
+    "weight": 0
+  },
+  {
+    "id": "ru-new-20261102-0083",
+    "lemma": "собирать",
+    "weight": 0
+  },
+  {
+    "id": "ru-new-20261102-0084",
+    "lemma": "убирать",
+    "weight": 0
+  },
+  {
+    "id": "ru-r-add-d0bad180d0b0d181d0bdd18bd0b9",
+    "lemma": "красный",
+    "weight": 0
+  },
+  {
+    "id": "ru-r-add-d0bed180d0b0d0bdd0b6d0b5d0b2d18bd0b9",
+    "lemma": "оранжевый",
+    "weight": 0
+  },
+  {
+    "id": "ru-r-add-d180d0bed0b7d0bed0b2d18bd0b9",
+    "lemma": "розовый",
+    "weight": 0
+  },
+  {
+    "id": "ru-sem-20261105-11add953",
+    "lemma": "тушить",
+    "weight": 0
+  },
+  {
+    "id": "ru-sem-20261105-138dd54",
+    "lemma": "лёгкий",
+    "weight": 0
+  },
+  {
+    "id": "ru-sem-20261105-1b1f492e",
+    "lemma": "хрупкий",
+    "weight": 0
+  },
+  {
+    "id": "ru-sem-20261105-2fc0c409",
+    "lemma": "вытирать",
+    "weight": 0
+  },
+  {
+    "id": "ru-sem-20261105-31a5b050",
+    "lemma": "признак",
+    "weight": 0
+  },
+  {
+    "id": "ru-sem-20261105-32bf7ba6",
+    "lemma": "пустой",
+    "weight": 0
+  },
+  {
+    "id": "ru-sem-20261105-3565ef12",
+    "lemma": "чинить",
+    "weight": 0
+  },
+  {
+    "id": "ru-sem-20261105-35cde643",
+    "lemma": "металлический",
     "weight": 0
   }
 ]

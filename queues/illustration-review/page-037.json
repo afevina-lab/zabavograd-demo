@@ -1,125 +1,5 @@
 [
   {
-    "id": "ru-attr-20261109-178",
-    "lemma": "тепло",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-179",
-    "lemma": "холодно",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-180",
-    "lemma": "жарко",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-181",
-    "lemma": "прохладно",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261129-cunning",
-    "lemma": "хитрый",
-    "weight": 0
-  },
-  {
-    "id": "ru-editorial-gap-20261123-5c3fa7dc418a782c",
-    "lemma": "хранить",
-    "weight": 0
-  },
-  {
-    "id": "ru-editorial-gap-20261123-e77ad0485e6c6c5c",
-    "lemma": "смотреться",
-    "weight": 0
-  },
-  {
-    "id": "ru-new-20261102-0079",
-    "lemma": "рычать",
-    "weight": 0
-  },
-  {
-    "id": "ru-new-20261102-0080",
-    "lemma": "строить",
-    "weight": 0
-  },
-  {
-    "id": "ru-new-20261102-0081",
-    "lemma": "прыгать",
-    "weight": 0
-  },
-  {
-    "id": "ru-new-20261102-0082",
-    "lemma": "кормить",
-    "weight": 0
-  },
-  {
-    "id": "ru-new-20261102-0083",
-    "lemma": "собирать",
-    "weight": 0
-  },
-  {
-    "id": "ru-new-20261102-0084",
-    "lemma": "убирать",
-    "weight": 0
-  },
-  {
-    "id": "ru-r-add-d0bad180d0b0d181d0bdd18bd0b9",
-    "lemma": "красный",
-    "weight": 0
-  },
-  {
-    "id": "ru-r-add-d0bed180d0b0d0bdd0b6d0b5d0b2d18bd0b9",
-    "lemma": "оранжевый",
-    "weight": 0
-  },
-  {
-    "id": "ru-r-add-d180d0bed0b7d0bed0b2d18bd0b9",
-    "lemma": "розовый",
-    "weight": 0
-  },
-  {
-    "id": "ru-sem-20261105-11add953",
-    "lemma": "тушить",
-    "weight": 0
-  },
-  {
-    "id": "ru-sem-20261105-138dd54",
-    "lemma": "лёгкий",
-    "weight": 0
-  },
-  {
-    "id": "ru-sem-20261105-1b1f492e",
-    "lemma": "хрупкий",
-    "weight": 0
-  },
-  {
-    "id": "ru-sem-20261105-2fc0c409",
-    "lemma": "вытирать",
-    "weight": 0
-  },
-  {
-    "id": "ru-sem-20261105-31a5b050",
-    "lemma": "признак",
-    "weight": 0
-  },
-  {
-    "id": "ru-sem-20261105-32bf7ba6",
-    "lemma": "пустой",
-    "weight": 0
-  },
-  {
-    "id": "ru-sem-20261105-3565ef12",
-    "lemma": "чинить",
-    "weight": 0
-  },
-  {
-    "id": "ru-sem-20261105-35cde643",
-    "lemma": "металлический",
-    "weight": 0
-  },
-  {
     "id": "ru-sem-20261105-452a390c",
     "lemma": "фарфоровый",
     "weight": 0
@@ -197,6 +77,126 @@
   {
     "id": "ru-sem-20261105-6b120a83",
     "lemma": "закручивать",
+    "weight": 0
+  },
+  {
+    "id": "ru-sem-20261105-6e1604f",
+    "lemma": "разогревать",
+    "weight": 0
+  },
+  {
+    "id": "ru-sem-20261105-6f50ffc2",
+    "lemma": "прозрачный",
+    "weight": 0
+  },
+  {
+    "id": "ru-sem-20261105-6fb63dd2",
+    "lemma": "грязный",
+    "weight": 0
+  },
+  {
+    "id": "ru-sem-20261105-7039f75c",
+    "lemma": "класть",
+    "weight": 0
+  },
+  {
+    "id": "ru-sem-20261105-7d0cd70c",
+    "lemma": "наливать",
+    "weight": 0
+  },
+  {
+    "id": "ru-sem-20261105-817300b3",
+    "lemma": "деревянный",
+    "weight": 0
+  },
+  {
+    "id": "ru-sem-20261105-821ed302",
+    "lemma": "подметать",
+    "weight": 0
+  },
+  {
+    "id": "ru-sem-20261105-8678262e",
+    "lemma": "гладить",
+    "weight": 0
+  },
+  {
+    "id": "ru-sem-20261105-86d3d4dc",
+    "lemma": "закрывать",
+    "weight": 0
+  },
+  {
+    "id": "ru-sem-20261105-87f58e97",
+    "lemma": "действие",
+    "weight": 0
+  },
+  {
+    "id": "ru-sem-20261105-8c7cc097",
+    "lemma": "керамический",
+    "weight": 0
+  },
+  {
+    "id": "ru-sem-20261105-8e48d4c",
+    "lemma": "резать",
+    "weight": 0
+  },
+  {
+    "id": "ru-sem-20261105-9514e2",
+    "lemma": "перемешивать",
+    "weight": 0
+  },
+  {
+    "id": "ru-sem-20261105-9953098d",
+    "lemma": "сверлить",
+    "weight": 0
+  },
+  {
+    "id": "ru-sem-20261105-997e605c",
+    "lemma": "сушить",
+    "weight": 0
+  },
+  {
+    "id": "ru-sem-20261105-9c5ea90d",
+    "lemma": "твёрдый",
+    "weight": 0
+  },
+  {
+    "id": "ru-sem-20261105-ab4c872f",
+    "lemma": "тупой",
+    "weight": 0
+  },
+  {
+    "id": "ru-sem-20261105-aca36a39",
+    "lemma": "стирать",
+    "weight": 0
+  },
+  {
+    "id": "ru-sem-20261105-b08d82f1",
+    "lemma": "запекать",
+    "weight": 0
+  },
+  {
+    "id": "ru-sem-20261105-b0dfa4bb",
+    "lemma": "складывать",
+    "weight": 0
+  },
+  {
+    "id": "ru-sem-20261105-b7724eeb",
+    "lemma": "упаковывать",
+    "weight": 0
+  },
+  {
+    "id": "ru-sem-20261105-b80cd8a9",
+    "lemma": "ломать",
+    "weight": 0
+  },
+  {
+    "id": "ru-sem-20261105-ba58b1c2",
+    "lemma": "мокрый",
+    "weight": 0
+  },
+  {
+    "id": "ru-sem-20261105-bbfb4ec2",
+    "lemma": "ржавый",
     "weight": 0
   }
 ]

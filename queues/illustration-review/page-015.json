@@ -1,105 +1,5 @@
 [
   {
-    "id": "useful-20261113-d18dd185d0be",
-    "lemma": "эхо",
-    "weight": 50
-  },
-  {
-    "id": "useful-20261113-d18fd0bcd0b0",
-    "lemma": "яма",
-    "weight": 50
-  },
-  {
-    "id": "lex-v2-d0b0d0bdd182d0b8d0bbd0bed0bfd0b0",
-    "lemma": "антилопа",
-    "weight": 30
-  },
-  {
-    "id": "lex-v2-d0b1d0bed0b3d0bed0bcd0bed0bb",
-    "lemma": "богомол",
-    "weight": 30
-  },
-  {
-    "id": "lex-v2-d0b3d0b0d0bbd0bad0b0",
-    "lemma": "галка",
-    "weight": 30
-  },
-  {
-    "id": "lex-v2-d0b3d0bed180d0b8d0bbd0bbd0b0",
-    "lemma": "горилла",
-    "weight": 30
-  },
-  {
-    "id": "lex-v2-d0b3d180d183d0b4d18c",
-    "lemma": "грудь",
-    "weight": 30
-  },
-  {
-    "id": "lex-v2-d0b7d0b0d0b9d187d0bed0bdd0bed0ba",
-    "lemma": "зайчонок",
-    "weight": 30
-  },
-  {
-    "id": "lex-v2-d0bad0b0d180d0b0d181d18c",
-    "lemma": "карась",
-    "weight": 30
-  },
-  {
-    "id": "lex-v2-d0bad0b0d180d0bf",
-    "lemma": "карп",
-    "weight": 30
-  },
-  {
-    "id": "lex-v2-d0bad0bbd0b5d189",
-    "lemma": "клещ",
-    "weight": 30
-  },
-  {
-    "id": "lex-v2-d0bad0bed0bbd0b8d0b1d180d0b8",
-    "lemma": "колибри",
-    "weight": 30
-  },
-  {
-    "id": "lex-v2-d0bad0bed181d0b0d182d0bad0b0",
-    "lemma": "косатка",
-    "weight": 30
-  },
-  {
-    "id": "lex-v2-d0bad180d18bd181d0b0",
-    "lemma": "крыса",
-    "weight": 30
-  },
-  {
-    "id": "lex-v2-d0bbd0b8d181d191d0bdd0bed0ba",
-    "lemma": "лисёнок",
-    "weight": 30
-  },
-  {
-    "id": "lex-v2-d0bbd0bed181d0bed181d18c",
-    "lemma": "лосось",
-    "weight": 30
-  },
-  {
-    "id": "lex-v2-d0bbd18cd0b2d191d0bdd0bed0ba",
-    "lemma": "львёнок",
-    "weight": 30
-  },
-  {
-    "id": "lex-v2-d0bcd0b0d0b9d181d0bad0b8d0b920d0b6d183d0ba",
-    "lemma": "майский жук",
-    "weight": 30
-  },
-  {
-    "id": "lex-v2-d0bcd0b5d0b4d0b2d0b5d0b6d0bed0bdd0bed0ba",
-    "lemma": "медвежонок",
-    "weight": 30
-  },
-  {
-    "id": "lex-v2-d0bcd0bed0bbd18c",
-    "lemma": "моль",
-    "weight": 30
-  },
-  {
     "id": "lex-v2-d0bcd0bed180d181d0bad0b0d18f20d187d0b5d180d0b5d0bfd0b0d185d0b0",
     "lemma": "морская черепаха",
     "weight": 30
@@ -197,6 +97,106 @@
   {
     "id": "lex-v2-d181d0bed0bbd0bed0b2d0b5d0b9",
     "lemma": "соловей",
+    "weight": 30
+  },
+  {
+    "id": "lex-v2-d181d0bed180d0bed0bad0bed0bdd0bed0b6d0bad0b0",
+    "lemma": "сороконожка",
+    "weight": 30
+  },
+  {
+    "id": "lex-v2-d181d182d180d0b8d0b6",
+    "lemma": "стриж",
+    "weight": 30
+  },
+  {
+    "id": "lex-v2-d181d182d183d0bfd0bdd18f",
+    "lemma": "ступня",
+    "weight": 30
+  },
+  {
+    "id": "lex-v2-d182d18ed0bbd0b5d0bdd18c",
+    "lemma": "тюлень",
+    "weight": 30
+  },
+  {
+    "id": "lex-v2-d183d0b6",
+    "lemma": "уж",
+    "weight": 30
+  },
+  {
+    "id": "lex-v2-d184d0b8d0bbd0b8d0bd",
+    "lemma": "филин",
+    "weight": 30
+  },
+  {
+    "id": "lex-v2-d184d0bbd0b0d0bcd0b8d0bdd0b3d0be",
+    "lemma": "фламинго",
+    "weight": 30
+  },
+  {
+    "id": "lex-v2-d184d0bed180d0b5d0bbd18c",
+    "lemma": "форель",
+    "weight": 30
+  },
+  {
+    "id": "lex-v2-d185d0b0d0bcd0b5d0bbd0b5d0bed0bd",
+    "lemma": "хамелеон",
+    "weight": 30
+  },
+  {
+    "id": "lex-v2-d188d0b8d0bcd0bfd0b0d0bdd0b7d0b5",
+    "lemma": "шимпанзе",
+    "weight": 30
+  },
+  {
+    "id": "lex-v2-d18fd181d182d180d0b5d0b1",
+    "lemma": "ястреб",
+    "weight": 30
+  },
+  {
+    "id": "ru-editorial-gap-20261123-1b794ffe762af4ac",
+    "lemma": "сервант",
+    "weight": 30
+  },
+  {
+    "id": "ru-editorial-gap-20261123-2ba91fdab4a76ca8",
+    "lemma": "дверца",
+    "weight": 30
+  },
+  {
+    "id": "ru-editorial-gap-20261123-435ddffa8137120a",
+    "lemma": "спинка",
+    "weight": 30
+  },
+  {
+    "id": "ru-editorial-gap-20261123-f544370d096c311e",
+    "lemma": "ножка",
+    "weight": 30
+  },
+  {
+    "id": "ru-editorial-gap-20261123-f64e065e73be6f67",
+    "lemma": "буфет",
+    "weight": 30
+  },
+  {
+    "id": "ru-gen-20261104-flower-organ",
+    "lemma": "цветок",
+    "weight": 30
+  },
+  {
+    "id": "ru-home-20261105-124dae33",
+    "lemma": "вилы",
+    "weight": 30
+  },
+  {
+    "id": "ru-home-20261105-1a3b29f",
+    "lemma": "лопатка",
+    "weight": 30
+  },
+  {
+    "id": "ru-home-20261105-1bed09e9",
+    "lemma": "чехол",
     "weight": 30
   }
 ]

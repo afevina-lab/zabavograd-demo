@@ -1,100 +1,5 @@
 [
   {
-    "id": "ru-noun-extra-20261109-028",
-    "lemma": "фонтан",
-    "weight": 50
-  },
-  {
-    "id": "ru-noun-extra-20261109-036",
-    "lemma": "молния",
-    "weight": 50
-  },
-  {
-    "id": "ru-noun-extra-20261109-039",
-    "lemma": "океан",
-    "weight": 50
-  },
-  {
-    "id": "ru-plant-20261104-d0b0d181d182d180d0b0",
-    "lemma": "астра",
-    "weight": 50
-  },
-  {
-    "id": "ru-plant-20261104-d0b1d183d182d0bed0bd",
-    "lemma": "бутон",
-    "weight": 50
-  },
-  {
-    "id": "ru-plant-20261104-d0b3d0b2d0bed0b7d0b4d0b8d0bad0b0",
-    "lemma": "гвоздика",
-    "weight": 50
-  },
-  {
-    "id": "ru-plant-20261104-d0b3d0bed0bbd183d0b1d0b8d0bad0b0",
-    "lemma": "голубика",
-    "weight": 50
-  },
-  {
-    "id": "ru-plant-20261104-d0b8d0b3d0bed0bbd0bad0b03ad0b8d0b3d0bed0bbd0bad0b020d185d0b2d0bed0b9d0bdd0bed0b3d0be20d180d0b0d181d182d0b5d0bdd0b8d18f",
-    "lemma": "иголка",
-    "weight": 50
-  },
-  {
-    "id": "ru-plant-20261104-d0bad0b0d0bad182d183d181",
-    "lemma": "кактус",
-    "weight": 50
-  },
-  {
-    "id": "ru-plant-20261104-d0bad0b0d188d182d0b0d0bd",
-    "lemma": "каштан",
-    "weight": 50
-  },
-  {
-    "id": "ru-plant-20261104-d0bad0bbd18ed0bad0b2d0b0",
-    "lemma": "клюква",
-    "weight": 50
-  },
-  {
-    "id": "ru-plant-20261104-d0bad0bed0b6d183d180d0b0",
-    "lemma": "кожура",
-    "weight": 50
-  },
-  {
-    "id": "ru-plant-20261104-d0bad0bed0bbd0bed181",
-    "lemma": "колос",
-    "weight": 50
-  },
-  {
-    "id": "ru-plant-20261104-d0bad0bed181d182d0bed187d0bad0b03ad0bad0bed181d182d0bed187d0bad0b020d0bfd0bbd0bed0b4d0b0",
-    "lemma": "косточка",
-    "weight": 50
-  },
-  {
-    "id": "ru-plant-20261104-d0bbd0b8d0bfd0b0",
-    "lemma": "липа",
-    "weight": 50
-  },
-  {
-    "id": "ru-plant-20261104-d0bbd183d0bad0bed0b2d0b8d186d0b0",
-    "lemma": "луковица",
-    "weight": 50
-  },
-  {
-    "id": "ru-plant-20261104-d0bdd0b0d180d186d0b8d181d181",
-    "lemma": "нарцисс",
-    "weight": 50
-  },
-  {
-    "id": "ru-plant-20261104-d0bfd0b8d0bed0bd",
-    "lemma": "пион",
-    "weight": 50
-  },
-  {
-    "id": "ru-plant-20261104-d0bfd0bed187d0bad0b03ad0bfd0bed187d0bad0b020d180d0b0d181d182d0b5d0bdd0b8d18f",
-    "lemma": "почка",
-    "weight": 50
-  },
-  {
     "id": "ru-plant-20261104-d180d0bed181d182d0bed0ba",
     "lemma": "росток",
     "weight": 50
@@ -190,13 +95,108 @@
     "weight": 50
   },
   {
-    "id": "useful-20261113-d181d0b5d0bdd0be",
-    "lemma": "сено",
-    "weight": 50
-  },
-  {
     "id": "useful-20261113-d188d183d0bc",
     "lemma": "шум",
     "weight": 50
+  },
+  {
+    "id": "useful-20261113-d18dd185d0be",
+    "lemma": "эхо",
+    "weight": 50
+  },
+  {
+    "id": "useful-20261113-d18fd0bcd0b0",
+    "lemma": "яма",
+    "weight": 50
+  },
+  {
+    "id": "lex-v2-d0b0d0bdd182d0b8d0bbd0bed0bfd0b0",
+    "lemma": "антилопа",
+    "weight": 30
+  },
+  {
+    "id": "lex-v2-d0b1d0bed0b3d0bed0bcd0bed0bb",
+    "lemma": "богомол",
+    "weight": 30
+  },
+  {
+    "id": "lex-v2-d0b3d0b0d0bbd0bad0b0",
+    "lemma": "галка",
+    "weight": 30
+  },
+  {
+    "id": "lex-v2-d0b3d0bed180d0b8d0bbd0bbd0b0",
+    "lemma": "горилла",
+    "weight": 30
+  },
+  {
+    "id": "lex-v2-d0b3d180d183d0b4d18c",
+    "lemma": "грудь",
+    "weight": 30
+  },
+  {
+    "id": "lex-v2-d0b7d0b0d0b9d187d0bed0bdd0bed0ba",
+    "lemma": "зайчонок",
+    "weight": 30
+  },
+  {
+    "id": "lex-v2-d0bad0b0d180d0b0d181d18c",
+    "lemma": "карась",
+    "weight": 30
+  },
+  {
+    "id": "lex-v2-d0bad0b0d180d0bf",
+    "lemma": "карп",
+    "weight": 30
+  },
+  {
+    "id": "lex-v2-d0bad0bbd0b5d189",
+    "lemma": "клещ",
+    "weight": 30
+  },
+  {
+    "id": "lex-v2-d0bad0bed0bbd0b8d0b1d180d0b8",
+    "lemma": "колибри",
+    "weight": 30
+  },
+  {
+    "id": "lex-v2-d0bad0bed181d0b0d182d0bad0b0",
+    "lemma": "косатка",
+    "weight": 30
+  },
+  {
+    "id": "lex-v2-d0bad180d18bd181d0b0",
+    "lemma": "крыса",
+    "weight": 30
+  },
+  {
+    "id": "lex-v2-d0bbd0b8d181d191d0bdd0bed0ba",
+    "lemma": "лисёнок",
+    "weight": 30
+  },
+  {
+    "id": "lex-v2-d0bbd0bed181d0bed181d18c",
+    "lemma": "лосось",
+    "weight": 30
+  },
+  {
+    "id": "lex-v2-d0bbd18cd0b2d191d0bdd0bed0ba",
+    "lemma": "львёнок",
+    "weight": 30
+  },
+  {
+    "id": "lex-v2-d0bcd0b0d0b9d181d0bad0b8d0b920d0b6d183d0ba",
+    "lemma": "майский жук",
+    "weight": 30
+  },
+  {
+    "id": "lex-v2-d0bcd0b5d0b4d0b2d0b5d0b6d0bed0bdd0bed0ba",
+    "lemma": "медвежонок",
+    "weight": 30
+  },
+  {
+    "id": "lex-v2-d0bcd0bed0bbd18c",
+    "lemma": "моль",
+    "weight": 30
   }
 ]

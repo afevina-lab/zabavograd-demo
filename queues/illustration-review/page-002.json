@@ -1,10 +1,5 @@
 [
   {
-    "id": "ru-home-20261105-e096449e",
-    "lemma": "часы",
-    "weight": 100
-  },
-  {
     "id": "ru-home-20261105-e3e0c479",
     "lemma": "гвоздь",
     "weight": 100
@@ -145,11 +140,6 @@
     "weight": 100
   },
   {
-    "id": "ru-noun-extra-20261109-041",
-    "lemma": "пенал",
-    "weight": 100
-  },
-  {
     "id": "ru-noun-extra-20261109-042",
     "lemma": "ластик",
     "weight": 100
@@ -197,6 +187,16 @@
   {
     "id": "ru-plant-20261104-d0bed0b2d0bed189",
     "lemma": "овощ",
+    "weight": 100
+  },
+  {
+    "id": "ru-plant-20261104-d180d0b0d181d182d0b5d0bdd0b8d0b5",
+    "lemma": "растение",
+    "weight": 100
+  },
+  {
+    "id": "ru-plant-20261104-d186d0b2d0b5d182d0bed0ba",
+    "lemma": "цветок",
     "weight": 100
   }
 ]

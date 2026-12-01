@@ -1,15 +1,5 @@
 [
   {
-    "id": "ru-plant-20261104-d180d0b0d181d182d0b5d0bdd0b8d0b5",
-    "lemma": "растение",
-    "weight": 100
-  },
-  {
-    "id": "ru-plant-20261104-d186d0b2d0b5d182d0bed0ba",
-    "lemma": "цветок",
-    "weight": 100
-  },
-  {
     "id": "ru-plant-20261104-d18fd0b1d0bbd0bed0bad0be",
     "lemma": "яблоко",
     "weight": 100
@@ -135,18 +125,8 @@
     "weight": 70
   },
   {
-    "id": "lex-v2-d181d0b8d0bdd0b8d186d0b0",
-    "lemma": "синица",
-    "weight": 70
-  },
-  {
     "id": "lex-v2-d181d0bad0b2d0bed180d0b5d186",
     "lemma": "скворец",
-    "weight": 70
-  },
-  {
-    "id": "lex-v2-d181d0bdd0b5d0b3d0b8d180d18c",
-    "lemma": "снегирь",
     "weight": 70
   },
   {
@@ -197,6 +177,26 @@
   {
     "id": "lex-v2-d183d187d0b8d182d0b5d0bbd18c",
     "lemma": "учитель",
+    "weight": 70
+  },
+  {
+    "id": "lex-v2-d187d0b5d0bbd0bed0b2d0b5d0ba",
+    "lemma": "человек",
+    "weight": 70
+  },
+  {
+    "id": "lex-v2-d18fd0b7d18bd0ba",
+    "lemma": "язык",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-03cf8634624472a060488428",
+    "lemma": "маска",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-0933c980d18a1e578ec4cf10",
+    "lemma": "воздушный шар",
     "weight": 70
   }
 ]

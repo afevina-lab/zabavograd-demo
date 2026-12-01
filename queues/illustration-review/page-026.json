@@ -1,125 +1,5 @@
 [
   {
-    "id": "ru-plant-20261104-d0b4d180d0b0d186d0b5d0bdd0b0",
-    "lemma": "драцена",
-    "weight": 10
-  },
-  {
-    "id": "ru-plant-20261104-d0bad0b0d0bbd0b0d0bdd185d0bed18d",
-    "lemma": "каланхоэ",
-    "weight": 10
-  },
-  {
-    "id": "ru-plant-20261104-d0bbd0b8d187d0b8",
-    "lemma": "личи",
-    "weight": 10
-  },
-  {
-    "id": "ru-plant-20261104-d181d0b0d0bdd181d0b5d0b2d0b8d0b5d180d0b8d18f",
-    "lemma": "сансевиерия",
-    "weight": 10
-  },
-  {
-    "id": "ru-plant-20261104-d181d0b5d0bad0b2d0bed0b9d18f",
-    "lemma": "секвойя",
-    "weight": 10
-  },
-  {
-    "id": "ru-plant-20261104-d181d0bfd0b0d182d0b8d184d0b8d0bbd0bbd183d0bc",
-    "lemma": "спатифиллум",
-    "weight": 10
-  },
-  {
-    "id": "ru-plant-20261104-d182d0bed0bbd181d182d18fd0bdd0bad0b0",
-    "lemma": "толстянка",
-    "weight": 10
-  },
-  {
-    "id": "ru-plant-20261104-d182d180d18ed184d0b5d0bbd18c",
-    "lemma": "трюфель",
-    "weight": 10
-  },
-  {
-    "id": "ru-plant-20261104-d185d0bbd0bed180d0bed184d0b8d182d183d0bc",
-    "lemma": "хлорофитум",
-    "weight": 10
-  },
-  {
-    "id": "ru-action-20261109-0001",
-    "lemma": "бегать",
-    "weight": 0
-  },
-  {
-    "id": "ru-action-20261109-0002",
-    "lemma": "бежать",
-    "weight": 0
-  },
-  {
-    "id": "ru-action-20261109-0003",
-    "lemma": "благодарить",
-    "weight": 0
-  },
-  {
-    "id": "ru-action-20261109-0004",
-    "lemma": "болеть",
-    "weight": 0
-  },
-  {
-    "id": "ru-action-20261109-0005",
-    "lemma": "бояться",
-    "weight": 0
-  },
-  {
-    "id": "ru-action-20261109-0006",
-    "lemma": "брать",
-    "weight": 0
-  },
-  {
-    "id": "ru-action-20261109-0007",
-    "lemma": "бросать",
-    "weight": 0
-  },
-  {
-    "id": "ru-action-20261109-0008",
-    "lemma": "взять",
-    "weight": 0
-  },
-  {
-    "id": "ru-action-20261109-0009",
-    "lemma": "видеть",
-    "weight": 0
-  },
-  {
-    "id": "ru-action-20261109-0010",
-    "lemma": "вкручивать",
-    "weight": 0
-  },
-  {
-    "id": "ru-action-20261109-0011",
-    "lemma": "волноваться",
-    "weight": 0
-  },
-  {
-    "id": "ru-action-20261109-0012",
-    "lemma": "вставать",
-    "weight": 0
-  },
-  {
-    "id": "ru-action-20261109-0013",
-    "lemma": "встречать",
-    "weight": 0
-  },
-  {
-    "id": "ru-action-20261109-0014",
-    "lemma": "входить",
-    "weight": 0
-  },
-  {
-    "id": "ru-action-20261109-0015",
-    "lemma": "выбирать",
-    "weight": 0
-  },
-  {
     "id": "ru-action-20261109-0016",
     "lemma": "выздоравливать",
     "weight": 0
@@ -197,6 +77,126 @@
   {
     "id": "ru-action-20261109-0031",
     "lemma": "делать",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0032",
+    "lemma": "делиться",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0033",
+    "lemma": "держать",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0034",
+    "lemma": "добавлять",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0035",
+    "lemma": "догонять",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0036",
+    "lemma": "дремать",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0037",
+    "lemma": "дружить",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0038",
+    "lemma": "думать",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0039",
+    "lemma": "дуть",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0040",
+    "lemma": "ездить",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0041",
+    "lemma": "есть",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0042",
+    "lemma": "ехать",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0043",
+    "lemma": "жалеть",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0044",
+    "lemma": "ждать",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0045",
+    "lemma": "жевать",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0046",
+    "lemma": "заботиться",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0047",
+    "lemma": "забывать",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0048",
+    "lemma": "завязывать",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0049",
+    "lemma": "заканчивать",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0050",
+    "lemma": "замерзать",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0051",
+    "lemma": "замечать",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0052",
+    "lemma": "запоминать",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0053",
+    "lemma": "застёгивать",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0054",
+    "lemma": "засыпать",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0055",
+    "lemma": "зашивать",
     "weight": 0
   }
 ]
