@@ -20,6 +20,7 @@ import { memoryStars } from "./life-policy.ts";
 import { DerivedArtwork } from "./design-system/DerivedArtwork.tsx";
 import { Matching } from "./Matching.tsx";
 import { GameToolbar } from "./GameToolbar.tsx";
+import {Maze} from './Maze.tsx';
 import { Conveyor } from "./Conveyor.tsx";
 import { Transformations } from "./Transformations.tsx";
 import { Sorting } from "./Sorting.tsx";
@@ -52,5 +53,5 @@ return <GameScreen theme={theme} active={!!round&&!settingsOpen} ref={gameRoot}>
  {showPicker&&<ModalWindow className="modal word-selection-dialog" label="Карточки" onDismiss={()=>setShowPicker(false)}><WordSelectionBody words={manualPool} selected={chosen} onChange={setChosen} search={search} setSearch={setSearch} max={pairs*rounds} eligibleIds={pool.map(w=>w.id)} disabled={chosen.length!==pairs*rounds} onCancel={()=>setShowPicker(false)} onConfirm={()=>{if(derivedKind){prepared.select(chosen);setShowPicker(false);return;}setSelectionOverride({pool,pairs,rounds,words:chosen.map(id=>manualPool.find(w=>w.id===id)!),manual:true});window.dispatchEvent(new CustomEvent('zg:manual-word-selection',{detail:{ids:chosen}}));setShowPicker(false)}}/></ModalWindow>}
 </GameScreen>;
 }
-(installGameAudio(),createRoot(document.getElementById('root')!)).render(new URLSearchParams(location.search).get('game')==='matching'?<Matching/>:new URLSearchParams(location.search).get('game')==='conveyor'?<Conveyor/>:new URLSearchParams(location.search).get('game')==='transformations'?<Transformations/>:new URLSearchParams(location.search).get('game')==='sorting'?<Sorting/>:<App/>);
+(installGameAudio(),createRoot(document.getElementById('root')!)).render(new URLSearchParams(location.search).get('game')==='maze'?<Maze/>:new URLSearchParams(location.search).get('game')==='matching'?<Matching/>:new URLSearchParams(location.search).get('game')==='conveyor'?<Conveyor/>:new URLSearchParams(location.search).get('game')==='transformations'?<Transformations/>:new URLSearchParams(location.search).get('game')==='sorting'?<Sorting/>:<App/>);
 

@@ -25,7 +25,7 @@ async function run(){
  assert(entry.includes("import './visual/index.css'"),'Real games must import the replacement cascade');
  assert(!entry.includes("import './style.css'"),'Retired stylesheet entry is still loaded');
  assert(read('src/visual/index.css').includes('@layer reset, foundation, primitives, compositions, games, motion;'),'Missing explicit cascade order');
- for(const file of ['src/main.tsx','src/Sorting.tsx','src/Matching.tsx','src/Conveyor.tsx','src/Transformations.tsx']){
+ for(const file of ['src/main.tsx','src/Sorting.tsx','src/Matching.tsx','src/Conveyor.tsx','src/Transformations.tsx','src/Maze.tsx']){
   const source=read(file);
   assert(source.includes('<GameScreen ')&&source.includes('<GameStage '),'Shared game shell missing: '+file);
   assert(!source.includes('themeAttributes(theme)')&&!source.includes('<Scenery '),'Visual ownership duplicated: '+file);

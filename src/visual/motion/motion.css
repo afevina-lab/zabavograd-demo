@@ -87,3 +87,5 @@
 
 .v-card[data-match-card],.matching-caption-pair>.matching-anchor{transition:width var(--v-layout-duration) var(--v-layout-easing),height var(--v-layout-duration) var(--v-layout-easing)}
 .v-artwork-group-item{transition:left var(--v-layout-duration),top var(--v-layout-duration),width var(--v-layout-duration),height var(--v-layout-duration)}
+
+.v-maze-traveller{transition:left var(--v-layout-duration) var(--v-layout-easing),top var(--v-layout-duration) var(--v-layout-easing)}

@@ -19,8 +19,8 @@ function DifficultyField({label,value,onChange}:{label:string;value:Difficulty|n
  return <fieldset className={'v-difficulty'+(value===null?' is-required':'')} aria-invalid={value===null}><QuantitySlider sliderOnly label={label} value={value??1} min={1} max={5} valueText={value===null?'Выберите уровень':DIFFICULTY_LABELS[value-1]} unselected={value===null} onChange={n=>onChange(n as Difficulty)}/></fieldset>;
 }
 
-const gameNames:Record<string,string>={memory:'Мемори',sorting:'Сортировка',matching:'Соотнесение',conveyor:'Конвейер',transformations:'Превращения'};
-const instructions:Record<string,string>={memory:'Открывай карточки и находи пары.',sorting:'Разложи карточки по подходящим группам.',matching:'Подбери к каждому заданию ответ.',conveyor:'Рассмотри карточку и выбери ответ.',transformations:'Рассмотри задание и назови ответ.'};
+const gameNames:Record<string,string>={maze:'Лабиринт',memory:'Мемори',sorting:'Сортировка',matching:'Соотнесение',conveyor:'Конвейер',transformations:'Превращения'};
+const instructions:Record<string,string>={maze:'Пройди к цели по подходящим клеткам или следуй стрелкам снизу.',memory:'Открывай карточки и находи пары.',sorting:'Разложи карточки по подходящим группам.',matching:'Подбери к каждому заданию ответ.',conveyor:'Рассмотри карточку и выбери ответ.',transformations:'Рассмотри задание и назови ответ.'};
 export function SettingsLayout({title,taskSearch,headerActions,headerLeading,leading,body,primary,secondary,material,task,rules,exclusions,appearance,footer,supplementary,contentAs:Content='div',contentClassName='',overlay}:SettingsLayoutProps){
  const album=useSettingsAlbum(),titleId=useId(),[tab,setTab]=useState<AlbumTab>('material'),[catalog,setCatalog]=useState(true),[editor,setEditor]=useState<'main'|'additional'|'exclusions'>('main'),[chosen,setChosen]=useState(''),[note,setNote]=useState('');
  const [compact,setCompact]=useState(()=>matchMedia('(max-width:780px)').matches);

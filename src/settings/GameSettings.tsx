@@ -10,8 +10,10 @@ import type {useConveyorController} from '../game-controllers/ConveyorController
 const Conveyor=lazy(()=>import('./ConveyorSettings.tsx'));
 import type {useTransformationsController} from '../game-controllers/TransformationsController.tsx';
 const Transformations=lazy(()=>import('./TransformationsSettings.tsx'));
-export type Props={game:'memory';context:ReturnType<typeof useMemoryController>}|{game:'sorting';context:ReturnType<typeof useSortingController>}|{game:'matching';context:ReturnType<typeof useMatchingController>}|{game:'conveyor';context:ReturnType<typeof useConveyorController>}|{game:'transformations';context:ReturnType<typeof useTransformationsController>};
-function SelectedSettings(props:Props){switch(props.game){case 'memory':return <Memory context={props.context}/>;
+import type {useMazeController} from '../game-controllers/MazeController.tsx';
+const Maze=lazy(()=>import('./MazeSettings.tsx'));
+export type Props={game:'maze';context:ReturnType<typeof useMazeController>}|{game:'memory';context:ReturnType<typeof useMemoryController>}|{game:'sorting';context:ReturnType<typeof useSortingController>}|{game:'matching';context:ReturnType<typeof useMatchingController>}|{game:'conveyor';context:ReturnType<typeof useConveyorController>}|{game:'transformations';context:ReturnType<typeof useTransformationsController>};
+function SelectedSettings(props:Props){switch(props.game){case 'maze':return <Maze context={props.context}/>;case 'memory':return <Memory context={props.context}/>;
 case 'sorting':return <Sorting context={props.context}/>;
 case 'matching':return <Matching context={props.context}/>;
 case 'conveyor':return <Conveyor context={props.context}/>;
@@ -21,6 +23,7 @@ export function GameSettings(props:Props){return <SettingsAlbumProvider port={al
 
 function albumPort(p:Props):AlbumPort{
  switch(p.game){
+ case 'maze':{const c=p.context,o=c.limits.configuration;return {game:p.game,words:c.words,filters:c.filters,learning:c.learning,quantity:c.size*c.size,seconds:o.seconds,timed:o.timed,lives:o.withLives,lifeCount:o.lifeCount,setSeconds:o.setSeconds,setMaterialLevel:n=>c.setLearning(l=>({...l,materialDifficulty:n})),setGameProfile:r=>{c.setLevel(r.level);c.setLearning(l=>({...l,gameDifficulty:r.level}))}};}
  case 'memory':{const c=p.context;return {game:p.game,words:c.words,filters:c.filters,learning:c.learning,quantity:c.pairs,preview:c.preview,seconds:c.seconds,timed:c.timed,lives:c.withLives,lifeCount:c.lifeCount,setSeconds:c.setSeconds,setMaterialLevel:n=>c.setLearning(l=>({...l,materialDifficulty:n})),setGameProfile:(r,m)=>{c.setLearning(l=>({...l,gameDifficulty:r.level}));if(!m?.quantity)c.setPairs(Math.max(3,Math.min(r.quantity,Math.floor(c.rawPool.length/c.rounds))))}};}
  case 'sorting':{const c=p.context;return {game:p.game,words:c.words,filters:c.groups[0].filters,learning:c.groups[0]?.learning||{mode:'any',sounds:[],rules:{},preferShared:false},quantity:c.groups.reduce((n,g)=>n+g.count,0),seconds:c.seconds,timed:c.timed,lives:c.withLives,lifeCount:c.lifeCount,setSeconds:c.setSeconds,setMaterialLevel:n=>c.setGroups(gs=>gs.map(g=>({...g,learning:{...g.learning,materialDifficulty:n}}))),setGameProfile:(r,m)=>{if(!m?.quantity)c.setGroups(gs=>gs.map((g,i)=>({...g,count:Math.max(2,Math.min(r.quantity,c.pools[i]?.length||2))})))}};}
  case 'matching':{const c=p.context,o=c.limits.configuration;return {game:p.game,words:c.words,filters:c.filters,learning:c.learning,quantity:c.count,seconds:o.seconds,timed:o.timed,lives:o.withLives,lifeCount:o.lifeCount,setSeconds:o.setSeconds,setMaterialLevel:n=>c.setLearning(l=>({...l,materialDifficulty:n})),setGameProfile:(r,m)=>{if(!m?.quantity)c.setCount(Math.max(1,Math.min(r.quantity,c.maxCount)))}};}

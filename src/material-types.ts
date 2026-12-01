@@ -1,4 +1,4 @@
-export type Mechanic='memory'|'matching'|'sorting'|'conveyor'|'transformations';
+export type Mechanic='memory'|'matching'|'sorting'|'conveyor'|'transformations'|'maze';
 export type Display={kind:'text';text:string}|{kind:'image';src:string;label:string}|{kind:'sounds';tokens:string[];level:'positions'|'sounds'|'school';positions?:number[];targetSound?:string;stress?:number}|{kind:'syllables';count:number;stress?:number}|{kind:'quantity';count:number;srcs:string[];seed:number}|{kind:'composition';whole:number|null;parts:[number|null,number|null]}|{kind:'comparison';left:number;right:number;operator?:string;srcs?:string[];seed:number}|{kind:'shape';shape:string;color?:string;scale?:number};
 export type Exercise={task:string;prompt:Display;response:Display;side?:'prompt'|'response';group:string;sourceId?:string;expected?:boolean};
 export type SemanticValue={id:string;label:string;facet?:string};

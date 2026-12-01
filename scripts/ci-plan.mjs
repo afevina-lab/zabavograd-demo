@@ -1,13 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-const games=['memory','sorting','matching','conveyor','transformations'];
+const games=['memory','sorting','matching','conveyor','transformations','maze'];
 const themes=['neutral','forest','space','children-room'];
-const roots={memory:'src/main.tsx',sorting:'src/Sorting.tsx',matching:'src/Matching.tsx',conveyor:'src/Conveyor.tsx',transformations:'src/Transformations.tsx'};
+const roots={memory:'src/main.tsx',sorting:'src/Sorting.tsx',matching:'src/Matching.tsx',conveyor:'src/Conveyor.tsx',maze:'src/Maze.tsx',transformations:'src/Transformations.tsx'};
 const walk=dir=>fs.existsSync(dir)?fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(dir+'/'+e.name):[dir+'/'+e.name]):[];
 const documentation=p=>/\.md$|^docs\//.test(p);
 function dependencies(file,seen=new Set(),game){
- if(file==='src/settings/GameSettings.tsx'&&game){seen.add(file);return dependencies('src/settings/'+({memory:'Memory',sorting:'Sorting',matching:'Matching',conveyor:'Conveyor',transformations:'Transformations'}[game])+'Settings.tsx',seen,game)}
+ if(file==='src/settings/GameSettings.tsx'&&game){seen.add(file);return dependencies('src/settings/'+({memory:'Memory',sorting:'Sorting',matching:'Matching',conveyor:'Conveyor',maze:'Maze',transformations:'Transformations'}[game])+'Settings.tsx',seen,game)}
  if(seen.has(file)||!fs.existsSync(file))return seen;seen.add(file);
  for(const m of fs.readFileSync(file,'utf8').matchAll(/(?:from\s*|import\s*|@import\s*)['"]([^'"]+)['"]/g)){
   if(!m[1].startsWith('.'))continue;

@@ -50,6 +50,7 @@
 @import './compositions/selection-panel.css' layer(compositions);
 @import './compositions/decision-dialog.css' layer(compositions);
 @import './games/boards.css' layer(games);
+@import './games/maze.css' layer(games);
 @import './games/layouts.css' layer(games);
 @import './games/game-content.css' layer(games);
 @import './games/sorting-group.css' layer(games);

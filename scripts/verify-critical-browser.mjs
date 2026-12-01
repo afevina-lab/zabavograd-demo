@@ -1,3 +1,4 @@
+import {verifyMaze} from './maze-probe.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {runBrowserProbe} from './browser-probe.mjs';
@@ -16,6 +17,7 @@ await runBrowserProbe({theme,outputDirectory:'ui-smoke/critical/'+theme},async a
   if(theme===plan.themes[0]&&width===plan.sizes[0][0])await verifyTaskGateways(api);
   for(const game of plan.games){
    console.log('Checking',theme,game,width,height);
+   if(game==='maze'){for(const options of [{mode:'rule',level:5},{mode:'arrows',level:1},{mode:'arrows',level:3},{mode:'arrows',level:5}])report.push({game,theme,width,height,...await verifyMaze(api,options)});continue;}
    const tasks={memory:'one-many',matching:plan.phonetics?'sound-analysis':'composition',sorting:'parity',conveyor:'comparison',transformations:'speech-count'};
    await setup(game,{exerciseTask:plan.exercises?tasks[game]:undefined,captionMatching:game==='matching'&&!plan.exercises});
    assert(await evaluate('document.documentElement.scrollWidth<=innerWidth+2'),'Horizontal overflow '+game+' '+width);

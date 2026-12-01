@@ -45,7 +45,7 @@ for(const file of fs.readdirSync(workflows)){
 // One working implementation of settings and one publishing source.
 const settingsShell=fs.readFileSync(path.join(source,'design-system/SettingsWindow.tsx'),'utf8');
 assert(/export function SettingsWindow\b/.test(settingsShell),'Missing canonical settings shell');
-for(const file of ['main.tsx','Matching.tsx','Sorting.tsx','Conveyor.tsx','Transformations.tsx']){
+for(const file of ['main.tsx','Matching.tsx','Sorting.tsx','Conveyor.tsx','Transformations.tsx','Maze.tsx']){
  const code=fs.readFileSync(path.join(source,file),'utf8');
  assert(code.includes("from './settings/GameSettings.tsx'"),file+': use canonical SettingsWindow');
  assert(code.includes('<GameSettings'),file+': missing canonical settings shell');

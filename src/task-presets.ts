@@ -9,6 +9,7 @@ export type TaskPreset={editor?:'sounds'|'letters'|'standard';id:string;title:st
 const normalize=(value:string)=>value.toLocaleLowerCase('ru').replaceAll('ё','е').replaceAll('’',"'").trim();
 const settings=(types:number[],untyped=false):Filters=>({...defaultFilters,types,untyped});
 export function buildTaskPresets(words:Word[],game:Mechanic='memory'):TaskPreset[]{
+ if(game==='maze')return buildTaskPresets(words,'conveyor');
  const index=new Map<string,{paths:Set<string>;ids:Set<string>;pictures:Set<string>}>();
  for(const word of words)for(const leaf of word.categories||[]){const parts=leaf.split('/');for(let n=1;n<=parts.length;n++){const path=parts.slice(0,n).join('/'),node=index.get(path)||{paths:new Set<string>(),ids:new Set<string>(),pictures:new Set<string>()};node.paths.add(leaf);node.ids.add(word.id);if(word.variants?.length)node.pictures.add(word.id);index.set(path,node)}}
  const presets:TaskPreset[]=[];

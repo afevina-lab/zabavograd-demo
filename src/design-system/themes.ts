@@ -5,6 +5,7 @@ import {MOTION} from './motion.ts';
 /** Themes are visual configuration, never game rules. */
 export const THEME_IDS=['neutral','forest','space','children-room'] as const;
 export type ThemeId=typeof THEME_IDS[number];
+export const MAZE_ACTORS:Record<ThemeId,readonly [string,string]>={neutral:['бабочка','дерево'],forest:['белка','дерево'],space:['ракета','планета'],'children-room':['мяч','корзина']};
 type Palette={accent:string;deep:string;pale:string;outline:string;text:string;paper:string;page:string;stageText:string};
 export type SceneLayout={minimumAspect:number;minimumScale:number;scaleHeightRatio:number};
 export type SceneSprite={id:string;src:string;motion:'none'|'float'|'breathe'|'twinkle'|'sway'|'fall'|'cloud';width:string;left?:string;right?:string;top?:string;bottom?:string;opacity?:number;durationMs?:number;delayMs?:number;origin?:string;spinMs?:number;layer?:number};
@@ -121,7 +122,7 @@ export function themeVars(id:ThemeId,base='/'):CSSProperties{
  return {
   '--v-card-slice-percent':frame.slice*100+'%','--v-card-slice-ratio':String(frame.slice),'--v-card-safe-ratio':String(frame.safe),
   '--ui-accent':p.accent,'--ui-deep':p.deep,'--ui-pale':p.pale,
-  ...setupSurfaces[id],'--ui-required':'#c63b32','--ui-required-dark':'#86281f','--ui-outline':p.outline,'--ui-text':p.text,'--ui-paper':p.paper,
+  ...setupSurfaces[id],'--ui-positive':'#38852f','--ui-positive-soft':'#6fc85e35','--ui-required':'#c63b32','--ui-required-dark':'#86281f','--ui-outline':p.outline,'--ui-text':p.text,'--ui-paper':p.paper,
   '--zg-page':p.page,'--zg-stage-fill':t.scene.fill,'--zg-stage-text':p.stageText,
   '--zg-stage-image':url(t.scene.background,base),
   '--zg-toolbar-image':url(t.toolbarArt,base),

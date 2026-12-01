@@ -1,0 +1,15 @@
+.maze-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--v-space-2);padding:var(--v-space-2);overflow:auto}
+.v-maze-map{position:relative;z-index:1;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:4px;width:min(100%,max(360px,calc(100dvh - 160px)));max-width:860px;flex:none}
+.v-maze-grid{position:relative;display:grid;grid-template-columns:repeat(var(--maze-size),minmax(0,1fr));gap:2px;aspect-ratio:1}
+.v-maze-edge{display:grid;grid-template-rows:repeat(var(--maze-size),minmax(0,1fr));gap:2px;min-width:0}
+.v-maze-start,.v-maze-goal{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-width:0;min-height:0;padding:0}
+.v-maze-cell{touch-action:manipulation;cursor:pointer}
+.v-maze-cell[data-visited=true]::after{content:'';position:absolute;inset:2px;border:3px solid var(--ui-positive);background:var(--ui-positive-soft);border-radius:var(--v-card-radius);pointer-events:none}
+.v-maze-cell[data-feedback=wrong]::after{content:'';position:absolute;inset:2px;border:3px solid var(--ui-required);border-radius:var(--v-card-radius);pointer-events:none}
+.v-maze-traveller{position:absolute;width:calc(100% / var(--maze-size));height:calc(100% / var(--maze-size));pointer-events:none;z-index:3;display:flex;align-items:center;justify-content:center;padding:calc(2% / var(--maze-size));filter:drop-shadow(0 2px 3px var(--ui-paper))}
+.v-maze-traveller>.v-bounded-artwork{width:80%;height:80%}
+.v-maze-commands{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;list-style:none;padding:6px;margin:0;max-width:860px;background:var(--ui-setup-paper);border-radius:var(--v-card-radius);color:var(--ui-text)}
+.v-maze-commands li{display:flex;align-items:center;justify-content:center;gap:3px;min-width:32px;min-height:36px;border:2px solid transparent;border-radius:var(--v-card-radius);padding:2px 5px;font-size:clamp(20px,3vw,30px)}
+.v-maze-commands li[aria-current=step]{border-color:var(--ui-accent);background:var(--ui-setup-field)}
+.v-maze-commands li[data-completed=true]{color:var(--ui-positive)}
+.v-maze-status,.v-maze-instruction{position:relative;z-index:1;margin:0;padding:4px 10px;text-align:center;background:var(--ui-setup-paper);color:var(--ui-text);border-radius:var(--v-card-radius);font-size:var(--v-font-caption)}
