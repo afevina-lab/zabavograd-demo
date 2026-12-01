@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {adjacent,createMaze,initialMaze,mazeCommands,mazeDimensions,mazePosition,mazeDirection,mazeDirectionLabel,moveMaze,MAZE_CELL_RANGES} from '../src/maze.ts';
 function seeded(seed:number){return ()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296)}
 test('all five rectangular fields have an orthogonal solvable route from start to finish',()=>{
- assert.deepEqual([1,2,3,4,5].map(mazeDimensions),[{columns:3,rows:3},{columns:4,rows:3},{columns:5,rows:4},{columns:6,rows:4},{columns:7,rows:5}]);
+ assert.deepEqual([1,2,3,4,5].map(level=>mazeDimensions(level)),[{columns:3,rows:3},{columns:4,rows:3},{columns:5,rows:4},{columns:6,rows:4},{columns:7,rows:5}]);
  for(let level=1;level<=5;level++)for(let seed=1;seed<=80;seed++){
   const dim=mazeDimensions(level),b=createMaze(dim,['yes'],['no'],'rule',level,seeded(seed));let s=initialMaze();
   assert(b.cells.some(c=>!c.allowed));assert.equal(new Set(b.path).size,b.path.length);assert.equal(b.path[0],0);assert.equal(b.path.at(-1),dim.columns*dim.rows-1);
