@@ -1,42 +1,49 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {adjacent,createMaze,initialMaze,mazeCommands,mazeDimensions,mazePosition,mazeDirection,mazeDirectionLabel,moveMaze,MAZE_CELL_RANGES} from '../src/maze.ts';
+import {adjacent,createMaze,initialMaze,mazeCommands,mazeDimensions,mazePosition,mazeDirection,mazeDirectionLabel,mazeRuleCardCounts,mazePath,moveMaze,MAZE_CELL_RANGES} from '../src/maze.ts';
 function seeded(seed:number){return ()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296)}
-test('all five rectangular fields have an orthogonal solvable route from start to finish',()=>{
- assert.deepEqual([1,2,3,4,5].map(level=>mazeDimensions(level)),[{columns:3,rows:3},{columns:4,rows:3},{columns:5,rows:4},{columns:6,rows:4},{columns:7,rows:5}]);
- for(let level=1;level<=5;level++)for(let seed=1;seed<=80;seed++){
-  const dim=mazeDimensions(level),b=createMaze(dim,['yes'],['no'],'rule',level,seeded(seed));let s=initialMaze();
-  assert(b.cells.some(c=>!c.allowed));assert.equal(new Set(b.path).size,b.path.length);assert.equal(b.path[0],0);assert.equal(b.path.at(-1),dim.columns*dim.rows-1);
-  assert(s.started,'Starting a round begins movement without an in-game Start click');
-  for(const [i,n]of b.path.entries()){if(!i)continue;assert(adjacent(b.path[i-1],n,dim));assert(b.cells[n].allowed);const r=moveMaze(b,s,n,'rule');assert(r.correct);s=r.state}
-  assert(s.finished,'Reaching the goal finishes the route automatically');assert(!moveMaze(b,s,b.cells.length-1,'rule').correct);
+test('difficulty selects a whole rectangular grid that fits the available screen',()=>{
+ const expectedCounts=[12,15,24,33,42];
+ for(let level=1;level<=5;level++){
+  const [min,max]=MAZE_CELL_RANGES[level-1],wide=mazeDimensions(level,1920,1080,'horizontal'),portrait=mazeDimensions(level,390,844,'vertical');
+  assert.equal(wide.columns*wide.rows,wide.count);assert(wide.count!>=min&&wide.count!<=max);
+  assert.equal(portrait.columns*portrait.rows,portrait.count);assert(portrait.count!>=min&&portrait.count!<=max);
+  assert(wide.columns>=wide.rows);assert(portrait.rows>=portrait.columns);
+  assert(wide.count!>=expectedCounts[level-1]);
  }
 });
-test('arrow commands start inside the field, count up to four, and use diagonals only at hard levels',()=>{
- assert(mazeCommands([0,1,2,3,4,5],7,3).some(c=>c.steps===4));let diagonal=false;
- for(const level of [1,2,3,4,5])for(let seed=1;seed<=60;seed++){
-  const b=createMaze(mazeDimensions(level),['x'],[],'arrows',level,seeded(seed));let s=initialMaze();
-  for(const c of b.commands){assert(c.steps>=1&&c.steps<=4);assert(c.target>=0&&c.target<b.cells.length);if(level<3)assert.equal(c.steps,1);if(/[↖↗↙↘]/.test(c.direction)){assert(level>=4);diagonal=true}const r=moveMaze(b,s,c.target,'arrows');assert(r.correct);s=r.state}
-  assert(s.finished,'Reaching the destination finishes arrows mode automatically');
- }assert(diagonal);
+test('rule routes reverse direction, avoid shortcuts, and provide many more moves on larger fields',()=>{
+ const small={columns:4,rows:3},large={columns:9,rows:5};
+ assert.equal(mazeRuleCardCounts(small).correct,8);assert.equal(mazeRuleCardCounts(small).incorrect,3);
+ assert.equal(mazeRuleCardCounts(large).correct,28);assert.equal(mazeRuleCardCounts(large).incorrect,16);
+ for(const dim of [small,large])for(let seed=1;seed<=100;seed++){
+  const path=mazePath(dim,false,seeded(seed));assert.equal(path[0],0);assert(path.length-1>=dim.columns*dim.rows*.35);assert.equal(new Set(path).size,path.length);
+  for(let i=1;i<path.length;i++)assert(adjacent(path[i-1],path[i],dim));
+  for(let i=0;i<path.length;i++)for(let j=i+2;j<path.length;j++)assert(!adjacent(path[i],path[j],dim),'nonconsecutive route cells must not be neighbors');
+  const directions=path.slice(1).map((cell,i)=>Math.sign(cell%dim.columns-path[i]%dim.columns));
+  assert(directions.some((d,i)=>d!==0&&directions.slice(i+1).some(next=>next===-d)),'route must reverse horizontal direction');
+ }
 });
-test('incorrect cells and diagonal jumps never move the traveller',()=>{
- const dim=mazeDimensions(1),b=createMaze(dim,['yes'],['no'],'rule',1,seeded(1));const first=initialMaze();assert(first.started);const wrongTarget=Array.from({length:b.cells.length},(_,i)=>i).find(i=>i!==b.path[1]&&i!==0)!;const wrong=moveMaze(b,first,wrongTarget,'rule');assert(!wrong.correct);assert.equal(wrong.state.current,0);assert.equal(wrong.state.errors,1);
- const a=createMaze(mazeDimensions(3),['x'],[],'arrows',3,seeded(4)),valid=moveMaze(a,initialMaze(),a.commands[0].target,'arrows');assert(valid.correct);assert.equal(valid.state.current,a.commands[0].target);
- assert.throws(()=>createMaze(dim,['yes'],[],'rule'),/Нужны/);assert.throws(()=>createMaze(dim,[],[],'arrows'),/Нет подходящего/);
+test('vertical screens also get a left-right reversing route without revisiting cells',()=>{const dim={columns:9,rows:5},path=mazePath(dim,false,seeded(2),false),visual=path.map(i=>mazePosition(i,dim.columns,true).column),steps=visual.slice(1).map((column,i)=>Math.sign(column-visual[i]));assert.equal(new Set(path).size,path.length);assert(steps.includes(1)&&steps.includes(-1));});
+test('the only correct following-rule move is the next serpentine cell and finish is automatic',()=>{
+ const dim={columns:9,rows:5},b=createMaze(dim,Array.from({length:28},(_,i)=>'yes-'+i),Array.from({length:16},(_,i)=>'no-'+i),'rule',5,seeded(10));let s=initialMaze();
+ assert.equal(b.cells.length,45);assert(b.cells.some(c=>!c.allowed));assert.equal(b.path.length,29);
+ for(let i=1;i<b.path.length;i++){const valid=Array.from({length:b.cells.length},(_,n)=>n).filter(n=>moveMaze(b,s,n,'rule').correct);assert.deepEqual(valid,[b.path[i]]);s=moveMaze(b,s,b.path[i],'rule').state}
+ assert(s.finished);assert.equal(s.current,b.path.at(-1));
 });
-test('vertical layout transposes the field and arrows while preserving cell positions',()=>{
- for(let level=1;level<=5;level++){const {columns,rows}=mazeDimensions(level);assert.deepEqual(mazePosition(0,columns,true),{row:0,column:0});assert.deepEqual(mazePosition(columns*rows-1,columns,true),{row:columns-1,column:rows-1});for(let i=0;i<columns*rows;i++)assert.deepEqual(mazePosition(i,columns,false),{row:Math.floor(i/columns),column:i%columns})}assert.equal(mazeDirection('→',true),'↓');assert.equal(mazeDirection('↗',true),'↙');assert.equal(mazeDirection('→',false),'→');assert.equal(mazeDirectionLabel('←','letters'),'Л');assert.equal(mazeDirectionLabel('↗','letters'),'ПВ');
+test('cards stay unique until the available distinct pool is exhausted',()=>{
+ const dim={columns:4,rows:3},pool=Array.from({length:8},(_,i)=>({id:'w'+i,text:'слово '+i})),b=createMaze(dim,pool,[{id:'n',text:'неподходящее'}],'rule',1,seeded(4)),visible=b.path.slice(1).map(i=>b.cells[i].item.id);
+ assert.equal(new Set(visible).size,8);
 });
-
-test('difficulty ranges produce the requested exact cell count and adapt to the available width',()=>{
- for(let level=1;level<=5;level++){const [min,max]=MAZE_CELL_RANGES[level-1];for(const count of [min,max]){const dim=mazeDimensions(level,count,3);assert.equal(dim.count,count);const b=createMaze(dim,['yes'],['no'],'rule',level,seeded(count));assert.equal(b.cells.length,count);assert(b.path.length>=Math.ceil(count*.5))}}
- assert.equal(mazeDimensions(5,50,3).columns,3);assert(mazeDimensions(5,50,9).columns>3);const vertical=mazeDimensions(5,50,3,true);assert.equal(vertical.rows,3);assert.equal(vertical.columns,17);
+test('arrow modes keep selectable direction formats and diagonal moves',()=>{
+ const dim={columns:7,rows:4},sequential=createMaze(dim,['x'],[],'arrows',2,seeded(7),'sequential'),counted=createMaze(dim,['x'],[],'arrows',2,seeded(7),'counted');
+ assert(sequential.commands.every(c=>c.steps===1));assert(counted.commands.every(c=>c.steps>=1&&c.steps<=4));
+ let diagonal=false;for(let seed=1;seed<=80&&!diagonal;seed++){const b=createMaze(dim,['x'],[],'arrows',4,seeded(seed),'diagonal');diagonal=b.commands.some(c=>/[↖↗↙↘]/.test(c.direction));}
+ assert(diagonal);assert.equal(mazeCommands([0,5,10,11],4,2,'diagonal').some(c=>/[↖↗↙↘]/.test(c.direction)),true);
 });
-test('following the rule permits only the next unvisited route cell',()=>{
- const b=createMaze(mazeDimensions(2),['same','same-2'],['other'],'rule',2,seeded(3));let s=initialMaze();const first=moveMaze(b,s,b.path[1],'rule');assert(first.correct);s=first.state;
- const correct=b.path[2],choices=Array.from({length:b.cells.length},(_,i)=>i).filter(i=>moveMaze(b,s,i,'rule').correct);assert.deepEqual(choices,[correct]);
-});
-test('arrow presentation can be selected independently of the level',()=>{
- const dim=mazeDimensions(2),sequential=createMaze(dim,['x'],[],'arrows',2,seeded(7),'sequential'),counted=createMaze(dim,['x'],[],'arrows',2,seeded(7),'counted');assert(sequential.commands.every(c=>c.steps===1));assert(counted.commands.every(c=>c.steps>=1&&c.steps<=4));const diagonal=mazeCommands([0,5,10,11],4,2,'diagonal');assert(diagonal.some(c=>/[↖↗↙↘]/.test(c.direction)));
+test('wrong cells do not move the traveller and vertical presentation transposes positions',()=>{
+ const dim={columns:4,rows:3},b=createMaze(dim,['yes'],['no'],'rule',1,seeded(1)),first=initialMaze(),wrongTarget=Array.from({length:b.cells.length},(_,i)=>i).find(i=>i!==b.path[1]&&i!==0)!;
+ const wrong=moveMaze(b,first,wrongTarget,'rule');assert(!wrong.correct);assert.equal(wrong.state.current,0);assert.equal(wrong.state.errors,1);
+ for(let i=0;i<dim.columns*dim.rows;i++)assert.deepEqual(mazePosition(i,dim.columns,false),{row:Math.floor(i/dim.columns),column:i%dim.columns});
+ assert.equal(mazeDirection('→',true),'↓');assert.equal(mazeDirection('↗',true),'↙');assert.equal(mazeDirectionLabel('←','letters'),'Л');assert.equal(mazeDirectionLabel('↗','letters'),'ПВ');
 });
