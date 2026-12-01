@@ -53,7 +53,8 @@ export const initialMaze=():MazeProgress=>({current:0,visited:[0],command:0,erro
 export function moveMaze<T>(board:MazeBoard<T>,state:MazeProgress,target:number,mode:MazeMode):{state:MazeProgress;correct:boolean}{
  if(state.finished)return {state,correct:false};
  const goal=board.path.at(-1)??0,command=board.commands[state.command];
- const correct=state.started&&(mode==='arrows'?target===command?.target:target===board.path[state.command+1]&&adjacent(state.current,target,board)&&board.cells[target]?.allowed===true);
+ const commandCells=mode==='arrows'?(command?.cells||[]):[target],uniqueStep=new Set(commandCells).size===commandCells.length&&commandCells.every(cell=>!state.visited.includes(cell));
+ const correct=state.started&&uniqueStep&&!state.visited.includes(target)&&(mode==='arrows'?target===command?.target:target===board.path[state.command+1]&&adjacent(state.current,target,board)&&board.cells[target]?.allowed===true);
  if(!correct)return {state:{...state,errors:state.errors+1},correct:false};
  const visited=[...state.visited,...(mode==='arrows'?command.cells:[target])],finished=target===goal;
  return {state:{...state,current:target,visited,command:state.command+1,finished},correct:true};

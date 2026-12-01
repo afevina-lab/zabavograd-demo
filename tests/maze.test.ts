@@ -28,7 +28,7 @@ test('vertical screens also get a left-right reversing route without revisiting 
 test('the only correct following-rule move is the next serpentine cell and finish is automatic',()=>{
  const dim={columns:9,rows:5},b=createMaze(dim,Array.from({length:28},(_,i)=>'yes-'+i),Array.from({length:16},(_,i)=>'no-'+i),'rule',5,seeded(10));let s=initialMaze();
  assert.equal(b.cells.length,45);assert(b.cells.some(c=>!c.allowed));assert.equal(b.path.length,29);
- for(let i=1;i<b.path.length;i++){const valid=Array.from({length:b.cells.length},(_,n)=>n).filter(n=>moveMaze(b,s,n,'rule').correct);assert.deepEqual(valid,[b.path[i]]);s=moveMaze(b,s,b.path[i],'rule').state}
+ for(let i=1;i<b.path.length;i++){const valid=Array.from({length:b.cells.length},(_,n)=>n).filter(n=>moveMaze(b,s,n,'rule').correct);assert.deepEqual(valid,[b.path[i]]);s=moveMaze(b,s,b.path[i],'rule').state;assert.equal(new Set(s.visited).size,s.visited.length)}
  assert(s.finished);assert.equal(s.current,b.path.at(-1));
 });
 test('cards stay unique until the available distinct pool is exhausted',()=>{
@@ -39,7 +39,7 @@ test('arrow modes keep selectable direction formats and diagonal moves',()=>{
  const dim={columns:7,rows:4},sequential=createMaze(dim,['x'],[],'arrows',2,seeded(7),'sequential'),counted=createMaze(dim,['x'],[],'arrows',2,seeded(7),'counted');
  assert(sequential.commands.every(c=>c.steps===1));assert(counted.commands.every(c=>c.steps>=1&&c.steps<=4));
  let diagonal=false;for(let seed=1;seed<=80&&!diagonal;seed++){const b=createMaze(dim,['x'],[],'arrows',4,seeded(seed),'diagonal');diagonal=b.commands.some(c=>/[↖↗↙↘]/.test(c.direction));}
- assert(diagonal);assert.equal(mazeCommands([0,5,10,11],4,2,'diagonal').some(c=>/[↖↗↙↘]/.test(c.direction)),true);
+ assert(diagonal);assert.equal(mazeCommands([0,5,10,11],4,2,'diagonal').some(c=>/[↖↗↙↘]/.test(c.direction)),true);for(let seed=1;seed<=80;seed++){const b=createMaze(dim,['x'],[],'arrows',4,seeded(seed),'diagonal');assert.equal(new Set(b.path).size,b.path.length);let s=initialMaze();for(const command of b.commands){const move=moveMaze(b,s,command.target,'arrows');assert(move.correct);s=move.state;assert.equal(new Set(s.visited).size,s.visited.length)}}
 });
 test('wrong cells do not move the traveller and vertical presentation transposes positions',()=>{
  const dim={columns:4,rows:3},b=createMaze(dim,['yes'],['no'],'rule',1,seeded(1)),first=initialMaze(),wrongTarget=Array.from({length:b.cells.length},(_,i)=>i).find(i=>i!==b.path[1]&&i!==0)!;
