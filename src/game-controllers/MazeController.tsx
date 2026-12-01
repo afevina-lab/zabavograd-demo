@@ -29,7 +29,7 @@ export function useMazeController(){
  }catch(e){return {yes:[],no:[],error:e instanceof Error?e.message:'Не удалось подобрать материал.'}}
  },[words,filters,learning,material]);
  const preparation=useMemo(()=>{try{if(pools.error)throw Error(pools.error);return {board:createMaze(size,pools.yes,pools.no,mode,level),error:''}}catch(e){return {board:null,error:e instanceof Error?e.message:'Не удалось подготовить поле.'}}},[pools,size,mode,level,shuffleKey]);
- const start=()=>{if(!preparation.board)return;enterGameViewport();limits.reset();setBoard(preparation.board);current.current=initialMaze();setProgress(current.current);setPaused(false);setFeedback(null);locked.current=false};
+ const start=()=>{if(!preparation.board)return;enterGameViewport(false);limits.reset();setBoard(preparation.board);current.current=initialMaze();setProgress(current.current);setPaused(false);setFeedback(null);locked.current=false};
  const choose=(target:number)=>{if(!board||paused||limits.lost||current.current.finished||locked.current)return;const next=moveMaze(board,current.current,target,mode);current.current=next.state;setProgress(next.state);setFeedback({target,correct:next.correct});locked.current=true;if(!next.correct)limits.mistake(1,'maze:'+next.state.errors);playGameSound(next.correct?'match':'wrong',theme,sound)};
  useEffect(()=>{if(!feedback||paused)return;const timer=setTimeout(()=>{setFeedback(null);locked.current=false},MOTION.mazeFeedbackMs);return()=>clearTimeout(timer)},[feedback,paused]);
  useEffect(()=>{if(learning.mode==='math'||learning.mode==='reading'||contentKinds(learning).some(k=>k!=='words'))setMaterial('words')},[learning]);
