@@ -89,3 +89,8 @@
 .v-artwork-group-item{transition:left var(--v-layout-duration),top var(--v-layout-duration),width var(--v-layout-duration),height var(--v-layout-duration)}
 
 .v-maze-traveller{transition:left var(--v-layout-duration) var(--v-layout-easing),top var(--v-layout-duration) var(--v-layout-easing)}
+
+.v-maze-map{transition:transform var(--v-layout-duration) var(--v-layout-easing),opacity var(--v-layout-duration)}
+.v-maze-map[data-arrival=true]{transform:scale(1.15);opacity:0;pointer-events:none}
+.v-maze-arrival{animation:v-maze-arrive var(--zg-match-duration) var(--v-layout-easing) both}
+@keyframes v-maze-arrive{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}

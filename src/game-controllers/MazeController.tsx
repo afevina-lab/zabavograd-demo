@@ -9,14 +9,15 @@ import {defaultFilters} from '../model.ts';
 import {contentKinds} from '../reading.ts';
 import {initialLearning,learningPool} from '../learning.ts';
 import {arithmeticDeck,validConveyorNegative,type ConveyorCard} from '../conveyor.ts';
-import {createMaze,initialMaze,mazeSize,moveMaze,type MazeBoard,type MazeProgress,type MazeMode} from '../maze.ts';
+import {createMaze,initialMaze,mazeDimensions,moveMaze,type MazeBoard,type MazeProgress,type MazeMode,type MazeLayout} from '../maze.ts';
 export function useMazeController(){
  const {words,error}=useLibrary(),[theme,setTheme]=useTheme(),[learning,setLearning]=useState(initialLearning),[filters,setFilters]=useState(defaultFilters);
+ const [layout,setLayout]=useState<MazeLayout>('auto'),[result,setResult]=useState(false);
  const [mode,setMode]=useState<MazeMode>('rule'),[level,setLevel]=useState(1),[material,setMaterial]=useState('pictures'),[sound,setSound]=useState(true),[shuffleKey,setShuffleKey]=useState(0);
  const [board,setBoard]=useState<MazeBoard<ConveyorCard>|null>(null),[progress,setProgress]=useState<MazeProgress>(initialMaze),[paused,setPaused]=useState(false),[feedback,setFeedback]=useState<{target:number;correct:boolean}|null>(null);
  const current=useRef(progress),locked=useRef(false);current.current=progress;
  const limits=useGameLimits(!!board&&!progress.finished,paused||!!feedback);
- const size=mazeSize(level);
+ const dimensions=useMemo(()=>mazeDimensions(level),[level]);
  const pools=useMemo<{yes:ConveyorCard[];no:ConveyorCard[];error?:string}>(()=>{try{
   if(learning.mode==='math'){const m=learning.math;const cards=arithmeticDeck(72,m?.target||10,true,Math.random,{add:m?.add!==false,subtract:!!m?.subtract,multiply:!!m?.multiply,divide:!!m?.divide,includeZero:m?.includeZero!==false});return {yes:cards.filter(c=>c.expected),no:cards.filter(c=>!c.expected)}}
   const suitable=learningPool(words,filters,learning).filter(w=>material!=='pictures'||learning.mode==='exercise'||w.variants?.length);
@@ -28,15 +29,16 @@ export function useMazeController(){
   return {yes:suitable.map(w=>card(w,true)),no:negative.map(w=>card(w,false))};
  }catch(e){return {yes:[],no:[],error:e instanceof Error?e.message:'Не удалось подобрать материал.'}}
  },[words,filters,learning,material]);
- const preparation=useMemo(()=>{try{if(pools.error)throw Error(pools.error);return {board:createMaze(size,pools.yes,pools.no,mode,level),error:''}}catch(e){return {board:null,error:e instanceof Error?e.message:'Не удалось подготовить поле.'}}},[pools,size,mode,level,shuffleKey]);
- const start=()=>{if(!preparation.board)return;enterGameViewport(false);limits.reset();setBoard(preparation.board);current.current=initialMaze();setProgress(current.current);setPaused(false);setFeedback(null);locked.current=false};
+ const preparation=useMemo(()=>{try{if(pools.error)throw Error(pools.error);return {board:createMaze(dimensions,pools.yes,pools.no,mode,level),error:''}}catch(e){return {board:null,error:e instanceof Error?e.message:'Не удалось подготовить поле.'}}},[pools,dimensions,mode,level,shuffleKey]);
+ const start=()=>{if(!preparation.board)return;enterGameViewport(false);limits.reset();setResult(false);setBoard(preparation.board);current.current=initialMaze();setProgress(current.current);setPaused(false);setFeedback(null);locked.current=false};
  const choose=(target:number)=>{if(!board||paused||limits.lost||current.current.finished||locked.current)return;const next=moveMaze(board,current.current,target,mode);current.current=next.state;setProgress(next.state);setFeedback({target,correct:next.correct});locked.current=true;if(!next.correct)limits.mistake(1,'maze:'+next.state.errors);playGameSound(next.correct?'match':'wrong',theme,sound)};
  useEffect(()=>{if(!feedback||paused)return;const timer=setTimeout(()=>{setFeedback(null);locked.current=false},MOTION.mazeFeedbackMs);return()=>clearTimeout(timer)},[feedback,paused]);
  useEffect(()=>{if(learning.mode==='math'||learning.mode==='reading'||contentKinds(learning).some(k=>k!=='words'))setMaterial('words')},[learning]);
+ useEffect(()=>{if(!progress.finished||paused)return;const timer=setTimeout(()=>setResult(true),MOTION.mazeArrivalMs);return()=>clearTimeout(timer)},[progress.finished,paused]);
  useEffect(()=>setGameSound(sound),[sound]);
- useGameSoundOutcome(limits.lost?'lose':progress.finished?'win':null);
+ useGameSoundOutcome(limits.lost?'lose':result?'win':null);
  useEffect(()=>{const hide=()=>{if(document.hidden)setPaused(true)};document.addEventListener('visibilitychange',hide);return()=>document.removeEventListener('visibilitychange',hide)},[]);
  useGameViewport(!!board);
- const settings=()=>{setBoard(null);setFeedback(null);locked.current=false;setPaused(false)};
- return {words,error,theme,setTheme,learning,setLearning,filters,setFilters,mode,setMode,level,setLevel,size,material,setMaterial,sound,setSound,shuffleKey,setShuffleKey,board,progress,paused,setPaused,feedback,limits,pools,preparation,start,choose,settings};
+ const settings=()=>{setBoard(null);setResult(false);setFeedback(null);locked.current=false;setPaused(false)};
+ return {words,error,theme,setTheme,learning,setLearning,filters,setFilters,mode,setMode,level,setLevel,dimensions,layout,setLayout,result,material,setMaterial,sound,setSound,shuffleKey,setShuffleKey,board,progress,paused,setPaused,feedback,limits,pools,preparation,start,choose,settings};
 }
