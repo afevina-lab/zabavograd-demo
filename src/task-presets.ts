@@ -57,5 +57,6 @@ export function findTaskPresets(presets:TaskPreset[],query:string){
  const raw=query.toLocaleLowerCase('ru').replaceAll('’',"'").trim(),q=normalize(raw);if(!q)return [];
  if(/^[а-яё](?:')?$/.test(raw))return presets.filter(p=>p.kind==='phonetic'&&(raw.endsWith("'")?p.letter===raw:p.letter?.[0]===raw)).slice(0,8);
  const tokens=q.split(/\s+/),plainWord=/^[а-яё]+$/.test(q);
+ if(plainWord&&q.length===2)return presets.filter(p=>p.kind==='topic'&&normalize(p.title).split(/\s+/).some(word=>word.startsWith(q))).slice(0,8);
  return presets.filter(p=>(!plainWord||p.kind!=='phonetic')&&tokens.every(token=>normalize(p.title+(p.kind==='topic'?'':' '+p.description)).includes(token))).map((preset,index)=>({preset,index})).sort((a,b)=>Number(normalize(b.preset.title)===q)-Number(normalize(a.preset.title)===q)||(a.preset.kind==='topic'&&b.preset.kind==='topic'?a.preset.title.localeCompare(b.preset.title,'ru'):a.index-b.index)).slice(0,8).map(p=>p.preset);
 }

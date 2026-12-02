@@ -3,7 +3,7 @@ import type {Word,ImageVariant} from '../material-types.ts';
 import {taskById} from '../task-registry.ts';
 import {generateExerciseWords} from '../exercise-generator.ts';
 import {learningDirections,lexicalSection,grammarSection,topicLearningTitle,isLexicalRelation} from './learning-directions.ts';
-export type CatalogNode={id:string;title:string;children:CatalogNode[];preset?:TaskPreset;picture?:{image:ImageVariant;label:string}};
+export type CatalogNode={id:string;title:string;children:CatalogNode[];topic?:boolean;preset?:TaskPreset;picture?:{image:ImageVariant;label:string}};
 export function presetPath(p:TaskPreset):string[]{
  const l=p.learning;
  if(p.id==='setup:automation'||p.id==='setup:differentiation')return ['Развитие речи','Звукопроизношение',p.title];
@@ -16,7 +16,7 @@ export function presetPath(p:TaskPreset):string[]{
  if(l.mode==='reading')return ['Грамота и чтение','Чтение',p.title];
  if(l.mode==='automation'||l.mode==='differentiation')return ['Развитие речи','Звукопроизношение',p.title];
  if(l.mode==='structure')return ['Развитие речи','Слоговая структура',p.title];
- if(l.mode==='math')return ['Математика',p.title.replace(/ до \\d+$/,''),p.title];
+ if(l.mode==='math')return ['Математика',p.title.replace(/ до \d+$/,''),p.title];
  const task=taskById(l.exercise?.task||'');
  if(task?.module==='Речь'){
   if(isLexicalRelation(task.id))return ['Развитие речи',lexicalSection,'Лексические отношения',p.title];
@@ -42,35 +42,17 @@ export function additionalPresetPaths(p:TaskPreset):string[][]{
  if(['synonyms','antonyms'].includes(task.id))paths.push(['Русский язык','Лексика',p.title]);
  if(task.id==='offspring')paths.push(['Развитие речи',grammarSection,'Словообразование','Названия детёнышей']);
  if(task.id==='part-whole')paths.push(['Познавательное развитие','Мышление','Часть — целое']);
- if(task.id==='one-many')paths.push(['Раннее развитие','Количество','Один — много'],['Математика','Количество и счёт','Один — много']);
+ if(task.id==='number-quantity')paths.push(['Раннее развитие','Количество',p.title]);
  if(['figure-name','object-shape'].includes(task.id))paths.push(['Раннее развитие','Формы',p.title],['Познавательное развитие','Восприятие','Форма',p.title]);
  return paths;
 }
 const association:Record<string,string[]>={'Развитие речи':['барабан','попугай'],'Грамота':['книга','ученик'],'Чтение':['книга'],'Математика':['яблоко','карандаш'],'Окружающий мир':['мяч','яблоко'],'Раннее развитие':['мяч','кукла'],'Познавательное развитие':['кубик','мозаика'],'Слоговая структура':['барабан'],'Автоматизация звуков':['барабан'],'Дифференциация звуков':['барабан','попугай'],'Грамматика':['ученик','книга'],'Речь':['попугай','лиса'],'Животные':['лиса'],'Профессии':['молоток'],'Предметный мир':['чайник'],'Признаки':['мяч'],'Значения слов':['книга'],'Фонематические процессы':['барабан'],'Звуковой анализ':['барабан'],'Слоговой анализ':['карандаш'],'Числа':['яблоко'],'Форма':['мяч'],'Семантика':['лиса','книга']};
-export function buildTaskCatalog(presets:TaskPreset[],words:Word[]):CatalogNode{
- const root:CatalogNode={id:'',title:'Учебные задачи',children:learningDirections.map(title=>({id:title,title,children:[]}))};
- const insert=(p:TaskPreset,path:string[])=>{let node=root;for(let i=0;i<path.length;i++){const id=path.slice(0,i+1).join('/');let child=node.children.find(n=>n.id===id);if(!child){child={id,title:path[i]==='Животный мир'?'Животные':path[i],children:[]};node.children.push(child)}node=child;}node.preset=p;};
- const displayed=presets.filter(p=>p.id.startsWith('setup:')||!['phonetic','structure','math'].includes(p.kind||''));
- for(const p of displayed){
-  const path=presetPath(p);insert(p,path);
-  for(const alias of additionalPresetPaths(p)){
-   // A generic pool does not by itself establish a cognitive task. Only expose the pair
-   // gateway in a game whose existing mechanic actually pairs items.
-   if(alias[0]==='Познавательное развитие'&&p.id==='setup:lexical'&&!['memory','matching'].includes(p.game||''))continue;
-   const early=alias[0]==='Раннее развитие';
-   insert(early?{...p,learning:{...p.learning,materialDifficulty:1,gameDifficulty:1},count:Math.min(3,p.count)}:p,alias);
-  }
-  if(p.kind==='topic'&&p.learning.mode==='lexical'){
-   // Keep the topic itself selectable for multi-topic navigation. Its child exposes
-   // the shared objective without changing the existing game behavior.
-   insert(p,[...path,topicLearningTitle]);
-   if(p.game==='sorting'&&p.sorting?.length){
-    insert(p,['Развитие речи',lexicalSection,'Распредели по группам',...p.id.slice('category:'.length).split('/')]);
-    insert(p,['Познавательное развитие','Мышление','Распредели по группам',...p.id.slice('category:'.length).split('/')]);
-   }
-   const topicPaths=p.learning.categoryPaths||[];
-   const material=words.filter(w=>w.categories?.some(c=>topicPaths.includes(c)));
-   for(const rel of displayed.filter(x=>isLexicalRelation(x.learning.exercise?.task||''))){
+export function scopedTopicPresets(p:TaskPreset,presets:TaskPreset[],words:Word[]):TaskPreset[]{
+ const topicPaths=p.learning.categoryPaths||[];
+ if(!topicPaths.length)return [];
+ const result:TaskPreset[]=[];
+ const material=words.filter(w=>w.categories?.some(c=>topicPaths.includes(c)));
+   for(const rel of presets.filter(x=>isLexicalRelation(x.learning.exercise?.task||''))){
     const options=rel.learning.exercise!;
     const rows=generateExerciseWords(material,options);
     const groups=[...new Set(rows.map(w=>w.exercise!.group))];
@@ -78,8 +60,32 @@ export function buildTaskCatalog(presets:TaskPreset[],words:Word[]):CatalogNode{
     const valid=options.game==='sorting'?(bins?.length||0)>=2:options.game==='conveyor'?rows.some(w=>w.exercise?.expected===true)&&rows.some(w=>w.exercise?.expected===false):rows.length>=(options.game==='memory'?3:options.game==='matching'?2:1);
     if(!valid)continue;
     const scoped:TaskPreset={...rel,learning:{...rel.learning,categoryPaths:topicPaths},count:Math.min(rel.count,rows.length),sorting:bins};
-    insert(scoped,[...path,rel.title]);
+    result.push(scoped);
    }
+ return result;
+}
+export function buildTaskCatalog(presets:TaskPreset[],words:Word[]):CatalogNode{
+ const root:CatalogNode={id:'',title:'Учебные задачи',children:learningDirections.map(title=>({id:title,title,children:[]}))};
+ const insert=(p:TaskPreset,path:string[],topic=false)=>{let node=root;for(let i=0;i<path.length;i++){const id=path.slice(0,i+1).join('/');let child=node.children.find(n=>n.id===id);if(!child){child={id,title:path[i]==='Животный мир'?'Животные':path[i],children:[]};node.children.push(child)}if(topic&&i>= (path[0]==='Окружающий мир'?1:path[0]==='Грамота и чтение'?2:3))child.topic=true;node=child;}node.preset=p;};
+ const displayed=presets.filter(p=>p.id.startsWith('setup:')||!['phonetic','structure','math'].includes(p.kind||''));
+ for(const p of displayed){
+  const path=presetPath(p);insert(p,path,p.kind==='topic');
+  for(const alias of additionalPresetPaths(p)){
+   // A generic pool does not by itself establish a cognitive task. Only expose the pair
+   // gateway in a game whose existing mechanic actually pairs items.
+   if(alias[0]==='Познавательное развитие'&&p.id==='setup:lexical'&&p.game!=='memory')continue;
+   const early=alias[0]==='Раннее развитие';
+   insert(early?{...p,learning:{...p.learning,materialDifficulty:1,gameDifficulty:1},count:Math.min(3,p.count)}:p,alias,p.kind==='topic');
+  }
+  if(p.kind==='topic'&&p.learning.mode==='lexical'){
+   // Keep the topic itself selectable for multi-topic navigation. Its child exposes
+   // the shared objective without changing the existing game behavior.
+   insert(p,[...path,topicLearningTitle]);
+   if(p.game==='sorting'&&p.sorting?.length){
+    insert(p,['Развитие речи',lexicalSection,'Распредели по группам',...p.id.slice('category:'.length).split('/')],true);
+    insert(p,['Познавательное развитие','Мышление','Распредели по группам',...p.id.slice('category:'.length).split('/')],true);
+   }
+   for(const scoped of scopedTopicPresets(p,displayed,words))insert(scoped,[...path,scoped.title]);
   }
  }
  const illustrated=words.filter(w=>w.variants?.length).sort((a,b)=>b.weight-a.weight||a.id.localeCompare(b.id));
@@ -101,7 +107,7 @@ export function buildTaskCatalog(presets:TaskPreset[],words:Word[]):CatalogNode{
 
 /** One ordinary preset for compatible selected topics; incompatible tasks remain separate. */
 export function combineTaskPresets(presets:TaskPreset[],title:string):TaskPreset|null{
- if(!presets.length)return null;const first=presets[0];if(!presets.every(p=>p.learning.mode===first.learning.mode))return null;
+ if(!presets.length)return null;const first=presets[0];if(presets.length===1)return {...structuredClone(first),title};if(!presets.every(p=>p.learning.mode===first.learning.mode))return null;
  if(presets.some(p=>p.kind!=='topic')||!presets.every(p=>['lexical','reading'].includes(p.learning.mode)))return presets.length===1?structuredClone(first):null;
  if(presets.some(p=>p.kind!==first.kind||JSON.stringify(p.learning.contentKinds)!==JSON.stringify(first.learning.contentKinds)))return null;
  const merged=structuredClone(first);merged.title=title;merged.learning.categoryPaths=[...new Set(presets.flatMap(p=>p.learning.categoryPaths||[]))];merged.learning.sounds=[...new Set(presets.flatMap(p=>p.learning.sounds))];merged.learning.rules=Object.assign({},...presets.map(p=>p.learning.rules));merged.learning.excludedSounds=[...new Set(presets.flatMap(p=>p.learning.excludedSounds||[]))].filter(s=>!merged.learning.sounds.includes(s));
