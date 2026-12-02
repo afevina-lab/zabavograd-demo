@@ -10,16 +10,16 @@ import {Button,IconButton} from '../visual/primitives/Buttons.tsx';
 import {ToggleGroup} from '../visual/primitives/ToggleGroup.tsx';
 import {WordPicker} from '../WordPicker.tsx';
 import {defaultFilters} from '../model.ts';
-import {mazeRuleCardCounts,type MazeMode,type MazeLayout,type MazeArrowPresentation,type MazeDirectionDisplay} from '../maze.ts';
+import {type MazeMode,type MazeLayout,type MazeArrowPresentation,type MazeDirectionDisplay} from '../maze.ts';
 export default function MazeSettings({context:c}:{context:ReturnType<typeof useMazeController>}){
- const chosen=c.learning.selectionMode==='approved'?(c.learning.approvedWordIds||[]):[],moves=mazeRuleCardCounts(c.dimensions,c.displayDimensions.columns>=c.displayDimensions.rows).moves;
+ const chosen=c.learning.selectionMode==='approved'?(c.learning.approvedWordIds||[]):[],moves=c.preparation.board?.commands.length;
  return <SettingsWindow game="Лабиринт" layout={{
   taskSearch:<TaskSearch game="maze" words={c.words} onPick={p=>{c.setLearning(p.learning);c.setFilters(p.filters||defaultFilters);c.setMaterial(p.presentation)}}/>,
   material:<MaterialSettings game="maze" words={c.words} f={c.filters} setF={p=>c.setFilters(f=>({...f,...p}))} l={c.learning} setL={c.setLearning}/>,
   task:<section className="v-settings-section settings-block">
    <label>Режим<SelectControl aria-label="Режим лабиринта" value={c.mode} onChange={e=>c.setMode(e.target.value as MazeMode)}><option value="rule">Следование правилу</option><option value="arrows">По стрелкам</option></SelectControl></label>
-   <label>Расположение<SelectControl aria-label="Расположение поля" value={c.layout} onChange={e=>c.setLayout(e.target.value as MazeLayout)}><option value="auto">По экрану</option><option value="horizontal">Горизонтально</option><option value="vertical">Вертикально</option></SelectControl></label>
-   <p>Поле подбирается целой сеткой по экрану и уровню: {c.displayDimensions.columns} × {c.displayDimensions.rows} ({c.displayDimensions.columns*c.displayDimensions.rows} клеток). По правилу получится {moves} ходов.</p>
+   {!c.touch&&<label>Расположение<SelectControl aria-label="Расположение поля" value={c.layout} onChange={e=>c.setLayout(e.target.value as MazeLayout)}><option value="auto">По экрану</option><option value="horizontal">Горизонтально</option><option value="vertical">Вертикально</option></SelectControl></label>}
+   <p>Поле подбирается целой сеткой по экрану и уровню: {c.displayDimensions.columns} × {c.displayDimensions.rows} ({c.displayDimensions.columns*c.displayDimensions.rows} клеток). {moves!==undefined&&<>Команд на маршруте: {moves}.</>}</p>
    {c.mode==='arrows'&&<>
     <ToggleGroup<MazeArrowPresentation> label="Показ направления" value={c.arrowPresentation} options={[{value:'sequential',label:'Поочерёдно'},{value:'counted',label:'С количеством ходов'},{value:'diagonal',label:'С диагональными ходами'}]} onChange={c.setArrowPresentation}/>
     <ToggleGroup<MazeDirectionDisplay> label="Обозначение направления" value={c.directionDisplay} options={[{value:'arrows',label:'Стрелки'},{value:'letters',label:'Буквы: Л, П, В, Н'}]} onChange={c.setDirectionDisplay}/>
@@ -29,6 +29,6 @@ export default function MazeSettings({context:c}:{context:ReturnType<typeof useM
   </section>,
   rules:<section className="v-settings-section settings-block">{c.limits.settings}</section>,
   appearance:<section className="v-settings-section settings-block"><h2>Оформление</h2><ThemePicker theme={c.theme} setTheme={c.setTheme}/></section>,
-  footer:<><SetupPreview message={c.error||c.preparation.error} actions={<><WordPicker words={c.words} selected={chosen} max={50} onConfirm={ids=>{c.setLearning(l=>({...l,selectionMode:'approved',approvedWordIds:ids}))}}/><IconButton label="Перемешать состав" icon="Return1" onClick={()=>c.setShuffleKey(n=>n+1)}/></>}><MaterialSummary items={c.materialPreview.slice(0,8).map(x=>({label:x.text}))}/></SetupPreview><Button size="launch" disabled={!c.preparation.board||!!c.error} onClick={c.start}>Начать игру</Button></>
+  footer:<><SetupPreview message={c.error||c.preparation.error||c.launchError} actions={<><WordPicker words={c.words} selected={chosen} max={50} onConfirm={ids=>{c.setLearning(l=>({...l,selectionMode:'approved',approvedWordIds:ids}))}}/><IconButton label="Перемешать состав" icon="Return1" onClick={()=>c.setShuffleKey(n=>n+1)}/></>}><MaterialSummary items={c.materialPreview.slice(0,8).map(x=>({label:x.text}))}/></SetupPreview><Button size="launch" disabled={!c.preparation.board||!!c.error} onClick={c.start}>Начать игру</Button></>
  }}/>;
 }

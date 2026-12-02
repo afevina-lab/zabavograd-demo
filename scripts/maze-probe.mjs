@@ -6,12 +6,13 @@ export async function verifyMaze(api,{mode='rule',level=3}={}){
  await until("document.querySelectorAll('[data-maze-cell]').length>0");
  const count=await evaluate("document.querySelectorAll('[data-maze-cell]').length"),ranges=[[12,12],[15,23],[24,32],[33,41],[42,50]];
  assert(count>=ranges[level-1][0]&&count<=ranges[level-1][1],'Maze cell count must match selected difficulty');
+ const shortSide=await evaluate("Math.min(new Set([...document.querySelectorAll('[data-maze-cell]')].map(e=>e.style.gridRow)).size,new Set([...document.querySelectorAll('[data-maze-cell]')].map(e=>e.style.gridColumn)).size)");assert(shortSide>=(level===1?3:4),'Maze short side does not match difficulty');
  assert(await evaluate("document.documentElement.scrollWidth<=innerWidth+2"),'Maze overflows viewport');
  assert(await evaluate("[...document.querySelectorAll('[data-maze-cell]')].every(e=>e.offsetWidth>=44)"),'Maze cells must remain usable');
  await evaluate("document.querySelector('button[aria-label=Пауза]').click()");await until("!!document.querySelector('.overlay button[aria-label=Продолжить]')");
  await evaluate("document.querySelector('.overlay button[aria-label=Продолжить]').click()");await until("!document.querySelector('.overlay')");
  const commands=mode==='arrows'?await evaluate("[...document.querySelectorAll('[data-command-target]')].map(e=>Number(e.dataset.commandTarget))"):[];
- if(mode==='arrows')assert(commands.length>0,'Arrow route must be displayed');
+ if(mode==='arrows'){assert(commands.length>0,'Arrow route must be displayed');assert.equal(commands.at(-1),count-1,'Route must finish at opposite corner');}
  const cells=await evaluate("[...document.querySelectorAll('[data-maze-cell]')].map(e=>({i:Number(e.dataset.mazeCell),r:Number(e.style.gridRow)-1,c:Number(e.style.gridColumn)-1,label:e.getAttribute('aria-label')?.split(': ').slice(1).join(': ')}))");
  const targetForMistake=mode==='rule'?count-1:cells.find(x=>x.i!==0&&x.i!==commands[0])?.i;
  assert.notEqual(targetForMistake,undefined,'An incorrect choice must be available');

@@ -8,53 +8,107 @@ export type MazeDimensions={columns:number;rows:number;count?:number};
 export function mazeCellCount(dim:MazeDimensions){return dim.columns*dim.rows}
 export type MazeCommand={direction:Direction;steps:number;target:number;cells:number[]};
 export type MazeBoard<T>=MazeDimensions&{path:number[];cells:{item:T;allowed:boolean}[];commands:MazeCommand[]};
-const gridOptions=(level:number)=>{const [min,max]=MAZE_CELL_RANGES[Math.max(0,Math.min(4,Math.round(level)-1))],result:MazeDimensions[]=[];for(let rows=3;rows<=10;rows++)for(let columns=3;columns<=10;columns++){const count=rows*columns;if(count>=min&&count<=max&&columns>=rows)result.push({columns,rows,count})}return result};
+const gridOptions=(level:number)=>{const [min,max]=MAZE_CELL_RANGES[Math.max(0,Math.min(4,Math.round(level)-1))],result:MazeDimensions[]=[];for(let rows=level<=1?3:4;rows<=10;rows++)for(let columns=rows;columns<=10;columns++){const count=rows*columns;if(count>=min&&count<=max&&columns>=rows)result.push({columns,rows,count})}return result};
 export function mazeDimensions(level:number,width=1200,height=800,layout:MazeLayout='auto'):MazeDimensions{
- const vertical=layout==='vertical'||layout==='auto'&&height>width,options=gridOptions(level),candidates=options.length?options:[{columns:3,rows:4,count:12}];
+ const vertical=layout==='vertical'||layout==='auto'&&height>width,options=gridOptions(level),candidates=options.length?options:[{columns:4,rows:3,count:12}];
  const availableWidth=Math.max(160,width-36),availableHeight=Math.max(160,height-220),gap=3;
- return candidates.map(dim=>{const columns=vertical?dim.rows:dim.columns,rows=vertical?dim.columns:dim.rows,cell=Math.min((availableWidth-gap*(columns-1))/columns,(availableHeight-gap*(rows-1))/rows);return {dim,cell}}).sort((a,b)=>b.cell-a.cell||(b.dim.count||0)-(a.dim.count||0))[0].dim;
+ return candidates.map(dim=>{const columns=vertical?dim.rows:dim.columns,rows=vertical?dim.columns:dim.rows,cell=Math.min((availableWidth-gap*(columns-1))/columns,(availableHeight-gap*(rows-1))/rows);return {dim,cell:cell*(dim.columns/dim.rows>2?0.93:1)}}).sort((a,b)=>b.cell-a.cell||(b.dim.count||0)-(a.dim.count||0))[0].dim;
 }
 export function adjacent(a:number,b:number,dim:MazeDimensions,diagonal=false){const {columns}=dim,y=Math.abs(Math.floor(a/columns)-Math.floor(b/columns)),x=Math.abs(a%columns-b%columns),count=mazeCellCount(dim);return a>=0&&b>=0&&a<count&&b<count&&(diagonal?Math.max(x,y)===1:x+y===1)}
 export function direction(a:number,b:number,columns:number):Direction{const y=Math.sign(Math.floor(b/columns)-Math.floor(a/columns)),x=Math.sign(b%columns-a%columns);return y<0?(x<0?'↖':x>0?'↗':'↑'):y>0?(x<0?'↙':x>0?'↘':'↓'):x>0?'→':'←'}
-/** A chord-free serpentine route traverses every other lane and reverses direction at each turn. */
-function snakePath(dim:MazeDimensions,horizontal=true):number[]{
- const {columns,rows}=dim,count=mazeCellCount(dim),rowRoute:number[]=[],columnRoute:number[]=[];
- for(let r=0;r<rows;r+=2){const lane=Array.from({length:columns},(_,c)=>r*columns+c);if((r/2)%2)lane.reverse();rowRoute.push(...lane);if(r+1<rows)rowRoute.push((r+1)*columns+(lane.at(-1)!%columns))}
- for(let c=0;c<columns;c+=2){const lane=Array.from({length:rows},(_,r)=>r*columns+c);if((c/2)%2)lane.reverse();columnRoute.push(...lane);if(c+1<columns)columnRoute.push(lane.at(-1)!+1)}
- const route=horizontal?rowRoute:columnRoute;
- return route.filter((value,index)=>index===0||route[index-1]!==value).filter(value=>value>=0&&value<count);
+
+export type MazeRoute={path:number[];commands:MazeCommand[]};
+const COVERAGE:readonly [number,number][]=[[.4,.6],[.45,.65],[.5,.7],[.55,.75],[.6,.8]];
+export const MAZE_SEGMENT_WEIGHTS=[15,35,35,15] as const;
+const STEPS:readonly [Direction,number,number][]=[['↑',0,-1],['↓',0,1],['←',-1,0],['→',1,0],['↖',-1,-1],['↗',1,-1],['↙',-1,1],['↘',1,1]];
+function shuffled<T>(items:readonly T[],rng:()=>number){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function weightedLengths(lengths:number[],rng:()=>number){
+ const remaining=[...lengths],ordered:number[]=[];
+ while(remaining.length){let draw=rng()*remaining.reduce((sum,n)=>sum+MAZE_SEGMENT_WEIGHTS[n-1],0);let i=0;while(i<remaining.length-1&&draw>=MAZE_SEGMENT_WEIGHTS[remaining[i]-1])draw-=MAZE_SEGMENT_WEIGHTS[remaining[i++]-1];ordered.push(remaining.splice(i,1)[0])}
+ return ordered;
 }
-function diagonalPath(dim:MazeDimensions,rng=Math.random,horizontal=true):number[]{
- const count=mazeCellCount(dim),goal=count-1,route=[0],seen=new Set(route);let budget=count*500;
- const minimumMoves=Math.ceil(count*.5);let diagonalMoves=0;
- const visit=(at:number):boolean=>{if(at===goal)return route.length-1>=minimumMoves&&diagonalMoves>0;if(--budget<=0)return false;
-  const choices=Array.from({length:count},(_,n)=>n).filter(n=>adjacent(at,n,dim,true)&&!seen.has(n)).map(n=>({n,key:rng(),diagonal:Math.abs(Math.floor(n/dim.columns)-Math.floor(at/dim.columns))===1&&Math.abs(n%dim.columns-at%dim.columns)===1})).sort((a,b)=>a.key-b.key);
-  for(const {n,diagonal}of choices){seen.add(n);route.push(n);if(diagonal)diagonalMoves++;if(visit(n))return true;if(diagonal)diagonalMoves--;route.pop();seen.delete(n)}return false;
+/** Build commands directly using randomized backtracking. Rule paths are induced
+ * paths: nonconsecutive cells cannot share a side. No serpentine fallback. */
+export function generateMazeRoute(dim:MazeDimensions,mode:MazeMode,level=1,rng=Math.random,presentation:MazeArrowPresentation='sequential',previousPath:readonly number[]=[] ):MazeRoute{
+ const {columns,rows}=dim;
+ if(!Number.isInteger(columns)||!Number.isInteger(rows)||columns<3||rows<3||columns>10||rows>10)throw Error('Недопустимый размер поля.');
+ const count=mazeCellCount(dim),goal=count-1,rule=mode==='rule',diagonal=!rule&&presentation==='diagonal',numbered=!rule&&presentation!=='sequential',directions=STEPS.slice(0,diagonal?8:4);
+ const [lo,hi]=COVERAGE[Math.max(0,Math.min(4,Math.round(level)-1))],shortest=(diagonal?Math.max(columns-1,rows-1):columns+rows-2)+1;
+ const lower=Math.max(shortest,Math.ceil(count*lo)),upper=Math.max(lower,Math.floor(count*hi));
+ const sizes=Array.from({length:count},(_,i)=>i+1).filter(n=>n>=shortest&&n<=count-(rule?1:0)&&(diagonal||(n-shortest)%2===0));
+ // Rule routes can vary near the target range because chord-free paths have fewer viable lengths.
+ const low=rule?Math.max(shortest,lower-2):lower;
+ const targets=[...shuffled(sizes.filter(n=>n>=low&&n<=upper),rng),...sizes.filter(n=>n<low).reverse(),...sizes.filter(n=>n>upper)];
+ const offset=(at:number,dx:number,dy:number)=>{const x=at%columns+dx,y=Math.floor(at/columns)+dy;return x<0||x>=columns||y<0||y>=rows?-1:y*columns+x};
+ const neighbors=Array.from({length:count},(_,at)=>directions.map(([,dx,dy])=>offset(at,dx,dy)).filter(n=>n>=0));
+ const seen=new Uint8Array(count),path=[0],commands:MazeCommand[]=[];seen[0]=1;
+ const distance=(at:number)=>{const x=columns-1-at%columns,y=rows-1-Math.floor(at/columns);return diagonal?Math.max(x,y):x+y};
+ const allowed=(cell:number,from:number)=>cell>=0&&!seen[cell]&&(!rule||neighbors[cell].every(n=>!seen[n]||n===from));
+ const reachable=(at:number,needed:number)=>{
+  const checked=new Uint8Array(count),queue=[at];checked[at]=1;
+  for(let i=0;i<queue.length;i++)for(const n of neighbors[queue[i]])if(!checked[n]&&allowed(n,at)){checked[n]=1;queue.push(n)}
+  return !!checked[goal]&&queue.length>=needed+1;
  };
- return visit(0)?route:snakePath(dim,horizontal);
+ for(const targetLength of targets){
+  let budget=count*100;
+  const visit=(at:number,hasDiagonal:boolean):boolean=>{
+   const remaining=targetLength-path.length;
+   if(at===goal)return remaining===0&&(!diagonal||hasDiagonal)&&!(path.length===previousPath.length&&path.every((n,i)=>n===previousPath[i]));
+   if(--budget<0||remaining<distance(at)||remaining<=0||!reachable(at,remaining))return false;
+   const last=commands.at(-1)?.direction;
+   for(const [d,dx,dy] of shuffled(directions.filter(([d])=>!numbered||d!==last),rng)){
+    const run:number[]=[];let from=at;
+    for(let i=0;i<Math.min(numbered?4:1,remaining);i++){
+     const n=offset(from,dx,dy);if(!allowed(n,from))break;
+     run.push(n);from=n;if(n===goal)break;
+    }
+    for(const length of weightedLengths(run.map((_,i)=>i+1),rng)){
+     const cells=run.slice(0,length),end=cells[length-1];
+     if(end===goal&&length!==remaining||end!==goal&&remaining-length<distance(end))continue;
+     for(const n of cells){seen[n]=1;path.push(n)}
+     commands.push({direction:d,steps:length,target:end,cells});
+     if(visit(end,hasDiagonal||!!(dx&&dy)))return true;
+     commands.pop();for(const n of cells){seen[n]=0;path.pop()}
+     if(budget<0)return false;
+    }
+   }
+   return false;
+  };
+  if(visit(0,false))return {path:[...path],commands:[...commands]};
+ }
+ throw Error('Не удалось построить новый маршрут. Измените размер поля или режим.');
 }
-export function mazePath(dim:MazeDimensions,diagonal=false,rng=Math.random,horizontal=true):number[]{const {columns,rows}=dim;if(!Number.isInteger(columns)||!Number.isInteger(rows)||columns<3||columns>20||rows<3||rows>20)throw Error('Недопустимый размер поля.');return diagonal?diagonalPath(dim,rng,horizontal):snakePath(dim,horizontal)}
-export function mazeRuleCardCounts(dim:MazeDimensions,horizontal=true){const path=mazePath(dim,false,Math.random,horizontal),count=mazeCellCount(dim);return {correct:Math.max(0,path.length-1),incorrect:count-path.length,moves:path.length-1,pathLength:path.length}}
-export function mazeCommands(path:number[],columns:number,level:number,presentation?:MazeArrowPresentation):MazeCommand[]{
- const result:MazeCommand[]=[],numbered=presentation?presentation!=='sequential':level>=3;
- for(let i=1;i<path.length;){const d=direction(path[i-1],path[i],columns),cells=[path[i++]];while(numbered&&i<path.length&&cells.length<4&&direction(path[i-1],path[i],columns)===d)cells.push(path[i++]);result.push({direction:d,steps:cells.length,target:cells.at(-1)!,cells})}return result;
+const itemKey=<T,>(item:T)=>{const v=item as {text?:string;id?:string};return (v?.text??v?.id??String(item)).trim().toLocaleLowerCase('ru')};
+export function createMaze<T>(dim:MazeDimensions,positive:T[],negative:T[],mode:MazeMode,level=1,rng=Math.random,presentation:MazeArrowPresentation=level>=4?'diagonal':level>=3?'counted':'sequential',previousPath:readonly number[]=[] ):MazeBoard<T>{
+ const distinct=(items:T[])=>[...new Map(items.map(item=>[itemKey(item),item])).values()];
+ const yes=distinct(positive),yesKeys=new Set(yes.map(itemKey)),no=distinct(negative).filter(item=>!yesKeys.has(itemKey(item)));
+ if(!yes.length)throw Error('Нет подходящего материала. Измените учебную задачу.');
+ if(mode==='rule'&&!no.length)throw Error('Нужны подходящие и неподходящие карточки. Уточните правило или выберите режим со стрелками.');
+ const {path,commands}=generateMazeRoute(dim,mode,level,rng,presentation,previousPath),onPath=new Set(path),count=mazeCellCount(dim),used=new Set<string>(),pools=[shuffled(yes,rng),shuffled(no,rng)],assigned:T[]=[];
+ const cells=Array.from({length:count},(_,i)=>{
+  const allowed=mode==='arrows'||onPath.has(i),pool=allowed?pools[0]:pools[1];
+  if(i===0){assigned[i]=pool[0];return {item:pool[0],allowed}}
+  const row=Math.floor(i/dim.columns),col=i%dim.columns;
+  const sideKeys=[col>0?i-1:0,row>0?i-dim.columns:0].filter(n=>n>0).map(n=>itemKey(assigned[n]));
+  const diagonalKeys=[row>0&&col>0?i-dim.columns-1:0,row>0&&col<dim.columns-1?i-dim.columns+1:0].filter(n=>n>0).map(n=>itemKey(assigned[n]));
+  let options=pool.filter(item=>!sideKeys.includes(itemKey(item)));
+  if(pool.length===2)options=[pool[(row+col)%2]];
+  if(!options.length)options=pool;
+  const unused=options.filter(item=>!used.has(itemKey(item)));if(unused.length)options=unused;
+  const separated=options.filter(item=>!diagonalKeys.includes(itemKey(item)));if(separated.length)options=separated;
+  const item=options[Math.floor(rng()*options.length)];used.add(itemKey(item));assigned[i]=item;
+  return {item,allowed};
+ });
+ return {...dim,count,path,cells,commands};
 }
-const itemKey=<T,>(item:T)=>{const v=item as any;return v?.id??v?.text??String(item)};
-const shuffled=<T,>(items:T[],rng:()=>number)=>{const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-export function createMaze<T>(dim:MazeDimensions,positive:T[],negative:T[],mode:MazeMode,level=1,rng=Math.random,presentation?:MazeArrowPresentation,horizontalRoute=true):MazeBoard<T>{
- if(!positive.length)throw Error('Нет подходящего материала. Измените учебную задачу.');
- if(mode==='rule'&&!negative.length)throw Error('Нужны подходящие и неподходящие карточки. Уточните правило или выберите режим со стрелками.');
- const diagonal=mode==='arrows'&&(presentation?presentation==='diagonal':level>=4),path=mazePath(dim,diagonal,rng,horizontalRoute),onPath=new Set(path),count=mazeCellCount(dim),used=new Set<string>(),pools=[shuffled(positive,rng),shuffled(negative,rng)],assigned:T[]=[];
- const cells=Array.from({length:count},(_,i)=>{const isPath=onPath.has(i),pool=mode==='rule'?(isPath?pools[0]:pools[1]):shuffled([...positive,...negative],rng);const neighbors=assigned.flatMap((v,n)=>adjacent(i,n,dim,diagonal)?[itemKey(v)]:[]);let options=pool.filter(item=>!used.has(itemKey(item))&&!neighbors.includes(itemKey(item)));if(!options.length)options=pool.filter(item=>!neighbors.includes(itemKey(item)));if(!options.length)options=pool;const item=(i===0?pool[0]:options[Math.min(options.length-1,Math.floor(rng()*options.length))]) as T;if(i!==0)used.add(itemKey(item));assigned[i]=item;return {item,allowed:mode==='arrows'||isPath}});
- return {...dim,count,path,cells,commands:mazeCommands(path,dim.columns,level,presentation)};
-}
+
 export type MazeProgress={current:number;visited:number[];command:number;errors:number;started:boolean;finished:boolean};
 export const initialMaze=():MazeProgress=>({current:0,visited:[0],command:0,errors:0,started:true,finished:false});
 export function moveMaze<T>(board:MazeBoard<T>,state:MazeProgress,target:number,mode:MazeMode):{state:MazeProgress;correct:boolean}{
  if(state.finished)return {state,correct:false};
  const goal=board.path.at(-1)??0,command=board.commands[state.command];
  const commandCells=mode==='arrows'?(command?.cells||[]):[target],uniqueStep=new Set(commandCells).size===commandCells.length&&commandCells.every(cell=>!state.visited.includes(cell));
- const correct=state.started&&uniqueStep&&!state.visited.includes(target)&&(mode==='arrows'?target===command?.target:target===board.path[state.command+1]&&adjacent(state.current,target,board)&&board.cells[target]?.allowed===true);
+ const correct=state.started&&uniqueStep&&!state.visited.includes(target)&&(mode==='arrows'?target===command?.target:adjacent(state.current,target,board)&&board.cells[target]?.allowed===true);
  if(!correct)return {state:{...state,errors:state.errors+1},correct:false};
  const visited=[...state.visited,...(mode==='arrows'?command.cells:[target])],finished=target===goal;
  return {state:{...state,current:target,visited,command:state.command+1,finished},correct:true};

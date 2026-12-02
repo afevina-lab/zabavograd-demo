@@ -14,6 +14,7 @@ import {MAZE_ACTORS} from './design-system/themes.ts';
 import {taskById} from './task-registry.ts';
 import {readingLabel} from './reading.ts';
 import {starsForScore} from './result-score.ts';
+import {enterGameViewport} from './design-system/useGameViewport.ts';
 export function Maze(){
  const c=useMazeController(),{board,progress,paused,feedback}=c;
  const [portrait,setPortrait]=useState(()=>matchMedia('(orientation:portrait)').matches);
@@ -23,11 +24,12 @@ export function Maze(){
  const actors=MAZE_ACTORS[c.theme],traveller=c.words.find(w=>w.label===actors[0]&&w.variants?.length),goal=c.words.find(w=>w.label===actors[1]&&w.variants?.length);
  const actor=(word:typeof traveller,label:string)=>word?.variants?.[0]?<CardArtwork image={word.variants[0]} label={label}/>:<span>{label}</span>;
  const ruleLabel=c.learning.mode==='lexical'?[...new Set((c.learning.categoryPaths||[]).map(p=>p.split('/').at(-1)))].join(', '):c.learning.mode==='math'?'верные равенства':c.learning.mode==='exercise'?taskById(c.learning.exercise?.task||'')?.title:c.learning.sounds.length?'Звуки: '+c.learning.sounds.map(s=>s.toUpperCase()).join(', '):'выбранное условие';
+ useEffect(()=>{const active=document.querySelector('.v-maze-commands [aria-current=step]');active?.scrollIntoView({block:'nearest',inline:'nearest'})},[progress.command,board]);
  const blocked=paused||!!c.limits.lost||progress.finished||!!feedback,finish=board?(board.path.at(-1)??0):-1;
  return <GameScreen theme={c.theme} active={!!board}><main>{!board?<GameSettings game="maze" context={c}/>:<section className="v-play-area play-area" aria-label="Лабиринт"><GameToolbar task={c.mode==='rule'?'Пройди по правилу: '+ruleLabel:'Пройди по стрелкам снизу'}
   pause={<IconButton size="toolbar" label={paused?'Продолжить':'Пауза'} icon={paused?'Play':'Pause'} onClick={()=>c.setPaused(v=>!v)}/>}
   sound={<IconButton size="toolbar" label={c.sound?'Выключить звук':'Включить звук'} icon={c.sound?'Sound':'SoundOff'} onClick={()=>c.setSound(v=>!v)}/>}
-  fullscreen={<IconButton size="toolbar" label="Полный экран" icon="Sight" onClick={()=>{if(document.fullscreenElement)void document.exitFullscreen();else void document.documentElement.requestFullscreen().catch(()=>{})}}/>}
+  fullscreen={<IconButton size="toolbar" label="Полный экран" icon="Sight" onClick={()=>{if(document.fullscreenElement)void document.exitFullscreen();else if(c.touch)enterGameViewport();else void document.documentElement.requestFullscreen().catch(()=>{})}}/>}
   status={<><span>{board.cells.length} ячеек · {columns} × {rows}</span>{c.limits.status}</>}/>
   <GameStage theme={c.theme} className="maze-stage" celebrate={c.result} overlay={(paused||c.result||c.limits.lost)&&<GameDialog title={c.limits.lost||(c.result?'Добрались до цели!':'Пауза')} stars={c.result||c.limits.lost?starsForScore(new Set(progress.visited).size,(progress.finished?new Set(progress.visited).size:Math.max(board.path.length,new Set(progress.visited).size))+progress.errors):undefined} onContinue={paused&&!c.result&&!c.limits.lost?()=>c.setPaused(false):undefined} onRepeat={c.start} onSettings={c.settings}/>}>
    <div className="v-maze-map" data-vertical={vertical} data-arrival={progress.finished||undefined} style={{'--maze-columns':columns,'--maze-rows':rows} as CSSProperties}>
@@ -35,7 +37,7 @@ export function Maze(){
      {progress.current>0&&progress.current<finish&&!progress.finished&&<div className="v-maze-traveller" aria-label={actors[0]} style={{'--maze-col':position(progress.current).column,'--maze-row':position(progress.current).row} as CSSProperties}>{actor(traveller,actors[0])}</div>}
     </div>
    </div>
-   {progress.finished?<div className="v-maze-arrival" aria-label={`${actors[0]} добрался до цели: ${actors[1]}`}><div>{actor(traveller,actors[0])}</div><div>{actor(goal,actors[1])}</div></div>:<>{c.mode==='arrows'?<ol className="v-maze-commands" aria-label="Маршрут по стрелкам">{board.commands.map((command,i)=><li key={i} data-command-target={command.target} aria-current={i===progress.command?'step':undefined} data-completed={i<progress.command||undefined}><span>{mazeDirectionLabel(mazeDirection(command.direction,vertical),c.directionDisplay)}</span>{c.arrowPresentation!=='sequential'&&command.steps>1&&<b>{command.steps}</b>}</li>)}</ol>:<></>}
+   {progress.finished?<div className="v-maze-arrival" aria-label={`${actors[0]} добрался до цели: ${actors[1]}`}><div>{actor(traveller,actors[0])}</div><div>{actor(goal,actors[1])}</div></div>:<>{c.mode==='arrows'?<ol className="v-maze-commands" aria-label="Маршрут по стрелкам">{board.commands.map((command,i)=><li key={i} data-command-target={command.target} aria-current={i===progress.command?'step':undefined} data-completed={i<progress.command||undefined}><span>{mazeDirectionLabel(mazeDirection(command.direction,vertical),c.directionDisplay)}</span>{c.arrowPresentation!=='sequential'&&<b>{command.steps}</b>}</li>)}</ol>:<></>}
    <span className="sr-only" role="status">{feedback?(feedback.correct?'Верно!':'Попробуй ещё раз.'):''}</span></>}
   </GameStage></section>}</main></GameScreen>;
 }
