@@ -21,6 +21,20 @@ jobs:
           python-version: '3.11'
       - name: Install pinned frequency source
         run: python -m pip install --disable-pip-version-check 'wordfreq==3.1.1'
+      - name: Inspect expanded AoA source metadata
+        run: |
+          python - <<'PY'
+          import json, urllib.request
+          headers = {"Accept": "application/vnd.api+json", "User-Agent": "zabavograd-aoa-import/1.0"}
+          for url in ("https://api.osf.io/v2/nodes/56da9/", "https://api.osf.io/v2/nodes/56da9/files/osfstorage/"):
+              try:
+                  request = urllib.request.Request(url, headers=headers)
+                  with urllib.request.urlopen(request, timeout=30) as response:
+                      payload = json.load(response)
+                  print(json.dumps({"url": url, "data": payload.get("data")}, ensure_ascii=False))
+              except Exception as error:
+                  print(json.dumps({"url": url, "metadata_error": str(error)}, ensure_ascii=False))
+          PY
       - name: Check familiarity scoring and package sizing
         run: python tests/test_import_familiarity.py
       - name: Build and validate candidate packages and coverage reports
