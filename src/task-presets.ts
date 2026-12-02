@@ -6,7 +6,7 @@ import {initialLearning,defaultSoundRule,confirmSoundSelection,groups,type Learn
 import {alphabet,type ContentKind} from './reading.ts';
 import {defaultFilters} from './model.ts';
 import type {Filters,Word} from './material-types.ts';
-export type TaskPreset={editor?:'sounds'|'letters'|'standard';id:string;title:string;description:string;kind?:'topic'|'phonetic'|'structure'|'math';letter?:string;filters?:Filters;learning:Learning;presentation:'pictures'|'words';count:number;sorting?:{name:string;learning:Learning;count:number;filters?:Filters}[]};
+export type TaskPreset={game?:Mechanic;editor?:'sounds'|'letters'|'standard';id:string;title:string;description:string;kind?:'topic'|'phonetic'|'structure'|'math';letter?:string;filters?:Filters;learning:Learning;presentation:'pictures'|'words';count:number;sorting?:{name:string;learning:Learning;count:number;filters?:Filters}[]};
 const normalize=(value:string)=>value.toLocaleLowerCase('ru').replaceAll('ё','е').replaceAll('’',"'").trim();
 const settings=(types:number[],untyped=false):Filters=>({...defaultFilters,types,untyped});
 export function buildTaskPresets(words:Word[],game:Mechanic='memory'):TaskPreset[]{
@@ -21,7 +21,7 @@ export function buildTaskPresets(words:Word[],game:Mechanic='memory'):TaskPreset
   for(const candidate of [...children,...peers]){const ids=[...candidate[1].pictures];if(ids.length<2||ids.some(id=>usedPictures.has(id)))continue;bins.push(candidate);ids.forEach(id=>usedPictures.add(id));if(bins.length===4)break;}
   if(bins.length<2&&node.pictures.size>=2&&![...node.pictures].some(id=>usedPictures.has(id))&&!peers.some(([,n])=>[...n.pictures].some(id=>node.pictures.has(id))))bins.push([path,node]);
   const sorting=bins.length>=2?bins.map(([name,n])=>({name:name.split('/').at(-1)!,learning:{...initialLearning,mode:'lexical' as const,categoryPaths:[...n.paths]},count:Math.min(4,n.pictures.size)})):[];
-  presets.push({id:'category:'+path,kind:'topic',title,description:path.split('/').slice(0,-1).join(' › ')+' · '+(picture?'Картинки':'Слова')+' · '+(picture?node.pictures.size:node.ids.size),learning,filters:{...defaultFilters},presentation:'pictures',count,...(sorting.length>=2?{sorting}:{} )});
+  presets.push({game,id:'category:'+path,kind:'topic',title,description:path.split('/').slice(0,-1).join(' › ')+' · '+(picture?'Картинки':'Слова')+' · '+(picture?node.pictures.size:node.ids.size),learning,filters:{...defaultFilters},presentation:'pictures',count,...(sorting.length>=2?{sorting}:{} )});
   presets.push({id:'reading:'+path,kind:'topic',title:title+' · чтение',description:'Чтение слов по подтеме',learning:{...learning,mode:'reading',contentKinds:['words']},filters:{...defaultFilters},presentation:'words',count:Math.min(8,node.ids.size)});
  }
  const sounds=[...new Set(Object.values(groups).flat())];
@@ -45,6 +45,7 @@ export function buildTaskPresets(words:Word[],game:Mechanic='memory'):TaskPreset
   presets.push({id:'exercise:'+task.id,title:task.title,description:task.module+' · '+task.category,learning,presentation:defaultPresentation(learning),count:Math.min(task.id==='speech-count'?5:8,rows.length),sorting});
  }
  presets.push(
+ {game,id:'setup:lexical',title:'Расширение словаря без темы',description:'Называние знакомых слов без ограничения лексической темы',editor:'standard',learning:{...initialLearning,mode:'any'},filters:{...defaultFilters},presentation:'pictures',count:6},
  {id:'setup:automation',title:'Автоматизация звуков',description:'Выбор звуков и позиций',editor:'sounds',learning:{...initialLearning,mode:'automation',contentKinds:['words']},filters:{...defaultFilters},presentation:'pictures',count:6},
  {id:'setup:differentiation',title:'Дифференциация звуков',description:'Выбор целевых звуков',editor:'sounds',learning:{...initialLearning,mode:'differentiation',contentKinds:['words']},filters:{...defaultFilters},presentation:'pictures',count:6},
  {id:'setup:reading',title:'Буквы, слоги и слова',description:'Чтение: выбор букв и материала',editor:'letters',learning:{...initialLearning,mode:'reading',contentKinds:['words']},filters:{...defaultFilters},presentation:'words',count:6},

@@ -1,27 +1,87 @@
 import type {TaskPreset} from '../task-presets.ts';
 import type {Word,ImageVariant} from '../material-types.ts';
 import {taskById} from '../task-registry.ts';
+import {generateExerciseWords} from '../exercise-generator.ts';
+import {learningDirections,lexicalSection,grammarSection,topicLearningTitle,isLexicalRelation} from './learning-directions.ts';
 export type CatalogNode={id:string;title:string;children:CatalogNode[];preset?:TaskPreset;picture?:{image:ImageVariant;label:string}};
 export function presetPath(p:TaskPreset):string[]{
  const l=p.learning;
- if(p.id==='setup:automation'||p.id==='setup:differentiation')return ['Развитие речи','Работа со звуками',p.title];
+ if(p.id==='setup:automation'||p.id==='setup:differentiation')return ['Развитие речи','Звукопроизношение',p.title];
  if(p.id==='setup:reading')return ['Грамота и чтение','Чтение',p.title];
- if(p.id==='setup:structure')return ['Развитие речи',p.title];
+ if(p.id==='setup:structure')return ['Развитие речи','Слоговая структура',p.title];
  if(p.id==='setup:arithmetic')return ['Математика',p.title];
- if(p.id.startsWith('reading:'))return ['Грамота и чтение','Чтение',...(p.id.slice('reading:'.length).split('/'))];
+ if(p.id==='setup:lexical')return ['Развитие речи',lexicalSection,'Расширение словаря','Без темы'];
+ if(p.id.startsWith('reading:'))return ['Грамота и чтение','Чтение',...p.id.slice('reading:'.length).split('/')];
  if(l.mode==='lexical')return ['Окружающий мир',...p.id.slice('category:'.length).split('/')];
- if(l.mode==='reading')return ['Грамота и чтение','Чтение',...(p.kind==='topic'?(l.categoryPaths?.[0]?.split('/')||[p.title]):[p.title])];
- if(l.mode==='automation'||l.mode==='differentiation')return ['Развитие речи',l.mode==='automation'?'Автоматизация звуков':'Дифференциация звуков',p.title];
+ if(l.mode==='reading')return ['Грамота и чтение','Чтение',p.title];
+ if(l.mode==='automation'||l.mode==='differentiation')return ['Развитие речи','Звукопроизношение',p.title];
  if(l.mode==='structure')return ['Развитие речи','Слоговая структура',p.title];
- if(l.mode==='math')return ['Математика',p.title.replace(/ до \d+$/,''),p.title];
- const task=taskById(l.exercise?.task||'');if(task?.module==='Речь'&&['Словоизменение','Словообразование','Значения слов'].includes(task.category))return ['Русский язык',task.category,p.id==='exercise:one-many'?'Единственное и множественное число':p.id==='exercise:diminutive'?'Уменьшительно-ласкательные формы':p.id==='exercise:speech-count'?'Согласование числительного с существительным':p.title];if(task?.module==='Речь')return ['Развитие речи','Лексический строй',p.title];const module=task?.module==='Речь'?(['Словоизменение','Словообразование','Значения слов'].includes(task.category)?'Русский язык':'Развитие речи'):['Грамота','Фонематические процессы'].includes(task?.module||'')?'Грамота и чтение':task?.module||'Развитие речи';return [module,task?.category||'Учебные задачи',p.title];
+ if(l.mode==='math')return ['Математика',p.title.replace(/ до \\d+$/,''),p.title];
+ const task=taskById(l.exercise?.task||'');
+ if(task?.module==='Речь'){
+  if(isLexicalRelation(task.id))return ['Развитие речи',lexicalSection,'Лексические отношения',p.title];
+  const category=task.id==='speech-count'?'Согласование':task.category;
+  const title=task.id==='one-many'?'Единственное и множественное число':task.id==='diminutive'?'Уменьшительно-ласкательные формы':task.id==='speech-count'?'Согласование числительного с существительным':p.title;
+  return ['Развитие речи',grammarSection,category,title];
+ }
+ if(task?.module==='Грамота'||task?.module==='Фонематические процессы')return ['Грамота и чтение','Подготовка к обучению грамоте',task.category,p.title];
+ return [task?.module||'Развитие речи',task?.category||'Учебные задачи',p.title];
 }
-const association:Record<string,string[]>={'Развитие речи':['барабан','попугай'],'Грамота':['книга','ученик'],'Чтение':['книга'],'Математика':['яблоко','карандаш'],'Окружающий мир':['мяч','яблоко'],'Слоговая структура':['барабан'],'Автоматизация звуков':['барабан'],'Дифференциация звуков':['барабан','попугай'],'Грамматика':['ученик','книга'],'Речь':['попугай','лиса'],'Животные':['лиса'],'Профессии':['молоток'],'Предметный мир':['чайник'],'Признаки':['мяч'],'Значения слов':['книга'],'Фонематические процессы':['барабан'],'Звуковой анализ':['барабан'],'Слоговой анализ':['карандаш'],'Числа':['яблоко'],'Форма':['мяч'],'Семантика':['лиса','книга']};
+/** The same exercise ID can have multiple pedagogical entrances, without copying its generator. */
+export function additionalPresetPaths(p:TaskPreset):string[][]{
+ const task=taskById(p.learning.exercise?.task||'');
+ if(p.id==='setup:lexical')return [['Раннее развитие','Первые слова'],['Познавательное развитие','Восприятие','Подбери пару']];
+ if(p.kind==='topic'&&p.learning.mode==='lexical'){
+  const topic=p.id.slice('category:'.length).split('/');
+  return [['Развитие речи',lexicalSection,'Расширение словаря',...topic]];
+ }
+ if(!task)return [];
+ const paths:string[][]=[];
+ if(task.module==='Фонематические процессы'||['syllable-count','syllable-schema','stressed-vowel'].includes(task.id))paths.push(['Развитие речи','Фонематические процессы',task.category,p.title]);
+ if(task.module==='Речь'&&!isLexicalRelation(task.id))paths.push(['Русский язык',task.category,p.title]);
+ if(['synonyms','antonyms'].includes(task.id))paths.push(['Русский язык','Лексика',p.title]);
+ if(task.id==='offspring')paths.push(['Развитие речи',grammarSection,'Словообразование','Названия детёнышей']);
+ if(task.id==='part-whole')paths.push(['Познавательное развитие','Мышление','Часть — целое']);
+ if(task.id==='one-many')paths.push(['Раннее развитие','Количество','Один — много'],['Математика','Количество и счёт','Один — много']);
+ if(['figure-name','object-shape'].includes(task.id))paths.push(['Раннее развитие','Формы',p.title],['Познавательное развитие','Восприятие','Форма',p.title]);
+ return paths;
+}
+const association:Record<string,string[]>={'Развитие речи':['барабан','попугай'],'Грамота':['книга','ученик'],'Чтение':['книга'],'Математика':['яблоко','карандаш'],'Окружающий мир':['мяч','яблоко'],'Раннее развитие':['мяч','кукла'],'Познавательное развитие':['кубик','мозаика'],'Слоговая структура':['барабан'],'Автоматизация звуков':['барабан'],'Дифференциация звуков':['барабан','попугай'],'Грамматика':['ученик','книга'],'Речь':['попугай','лиса'],'Животные':['лиса'],'Профессии':['молоток'],'Предметный мир':['чайник'],'Признаки':['мяч'],'Значения слов':['книга'],'Фонематические процессы':['барабан'],'Звуковой анализ':['барабан'],'Слоговой анализ':['карандаш'],'Числа':['яблоко'],'Форма':['мяч'],'Семантика':['лиса','книга']};
 export function buildTaskCatalog(presets:TaskPreset[],words:Word[]):CatalogNode{
- const root:CatalogNode={id:'',title:'Учебные задачи',children:['Окружающий мир','Грамота и чтение','Развитие речи','Математика','Русский язык','Иностранные языки'].map(title=>({id:title,title,children:[]}))};
+ const root:CatalogNode={id:'',title:'Учебные задачи',children:learningDirections.map(title=>({id:title,title,children:[]}))};
  const insert=(p:TaskPreset,path:string[])=>{let node=root;for(let i=0;i<path.length;i++){const id=path.slice(0,i+1).join('/');let child=node.children.find(n=>n.id===id);if(!child){child={id,title:path[i]==='Животный мир'?'Животные':path[i],children:[]};node.children.push(child)}node=child;}node.preset=p;};
- for(const p of presets){if(!p.id.startsWith('setup:')&&(p.kind==='phonetic'||p.kind==='structure'||p.kind==='math'))continue;const path=presetPath(p);insert(p,path);const task=taskById(p.learning.exercise?.task||'');if(task?.module==='Фонематические процессы'||['syllable-count','syllable-schema','stressed-vowel'].includes(task?.id||''))insert(p,['Развитие речи','Фонематические процессы',task!.category,p.title]);if(path[0]==='Русский язык')insert(p,['Развитие речи',task?.category==='Значения слов'?'Лексический строй':'Грамматический строй',task?.category||'Грамматика',p.title]);}
- const speech=root.children.find(n=>n.title==='Развитие речи')!;for(const title of ['Артикуляционная гимнастика','Дыхательная гимнастика'])speech.children.push({id:speech.id+'/'+title,title,children:[]});
+ const displayed=presets.filter(p=>p.id.startsWith('setup:')||!['phonetic','structure','math'].includes(p.kind||''));
+ for(const p of displayed){
+  const path=presetPath(p);insert(p,path);
+  for(const alias of additionalPresetPaths(p)){
+   // A generic pool does not by itself establish a cognitive task. Only expose the pair
+   // gateway in a game whose existing mechanic actually pairs items.
+   if(alias[0]==='Познавательное развитие'&&p.id==='setup:lexical'&&!['memory','matching'].includes(p.game||''))continue;
+   const early=alias[0]==='Раннее развитие';
+   insert(early?{...p,learning:{...p.learning,materialDifficulty:1,gameDifficulty:1},count:Math.min(3,p.count)}:p,alias);
+  }
+  if(p.kind==='topic'&&p.learning.mode==='lexical'){
+   // Keep the topic itself selectable for multi-topic navigation. Its child exposes
+   // the shared objective without changing the existing game behavior.
+   insert(p,[...path,topicLearningTitle]);
+   if(p.game==='sorting'&&p.sorting?.length){
+    insert(p,['Развитие речи',lexicalSection,'Распредели по группам',...p.id.slice('category:'.length).split('/')]);
+    insert(p,['Познавательное развитие','Мышление','Распредели по группам',...p.id.slice('category:'.length).split('/')]);
+   }
+   const topicPaths=p.learning.categoryPaths||[];
+   const material=words.filter(w=>w.categories?.some(c=>topicPaths.includes(c)));
+   for(const rel of displayed.filter(x=>isLexicalRelation(x.learning.exercise?.task||''))){
+    const options=rel.learning.exercise!;
+    const rows=generateExerciseWords(material,options);
+    const groups=[...new Set(rows.map(w=>w.exercise!.group))];
+    const bins=options.game==='sorting'?groups.filter(group=>rows.filter(w=>w.exercise!.group===group).length>=2).slice(0,4).map(group=>({name:group,learning:{...rel.learning,categoryPaths:topicPaths,exercise:{...options,target:group}},count:Math.min(4,rows.filter(w=>w.exercise!.group===group).length),filters:rel.filters})):undefined;
+    const valid=options.game==='sorting'?(bins?.length||0)>=2:options.game==='conveyor'?rows.some(w=>w.exercise?.expected===true)&&rows.some(w=>w.exercise?.expected===false):rows.length>=(options.game==='memory'?3:options.game==='matching'?2:1);
+    if(!valid)continue;
+    const scoped:TaskPreset={...rel,learning:{...rel.learning,categoryPaths:topicPaths},count:Math.min(rel.count,rows.length),sorting:bins};
+    insert(scoped,[...path,rel.title]);
+   }
+  }
+ }
  const illustrated=words.filter(w=>w.variants?.length).sort((a,b)=>b.weight-a.weight||a.id.localeCompare(b.id));
  const byLabel=new Map(illustrated.map(w=>[w.label.toLocaleLowerCase('ru'),w]));
  const fallback=byLabel.get('книга')||illustrated[0];
