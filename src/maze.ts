@@ -29,7 +29,7 @@ function weightedLengths(lengths:number[],rng:()=>number){
 }
 /** Build commands directly using randomized backtracking. Rule paths are induced
  * paths: nonconsecutive cells cannot share a side. No serpentine fallback. */
-export function generateMazeRoute(dim:MazeDimensions,mode:MazeMode,level=1,rng=Math.random,presentation:MazeArrowPresentation='sequential',previousPath:readonly number[]=[] ):MazeRoute{
+function searchMazeRoute(dim:MazeDimensions,mode:MazeMode,level=1,rng=Math.random,presentation:MazeArrowPresentation='sequential',previousPath:readonly number[]=[] ):MazeRoute{
  const {columns,rows}=dim;
  if(!Number.isInteger(columns)||!Number.isInteger(rows)||columns<3||rows<3||columns>10||rows>10)throw Error('Недопустимый размер поля.');
  const count=mazeCellCount(dim),goal=count-1,rule=mode==='rule',diagonal=!rule&&presentation==='diagonal',numbered=!rule&&presentation!=='sequential',directions=STEPS.slice(0,diagonal?8:4);
@@ -56,18 +56,23 @@ export function generateMazeRoute(dim:MazeDimensions,mode:MazeMode,level=1,rng=M
    if(at===goal)return remaining===0&&(!diagonal||hasDiagonal)&&!(path.length===previousPath.length&&path.every((n,i)=>n===previousPath[i]));
    if(--budget<0||remaining<distance(at)||remaining<=0||!reachable(at,remaining))return false;
    const last=commands.at(-1)?.direction;
-   for(const [d,dx,dy] of shuffled(directions.filter(([d])=>!numbered||d!==last),rng)){
+   const choices:{direction:Direction;cells:number[];diagonal:boolean}[]=[];
+   for(const [d,dx,dy] of directions.filter(([d])=>!numbered||d!==last)){
     const run:number[]=[];let from=at;
     for(let i=0;i<Math.min(numbered?4:1,remaining);i++){
      const n=offset(from,dx,dy);if(!allowed(n,from))break;
-     run.push(n);from=n;if(n===goal)break;
+     run.push(n);from=n;
+     const length=run.length;
+     if(n===goal?length===remaining:remaining-length>=distance(n))choices.push({direction:d,cells:[...run],diagonal:!!(dx&&dy)});
+     if(n===goal)break;
     }
-    for(const length of weightedLengths(run.map((_,i)=>i+1),rng)){
-     const cells=run.slice(0,length),end=cells[length-1];
-     if(end===goal&&length!==remaining||end!==goal&&remaining-length<distance(end))continue;
+   }
+   for(const length of weightedLengths([...new Set(choices.map(c=>c.cells.length))],rng)){
+    for(const choice of shuffled(choices.filter(c=>c.cells.length===length),rng)){
+     const {direction:d,cells}=choice,end=cells[length-1];
      for(const n of cells){seen[n]=1;path.push(n)}
      commands.push({direction:d,steps:length,target:end,cells});
-     if(visit(end,hasDiagonal||!!(dx&&dy)))return true;
+     if(visit(end,hasDiagonal||choice.diagonal))return true;
      commands.pop();for(const n of cells){seen[n]=0;path.pop()}
      if(budget<0)return false;
     }
@@ -77,6 +82,21 @@ export function generateMazeRoute(dim:MazeDimensions,mode:MazeMode,level=1,rng=M
   if(visit(0,false))return {path:[...path],commands:[...commands]};
  }
  throw Error('Не удалось построить новый маршрут. Измените размер поля или режим.');
+}
+/** Prefer medium-length segments in finished routes as well as local choices.
+ * Backtracking and tight corners can otherwise overrepresent single steps.
+ * Choose among up to four random valid candidates; no fixed per-route quota.
+ */
+export function generateMazeRoute(dim:MazeDimensions,mode:MazeMode,level=1,rng=Math.random,presentation:MazeArrowPresentation='sequential',previousPath:readonly number[]=[] ):MazeRoute{
+ let best=searchMazeRoute(dim,mode,level,rng,presentation,previousPath);
+ if(mode==='rule'||presentation==='sequential')return best;
+ const score=(r:MazeRoute)=>r.commands.filter(c=>c.steps===2||c.steps===3).length/r.commands.length+rng()*.08;
+ let quality=score(best);
+ for(let i=1;i<4;i++){
+  const candidate=searchMazeRoute(dim,mode,level,rng,presentation,previousPath),value=score(candidate);
+  if(value>quality){best=candidate;quality=value}
+ }
+ return best;
 }
 const itemKey=<T,>(item:T)=>{const v=item as {text?:string;id?:string};return (v?.text??v?.id??String(item)).trim().toLocaleLowerCase('ru')};
 export function createMaze<T>(dim:MazeDimensions,positive:T[],negative:T[],mode:MazeMode,level=1,rng=Math.random,presentation:MazeArrowPresentation=level>=4?'diagonal':level>=3?'counted':'sequential',previousPath:readonly number[]=[] ):MazeBoard<T>{
