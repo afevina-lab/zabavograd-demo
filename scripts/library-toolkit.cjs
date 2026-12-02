@@ -118,7 +118,7 @@ function main(){
   if(cmd==='inspect'&&(!a.id||(!a.fields&&!a.full)))throw Error('Inspect requires --id and --fields or --full');
   if(a.full&&!a.id)throw Error('--full requires exact --id');
   const o={id:a.id,lemma:a.lemma,category:a.category,field:a.field,fields:a.fields?.split(',')||[],full:a.full,gaps:cmd==='gaps',limit:a.limit===undefined?30:Number(a.limit),offset:a.offset===undefined?0:Number(a.offset)};
-  if(a.weight!==undefined){o.weight=Number(a.weight);if(![0,10,20,30,50,70,100].includes(o.weight))throw Error('Invalid weight');}
+  if(a.weight!==undefined){o.weight=Number(a.weight);if(!Number.isFinite(o.weight)||o.weight<0||o.weight>100)throw Error('Invalid weight (0..100)');}
   if(own(a,'equals'))o.equals=JSON.parse(a.equals);
   out={source_sha256:sha256,...select(db,o)};
  }

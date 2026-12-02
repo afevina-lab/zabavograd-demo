@@ -9,7 +9,7 @@ const editorialDecisions=require('./library-editorial-decisions.cjs');
 const importer=require('./library-import.cjs');
 const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
 const digest=x=>sha(JSON.stringify(x));
-const weights=new Set([0,10,20,30,50,70,100]);
+const validWeight=value=>Number.isFinite(value)&&value>=0&&value<=100;
 const textFields=new Set(['/morphology/data/diminutive','/morphology/data/plural_nominative']);
 const familiarityPath='/selection/familiarity';
 function validateFamiliarity(value){
@@ -66,7 +66,7 @@ function validate(r){
   keys(o,['id','path','expect','value']);keys(o.expect,['exists','value']);
   assert(typeof o.id==='string'&&o.id.length>0&&o.id.length<=256,'Invalid ID');
   assert(typeof o.expect.exists==='boolean'&&o.expect.exists===Object.hasOwn(o.expect,'value'),'Exact prior value required');
-  if(o.path==='/selection/base_weight')assert(weights.has(o.value),'Invalid weight');
+  if(o.path==='/selection/base_weight')assert(validWeight(o.value),'Invalid weight');
   else if(o.path===familiarityPath){assert(o.expect.exists===false,'A familiarity proposal cannot overwrite a prior review');validateFamiliarity(o.value);}
   else if(textFields.has(o.path))assert(typeof o.value==='string'&&o.value.trim()===o.value&&o.value.length>0&&o.value.length<=160,'Invalid morphology text');
   else if(o.path===phoneticReview.PROPOSAL_PATH){assert(o.expect.exists===false,'Existing review cannot be overwritten');phoneticReview.validateProposal(o.value);}

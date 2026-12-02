@@ -4,7 +4,7 @@ on:
     branches:
       - feat/ru-word-familiarity-import
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: ru-familiarity-import-${{ github.ref }}
   cancel-in-progress: false
@@ -23,9 +23,22 @@ jobs:
         run: python -m pip install --disable-pip-version-check 'wordfreq==3.1.1'
       - name: Build and validate candidate packages and coverage reports
         run: python scripts/import-familiarity.py --output "$RUNNER_TEMP/familiarity-import"
+      - name: Apply validated candidate to the working branch
+        shell: bash
+        run: |
+          test "$GITHUB_REF" = "refs/heads/feat/ru-word-familiarity-import"
+          cp -a "$RUNNER_TEMP/familiarity-import/candidate-source/." outputs/library-modules/
+          git add outputs/library-modules
+          if ! git diff --cached --quiet; then
+            git diff --cached --check
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Apply Russian familiarity scores to the active library"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: ru-familiarity-import-${{ github.sha }}
           path: ${{ runner.temp }}/familiarity-import/
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 90

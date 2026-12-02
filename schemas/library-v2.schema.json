@@ -14,7 +14,7 @@
     "entry": {"type": "object", "required": ["id", "lemma", "categories", "selection", "morphology", "illustrations"], "properties": {
       "id": {"type": "string"}, "lemma": {"type": "string"},
       "categories": {"type": "array", "items": {"$ref": "#/$defs/category"}},
-      "selection": {"type": "object", "required": ["base_weight"], "properties": {"base_weight": {"type": "number"}}},
+      "selection": {"type": "object", "required": ["base_weight"], "properties": {"base_weight": {"type": "number", "minimum": 0, "maximum": 100}}},
       "morphology": {"type": "object"},
       "illustrations": {"type": "object", "properties": {"senses": {"type": "array", "items": {"$ref": "#/$defs/sense"}}}}
     }},

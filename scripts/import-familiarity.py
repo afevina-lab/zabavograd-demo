@@ -190,7 +190,7 @@ def library_metrics(db: dict[str, Any], aoa: dict[str, float]) -> tuple[list[dic
                     counts[f"form_{field}_own_aoa"] += 1
                 if forms[field]["zipf"]["status"] == "own_source_value":
                     counts[f"form_{field}_own_zipf"] += 1
-        bands = {f"up_to_{age}_years": (None if av is None else av <= age) for age in (3, 5, 7, 12)}
+        bands = {f"up_to_{age}_years": (None if score is None else av <= age) for age in (3, 5, 7, 12)}
         bands["unrestricted"] = True
         value = {
             "schema_version": 1,
@@ -206,11 +206,13 @@ def library_metrics(db: dict[str, Any], aoa: dict[str, float]) -> tuple[list[dic
         if av is None and key in ambiguous:
             value["components"]["aoa"] = {"status": "ambiguous_lemma_not_matched", "entry_ids": sorted(x["id"] for x in by_lemma[key])}
         old = entry.get("selection", {}).get("familiarity")
-        if old is not None:
-            raise RuntimeError(f"Refusing to overwrite an existing familiarity review for {entry['id']}")
-        if av is not None or zv is not None or forms:
+        if old is None and (av is not None or zv is not None or forms):
             operations.append({"id": entry["id"], "path": "/selection/familiarity", "expect": {"exists": False}, "value": value})
-    summary = {"russian_word_entries": len(entries), "duplicate_lemma_groups_excluded_from_aoa": len(ambiguous), "coverage_counts": dict(counts), "aoa_cumulative_bands": {f"up_to_{age}_years": aoa_band_counts[str(age)] for age in (3, 5, 7, 12)}, "unrestricted_level": len(entries)}
+        current_weight = entry.get("selection", {}).get("base_weight")
+        if score is not None and current_weight != score:
+            operations.append({"id": entry["id"], "path": "/selection/base_weight", "expect": {"exists": True, "value": current_weight}, "value": score})
+            counts["base_weight_replaced"] += 1
+    summary = {"russian_word_entries": len(entries), "duplicate_lemma_groups_excluded_from_aoa": len(ambiguous), "coverage_counts": dict(counts), "aoa_cumulative_bands": {f"up_to_{age}_years": aoa_band_counts[str(age)] for age in (3, 5, 7, 12)}, "unrestricted_level": len(entries), "unscored_combined_score": len(entries) - counts["composite"], "fallback_priority_retained": len(entries) - counts["composite"]}
     return operations, summary, set(by_lemma)
 
 
@@ -304,19 +306,20 @@ def main() -> None:
     package_summary = run_candidate_pipeline(operations, out)
     report = {
         "report_version": 1,
-        "created_from_source": "current checkout only; this job does not publish to the website",
+        "created_from_source": "validated modular candidate is applied to feat/ru-word-familiarity-import; this job does not publish the website",
         "library_source_sha256": json.loads(subprocess.check_output(["node", "scripts/library-store.cjs", "inspect", str(ROOT / "outputs" / "library-modules")], cwd=ROOT))["source_sha256"],
         "aoa_source": {"dataset": AOA_SOURCE, "dataset_url": "https://github.com/concepticon/norare-cldf/tree/v1.0.0/cldf", "license": "CC BY 4.0", "license_url": LICENSE_URLS["aoa"], **aoa_meta},
         "zipf_source": {"dataset": ZIPF_SOURCE, "package_version": "3.1.1", "license": "CC BY-SA 4.0", "license_url": LICENSE_URLS["zipf"]},
         "formula": {"A": "clamp((12 - AoA) / 10) * 100", "F": "clamp((Zipf - 2) / 4) * 100", "familiarity": "A * 0.60 + F * 0.40", "clamp": "max(0, min(1, x))", "minimum_components_required": "both AoA and Zipf; missing values are not reweighted"},
         "age_levels": ["AoA <= 3", "AoA <= 5, cumulative", "AoA <= 7, cumulative", "AoA <= 12, cumulative", "unrestricted"],
         "coverage": coverage,
+        "weight_migration": {"records_total": len(db["entries"]), "records_with_combined_score": coverage["coverage_counts"].get("composite", 0), "records_without_combined_score": len(db["entries"]) - coverage["coverage_counts"].get("composite", 0), "unscored_base_weights_retained": True},
         "missing_candidates": {"count": len(missing), "zipf_at_least_4_or_aoa_at_most_6": True, "added_to_library": False},
-        "review_policy": "All imported scores remain suggested external norms. Ambiguous identical lemmas are excluded from AoA matching. Existing selection.base_weight and task_overrides are preserved as local method priorities.",
+        "review_policy": "All imported scores remain suggested external norms. Ambiguous identical lemmas are excluded from AoA matching. A combined score replaces base_weight only when both AoA and Zipf exist; without the pair, familiarity and age bands stay blank and the previous base_weight remains a fallback priority. task_overrides are preserved.",
         "candidate_package": package_summary,
     }
     (out / "coverage-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    lines = ["# Отчёт покрытия знакомости", "", f"Исходная библиотека: `{report['library_source_sha256']}`", "", "## Данные", f"- AoA: {aoa_meta['parsed_unique_words']} однозначных русских слов, NoRaRe v1.0.0, CC BY 4.0.", "- Zipf: wordfreq 3.1.1, CC BY-SA 4.0; снимок частотности охватывает корпусные источники примерно до 2021 года.", "- Итоговая оценка рассчитывается только при наличии обеих компонент; пропуски не перенормируются.", "", "## Покрытие", f"- Русских словарных записей: {coverage['russian_word_entries']}.", f"- Собственный AoA: {coverage['coverage_counts'].get('aoa', 0)}.", f"- Собственный Zipf: {coverage['coverage_counts'].get('zipf', 0)}.", f"- Итоговая оценка AoA + Zipf: {coverage['coverage_counts'].get('composite', 0)}.", f"- Слова-кандидаты, отсутствующие в библиотеке: {len(missing)}.", "", "Оценки импортируются только как предложения. Старые `base_weight` и локальные переопределения сохранены."]
+    lines = ["# Отчёт покрытия знакомости", "", f"Исходная библиотека: `{report['library_source_sha256']}`", "", "## Данные", f"- AoA: {aoa_meta['parsed_unique_words']} однозначных русских слов, NoRaRe v1.0.0, CC BY 4.0.", "- Zipf: wordfreq 3.1.1, CC BY-SA 4.0; снимок частотности охватывает корпусные источники примерно до 2021 года.", "- Итоговая оценка рассчитывается только при наличии обеих компонент; пропуски не перенормируются.", "", "## Покрытие", f"- Русских словарных записей: {coverage['russian_word_entries']}.", f"- Собственный AoA: {coverage['coverage_counts'].get('aoa', 0)}.", f"- Собственный Zipf: {coverage['coverage_counts'].get('zipf', 0)}.", f"- Итоговая оценка AoA + Zipf: {coverage['coverage_counts'].get('composite', 0)}.", f"- Всего записей библиотеки: {len(db['entries'])}; без пары: {len(db['entries']) - coverage['coverage_counts'].get('composite', 0)}.", f"- Слова-кандидаты, отсутствующие в библиотеке: {len(missing)}.", "", "Оценки импортируются только как предложения. Для записей с обеими компонентами `base_weight` заменён знакомостью; без пары знакомость и возрастные отметки пусты, а прежний приоритет оставлен резервным. `task_overrides` сохранены."]
     (out / "coverage-report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     write_csv(out / "missing-words.csv", missing)
     (out / "missing-words.json").write_text(json.dumps(missing, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

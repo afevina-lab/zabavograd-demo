@@ -30,12 +30,12 @@ test('draft without verified source stays provisional, mismatched lemma not proj
  assert.equal(r.manifest.draft_source_verified,false);
  assert.equal(r.pages['weight-100/page-001.json'][0].phonetic.draft_status,null);
 });
-test('bounded pages, null and unexpected weights kept, git blob digest',()=>{
- const db={entries:Array.from({length:81},(_,i)=>word(String(i).padStart(3,'0'),100)).concat([word('other',1)]),categories:[],relations:[]};
+test('bounded pages, null and fractional weights kept, git blob digest',()=>{
+ const db={entries:Array.from({length:81},(_,i)=>word(String(i).padStart(3,'0'),100)).concat([word('fractional',72.5)]),categories:[],relations:[]};
  const r=build(db,null,meta,tasks);
  assert.equal(r.pages['weight-100/page-001.json'].length,40);
  assert.equal(r.pages['weight-100/page-003.json'].length,1);
- assert.equal(r.pages['weight-other/page-001.json'][0].id,'other');
+ assert.equal(r.pages['weight-72.5/page-001.json'][0].id,'fractional');
  assert.equal(gitBlob(Buffer.from('')),'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391');
 });
 

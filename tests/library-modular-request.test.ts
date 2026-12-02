@@ -18,6 +18,6 @@ test('preview is deterministic and candidate is bound to exact old and new value
 });
 test('remote edits deny identity, approvals, archive, arbitrary keys and invalid weights',()=>{
  for(const path of ['/id','/legacy_source/raw','/morphology/status','/morphology/data/approved_form_subset','/arbitrary'])assert.throws(()=>validate({...r,operations:[{...r.operations[0],path}]}),/not enabled/);
- assert.throws(()=>validate({...r,operations:[{...r.operations[0],value:99}]}),/Invalid weight/);
+ assert.throws(()=>validate({...r,operations:[{...r.operations[0],value:101}]}),/Invalid weight/);
  assert.throws(()=>validate({...r,mode:'candidate'}),/preview fingerprint/);
 });

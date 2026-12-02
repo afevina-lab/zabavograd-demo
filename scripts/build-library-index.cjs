@@ -7,7 +7,6 @@ const ROOT=path.resolve(__dirname,'..');
 const sha256=b=>crypto.createHash('sha256').update(b).digest('hex');
 const gitBlob=b=>crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
 const paths={master:'outputs/library-modules',syllables:'outputs/library-syllable-structure.json',runtime:'library.json',tasks:'editorial/library-tasks.json'};
-const W=[100,70,50,30,20,10,0];
 const cmp=(a,b)=>a<b?-1:a>b?1:0;
 function summary(rows,key){const m=new Map();for(const r of rows){const k=key(r);m.set(k,(m.get(k)||0)+1);}return Object.fromEntries([...m].sort((a,b)=>cmp(a[0],b[0])));}
 function status(x){return typeof x?.status==='string'?x.status:null;}
@@ -57,10 +56,11 @@ function build(db,syll,meta,tasks){
   };
  }).sort((a,b)=>(b.weight??-1)-(a.weight??-1)||cmp(a.id,b.id));
  const pages={},pageList=[],size=40;
- for(const weight of [...W,'other']){
-  const rows=all.filter(r=>weight==='other'?!W.includes(r.weight):r.weight===weight);
+ const weights=[...new Set(all.map(r=>r.weight).filter(v=>v!==null))].sort((a,b)=>b-a);
+ for(const weight of [...weights,null]){
+  const rows=all.filter(r=>weight===null?r.weight===null:r.weight===weight);
   for(let i=0;i<rows.length;i+=size){
-   const key='weight-'+weight+'/page-'+String(i/size+1).padStart(3,'0')+'.json';
+   const key='weight-'+(weight===null?'unassigned':String(weight))+'/page-'+String(i/size+1).padStart(3,'0')+'.json';
    const page=rows.slice(i,i+size);pages[key]=page;
    pageList.push({file:key,weight,count:page.length,first_id:page[0].id,last_id:page.at(-1).id});
   }
