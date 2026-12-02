@@ -247,7 +247,7 @@ def run_candidate_pipeline(operations: list[dict[str, Any]], out: Path) -> dict[
     shutil.copytree(modules, current)
     packages = out / "batches"
     packages.mkdir()
-    max_batch = 30
+    max_batch = 10
     batch_count = math.ceil(len(operations) / max_batch)
     summaries = []
     for index in range(batch_count):
