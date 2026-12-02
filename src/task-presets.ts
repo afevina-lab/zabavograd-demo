@@ -1,4 +1,4 @@
-import {defaultPresentation} from './material-selection.ts';
+import {defaultPresentation} from './task-material-policy.ts';
 import type {Mechanic} from './exercise-types.ts';
 import {availableExerciseTasks,generateExerciseWords} from './exercise-generator.ts';
 import {syllableStructureDescriptions} from './syllable-structure.ts';

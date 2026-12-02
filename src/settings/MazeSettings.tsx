@@ -10,7 +10,7 @@ import {Button,IconButton} from '../visual/primitives/Buttons.tsx';
 import {ToggleGroup} from '../visual/primitives/ToggleGroup.tsx';
 import {WordPicker} from '../WordPicker.tsx';
 import {defaultFilters} from '../model.ts';
-import {supportsDistractorChoice} from '../material-selection.ts';
+import {supportsDistractorChoice} from '../task-material-policy.ts';
 import {MAZE_GRIDS,fixedMazeDimensions,type MazeMode,type MazeArrowPresentation,type MazeDirectionDisplay} from '../maze.ts';
 export default function MazeSettings({context:c}:{context:ReturnType<typeof useMazeController>}){
  const chosen=c.learning.selectionMode==='approved'?(c.learning.approvedWordIds||[]):[];

@@ -13,7 +13,7 @@ import { ThemePicker } from "../design-system/ThemePicker.tsx";
 import { Icon } from "../visual/primitives/Icon.tsx";
 import { MaterialSettings } from "../MaterialSettings.tsx";
 import { defaultFilters } from "../model.ts";
-import { supportsDistractorChoice } from '../material-selection.ts';
+import { supportsDistractorChoice } from '../task-material-policy.ts';
 import { initialLearning } from "../learning.ts";
 import { type ConveyorLevel } from "../conveyor.ts";
 import type {useConveyorController} from '../game-controllers/ConveyorController.tsx';

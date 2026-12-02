@@ -8,7 +8,7 @@ import {playGameSound,setGameSound,useGameSoundOutcome} from '../design-system/g
 import {MOTION} from '../design-system/motion.ts';
 import {defaultFilters} from '../model.ts';
 import {initialLearning,learningPool} from '../learning.ts';
-import {defaultPresentation,pickUniqueMaterial,pickDistractors,partitionDifferentiation,validDistractor} from '../material-selection.ts';
+import {defaultPresentation,pickUniqueMaterial,pickDistractors,partitionDifferentiation,validDistractor} from '../task-material-policy.ts';
 import {arithmeticDeck,validConveyorNegative,type ConveyorCard} from '../conveyor.ts';
 import {createMaze,initialMaze,fixedMazeDimensions,moveMaze,type MazeBoard,type MazeProgress,type MazeMode,type MazeGrid,type MazeArrowPresentation,type MazeDirectionDisplay} from '../maze.ts';
 type Round={board:MazeBoard<ConveyorCard>;target?:string};

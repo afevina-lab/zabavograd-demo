@@ -1,4 +1,4 @@
-import {pickUniqueMaterial} from './material-selection.ts';
+import {pickUniqueMaterial} from './task-material-policy.ts';
 export type MazeMode='rule'|'arrows';
 export type MazeLayout='auto'|'horizontal'|'vertical';
 export type MazeArrowPresentation='sequential'|'counted'|'diagonal';

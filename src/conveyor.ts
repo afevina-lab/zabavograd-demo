@@ -2,10 +2,10 @@ import {mathMaterial} from './math-material.ts';
 import type {Word} from './material-types.ts';
 import {alphabet} from './reading.ts';
 import {balancedPick,containsExcludedSound,typicalConfusions,type Learning} from './learning.ts';
-import {pickDistractors,partitionDifferentiation,pickUniqueMaterial} from './material-selection.ts';
+import {pickDistractors,partitionDifferentiation,pickUniqueMaterial} from './task-material-policy.ts';
 import {distinctCaptions} from './material-policy.ts';
 export type ConveyorLevel='easy'|'medium'|'hard';
-export type ConveyorCard={id:string;text:string;word?:Word;expected:boolean;original?:string};
+export type ConveyorCard={id:string;text:string;word?:Word;expected:boolean;original?:string;targetSound?:string};
 export type MovingCard={card:ConveyorCard;position:number;answered:boolean;correct?:boolean;feedbackLeft?:number;exitSpeed?:number};
 export type ConveyorState={cards:MovingCard[];next:number;finished:boolean;correct:number;marked:number;missed:number};
 export function conveyorSpeed(level:ConveyorLevel,progress:number,conditional=true){return (level==='easy'?.09:level==='medium'?.035:.065)*(conditional?1:2)*(level==='easy'?1:1+Math.min(.5,Math.max(0,progress)*.5));}
@@ -82,7 +82,9 @@ export function isCloseConveyorDistractor(word:Word,learning:Learning):boolean{
  * Positive and negative items cannot repeat an ID or displayed caption.
  */
 export function materialConveyorDeck(positives:Word[],negatives:Word[],count:number,learning:Learning,rng=Math.random):ConveyorCard[]{
- const target=learning.mode==='differentiation'&&learning.sounds.length>1?learning.sounds[Math.floor(rng()*learning.sounds.length)]:undefined;
+ const targets=learning.mode==='differentiation'&&learning.sounds.length>1?learning.sounds.filter(s=>{const p=partitionDifferentiation(positives,learning,s);return p.yes.length&&p.no.length}):[];
+ if(learning.mode==='differentiation'&&!targets.length)throw Error('Недостаточно материала для дифференциации.');
+ const target=targets[Math.floor(rng()*targets.length)];
  const differentiated=target?partitionDifferentiation(positives,learning,target):null;
  const yes=distinctCaptions(differentiated?.yes||positives),no=distinctCaptions(differentiated?.no||negatives);
  const invalid=Math.min(conveyorIncorrectCount(count),no.length?conveyorIncorrectCount(count):0);
@@ -92,7 +94,7 @@ export function materialConveyorDeck(positives:Word[],negatives:Word[],count:num
  const incorrect=target?pickUniqueMaterial(wrongPool,invalid,w=>w.label.toLocaleLowerCase('ru'),rng,w=>w.weight):pickDistractors(wrongPool,invalid,learning,rng);
  const flags=conveyorConditions(count,invalid>0,rng);
  let good=0,bad=0;
- return flags.map((expected,i)=>{const word=expected?valid[good++]:incorrect[bad++];return {id:'word-'+i,text:word.label,word,original:word.label,expected};});
+ return flags.map((expected,i)=>{const word=expected?valid[good++]:incorrect[bad++];return {id:'word-'+i,text:word.label,word,original:word.label,expected,targetSound:target};});
 }
 export function arithmeticDeck(count:number,max:number,conditional:boolean,rng=Math.random,operations:{add:boolean;subtract:boolean;multiply?:boolean;divide?:boolean;includeZero?:boolean}={add:true,subtract:true}):ConveyorCard[]{
  const available=([
