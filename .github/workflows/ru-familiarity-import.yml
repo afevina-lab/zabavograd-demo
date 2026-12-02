@@ -21,6 +21,8 @@ jobs:
           python-version: '3.11'
       - name: Install pinned frequency source
         run: python -m pip install --disable-pip-version-check 'wordfreq==3.1.1'
+      - name: Check familiarity scoring and package sizing
+        run: python tests/test_import_familiarity.py
       - name: Build and validate candidate packages and coverage reports
         run: python scripts/import-familiarity.py --output "$RUNNER_TEMP/familiarity-import"
       - name: Apply validated candidate to the working branch

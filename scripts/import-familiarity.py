@@ -18,6 +18,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import urllib.request
 import zipfile
 from collections import Counter, defaultdict
@@ -243,44 +244,108 @@ def build_missing_words(db: dict[str, Any], aoa: dict[str, float], present: set[
     return sorted(candidates.values(), key=lambda row: (-(row.get("zipf") or 0), row["aoa"] or 99, row["word"]))
 
 
+def _request_bytes(request: dict[str, Any]) -> int:
+    return len((json.dumps(request, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8"))
+
+
+def _split_operations(operations: list[dict[str, Any]], source_sha256: str) -> list[list[dict[str, Any]]]:
+    """Pack requests close to the modular API's 30-operation and 64 KiB limits."""
+    batches: list[list[dict[str, Any]]] = []
+    current: list[dict[str, Any]] = []
+    for operation in operations:
+        candidate = [*current, operation]
+        request = {"version": 1, "mode": "preview", "source_sha256": source_sha256, "operations": candidate}
+        if current and (len(candidate) > 30 or _request_bytes(request) > 48 * 1024):
+            batches.append(current)
+            current = [operation]
+        else:
+            current = candidate
+    if current:
+        batches.append(current)
+    return batches
+
+
+def _run_modular_request(source: Path, request_path: Path, output: Path) -> dict[str, Any]:
+    process = subprocess.run(
+        ["node", "scripts/library-modular-request.cjs", str(source), str(request_path), str(output)],
+        cwd=ROOT, text=True, capture_output=True,
+    )
+    if process.returncode:
+        message = process.stderr or process.stdout or f"modular request failed with exit code {process.returncode}"
+        if any(marker in message for marker in ("Request too large", "Result too large", "operations required")):
+            raise OverflowError(message)
+        raise RuntimeError(message)
+    return json.loads((output / "result.json").read_text(encoding="utf-8"))
+
+
 def run_candidate_pipeline(operations: list[dict[str, Any]], out: Path) -> dict[str, Any]:
     modules = ROOT / "outputs" / "library-modules"
     current = out / "candidate-source"
     shutil.copytree(modules, current)
     packages = out / "batches"
     packages.mkdir()
-    max_batch = 10
-    batch_count = math.ceil(len(operations) / max_batch)
-    summaries = []
-    for index in range(batch_count):
-        batch = operations[index * max_batch:(index + 1) * max_batch]
-        info = json.loads(subprocess.check_output(["node", "scripts/library-store.cjs", "inspect", str(current)], cwd=ROOT))
-        request = {"version": 1, "mode": "preview", "source_sha256": info["source_sha256"], "operations": batch}
-        batch_dir = packages / f"batch-{index + 1:03d}"
-        batch_dir.mkdir()
-        preview_request = batch_dir / "request-preview.json"
-        preview_request.write_text(json.dumps(request, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        preview_out = batch_dir / "preview"
-        subprocess.check_call(["node", "scripts/library-modular-request.cjs", str(current), str(preview_request), str(preview_out)], cwd=ROOT)
-        preview_result = json.loads((preview_out / "result.json").read_text(encoding="utf-8"))
-        candidate_request = {**request, "mode": "candidate", "preview_sha256": preview_result["preview_sha256"]}
-        candidate_path = batch_dir / "request-candidate.json"
-        candidate_path.write_text(json.dumps(candidate_request, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        candidate_out = batch_dir / "validated-candidate"
-        subprocess.check_call(["node", "scripts/library-modular-request.cjs", str(current), str(candidate_path), str(candidate_out)], cwd=ROOT)
-        candidate_result = json.loads((candidate_out / "result.json").read_text(encoding="utf-8"))
-        delta = candidate_out / "delta"
-        for relative in candidate_result["bundle"]["changed_files"]:
-            src = delta / relative
-            dst = current / relative
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(src, dst)
-        shutil.copy2(delta / "manifest.json", current / "manifest.json")
-        summaries.append({"batch": index + 1, "operations": len(batch), "source_sha256": info["source_sha256"], "preview_sha256": preview_result["preview_sha256"], "result_source_sha256": candidate_result["result_source_sha256"], "changed_files": candidate_result["bundle"]["changed_files"]})
-        shutil.rmtree(preview_out)
-        shutil.rmtree(candidate_out)
-    final = json.loads(subprocess.check_output(["node", "scripts/library-store.cjs", "inspect", str(current)], cwd=ROOT))
-    return {"batches": summaries, "final_candidate_source_sha256": final["source_sha256"], "candidate_entries": final["entries"], "patch_operations": len(operations)}
+    source_sha = json.loads(subprocess.check_output(
+        ["node", "scripts/library-store.cjs", "inspect", str(current)], cwd=ROOT
+    ))["source_sha256"]
+    summaries: list[dict[str, Any]] = []
+    next_batch_number = 1
+
+    def apply_batch(batch: list[dict[str, Any]]) -> None:
+        nonlocal source_sha, next_batch_number
+        attempt_dir = Path(tempfile.mkdtemp(prefix=".attempt-", dir=packages))
+        try:
+            request = {"version": 1, "mode": "preview", "source_sha256": source_sha, "operations": batch}
+            preview_request = attempt_dir / "request-preview.json"
+            preview_request.write_text(json.dumps(request, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            preview_result = _run_modular_request(current, preview_request, attempt_dir / "preview")
+            candidate_request = {**request, "mode": "candidate", "preview_sha256": preview_result["preview_sha256"]}
+            candidate_path = attempt_dir / "request-candidate.json"
+            candidate_path.write_text(json.dumps(candidate_request, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            candidate_result = _run_modular_request(current, candidate_path, attempt_dir / "validated-candidate")
+            delta = attempt_dir / "validated-candidate" / "delta"
+            for relative in candidate_result["bundle"]["changed_files"]:
+                src, dst = delta / relative, current / relative
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src, dst)
+            shutil.copy2(delta / "manifest.json", current / "manifest.json")
+            summary = {
+                "batch": next_batch_number,
+                "operations": len(batch),
+                "source_sha256": source_sha,
+                "preview_sha256": preview_result["preview_sha256"],
+                "result_source_sha256": candidate_result["result_source_sha256"],
+                "changed_files": candidate_result["bundle"]["changed_files"],
+            }
+            final_dir = packages / f"batch-{next_batch_number:03d}"
+            attempt_dir.rename(final_dir)
+            summaries.append(summary)
+            source_sha = candidate_result["result_source_sha256"]
+            next_batch_number += 1
+        except OverflowError:
+            shutil.rmtree(attempt_dir, ignore_errors=True)
+            if len(batch) <= 1:
+                raise
+            midpoint = len(batch) // 2
+            apply_batch(batch[:midpoint])
+            apply_batch(batch[midpoint:])
+        except Exception:
+            shutil.rmtree(attempt_dir, ignore_errors=True)
+            raise
+
+    for batch in _split_operations(operations, source_sha):
+        apply_batch(batch)
+    final = json.loads(subprocess.check_output(
+        ["node", "scripts/library-store.cjs", "inspect", str(current)], cwd=ROOT
+    ))
+    if final["source_sha256"] != source_sha:
+        raise RuntimeError("Final candidate fingerprint differs from the last validated batch")
+    return {
+        "batches": summaries,
+        "final_candidate_source_sha256": final["source_sha256"],
+        "candidate_entries": final["entries"],
+        "patch_operations": len(operations),
+        "batch_strategy": "greedy <=30 operations and <=48 KiB; oversized previews split automatically",
+    }
 
 
 def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
