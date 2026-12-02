@@ -16,7 +16,7 @@ export function publicTopicPath(path:string):string|null{
  }
  if(kind==='actions'||kind==='attributes')return parts.slice(0,3).join('/');
  // Preserve familiar pedagogical subgroups; collapse technical storage detail.
- const detailed=root==='Животный мир'||root==='Человек'&&['Одежда, обувь и аксессуары','Люди','Части тела'].includes(parts[1])||root==='Растительный мир и грибы'&&parts[1]==='Ягоды'||root==='Общество и окружающая среда'&&parts[1]==='Транспорт и специальная техника';
+ const detailed=['Животный мир','Животные'].includes(root)||root==='Человек'&&['Одежда, обувь и аксессуары','Люди','Части тела'].includes(parts[1])||root==='Растительный мир и грибы'&&parts[1]==='Ягоды'||root==='Общество и окружающая среда'&&parts[1]==='Транспорт и специальная техника';
  return parts.slice(0,detailed?3:2).join('/');
 }
 export function worldTopic(path:string):boolean{return vocabularyTopic(path)==='subjects'&&publicTopicPath(path)!==null;}

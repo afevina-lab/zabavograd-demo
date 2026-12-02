@@ -7,7 +7,7 @@ import {taskById,compatibleTask} from './task-registry.ts';
 import type {Learning} from './learning.ts';
 import type {Word} from './material-types.ts';
 import type {ExerciseOptions,Mechanic} from './exercise-types.ts';
-export function ExerciseSettings({words,l,setL,game,groupIndex=0}:{words:Word[];l:Learning;setL:(l:Learning)=>void;game:Mechanic;groupIndex?:number}){
+export function ExerciseSettings({words,l,setL,game,groupIndex=0,allowTaskSelection=false}:{words:Word[];l:Learning;setL:(l:Learning)=>void;game:Mechanic;groupIndex?:number;allowTaskSelection?:boolean}){
  const tasks=useMemo(()=>availableExerciseTasks(words,game),[words,game]);
  const o:ExerciseOptions=l.exercise||{task:tasks[0]?.id||'',game,level:'positions',sound:'с'};
  const update=(part:Partial<ExerciseOptions>)=>setL({...l,exercise:{...o,...part,game}});
@@ -18,7 +18,7 @@ export function ExerciseSettings({words,l,setL,game,groupIndex=0}:{words:Word[];
  const modules=[...new Set(tasks.map(t=>t.module))],task=taskById(o.task);
  const soundOptions=o.task==='voiced-voiceless'?['б','в','г','д','ж','з']:o.task==='hard-soft'?[...'бвгдзклмнпрстфх']:[...new Set(words.flatMap(w=>w.phonemes||[]))].sort((a,b)=>a.localeCompare(b,'ru'));
  return <div className="exercise-settings">
- <GameSelect label="Упражнение" value={o.task} onChange={id=>setL({...l,categoryPaths:undefined,exercise:{task:id,game,level:'positions',sound:id==='voiced-voiceless'?'б':'с',limit:id==='composition'?7:10,seed:Date.now()%997}})}>{modules.map(module=><optgroup label={module} key={module}>{tasks.filter(t=>t.module===module).map(t=><option key={t.id} value={t.id}>{t.title}</option>)}</optgroup>)}</GameSelect>
+ {allowTaskSelection&&<GameSelect label="Упражнение" value={o.task} onChange={id=>setL({...l,categoryPaths:undefined,exercise:{task:id,game,level:'positions',sound:id==='voiced-voiceless'?'б':'с',limit:id==='composition'?7:10,seed:Date.now()%997}})}>{modules.map(module=><optgroup label={module} key={module}>{tasks.filter(t=>t.module===module).map(t=><option key={t.id} value={t.id}>{t.title}</option>)}</optgroup>)}</GameSelect>}
  {o.task&&!compatibleTask(o.task,game)&&<p role="status">Сохранённое упражнение не подходит этой игре. Выберите другое.</p>}
  {!tasks.length&&<p role="status">Для этой механики пока нет упражнений с подходящими данными.</p>}
  {o.task==='sound-analysis'&&<GameSelect label="Уровень" value={o.level||'positions'} onChange={level=>update({level:level as ExerciseOptions['level'],target:undefined})}><option value="positions">Простой: начало, середина, конец</option><option value="sounds">Средний: каждый звук</option><option value="school">Школьный: слияния</option></GameSelect>}

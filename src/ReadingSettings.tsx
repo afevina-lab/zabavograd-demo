@@ -1,8 +1,5 @@
 import {SoundPicker} from './SoundPicker.tsx';
-import {PickerTrigger} from './design-system/PickerTrigger.tsx';
-import {PickerDialog} from './design-system/PickerDialog.tsx';
 import {Choice} from './visual/primitives/Choice.tsx';
-import {useRef,useState} from 'react';
 import {ControlWell} from './design-system/ControlWell.tsx';
 import {RangeSlider} from './design-system/RangeSlider.tsx';
 import {alphabet,vowels,consonants,readingOptions,contentKinds,effectivePatterns,syllablePatterns,maxWordLength,type ContentKind,type Pattern} from './reading.ts';
@@ -13,40 +10,23 @@ export function ReadingSettings({l,setL,words,textDisplayProvided=false}:{l:Lear
  const r=readingOptions(l),kinds=contentKinds(l),patterns=effectivePatterns(l),maximum=maxWordLength(words);
  const update=(part:Partial<typeof r>)=>setL({...l,reading:{...r,...part}});
  const toggle=(values:string[],v:string,on:boolean)=>on?[...new Set([...values,v])]:values.filter(x=>x!==v);
- const letterDialog=useRef<HTMLDialogElement>(null),letterTrigger=useRef<HTMLButtonElement>(null);
- const [draftAvailable,setDraftAvailable]=useState<string[]>(r.available);
- const [draftRequired,setDraftRequired]=useState<string[]>(r.required);
- const openLetters=()=>{setDraftAvailable([...r.available]);setDraftRequired([...r.required]);letterDialog.current?.showModal()};
- const closeLetters=()=>{letterDialog.current?.close();letterTrigger.current?.focus()};
- const saveLetters=()=>{update({available:draftAvailable,required:draftRequired.filter(c=>draftAvailable.includes(c))});closeLetters()};
  return <div className="v-reading-settings reading-settings">
 
  <div className="v-reading-kinds reading-kinds" data-field-state={kinds.length?"ready":"required"} aria-invalid={!kinds.length||undefined}>{([...(l.mode==='reading'?[['letters','Буквы']]:[]),['syllables','Слоги'],['words','Слова']] as [ContentKind,string][]).map(([kind,label])=><Choice className="v-choice check" key={kind} label={label} checked={kinds.includes(kind)} onChange={checked=>setL({...l,contentKinds:toggle(kinds,kind,checked) as ContentKind[]})}/>)}</div>
  {l.mode==='reading'&&<>{!textDisplayProvided&&<Choice className="v-choice check" kind="switch" label="Разделить на слоги" checked={!!r.splitSyllables} onChange={splitSyllables=>update({splitSyllables})}/>}
- <PickerTrigger className="letter-picker-trigger" data-field-state={r.available.length?"ready":"required"} aria-invalid={!r.available.length||undefined} ref={letterTrigger} onClick={openLetters} title="Выберите буквы" description={`Доступные: ${r.available.length} из 33 · Обязательные: ${r.required.length||'нет'}`} icon={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 4h16v16H4zM7 16l3-8 3 8m-5-2h4M16 8v8m-2-4h4"/></svg>}/>
- <PickerDialog ref={letterDialog} className="letter-picker-dialog" label="Выбор букв" onDismiss={()=>letterTrigger.current?.focus()} onConfirm={saveLetters} onCancel={closeLetters}>
-   <h2>Выберите буквы</h2>
-   <section className="v-letter-section letter-picker-section"><h3>Доступные буквы · {draftAvailable.length} из 33</h3>
-    <label className="v-choice check letter-select-all"><input type="checkbox" checked={draftAvailable.length===alphabet.length} onChange={e=>{setDraftAvailable(e.target.checked?[...alphabet]:[]);if(!e.target.checked)setDraftRequired([])}}/>Выбрать всё</label>
-    {Object.entries({'Гласные':vowels,'Согласные':consonants,'Знаки':['ь','ъ']}).map(([group,letters])=><details className="v-letter-group settings-disclosure letter-group" key={group} open>
-     <summary><span>{group}</span><label className="v-choice check letter-select-all" onClick={e=>e.stopPropagation()}><input type="checkbox" checked={letters.every(c=>draftAvailable.includes(c))} onChange={e=>{setDraftAvailable(current=>e.target.checked?[...new Set([...current,...letters])]:current.filter(c=>!letters.includes(c)));if(!e.target.checked)setDraftRequired(current=>current.filter(c=>!letters.includes(c)))}} aria-label={'Выбрать всё: '+group}/></label><ControlWell/></summary>
-     <div className="v-letter-group-content letter-group-content">
-
-      <div className="v-letter-grid letter-grid">{letters.map(c=><button type="button" key={c} className="v-control-button v-button v-button--secondary v-letter-choice letter-choice" aria-pressed={draftAvailable.includes(c)} onClick={()=>{const selected=!draftAvailable.includes(c);setDraftAvailable(current=>toggle(current,c,selected));if(!selected)setDraftRequired(current=>current.filter(x=>x!==c))}}>{c.toUpperCase()}</button>)}</div>
-     </div>
-    </details>)}
-   </section>
-   <section className="v-letter-section letter-picker-section"><h3>Обязательные буквы · {draftRequired.length||'не выбраны'}</h3>
+ <section className="v-inline-letter-editor" aria-label="Выбор букв">
+   <h3>{kinds.length===1&&kinds.includes('letters')?'Выберите буквы':'Доступные буквы'} · {r.available.length} из 33</h3>
+   <label className="v-choice check letter-select-all"><input type="checkbox" checked={r.available.length===alphabet.length} onChange={e=>update({available:e.target.checked?[...alphabet]:[],required:e.target.checked?r.required:[]})}/>Выбрать всё</label>
+   {Object.entries({'Гласные':vowels,'Согласные':consonants,'Знаки':['ь','ъ']}).map(([group,letters])=><details className="v-letter-group settings-disclosure letter-group" key={group} open>
+    <summary><span>{group}</span><label className="v-choice check letter-select-all" onClick={e=>e.stopPropagation()}><input type="checkbox" checked={letters.every(c=>r.available.includes(c))} onChange={e=>{const available=e.target.checked?[...new Set([...r.available,...letters])]:r.available.filter(c=>!letters.includes(c));update({available,required:r.required.filter(c=>available.includes(c))})}} aria-label={'Выбрать всё: '+group}/></label><ControlWell/></summary>
+    <div className="v-letter-group-content letter-group-content"><div className="v-letter-grid letter-grid">{letters.map(c=><button type="button" key={c} className="v-control-button v-button v-button--secondary v-letter-choice letter-choice" aria-pressed={r.available.includes(c)} onClick={()=>{const available=toggle(r.available,c,!r.available.includes(c));update({available,required:r.required.filter(x=>available.includes(x))})}}>{c.toUpperCase()}</button>)}</div></div>
+   </details>)}
+   {kinds.some(k=>k!=='letters')&&<details className="v-letter-group settings-disclosure letter-group"><summary><span>Обязательные буквы · {r.required.length||'нет'}</span><ControlWell/></summary><div className="v-letter-group-content letter-group-content">
     <p className="v-help-copy hint">В каждом слове должны быть все отмеченные буквы.</p>
-    <details className="v-letter-group settings-disclosure letter-group" open>
-     <summary><span>Выберите обязательные буквы</span><ControlWell/></summary>
-     <div className="v-letter-group-content letter-group-content">
-      <label className="v-choice check letter-select-all"><input type="checkbox" checked={draftAvailable.length>0&&draftAvailable.every(c=>draftRequired.includes(c))} onChange={e=>setDraftRequired(e.target.checked?[...draftAvailable]:[])}/>Выбрать всё</label>
-      <div className="v-letter-grid letter-grid">{alphabet.filter(c=>draftAvailable.includes(c)).map(c=><button type="button" className="v-control-button v-button v-button--secondary v-letter-choice letter-choice" aria-pressed={draftRequired.includes(c)} key={c} onClick={()=>setDraftRequired(current=>toggle(current,c,!current.includes(c)))}>{c.toUpperCase()}</button>)}</div>
-     </div>
-    </details>
-   </section>
- </PickerDialog>
+    <label className="v-choice check letter-select-all"><input type="checkbox" checked={r.available.length>0&&r.available.every(c=>r.required.includes(c))} onChange={e=>update({required:e.target.checked?[...r.available]:[]})}/>Выбрать всё</label>
+    <div className="v-letter-grid letter-grid">{alphabet.filter(c=>r.available.includes(c)).map(c=><button type="button" key={c} className="v-control-button v-button v-button--secondary v-letter-choice letter-choice" aria-pressed={r.required.includes(c)} onClick={()=>update({required:toggle(r.required,c,!r.required.includes(c))})}>{c.toUpperCase()}</button>)}</div>
+   </div></details>}
+ </section>
  {kinds.includes('words')&&l.mode==='reading'&&<details className="v-filter-details"><summary>Звуки в читаемых словах{l.sounds.length?' · '+l.sounds.map(s=>s.toUpperCase()).join(', '):' · любые'}</summary><SoundPicker optional words={words} l={l} setL={setL}/></details>}
  {kinds.includes('words')&&<RangeSlider label="Длина слова, букв" min={3} max={Math.max(3,maximum)} from={Math.max(3,Math.min(r.min,maximum))} to={Math.max(3,Math.min(r.max,maximum))} onChange={(min,max)=>update({min,max})}/>}
  <label className="v-choice check"><input type="checkbox" role="switch" checked={r.excludeClusters} onChange={e=>setL({...l,reading:{...r,excludeClusters:e.target.checked},syllablePatterns:e.target.checked?patterns.filter(p=>p!=='CCV'&&p!=='VCC'):patterns})}/>Исключить стечения согласных</label>
