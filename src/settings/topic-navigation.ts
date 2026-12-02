@@ -2,7 +2,6 @@
  * retained in presets; this module never changes the dictionary or semantic relations. */
 const internalRoots=new Set(['Расширенный словарь','Обобщающие понятия','Математические представления','Наречия']);
 const internalParts=new Set(['Вспомогательные','Детёныши','Самцы','Самки','Жилища животных','Части тела животных','Части предметов','Части посуды','Части мебели','Части транспорта','Части одежды','Части дверей и окон','Части дома','Части растений','Части инструментов','Части и механизмы','Корм животных','Места содержания животных','Покровы животных','Продукты животного происхождения','Следы животных','Крепёжные и вспомогательные материалы']);
-const plantFood=new Set(['Овощи','Фрукты','Ягоды','Грибы','Зелень']);
 export function vocabularyTopic(path:string):'subjects'|'actions'|'attributes'|'internal'{
  const root=path.split('/')[0];
  return root==='Действия'?'actions':root==='Признаки'?'attributes':internalRoots.has(root)?'internal':'subjects';
@@ -11,9 +10,8 @@ export function publicTopicPath(path:string):string|null{
  const parts=path.split('/'),root=parts[0],kind=vocabularyTopic(path);
  if(kind==='internal'||parts.some(p=>internalParts.has(p)))return null;
  if(root==='Общество и окружающая среда'&&parts[1]==='Безопасность')return null;
- if(root==='Еда и напитки'&&plantFood.has(parts[1])){
-  return ['Растительный мир и грибы',parts[1]==='Зелень'?'Зелень и пряные растения':parts[1],...parts.slice(2,3)].join('/');
- }
+ // Food and botanical memberships are independent. Never merge the edible
+ // food category with every member of a botanical category.
  if(kind==='actions'||kind==='attributes')return parts.slice(0,3).join('/');
  // Preserve familiar pedagogical subgroups; collapse technical storage detail.
  const detailed=['Животный мир','Животные'].includes(root)||root==='Человек'&&['Одежда, обувь и аксессуары','Люди','Части тела'].includes(parts[1])||root==='Растительный мир и грибы'&&parts[1]==='Ягоды'||root==='Общество и окружающая среда'&&parts[1]==='Транспорт и специальная техника';

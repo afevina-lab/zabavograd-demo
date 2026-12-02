@@ -1,9 +1,18 @@
 import type {Word} from './material-types.ts';
 import {groups,containsExcludedSound,matchesSound,typicalConfusions,type Learning} from './learning.ts';
 import {distinctCaptions} from './material-policy.ts';
-export function defaultPresentation(l:Learning):'pictures'|'words'{
+import {taskById} from './task-registry.ts';
+/** Images are a pedagogical default only when the task benefits from them.
+ * A visual quantity/shape remains a visual object even in a text-first direction. */
+export function defaultPresentation(l:Learning,direction?:string):'pictures'|'words'{
  if(l.mode==='reading'||l.mode==='math'||l.searchTarget==='letter'||l.contentKinds?.some(k=>k!=='words'))return 'words';
- if(l.mode==='exercise'&&['composition','neighbors','comparison','parity','translation'].includes(l.exercise?.task||''))return 'words';
+ if(l.mode==='exercise'){
+  const task=l.exercise?.task||'';
+  if(['one-many','speech-count','number-quantity','figure-name','object-shape'].includes(task))return 'pictures';
+  if(l.exercise?.presentation==='image')return 'pictures';
+  if(l.exercise?.presentation==='word'||direction==='Русский язык'||direction==='Математика'||taskById(task)?.module==='Математика'||task==='translation')return 'words';
+ }
+ if(direction==='Русский язык'||direction==='Математика')return 'words';
  return 'pictures';
 }
 export const supportsDistractorChoice=(l:Learning)=>['lexical','automation','search'].includes(l.mode);

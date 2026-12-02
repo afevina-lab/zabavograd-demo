@@ -2,6 +2,7 @@ import type {TaskPreset} from '../task-presets.ts';
 import type {Word,ImageVariant} from '../material-types.ts';
 import {worldTopic,vocabularyTopic,topicDisplayTitle} from './topic-navigation.ts';
 import {taskById} from '../task-registry.ts';
+import {defaultPresentation} from '../task-material-policy.ts';
 import {generateExerciseWords} from '../exercise-generator.ts';
 import {learningDirections,lexicalSection,grammarSection,topicLearningTitle,isLexicalRelation} from './learning-directions.ts';
 export type CatalogNode={id:string;title:string;children:CatalogNode[];topic?:boolean;preset?:TaskPreset;picture?:{image:ImageVariant;label:string}};
@@ -79,7 +80,13 @@ export function buildTaskCatalog(presets:TaskPreset[],words:Word[]):CatalogNode{
    // gateway in a game whose existing mechanic actually pairs items.
    if(alias[0]==='Познавательное развитие'&&p.id==='setup:lexical'&&p.game!=='memory')continue;
    const early=alias[0]==='Раннее развитие';
-   insert(early?{...p,learning:{...p.learning,materialDifficulty:1,gameDifficulty:1},count:Math.min(3,p.count)}:p,alias,p.kind==='topic');
+   let contextual=early?{...p,learning:{...p.learning,materialDifficulty:1 as const,gameDifficulty:1 as const},count:Math.min(3,p.count)}:p;
+   if(alias[0]==='Русский язык'||alias[0]==='Математика'){
+    const presentation=defaultPresentation(contextual.learning,alias[0]);
+    const exercise=contextual.learning.exercise;
+    contextual={...contextual,presentation,learning:{...contextual.learning,...(exercise&&presentation==='words'?{exercise:{...exercise,presentation:'word' as const}}:{})},...(contextual.sorting&&presentation==='words'?{sorting:contextual.sorting.map(bin=>({...bin,learning:{...bin.learning,...(bin.learning.exercise?{exercise:{...bin.learning.exercise,presentation:'word' as const}}:{})}}))}:{})};
+   }
+   insert(contextual,alias,p.kind==='topic');
   }
   if(p.kind==='topic'&&p.learning.mode==='lexical'&&worldTopic(p.id.slice('category:'.length))){
    if(p.game==='sorting'&&p.sorting?.length){
