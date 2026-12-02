@@ -42,7 +42,8 @@ export function additionalPresetPaths(p:TaskPreset):string[][]{
  if(['synonyms','antonyms'].includes(task.id))paths.push(['Русский язык','Лексика',p.title]);
  if(task.id==='offspring')paths.push(['Развитие речи',grammarSection,'Словообразование','Названия детёнышей']);
  if(task.id==='part-whole')paths.push(['Познавательное развитие','Мышление','Часть — целое']);
- if(task.id==='number-quantity')paths.push(['Раннее развитие','Количество',p.title]);
+ if(task.id==='one-many')paths.push(['Раннее развитие','Количество','Один — много'],['Математика','Количество и счёт','Один — много']);
+ if(task.id==='number-quantity')paths.push(['Раннее развитие','Количество',p.title],['Математика','Количество и счёт',p.title]);
  if(['figure-name','object-shape'].includes(task.id))paths.push(['Раннее развитие','Формы',p.title],['Познавательное развитие','Восприятие','Форма',p.title]);
  return paths;
 }
