@@ -26,7 +26,3 @@
 .maze-stage[data-command-position=side]{flex-direction:row}
 .maze-stage[data-command-position=side] .v-maze-map{width:min(calc(100% - clamp(80px,16vw,180px) - 8px),calc((100cqh - 8px)*var(--maze-columns)/var(--maze-rows)))}
 .maze-stage[data-command-position=side] .v-maze-commands{width:clamp(80px,16vw,180px);height:calc(100% - 8px);max-height:none;min-height:0;flex:none;align-content:flex-start;justify-content:center;overflow:auto}
-.v-maze-grid-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.v-maze-grid-options button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;min-width:0}
-.v-maze-mini{display:grid;width:64px;max-width:100%;gap:2px}
-.v-maze-mini i{aspect-ratio:1;border:1px solid currentColor;border-radius:1px}

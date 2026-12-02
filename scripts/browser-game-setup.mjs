@@ -5,6 +5,7 @@ export async function setThemeChoice(api,index){const before=await api.evaluate(
 export async function setDifficulty(api,label,level){const before=await api.evaluate("document.querySelector('[role=tab][aria-selected=true]')?.textContent");if(await api.evaluate("[...document.querySelectorAll('[role=tab]')].some(e=>e.textContent==='Предпросмотр')"))await openAlbumTab(api,'Предпросмотр');await api.evaluate('document.querySelector('+JSON.stringify('input[aria-label="'+label+'"]')+').focus()');for(const key of ['Home',...Array(level-1).fill('ArrowRight')]){await api.cmd('Input.dispatchKeyEvent',{type:'keyDown',key});await api.cmd('Input.dispatchKeyEvent',{type:'keyUp',key});}if(before)await openAlbumTab(api,before);}
 export function createGameSetup({cmd,evaluate,until,origin,themeIndex,screenshot}){
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function pickTask(title){await evaluate("document.querySelector('input[aria-label=\"Поиск задачи\"]').focus()");await cmd('Input.insertText',{text:title});await until("[...document.querySelectorAll('.v-task-suggestions button')].some(e=>e.querySelector('strong')?.textContent==="+JSON.stringify(title)+")");await evaluate("[...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent==="+JSON.stringify(title)+").click()");await sleep(100)}
 async function choose(selector,value){await evaluate("(()=>{const e=document.querySelector("+JSON.stringify(selector)+");if(!e)throw Error('Missing select');e.value="+JSON.stringify(value)+";e.dispatchEvent(new Event('change',{bubbles:true}))})()");await sleep(100)}
 async function setup(game,{timed=false,rounds=1,lives=5,maxMaterial=false,exerciseTask,captionMatching=false,mazeMode='rule',mazeLevel=3}={}){
  await cmd('Page.navigate',{url:origin+'?game='+game});await until("!!document.querySelector('.v-task-tile')");
@@ -25,14 +26,15 @@ async function setup(game,{timed=false,rounds=1,lives=5,maxMaterial=false,exerci
  for(let i=0;i<2;i++){
  await evaluate("(()=>{const e=document.querySelectorAll('.sort-group-settings>:is(.v-settings-section,.settings-block)')["+i+"].querySelector('select[aria-label=\"Учебная задача\"]');e.value='lexical';e.dispatchEvent(new Event('change',{bubbles:true}))})()");
  await sleep(150);
- await evaluate("document.querySelectorAll('.sort-group-settings>:is(.v-settings-section,.settings-block)')["+i+"].querySelector(':is(.v-picker-trigger,.category-picker-trigger)').click()");
- await until("[...document.querySelectorAll('.category-picker[open] :is(.v-selection-tree,.category-grid)>li summary')].some(e=>e.textContent.includes("+JSON.stringify(i?'Дом и быт':'Животный мир')+"))");
- await evaluate("(()=>{const d=document.querySelector('.category-picker[open]');d.querySelectorAll('input:checked').forEach(e=>e.click());const nodes=[...d.querySelectorAll(':is(.v-selection-tree,.category-grid)>li')];const n=nodes.find(e=>e.querySelector('summary')?.textContent.includes('"+(i?'Дом и быт':'Животный мир')+"'));if(!n)throw Error('Category missing');n.querySelector('details').open=true;n.querySelector('input').click()})()");
- await sleep(100);await evaluate("document.querySelector('.category-picker[open] :is(.v-button--primary,.primary)').click()");await sleep(200);
+ await evaluate("document.querySelectorAll('.sort-group-settings>:is(.v-settings-section,.settings-block)')["+i+"] .querySelector('.v-inline-topic-picker>button').click()");
+ await until("[...document.querySelectorAll('.v-inline-topic-picker:has(.v-selection-tree) :is(.v-selection-tree,.category-grid)>li summary')].some(e=>e.textContent.includes("+JSON.stringify(i?'Дом и быт':'Животные')+"))");
+ await evaluate("(()=>{const d=document.querySelector('.v-inline-topic-picker:has(.v-selection-tree)');d.querySelectorAll('input:checked').forEach(e=>e.click());const nodes=[...d.querySelectorAll(':is(.v-selection-tree,.category-grid)>li')];const n=nodes.find(e=>e.querySelector('summary')?.textContent.includes('"+(i?'Дом и быт':'Животные')+"'));if(!n)throw Error('Category missing');n.querySelector('details').open=true;n.querySelector('input').click()})()");
+ await sleep(100);await evaluate("document.querySelector('.v-inline-topic-picker:has(.v-selection-tree) :is(.v-button--primary,.primary)').click()");await sleep(200);
  }
  }
- if(game==='matching'&&!exerciseTask&&!captionMatching)await choose('select[aria-label="Учебная задача"]','math');
- if(exerciseTask){
+ if(game==='matching'&&!exerciseTask&&!captionMatching)await pickTask('Арифметические действия');
+ if(exerciseTask&&game!=='sorting'){const titles={'one-many':'Один — много','sound-analysis':'Звуковой анализ',composition:'Состав числа',comparison:'Больше — меньше — равно','speech-count':'Посчитай'};await pickTask(titles[exerciseTask]);}
+ if(exerciseTask&&game==='sorting'){
  const scopes=game==='sorting'?['.sort-group-settings>section:nth-child(1) ','.sort-group-settings>section:nth-child(2) ']:[''];
  for(const scope of scopes){await choose(scope+'select[aria-label="Учебная задача"]','exercise');await until("[...document.querySelectorAll("+JSON.stringify(scope+'select[aria-label="Упражнение"] option')+")].some(e=>e.value==="+JSON.stringify(exerciseTask)+")");await choose(scope+'select[aria-label="Упражнение"]',exerciseTask);}
  if(game==='sorting')for(let i=0;i<2;i++){const selector=scopes[i]+'select[aria-label="Группа ответов"]';const options=await evaluate("[...document.querySelector("+JSON.stringify(selector)+").options].map(o=>o.value)");await choose(selector,options[i?options.length-1:0]);}
@@ -43,7 +45,7 @@ async function setup(game,{timed=false,rounds=1,lives=5,maxMaterial=false,exerci
  await evaluate("[...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent==='Грибы').click()");
  await evaluate("[...document.querySelectorAll('[role=tab]')].find(e=>e.textContent==='Задание')?.click()");await choose('select[aria-label="Режим карточек"]','word-image');}
  await evaluate("[...document.querySelectorAll('[role=tab]')].find(e=>e.textContent==='Задание')?.click()");
- if(game==='maze'){await choose('select[aria-label="Режим лабиринта"]',mazeMode);await evaluate("document.querySelector('button[aria-label=\"Поле "+['4 × 3','4 × 4','7 × 4','5 × 5','9 × 5'][mazeLevel-1]+"\"]').click()");}
+ if(game==='maze'){await choose('select[aria-label="Режим лабиринта"]',mazeMode);await choose('select[aria-label="Размер поля"]',['4x3','4x4','7x4','5x5','9x5'][mazeLevel-1]);}
  if(maxMaterial&&game==='sorting')await evaluate("(()=>{for(const e of document.querySelectorAll('select')){if([...e.options].some(o=>o.value==='all')){e.value='all';e.dispatchEvent(new Event('change',{bubbles:true}));}if([...e.options].some(o=>o.value==='finish')){e.value='finish';e.dispatchEvent(new Event('change',{bubbles:true}));}}})()");
  if(maxMaterial)await evaluate("(async()=>{for(const q of document.querySelectorAll('.v-quantity')){if(!/^(Количество пар|Количество групп|Элементов)$/.test(q.querySelector('label')?.textContent||''))continue;for(let n=0;n<40;n++){const plus=q.querySelector('button[aria-label^=Увеличить]');if(!plus||plus.disabled)break;plus.click();await new Promise(r=>setTimeout(r,10));}}})()");
  await evaluate("[...document.querySelectorAll('[role=tab]')].find(e=>e.textContent==='Правила')?.click()");

@@ -7,32 +7,26 @@ import {enterGameViewport,useGameViewport} from '../design-system/useGameViewpor
 import {playGameSound,setGameSound,useGameSoundOutcome} from '../design-system/game-audio.ts';
 import {MOTION} from '../design-system/motion.ts';
 import {defaultFilters} from '../model.ts';
-import {initialLearning,learningPool} from '../learning.ts';
-import {defaultPresentation,pickUniqueMaterial,pickDistractors,partitionDifferentiation,validDistractor} from '../task-material-policy.ts';
-import {arithmeticDeck,validConveyorNegative,type ConveyorCard} from '../conveyor.ts';
+import {initialLearning} from '../learning.ts';
+import {defaultPresentation,pickUniqueMaterial,pickDistractors,partitionDifferentiation} from '../task-material-policy.ts';
+import {arithmeticDeck,type ConveyorCard} from '../conveyor.ts';
+import {mazeWordPools} from '../maze-material.ts';
 import {createMaze,initialMaze,fixedMazeDimensions,moveMaze,type MazeBoard,type MazeProgress,type MazeMode,type MazeGrid,type MazeArrowPresentation,type MazeDirectionDisplay} from '../maze.ts';
 type Round={board:MazeBoard<ConveyorCard>;target?:string};
 export function useMazeController(){
  const {words,error}=useLibrary(),[theme,setTheme]=useTheme(),[learning,setLearning]=useState(initialLearning),[filters,setFilters]=useState(defaultFilters);
  const [grid,setGrid]=useState<MazeGrid>('7x4'),[result,setResult]=useState(false),[launchError,setLaunchError]=useState('');
  const [mode,setMode]=useState<MazeMode>('rule'),[arrowPresentation,setArrowPresentation]=useState<MazeArrowPresentation>('sequential'),[directionDisplay,setDirectionDisplay]=useState<MazeDirectionDisplay>('arrows'),[trackRoute,setTrackRoute]=useState(true),[materialOverride,setMaterialOverride]=useState<string|null>(null),[sound,setSound]=useState(true),[shuffleKey,setShuffleKey]=useState(0);
- const material=materialOverride??defaultPresentation(learning),setMaterial=(v:string)=>setMaterialOverride(v);
+ const material=materialOverride??(['automation','differentiation'].includes(learning.mode)&&defaultPresentation(learning)==='pictures'?'mixed':defaultPresentation(learning)),setMaterial=(v:string)=>setMaterialOverride(v);
  const [board,setBoard]=useState<MazeBoard<ConveyorCard>|null>(null),[target,setTarget]=useState<string>(),[progress,setProgress]=useState<MazeProgress>(initialMaze),[paused,setPaused]=useState(false),[feedback,setFeedback]=useState<{target:number;correct:boolean}|null>(null);
  const lastRoute=useRef<number[]>([]),current=useRef(progress),locked=useRef(false);current.current=progress;
  const roundPlan=useRoundPlan<Round>('maze'),limits=useGameLimits(!!board&&!progress.finished,paused||!!feedback);
- const dimensions=useMemo(()=>fixedMazeDimensions(grid),[grid]),level=dimensions.columns*dimensions.rows<=15?1:dimensions.columns*dimensions.rows<=25?2:dimensions.columns*dimensions.rows<=35?3:4;
+ const dimensions=useMemo(()=>fixedMazeDimensions(grid),[grid]),level=dimensions.columns*dimensions.rows<=12?1:dimensions.columns*dimensions.rows<=23?2:dimensions.columns*dimensions.rows<=32?3:dimensions.columns*dimensions.rows<=41?4:5;
  const touch=typeof window!=='undefined'&&(window.matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0);
  const effectiveMode=learning.mode==='structure'?'arrows':mode;
  const pools=useMemo<{yes:ConveyorCard[];no:ConveyorCard[];error?:string}>(()=>{try{
   if(learning.mode==='math'){const m=learning.math;const cards=arithmeticDeck(200,m?.target||10,true,Math.random,{add:m?.add!==false,subtract:!!m?.subtract,multiply:!!m?.multiply,divide:!!m?.divide,includeZero:m?.includeZero!==false});return {yes:cards.filter(c=>c.expected),no:cards.filter(c=>!c.expected)}}
-  const suitable=learningPool(words,filters,learning).filter(w=>material!=='pictures'||learning.mode==='exercise'||w.variants?.length);
-  const card=(w:typeof words[number],expected:boolean):ConveyorCard=>({id:w.id,text:w.label,word:w,expected});
-  if(learning.mode==='exercise')return {yes:suitable.filter(w=>effectiveMode==='arrows'?w.exercise?.expected!==false:w.exercise?.expected===true).map(w=>card(w,true)),no:suitable.filter(w=>w.exercise?.expected===false).map(w=>card(w,false))};
-  if(effectiveMode==='arrows'||learning.mode==='differentiation')return {yes:suitable.map(w=>card(w,true)),no:[]};
-  const ids=new Set(suitable.map(w=>w.id)),labels=new Set(suitable.map(w=>w.label.toLocaleLowerCase('ru')));
-  const universe=learningPool(words,filters,initialLearning).filter(w=>(material!=='pictures'||w.variants?.length)&&(!['automation','search'].includes(learning.mode)||learning.searchTarget==='letter'||!!w.phonemes));
-  const negative=universe.filter(w=>!ids.has(w.id)&&!labels.has(w.label.toLocaleLowerCase('ru'))&&validConveyorNegative(w,learning)&&validDistractor(w,learning)&&(learning.mode!=='lexical'||w.categories?.length));
-  return {yes:suitable.map(w=>card(w,true)),no:negative.map(w=>card(w,false))};
+  return mazeWordPools(words,filters,learning,material,effectiveMode);
  }catch(e){return {yes:[],no:[],error:e instanceof Error?e.message:'Не удалось подобрать материал.'}}
  },[words,filters,learning,material,effectiveMode]);
  const targets=useMemo(()=>effectiveMode==='rule'&&learning.mode==='differentiation'&&learning.sounds.length>1?learning.sounds.filter(s=>{const p=partitionDifferentiation(pools.yes.flatMap(c=>c.word?[c.word]:[]),learning,s);return p.yes.length&&p.no.length}):[],[pools,learning,effectiveMode]);
