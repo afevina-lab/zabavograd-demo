@@ -1,8 +1,56 @@
 import type {Word} from './material-types.ts';
-import {canSelectAutomatically} from './material-policy.ts';
-export function pickWords(words:Word[],count:number,rng=Math.random):Word[]{
- const pool=words.filter(canSelectAutomatically).slice(),result:Word[]=[];
- if(!Number.isInteger(count)||count<0||count>pool.length)throw new Error('Недостаточно слов для выбранного количества пар.');
- if(new Set(pool.map(w=>w.id)).size!==pool.length)throw new Error('Повторяющиеся слова.');
- while(result.length<count){let n=rng()*pool.reduce((sum,w)=>sum+w.weight,0);let i=pool.length-1;for(let j=0;j<pool.length;j++){n-=pool[j].weight;if(n<0){i=j;break;}}result.push(pool.splice(i,1)[0]);}return result;
+import {groups,containsExcludedSound,matchesSound,typicalConfusions,type Learning} from './learning.ts';
+import {distinctCaptions} from './material-policy.ts';
+export function defaultPresentation(l:Learning):'pictures'|'words'{
+ if(l.mode==='reading'||l.mode==='math'||l.searchTarget==='letter'||l.contentKinds?.some(k=>k!=='words'))return 'words';
+ if(l.mode==='exercise'&&['composition','neighbors','comparison','parity','translation'].includes(l.exercise?.task||''))return 'words';
+ return 'pictures';
+}
+export const supportsDistractorChoice=(l:Learning)=>['lexical','automation','search'].includes(l.mode);
+export function validDistractor(w:Word,l:Learning){
+ if((l.excludedSounds||[]).filter(s=>!l.sounds.includes(s)).some(s=>containsExcludedSound(w,s)))return false;
+ if(l.mode==='lexical')return !(w.categories||[]).some(p=>(l.categoryPaths||[]).some(t=>p===t||p.startsWith(t+'/')||t.startsWith(p+'/')));
+ if(['automation','search','differentiation'].includes(l.mode))return !l.sounds.some(s=>l.searchTarget==='letter'?!!w.letters?.[s]?.length:containsExcludedSound(w,s));
+ return true;
+}
+const common=(a:string[],b:string[])=>{let i=0;while(i<a.length&&i<b.length&&a[i]===b[i])i++;return i};
+export function distractorRank(w:Word,l:Learning):0|1|2|3{
+ if(l.mode==='lexical'){
+  const paths=l.categoryPaths?.length?l.categoryPaths:l.topics||[],targets=paths.filter(t=>!paths.some(p=>p!==t&&t.startsWith(p+'/')));
+  let best:0|1|2|3=3;
+  for(const t of targets)for(const p of w.categories||[]){const a=t.split('/'),b=p.split('/'),n=common(a,b);
+   const rank=n>=2&&n===a.length-1&&n<b.length?0:n>=2?1:n===1?2:3;
+   best=Math.min(best,rank) as 0|1|2|3;
+  }return best;
+ }
+ if(['automation','search','differentiation'].includes(l.mode)&&l.searchTarget!=='letter'){
+  const same=new Set(Object.values(groups).filter(g=>g.some(s=>l.sounds.includes(s))).flat().filter(s=>!l.sounds.includes(s)));
+  if([...same].some(s=>containsExcludedSound(w,s)))return 0;
+  if(l.sounds.flatMap(typicalConfusions).some(s=>containsExcludedSound(w,s)))return 1;
+  return 2;
+ }
+ return 2;
+}
+export function partitionDifferentiation(words:Word[],l:Learning,target:string){
+ const rest=l.sounds.filter(s=>s!==target),contains=(w:Word,s:string)=>containsExcludedSound(w,s);
+ return {yes:words.filter(w=>matchesSound(w,target,l)&&!rest.some(s=>contains(w,s))),no:words.filter(w=>!contains(w,target)&&rest.some(s=>matchesSound(w,s,l)))};
+}
+/** Exact request: exhaust distinct elements before repeating, even with uneven weights. */
+export function pickUniqueMaterial<T>(items:T[],count:number,key:(v:T)=>string,rng=Math.random,weight:(v:T)=>number=()=>1):T[]{
+ const unique=[...new Map(items.map(v=>[key(v),v])).values()],out:T[]=[];
+ if(count>0&&!unique.length)throw Error('Недостаточно подходящих карточек.');
+ while(out.length<count){const remaining=[...unique];while(remaining.length&&out.length<count){let r=rng()*remaining.reduce((s,v)=>s+Math.max(.001,weight(v)),0),i=0;while(i<remaining.length-1&&r>=Math.max(.001,weight(remaining[i])))r-=Math.max(.001,weight(remaining[i++]));out.push(remaining.splice(i,1)[0])}}
+ return out;
+}
+export function pickDistractors(words:Word[],count:number,l:Learning,rng=Math.random):Word[]{
+ const mode=l.distractorMode||'similar',pool=distinctCaptions(words).filter(w=>validDistractor(w,l)&&(mode!=='varied'||distractorRank(w,l)!==0));
+ const weights=mode==='varied'?[0,50,30,20]:[50,20,20,10],out:Word[]=[];
+ if(count&&!pool.length)throw Error('Нет допустимых неверных ответов.');
+ while(out.length<count){
+  const bins=weights.map((_,rank)=>pool.filter(w=>distractorRank(w,l)===rank));
+  while(out.length<count&&bins.some(b=>b.length)){
+   const active=weights.map((w,i)=>bins[i].length?w:0);let r=rng()*active.reduce((a,b)=>a+b,0),i=0;while(i<3&&(active[i]===0||r>=active[i]))r-=active[i++];
+   const word=pickUniqueMaterial(bins[i],1,w=>w.id,rng,w=>w.weight)[0];out.push(word);bins[i]=bins[i].filter(w=>w.id!==word.id);
+  }
+ }return out;
 }

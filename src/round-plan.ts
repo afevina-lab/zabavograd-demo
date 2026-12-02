@@ -1,4 +1,4 @@
-export type RoundMaterial='memory'|'sorting'|'matching'|'conveyor'|'transformations';
+export type RoundMaterial='memory'|'sorting'|'matching'|'conveyor'|'transformations'|'maze';
 export function splitRounds<T>(items:T[],rounds:number,key?:(item:T)=>string){
  const count=Math.max(1,Math.min(items.length||1,Math.floor(rounds)||1));
  const chunks:T[][]=Array.from({length:count},()=>[]);
@@ -7,6 +7,7 @@ export function splitRounds<T>(items:T[],rounds:number,key?:(item:T)=>string){
  return chunks.filter(c=>c.length);
 }
 export function suggestedRounds(total:number,material:RoundMaterial,width:number,height:number,options:{text?:boolean;groupSize?:number;maxRounds?:number}={}){
+ if(material==='maze')return 1;
  const columns=Math.max(1,Math.floor((width-24)/(options.text?140:112)));
  const rows=Math.max(1,Math.floor((height-180)/128));
  const capacity=material==='memory'?Math.max(3,Math.floor(columns*rows/2)):material==='matching'?Math.max(1,Math.floor(columns*rows/(options.groupSize||2))):material==='sorting'?Math.max(3,columns*Math.max(1,Math.floor(rows/2))):options.text?12:8;

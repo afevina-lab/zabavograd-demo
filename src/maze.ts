@@ -1,9 +1,13 @@
+import {pickUniqueMaterial} from './material-selection.ts';
 export type MazeMode='rule'|'arrows';
 export type MazeLayout='auto'|'horizontal'|'vertical';
 export type MazeArrowPresentation='sequential'|'counted'|'diagonal';
 export type MazeDirectionDisplay='arrows'|'letters';
 export const MAZE_CELL_RANGES:readonly [number,number][]=[[12,12],[15,23],[24,32],[33,41],[42,50]];
 export type Direction='↑'|'↓'|'←'|'→'|'↖'|'↗'|'↙'|'↘';
+export const MAZE_GRIDS=['7x4','5x3','9x5','3x3','4x3','4x4','6x4','5x5','8x5'] as const;
+export type MazeGrid=typeof MAZE_GRIDS[number];
+export function fixedMazeDimensions(grid:MazeGrid):MazeDimensions{const [columns,rows]=grid.split('x').map(Number);return {columns,rows,count:columns*rows}}
 export type MazeDimensions={columns:number;rows:number;count?:number};
 export function mazeCellCount(dim:MazeDimensions){return dim.columns*dim.rows}
 export type MazeCommand={direction:Direction;steps:number;target:number;cells:number[]};
@@ -37,8 +41,9 @@ function searchMazeRoute(dim:MazeDimensions,mode:MazeMode,level=1,rng=Math.rando
  const lower=Math.max(shortest,Math.ceil(count*lo)),upper=Math.max(lower,Math.floor(count*hi));
  const sizes=Array.from({length:count},(_,i)=>i+1).filter(n=>n>=shortest&&n<=count-(rule?1:0)&&(diagonal||(n-shortest)%2===0));
  // Rule routes can vary near the target range because chord-free paths have fewer viable lengths.
- const low=rule?Math.max(shortest,lower-2):lower;
- const targets=[...shuffled(sizes.filter(n=>n>=low&&n<=upper),rng),...sizes.filter(n=>n<low).reverse(),...sizes.filter(n=>n>upper)];
+ const low=rule?shortest:lower;
+ const preferredUpper=rule?Math.min(count-1,shortest+Math.max(2,Math.floor(count*.18))):upper;
+ const targets=[...shuffled(sizes.filter(n=>n>=low&&n<=preferredUpper),rng),...sizes.filter(n=>n<low).reverse(),...sizes.filter(n=>n>preferredUpper)];
  const offset=(at:number,dx:number,dy:number)=>{const x=at%columns+dx,y=Math.floor(at/columns)+dy;return x<0||x>=columns||y<0||y>=rows?-1:y*columns+x};
  const neighbors=Array.from({length:count},(_,at)=>directions.map(([,dx,dy])=>offset(at,dx,dy)).filter(n=>n>=0));
  const seen=new Uint8Array(count),path=[0],commands:MazeCommand[]=[];seen[0]=1;
@@ -89,8 +94,8 @@ function searchMazeRoute(dim:MazeDimensions,mode:MazeMode,level=1,rng=Math.rando
  */
 export function generateMazeRoute(dim:MazeDimensions,mode:MazeMode,level=1,rng=Math.random,presentation:MazeArrowPresentation='sequential',previousPath:readonly number[]=[] ):MazeRoute{
  let best=searchMazeRoute(dim,mode,level,rng,presentation,previousPath);
- if(mode==='rule'||presentation==='sequential')return best;
- const score=(r:MazeRoute)=>r.commands.filter(c=>c.steps===2||c.steps===3).length/r.commands.length+rng()*.08;
+ if(presentation==='sequential'&&mode!=='rule')return best;
+ const score=(r:MazeRoute)=>mode==='rule'?r.commands.slice(1).filter((c,i)=>c.direction!==r.commands[i].direction).length/Math.max(1,r.commands.length-1)+rng()*.3:r.commands.filter(c=>c.steps===2||c.steps===3).length/r.commands.length+rng()*.08;
  let quality=score(best);
  for(let i=1;i<4;i++){
   const candidate=searchMazeRoute(dim,mode,level,rng,presentation,previousPath),value=score(candidate);
@@ -99,26 +104,34 @@ export function generateMazeRoute(dim:MazeDimensions,mode:MazeMode,level=1,rng=M
  return best;
 }
 const itemKey=<T,>(item:T)=>{const v=item as {text?:string;id?:string};return (v?.text??v?.id??String(item)).trim().toLocaleLowerCase('ru')};
-export function createMaze<T>(dim:MazeDimensions,positive:T[],negative:T[],mode:MazeMode,level=1,rng=Math.random,presentation:MazeArrowPresentation=level>=4?'diagonal':level>=3?'counted':'sequential',previousPath:readonly number[]=[] ):MazeBoard<T>{
+export function createMaze<T>(dim:MazeDimensions,positive:T[],negative:T[],mode:MazeMode,level=1,rng=Math.random,presentation:MazeArrowPresentation=level>=4?'diagonal':level>=3?'counted':'sequential',previousPath:readonly number[]=[],select?:(pool:T[],count:number,correct:boolean)=>T[] ):MazeBoard<T>{
  const distinct=(items:T[])=>[...new Map(items.map(item=>[itemKey(item),item])).values()];
  const yes=distinct(positive),yesKeys=new Set(yes.map(itemKey)),no=distinct(negative).filter(item=>!yesKeys.has(itemKey(item)));
  if(!yes.length)throw Error('Нет подходящего материала. Измените учебную задачу.');
  if(mode==='rule'&&!no.length)throw Error('Нужны подходящие и неподходящие карточки. Уточните правило или выберите режим со стрелками.');
- const {path,commands}=generateMazeRoute(dim,mode,level,rng,presentation,previousPath),onPath=new Set(path),count=mazeCellCount(dim),used=new Set<string>(),pools=[shuffled(yes,rng),shuffled(no,rng)],assigned:T[]=[];
+ const {path,commands}=generateMazeRoute(dim,mode,level,rng,presentation,previousPath),onPath=new Set(path),count=mazeCellCount(dim),assigned:T[]=[];
+ const choose=(pool:T[],n:number,correct:boolean)=>select?select(pool,n,correct):pickUniqueMaterial(pool,n,itemKey,rng);
+ const correctCount=mode==='arrows'?count-1:path.length-1,incorrectCount=count-1-correctCount;
+ const pools=[choose(yes,correctCount,true),choose(no,incorrectCount,false)];
  const cells=Array.from({length:count},(_,i)=>{
   const allowed=mode==='arrows'||onPath.has(i),pool=allowed?pools[0]:pools[1];
-  if(i===0){assigned[i]=pool[0];return {item:pool[0],allowed}}
-  const row=Math.floor(i/dim.columns),col=i%dim.columns;
-  const sideKeys=[col>0?i-1:0,row>0?i-dim.columns:0].filter(n=>n>0).map(n=>itemKey(assigned[n]));
-  const diagonalKeys=[row>0&&col>0?i-dim.columns-1:0,row>0&&col<dim.columns-1?i-dim.columns+1:0].filter(n=>n>0).map(n=>itemKey(assigned[n]));
-  let options=pool.filter(item=>!sideKeys.includes(itemKey(item)));
-  if(pool.length===2)options=[pool[(row+col)%2]];
-  if(!options.length)options=pool;
-  const unused=options.filter(item=>!used.has(itemKey(item)));if(unused.length)options=unused;
-  const separated=options.filter(item=>!diagonalKeys.includes(itemKey(item)));if(separated.length)options=separated;
-  const item=options[Math.floor(rng()*options.length)];used.add(itemKey(item));assigned[i]=item;
+  if(i===0){assigned[i]=yes[0];return {item:yes[0],allowed}}
+  const neighbors=assigned.flatMap((v,n)=>n>0&&adjacent(i,n,dim,true)?[itemKey(v)]:[]);
+  let options=pool.map((item,index)=>({item,index})).filter(({item})=>!neighbors.includes(itemKey(item)));
+  if(!options.length)options=pool.map((item,index)=>({item,index})).filter(({item})=>!assigned.some((v,n)=>n>0&&adjacent(i,n,dim)&&itemKey(v)===itemKey(item)));
+  if(!options.length)options=pool.map((item,index)=>({item,index}));
+  const {item,index}=options[Math.floor(rng()*options.length)];pool.splice(index,1);assigned[i]=item;
   return {item,allowed};
  });
+ // Repair avoidable side-adjacent repeats with swaps inside the same answer pool.
+ for(let pass=0;pass<6;pass++)for(let i=1;i<count;i++){
+  const conflicts=(at:number,item:T,skip=-1)=>cells.reduce((n,c,j)=>n+Number(j>0&&j!==skip&&adjacent(at,j,dim)&&itemKey(c.item)===itemKey(item)),0);
+  if(!conflicts(i,cells[i].item))continue;
+  for(let j=1;j<count;j++){if(i===j||cells[i].allowed!==cells[j].allowed||itemKey(cells[i].item)===itemKey(cells[j].item))continue;
+   if(conflicts(i,cells[j].item,j)+conflicts(j,cells[i].item,i)<conflicts(i,cells[i].item,j)+conflicts(j,cells[j].item,i)){[cells[i].item,cells[j].item]=[cells[j].item,cells[i].item];break}
+  }
+ }
+
  return {...dim,count,path,cells,commands};
 }
 

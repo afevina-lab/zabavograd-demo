@@ -13,10 +13,10 @@ async function setup(game,{timed=false,rounds=1,lives=5,maxMaterial=false,exerci
  assert(await evaluate("[...document.querySelectorAll('.v-task-tile')].every(e=>e.querySelector('img,svg image'))"),'Every task category needs a library picture');
  if(screenshot)await screenshot('menu-'+game+'-'+await evaluate('innerWidth'));
  if(await evaluate("[...document.querySelectorAll('[role=tab]')].some(e=>e.textContent==='Предпросмотр')"))await openAlbumTab({evaluate},'Предпросмотр');
- assert.equal(await evaluate("document.querySelectorAll('.v-difficulty.is-required').length"),2);
+ assert.equal(await evaluate("document.querySelectorAll('.v-difficulty.is-required').length"),game==='maze'?1:2);
  await setDifficulty({cmd,evaluate},'Сложность материала',3);
- assert.equal(await evaluate("document.querySelectorAll('.v-difficulty.is-required').length"),1,'Only selected difficulty loses red frame');
- await setDifficulty({cmd,evaluate},'Сложность игры',3);await openAlbumTab({evaluate},'Материал');await evaluate("document.querySelector('input[aria-label=\"Поиск задачи\"]').focus()");await cmd('Input.insertText',{text:'грибы'});await until("[...document.querySelectorAll('.v-task-suggestions button')].some(e=>e.querySelector('strong')?.textContent==='Грибы')");await evaluate("[...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent==='Грибы').click()");
+ assert.equal(await evaluate("document.querySelectorAll('.v-difficulty.is-required').length"),game==='maze'?0:1,'Only selected difficulty loses red frame');
+ if(game!=='maze')await setDifficulty({cmd,evaluate},'Сложность игры',3);await openAlbumTab({evaluate},'Материал');await evaluate("document.querySelector('input[aria-label=\"Поиск задачи\"]').focus()");await cmd('Input.insertText',{text:'грибы'});await until("[...document.querySelectorAll('.v-task-suggestions button')].some(e=>e.querySelector('strong')?.textContent==='Грибы')");await evaluate("[...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent==='Грибы').click()");
  assert.equal(await evaluate("document.querySelectorAll('.v-difficulty.is-required').length"),0);
  if(!exerciseTask&&!captionMatching&&['memory','conveyor','transformations'].includes(game)){
  await evaluate("document.querySelector('input[aria-label=\"Поиск задачи\"]').focus()");await cmd('Input.insertText',{text:'грибы'});await until("[...document.querySelectorAll('.v-task-suggestions button')].some(e=>e.querySelector('strong')?.textContent==='Грибы')");await evaluate("[...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent==='Грибы').click()");
@@ -43,7 +43,7 @@ async function setup(game,{timed=false,rounds=1,lives=5,maxMaterial=false,exerci
  await evaluate("[...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent==='Грибы').click()");
  await evaluate("[...document.querySelectorAll('[role=tab]')].find(e=>e.textContent==='Задание')?.click()");await choose('select[aria-label="Режим карточек"]','word-image');}
  await evaluate("[...document.querySelectorAll('[role=tab]')].find(e=>e.textContent==='Задание')?.click()");
- if(game==='maze'){await choose('select[aria-label="Режим лабиринта"]',mazeMode);await setDifficulty({cmd,evaluate},'Сложность игры',mazeLevel);}
+ if(game==='maze'){await choose('select[aria-label="Режим лабиринта"]',mazeMode);await evaluate("document.querySelector('button[aria-label=\"Поле "+['4 × 3','4 × 4','7 × 4','5 × 5','9 × 5'][mazeLevel-1]+"\"]').click()");}
  if(maxMaterial&&game==='sorting')await evaluate("(()=>{for(const e of document.querySelectorAll('select')){if([...e.options].some(o=>o.value==='all')){e.value='all';e.dispatchEvent(new Event('change',{bubbles:true}));}if([...e.options].some(o=>o.value==='finish')){e.value='finish';e.dispatchEvent(new Event('change',{bubbles:true}));}}})()");
  if(maxMaterial)await evaluate("(async()=>{for(const q of document.querySelectorAll('.v-quantity')){if(!/^(Количество пар|Количество групп|Элементов)$/.test(q.querySelector('label')?.textContent||''))continue;for(let n=0;n<40;n++){const plus=q.querySelector('button[aria-label^=Увеличить]');if(!plus||plus.disabled)break;plus.click();await new Promise(r=>setTimeout(r,10));}}})()");
  await evaluate("[...document.querySelectorAll('[role=tab]')].find(e=>e.textContent==='Правила')?.click()");

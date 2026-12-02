@@ -2,6 +2,7 @@ import {mathMaterial} from './math-material.ts';
 import type {Word} from './material-types.ts';
 import {alphabet} from './reading.ts';
 import {balancedPick,containsExcludedSound,typicalConfusions,type Learning} from './learning.ts';
+import {pickDistractors,partitionDifferentiation,pickUniqueMaterial} from './material-selection.ts';
 import {distinctCaptions} from './material-policy.ts';
 export type ConveyorLevel='easy'|'medium'|'hard';
 export type ConveyorCard={id:string;text:string;word?:Word;expected:boolean;original?:string};
@@ -81,22 +82,15 @@ export function isCloseConveyorDistractor(word:Word,learning:Learning):boolean{
  * Positive and negative items cannot repeat an ID or displayed caption.
  */
 export function materialConveyorDeck(positives:Word[],negatives:Word[],count:number,learning:Learning,rng=Math.random):ConveyorCard[]{
- const yes=distinctCaptions(positives),no=distinctCaptions(negatives);
- let invalid=Math.min(conveyorIncorrectCount(count),no.length);
- if(yes.length<count-invalid)invalid=Math.max(0,count-yes.length);
- if(invalid>conveyorIncorrectCount(count)||no.length<invalid)throw Error('Недостаточно подходящих карточек для Конвейера.');
- const valid=balancedPick(yes,count-invalid,learning,rng);
+ const target=learning.mode==='differentiation'&&learning.sounds.length>1?learning.sounds[Math.floor(rng()*learning.sounds.length)]:undefined;
+ const differentiated=target?partitionDifferentiation(positives,learning,target):null;
+ const yes=distinctCaptions(differentiated?.yes||positives),no=distinctCaptions(differentiated?.no||negatives);
+ const invalid=Math.min(conveyorIncorrectCount(count),no.length?conveyorIncorrectCount(count):0);
+ const valid=pickUniqueMaterial(yes,count-invalid,w=>w.label.toLocaleLowerCase('ru'),rng,w=>w.weight);
  const validLabels=new Set(valid.map(w=>w.label.toLocaleLowerCase('ru')));
  const wrongPool=no.filter(w=>!validLabels.has(w.label.toLocaleLowerCase('ru')));
- if(wrongPool.length<invalid)throw Error('Недостаточно разных неподходящих карточек для Конвейера.');
- const near=wrongPool.filter(w=>isCloseConveyorDistractor(w,learning));
- const mixedLearning:Learning={...learning,mode:'any',sounds:[]};
- const closeCount=Math.min(Math.ceil(invalid*.7),near.length);
- const chosenClose=balancedPick(near,closeCount,mixedLearning,rng);
- const closeIds=new Set(chosenClose.map(w=>w.id));
- const other=balancedPick(wrongPool.filter(w=>!closeIds.has(w.id)),invalid-closeCount,mixedLearning,rng);
- const incorrect=[...chosenClose,...other];
- const flags=conveyorConditions(count,true,rng);
+ const incorrect=target?pickUniqueMaterial(wrongPool,invalid,w=>w.label.toLocaleLowerCase('ru'),rng,w=>w.weight):pickDistractors(wrongPool,invalid,learning,rng);
+ const flags=conveyorConditions(count,invalid>0,rng);
  let good=0,bad=0;
  return flags.map((expected,i)=>{const word=expected?valid[good++]:incorrect[bad++];return {id:'word-'+i,text:word.label,word,original:word.label,expected};});
 }

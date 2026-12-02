@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {adjacent,createMaze,initialMaze,mazeDimensions,mazePosition,mazeDirection,mazeDirectionLabel,generateMazeRoute,moveMaze,MAZE_CELL_RANGES,MAZE_SEGMENT_WEIGHTS,type MazeMode,type MazeArrowPresentation} from '../src/maze.ts';
+import {adjacent,createMaze,initialMaze,mazeDimensions,mazePosition,mazeDirection,mazeDirectionLabel,generateMazeRoute,moveMaze,MAZE_CELL_RANGES,MAZE_SEGMENT_WEIGHTS,MAZE_GRIDS,fixedMazeDimensions,type MazeMode,type MazeArrowPresentation} from '../src/maze.ts';
 function seeded(n:number){return ()=>{n=(n+0x6D2B79F5)|0;let t=Math.imul(n^n>>>15,1|n);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
 test('grid count, minimum short side and orientation fit all levels',()=>{
  for(let level=1;level<=5;level++)for(const [width,height] of [[1920,1080],[390,844],[844,390],[1440,900]]){
@@ -67,3 +67,6 @@ test('wrong cells do not move the traveller; visited cells cannot be used; trans
  for(let i=0;i<dim.columns*dim.rows;i++)assert.deepEqual(mazePosition(i,dim.columns,true),{row:i%dim.columns,column:Math.floor(i/dim.columns)});
  assert.equal(mazeDirection('→',true),'↓');assert.equal(mazeDirection('↗',true),'↙');assert.equal(mazeDirectionLabel('←','letters'),'Л');assert.equal(mazeDirectionLabel('↗','letters'),'ПВ');
 });
+
+test('fixed grids include the recommended wide default',()=>{assert.equal(MAZE_GRIDS[0],'7x4');assert.deepEqual(fixedMazeDimensions('9x5'),{columns:9,rows:5,count:45});assert.equal(MAZE_GRIDS.length,9)});
+test('every supported fixed grid generates valid routes',()=>{for(const grid of MAZE_GRIDS)for(const mode of ['rule','arrows'] as const)for(const p of ['sequential','counted','diagonal'] as const){const d=fixedMazeDimensions(grid);const b=createMaze(d,['a','b','c'],['x','y','z'],mode,3,seeded(12),p);assert.equal(b.path.at(-1),d.count!-1);assert.equal(b.cells.length,d.count);assert.equal(new Set(b.path).size,b.path.length)}});

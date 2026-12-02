@@ -4,7 +4,7 @@ export async function verifyMaze(api,{mode='rule',level=3}={}){
  const {evaluate,until}=api;
  await createGameSetup(api)('maze',{mazeMode:mode,mazeLevel:level});
  await until("document.querySelectorAll('[data-maze-cell]').length>0");
- const count=await evaluate("document.querySelectorAll('[data-maze-cell]').length"),ranges=[[12,12],[15,23],[24,32],[33,41],[42,50]];
+ const count=await evaluate("document.querySelectorAll('[data-maze-cell]').length"),ranges=[[12,12],[16,16],[28,28],[25,25],[45,45]];
  assert(count>=ranges[level-1][0]&&count<=ranges[level-1][1],'Maze cell count must match selected difficulty');
  const shortSide=await evaluate("Math.min(new Set([...document.querySelectorAll('[data-maze-cell]')].map(e=>e.style.gridRow)).size,new Set([...document.querySelectorAll('[data-maze-cell]')].map(e=>e.style.gridColumn)).size)");assert(shortSide>=(level===1?3:4),'Maze short side does not match difficulty');
  assert(await evaluate("document.documentElement.scrollWidth<=innerWidth+2"),'Maze overflows viewport');

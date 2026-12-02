@@ -10,13 +10,13 @@ export const MaterialEditorContext=createContext<'main'|'additional'|'exclusions
 const Context=createContext<(AlbumPort&{material:Difficulty|null;play:Difficulty|null;chooseMaterial:(n:Difficulty)=>void;choosePlay:(n:Difficulty)=>void;taskSelected:()=>void;markManualGame:(field:'quantity'|'speed')=>void})|null>(null);
 export const useSettingsAlbum=()=>useContext(Context);
 export function SettingsAlbumProvider({port,children}:{port:AlbumPort;children:ReactNode}){
- const [levels,setLevels]=useState(()=>selected.get(port.game)||initial());
+ const [levels,setLevels]=useState(()=>({material:port.learning.materialDifficulty??selected.get(port.game)?.material??null,play:port.learning.gameDifficulty??selected.get(port.game)?.play??null}));
  const manualGame=useRef({quantity:false,speed:false});
  const timer=useRef<{last:number|null;manual:boolean}>({last:null,manual:false});
  const [taskRevision,setTaskRevision]=useState(0),previousTask=useRef(0);
  useEffect(()=>{if(previousTask.current===taskRevision)return;previousTask.current=taskRevision;if(levels.material)port.setMaterialLevel(levels.material);if(levels.play)port.setGameProfile(gameRecommendations(port.game,levels.play),manualGame.current);},[taskRevision]);
  useEffect(()=>{selected.set(port.game,levels)},[port.game,levels]);
- const estimate=levels.material&&levels.play?recommendedSeconds(port.game,port.quantity,levels.material,levels.play,port.preview):null;
+ const estimate=levels.material&&(levels.play||port.game==='maze')?recommendedSeconds(port.game,port.quantity,levels.material,levels.play||3,port.preview):null;
  useEffect(()=>{
   if(estimate===null)return;
   if(timer.current.last!==null&&port.seconds!==timer.current.last){timer.current.manual=true;return;}
