@@ -21,7 +21,7 @@ function validateFamiliarity(value){
   keys(component,['status','value','source','license','score','entry_ids']);
   assert(['unavailable','own_source_value','ambiguous_lemma_not_matched'].includes(component.status),'Invalid '+name+' component status');
   if(component.status==='own_source_value'){
-   assert(Number.isFinite(component.value)&&component.value>=0&&(name==='aoa'?component.value<=15:component.value<=8),'Invalid '+name+' component value');
+   assert(Number.isFinite(component.value)&&component.value>=0&&(name==='aoa'?component.value<=20:component.value<=8),'Invalid '+name+' component value');
    assert(Number.isFinite(component.score)&&component.score>=0&&component.score<=100,'Invalid '+name+' normalized score');
    assert(typeof component.source==='string'&&typeof component.license==='string','Missing '+name+' attribution');
   }
@@ -67,7 +67,7 @@ function validate(r){
   assert(typeof o.id==='string'&&o.id.length>0&&o.id.length<=256,'Invalid ID');
   assert(typeof o.expect.exists==='boolean'&&o.expect.exists===Object.hasOwn(o.expect,'value'),'Exact prior value required');
   if(o.path==='/selection/base_weight')assert(validWeight(o.value),'Invalid weight');
-  else if(o.path===familiarityPath){assert(o.expect.exists===false,'A familiarity proposal cannot overwrite a prior review');validateFamiliarity(o.value);}
+  else if(o.path===familiarityPath){validateFamiliarity(o.value);}
   else if(textFields.has(o.path))assert(typeof o.value==='string'&&o.value.trim()===o.value&&o.value.length>0&&o.value.length<=160,'Invalid morphology text');
   else if(o.path===phoneticReview.PROPOSAL_PATH){assert(o.expect.exists===false,'Existing review cannot be overwritten');phoneticReview.validateProposal(o.value);}
   else assert.fail('Path not enabled for remote modular edits: '+o.path);
@@ -78,6 +78,12 @@ function prepare(current,r,{assetDir}={}){
  validate(r);
  assert.equal(r.source_sha256,current.source_sha256,'Stale source; query again');
  const byId=new Map(current.db.entries.map(e=>[e.id,e]));
+ for(const o of r.operations.filter(x=>x.path===familiarityPath)){
+  const e=byId.get(o.id);assert(e,'Unknown word ID '+o.id);
+  const selection=e.selection&&typeof e.selection==='object'?e.selection:{};
+  if(o.expect.exists)assert(selection.familiarity&&selection.familiarity.status==='suggested_external_norms','Only a prior suggested familiarity value can be refreshed');
+  else assert(!Object.hasOwn(selection,'familiarity'),'Existing familiarity values cannot be overwritten without an exact suggested-value refresh');
+ }
  const reviews=r.operations.filter(o=>o.path===phoneticReview.PROPOSAL_PATH).map(o=>{const e=byId.get(o.id);assert(e,'Unknown word ID '+o.id);return phoneticReview.inspect(e,o.value);});
  let planned=r.operations.length?planPatch(current,{version:1,source_sha256:r.source_sha256,operations:r.operations}):{db:current.db,changes:[]};
  if(r.semantic_operations?.length){const next=semanticReview.plan(planned.db,r.semantic_operations);planned={db:next.db,changes:[...planned.changes,...next.changes]};}

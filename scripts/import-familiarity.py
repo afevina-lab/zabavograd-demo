@@ -31,7 +31,20 @@ ROOT = Path(__file__).resolve().parents[1]
 NORARE_VERSION = "v1.0.0"
 NORARE_BASE = f"https://raw.githubusercontent.com/concepticon/norare-cldf/{NORARE_VERSION}/cldf"
 AOA_PARAMETER = "Miklashevsky-2018-506-AOA_MEAN"
-AOA_SOURCE = "Miklashevsky, Alex. 2018. Sensorimotor Norms for 506 Russian Nouns. NoRaRe CLDF v1.0.0, CC BY 4.0. https://github.com/concepticon/norare-cldf/tree/v1.0.0"
+NORARE_AOA_SOURCE = "Miklashevsky, Alex. 2018. Sensorimotor Norms for 506 Russian Nouns. NoRaRe CLDF v1.0.0, CC BY 4.0. https://github.com/concepticon/norare-cldf/tree/v1.0.0"
+EXPANDED_AOA_SOURCE = "Grigoriev et al. 2026. Subjective age of acquisition norms for 30,849 Russian words. OSF project 56da9, file AoA_RussianNorms.xlsx; permission to use and publish confirmed by project owner 2026-12-03. https://doi.org/10.3758/s13428-026-03138-2 ; https://osf.io/56da9/"
+EXPANDED_AOA_FILE_SHA256 = "6dd2fdcbcade38a823e0ba2f7a8ac92829010edb68c6f9c2c17b7134884a1a02"
+EXPANDED_AOA_DOWNLOAD = "https://osf.io/download/e5c3w/"
+AOA_SOURCE_INFO = {
+    "expanded": {
+        "source": EXPANDED_AOA_SOURCE,
+        "license": "Use and public distribution rights confirmed by project owner; see AGENTS.md dated 2026-12-03. OSF node has no selected license.",
+    },
+    "norare": {
+        "source": NORARE_AOA_SOURCE,
+        "license": "CC BY 4.0",
+    },
+}
 ZIPF_SOURCE = "wordfreq 3.1.1 (Russian, best wordlist; snapshot through 2021), data CC BY-SA 4.0. https://github.com/rspeer/wordfreq"
 LICENSE_URLS = {
     "aoa": "https://creativecommons.org/licenses/by/4.0/",
@@ -99,6 +112,77 @@ def read_norare() -> tuple[dict[str, float], dict[str, str]]:
     return aoa, {"archive_sha256": digest, "source_rows": len(matching), "parsed_unique_words": len(aoa), "ambiguous_word_rows_excluded": len(duplicates)}
 
 
+def read_expanded_aoa() -> tuple[dict[str, float], dict[str, Any]]:
+    payload = download(EXPANDED_AOA_DOWNLOAD)
+    digest = hashlib.sha256(payload).hexdigest()
+    if digest != EXPANDED_AOA_FILE_SHA256:
+        raise RuntimeError(f"Expanded AoA workbook SHA-256 mismatch: expected {EXPANDED_AOA_FILE_SHA256}, got {digest}")
+    try:
+        from openpyxl import load_workbook
+    except ImportError as error:
+        raise RuntimeError("Pinned openpyxl dependency is required to read the expanded AoA workbook") from error
+    workbook = load_workbook(io.BytesIO(payload), read_only=True, data_only=True)
+    try:
+        if "norms2" not in workbook.sheetnames:
+            raise RuntimeError(f"Expected OSF workbook sheet norms2; found {workbook.sheetnames}")
+        sheet = workbook["norms2"]
+        header = next(sheet.iter_rows(min_row=1, max_row=1, values_only=True))
+        columns = {str(name).strip(): index for index, name in enumerate(header) if name is not None}
+        required = {"Word_RUS", "AoA_M"}
+        if not required.issubset(columns):
+            raise RuntimeError(f"Expanded AoA workbook is missing columns: {sorted(required - columns.keys())}")
+        aoa: dict[str, float] = {}
+        duplicates: set[str] = set()
+        source_rows = 0
+        for row in sheet.iter_rows(min_row=2, values_only=True):
+            source_rows += 1
+            form = row[columns["Word_RUS"]]
+            raw_value = row[columns["AoA_M"]]
+            if not isinstance(form, str):
+                continue
+            word = norm(form)
+            if not allowed_word(word) or isinstance(raw_value, bool):
+                continue
+            try:
+                value = float(raw_value)
+            except (TypeError, ValueError):
+                continue
+            if not math.isfinite(value) or not 0 <= value <= 20:
+                continue
+            if word in aoa:
+                if not math.isclose(aoa[word], value, rel_tol=0.0, abs_tol=1e-9):
+                    duplicates.add(word)
+            else:
+                aoa[word] = value
+        for word in duplicates:
+            del aoa[word]
+        if source_rows != 30849 or len(aoa) < 30000:
+            raise RuntimeError(f"Unexpected expanded AoA workbook row/word count: rows={source_rows}, parsed={len(aoa)}")
+        return aoa, {
+            "file": "AoA_RussianNorms.xlsx",
+            "file_sha256": digest,
+            "source_rows": source_rows,
+            "parsed_unique_words": len(aoa),
+            "ambiguous_word_rows_excluded": len(duplicates),
+            "sheet": sheet.title,
+            "word_column": "Word_RUS",
+            "aoa_column": "AoA_M",
+        }
+    finally:
+        workbook.close()
+
+
+def merge_aoa_sources(
+    expanded: dict[str, float], norare: dict[str, float]
+) -> tuple[dict[str, float], dict[str, str]]:
+    """Prefer the broad, validated 2026 norms and use NoRaRe as a fallback."""
+    combined = dict(norare)
+    source_ids = {word: "norare" for word in norare}
+    combined.update(expanded)
+    source_ids.update({word: "expanded" for word in expanded})
+    return combined, source_ids
+
+
 def load_library() -> dict[str, Any]:
     raw = subprocess.check_output(["node", "scripts/library-source.cjs", "export"], cwd=ROOT)
     return json.loads(raw)
@@ -143,9 +227,10 @@ def source_form_metrics(form: str, aoa: dict[str, float], ambiguous_lemmas: set[
     return av, (zv if zv > 0 else None)
 
 
-def build_form(form: str, entry_id: str, aoa: dict[str, float], ambiguous_lemmas: set[str], base_aoa: float | None, base_zipf: float | None) -> dict[str, Any]:
+def build_form(form: str, entry_id: str, aoa: dict[str, float], aoa_sources: dict[str, str], ambiguous_lemmas: set[str], base_aoa: float | None, base_zipf: float | None) -> dict[str, Any]:
     form_aoa, form_zipf = source_form_metrics(form, aoa, ambiguous_lemmas)
-    aoa_metric = component(form_aoa, AOA_SOURCE, LICENSE_URLS["aoa"], **({"score": round(aoa_part(form_aoa) or 0.0, 2)} if form_aoa is not None else {}))
+    source_info = AOA_SOURCE_INFO[aoa_sources.get(norm(form), "norare")]
+    aoa_metric = component(form_aoa, source_info["source"], source_info["license"], **({"score": round(aoa_part(form_aoa) or 0.0, 2)} if form_aoa is not None else {}))
     zipf_metric = component(form_zipf, ZIPF_SOURCE, LICENSE_URLS["zipf"], **({"score": round(zipf_part(form_zipf) or 0.0, 2)} if form_zipf is not None else {}))
     if form_aoa is None:
         aoa_metric = {"status": "inherited_from_lemma", "entry_id": entry_id, "value": base_aoa}
@@ -154,7 +239,7 @@ def build_form(form: str, entry_id: str, aoa: dict[str, float], ambiguous_lemmas
     return {"aoa": aoa_metric, "zipf": zipf_metric, "familiarity_score": familiarity(form_aoa, form_zipf)}
 
 
-def library_metrics(db: dict[str, Any], aoa: dict[str, float]) -> tuple[list[dict[str, Any]], dict[str, Any], set[str]]:
+def library_metrics(db: dict[str, Any], aoa: dict[str, float], aoa_sources: dict[str, str]) -> tuple[list[dict[str, Any]], dict[str, Any], set[str]]:
     entries = [e for e in db["entries"] if e.get("language") == "ru" and e.get("kind") == "word" and allowed_word(e.get("lemma", ""))]
     by_lemma: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for entry in entries:
@@ -185,7 +270,7 @@ def library_metrics(db: dict[str, Any], aoa: dict[str, float]) -> tuple[list[dic
         for field in ("plural_nominative", "diminutive"):
             form = data.get(field) if isinstance(data, dict) else None
             if isinstance(form, str) and form.strip() and allowed_word(form.strip()):
-                forms[field] = build_form(form.strip(), entry["id"], aoa, ambiguous, av, zv)
+                forms[field] = build_form(form.strip(), entry["id"], aoa, aoa_sources, ambiguous, av, zv)
                 counts[f"form_{field}"] += 1
                 if forms[field]["aoa"]["status"] == "own_source_value":
                     counts[f"form_{field}_own_aoa"] += 1
@@ -198,7 +283,7 @@ def library_metrics(db: dict[str, Any], aoa: dict[str, float]) -> tuple[list[dic
             "status": "suggested_external_norms",
             "familiarity_score": score,
             "components": {
-                "aoa": component(av, AOA_SOURCE, LICENSE_URLS["aoa"], **({"score": round(aoa_part(av) or 0.0, 2)} if av is not None else {})),
+                "aoa": component(av, AOA_SOURCE_INFO[aoa_sources.get(key, "norare")]["source"], AOA_SOURCE_INFO[aoa_sources.get(key, "norare")]["license"], **({"score": round(aoa_part(av) or 0.0, 2)} if av is not None else {})),
                 "zipf": component(zv, ZIPF_SOURCE, LICENSE_URLS["zipf"], **({"score": round(zipf_part(zv) or 0.0, 2)} if zv is not None else {})),
             },
             "age_bands": bands,
@@ -209,6 +294,8 @@ def library_metrics(db: dict[str, Any], aoa: dict[str, float]) -> tuple[list[dic
         old = entry.get("selection", {}).get("familiarity")
         if old is None and (av is not None or zv is not None or forms):
             operations.append({"id": entry["id"], "path": "/selection/familiarity", "expect": {"exists": False}, "value": value})
+        elif isinstance(old, dict) and old.get("status") == "suggested_external_norms" and old != value:
+            operations.append({"id": entry["id"], "path": "/selection/familiarity", "expect": {"exists": True, "value": old}, "value": value})
         current_weight = entry.get("selection", {}).get("base_weight")
         if score is not None and current_weight != score:
             operations.append({"id": entry["id"], "path": "/selection/base_weight", "expect": {"exists": True, "value": current_weight}, "value": score})
@@ -365,15 +452,18 @@ def main() -> None:
         raise SystemExit(f"Output directory already exists: {out}")
     out.mkdir(parents=True)
     db = load_library()
-    aoa, aoa_meta = read_norare()
-    operations, coverage, present = library_metrics(db, aoa)
+    expanded_aoa, expanded_meta = read_expanded_aoa()
+    norare, norare_meta = read_norare()
+    aoa, aoa_sources = merge_aoa_sources(expanded_aoa, norare)
+    aoa_meta = {"expanded": expanded_meta, "norare": norare_meta, "merged_unique_words": len(aoa)}
+    operations, coverage, present = library_metrics(db, aoa, aoa_sources)
     missing = build_missing_words(db, aoa, present)
     package_summary = run_candidate_pipeline(operations, out)
     report = {
         "report_version": 1,
         "created_from_source": "validated modular candidate is applied to feat/ru-word-familiarity-import; this job does not publish the website",
         "library_source_sha256": json.loads(subprocess.check_output(["node", "scripts/library-store.cjs", "inspect", str(ROOT / "outputs" / "library-modules")], cwd=ROOT))["source_sha256"],
-        "aoa_source": {"dataset": AOA_SOURCE, "dataset_url": "https://github.com/concepticon/norare-cldf/tree/v1.0.0/cldf", "license": "CC BY 4.0", "license_url": LICENSE_URLS["aoa"], **aoa_meta},
+        "aoa_sources": {"preferred": {"dataset": EXPANDED_AOA_SOURCE, "download_url": EXPANDED_AOA_DOWNLOAD, "rights": AOA_SOURCE_INFO["expanded"]["license"], **expanded_meta}, "fallback": {"dataset": NORARE_AOA_SOURCE, "dataset_url": "https://github.com/concepticon/norare-cldf/tree/v1.0.0/cldf", "license": "CC BY 4.0", "license_url": LICENSE_URLS["aoa"], **norare_meta}, "merged_unique_words": len(aoa)},
         "zipf_source": {"dataset": ZIPF_SOURCE, "package_version": "3.1.1", "license": "CC BY-SA 4.0", "license_url": LICENSE_URLS["zipf"]},
         "formula": {"A": "clamp((12 - AoA) / 10) * 100", "F": "clamp((Zipf - 2) / 4) * 100", "familiarity": "A * 0.60 + F * 0.40", "clamp": "max(0, min(1, x))", "minimum_components_required": "both AoA and Zipf; missing values are not reweighted"},
         "age_levels": ["AoA <= 3", "AoA <= 5, cumulative", "AoA <= 7, cumulative", "AoA <= 12, cumulative", "unrestricted"],
@@ -384,7 +474,7 @@ def main() -> None:
         "candidate_package": package_summary,
     }
     (out / "coverage-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    lines = ["# Отчёт покрытия знакомости", "", f"Исходная библиотека: `{report['library_source_sha256']}`", "", "## Данные", f"- AoA: {aoa_meta['parsed_unique_words']} однозначных русских слов, NoRaRe v1.0.0, CC BY 4.0.", "- Zipf: wordfreq 3.1.1, CC BY-SA 4.0; снимок частотности охватывает корпусные источники примерно до 2021 года.", "- Итоговая оценка рассчитывается только при наличии обеих компонент; пропуски не перенормируются.", "", "## Покрытие", f"- Русских словарных записей: {coverage['russian_word_entries']}.", f"- Собственный AoA: {coverage['coverage_counts'].get('aoa', 0)}.", f"- Собственный Zipf: {coverage['coverage_counts'].get('zipf', 0)}.", f"- Итоговая оценка AoA + Zipf: {coverage['coverage_counts'].get('composite', 0)}.", f"- Всего записей библиотеки: {len(db['entries'])}; без пары: {len(db['entries']) - coverage['coverage_counts'].get('composite', 0)}.", f"- Слова-кандидаты, отсутствующие в библиотеке: {len(missing)}.", "", "Оценки импортируются только как предложения. Для записей с обеими компонентами `base_weight` заменён знакомостью; без пары знакомость и возрастные отметки пусты, а прежний приоритет оставлен резервным. `task_overrides` сохранены."]
+    lines = ["# Отчёт покрытия знакомости", "", f"Исходная библиотека: `{report['library_source_sha256']}`", "", "## Данные", f"- AoA: {expanded_meta['parsed_unique_words']} однозначных слов из OSF 56da9 (AoA_RussianNorms.xlsx; права использования и публикации подтверждены владельцем проекта) + {norare_meta['parsed_unique_words']} из NoRaRe v1.0.0 как резерв.", "- Zipf: wordfreq 3.1.1, CC BY-SA 4.0; снимок частотности охватывает корпусные источники примерно до 2021 года.", "- Итоговая оценка рассчитывается только при наличии обеих компонент; пропуски не перенормируются.", "", "## Покрытие", f"- Русских словарных записей: {coverage['russian_word_entries']}.", f"- Собственный AoA: {coverage['coverage_counts'].get('aoa', 0)}.", f"- Собственный Zipf: {coverage['coverage_counts'].get('zipf', 0)}.", f"- Итоговая оценка AoA + Zipf: {coverage['coverage_counts'].get('composite', 0)}.", f"- Всего записей библиотеки: {len(db['entries'])}; без пары: {len(db['entries']) - coverage['coverage_counts'].get('composite', 0)}.", f"- Слова-кандидаты, отсутствующие в библиотеке: {len(missing)}.", "", "Оценки импортируются только как предложения. Для записей с обеими компонентами `base_weight` заменён знакомостью; без пары знакомость и возрастные отметки пусты, а прежний приоритет оставлен резервным. `task_overrides` сохранены."]
     (out / "coverage-report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     write_csv(out / "missing-words.csv", missing)
     (out / "missing-words.json").write_text(json.dumps(missing, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

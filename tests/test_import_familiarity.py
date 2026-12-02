@@ -17,8 +17,16 @@ class FamiliarityImportTests(unittest.TestCase):
         self.assertEqual(MODULE.zipf_part(4.0), 50.0)
         self.assertEqual(MODULE.familiarity(8.0, 4.0), 44.0)
         self.assertEqual(MODULE.aoa_part(0.0), 100.0)
+        self.assertEqual(MODULE.aoa_part(18.0), 0.0)
         self.assertEqual(MODULE.zipf_part(9.0), 100.0)
         self.assertIsNone(MODULE.familiarity(8.0, None))
+
+    def test_expanded_aoa_takes_priority_and_norare_fills_gaps(self):
+        combined, sources = MODULE.merge_aoa_sources(
+            {"дом": 4.5, "река": 6.0}, {"дом": 5.0, "кот": 3.0}
+        )
+        self.assertEqual(combined, {"дом": 4.5, "река": 6.0, "кот": 3.0})
+        self.assertEqual(sources, {"дом": "expanded", "река": "expanded", "кот": "norare"})
 
     def test_batches_obey_operation_and_request_size_limits(self):
         source_sha = "a" * 64
