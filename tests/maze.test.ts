@@ -70,3 +70,15 @@ test('wrong cells do not move the traveller; visited cells cannot be used; trans
 
 test('fixed grids include the recommended wide default',()=>{assert.equal(MAZE_GRIDS[0],'7x4');assert.deepEqual(fixedMazeDimensions('9x5'),{columns:9,rows:5,count:45});assert.equal(MAZE_GRIDS.length,9)});
 test('every supported fixed grid generates valid routes',()=>{for(const grid of MAZE_GRIDS)for(const mode of ['rule','arrows'] as const)for(const p of ['sequential','counted','diagonal'] as const){const d=fixedMazeDimensions(grid);const b=createMaze(d,['a','b','c'],['x','y','z'],mode,3,seeded(12),p);assert.equal(b.path.at(-1),d.count!-1);assert.equal(b.cells.length,d.count);assert.equal(new Set(b.path).size,b.path.length)}});
+
+test('all accepted moves form exactly the published route, with no branches, revisits or dead ends',()=>{
+ for(const grid of MAZE_GRIDS)for(const [mode,p] of [['rule','sequential'],['arrows','sequential'],['arrows','counted'],['arrows','diagonal']] as const)for(let seed=1;seed<=5;seed++){
+  const d=fixedMazeDimensions(grid),b=createMaze(d,['a','b'],['x','y'],mode,3,seeded(seed),p);let state=initialMaze();
+  for(const command of b.commands){
+   assert.deepEqual(b.cells.flatMap((_,i)=>moveMaze(b,state,i,mode).correct?[i]:[]),[command.target]);
+   assert(command.cells.every(i=>!state.visited.includes(i)));
+   const next=moveMaze(b,state,command.target,mode);assert(next.correct);state=next.state;
+  }
+  assert(state.finished);assert.deepEqual(state.visited,b.path);assert.equal(state.current,d.count!-1);
+ }
+});

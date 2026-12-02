@@ -123,6 +123,33 @@ export function createMaze<T>(dim:MazeDimensions,positive:T[],negative:T[],mode:
   const {item,index}=options[Math.floor(rng()*options.length)];pool.splice(index,1);assigned[i]=item;
   return {item,allowed};
  });
+ // A two-label pool is a bipartite coloring problem, not a random swap problem.
+ // Preserve the requested multiset exactly. Each connected component may be flipped independently.
+ for(const allowed of [true,false]){
+  const slots=cells.flatMap((c,i)=>i>0&&c.allowed===allowed?[i]:[]);
+  const labels=[...new Map(slots.map(i=>[itemKey(cells[i].item),cells[i].item])).values()];
+  if(labels.length!==2)continue;
+  const first=itemKey(labels[0]),required=slots.filter(i=>itemKey(cells[i].item)===first).length;
+  const pending=new Set(slots),parts:number[][][]=[];
+  while(pending.size){
+   const start=pending.values().next().value!,queue=[start],sides:number[][]=[[],[]];pending.delete(start);
+   for(let j=0;j<queue.length;j++){
+    const at=queue[j],parity=(Math.floor(at/dim.columns)+at%dim.columns)%2;sides[parity].push(at);
+    for(const n of pending)if(adjacent(at,n,dim)){pending.delete(n);queue.push(n)}
+   }
+   parts.push(sides);
+  }
+  let choices=new Map<number,number[]>([[0,[]]]);
+  for(const part of parts){
+   const next=new Map<number,number[]>();
+   for(const [total,flips] of choices)for(const side of shuffled([0,1],rng)){
+    const n=total+part[side].length;if(n<=required&&!next.has(n))next.set(n,[...flips,side]);
+   }
+   choices=next;
+  }
+  const exact=choices.get(required);
+  if(exact)parts.forEach((part,i)=>part.forEach((side,j)=>side.forEach(at=>{cells[at].item=labels[Number(j!==exact[i])]})));
+ }
  // Repair avoidable side-adjacent repeats with swaps inside the same answer pool.
  for(let pass=0;pass<6;pass++)for(let i=1;i<count;i++){
   const conflicts=(at:number,item:T,skip=-1)=>cells.reduce((n,c,j)=>n+Number(j>0&&j!==skip&&adjacent(at,j,dim)&&itemKey(c.item)===itemKey(item)),0);
@@ -141,7 +168,11 @@ export function moveMaze<T>(board:MazeBoard<T>,state:MazeProgress,target:number,
  if(state.finished)return {state,correct:false};
  const goal=board.path.at(-1)??0,command=board.commands[state.command];
  const commandCells=mode==='arrows'?(command?.cells||[]):[target],uniqueStep=new Set(commandCells).size===commandCells.length&&commandCells.every(cell=>!state.visited.includes(cell));
- const correct=state.started&&uniqueStep&&!state.visited.includes(target)&&(mode==='arrows'?target===command?.target:adjacent(state.current,target,board)&&board.cells[target]?.allowed===true);
+ const strictRoute=!!command&&command.cells.length===command.steps&&command.cells.at(-1)===command.target&&command.cells.every((cell,i)=>{
+  const from=i?command.cells[i-1]:state.current;
+  return adjacent(from,cell,board,/[↖↗↙↘]/.test(command.direction))&&direction(from,cell,board.columns)===command.direction&&board.cells[cell]?.allowed===true;
+ });
+ const correct=state.started&&strictRoute&&uniqueStep&&!state.visited.includes(target)&&target===command?.target&&(mode==='arrows'||adjacent(state.current,target,board)&&board.cells[target]?.allowed===true);
  if(!correct)return {state:{...state,errors:state.errors+1},correct:false};
  const visited=[...state.visited,...(mode==='arrows'?command.cells:[target])],finished=target===goal;
  return {state:{...state,current:target,visited,command:state.command+1,finished},correct:true};
