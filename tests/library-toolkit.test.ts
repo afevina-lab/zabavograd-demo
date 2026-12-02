@@ -45,3 +45,13 @@ test('reject identity, archive, unsafe and overlapping paths',()=>{
  assert.throws(()=>patches(db,packet(op('a','/translations/fr/new',{exists:false},{word_id:'b'}))),/Identity/);
  assert.deepEqual(pointer('/a~1b/c~0d'),['a/b','c~d']);
 });
+
+test('refreshes only an exact prior suggested familiarity object',()=>{
+ const previous={schema_version:1,status:'suggested_external_norms',familiarity_score:40,components:{},age_bands:{},forms:{}};
+ const next={...previous,familiarity_score:45};
+ const source={entries:[{id:'a',lemma:'дом',selection:{familiarity:previous}}],categories:[],relations:[]};
+ const refreshed=patches(source,packet(op('a','/selection/familiarity',{exists:true,value:previous},next)));
+ assert.equal(refreshed.db.entries[0].selection.familiarity.familiarity_score,45);
+ const verified={entries:[{id:'a',lemma:'дом',selection:{familiarity:{...previous,status:'verified'}}}],categories:[],relations:[]};
+ assert.throws(()=>patches(verified,packet(op('a','/selection/familiarity',{exists:true,value:verified.entries[0].selection.familiarity},next))),/object fields individually/);
+});

@@ -60,7 +60,8 @@ function inventory(db,fields=[]){
  return {entries:entries.length,categories:db.categories?.length,relations:db.relations?.length,field_value_bytes:bytes,coverage};
 }
 // The first version edits existing entries only. IDs, membership, media and
-// relationship graphs need domain-specific operations, not generic replacement.
+// relationship graphs need domain-specific operations. The only whole-object
+// refresh allowed here is an exact update of an unverified external familiarity proposal.
 const protectedRoots=new Set(['id','lemma','kind','categories','illustrations','legacy_source','relations','senses']);
 const protectedKeys=new Set(['id','word_id','sense_id','image_id','relation_id','src']);
 function noIdentity(v){
@@ -80,7 +81,8 @@ function patches(db,packet){
   const e=byId.get(op.id);if(!e)throw Error('Unknown word ID '+op.id);
   const old=get(e,parts);
   if(old.exists!==op.expect.exists||(old.exists&&!match(old.value,op.expect.value)))throw Error('Conflict '+op.id+' '+op.path+' (re-query current data)');
-  if(old.exists&&old.value!==null&&typeof old.value==='object'&&!Array.isArray(old.value)&&!match(old.value,op.value))throw Error('Update object fields individually: '+op.path);
+  const familiarityRefresh=canonical==='/selection/familiarity'&&old.exists&&old.value?.status==='suggested_external_norms'&&op.value?.status==='suggested_external_norms';
+  if(old.exists&&old.value!==null&&typeof old.value==='object'&&!Array.isArray(old.value)&&!match(old.value,op.value)&&!familiarityRefresh)throw Error('Update object fields individually: '+op.path);
   noIdentity(op.value);if(old.exists)noIdentity(old.value);
   let parent=e;
   for(const p of parts.slice(0,-1)){
