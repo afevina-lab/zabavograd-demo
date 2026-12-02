@@ -45,15 +45,25 @@ await runBrowserProbe({theme,outputDirectory:'ui-smoke/critical/'+theme},async a
     const after=await evaluate("[...document.querySelectorAll('.v-matching-bank [data-match-card]')].map(e=>({id:e.dataset.matchCard,x:e.getBoundingClientRect().x,y:e.getBoundingClientRect().y}))");
     for(const a of after){const b=before.find(b=>b.id===a.id);assert(Math.abs(a.x-b.x)<2&&Math.abs(a.y-b.y)<2,'Remaining bank moved '+JSON.stringify({before:b,after:a}));}
    }else if(game==='sorting'){
-    const id=await evaluate("document.querySelector('.v-sorting-bank [data-motion-id]').dataset.motionId");
-    for(let target=0;target<2;target++){
-     const selector='.v-sorting-bank [data-motion-id='+JSON.stringify(id)+']';
+    // The full probe uses parity. Select the correct group from the actual
+    // displayed mathematical value rather than guessing and racing feedback.
+    const card=await evaluate("(()=>{const e=document.querySelector('.v-sorting-bank [data-motion-id]');return {id:e.dataset.motionId,label:e.getAttribute('aria-label'),text:e.textContent.trim()}})()");
+    const targets=await evaluate("[...document.querySelectorAll('.v-sort-target')].map(e=>e.textContent.trim())");
+    const selector='.v-sorting-bank [data-motion-id='+JSON.stringify(card.id)+']';
+    const value=Number(card.text||card.label);
+    const parity=Number.isFinite(value)?targets.findIndex(t=>value%2===0?/^ч[ёе]т/i.test(t):/^неч[ёе]т/i.test(t)):-1;
+    const order=parity>=0?[parity]:targets.map((_,i)=>i);
+    const placed='[data-sort-group] [data-motion-id='+JSON.stringify(card.id)+']';
+    for(const target of order){
+     await until('!!document.querySelector('+JSON.stringify(selector)+')&&!document.querySelector('+JSON.stringify(selector)+').disabled&&!document.querySelector('+JSON.stringify(selector)+').matches("[data-feedback=wrong]")');
      await evaluate('document.querySelector('+JSON.stringify(selector)+').click()');
-     await until("!!document.querySelector('.v-sorting-bank [aria-pressed=true]')");
-     await evaluate("document.querySelectorAll('.v-sort-target')["+target+"].click()");await sleep(100);
-     if(await evaluate("!!document.querySelector('[data-sort-group] [data-motion-id='+CSS.escape("+JSON.stringify(id)+")+']')"))break;
+     await until('document.querySelector('+JSON.stringify(selector)+')?.getAttribute("aria-pressed")==="true"');
+     await until("!document.querySelectorAll('.v-sort-target')["+target+"].disabled");
+     await evaluate("document.querySelectorAll('.v-sort-target')["+target+"].click()");
+     await until('!!document.querySelector('+JSON.stringify(placed)+')||document.querySelector('+JSON.stringify(selector)+')?.dataset.feedback==="wrong"');
+     if(await evaluate('!!document.querySelector('+JSON.stringify(placed)+')'))break;
     }
-    assert(await evaluate("!!document.querySelector('[data-sort-group] [data-motion-id='+CSS.escape("+JSON.stringify(id)+")+']')"),'Valid placement not accepted');
+    assert(await evaluate('!!document.querySelector('+JSON.stringify(placed)+')'),'Valid placement not accepted '+JSON.stringify({card,targets,order}));
    }else if(game==='conveyor'){
     await until("!!document.querySelector('.conveyor-card.is-current')&&!document.querySelector('.conveyor-answer .answer-yes').disabled");
     const text=await evaluate("document.querySelector('.conveyor-card.is-current').textContent.trim()");
