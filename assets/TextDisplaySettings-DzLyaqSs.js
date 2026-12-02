@@ -1,0 +1,1 @@
+import{H as e,rt as t}from"./index-CJTwn-Or.js";var n=t();function r({l:t,setL:r}){return(0,n.jsx)(e,{className:`v-choice v-text-display-setting check text-display-setting`,kind:`switch`,label:`Разделить на слоги`,checked:!!t.reading?.splitSyllables,onChange:e=>r({...t,reading:{...t.reading,splitSyllables:e}})})}export{r as t};
