@@ -10,3 +10,5 @@
 .v-letter-group[open]>summary .v-control-well>svg{transform:rotate(180deg)}
 .v-letter-group-content{padding:var(--v-space-2)}
 .v-letter-grid>.v-letter-choice,.v-syllable-grid>.v-syllable-option{aspect-ratio:1;width:100%}
+
+.v-inline-letter-editor,.v-inline-topic-picker{display:flex;flex-direction:column;gap:var(--v-space-3);min-width:0}.v-inline-letter-editor h3{margin:0}.v-inline-topic-picker>button{width:100%;white-space:normal}

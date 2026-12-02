@@ -8,6 +8,7 @@ export type CatalogNode={id:string;title:string;children:CatalogNode[];topic?:bo
 export function presetPath(p:TaskPreset):string[]{
  const l=p.learning;
  if(p.id==='setup:automation'||p.id==='setup:differentiation')return ['Развитие речи','Звукопроизношение',p.title];
+ if(p.id==='setup:letters')return ['Грамота и чтение','Изучение букв',p.title];
  if(p.id==='setup:reading')return ['Грамота и чтение','Чтение',p.title];
  if(p.id==='setup:structure')return ['Развитие речи','Слоговая структура',p.title];
  if(p.id==='setup:arithmetic')return ['Математика',p.title];

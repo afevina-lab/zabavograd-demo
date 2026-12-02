@@ -68,8 +68,8 @@ test('Incomplete sorting rows are centered deterministically',()=>{
 test('Material actions and destructive edits use common component owners',()=>{
  assert.match(read('src/MaterialSettings.tsx'),/<MaterialRule/);assert.match(visual('compositions/MaterialRule.tsx'),/icon="Trash"/);assert.match(read('src/design-system/SetupAddButton.tsx'),/export \{AddAction as SetupAddButton\}/);assert.match(visual('primitives/AddAction.tsx'),/symbol="plus"/);
 });
-test('Lexical categories and saved sets use shared modals and selection controls',()=>{
- for(const file of ['src/CategoryPicker.tsx','src/SavedMaterialSets.tsx'])assert.match(read(file),/<PickerDialog/);
+test('Topics, sounds and letters are inline album parameters; saved sets keep their shared modal',()=>{
+ assert.match(read('src/SavedMaterialSets.tsx'),/<PickerDialog/);for(const file of ['src/CategoryPicker.tsx','src/SoundPicker.tsx','src/ReadingSettings.tsx'])assert.doesNotMatch(read(file),/<PickerDialog|showModal\(/);assert.match(read('src/CategoryPicker.tsx'),/publicTopicPath/);assert.match(read('src/CategoryPicker.tsx'),/<SelectionTree/);
  assert.match(visual('compositions/SelectionTree.tsx'),/indeterminate=node.partial/);assert.match(visual('compositions/SavedSetList.tsx'),/<Choice/);assert.match(visual('compositions/SavedSetList.tsx'),/icon="Trash"/);
 });
 test('Letter and syllable choices remain button tiles with checkbox Select all',()=>{

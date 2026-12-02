@@ -22,23 +22,9 @@ async function setup(game,{timed=false,rounds=1,lives=5,maxMaterial=false,exerci
  if(!exerciseTask&&!captionMatching&&['memory','conveyor','transformations'].includes(game)){
  await evaluate("document.querySelector('input[aria-label=\"Поиск задачи\"]').focus()");await cmd('Input.insertText',{text:'грибы'});await until("[...document.querySelectorAll('.v-task-suggestions button')].some(e=>e.querySelector('strong')?.textContent==='Грибы')");await evaluate("[...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent==='Грибы').click()");
  }
- if(game==='sorting'&&!exerciseTask){
- for(let i=0;i<2;i++){
- await evaluate("(()=>{const e=document.querySelectorAll('.sort-group-settings>:is(.v-settings-section,.settings-block)')["+i+"].querySelector('select[aria-label=\"Учебная задача\"]');e.value='lexical';e.dispatchEvent(new Event('change',{bubbles:true}))})()");
- await sleep(150);
- await evaluate("document.querySelectorAll('.sort-group-settings>:is(.v-settings-section,.settings-block)')["+i+"] .querySelector('.v-inline-topic-picker>button').click()");
- await until("[...document.querySelectorAll('.v-inline-topic-picker:has(.v-selection-tree) :is(.v-selection-tree,.category-grid)>li summary')].some(e=>e.textContent.includes("+JSON.stringify(i?'Дом и быт':'Животные')+"))");
- await evaluate("(()=>{const d=document.querySelector('.v-inline-topic-picker:has(.v-selection-tree)');d.querySelectorAll('input:checked').forEach(e=>e.click());const nodes=[...d.querySelectorAll(':is(.v-selection-tree,.category-grid)>li')];const n=nodes.find(e=>e.querySelector('summary')?.textContent.includes('"+(i?'Дом и быт':'Животные')+"'));if(!n)throw Error('Category missing');n.querySelector('details').open=true;n.querySelector('input').click()})()");
- await sleep(100);await evaluate("document.querySelector('.v-inline-topic-picker:has(.v-selection-tree) :is(.v-button--primary,.primary)').click()");await sleep(200);
- }
- }
  if(game==='matching'&&!exerciseTask&&!captionMatching)await pickTask('Арифметические действия');
  if(exerciseTask&&game!=='sorting'){const titles={'one-many':'Один — много','sound-analysis':'Звуковой анализ',composition:'Состав числа',comparison:'Больше — меньше — равно','speech-count':'Посчитай'};await pickTask(titles[exerciseTask]);}
- if(exerciseTask&&game==='sorting'){
- const scopes=game==='sorting'?['.sort-group-settings>section:nth-child(1) ','.sort-group-settings>section:nth-child(2) ']:[''];
- for(const scope of scopes){await choose(scope+'select[aria-label="Учебная задача"]','exercise');await until("[...document.querySelectorAll("+JSON.stringify(scope+'select[aria-label="Упражнение"] option')+")].some(e=>e.value==="+JSON.stringify(exerciseTask)+")");await choose(scope+'select[aria-label="Упражнение"]',exerciseTask);}
- if(game==='sorting')for(let i=0;i<2;i++){const selector=scopes[i]+'select[aria-label="Группа ответов"]';const options=await evaluate("[...document.querySelector("+JSON.stringify(selector)+").options].map(o=>o.value)");await choose(selector,options[i?options.length-1:0]);}
- }
+ if(exerciseTask&&game==='sorting')await pickTask('Чётные и нечётные');
  if(captionMatching){
  await evaluate("document.querySelector('input[aria-label=\"Поиск задачи\"]').focus()");await cmd('Input.insertText',{text:'грибы'});
  await until("[...document.querySelectorAll('.v-task-suggestions button')].some(e=>e.querySelector('strong')?.textContent==='Грибы')");

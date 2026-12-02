@@ -12,3 +12,5 @@
 .v-sound-selection-summary{flex-basis:100%;margin:0;line-height:1.4;text-align:center;overflow-wrap:anywhere}
 @media(max-width:680px){.v-sound-workshop-body{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:400px){.v-sound-bank{grid-template-columns:minmax(0,1fr)}}
+
+.v-inline-sound-editor{display:flex;flex-direction:column;gap:var(--v-space-3);min-width:0;container-type:inline-size}.v-inline-sound-editor .v-sound-workshop-body{grid-template-columns:minmax(0,1fr)}@container (min-width:760px){.v-inline-sound-editor .v-sound-workshop-body{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}@container (max-width:380px){.v-inline-sound-editor .v-sound-bank{grid-template-columns:minmax(0,1fr)}}
