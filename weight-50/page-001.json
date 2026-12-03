@@ -1,409 +1,5 @@
 [
   {
-    "id": "lex-v2-d0b0d0bad182d191d180",
-    "lemma": "актёр",
-    "weight": 50,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Человек/Профессии"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 2,
-      "by_type": {
-        "is_a": 1,
-        "typically_does": 1
-      },
-      "verified": 1,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
-    "id": "lex-v2-d0b1d18bd0ba",
-    "lemma": "бык",
-    "weight": 50,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Животный мир/Домашние животные/Сельскохозяйственные животные"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 12,
-      "by_type": {
-        "animal_family": 1,
-        "is_a": 1,
-        "part_of": 1,
-        "possibly_does": 6,
-        "typically_does": 2,
-        "typical_voice": 1
-      },
-      "verified": 10,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "lex-v2-d0b2d0b5d182d0b5d180d0b8d0bdd0b0d180",
-    "lemma": "ветеринар",
-    "weight": 50,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Человек/Профессии"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 3,
-      "by_type": {
-        "is_a": 1,
-        "typically_does": 2
-      },
-      "verified": 2,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
-    "id": "lex-v2-d0b2d0bdd183d0ba",
-    "lemma": "внук",
-    "weight": 50,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Человек/Люди/Семья"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 12,
-      "by_type": {
-        "is_a": 1,
-        "possibly_does": 11
-      },
-      "verified": 12,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "lex-v2-d0b2d0bdd183d187d0bad0b0",
-    "lemma": "внучка",
-    "weight": 50,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Человек/Люди/Семья"
-    ],
-    "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
-      "review_proposal": false,
-      "draft_status": "needs_review",
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "pending_automatic_analysis",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 12,
-      "by_type": {
-        "is_a": 1,
-        "possibly_does": 11
-      },
-      "verified": 12,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "lex-v2-d0b2d0bed0bbd188d0b5d0b1d0bdd0b8d0ba",
-    "lemma": "волшебник",
-    "weight": 50,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Человек/Люди",
-      "Игры, творчество и увлечения/Сказочные персонажи и предметы"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 1,
-      "by_type": {
-        "is_a": 1
-      },
-      "verified": 0,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
-    "id": "lex-v2-d0b3d0bed181d182d18c",
-    "lemma": "гость",
-    "weight": 50,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Человек/Люди",
-      "Человек/Люди/Общение и социальные роли"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 12,
-      "by_type": {
-        "is_a": 1,
-        "possibly_does": 11
-      },
-      "verified": 11,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "lex-v2-d0b3d183d0b1d18b",
-    "lemma": "губы",
-    "weight": 50,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Человек/Части тела/Лицо"
-    ],
-    "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
-      "review_proposal": false,
-      "draft_status": "needs_review",
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "pending_automatic_analysis",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 1,
-      "by_type": {
-        "part_of": 1
-      },
-      "verified": 1,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "lex-v2-d0b3d183d181d0b5d0bdd0b8d186d0b0",
-    "lemma": "гусеница",
-    "weight": 50,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Животный мир/Насекомые"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 3,
-      "by_type": {
-        "is_a": 2,
-        "typically_does": 1
-      },
-      "verified": 1,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "lex-v2-d0b4d0b2d0bed180d0bdd0b8d0ba",
-    "lemma": "дворник",
-    "weight": 50,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Человек/Профессии"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 3,
-      "by_type": {
-        "is_a": 1,
-        "typically_does": 2
-      },
-      "verified": 2,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
     "id": "lex-v2-d0b4d0bed0b6d0b4d0b5d0b2d0bed0b920d187d0b5d180d0b2d18c",
     "lemma": "дождевой червь",
     "weight": 50,
@@ -445,86 +41,6 @@
     "illustrations": 0
   },
   {
-    "id": "lex-v2-d0b4d18fd0b4d18f",
-    "lemma": "дядя",
-    "weight": 50,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Человек/Люди/Семья"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 12,
-      "by_type": {
-        "is_a": 1,
-        "possibly_does": 11
-      },
-      "verified": 12,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "lex-v2-d0b5d0bdd0bed182",
-    "lemma": "енот",
-    "weight": 50,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Животный мир/Дикие животные/Лесные"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 7,
-      "by_type": {
-        "is_a": 1,
-        "possibly_does": 6
-      },
-      "verified": 6,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
     "id": "lex-v2-d0b7d0bed0bbd0bed182d0b0d18f20d180d18bd0b1d0bad0b0",
     "lemma": "золотая рыбка",
     "weight": 50,
@@ -556,325 +72,6 @@
         "typically_does": 1
       },
       "verified": 1,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "lex-v2-d0b8d0bdd182d0b5d180d0b5d181",
-    "lemma": "интерес",
-    "weight": 50,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Человек/Эмоции и состояния"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "lex-v2-d0bad0b0d0b1d0b0d0bd",
-    "lemma": "кабан",
-    "weight": 50,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Животный мир/Дикие животные/Лесные"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 9,
-      "by_type": {
-        "is_a": 1,
-        "same_root": 1,
-        "possibly_does": 6,
-        "typical_voice": 1
-      },
-      "verified": 8,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "lex-v2-d0bad0b0d0bfd0b8d182d0b0d0bd",
-    "lemma": "капитан",
-    "weight": 50,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Человек/Профессии"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 2,
-      "by_type": {
-        "is_a": 1,
-        "typically_does": 1
-      },
-      "verified": 1,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "lex-v2-d0bad0b0d181d181d0b8d180",
-    "lemma": "кассир",
-    "weight": 50,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Человек/Профессии"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 2,
-      "by_type": {
-        "is_a": 1,
-        "typically_does": 1
-      },
-      "verified": 1,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "lex-v2-d0bad0bbd0bed183d0bd",
-    "lemma": "клоун",
-    "weight": 50,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Человек/Люди"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 2,
-      "by_type": {
-        "is_a": 1,
-        "typically_contains": 1
-      },
-      "verified": 1,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
-    "id": "lex-v2-d0bad0bed0b6d0b0",
-    "lemma": "кожа",
-    "weight": 50,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Человек/Части тела",
-      "Человек/Части тела/Тело и конечности"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 1,
-      "by_type": {
-        "part_of": 1
-      },
-      "verified": 1,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "lex-v2-d0bad0bed0bbd0b5d0bdd0be",
-    "lemma": "колено",
-    "weight": 50,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Человек/Части тела",
-      "Человек/Части тела/Тело и конечности"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 1,
-      "by_type": {
-        "part_of": 1
-      },
-      "verified": 1,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "lex-v2-d0bad0bed0bdd0b4d0b8d182d0b5d180",
-    "lemma": "кондитер",
-    "weight": 50,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Человек/Профессии"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 3,
-      "by_type": {
-        "is_a": 1,
-        "typically_does": 2
-      },
-      "verified": 2,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -966,526 +163,6 @@
     "illustrations": 0
   },
   {
-    "id": "lex-v2-d0bad0bed182d191d0bdd0bed0ba",
-    "lemma": "котёнок",
-    "weight": 50,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Животный мир/Домашние животные/Детёныши"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 15,
-      "by_type": {
-        "animal_family": 1,
-        "is_a": 1,
-        "same_root": 1,
-        "possibly_does": 9,
-        "typically_has_property": 1,
-        "typically_does": 1,
-        "typical_voice": 1
-      },
-      "verified": 13,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
-    "id": "lex-v2-d0bad183d0bbd0b0d0ba",
-    "lemma": "кулак",
-    "weight": 50,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Человек/Части тела",
-      "Человек/Части тела/Тело и конечности"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 1,
-      "by_type": {
-        "form_of": 1
-      },
-      "verified": 1,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "lex-v2-d0bbd0b0d0b4d0bed0bdd18c",
-    "lemma": "ладонь",
-    "weight": 50,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Человек/Части тела",
-      "Человек/Части тела/Тело и конечности"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 1,
-      "by_type": {
-        "part_of": 1
-      },
-      "verified": 1,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "lex-v2-d0bbd0bed0b1",
-    "lemma": "лоб",
-    "weight": 50,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Человек/Части тела/Лицо"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 1,
-      "by_type": {
-        "part_of": 1
-      },
-      "verified": 1,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "lex-v2-d0bbd0bed0bad0bed182d18c",
-    "lemma": "локоть",
-    "weight": 50,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Человек/Части тела",
-      "Человек/Части тела/Тело и конечности"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 1,
-      "by_type": {
-        "part_of": 1
-      },
-      "verified": 1,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
-    "id": "lex-v2-d0bbd18ed0b1d0bed0b2d18c",
-    "lemma": "любовь",
-    "weight": 50,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Человек/Эмоции и состояния"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "lex-v2-d0bcd0b5d0b4d181d0b5d181d182d180d0b0",
-    "lemma": "медсестра",
-    "weight": 50,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Человек/Профессии"
-    ],
-    "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "pending_automatic_analysis",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 3,
-      "by_type": {
-        "is_a": 1,
-        "typically_does": 2
-      },
-      "verified": 2,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "lex-v2-d0bcd0bbd0b0d0b4d0b5d0bdd0b5d186",
-    "lemma": "младенец",
-    "weight": 50,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Человек/Люди",
-      "Человек/Люди/Дети и взрослые"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 4,
-      "by_type": {
-        "is_a": 1,
-        "typically_has_property": 1,
-        "typically_does": 2
-      },
-      "verified": 3,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "lex-v2-d0bcd0bed180d18fd0ba",
-    "lemma": "моряк",
-    "weight": 50,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Человек/Профессии"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 7,
-      "by_type": {
-        "is_a": 1,
-        "same_root": 6
-      },
-      "verified": 6,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "lex-v2-d0bcd183d0b7d18bd0bad0b0d0bdd182",
-    "lemma": "музыкант",
-    "weight": 50,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Человек/Профессии"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 2,
-      "by_type": {
-        "is_a": 1,
-        "typically_does": 1
-      },
-      "verified": 1,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "lex-v2-d0bdd0bed0b3d0bed182d18c",
-    "lemma": "ноготь",
-    "weight": 50,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Человек/Части тела",
-      "Человек/Части тела/Тело и конечности"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 1,
-      "by_type": {
-        "part_of": 1
-      },
-      "verified": 1,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "lex-v2-d0bed0b1d0b8d0b4d0b0",
-    "lemma": "обида",
-    "weight": 50,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Человек/Эмоции и состояния"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "lex-v2-d0bed181d0b0",
-    "lemma": "оса",
-    "weight": 50,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Животный мир/Насекомые"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 3,
-      "by_type": {
-        "is_a": 2,
-        "typically_does": 1
-      },
-      "verified": 1,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
     "id": "lex-v2-d0bed181d191d0bb",
     "lemma": "осёл",
     "weight": 50,
@@ -1528,8 +205,47 @@
     "illustrations": 0
   },
   {
-    "id": "lex-v2-d0bed184d0b8d186d0b8d0b0d0bdd182",
-    "lemma": "официант",
+    "id": "lex-v2-d180d0b5d181d0bdd0b8d186d18b",
+    "lemma": "ресницы",
+    "weight": 50,
+    "kind": "word",
+    "pos": null,
+    "categories": [
+      "Человек/Части тела/Лицо"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "forms": "automatic_candidate_needs_review"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 1,
+      "by_type": {
+        "part_of": 1
+      },
+      "verified": 1,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "lex-v2-d183d0b1d0bed180d189d0b8d0ba",
+    "lemma": "уборщик",
     "weight": 50,
     "kind": "word",
     "pos": null,
@@ -1568,13 +284,173 @@
     "illustrations": 1
   },
   {
-    "id": "lex-v2-d0bfd0b0d180d0b8d0bad0bcd0b0d185d0b5d180",
-    "lemma": "парикмахер",
+    "id": "ru-editorial-gap-20261123-50b5335ce0f9d9dd",
+    "lemma": "крольчатник",
+    "weight": 50,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Животный мир/Вспомогательные/Места содержания животных",
+      "Животный мир/Жилища животных"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "machine_checked_forms_subset",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "forms": "pending_automatic_analysis",
+      "lexical": "editorially_selected",
+      "prepositions": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 1,
+      "by_type": {
+        "dwells_in": 1
+      },
+      "verified": 1,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-editorial-gap-20261123-edf837b9e99a588d",
+    "lemma": "сиденье",
+    "weight": 50,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Дом и быт/Мебель/Вспомогательные/Части мебели",
+      "Дом и быт/Части предметов/Части мебели"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "machine_checked_forms_subset",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "forms": "pending_automatic_analysis",
+      "lexical": "editorially_selected",
+      "prepositions": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 1,
+      "by_type": {
+        "part_of": 1
+      },
+      "verified": 1,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-home-20261105-123fc782",
+    "lemma": "морозильник",
     "weight": 50,
     "kind": "word",
     "pos": null,
     "categories": [
-      "Человек/Профессии"
+      "Дом и быт/Бытовая техника и электроника/Кухонная техника"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "forms": "automatic_candidate_needs_review"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 1,
+      "by_type": {
+        "typically_has_property": 1
+      },
+      "verified": 1,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-home-20261105-14a95e4d",
+    "lemma": "плечики",
+    "weight": 50,
+    "kind": "word",
+    "pos": null,
+    "categories": [
+      "Дом и быт/Предметы домашнего обихода/Хранение вещей"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "forms": "automatic_candidate_needs_review"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-home-20261105-14f98f50",
+    "lemma": "губка",
+    "weight": 50,
+    "kind": "word",
+    "pos": null,
+    "categories": [
+      "Дом и быт/Уборка и стирка/Инвентарь для уборки"
     ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
@@ -1596,8 +472,737 @@
     "relation_counts": {
       "total": 2,
       "by_type": {
+        "used_for": 1,
+        "typically_has_property": 1
+      },
+      "verified": 2,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-home-20261105-2758eb99",
+    "lemma": "занавеска",
+    "weight": 50,
+    "kind": "word",
+    "pos": null,
+    "categories": [
+      "Дом и быт/Предметы домашнего обихода/Домашний текстиль"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "forms": "automatic_candidate_needs_review"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-home-20261105-298c610",
+    "lemma": "органайзер",
+    "weight": 50,
+    "kind": "word",
+    "pos": null,
+    "categories": [
+      "Дом и быт/Предметы домашнего обихода/Хранение вещей"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": "needs_review",
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "pending_automatic_analysis",
+      "forms": "automatic_candidate_needs_review"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-home-20261105-2bbb94e0",
+    "lemma": "спицы",
+    "weight": 50,
+    "kind": "word",
+    "pos": null,
+    "categories": [
+      "Игры, творчество и увлечения/Шитьё и рукоделие"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "forms": "automatic_candidate_needs_review"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 1,
+      "by_type": {
+        "used_for": 1
+      },
+      "verified": 1,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-home-20261105-3014d984",
+    "lemma": "салатник",
+    "weight": 50,
+    "kind": "word",
+    "pos": null,
+    "categories": [
+      "Дом и быт/Посуда и кухонные принадлежности/Столовая посуда"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "forms": "automatic_candidate_needs_review"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 4,
+      "by_type": {
         "is_a": 1,
-        "typically_does": 1
+        "typically_contains": 1,
+        "possibly_has_property": 2
+      },
+      "verified": 4,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-home-20261105-3bc32fc",
+    "lemma": "средство для мытья посуды",
+    "weight": 50,
+    "kind": "word",
+    "pos": null,
+    "categories": [
+      "Дом и быт/Уборка и стирка/Моющие средства"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": "needs_review",
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "pending_automatic_analysis",
+      "stored_candidate_forms": false,
+      "draft_status": "needs_review"
+    },
+    "metadata_status": {
+      "speech": "pending_automatic_analysis"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 1,
+      "by_type": {
+        "used_for": 1
+      },
+      "verified": 1,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-home-20261105-3ed60a01",
+    "lemma": "мультиварка",
+    "weight": 50,
+    "kind": "word",
+    "pos": null,
+    "categories": [
+      "Дом и быт/Бытовая техника и электроника/Кухонная техника"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": "needs_review",
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "pending_automatic_analysis",
+      "forms": "automatic_candidate_needs_review"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 1,
+      "by_type": {
+        "used_for": 1
+      },
+      "verified": 1,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-home-20261105-4079ae16",
+    "lemma": "спички",
+    "weight": 50,
+    "kind": "word",
+    "pos": null,
+    "categories": [
+      "Дом и быт/Предметы домашнего обихода/Прочие бытовые предметы"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "forms": "automatic_candidate_needs_review"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-home-20261105-72329e61",
+    "lemma": "шуруповёрт",
+    "weight": 50,
+    "kind": "word",
+    "pos": null,
+    "categories": [
+      "Дом и быт/Инструменты/Электроинструменты",
+      "Игры, творчество и увлечения/Инструменты/Электроинструменты"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": "needs_review",
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "pending_automatic_analysis",
+      "forms": "automatic_candidate_needs_review"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 1,
+      "by_type": {
+        "used_for": 1
+      },
+      "verified": 1,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-home-20261105-769360c2",
+    "lemma": "детская",
+    "weight": 50,
+    "kind": "word",
+    "pos": null,
+    "categories": [
+      "Дом и быт/Жилище/Помещения"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "forms": "automatic_candidate_needs_review"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 1,
+      "by_type": {
+        "part_of": 1
+      },
+      "verified": 1,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-home-20261105-931350d1",
+    "lemma": "фоторамка",
+    "weight": 50,
+    "kind": "word",
+    "pos": null,
+    "categories": [
+      "Дом и быт/Интерьер и украшения"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": "needs_review",
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "pending_automatic_analysis",
+      "forms": "automatic_candidate_needs_review"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 1,
+      "by_type": {
+        "typically_contains": 1
+      },
+      "verified": 1,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-home-20261105-a0e6fb39",
+    "lemma": "гладильная доска",
+    "weight": 50,
+    "kind": "word",
+    "pos": null,
+    "categories": [
+      "Дом и быт/Уборка и стирка/Принадлежности для стирки и глажения"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": "needs_review",
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "pending_automatic_analysis",
+      "stored_candidate_forms": false,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "pending_automatic_analysis"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-home-20261105-b6233cd5",
+    "lemma": "посудомоечная машина",
+    "weight": 50,
+    "kind": "word",
+    "pos": null,
+    "categories": [
+      "Дом и быт/Бытовая техника и электроника/Кухонная техника"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": "needs_review",
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "pending_automatic_analysis",
+      "stored_candidate_forms": false,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "pending_automatic_analysis"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 2,
+      "by_type": {
+        "used_for": 1,
+        "typically_has_property": 1
+      },
+      "verified": 2,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-home-20261105-ce7981",
+    "lemma": "системный блок",
+    "weight": 50,
+    "kind": "word",
+    "pos": null,
+    "categories": [
+      "Дом и быт/Бытовая техника и электроника/Электроника",
+      "Расширенный словарь/Техника"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": "needs_review",
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "pending_automatic_analysis",
+      "stored_candidate_forms": false,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "pending_automatic_analysis"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 1,
+      "by_type": {
+        "part_of": 1
+      },
+      "verified": 1,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-home-20261105-cf629027",
+    "lemma": "прихватка",
+    "weight": 50,
+    "kind": "word",
+    "pos": null,
+    "categories": [
+      "Дом и быт/Предметы домашнего обихода/Домашний текстиль"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "forms": "automatic_candidate_needs_review"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-home-20261105-cfd513e2",
+    "lemma": "удлинитель",
+    "weight": 50,
+    "kind": "word",
+    "pos": null,
+    "categories": [
+      "Дом и быт/Предметы домашнего обихода/Освещение и электричество/Электрические принадлежности"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "forms": "automatic_candidate_needs_review"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-home-20261105-d44bce60",
+    "lemma": "сушилка для белья",
+    "weight": 50,
+    "kind": "word",
+    "pos": null,
+    "categories": [
+      "Дом и быт/Уборка и стирка/Принадлежности для стирки и глажения"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": "needs_review",
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "pending_automatic_analysis",
+      "stored_candidate_forms": false,
+      "draft_status": "needs_review"
+    },
+    "metadata_status": {
+      "speech": "pending_automatic_analysis"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 1,
+      "by_type": {
+        "same_root": 1
+      },
+      "verified": 1,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-home-20261105-d5ab07eb",
+    "lemma": "гель для душа",
+    "weight": 50,
+    "kind": "word",
+    "pos": null,
+    "categories": [
+      "Дом и быт/Ванная комната и гигиена/Предметы личной гигиены"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": "needs_review",
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "pending_automatic_analysis",
+      "stored_candidate_forms": false,
+      "draft_status": "needs_review"
+    },
+    "metadata_status": {
+      "speech": "pending_automatic_analysis"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 1,
+      "by_type": {
+        "possibly_has_property": 1
+      },
+      "verified": 1,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-home-20261105-e389c13e",
+    "lemma": "венчик",
+    "weight": 50,
+    "kind": "word",
+    "pos": null,
+    "categories": [
+      "Дом и быт/Посуда и кухонные принадлежности/Кухонные инструменты"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "forms": "automatic_candidate_needs_review"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 2,
+      "by_type": {
+        "used_for": 1,
+        "typically_has_property": 1
+      },
+      "verified": 2,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-home-20261105-fa53a4f6",
+    "lemma": "крем",
+    "weight": 50,
+    "kind": "word",
+    "pos": null,
+    "categories": [
+      "Дом и быт/Ванная комната и гигиена/Предметы личной гигиены"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "forms": "automatic_candidate_needs_review"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 1,
+      "by_type": {
+        "possibly_has_property": 1
       },
       "verified": 1,
       "suggested": 0
@@ -1606,5 +1211,392 @@
     "external_review_proposals": 0,
     "ambiguous_external_proposals": 0,
     "illustrations": 1
+  },
+  {
+    "id": "ru-new-20261102-0025",
+    "lemma": "сырник",
+    "weight": 50,
+    "kind": "word",
+    "pos": null,
+    "categories": [
+      "Еда и напитки/Выпечка"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft",
+      "forms": "automatic_candidate_needs_review",
+      "prepositions": "pending",
+      "riddles": "pending",
+      "descriptions": "pending",
+      "antonym_attributes": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 2,
+      "by_type": {
+        "is_a": 1,
+        "made_from": 1
+      },
+      "verified": 1,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-new-20261102-0045",
+    "lemma": "маркер",
+    "weight": 50,
+    "kind": "word",
+    "pos": null,
+    "categories": [
+      "Общество и окружающая среда/Учёба и образование/Школьные принадлежности"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft",
+      "forms": "automatic_candidate_needs_review",
+      "prepositions": "pending",
+      "riddles": "pending",
+      "descriptions": "pending",
+      "antonym_attributes": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 1,
+      "by_type": {
+        "used_for": 1
+      },
+      "verified": 1,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 1,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-new-20261102-0059",
+    "lemma": "парковка",
+    "weight": 50,
+    "kind": "word",
+    "pos": null,
+    "categories": [
+      "Общество и окружающая среда/Транспорт и специальная техника/Дорожные понятия"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": "needs_review",
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "pending_automatic_analysis",
+      "lexical": "editorial_draft",
+      "forms": "automatic_candidate_needs_review",
+      "prepositions": "pending",
+      "riddles": "pending",
+      "descriptions": "pending",
+      "antonym_attributes": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 1,
+      "by_type": {
+        "typically_contains": 1
+      },
+      "verified": 1,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-new-20261102-0075",
+    "lemma": "уровень",
+    "weight": 50,
+    "kind": "word",
+    "pos": null,
+    "categories": [
+      "Игры, творчество и увлечения/Игровые понятия"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft",
+      "forms": "automatic_candidate_needs_review",
+      "prepositions": "pending",
+      "riddles": "pending",
+      "descriptions": "pending",
+      "antonym_attributes": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 1,
+    "ambiguous_external_proposals": 1,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-new-20261102-0266",
+    "lemma": "Россия",
+    "weight": 50,
+    "kind": "country",
+    "pos": null,
+    "categories": [
+      "Природа и окружающий мир/География/Страны"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "pending_automatic_analysis",
+      "stored_candidate_forms": false,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft",
+      "forms": "pending_automatic_analysis",
+      "prepositions": "pending",
+      "riddles": "pending",
+      "descriptions": "pending",
+      "antonym_attributes": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 1,
+      "by_type": {
+        "is_a": 1
+      },
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-new-20261108-abd179e79d",
+    "lemma": "тапок",
+    "weight": 50,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Человек/Одежда, обувь и аксессуары/Обувь"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": null
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "lexical": "published_category",
+      "forms": "automatic_candidate_needs_review",
+      "prepositions": "pending",
+      "riddles": "pending",
+      "descriptions": "pending",
+      "antonym_attributes": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 1,
+      "by_type": {
+        "is_a": 1
+      },
+      "verified": 1,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 1
+  },
+  {
+    "id": "ru-new-20261108-c17d585bac",
+    "lemma": "сапог",
+    "weight": 50,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Человек/Одежда, обувь и аксессуары/Обувь"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "pending",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "lexical": "published_category",
+      "forms": "pending",
+      "prepositions": "pending",
+      "riddles": "pending",
+      "descriptions": "pending",
+      "antonym_attributes": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 1
+  },
+  {
+    "id": "ru-new-20261108-c7f4dd595f",
+    "lemma": "лодка",
+    "weight": 50,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Общество и окружающая среда/Транспорт и специальная техника/Водный транспорт"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "pending",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "lexical": "published_category",
+      "forms": "pending",
+      "prepositions": "pending",
+      "riddles": "pending",
+      "descriptions": "pending",
+      "antonym_attributes": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 1
+  },
+  {
+    "id": "ru-noun-20261109-0045",
+    "lemma": "конёк",
+    "weight": 50,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Игры, творчество и увлечения/Спортивный инвентарь"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft",
+      "forms": "automatic_candidate_needs_review",
+      "prepositions": "pending",
+      "descriptions": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
   }
 ]

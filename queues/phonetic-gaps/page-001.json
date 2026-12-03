@@ -10,38 +10,13 @@
     "weight": 100
   },
   {
-    "id": "lex-v2-d0b1d0b5d0bbd0bad0b0",
-    "lemma": "белка",
-    "weight": 100
-  },
-  {
-    "id": "lex-v2-d0b7d0bcd0b5d18f",
-    "lemma": "змея",
-    "weight": 100
-  },
-  {
-    "id": "lex-v2-d0bbd0b8d181d0b0",
-    "lemma": "лиса",
-    "weight": 100
-  },
-  {
     "id": "ru-home-20261105-4a814f4",
     "lemma": "зубная паста",
     "weight": 100
   },
   {
-    "id": "ru-home-20261105-5423908",
-    "lemma": "ложка",
-    "weight": 100
-  },
-  {
     "id": "ru-home-20261105-5e049672",
     "lemma": "стиральная машина",
-    "weight": 100
-  },
-  {
-    "id": "ru-home-20261105-5eb96006",
-    "lemma": "вилка",
     "weight": 100
   },
   {
@@ -55,21 +30,6 @@
     "weight": 100
   },
   {
-    "id": "ru-home-20261105-accfb2b4",
-    "lemma": "стена",
-    "weight": 100
-  },
-  {
-    "id": "ru-home-20261105-dfa4b2aa",
-    "lemma": "замок",
-    "weight": 100
-  },
-  {
-    "id": "ru-new-20261102-0035",
-    "lemma": "розетка",
-    "weight": 100
-  },
-  {
     "id": "ru-new-20261102-0038",
     "lemma": "кроссовки",
     "weight": 100
@@ -80,29 +40,64 @@
     "weight": 100
   },
   {
-    "id": "ru-noun-20261109-0055",
-    "lemma": "вода",
-    "weight": 100
-  },
-  {
     "id": "ru-noun-extra-20261109-026",
     "lemma": "детский сад",
     "weight": 100
   },
   {
+    "id": "ru-noun-20261109-0055",
+    "lemma": "вода",
+    "weight": 87.23
+  },
+  {
+    "id": "modular-noun-9f93793ced4e91e368f5703e",
+    "lemma": "деньги",
+    "weight": 80.7
+  },
+  {
+    "id": "ru-attr-20261109-168",
+    "lemma": "уже",
+    "weight": 79.3
+  },
+  {
     "id": "ru-r-017",
     "lemma": "дорога",
-    "weight": 100
+    "weight": 74.5
   },
   {
-    "id": "ru-r-033",
-    "lemma": "коробка",
-    "weight": 100
+    "id": "ru-noun-20261109-0092",
+    "lemma": "поле",
+    "weight": 73.2
   },
   {
-    "id": "ru-r-043",
-    "lemma": "кружка",
-    "weight": 100
+    "id": "ru-action-20261109-0128",
+    "lemma": "писать",
+    "weight": 72.86
+  },
+  {
+    "id": "ru-home-20261105-5423908",
+    "lemma": "ложка",
+    "weight": 71.81
+  },
+  {
+    "id": "ru-action-20261109-0224",
+    "lemma": "трогать",
+    "weight": 71.8
+  },
+  {
+    "id": "ru-sem-20261105-5c588971",
+    "lemma": "открывать",
+    "weight": 71.2
+  },
+  {
+    "id": "lex-v2-d0b3d183d0b1d18b",
+    "lemma": "губы",
+    "weight": 70.4
+  },
+  {
+    "id": "lex-v2-d0b1d0b5d0bbd0bad0b0",
+    "lemma": "белка",
+    "weight": 70.04
   },
   {
     "id": "lex-v2-d0b1d0b5d0bbd18bd0b920d0bcd0b5d0b4d0b2d0b5d0b4d18c",
@@ -122,16 +117,6 @@
   {
     "id": "lex-v2-d181d0b5d0b2d0b5d180d0bdd18bd0b920d0bed0bbd0b5d0bdd18c",
     "lemma": "северный олень",
-    "weight": 70
-  },
-  {
-    "id": "lex-v2-d181d0bfd0b8d0bdd0b0",
-    "lemma": "спина",
-    "weight": 70
-  },
-  {
-    "id": "lex-v2-d183d182d0bad0b0",
-    "lemma": "утка",
     "weight": 70
   },
   {
@@ -155,11 +140,6 @@
     "weight": 70
   },
   {
-    "id": "modular-noun-167ab8d3a355d669a509b81f",
-    "lemma": "петля",
-    "weight": 70
-  },
-  {
     "id": "modular-noun-228a01b156d507f13e7d632d",
     "lemma": "манка",
     "weight": 70
@@ -175,28 +155,48 @@
     "weight": 70
   },
   {
-    "id": "modular-noun-52f587b04d8dd80d4cb97048",
-    "lemma": "лекарство",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-58fb7a5d96253d82f5444fd9",
-    "lemma": "конфетти",
-    "weight": 70
-  },
-  {
     "id": "modular-noun-60ed6213cb54e920f17aaf7b",
     "lemma": "ручка чашки",
     "weight": 70
   },
   {
-    "id": "modular-noun-6466b4caa2fc7c3ded67d278",
-    "lemma": "весы",
+    "id": "modular-noun-821313ba6ce4f4addf4460a0",
+    "lemma": "носик чайника",
     "weight": 70
   },
   {
-    "id": "modular-noun-821313ba6ce4f4addf4460a0",
-    "lemma": "носик чайника",
+    "id": "modular-noun-8a18dc72abd8141b06230674",
+    "lemma": "ёлочная игрушка",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-a0978dbda5cf699e1dcdf8e1",
+    "lemma": "растительное масло",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-aa2c4f3d944d0fe7b97d65b3",
+    "lemma": "праздничный колпак",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-ab646207248436f800da9248",
+    "lemma": "сливочное масло",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-f8f3d2c774368db36bb49912",
+    "lemma": "грецкий орех",
+    "weight": 70
+  },
+  {
+    "id": "ru-home-20261105-314a1d69",
+    "lemma": "ноутбук",
+    "weight": 70
+  },
+  {
+    "id": "ru-home-20261105-5a7d5589",
+    "lemma": "гаечный ключ",
     "weight": 70
   }
 ]

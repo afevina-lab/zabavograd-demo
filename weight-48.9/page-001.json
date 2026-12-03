@@ -1,0 +1,45 @@
+[
+  {
+    "id": "ru-editorial-gap-20261123-e443e93fdf99178f",
+    "lemma": "мёд",
+    "weight": 48.9,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Еда и напитки/Продукты",
+      "Животный мир/Вспомогательные/Продукты животного происхождения"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "machine_checked_forms_subset",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "forms": "pending_automatic_analysis",
+      "lexical": "editorially_selected",
+      "prepositions": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 3,
+      "by_type": {
+        "produces": 1,
+        "typically_has_property": 2
+      },
+      "verified": 3,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "modular-noun-52f587b04d8dd80d4cb97048",
+    "lemma": "лекарство",
+    "weight": 66.99,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Человек/Здоровье/Лекарства и медицинские принадлежности"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "pending_automatic_analysis",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": {
+      "speech": "pending_automatic_analysis"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  }
+]

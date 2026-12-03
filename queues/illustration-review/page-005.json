@@ -1,5 +1,130 @@
 [
   {
+    "id": "ru-attr-20261109-114",
+    "lemma": "медленно",
+    "weight": 70.89
+  },
+  {
+    "id": "ru-noun-20261109-0096",
+    "lemma": "море",
+    "weight": 70.86
+  },
+  {
+    "id": "ru-attr-20261109-170",
+    "lemma": "недавно",
+    "weight": 70.8
+  },
+  {
+    "id": "ru-new-20261102-0007",
+    "lemma": "праздник",
+    "weight": 70.78
+  },
+  {
+    "id": "ru-action-20261109-0004",
+    "lemma": "болеть",
+    "weight": 70.7
+  },
+  {
+    "id": "ru-r-add-d0bad180d0bed0b2d18c",
+    "lemma": "кровь",
+    "weight": 70.6
+  },
+  {
+    "id": "ru-action-20261109-0199",
+    "lemma": "смеяться",
+    "weight": 70.59
+  },
+  {
+    "id": "ru-attr-20261109-145",
+    "lemma": "внутри",
+    "weight": 70.59
+  },
+  {
+    "id": "ru-action-20261109-0044",
+    "lemma": "ждать",
+    "weight": 70.58
+  },
+  {
+    "id": "lex-v2-d0b3d183d0b1d18b",
+    "lemma": "губы",
+    "weight": 70.4
+  },
+  {
+    "id": "ru-attr-20261109-156",
+    "lemma": "раньше",
+    "weight": 70.32
+  },
+  {
+    "id": "ru-new-20261102-0118",
+    "lemma": "понедельник",
+    "weight": 70.3
+  },
+  {
+    "id": "ru-new-20261102-0124",
+    "lemma": "воскресенье",
+    "weight": 70.2
+  },
+  {
+    "id": "lex-v2-d0bcd0bed180d181d0bad0b0d18f20d0b7d0b2d0b5d0b7d0b4d0b0",
+    "lemma": "морская звезда",
+    "weight": 70
+  },
+  {
+    "id": "lex-v2-d181d0b5d0b2d0b5d180d0bdd18bd0b920d0bed0bbd0b5d0bdd18c",
+    "lemma": "северный олень",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-0933c980d18a1e578ec4cf10",
+    "lemma": "воздушный шар",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-0d34257050e046e79bf5954c",
+    "lemma": "день рождения",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-12b8ac91ffa3728225326545",
+    "lemma": "новогодняя ёлка",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-16453926b0a24669c5bc84b9",
+    "lemma": "замочная скважина",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-228a01b156d507f13e7d632d",
+    "lemma": "манка",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-35a4a967463d32d5a5a78d34",
+    "lemma": "Дед Мороз",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-3a60f197e41634cccf9776ec",
+    "lemma": "Новый год",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-60ed6213cb54e920f17aaf7b",
+    "lemma": "ручка чашки",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-7cf94eaacaee97f59973dc0b",
+    "lemma": "фундук",
+    "weight": 70
+  },
+  {
+    "id": "modular-noun-821313ba6ce4f4addf4460a0",
+    "lemma": "носик чайника",
+    "weight": 70
+  },
+  {
     "id": "modular-noun-87903bf976af58e5d5e455d6",
     "lemma": "горлышко",
     "weight": 70
@@ -10,43 +135,8 @@
     "weight": 70
   },
   {
-    "id": "modular-noun-8f871b39f044ba793fe4c12b",
-    "lemma": "кормушка",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-95f88c10693dae3dd83bdb4f",
-    "lemma": "ошейник",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-9f93793ced4e91e368f5703e",
-    "lemma": "деньги",
-    "weight": 70
-  },
-  {
     "id": "modular-noun-a0978dbda5cf699e1dcdf8e1",
     "lemma": "растительное масло",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-a15c8163feaedc9930b67f19",
-    "lemma": "логово",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-a30603c4fa2b00297c395db9",
-    "lemma": "капот",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-a5e49b2e7c25389445cc1b93",
-    "lemma": "таблетка",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-a8f306e066031554470585fc",
-    "lemma": "сироп",
     "weight": 70
   },
   {
@@ -60,68 +150,8 @@
     "weight": 70
   },
   {
-    "id": "modular-noun-b91626a52dbb2f02267b2b02",
-    "lemma": "сметана",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-ba272c37779f3e32e46ea1b2",
-    "lemma": "цена",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-be1529175d30a3c3126c28e2",
-    "lemma": "мясо",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-c7fe574e557212f7bbba7ae6",
-    "lemma": "багажник",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-cc7025dedb001fa7aa5f22db",
-    "lemma": "капюшон",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-d816cdfc48b8eafaf7f5b4e7",
-    "lemma": "рассада",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-e3f93117a4a1ec6c7822e508",
-    "lemma": "тележка",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-e4b16ee4be9e8cdeab4548ad",
-    "lemma": "сад",
-    "weight": 70
-  },
-  {
     "id": "modular-noun-e9693d582998baffb250aed3",
     "lemma": "Снегурочка",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-ec2f763fe6e323c8bd51c9c5",
-    "lemma": "монета",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-eefeded1774d6c56124c96d3",
-    "lemma": "касса",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-ef42a6047551af8a4f128d86",
-    "lemma": "клумба",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-f0dd6315c85b71c705f426c6",
-    "lemma": "колесо",
     "weight": 70
   },
   {
@@ -130,73 +160,43 @@
     "weight": 70
   },
   {
-    "id": "modular-noun-f352565e022a05b4bdc02a07",
-    "lemma": "сосиска",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-f3e407d94948df30b0d8a9cc",
-    "lemma": "грядка",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-f45af69fe471b36198b4c93b",
-    "lemma": "открытка",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-f575b2da80a798b9cc83e367",
-    "lemma": "манжета",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-f7a0b3860459ad011e348a6a",
-    "lemma": "аквариум",
-    "weight": 70
-  },
-  {
     "id": "modular-noun-f8f3d2c774368db36bb49912",
     "lemma": "грецкий орех",
     "weight": 70
   },
   {
-    "id": "modular-noun-faecb50c90bd5cb411609993",
-    "lemma": "овсянка",
+    "id": "ru-home-20261105-314a1d69",
+    "lemma": "ноутбук",
     "weight": 70
   },
   {
-    "id": "ru-editorial-gap-20261123-0b20e47d49172509",
-    "lemma": "конюшня",
+    "id": "ru-home-20261105-524ccbc8",
+    "lemma": "чайник",
     "weight": 70
   },
   {
-    "id": "ru-editorial-gap-20261123-13649451c9948c3f",
-    "lemma": "яичница",
+    "id": "ru-home-20261105-5a7d5589",
+    "lemma": "гаечный ключ",
     "weight": 70
   },
   {
-    "id": "ru-editorial-gap-20261123-2d7a9783377d7d54",
-    "lemma": "шерсть",
+    "id": "ru-home-20261105-5b28f6e6",
+    "lemma": "чайная ложка",
     "weight": 70
   },
   {
-    "id": "ru-editorial-gap-20261123-540ace8499d262d2",
-    "lemma": "скворечник",
+    "id": "ru-home-20261105-b00c041",
+    "lemma": "зарядное устройство",
     "weight": 70
   },
   {
-    "id": "ru-editorial-gap-20261123-7d873ad573e2697f",
-    "lemma": "муравейник",
+    "id": "ru-home-20261105-b8a6519",
+    "lemma": "скотч",
     "weight": 70
   },
   {
-    "id": "ru-editorial-gap-20261123-e443e93fdf99178f",
-    "lemma": "мёд",
-    "weight": 70
-  },
-  {
-    "id": "ru-gen-20261104-clothes",
-    "lemma": "одежда",
+    "id": "ru-home-20261105-bcf016f0",
+    "lemma": "блендер",
     "weight": 70
   }
 ]

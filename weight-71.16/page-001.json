@@ -1,0 +1,50 @@
+[
+  {
+    "id": "ru-new-20261102-0081",
+    "lemma": "прыгать",
+    "weight": 71.16,
+    "kind": "word",
+    "pos": "verb",
+    "categories": [
+      "Действия/Движение и положение тела/Передвижение"
+    ],
+    "phonetic": {
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
+      "review_proposal": false,
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
+    },
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review",
+      "lexical": "editorial_draft",
+      "forms": "automatic_candidate_needs_review",
+      "prepositions": "pending",
+      "riddles": "pending",
+      "descriptions": "pending",
+      "antonym_attributes": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 15,
+      "by_type": {
+        "is_a": 1,
+        "same_root": 1,
+        "used_for": 1,
+        "typically_does": 7,
+        "possibly_does": 5
+      },
+      "verified": 14,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 33,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  }
+]

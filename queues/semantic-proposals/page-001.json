@@ -1,22 +1,7 @@
 [
   {
-    "id": "ru-new-20261102-0031",
-    "lemma": "игрушка",
-    "weight": 100
-  },
-  {
-    "id": "ru-new-20261102-0035",
-    "lemma": "розетка",
-    "weight": 100
-  },
-  {
     "id": "ru-new-20261102-0038",
     "lemma": "кроссовки",
-    "weight": 100
-  },
-  {
-    "id": "ru-new-20261102-0041",
-    "lemma": "квадрат",
     "weight": 100
   },
   {
@@ -45,158 +30,173 @@
     "weight": 100
   },
   {
-    "id": "ru-noun-20261109-0032",
-    "lemma": "кубик",
-    "weight": 100
+    "id": "ru-action-20261109-0041",
+    "lemma": "есть",
+    "weight": 90.4
   },
   {
-    "id": "ru-noun-20261109-0067",
-    "lemma": "автомобиль",
-    "weight": 100
+    "id": "ru-action-20261109-0194",
+    "lemma": "сказать",
+    "weight": 89.1
   },
   {
-    "id": "ru-noun-20261109-0068",
-    "lemma": "автобус",
-    "weight": 100
+    "id": "ru-action-20261109-0024",
+    "lemma": "говорить",
+    "weight": 85.45
   },
   {
-    "id": "ru-noun-20261109-0069",
-    "lemma": "поезд",
-    "weight": 100
+    "id": "ru-action-20261109-0060",
+    "lemma": "играть",
+    "weight": 85.07
   },
   {
-    "id": "ru-noun-20261109-0070",
-    "lemma": "велосипед",
-    "weight": 100
+    "id": "ru-action-20261109-0208",
+    "lemma": "спать",
+    "weight": 84.61
   },
   {
-    "id": "ru-noun-20261109-0079",
-    "lemma": "улица",
-    "weight": 100
+    "id": "ru-action-20261109-0061",
+    "lemma": "идти",
+    "weight": 84.17
   },
   {
-    "id": "ru-noun-20261109-0095",
-    "lemma": "песок",
-    "weight": 100
+    "id": "ru-action-20261109-0031",
+    "lemma": "делать",
+    "weight": 83.1
   },
   {
-    "id": "ru-noun-20261109-0096",
-    "lemma": "море",
-    "weight": 100
+    "id": "ru-attr-20261109-017",
+    "lemma": "маленький",
+    "weight": 82.64
   },
   {
-    "id": "ru-noun-extra-20261109-030",
-    "lemma": "дождь",
-    "weight": 100
-  },
-  {
-    "id": "ru-noun-extra-20261109-040",
-    "lemma": "книга",
-    "weight": 100
-  },
-  {
-    "id": "ru-noun-extra-20261109-041",
-    "lemma": "пенал",
-    "weight": 100
-  },
-  {
-    "id": "ru-r-003",
-    "lemma": "барабан",
-    "weight": 100
-  },
-  {
-    "id": "ru-r-006",
-    "lemma": "ведро",
-    "weight": 100
-  },
-  {
-    "id": "ru-r-036",
-    "lemma": "корона",
-    "weight": 100
-  },
-  {
-    "id": "ru-r-068",
-    "lemma": "рука",
-    "weight": 100
-  },
-  {
-    "id": "ru-r-add-d0b3d180d183d0b7d0bed0b2d0b8d0ba",
-    "lemma": "грузовик",
-    "weight": 100
-  },
-  {
-    "id": "ru-r-add-d188d0bed180d182d18b",
-    "lemma": "шорты",
-    "weight": 100
+    "id": "ru-action-20261109-0193",
+    "lemma": "сидеть",
+    "weight": 82.14
   },
   {
     "id": "ru-new-20261102-0003",
     "lemma": "ночь",
-    "weight": 70
+    "weight": 81.3
   },
   {
-    "id": "ru-new-20261102-0007",
-    "lemma": "праздник",
-    "weight": 70
+    "id": "ru-action-20261109-0240",
+    "lemma": "ходить",
+    "weight": 80.24
   },
   {
-    "id": "ru-new-20261102-0046",
-    "lemma": "карта",
-    "weight": 70
+    "id": "ru-attr-20261109-065",
+    "lemma": "добрый",
+    "weight": 79.5
   },
   {
-    "id": "ru-new-20261102-0048",
-    "lemma": "конструктор",
-    "weight": 70
+    "id": "ru-action-20261109-0201",
+    "lemma": "смотреть",
+    "weight": 78.9
   },
   {
-    "id": "ru-new-20261102-0061",
-    "lemma": "подруга",
-    "weight": 70
+    "id": "ru-action-20261109-0009",
+    "lemma": "видеть",
+    "weight": 78.8
   },
   {
-    "id": "ru-new-20261102-0092",
-    "lemma": "куб",
-    "weight": 70
+    "id": "ru-action-20261109-0006",
+    "lemma": "брать",
+    "weight": 78.5
   },
   {
-    "id": "ru-new-20261102-0096",
-    "lemma": "шар",
-    "weight": 70
+    "id": "ru-attr-20261109-001",
+    "lemma": "белый",
+    "weight": 78.26
   },
   {
-    "id": "ru-noun-20261109-0002",
-    "lemma": "юбка",
-    "weight": 70
+    "id": "ru-noun-extra-20261109-040",
+    "lemma": "книга",
+    "weight": 77.93
   },
   {
-    "id": "ru-noun-20261109-0004",
-    "lemma": "джинсы",
-    "weight": 70
+    "id": "ru-action-20261109-0214",
+    "lemma": "стоять",
+    "weight": 77.75
   },
   {
-    "id": "ru-noun-20261109-0033",
-    "lemma": "пирамидка",
-    "weight": 70
+    "id": "ru-action-20261109-0008",
+    "lemma": "взять",
+    "weight": 77.3
   },
   {
-    "id": "ru-noun-20261109-0040",
-    "lemma": "пазл",
-    "weight": 70
+    "id": "ru-new-20261102-0031",
+    "lemma": "игрушка",
+    "weight": 77.29
   },
   {
-    "id": "ru-noun-20261109-0071",
-    "lemma": "самокат",
-    "weight": 70
+    "id": "ru-noun-extra-20261109-030",
+    "lemma": "дождь",
+    "weight": 77.2
   },
   {
-    "id": "ru-noun-20261109-0078",
-    "lemma": "вагон",
-    "weight": 70
+    "id": "ru-action-20261109-0129",
+    "lemma": "пить",
+    "weight": 77
   },
   {
-    "id": "ru-noun-20261109-0082",
-    "lemma": "остановка",
-    "weight": 70
+    "id": "ru-r-068",
+    "lemma": "рука",
+    "weight": 76.6
+  },
+  {
+    "id": "ru-action-20261109-0028",
+    "lemma": "давать",
+    "weight": 76
+  },
+  {
+    "id": "ru-action-20261109-0088",
+    "lemma": "любить",
+    "weight": 75.5
+  },
+  {
+    "id": "ru-attr-20261109-112",
+    "lemma": "красивый",
+    "weight": 75.36
+  },
+  {
+    "id": "ru-action-20261109-0197",
+    "lemma": "слушать",
+    "weight": 75.24
+  },
+  {
+    "id": "ru-action-20261109-0173",
+    "lemma": "разговаривать",
+    "weight": 75.2
+  },
+  {
+    "id": "ru-attr-20261109-094",
+    "lemma": "последний",
+    "weight": 75.2
+  },
+  {
+    "id": "ru-action-20261109-0092",
+    "lemma": "молчать",
+    "weight": 75.05
+  },
+  {
+    "id": "ru-action-20261109-0033",
+    "lemma": "держать",
+    "weight": 74.66
+  },
+  {
+    "id": "ru-action-20261109-0038",
+    "lemma": "думать",
+    "weight": 74.47
+  },
+  {
+    "id": "ru-action-20261109-0179",
+    "lemma": "рассказывать",
+    "weight": 74.2
+  },
+  {
+    "id": "ru-action-20261109-0001",
+    "lemma": "бегать",
+    "weight": 74.11
   }
 ]

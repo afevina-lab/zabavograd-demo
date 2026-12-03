@@ -1,202 +1,202 @@
 [
   {
+    "id": "ru-action-20261109-0130",
+    "lemma": "пищать",
+    "weight": 46.28
+  },
+  {
+    "id": "ru-action-20261109-0070",
+    "lemma": "кипятить",
+    "weight": 46.2
+  },
+  {
+    "id": "ru-r-005",
+    "lemma": "брусника",
+    "weight": 46.19
+  },
+  {
+    "id": "ru-action-20261109-0103",
+    "lemma": "нарезать",
+    "weight": 46.1
+  },
+  {
+    "id": "ru-action-20261109-0052",
+    "lemma": "запоминать",
+    "weight": 46
+  },
+  {
+    "id": "ru-action-20261109-0147",
+    "lemma": "посыпать",
+    "weight": 46
+  },
+  {
+    "id": "ru-new-20261102-0015",
+    "lemma": "родник",
+    "weight": 46
+  },
+  {
+    "id": "ru-new-20261102-0018",
+    "lemma": "леопард",
+    "weight": 45.5
+  },
+  {
+    "id": "ru-action-20261109-0155",
+    "lemma": "пришивать",
+    "weight": 45.4
+  },
+  {
+    "id": "ru-action-20261109-0220",
+    "lemma": "течь",
+    "weight": 45.15
+  },
+  {
+    "id": "ru-action-20261109-0158",
+    "lemma": "провожать",
+    "weight": 45
+  },
+  {
+    "id": "ru-action-20261109-0162",
+    "lemma": "протирать",
+    "weight": 45
+  },
+  {
+    "id": "ru-sem-20261105-1b1f492e",
+    "lemma": "хрупкий",
+    "weight": 44.83
+  },
+  {
+    "id": "ru-sem-20261105-aca36a39",
+    "lemma": "стирать",
+    "weight": 44.8
+  },
+  {
+    "id": "ru-sem-20261105-bbfb4ec2",
+    "lemma": "ржавый",
+    "weight": 44.7
+  },
+  {
+    "id": "ru-r-add-d0bad180d18bd0b6d0bed0b2d0bdd0b8d0ba",
+    "lemma": "крыжовник",
+    "weight": 44.6
+  },
+  {
+    "id": "ru-action-20261109-0022",
+    "lemma": "вязать",
+    "weight": 44.3
+  },
+  {
+    "id": "ru-r-add-d180d0bed189d0b0",
+    "lemma": "роща",
+    "weight": 43.97
+  },
+  {
+    "id": "ru-action-20261109-0218",
+    "lemma": "таять",
+    "weight": 43.9
+  },
+  {
+    "id": "ru-r-add-d0bad0b0d180d0b0d0bcd0b5d0bbd18c",
+    "lemma": "карамель",
+    "weight": 43.44
+  },
+  {
+    "id": "ru-action-20261109-0175",
+    "lemma": "разливать",
+    "weight": 43.4
+  },
+  {
+    "id": "ru-noun-extra-20261109-041",
+    "lemma": "пенал",
+    "weight": 42.91
+  },
+  {
+    "id": "ru-action-20261109-0055",
+    "lemma": "зашивать",
+    "weight": 42.6
+  },
+  {
+    "id": "ru-action-20261109-0234",
+    "lemma": "уносить",
+    "weight": 42.44
+  },
+  {
+    "id": "ru-action-20261109-0071",
+    "lemma": "клевать",
+    "weight": 42.16
+  },
+  {
+    "id": "ru-action-20261109-0177",
+    "lemma": "раскладывать",
+    "weight": 42
+  },
+  {
     "id": "ru-attr-20261109-012",
     "lemma": "серебристый",
-    "weight": 0
+    "weight": 41.96
   },
   {
-    "id": "ru-attr-20261109-013",
-    "lemma": "разноцветный",
-    "weight": 0
+    "id": "ru-r-add-d0bfd180d0bed180d183d0b1d18c",
+    "lemma": "прорубь",
+    "weight": 41.7
   },
   {
-    "id": "ru-attr-20261109-014",
-    "lemma": "светлый",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-017",
-    "lemma": "маленький",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-018",
-    "lemma": "огромный",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-019",
-    "lemma": "крошечный",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-020",
-    "lemma": "высокий",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-021",
-    "lemma": "низкий",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-022",
-    "lemma": "длинный",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-023",
-    "lemma": "короткий",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-024",
-    "lemma": "широкий",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-025",
-    "lemma": "узкий",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-026",
-    "lemma": "толстый",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-027",
-    "lemma": "тонкий",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-029",
-    "lemma": "мелкий",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-030",
-    "lemma": "круглый",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-037",
-    "lemma": "плоский",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-038",
-    "lemma": "горячий",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-039",
-    "lemma": "холодный",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-041",
-    "lemma": "прохладный",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-042",
-    "lemma": "жаркий",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-045",
-    "lemma": "кислый",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-047",
-    "lemma": "горький",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-050",
-    "lemma": "душистый",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-051",
-    "lemma": "ароматный",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-052",
-    "lemma": "колючий",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-054",
-    "lemma": "пушистый",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-055",
-    "lemma": "скользкий",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-057",
-    "lemma": "здоровый",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-059",
-    "lemma": "открытый",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-065",
-    "lemma": "добрый",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-073",
-    "lemma": "тихий",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-076",
-    "lemma": "небрежный",
-    "weight": 0
-  },
-  {
-    "id": "ru-attr-20261109-078",
-    "lemma": "пожилой",
-    "weight": 0
+    "id": "ru-sem-20261105-6b120a83",
+    "lemma": "закручивать",
+    "weight": 41.7
   },
   {
     "id": "ru-attr-20261109-079",
     "lemma": "древний",
-    "weight": 0
+    "weight": 41.5
   },
   {
-    "id": "ru-attr-20261109-082",
-    "lemma": "свежий",
-    "weight": 0
+    "id": "ru-attr-20261109-051",
+    "lemma": "ароматный",
+    "weight": 41.4
   },
   {
-    "id": "ru-attr-20261109-094",
-    "lemma": "последний",
-    "weight": 0
+    "id": "ru-action-20261109-0150",
+    "lemma": "приклеивать",
+    "weight": 40.9
   },
   {
-    "id": "ru-attr-20261109-100",
-    "lemma": "громкий",
-    "weight": 0
+    "id": "ru-new-20261102-0024",
+    "lemma": "баранка",
+    "weight": 40.5
   },
   {
-    "id": "ru-attr-20261109-103",
-    "lemma": "сильный",
-    "weight": 0
+    "id": "ru-action-20261109-0204",
+    "lemma": "солить",
+    "weight": 40
   },
   {
-    "id": "ru-attr-20261109-104",
-    "lemma": "слабый",
-    "weight": 0
+    "id": "ru-new-20261102-0055",
+    "lemma": "маршрут",
+    "weight": 39.7
+  },
+  {
+    "id": "ru-action-20261109-0148",
+    "lemma": "прибивать",
+    "weight": 39.36
+  },
+  {
+    "id": "ru-noun-20261109-0020",
+    "lemma": "сандалия",
+    "weight": 39.33
+  },
+  {
+    "id": "ru-action-20261109-0142",
+    "lemma": "полоскать",
+    "weight": 39.2
+  },
+  {
+    "id": "ru-noun-extra-20261109-018",
+    "lemma": "лото",
+    "weight": 39.2
+  },
+  {
+    "id": "ru-action-20261109-0245",
+    "lemma": "чирикать",
+    "weight": 38.7
   }
 ]
