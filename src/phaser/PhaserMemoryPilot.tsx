@@ -7,7 +7,7 @@ import {memoryLayout} from '../board-layout.ts';
 import {MOTION} from '../design-system/motion.ts';
 import {THEMES,THEME_IDS,assetUrl,type ThemeId} from '../design-system/themes.ts';
 import {GameScreen,GameStage} from '../design-system/GameShell.tsx';
-import {playGameSound} from '../design-system/game-audio.ts';
+import {playGameSound,setGameSound} from '../design-system/game-audio.ts';
 import {framePair} from './framePair.ts';
 
 type ViewCard={card:Card;node:GameObjects.Container;back:GameObjects.Image;front:GameObjects.Image;art:GameObjects.Image|GameObjects.Text;size:number;gone:boolean};
@@ -25,6 +25,7 @@ class MemoryPilotScene extends Scene{
  }
  preload(){
   const cards=THEMES[this.theme].cards;
+  this.load.image('spark',url('assets/space/star.webp'));
   this.load.image('skin-back',url(cards.back!));
   this.load.image('skin-front',url(cards.front!));
   for(const [i,c] of this.round.deck.entries())this.load.image('art-'+i,url(c.image!.src));
@@ -46,6 +47,7 @@ class MemoryPilotScene extends Scene{
    const node=this.add.container(0,0,[front,art,back]);
    this.views.push({card,node,front,back,art,size:100,gone:false});
   }
+  playGameSound('deal',this.theme,!this.quiet);
   this.ready=true;
   this.layout();
   this.scale.on('resize',this.onResize,this);
@@ -117,6 +119,7 @@ class MemoryPilotScene extends Scene{
   const phone=Math.min(window.innerWidth,window.innerHeight)<=600;
   const finish=()=>{
    pair.forEach(v=>{v.gone=true;v.node.setVisible(false);});
+   if(this.round.phase==='won')playGameSound('win',this.theme,!this.quiet);
    this.busy=false;this.layout();this.reportState();
   };
   if(this.calm){finish();return;}
@@ -132,6 +135,13 @@ class MemoryPilotScene extends Scene{
    }
   });
   this.time.delayedCall(duration*.56,()=>{
+   if(!phone&&this.textures.exists('spark')){
+    const width=this.textures.get('spark').getSourceImage().width;
+    for(const v of pair){
+     const emitter=this.add.particles(v.node.x,v.node.y,'spark',{frequency:-1,lifespan:480,speed:{min:30,max:90},scale:{start:10/width,end:0},alpha:{start:.9,end:0}}).setDepth(11);
+     emitter.explode(8);this.time.delayedCall(500,()=>emitter.destroy());
+    }
+   }
    for(const v of pair){
     const destination=phone?{x:cx,y:cy}:{};
     this.tweens.add({targets:v.node,...destination,scaleX:0.01,scaleY:0.01,alpha:0,duration:duration*.22,ease:'Back.easeIn'});
@@ -163,6 +173,7 @@ export default function PhaserMemoryPilot(){
  const {words,error}=useLibrary();
  const [theme,setTheme]=useState<ThemeId>('forest'),[count,setCount]=useState(3),[seed,setSeed]=useState(0),[quiet,setQuiet]=useState(false);
  const [report,setReport]=useState<Report>({matched:0,total:3,done:false});
+ useEffect(()=>{setGameSound(!quiet);return()=>setGameSound(true);},[quiet]);
  const selected=useMemo(()=>{
   void seed;
   const pool=distinctCaptions(availableMaterial(words,true)).sort((a,b)=>b.weight-a.weight).slice(0,100);
