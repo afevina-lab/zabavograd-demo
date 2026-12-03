@@ -9,14 +9,14 @@ const normalize=v=>String(v).normalize('NFC').toLocaleLowerCase('ru');
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const blob=b=>crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
 const json=x=>JSON.stringify(x??null);
-const allowedWeights=[0,10,20,30,50,70,100];
+const validWeight=value=>Number.isFinite(value)&&value>=0&&value<=100;
 const status=x=>typeof x?.status==='string'?x.status:null;
 const bool=x=>x?1:0;
 const sound=s=>s==="й"?"й'":s;
 const schema=String.raw`
 PRAGMA foreign_keys=ON;
 CREATE TABLE meta(key TEXT PRIMARY KEY,value TEXT NOT NULL);
-CREATE TABLE word(id TEXT PRIMARY KEY,lemma TEXT NOT NULL,normalized TEXT NOT NULL,meaning TEXT,kind TEXT,pos TEXT,weight INTEGER,lexical_default INTEGER NOT NULL,phonetic_status TEXT,morphology_status TEXT,stored_phonetics INTEGER NOT NULL,illustrations INTEGER NOT NULL,syllable_type TEXT,metadata_json TEXT NOT NULL);
+CREATE TABLE word(id TEXT PRIMARY KEY,lemma TEXT NOT NULL,normalized TEXT NOT NULL,meaning TEXT,kind TEXT,pos TEXT,weight REAL,lexical_default INTEGER NOT NULL,phonetic_status TEXT,morphology_status TEXT,stored_phonetics INTEGER NOT NULL,illustrations INTEGER NOT NULL,syllable_type TEXT,metadata_json TEXT NOT NULL);
 CREATE TABLE category(word_id TEXT REFERENCES word(id),path TEXT NOT NULL,default_selection INTEGER NOT NULL,PRIMARY KEY(word_id,path));
 CREATE TABLE occurrence(word_id TEXT REFERENCES word(id),sound TEXT NOT NULL,idx INTEGER NOT NULL,position TEXT NOT NULL,cluster TEXT,before_sound TEXT,after_sound TEXT,letter TEXT,eligibility TEXT NOT NULL,origin TEXT NOT NULL,PRIMARY KEY(word_id,idx));
 CREATE TABLE form(word_id TEXT REFERENCES word(id),origin TEXT NOT NULL,key TEXT NOT NULL,value TEXT NOT NULL,PRIMARY KEY(word_id,origin,key));
@@ -103,7 +103,7 @@ function query(db,q,expected){
  if(q.syllable_type!==undefined)assert(meta.syllable_index_fresh,'Syllable index stale; rebuild syllable classification first');
  if(q.lemma!==undefined)add('w.normalized=?',normalize(str(q.lemma,'lemma')));
  if(q.prefix!==undefined){const p=normalize(str(q.prefix,'prefix'));add('substr(w.normalized,1,length(?))=?',p,p);}
- if(q.weight!==undefined){assert(allowedWeights.includes(q.weight),'Invalid weight');add('w.weight=?',q.weight);}
+ if(q.weight!==undefined){assert(validWeight(q.weight),'Invalid weight');add('w.weight=?',q.weight);}
  for(const k of ['lexical_default','stored_phonetics','has_image','default_category'])if(q[k]!==undefined)assert(typeof q[k]==='boolean','Invalid '+k);
  if(q.lexical_default!==undefined)add('w.lexical_default=?',bool(q.lexical_default));
  if(q.stored_phonetics!==undefined)add('w.stored_phonetics=?',bool(q.stored_phonetics));

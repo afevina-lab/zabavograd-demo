@@ -70,7 +70,7 @@ export function createModularClient(api){
   check(latest.rows?.some(r=>equal(r,row)),'Запись не из последнего просмотра');
   const prior=row.fields?.[path];
   check(prior&&typeof prior.exists==='boolean'&&prior.exists===own(prior,'value'),'Нет точного предыдущего значения');
-  if(path==='/selection/base_weight')check([0,10,20,30,50,70,100].includes(value),'Недопустимый вес');
+  if(path==='/selection/base_weight')check(Number.isFinite(value)&&value>=0&&value<=100,'Вес должен быть от 0 до 100');
   else check(typeof value==='string'&&value.trim()===value&&value.length>0&&value.length<=160,'Недопустимая словоформа');
   return clone({id:row.id,path,expect:prior,value});
  }

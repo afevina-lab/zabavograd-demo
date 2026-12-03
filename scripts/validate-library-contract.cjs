@@ -5,10 +5,10 @@ const schema=JSON.parse(fs.readFileSync(path.join(root,'schemas/library-v2.schem
 // Deliberately limited interpreter for this repository's schema vocabulary.
 // Unknown validation keywords fail rather than silently skipping a constraint.
 function validate(value,rule,location='$'){
- for(const key of Object.keys(rule))assert(['$schema','$defs','$ref','title','description','type','required','properties','items','const'].includes(key),`Unsupported schema keyword ${key}`);
+ for(const key of Object.keys(rule))assert(['$schema','$defs','$ref','title','description','type','required','properties','items','const','minimum','maximum'].includes(key),`Unsupported schema keyword ${key}`);
  if(rule.$ref){assert(rule.$ref.startsWith('#/$defs/'));return validate(value,schema.$defs[rule.$ref.slice(8)],location);}
  if(Object.hasOwn(rule,'const'))assert.deepEqual(value,rule.const,location);
- if(rule.type){const actual=Array.isArray(value)?'array':value===null?'null':typeof value;assert.equal(actual,rule.type,`${location}: type`);if(actual==='number')assert(Number.isFinite(value),location);}
+ if(rule.type){const actual=Array.isArray(value)?'array':value===null?'null':typeof value;assert.equal(actual,rule.type,`${location}: type`);if(actual==='number'){assert(Number.isFinite(value),location);if(rule.minimum!==undefined)assert(value>=rule.minimum,`${location}: minimum`);if(rule.maximum!==undefined)assert(value<=rule.maximum,`${location}: maximum`);}}
  for(const key of rule.required||[])assert(Object.hasOwn(value,key),`${location}: missing ${key}`);
  for(const [key,child]of Object.entries(rule.properties||{}))if(Object.hasOwn(value,key))validate(value[key],child,`${location}.${key}`);
  if(rule.items)value.forEach((item,i)=>validate(item,rule.items,`${location}[${i}]`));

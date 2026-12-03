@@ -3,7 +3,7 @@ import {createModularClient} from './modular-client.mjs';
 const fields=['/meaning','/kind','/part_of_speech','/selection/base_weight','/categories','/illustrations/senses','/phonetic_tags/status','/morphology/status','/morphology/data/diminutive','/morphology/data/plural_nominative','/morphology/data/review_status'];
 const weightPath='/selection/base_weight';
 const PAGE=36;
-const weights=new Set([0,10,20,30,50,70,100]);
+const validWeight=value=>Number.isFinite(value)&&value>=0&&value<=100;
 const draftPrefix='zg-modular-draft-v2:';
 export function parseDraft(raw){
  if(typeof raw!=='string'||raw.length>160*1024)throw Error('Слишком большой или неверный черновик');
@@ -11,7 +11,7 @@ export function parseDraft(raw){
  if(d?.format!=='zabavograd-modular-draft-v2'||!state||!/^[a-f0-9]{64}$/.test(state.source_sha256||'')||!Array.isArray(d.operations)||d.operations.length>30)throw Error('Неверный формат черновика');
  const seen=new Set();
  function valid(op){
-  if(!op||typeof op.id!=='string'||!op.id.length||op.id.length>256||op.id.includes('\0')||op.path!==weightPath||!weights.has(op.value)||op.expect?.exists!==true||!weights.has(op.expect.value)||op.value===op.expect.value||Object.keys(op).length!==4||Object.keys(op.expect).length!==2)throw Error('Неверная операция черновика');
+  if(!op||typeof op.id!=='string'||!op.id.length||op.id.length>256||op.id.includes('\0')||op.path!==weightPath||!validWeight(op.value)||op.expect?.exists!==true||!validWeight(op.expect.value)||op.value===op.expect.value||Object.keys(op).length!==4||Object.keys(op.expect).length!==2)throw Error('Неверная операция черновика');
  }
  for(const op of d.operations){valid(op);if(seen.has(op.id))throw Error('Повторная операция');seen.add(op.id);}
  if(state.job!==null){
@@ -142,22 +142,21 @@ export async function startModularEditor({document=globalThis.document,window=gl
   for(const [label,p] of [['Значение','/meaning'],['Часть речи','/part_of_speech'],['Фонетика','/phonetic_tags/status'],['Морфология','/morphology/status'],['Уменьшительная форма','/morphology/data/diminutive'],['Множественное число','/morphology/data/plural_nominative']]){
    const field=add($('fields'),'div');add(field,'strong',label+': ');add(field,'span',String(val(row,p)??'—'));
   }
-  const label=add($('fields'),'label','Базовый вес'),select=add(label,'select');
-  for(const n of [0,10,20,30,50,70,100]){const o=add(select,'option',String(n));o.value=String(n);}
+  const label=add($('fields'),'label','Базовый вес'),input=add(label,'input');input.type='number';input.min='0';input.max='100';input.step='0.01';
   const saved=val(row,weightPath);
-  if(row.fields?.[weightPath]?.exists&&[0,10,20,30,50,70,100].includes(saved)){
-   select.value=String(draft.get(key(row.id,weightPath))?.value??saved);
-   select.onchange=()=>{
+  if(row.fields?.[weightPath]?.exists&&validWeight(saved)){
+   input.value=String(draft.get(key(row.id,weightPath))?.value??saved);
+   input.onchange=()=>{
     try{
      if(locked||stale||!ready||waiting||review)throw Error('Сначала завершите проверку');
-     const op=c.operation(row,weightPath,Number(select.value)),k=key(row.id,weightPath);
+     const op=c.operation(row,weightPath,Number(input.value)),k=key(row.id,weightPath);
      if(op.value===op.expect.value)draft.delete(k);
      else{if(!draft.has(k)&&draft.size>=30)throw Error('Не более 30 изменений в одном пакете');draft.set(k,op);}
      say('Черновик: '+draft.size+' изменений');persist();
-    }catch(e){window.alert(e.message);select.value=String(draft.get(key(row.id,weightPath))?.value??saved)}
+    }catch(e){window.alert(e.message);input.value=String(draft.get(key(row.id,weightPath))?.value??saved)}
     controls();
    };
-  }else{select.disabled=true;select.dataset.protected='1';add(label,'small','Вес требует отдельной проверки.');}
+  }else{input.disabled=true;input.dataset.protected='1';add(label,'small','Вес требует отдельной проверки.');}
   $('memberships').replaceChildren();
   for(const cat of val(row,'/categories')??[])add($('memberships'),'div',cat.path+(cat.default_selection?' · основная выдача':'')).className='membership';
   $('preview').replaceChildren();

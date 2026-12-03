@@ -60,7 +60,7 @@ test('draft serialization rejects unrecognized fields, duplicate operations and 
  assert.notEqual(draftStorageKey('https://a.example'),draftStorageKey('https://b.example'));
 });
 
-test('import validates all old weights on pinned source without sending any edit',async()=>{
+test('import validates bounded weights on pinned source without sending any edit',async()=>{
  const source='a'.repeat(64),op={id:'a',path:'/selection/base_weight',expect:{exists:true,value:100},value:70};
  const d={format:'zabavograd-modular-draft-v2',controller:{source_sha256:source,job:null},operations:[op]};
  let weight=100,current=source;const calls=[];
