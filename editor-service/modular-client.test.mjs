@@ -52,7 +52,7 @@ test('rejects unsupported operations, stale rows and excess pagination',async()=
  const f=fixture(),c=f.c;f.ready();await c.collect((await c.inspect('a')).ticket);
  assert.throws(()=>c.operation({...row,id:'b'},'/selection/base_weight',70),/последнего просмотра/);
  assert.throws(()=>c.operation(row,'/legacy_source',{}),/недоступно/);
- assert.throws(()=>c.operation(row,'/selection/base_weight',101),/вес/);
+ assert.throws(()=>c.operation(row,'/selection/base_weight',101),/[Вв]ес/);
  await assert.rejects(()=>c.query('sqlite',{limit:41}),/Лимит/);
  await assert.rejects(()=>c.requestPreview({operations:Array(31).fill({})}),/30 операций/);
 });
