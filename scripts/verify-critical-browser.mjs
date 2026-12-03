@@ -13,40 +13,43 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 // canvas once per viewport in a single matrix job, using real pointer input.
 async function verifyPhaserPilot(api,width,height){
  const {cmd,evaluate,until,screenshot,origin}=api;
- await cmd('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+ const reducedMotion=width<600;
+ await cmd('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:reducedMotion?'reduce':'no-preference'}]});
  try{
   await cmd('Page.navigate',{url:origin+'?game=phaser-preview'});
-  await until("!!document.querySelector('[data-phaser-pilot] canvas')");
-  await sleep(900);
-  const field=await evaluate("(()=>{const e=document.querySelector('[data-phaser-pilot] canvas'),r=e.getBoundingClientRect();return {left:r.left,top:r.top,width:r.width,height:r.height}})()");
+  const canvas="document.querySelector('[data-phaser-pilot] canvas')";
+  const ready=canvas+"?.dataset.phaserState==='ready'";
+  await until(ready,30000);
+  const field=await evaluate("(()=>{const e="+canvas+",r=e.getBoundingClientRect();return {left:r.left,top:r.top,width:r.width,height:r.height,centers:JSON.parse(e.dataset.cardCenters)}})()");
   assert(field.width>40&&field.height>40&&field.left>=-1&&field.top>=-1&&field.left+field.width<=width+2&&field.top+field.height<=height+2,'Phaser canvas outside viewport');
+  assert.equal(field.centers.length,6,'Unexpected deck size');
   await screenshot('phaser-pilot-'+width);
-  const layout=Array.from({length:5},(_,i)=>i+2).map(cols=>({cols,size:Math.min((field.width-36-(cols-1)*12)/cols,(field.height-36-(Math.ceil(6/cols)-1)*12)/Math.ceil(6/cols))})).sort((a,b)=>b.size-a.size)[0];
-  const rows=Math.ceil(6/layout.cols),positions=Array.from({length:6},(_,i)=>{
-   const row=Math.floor(i/layout.cols),col=i%layout.cols,count=Math.min(layout.cols,6-row*layout.cols);
-   return {x:Math.round(field.left+field.width/2+(col-(count-1)/2)*(layout.size+12)),y:Math.round(field.top+field.height/2+(row-(rows-1)/2)*(layout.size+12))};
-  });
+  const positions=field.centers.map(p=>({x:Math.round(field.left+p.x*field.width),y:Math.round(field.top+p.y*field.height)}));
   const click=async p=>{
+   assert(await evaluate("document.elementFromPoint("+p.x+","+p.y+")===("+canvas+")"),'Canvas input is obstructed at '+JSON.stringify(p));
    if(width<600){
     await cmd('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[p]});
     await cmd('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
    }else{
+    await cmd('Input.dispatchMouseEvent',{type:'mouseMoved',x:p.x,y:p.y});
     await cmd('Input.dispatchMouseEvent',{type:'mousePressed',x:p.x,y:p.y,button:'left',clickCount:1});
     await cmd('Input.dispatchMouseEvent',{type:'mouseReleased',x:p.x,y:p.y,button:'left',clickCount:1});
    }
-   await sleep(120);
   };
-  // The actual shuffled deck is unknown. Card 0 must match exactly one of
-  // the other five; failed attempts close naturally rather than injecting state.
+  // Actual shuffled deck. No injected state or answer key.
   let found=false;
   for(let i=1;i<6&&!found;i++){
-   await click(positions[0]);await click(positions[i]);await sleep(650);
-   found=await evaluate("document.querySelector('[aria-live=polite]')?.textContent?.includes('1/3')===true");
+   await click(positions[0]);
+   await until(ready+"&&"+canvas+".dataset.openCount==='1'",5000);
+   await click(positions[i]);
+   await until(ready+"&&"+canvas+".dataset.openCount==='0'",8000);
+   found=await evaluate(canvas+".dataset.matchedCount==='1'");
   }
   assert(found,'Phaser memory failed to accept a matching pair');
+  await until("document.querySelector('[data-phaser-progress]')?.textContent?.includes('1/3')===true",5000);
   assert(await evaluate("!document.querySelector('[data-phaser-pilot] .v-scene-layers')"),'Scenery must not belong to Phaser canvas host');
   await screenshot('phaser-pilot-matched-'+width);
-  return {game:'phaser-preview',width,height,started:true,action:true,reducedMotion:true};
+  return {game:'phaser-preview',width,height,started:true,action:true,reducedMotion};
  }finally{await cmd('Emulation.setEmulatedMedia',{features:[]});}
 }
 
