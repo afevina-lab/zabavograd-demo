@@ -44,19 +44,16 @@ class MemoryPilotScene extends Scene{
     art=this.add.text(0,0,card.word.label,{fontFamily:'sans-serif',fontSize:'12px',color:'#384738',align:'center',wordWrap:{width:76}}).setOrigin(.5);
    }
    art.setVisible(false);
-   const node=this.add.container(0,0,[front,art,back]);
-   this.views.push({card,node,front,back,art,size:100,gone:false});
+   const node=this.add.container(0,0,[front,art,back]).setSize(100,100).setInteractive({useHandCursor:true});
+   const view:ViewCard={card,node,front,back,art,size:100,gone:false};
+   this.views.push(view);
+   node.on('pointerdown',()=>{if(this.ready&&!this.busy&&!view.gone)this.choose(view);});
   }
   playGameSound('deal',this.theme,!this.quiet);
   this.ready=true;
   this.layout();
   this.scale.on('resize',this.onResize,this);
   this.events.once('shutdown',()=>this.scale.off('resize',this.onResize,this));
-  this.input.on('pointerdown',(p:{x:number;y:number})=>{
-   if(this.busy||!this.ready)return;
-   const hit=this.views.find(v=>!v.gone&&Math.abs(v.node.x-p.x)<=v.size/2&&Math.abs(v.node.y-p.y)<=v.size/2);
-   if(hit)this.choose(hit);
-  });
   this.reportState();
   if(!this.calm){
    this.views.forEach((v,i)=>{
@@ -64,9 +61,10 @@ class MemoryPilotScene extends Scene{
     v.node.setAlpha(0).setY(y+Math.min(24,v.size*.2));
     this.tweens.add({targets:v.node,y,alpha:1,duration:MOTION.layoutMs,delay:i*40,ease:'Cubic.easeOut'});
    });
-   this.busy=true;this.time.delayedCall(MOTION.layoutMs+this.views.length*40,()=>{this.busy=false;this.layout();});
+   this.setBusy(true);this.time.delayedCall(MOTION.layoutMs+this.views.length*40,()=>{this.setBusy(false);this.layout();});
   }
  }
+ private setBusy(busy:boolean){this.busy=busy;this.game.canvas.dataset.phaserState=busy?'busy':'ready';}
  private onResize(){if(this.ready&&!this.busy)this.layout();}
  private layout(){
   const w=this.scale.width,h=this.scale.height;
@@ -81,6 +79,12 @@ class MemoryPilotScene extends Scene{
    v.node.setPosition(w/2+(col-(count-1)/2)*(size+gap),h/2+(row-(rows-1)/2)*(size+gap));
    if(!v.gone)v.node.setScale(size/100).setAlpha(1);
   });
+  // Read-only rendered geometry for browser checks; no game-state injection.
+  const canvas=this.game.canvas;
+  canvas.dataset.phaserState=this.busy?'busy':'ready';
+  canvas.dataset.cardCenters=JSON.stringify(this.views.map(v=>({x:v.node.x/w,y:v.node.y/h})));
+  canvas.dataset.openCount=String(this.round.open.length);
+  canvas.dataset.matchedCount=String(this.round.matched.length);
  }
  private reportState(){this.report({matched:this.round.matched.length,total:this.round.deck.length/2,done:this.round.phase==='won'});}
  private face(v:ViewCard,open:boolean,done:()=>void){
@@ -95,7 +99,7 @@ class MemoryPilotScene extends Scene{
  private choose(v:ViewCard){
   const previous=this.round,next=flip(previous,v.card.key);
   if(next===previous)return;
-  this.round=next;this.busy=true;
+  this.round=next;this.setBusy(true);
   const matched=next.matched.length>previous.matched.length;
   playGameSound(matched?'match':next.open.length===2?'wrong':'flip',this.theme,!this.quiet);
   this.face(v,true,()=>{
@@ -108,19 +112,19 @@ class MemoryPilotScene extends Scene{
     if(!this.calm)for(const card of pair)this.tweens.add({targets:card.node,angle:3,duration:90,yoyo:true,repeat:1,ease:'Sine.easeInOut',onComplete:()=>{card.node.setAngle(0);}});
     this.time.delayedCall(this.calm?500:MOTION.flipBackMs,()=>{
      let pending=pair.length;
-     pair.forEach(card=>this.face(card,false,()=>{if(--pending===0){this.round={...this.round,open:[]};this.busy=false;this.layout();}}));
+     pair.forEach(card=>this.face(card,false,()=>{if(--pending===0){this.round={...this.round,open:[]};this.setBusy(false);this.layout();}}));
     });return;
    }
-   this.busy=false;this.layout();
+   this.setBusy(false);this.layout();
   });
  }
  private animatePair(pair:ViewCard[]){
   const camera=this.cameras.main,w=this.scale.width,h=this.scale.height;
   const phone=Math.min(window.innerWidth,window.innerHeight)<=600;
   const finish=()=>{
-   pair.forEach(v=>{v.gone=true;v.node.setVisible(false);});
+   pair.forEach(v=>{v.gone=true;v.node.disableInteractive().setVisible(false);});
    if(this.round.phase==='won')playGameSound('win',this.theme,!this.quiet);
-   this.busy=false;this.layout();this.reportState();
+   this.setBusy(false);this.layout();this.reportState();
   };
   if(this.calm){finish();return;}
   const target=framePair({width:w,height:h},pair.map(v=>({x:v.node.x,y:v.node.y,size:v.size})));
@@ -164,9 +168,9 @@ function Canvas({words,theme,quiet,report}:{words:Word[];theme:ThemeId;quiet:boo
     game=new Game({type:AUTO,parent:host,transparent:true,width:host.clientWidth,height:host.clientHeight,scale:{mode:Scale.RESIZE},scene:[new MemoryPilotScene(words,theme,report,quiet)]});
    }
   });observer.observe(host);
-  return()=>{observer.disconnect();game?.destroy(true);};
+  return()=>{observer.disconnect();game?.destroy(true);host.replaceChildren();};
  },[words,theme,quiet,report]);
- return <div ref={ref} data-phaser-pilot="true" aria-label="Экспериментальное игровое поле Phaser" style={{position:'absolute',inset:0,zIndex:3,overflow:'hidden'}}/>;
+ return <div ref={ref} data-phaser-pilot="true" aria-label="Экспериментальное игровое поле Phaser" style={{position:'absolute',inset:0,zIndex:3,overflow:'hidden',touchAction:'none'}}/>;
 }
 
 export default function PhaserMemoryPilot(){
@@ -186,7 +190,7 @@ export default function PhaserMemoryPilot(){
    <label>Пары <select value={count} onChange={e=>{const n=Number(e.target.value);setCount(n);setReport({matched:0,total:n,done:false});}}>{[3,4,6,8,10].map(n=><option key={n}>{n}</option>)}</select></label>
    <label><input type="checkbox" checked={quiet} onChange={e=>{setQuiet(e.target.checked);setReport({matched:0,total:count,done:false});}}/> Без звука</label>
    <button onClick={()=>{setSeed(n=>n+1);setReport({matched:0,total:count,done:false});}}>Новая игра</button>
-   <span aria-live="polite">{report.done?'Все пары найдены!':`Пары: ${report.matched}/${report.total}`}</span>
+   <span data-phaser-progress="true" aria-live="polite">{report.done?'Все пары найдены!':`Пары: ${report.matched}/${report.total}`}</span>
   </header>
   <GameStage theme={theme} style={{position:'relative',flex:'1 1 0',minHeight:0,overflow:'hidden'}}>{error?<p role="alert">{error}</p>:selected.length===count?<Canvas words={selected} theme={theme} quiet={quiet} report={setReport}/>:<p>Загрузка учебного материала…</p>}</GameStage>
  </GameScreen>;
