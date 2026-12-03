@@ -13,11 +13,12 @@ import {arithmeticDeck,type ConveyorCard} from '../conveyor.ts';
 import {mazeWordPools} from '../maze-material.ts';
 import {createMaze,initialMaze,fixedMazeDimensions,moveMaze,type MazeBoard,type MazeProgress,type MazeMode,type MazeGrid,type MazeArrowPresentation,type MazeDirectionDisplay} from '../maze.ts';
 type Round={board:MazeBoard<ConveyorCard>;target?:string};
+type MazeMaterial='pictures'|'words';
 export function useMazeController(){
  const {words,error}=useLibrary(),[theme,setTheme]=useTheme(),[learning,setLearning]=useState(initialLearning),[filters,setFilters]=useState(defaultFilters);
  const [grid,setGrid]=useState<MazeGrid>('7x4'),[result,setResult]=useState(false),[launchError,setLaunchError]=useState('');
- const [mode,setMode]=useState<MazeMode>('rule'),[arrowPresentation,setArrowPresentation]=useState<MazeArrowPresentation>('sequential'),[directionDisplay,setDirectionDisplay]=useState<MazeDirectionDisplay>('arrows'),[trackRoute,setTrackRoute]=useState(true),[materialOverride,setMaterialOverride]=useState<string|null>(null),[sound,setSound]=useState(true),[shuffleKey,setShuffleKey]=useState(0);
- const material=materialOverride??(['automation','differentiation'].includes(learning.mode)&&defaultPresentation(learning)==='pictures'?'mixed':defaultPresentation(learning)),setMaterial=(v:string)=>setMaterialOverride(v);
+ const [mode,setMode]=useState<MazeMode>('rule'),[arrowPresentation,setArrowPresentation]=useState<MazeArrowPresentation>('sequential'),[directionDisplay,setDirectionDisplay]=useState<MazeDirectionDisplay>('arrows'),[trackRoute,setTrackRoute]=useState(true),[materialOverride,setMaterialOverride]=useState<MazeMaterial|null>(null),[sound,setSound]=useState(true),[shuffleKey,setShuffleKey]=useState(0);
+ const material=materialOverride??defaultPresentation(learning),setMaterial=(v:MazeMaterial)=>setMaterialOverride(v);
  const [board,setBoard]=useState<MazeBoard<ConveyorCard>|null>(null),[target,setTarget]=useState<string>(),[progress,setProgress]=useState<MazeProgress>(initialMaze),[paused,setPaused]=useState(false),[feedback,setFeedback]=useState<{target:number;correct:boolean}|null>(null);
  const lastRoute=useRef<number[]>([]),current=useRef(progress),locked=useRef(false);current.current=progress;
  const roundPlan=useRoundPlan<Round>('maze'),limits=useGameLimits(!!board&&!progress.finished,paused||!!feedback);

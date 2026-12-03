@@ -48,7 +48,7 @@ export function partitionDifferentiation(words:Word[],l:Learning,target:string){
 export function pickUniqueMaterial<T>(items:T[],count:number,key:(v:T)=>string,rng=Math.random,weight:(v:T)=>number=()=>1):T[]{
  const unique=[...new Map(items.map(v=>[key(v),v])).values()],out:T[]=[];
  if(count>0&&!unique.length)throw Error('Недостаточно подходящих карточек.');
- while(out.length<count){const remaining=[...unique];while(remaining.length&&out.length<count){let r=rng()*remaining.reduce((s,v)=>s+Math.max(.001,weight(v)),0),i=0;while(i<remaining.length-1&&r>=Math.max(.001,weight(remaining[i])))r-=Math.max(.001,weight(remaining[i++]));out.push(remaining.splice(i,1)[0])}}
+ while(out.length<count){const remaining=[...unique];while(remaining.length&&out.length<count){const adjusted=(v:T)=>Math.max(.001,weight(v))**2;let r=rng()*remaining.reduce((s,v)=>s+adjusted(v),0),i=0;while(i<remaining.length-1&&r>=adjusted(remaining[i]))r-=adjusted(remaining[i++]);out.push(remaining.splice(i,1)[0])}}
  return out;
 }
 export function pickDistractors(words:Word[],count:number,l:Learning,rng=Math.random):Word[]{
