@@ -26,7 +26,7 @@ export default function MazeSettings({context:c}:{context:ReturnType<typeof useM
     <label className="v-choice check"><input type="checkbox" checked={c.trackRoute} onChange={e=>c.setTrackRoute(e.target.checked)}/>Слежение за маршрутом</label>
    </>}
    {c.mode==='rule'&&supportsDistractorChoice(c.learning)&&<label>Неверные ответы<SelectControl value={c.learning.distractorMode||'similar'} onChange={e=>c.setLearning(l=>({...l,distractorMode:e.target.value as 'similar'|'varied'}))}><option value="similar">Похожие</option><option value="varied">Разнообразные</option></SelectControl></label>}
-   {c.learning.mode!=='math'&&c.learning.mode!=='exercise'&&<label>Карточки<SelectControl aria-label="Вид карточек" value={c.material} onChange={e=>c.setMaterial(e.target.value)}><option value="mixed">Картинки, при отсутствии — слова</option><option value="pictures">Только картинки</option><option value="words">Слова и буквы</option></SelectControl></label>}
+   {c.learning.mode!=='math'&&c.learning.mode!=='exercise'&&<label>Карточки<SelectControl aria-label="Вид карточек" value={c.material} onChange={e=>c.setMaterial(e.target.value)}><option value="pictures">Только картинки</option><option value="words">Слова и буквы</option></SelectControl></label>}
   </section>,
   rules:<section className="v-settings-section settings-block">{c.roundPlan.settings()}{c.limits.settings}</section>,
   appearance:<section className="v-settings-section settings-block"><h2>Оформление</h2><ThemePicker theme={c.theme} setTheme={c.setTheme}/></section>,
