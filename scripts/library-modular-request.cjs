@@ -47,19 +47,30 @@ function keys(x,allowed){
  for(const k of Object.keys(x))assert(allowed.includes(k),'Unexpected key '+k);
 }
 function validate(r){
- keys(r,['version','mode','source_sha256','operations','semantic_operations','review_decisions','import_operations','preview_sha256']);
+ keys(r,['version','mode','source_sha256','operations','semantic_operations','review_decisions','import_operations','preview_sha256','updates']);
  assert(r.version===1&&['preview','candidate'].includes(r.mode),'Expected preview or candidate request v1');
  assert(/^[a-f0-9]{64}$/.test(r.source_sha256||''),'Exact source fingerprint required');
  if(r.mode==='candidate')assert(/^[a-f0-9]{64}$/.test(r.preview_sha256||''),'Candidate requires preview fingerprint');
  else assert(!Object.hasOwn(r,'preview_sha256'),'Preview must not carry preview fingerprint');
  assert(Array.isArray(r.operations),'operations must be an array');
+ const updates=r.updates??[];assert(Array.isArray(updates),'updates must be an array');const selected=new Set();
+ for(const u of updates){
+  keys(u,['domain','id','value']);assert(['phonetic','morphology','relation'].includes(u.domain)&&typeof u.id==='string'&&u.id.length>0,'Invalid update');
+  assert(!selected.has(u.domain+':'+u.id),'Duplicate update');selected.add(u.domain+':'+u.id);
+  if(u.domain==='relation'){assert(u.value===null||u.value&&u.value.id===u.id&&typeof u.value.type==='string','Invalid relation update');}
+  else{assert(u.value&&typeof u.value.status==='string'&&(u.value.data===null||typeof u.value.data==='object'&&!Array.isArray(u.value.data)),'Invalid analysis header');
+   if(u.domain==='phonetic'&&u.value.data?.sound_tokens)phoneticReview.validateSoundData(u.value.data);
+   if(u.domain==='morphology')for(const p of [u.value.data?.automatic_proposal,u.value.data?.approved_form_subset])if(p?.forms)assert(Object.values(p.forms).every(v=>typeof v==='string'&&v.trim().length>0),'Invalid forms');
+  }
+ }
+
  const semantic=r.semantic_operations??[];assert(Array.isArray(semantic),'semantic_operations must be an array');
  const decisions=r.review_decisions??[];assert(Array.isArray(decisions),'review_decisions must be an array');
  const imports=r.import_operations??[];assert(Array.isArray(imports),'import_operations must be an array');
  assert(!imports.length||(!r.operations.length&&!semantic.length&&!decisions.length),'Import requires a separate request');
  for(const o of imports)importer.validate(o);
  assert(!decisions.length||(!r.operations.length&&!semantic.length),'Decisions require a separate request on existing proposals');
- assert(r.operations.length+semantic.length+decisions.length+imports.length>=1&&r.operations.length+semantic.length+decisions.length+imports.length<=30,'1..30 operations required');
+ assert(r.operations.length+semantic.length+decisions.length+imports.length<=30&&updates.length<=2500&&r.operations.length+semantic.length+decisions.length+imports.length+updates.length>=1,'1..30 operations and 1..2500 updates required');
  for(const d of decisions)editorialDecisions.validate(d);
  for(const op of semantic)semanticReview.validateOperation(op);
  for(const o of r.operations){
@@ -73,6 +84,24 @@ function validate(r){
   else assert.fail('Path not enabled for remote modular edits: '+o.path);
  }
  return r;
+}
+function applyUpdates(db,updates){
+ const out=structuredClone(db),byId=new Map(out.entries.map(e=>[e.id,e])),changes=[];
+ for(const u of updates){
+  if(u.domain==='relation'){
+   const index=out.relations.findIndex(r=>r.id===u.id);assert(index>=0||u.value,'Unknown relation '+u.id);
+   if(u.value===null)out.relations.splice(index,1);
+   else{const value=structuredClone(u.value);for(const key of ['subject','object','child','parent','male','female','offspring'])if(value[key]?.id){const e=byId.get(value[key].id);assert(e,'Unknown relation target');value[key].lemma=e.lemma;}
+    if(value.subject&&value.object){value.inverse_type=require('./semantic-review.cjs').relationPolicy(value.type).inverse;value.approval??={status:'automatic',usable_for_generation:true};value.provenance??={source:'zabavograd_editorial',revision:'canonical-data-update-v1'};}
+    if(index<0)out.relations.push(value);else out.relations[index]=value;
+   }
+  }else{
+   const e=byId.get(u.id);assert(e,'Unknown entry '+u.id);const field=u.domain==='phonetic'?'phonetic_tags':'morphology',machine=u.domain==='phonetic'?'phonetic':'morphology';
+   e[field]=structuredClone(u.value);if(e.machine_analysis){delete e.machine_analysis[machine];if(!Object.keys(e.machine_analysis).length)delete e.machine_analysis;}
+  }
+  changes.push({id:u.id,domain:u.domain,path:u.domain==='relation'?'/relations/'+u.id:u.domain==='phonetic'?'/phonetic_tags':'/morphology',removed:u.value===null});
+ }
+ require('./semantic-review.cjs').validateExport(out);return {db:out,changes};
 }
 function prepare(current,r,{assetDir}={}){
  validate(r);
@@ -89,9 +118,11 @@ function prepare(current,r,{assetDir}={}){
  if(r.semantic_operations?.length){const next=semanticReview.plan(planned.db,r.semantic_operations);planned={db:next.db,changes:[...planned.changes,...next.changes]};}
  if(r.review_decisions?.length){const next=editorialDecisions.plan(planned.db,r.review_decisions);planned={db:next.db,changes:next.changes};}
  if(r.import_operations?.length)planned=importer.plan(current.db,r.import_operations,undefined,assetDir);
+ if(r.updates?.length){const next=applyUpdates(planned.db,r.updates);planned={db:next.db,changes:[...planned.changes,...next.changes]};}
  const newManifest=build(planned.db).manifest,changes=planned.changes;
  const diff=delta(current.manifest,newManifest),target=fingerprint(planned.db);
  const preview={version:1,source_sha256:current.source_sha256,result_source_sha256:target,operations:r.operations,changes,delta:diff};
+ if(r.updates?.length)preview.updates=r.updates;
  if(reviews.length)preview.phonetic_reviews=reviews;
  if(r.semantic_operations?.length)preview.semantic_operations=r.semantic_operations;
  if(r.review_decisions?.length)preview.review_decisions=r.review_decisions;
