@@ -1,0 +1,1 @@
+import{W as e}from"./task-material-policy-DbCL9RPz.js";import{x as t}from"./model-kbusjNum.js";var n=t();function r({l:t,setL:r}){return(0,n.jsx)(e,{className:`v-choice v-text-display-setting check text-display-setting`,kind:`switch`,label:`Разделить на слоги`,checked:!!t.reading?.splitSyllables,onChange:e=>r({...t,reading:{...t.reading,splitSyllables:e}})})}export{r as t};
