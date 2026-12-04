@@ -14,10 +14,11 @@ const scoped=require('./semantic-scopes.cjs');
 scoped.validate(db,{assetPath:src=>'public'+src});
 const scopedIndex=scoped.build(db);
 const semantic=require('./semantic-review.cjs').validateExport(db);
+const relationById=new Map(db.relations.map(r=>[r.id,r]));
 const relationIndex=new Map(),entryIndex=new Map(db.entries.map(e=>[e.id,e]));
-for(const r of semantic.relations){const rows=relationIndex.get(r.subject_id)||[];const target=entryIndex.get(r.object_id);rows.push({type:r.type,targetId:r.object_id,label:target.lemma,forms:require('./library-generation-data.cjs').generationData(target).forms});relationIndex.set(r.subject_id,rows);}
-for(const family of semantic.families)for(const adult of [family.male_id,family.female_id])if(adult&&family.offspring_id){const rows=relationIndex.get(adult)||[],target=entryIndex.get(family.offspring_id);rows.push({type:'offspring',targetId:target.id,label:target.lemma});relationIndex.set(adult,rows);}
-function exportVariant(v){const depictedFacts=scopedIndex.variant(v);return {id:v.id,src:v.src,bounds:v.bounds,depictedCount:require('./library-quantity-observations.cjs').depictedCount(v),...(depictedFacts?{depictedFacts}:{})};}
+for(const r of semantic.relations){const rows=relationIndex.get(r.subject_id)||[];const target=entryIndex.get(r.object_id);rows.push({type:r.type,targetId:r.object_id,label:target.lemma,characteristicness:relationById.get(r.id)?.characteristicness,forms:require('./library-generation-data.cjs').generationData(target).forms});relationIndex.set(r.subject_id,rows);}
+for(const family of semantic.families)for(const adult of [...new Set([family.male_id,family.female_id,family.adult_id])])if(adult&&family.offspring_id){const rows=relationIndex.get(adult)||[],target=entryIndex.get(family.offspring_id);rows.push({type:'offspring',targetId:target.id,label:target.lemma,characteristicness:'characteristic'});relationIndex.set(adult,rows);}
+function exportVariant(v){const depictedFacts=scopedIndex.variant(v);return {id:v.id,src:v.src,bounds:v.bounds,lexicalContext:v.lexical_context,scopedRelations:v.scoped_relations,depictedCount:require('./library-quantity-observations.cjs').depictedCount(v),...(depictedFacts?{depictedFacts}:{})};}
 const genericParents=new Map();
 for(const r of db.relations||[]){
  if(r.type!=='is_a'||r.approval?.status==='verified_research_only')continue;
@@ -89,6 +90,10 @@ const entries=db.entries.map(e=>{
   // be drawn again as a second copy of the same meaning in an exercise.
   weight:e.same_lexical_meaning_as?0:(e.selection?.base_weight??0),
   taskWeights:e.selection?.task_overrides||null,
+  categoryTypicality:Object.fromEntries(e.categories.filter(c=>c.typicality).map(c=>[c.path,c.typicality])),
+  acquisitionAge:e.selection?.familiarity_resolution?.estimated_aoa??e.selection?.familiarity?.components?.aoa?.value??undefined,
+  imageability:e.imageability?.level,
+  offspringOf:e.selection?.familiarity_resolution?.method==='offspring_80_percent'?e.selection.familiarity_resolution.parent_id:undefined,
   generalization:e.generalization||null,
   kindOf:genericParents.get(e.id)||[], // direct typed semantic relations
   genusAncestors:genusAncestors(e.id), // inferred transitive genus membership for exercises
