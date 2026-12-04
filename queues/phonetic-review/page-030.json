@@ -1,60 +1,5 @@
 [
   {
-    "id": "ru-sem-20261105-11add953",
-    "lemma": "тушить",
-    "weight": 47.49
-  },
-  {
-    "id": "lex-v2-d181d0bad183d0bad0b0",
-    "lemma": "скука",
-    "weight": 47.44
-  },
-  {
-    "id": "ru-attr-20261109-124",
-    "lemma": "дружно",
-    "weight": 47.4
-  },
-  {
-    "id": "ru-r-064",
-    "lemma": "расчёска",
-    "weight": 47.4
-  },
-  {
-    "id": "lex-v2-d0b6d0b5d0bbd183d0b4d0bed0ba",
-    "lemma": "желудок",
-    "weight": 47.3
-  },
-  {
-    "id": "modular-noun-b9e83f6976d030f7ab32cdbe",
-    "lemma": "сирень",
-    "weight": 47.3
-  },
-  {
-    "id": "ru-attr-20261109-043",
-    "lemma": "морозный",
-    "weight": 47.3
-  },
-  {
-    "id": "ru-r-074",
-    "lemma": "самовар",
-    "weight": 47.3
-  },
-  {
-    "id": "ru-r-093",
-    "lemma": "черника",
-    "weight": 47.3
-  },
-  {
-    "id": "modular-noun-1994f87bd9158fa842e14d3a",
-    "lemma": "перемена",
-    "weight": 47.27
-  },
-  {
-    "id": "ru-attr-20261109-081",
-    "lemma": "поздний",
-    "weight": 47.26
-  },
-  {
     "id": "modular-noun-f45af69fe471b36198b4c93b",
     "lemma": "открытка",
     "weight": 47.23
@@ -198,5 +143,60 @@
     "id": "modular-noun-8f871b39f044ba793fe4c12b",
     "lemma": "кормушка",
     "weight": 46.26
+  },
+  {
+    "id": "ru-noun-extra-20261109-037",
+    "lemma": "сосулька",
+    "weight": 46.26
+  },
+  {
+    "id": "lex-v2-d0b5d0bdd0bed182",
+    "lemma": "енот",
+    "weight": 46.2
+  },
+  {
+    "id": "modular-noun-dfc25bef5ff331ece09de482",
+    "lemma": "судья",
+    "weight": 46.2
+  },
+  {
+    "id": "ru-attr-20261109-088",
+    "lemma": "уличный",
+    "weight": 46.2
+  },
+  {
+    "id": "ru-new-20261102-0087",
+    "lemma": "овал",
+    "weight": 46.2
+  },
+  {
+    "id": "ru-r-005",
+    "lemma": "брусника",
+    "weight": 46.19
+  },
+  {
+    "id": "ru-noun-20261109-0042",
+    "lemma": "скакалка",
+    "weight": 46.13
+  },
+  {
+    "id": "ru-plant-20261104-d180d0b5d0b4d18cd0bad0b0",
+    "lemma": "редька",
+    "weight": 46.13
+  },
+  {
+    "id": "ru-action-20261109-0103",
+    "lemma": "нарезать",
+    "weight": 46.1
+  },
+  {
+    "id": "ru-home-20261105-4c8c0c22",
+    "lemma": "перила",
+    "weight": 46.1
+  },
+  {
+    "id": "ru-r-077",
+    "lemma": "сковорода",
+    "weight": 46.1
   }
 ]

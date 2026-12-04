@@ -1,10 +1,5 @@
 [
   {
-    "id": "ru-images-20261105-158_lampa",
-    "lemma": "лампа",
-    "weight": 52.4
-  },
-  {
     "id": "ru-noun-20261109-0002",
     "lemma": "юбка",
     "weight": 52.34
@@ -198,5 +193,10 @@
     "id": "lex-v2-d0b2d0bed0b5d0bdd0bdd18bd0b9",
     "lemma": "военный",
     "weight": 51.25
+  },
+  {
+    "id": "lex-v2-d0b3d0bed180d0b4d0bed181d182d18c",
+    "lemma": "гордость",
+    "weight": 51.21
   }
 ]

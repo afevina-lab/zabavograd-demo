@@ -1,60 +1,5 @@
 [
   {
-    "id": "ru-plant-20261104-d188d0bfd0b8d0bdd0b0d182",
-    "lemma": "шпинат",
-    "weight": 11.5
-  },
-  {
-    "id": "lex-v2-d0bcd0b8d0b4d0b8d18f",
-    "lemma": "мидия",
-    "weight": 11.4
-  },
-  {
-    "id": "ru-plant-20261104-d0bad180d0bed0bad183d181",
-    "lemma": "крокус",
-    "weight": 10.4
-  },
-  {
-    "id": "lex-v2-d182d180d18fd181d0bed0b3d183d0b7d0bad0b0",
-    "lemma": "трясогузка",
-    "weight": 10.1
-  },
-  {
-    "id": "ru-plant-20261104-d0b4d180d0b0d186d0b5d0bdd0b0",
-    "lemma": "драцена",
-    "weight": 10
-  },
-  {
-    "id": "lex-v2-d182d0b5d180d0bcd0b8d182",
-    "lemma": "термит",
-    "weight": 9.98
-  },
-  {
-    "id": "ru-plant-20261104-d0b3d0b5d0bed180d0b3d0b8d0bd",
-    "lemma": "георгин",
-    "weight": 9.98
-  },
-  {
-    "id": "ru-plant-20261104-d181d0b5d0bbd18cd0b4d0b5d180d0b5d0b9",
-    "lemma": "сельдерей",
-    "weight": 9.4
-  },
-  {
-    "id": "ru-plant-20261104-d181d0bcd0bed180d187d0bed0ba",
-    "lemma": "сморчок",
-    "weight": 9.34
-  },
-  {
-    "id": "ru-sem-20261105-8c7cc097",
-    "lemma": "керамический",
-    "weight": 9.3
-  },
-  {
-    "id": "ru-new-20261102-0095",
-    "lemma": "призма",
-    "weight": 9.2
-  },
-  {
     "id": "lex-v2-d183d181d182d180d0b8d186d0b0",
     "lemma": "устрица",
     "weight": 9
@@ -197,6 +142,61 @@
   {
     "id": "ru-action-20261109-0135",
     "lemma": "повторять",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0154",
+    "lemma": "причёсываться",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0176",
+    "lemma": "разуваться",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0183",
+    "lemma": "расчёсывать",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0184",
+    "lemma": "расчёсываться",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0211",
+    "lemma": "спускаться",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-0213",
+    "lemma": "становиться",
+    "weight": 0
+  },
+  {
+    "id": "ru-action-20261109-gladit-stroke",
+    "lemma": "гладить",
+    "weight": 0
+  },
+  {
+    "id": "ru-attr-20261109-002",
+    "lemma": "чёрный",
+    "weight": 0
+  },
+  {
+    "id": "ru-attr-20261109-015",
+    "lemma": "тёмный",
+    "weight": 0
+  },
+  {
+    "id": "ru-attr-20261109-040",
+    "lemma": "тёплый",
+    "weight": 0
+  },
+  {
+    "id": "ru-attr-20261109-061",
+    "lemma": "порванный",
     "weight": 0
   }
 ]

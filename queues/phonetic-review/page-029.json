@@ -1,65 +1,5 @@
 [
   {
-    "id": "ru-action-20261109-0096",
-    "lemma": "мяукать",
-    "weight": 48.7
-  },
-  {
-    "id": "ru-new-20261102-0076",
-    "lemma": "фейерверк",
-    "weight": 48.69
-  },
-  {
-    "id": "ru-home-20261105-ea9cbc4b",
-    "lemma": "бокал",
-    "weight": 48.63
-  },
-  {
-    "id": "ru-noun-20261109-0049",
-    "lemma": "скрипка",
-    "weight": 48.6
-  },
-  {
-    "id": "ru-r-add-d0bed185d180d0b0d0bdd0bdd0b8d0ba",
-    "lemma": "охранник",
-    "weight": 48.6
-  },
-  {
-    "id": "lex-v2-d0bfd182d0b5d0bdd0b5d186",
-    "lemma": "птенец",
-    "weight": 48.59
-  },
-  {
-    "id": "ru-attr-20261109-041",
-    "lemma": "прохладный",
-    "weight": 48.59
-  },
-  {
-    "id": "ru-attr-20261109-096",
-    "lemma": "одинаковый",
-    "weight": 48.5
-  },
-  {
-    "id": "modular-noun-666de362fdee772ce3c6ed41",
-    "lemma": "шланг",
-    "weight": 48.46
-  },
-  {
-    "id": "ru-new-20261108-4f67adafc5",
-    "lemma": "шуба",
-    "weight": 48.44
-  },
-  {
-    "id": "ru-noun-20261109-0013",
-    "lemma": "комбинезон",
-    "weight": 48.43
-  },
-  {
-    "id": "ru-new-20261102-0029",
-    "lemma": "икра",
-    "weight": 48.4
-  },
-  {
     "id": "ru-noun-20261109-0036",
     "lemma": "мозаика",
     "weight": 48.4
@@ -160,6 +100,11 @@
     "weight": 47.8
   },
   {
+    "id": "ru-noun-20261109-0023",
+    "lemma": "варежка",
+    "weight": 47.8
+  },
+  {
     "id": "ru-plant-20261104-d181d182d0b2d0bed0bb3ad181d182d0b2d0bed0bb20d0b4d0b5d180d0b5d0b2d0b0",
     "lemma": "ствол",
     "weight": 47.8
@@ -198,5 +143,60 @@
     "id": "ru-home-20261105-442b0155",
     "lemma": "вешалка",
     "weight": 47.54
+  },
+  {
+    "id": "ru-sem-20261105-11add953",
+    "lemma": "тушить",
+    "weight": 47.49
+  },
+  {
+    "id": "lex-v2-d181d0bad183d0bad0b0",
+    "lemma": "скука",
+    "weight": 47.44
+  },
+  {
+    "id": "ru-attr-20261109-124",
+    "lemma": "дружно",
+    "weight": 47.4
+  },
+  {
+    "id": "ru-r-064",
+    "lemma": "расчёска",
+    "weight": 47.4
+  },
+  {
+    "id": "lex-v2-d0b6d0b5d0bbd183d0b4d0bed0ba",
+    "lemma": "желудок",
+    "weight": 47.3
+  },
+  {
+    "id": "modular-noun-b9e83f6976d030f7ab32cdbe",
+    "lemma": "сирень",
+    "weight": 47.3
+  },
+  {
+    "id": "ru-attr-20261109-043",
+    "lemma": "морозный",
+    "weight": 47.3
+  },
+  {
+    "id": "ru-r-074",
+    "lemma": "самовар",
+    "weight": 47.3
+  },
+  {
+    "id": "ru-r-093",
+    "lemma": "черника",
+    "weight": 47.3
+  },
+  {
+    "id": "modular-noun-1994f87bd9158fa842e14d3a",
+    "lemma": "перемена",
+    "weight": 47.27
+  },
+  {
+    "id": "ru-attr-20261109-081",
+    "lemma": "поздний",
+    "weight": 47.26
   }
 ]

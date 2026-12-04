@@ -1,55 +1,5 @@
 [
   {
-    "id": "ru-r-091",
-    "lemma": "узор",
-    "weight": 50.04
-  },
-  {
-    "id": "lex-v2-d0bad0bed181d0b8d187d0bad0b0",
-    "lemma": "косичка",
-    "weight": 50
-  },
-  {
-    "id": "lex-v2-d0bad0bed181d182d18c",
-    "lemma": "кость",
-    "weight": 50
-  },
-  {
-    "id": "lex-v2-d0bed181d191d0bb",
-    "lemma": "осёл",
-    "weight": 50
-  },
-  {
-    "id": "lex-v2-d180d0b5d181d0bdd0b8d186d18b",
-    "lemma": "ресницы",
-    "weight": 50
-  },
-  {
-    "id": "lex-v2-d183d0b1d0bed180d189d0b8d0ba",
-    "lemma": "уборщик",
-    "weight": 50
-  },
-  {
-    "id": "ru-editorial-gap-20261123-50b5335ce0f9d9dd",
-    "lemma": "крольчатник",
-    "weight": 50
-  },
-  {
-    "id": "ru-editorial-gap-20261123-edf837b9e99a588d",
-    "lemma": "сиденье",
-    "weight": 50
-  },
-  {
-    "id": "ru-home-20261105-123fc782",
-    "lemma": "морозильник",
-    "weight": 50
-  },
-  {
-    "id": "ru-home-20261105-14a95e4d",
-    "lemma": "плечики",
-    "weight": 50
-  },
-  {
     "id": "ru-home-20261105-14f98f50",
     "lemma": "губка",
     "weight": 50
@@ -125,16 +75,6 @@
     "weight": 50
   },
   {
-    "id": "ru-new-20261108-c17d585bac",
-    "lemma": "сапог",
-    "weight": 50
-  },
-  {
-    "id": "ru-new-20261108-c7f4dd595f",
-    "lemma": "лодка",
-    "weight": 50
-  },
-  {
     "id": "ru-noun-20261109-0045",
     "lemma": "конёк",
     "weight": 50
@@ -198,5 +138,65 @@
     "id": "ru-sense-20261105-uroven-tool",
     "lemma": "уровень",
     "weight": 50
+  },
+  {
+    "id": "ru-action-20261109-0018",
+    "lemma": "вырезать",
+    "weight": 49.9
+  },
+  {
+    "id": "image-pack-20261120-d523dfc5bedb",
+    "lemma": "мармелад",
+    "weight": 49.8
+  },
+  {
+    "id": "ru-action-20261109-0250",
+    "lemma": "шить",
+    "weight": 49.73
+  },
+  {
+    "id": "ru-noun-20261109-0073",
+    "lemma": "такси",
+    "weight": 49.7
+  },
+  {
+    "id": "ru-editorial-gap-20261123-4aa311850100a8de",
+    "lemma": "будка",
+    "weight": 49.69
+  },
+  {
+    "id": "ru-noun-extra-20261109-010",
+    "lemma": "батон",
+    "weight": 49.69
+  },
+  {
+    "id": "modular-noun-505e427d8c9bcc1902a8c275",
+    "lemma": "гречка",
+    "weight": 49.56
+  },
+  {
+    "id": "ru-action-20261109-0252",
+    "lemma": "щипать",
+    "weight": 49.51
+  },
+  {
+    "id": "lex-v2-d0b6d0b0d0bbd0bed181d182d18c",
+    "lemma": "жалость",
+    "weight": 49.5
+  },
+  {
+    "id": "ru-noun-20261109-0037",
+    "lemma": "неваляшка",
+    "weight": 49.5
+  },
+  {
+    "id": "ru-r-add-d0b6d183d180d0b0d0b2d0bbd18c",
+    "lemma": "журавль",
+    "weight": 49.5
+  },
+  {
+    "id": "ru-action-20261109-0225",
+    "lemma": "тянуть",
+    "weight": 49.4
   }
 ]

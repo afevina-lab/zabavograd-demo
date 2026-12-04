@@ -1,80 +1,5 @@
 [
   {
-    "id": "lex-v2-d181d0bed0b1d0b0d0bad0b0",
-    "lemma": "собака",
-    "weight": 78.52
-  },
-  {
-    "id": "ru-action-20261109-0006",
-    "lemma": "брать",
-    "weight": 78.5
-  },
-  {
-    "id": "ru-attr-20261109-095",
-    "lemma": "другой",
-    "weight": 78.5
-  },
-  {
-    "id": "ru-r-add-d0bad180d0bed0b2d0b0d182d18c",
-    "lemma": "кровать",
-    "weight": 78.44
-  },
-  {
-    "id": "ru-attr-20261109-001",
-    "lemma": "белый",
-    "weight": 78.26
-  },
-  {
-    "id": "ru-attr-20261109-110",
-    "lemma": "плохой",
-    "weight": 78.1
-  },
-  {
-    "id": "ru-noun-extra-20261109-040",
-    "lemma": "книга",
-    "weight": 77.93
-  },
-  {
-    "id": "ru-new-20261102-0066",
-    "lemma": "доктор",
-    "weight": 77.9
-  },
-  {
-    "id": "ru-attr-20261109-171",
-    "lemma": "долго",
-    "weight": 77.81
-  },
-  {
-    "id": "ru-r-add-d183d182d180d0be",
-    "lemma": "утро",
-    "weight": 77.8
-  },
-  {
-    "id": "ru-action-20261109-0214",
-    "lemma": "стоять",
-    "weight": 77.75
-  },
-  {
-    "id": "ru-r-add-d0b4d180d183d0b7d18cd18f",
-    "lemma": "друг",
-    "weight": 77.56
-  },
-  {
-    "id": "lex-v2-d0b4d0b5d0b2d0bed187d0bad0b0",
-    "lemma": "девочка",
-    "weight": 77.4
-  },
-  {
-    "id": "ru-attr-20261109-113",
-    "lemma": "быстро",
-    "weight": 77.4
-  },
-  {
-    "id": "ru-r-add-d181d0b5d181d182d180d0b0",
-    "lemma": "сестра",
-    "weight": 77.4
-  },
-  {
     "id": "lex-v2-d181d182d180d0b0d185",
     "lemma": "страх",
     "weight": 77.3
@@ -93,6 +18,11 @@
     "id": "lex-v2-d0bad0bed182",
     "lemma": "кот",
     "weight": 77.23
+  },
+  {
+    "id": "ru-noun-20261109-0031",
+    "lemma": "мяч",
+    "weight": 77.22
   },
   {
     "id": "lex-v2-d0bdd0bed0b3d0b0",
@@ -123,6 +53,11 @@
     "id": "lex-v2-d0bfd0b0d0bbd0b5d186",
     "lemma": "палец",
     "weight": 76.96
+  },
+  {
+    "id": "ru-noun-20261109-0056",
+    "lemma": "молоко",
+    "weight": 76.76
   },
   {
     "id": "ru-attr-20261109-143",
@@ -198,5 +133,70 @@
     "id": "ru-r-add-d0b2d0b5d182d0b5d180",
     "lemma": "ветер",
     "weight": 75.5
+  },
+  {
+    "id": "lex-v2-d0bbd0bed188d0b0d0b4d18c",
+    "lemma": "лошадь",
+    "weight": 75.47
+  },
+  {
+    "id": "ru-noun-20261109-0001",
+    "lemma": "платье",
+    "weight": 75.44
+  },
+  {
+    "id": "lex-v2-d183d185d0be",
+    "lemma": "ухо",
+    "weight": 75.4
+  },
+  {
+    "id": "ru-attr-20261109-112",
+    "lemma": "красивый",
+    "weight": 75.36
+  },
+  {
+    "id": "ru-attr-20261109-121",
+    "lemma": "весело",
+    "weight": 75.32
+  },
+  {
+    "id": "ru-action-20261109-0197",
+    "lemma": "слушать",
+    "weight": 75.24
+  },
+  {
+    "id": "ru-action-20261109-0173",
+    "lemma": "разговаривать",
+    "weight": 75.2
+  },
+  {
+    "id": "ru-attr-20261109-094",
+    "lemma": "последний",
+    "weight": 75.2
+  },
+  {
+    "id": "ru-noun-extra-20261109-029",
+    "lemma": "снег",
+    "weight": 75.13
+  },
+  {
+    "id": "ru-gen-20261104-bird",
+    "lemma": "птица",
+    "weight": 75.11
+  },
+  {
+    "id": "ru-action-20261109-0092",
+    "lemma": "молчать",
+    "weight": 75.05
+  },
+  {
+    "id": "lex-v2-d0b6d0b8d0b2d0bed182",
+    "lemma": "живот",
+    "weight": 75
+  },
+  {
+    "id": "ru-r-054",
+    "lemma": "подарок",
+    "weight": 74.9
   }
 ]

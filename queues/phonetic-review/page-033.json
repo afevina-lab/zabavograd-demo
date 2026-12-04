@@ -1,60 +1,5 @@
 [
   {
-    "id": "modular-noun-291eac6ba46795f48f09be40",
-    "lemma": "гонщик",
-    "weight": 44.4
-  },
-  {
-    "id": "ru-noun-extra-20261109-013",
-    "lemma": "вафля",
-    "weight": 44.4
-  },
-  {
-    "id": "ru-r-add-d180d183d0bbd0bed0bd",
-    "lemma": "рулон",
-    "weight": 44.4
-  },
-  {
-    "id": "modular-noun-eefeded1774d6c56124c96d3",
-    "lemma": "касса",
-    "weight": 44.3
-  },
-  {
-    "id": "ru-action-20261109-0022",
-    "lemma": "вязать",
-    "weight": 44.3
-  },
-  {
-    "id": "ru-r-add-d180d183d0bbd0b5d182",
-    "lemma": "рулет",
-    "weight": 44.3
-  },
-  {
-    "id": "ru-attr-20261109-134",
-    "lemma": "старательно",
-    "weight": 44.2
-  },
-  {
-    "id": "ru-home-20261105-9e665f70",
-    "lemma": "обогреватель",
-    "weight": 44.2
-  },
-  {
-    "id": "ru-attr-20261109-125",
-    "lemma": "ловко",
-    "weight": 44.1
-  },
-  {
-    "id": "ru-home-20261105-e92a103e",
-    "lemma": "булавка",
-    "weight": 44.1
-  },
-  {
-    "id": "lex-v2-d0b8d0bdd0b6d0b5d0bdd0b5d180",
-    "lemma": "инженер",
-    "weight": 44
-  },
-  {
     "id": "ru-action-20261109-0016",
     "lemma": "выздоравливать",
     "weight": 44
@@ -198,5 +143,60 @@
     "id": "ru-sem-20261105-6862df09",
     "lemma": "прочный",
     "weight": 42.95
+  },
+  {
+    "id": "ru-r-add-d0bad0bbd0b5d0b2d0b5d180",
+    "lemma": "клевер",
+    "weight": 42.92
+  },
+  {
+    "id": "ru-noun-extra-20261109-041",
+    "lemma": "пенал",
+    "weight": 42.91
+  },
+  {
+    "id": "ru-plant-20261104-d0b1d0b0d0bad0bbd0b0d0b6d0b0d0bd",
+    "lemma": "баклажан",
+    "weight": 42.87
+  },
+  {
+    "id": "ru-r-add-d18dd0bad181d0bad0b0d0b2d0b0d182d0bed180",
+    "lemma": "экскаватор",
+    "weight": 42.77
+  },
+  {
+    "id": "lex-v2-d0b1d0bed0b1d180",
+    "lemma": "бобр",
+    "weight": 42.74
+  },
+  {
+    "id": "lex-v2-d0b8d0bdd0b4d18ed0ba",
+    "lemma": "индюк",
+    "weight": 42.7
+  },
+  {
+    "id": "lex-v2-d0bcd0b0d188d0b8d0bdd0b8d181d182",
+    "lemma": "машинист",
+    "weight": 42.57
+  },
+  {
+    "id": "ru-r-063",
+    "lemma": "ранец",
+    "weight": 42.49
+  },
+  {
+    "id": "modular-noun-a905fe14867ee0e390d67776",
+    "lemma": "хлопушка",
+    "weight": 42.45
+  },
+  {
+    "id": "ru-action-20261109-0234",
+    "lemma": "уносить",
+    "weight": 42.44
+  },
+  {
+    "id": "lex-v2-d181d182d0bed0bcd0b0d182d0bed0bbd0bed0b3",
+    "lemma": "стоматолог",
+    "weight": 42.41
   }
 ]

@@ -1,15 +1,5 @@
 [
   {
-    "id": "ru-action-20261109-0043",
-    "lemma": "жалеть",
-    "weight": 59.06
-  },
-  {
-    "id": "lex-v2-d0bcd0bed180d18fd0ba",
-    "lemma": "моряк",
-    "weight": 59
-  },
-  {
     "id": "ru-noun-20261109-0065",
     "lemma": "пюре",
     "weight": 59
@@ -198,5 +188,15 @@
     "id": "ru-action-20261109-0054",
     "lemma": "засыпать",
     "weight": 57.5
+  },
+  {
+    "id": "ru-new-20261102-0079",
+    "lemma": "рычать",
+    "weight": 57.5
+  },
+  {
+    "id": "lex-v2-d0b0d0b8d181d182",
+    "lemma": "аист",
+    "weight": 57.49
   }
 ]

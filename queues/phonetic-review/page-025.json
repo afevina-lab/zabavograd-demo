@@ -1,55 +1,5 @@
 [
   {
-    "id": "image-pack-20261114-89d0807e2016",
-    "lemma": "шалаш",
-    "weight": 52.14
-  },
-  {
-    "id": "lex-v2-d0b1d0b5d0b3d0b5d0bcd0bed182",
-    "lemma": "бегемот",
-    "weight": 52.1
-  },
-  {
-    "id": "ru-plant-20261104-d0bad0bbd183d0b1d0bdd0b8d0bad0b0",
-    "lemma": "клубника",
-    "weight": 52.1
-  },
-  {
-    "id": "ru-sem-20261105-997e605c",
-    "lemma": "сушить",
-    "weight": 52.1
-  },
-  {
-    "id": "useful-20261113-d18dd185d0be",
-    "lemma": "эхо",
-    "weight": 52.1
-  },
-  {
-    "id": "lex-v2-d0bcd0bbd0b0d0b4d0b5d0bdd0b5d186",
-    "lemma": "младенец",
-    "weight": 52.06
-  },
-  {
-    "id": "ru-r-067",
-    "lemma": "рубашка",
-    "weight": 52.04
-  },
-  {
-    "id": "ru-r-075",
-    "lemma": "светофор",
-    "weight": 52.02
-  },
-  {
-    "id": "ru-plant-20261104-d181d0bed181d0bdd0b0",
-    "lemma": "сосна",
-    "weight": 51.95
-  },
-  {
-    "id": "ru-noun-20261109-0066",
-    "lemma": "котлета",
-    "weight": 51.9
-  },
-  {
     "id": "lex-v2-d0bdd0b5d0b6d0bdd0bed181d182d18c",
     "lemma": "нежность",
     "weight": 51.86
@@ -198,5 +148,55 @@
     "id": "ru-plant-20261104-d18fd0b1d0bbd0bed0bdd18f",
     "lemma": "яблоня",
     "weight": 51.26
+  },
+  {
+    "id": "lex-v2-d0b2d0bed0b5d0bdd0bdd18bd0b9",
+    "lemma": "военный",
+    "weight": 51.25
+  },
+  {
+    "id": "ru-r-087",
+    "lemma": "трон",
+    "weight": 51.24
+  },
+  {
+    "id": "lex-v2-d0b3d0bed180d0b4d0bed181d182d18c",
+    "lemma": "гордость",
+    "weight": 51.21
+  },
+  {
+    "id": "lex-v2-d0bbd0bed181d18c",
+    "lemma": "лось",
+    "weight": 51.2
+  },
+  {
+    "id": "lex-v2-d181d0bfd0bed0bad0bed0b9d181d182d0b2d0b8d0b5",
+    "lemma": "спокойствие",
+    "weight": 51.2
+  },
+  {
+    "id": "ru-r-add-d183d0bad180d0bed0bf",
+    "lemma": "укроп",
+    "weight": 51.11
+  },
+  {
+    "id": "ru-action-20261109-0072",
+    "lemma": "клеить",
+    "weight": 51
+  },
+  {
+    "id": "lex-v2-d183d182d191d0bdd0bed0ba",
+    "lemma": "утёнок",
+    "weight": 50.9
+  },
+  {
+    "id": "ru-action-20261109-0249",
+    "lemma": "шептать",
+    "weight": 50.9
+  },
+  {
+    "id": "ru-noun-20261109-0014",
+    "lemma": "пижама",
+    "weight": 50.9
   }
 ]

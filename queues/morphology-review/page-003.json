@@ -1,40 +1,5 @@
 [
   {
-    "id": "lex-v2-d183d185d0be",
-    "lemma": "ухо",
-    "weight": 75.4
-  },
-  {
-    "id": "ru-action-20261109-0197",
-    "lemma": "слушать",
-    "weight": 75.24
-  },
-  {
-    "id": "ru-action-20261109-0173",
-    "lemma": "разговаривать",
-    "weight": 75.2
-  },
-  {
-    "id": "ru-noun-extra-20261109-029",
-    "lemma": "снег",
-    "weight": 75.13
-  },
-  {
-    "id": "ru-gen-20261104-bird",
-    "lemma": "птица",
-    "weight": 75.11
-  },
-  {
-    "id": "ru-action-20261109-0092",
-    "lemma": "молчать",
-    "weight": 75.05
-  },
-  {
-    "id": "lex-v2-d0b6d0b8d0b2d0bed182",
-    "lemma": "живот",
-    "weight": 75
-  },
-  {
     "id": "ru-action-20261109-0033",
     "lemma": "держать",
     "weight": 74.66
@@ -198,5 +163,40 @@
     "id": "ru-noun-20261109-0091",
     "lemma": "лес",
     "weight": 72.3
+  },
+  {
+    "id": "lex-v2-d0b4d18fd0b4d18f",
+    "lemma": "дядя",
+    "weight": 72.2
+  },
+  {
+    "id": "lex-v2-d180d0b0d0b4d0bed181d182d18c",
+    "lemma": "радость",
+    "weight": 72.2
+  },
+  {
+    "id": "ru-home-20261105-35ae72a6",
+    "lemma": "окно",
+    "weight": 72.2
+  },
+  {
+    "id": "lex-v2-d0bcd0b0d0bbd18bd188",
+    "lemma": "малыш",
+    "weight": 72.04
+  },
+  {
+    "id": "ru-home-20261105-5423908",
+    "lemma": "ложка",
+    "weight": 71.81
+  },
+  {
+    "id": "lex-v2-d0bbd0bed0b1",
+    "lemma": "лоб",
+    "weight": 71.8
+  },
+  {
+    "id": "ru-action-20261109-0224",
+    "lemma": "трогать",
+    "weight": 71.8
   }
 ]

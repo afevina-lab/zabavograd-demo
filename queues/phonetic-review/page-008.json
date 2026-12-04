@@ -1,80 +1,5 @@
 [
   {
-    "id": "ru-noun-extra-20261109-011",
-    "lemma": "печенье",
-    "weight": 69.5
-  },
-  {
-    "id": "ru-r-add-d181d0b5d180d0b4d186d0b5",
-    "lemma": "сердце",
-    "weight": 69.5
-  },
-  {
-    "id": "ru-attr-20261109-151",
-    "lemma": "вокруг",
-    "weight": 69.44
-  },
-  {
-    "id": "lex-v2-d181d0b2d0b8d0bdd18cd18f",
-    "lemma": "свинья",
-    "weight": 69.39
-  },
-  {
-    "id": "ru-r-add-d0bfd0bed0b6d0b0d180",
-    "lemma": "пожар",
-    "weight": 69.39
-  },
-  {
-    "id": "ru-home-20261105-99e06d53",
-    "lemma": "телефон",
-    "weight": 69.34
-  },
-  {
-    "id": "ru-sem-20261105-50d9efe5",
-    "lemma": "старый",
-    "weight": 69.32
-  },
-  {
-    "id": "modular-noun-f0dd6315c85b71c705f426c6",
-    "lemma": "колесо",
-    "weight": 69.3
-  },
-  {
-    "id": "ru-attr-20261109-115",
-    "lemma": "громко",
-    "weight": 69.3
-  },
-  {
-    "id": "ru-attr-20261109-137",
-    "lemma": "внизу",
-    "weight": 69.27
-  },
-  {
-    "id": "ru-attr-20261109-152",
-    "lemma": "высоко",
-    "weight": 69.25
-  },
-  {
-    "id": "ru-noun-extra-20261109-025",
-    "lemma": "школа",
-    "weight": 69.2
-  },
-  {
-    "id": "ru-home-20261105-383c63b3",
-    "lemma": "мыло",
-    "weight": 69.19
-  },
-  {
-    "id": "ru-home-20261105-e096449e",
-    "lemma": "часы",
-    "weight": 69.18
-  },
-  {
-    "id": "lex-v2-d0bbd18ed0b1d0bed0b2d18c",
-    "lemma": "любовь",
-    "weight": 69.1
-  },
-  {
     "id": "ru-action-20261109-0074",
     "lemma": "кричать",
     "weight": 69.09
@@ -198,5 +123,80 @@
     "id": "lex-v2-d181d182d0b0d180d0b8d0ba",
     "lemma": "старик",
     "weight": 68.1
+  },
+  {
+    "id": "ru-attr-20261109-035",
+    "lemma": "прямой",
+    "weight": 68.1
+  },
+  {
+    "id": "ru-r-add-d0b7d0b0d0b2d182d180d0b0d0ba",
+    "lemma": "завтрак",
+    "weight": 68.1
+  },
+  {
+    "id": "lex-v2-d0bfd180d0b8d0bdd186",
+    "lemma": "принц",
+    "weight": 68.03
+  },
+  {
+    "id": "ru-gen-20261104-dishes",
+    "lemma": "посуда",
+    "weight": 67.9
+  },
+  {
+    "id": "ru-attr-20261109-100",
+    "lemma": "громкий",
+    "weight": 67.8
+  },
+  {
+    "id": "ru-r-013",
+    "lemma": "гора",
+    "weight": 67.79
+  },
+  {
+    "id": "ru-action-20261109-0005",
+    "lemma": "бояться",
+    "weight": 67.7
+  },
+  {
+    "id": "useful-20261113-d0b7d0b0d0bb",
+    "lemma": "зал",
+    "weight": 67.7
+  },
+  {
+    "id": "ru-noun-20261109-0028",
+    "lemma": "очки",
+    "weight": 67.62
+  },
+  {
+    "id": "ru-r-034",
+    "lemma": "корова",
+    "weight": 67.56
+  },
+  {
+    "id": "ru-attr-20261109-180",
+    "lemma": "жарко",
+    "weight": 67.55
+  },
+  {
+    "id": "ru-plant-20261104-d180d0b0d181d182d0b5d0bdd0b8d0b5",
+    "lemma": "растение",
+    "weight": 67.53
+  },
+  {
+    "id": "ru-r-add-d184d0bed182d0bed0b3d180d0b0d184d0b8d18f",
+    "lemma": "фотография",
+    "weight": 67.53
+  },
+  {
+    "id": "ru-action-20261109-0114",
+    "lemma": "одеваться",
+    "weight": 67.5
+  },
+  {
+    "id": "ru-action-20261109-0241",
+    "lemma": "хотеть",
+    "weight": 67.5
   }
 ]

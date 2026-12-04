@@ -1,15 +1,5 @@
 [
   {
-    "id": "ru-new-20261102-0079",
-    "lemma": "рычать",
-    "weight": 57.5
-  },
-  {
-    "id": "lex-v2-d0b0d0b8d181d182",
-    "lemma": "аист",
-    "weight": 57.49
-  },
-  {
     "id": "ru-action-20261109-0163",
     "lemma": "прощаться",
     "weight": 57.43
@@ -198,5 +188,15 @@
     "id": "ru-noun-extra-20261109-033",
     "lemma": "метель",
     "weight": 56.06
+  },
+  {
+    "id": "image-pack-20261123-1b7d9df0e6b5",
+    "lemma": "скамейка",
+    "weight": 56
+  },
+  {
+    "id": "ru-action-20261109-0050",
+    "lemma": "замерзать",
+    "weight": 56
   }
 ]

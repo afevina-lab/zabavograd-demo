@@ -1,10 +1,5 @@
 [
   {
-    "id": "ru-action-20261109-0017",
-    "lemma": "выращивать",
-    "weight": 50.45
-  },
-  {
     "id": "lex-v2-d0b4d0bed0b6d0b4d0b5d0b2d0bed0b920d187d0b5d180d0b2d18c",
     "lemma": "дождевой червь",
     "weight": 50
@@ -198,5 +193,10 @@
     "id": "ru-action-20261109-0155",
     "lemma": "пришивать",
     "weight": 45.4
+  },
+  {
+    "id": "modular-noun-13fe8fe36c33f27548aebe58",
+    "lemma": "шиповник",
+    "weight": 45.1
   }
 ]

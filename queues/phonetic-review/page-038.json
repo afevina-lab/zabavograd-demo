@@ -1,60 +1,5 @@
 [
   {
-    "id": "lex-v2-d0b3d0bed0bbd0bed0b2d0b0d181d182d0b8d0ba",
-    "lemma": "головастик",
-    "weight": 35.44
-  },
-  {
-    "id": "ru-home-20261105-f8734651",
-    "lemma": "прищепка",
-    "weight": 35.4
-  },
-  {
-    "id": "ru-plant-20261104-d0b3d0bed0bbd183d0b1d0b8d0bad0b0",
-    "lemma": "голубика",
-    "weight": 35.4
-  },
-  {
-    "id": "ru-editorial-gap-20261123-fccbd49255fd8455",
-    "lemma": "свинарник",
-    "weight": 35.38
-  },
-  {
-    "id": "lex-v2-d0bfd0b5d0bbd0b8d0bad0b0d0bd",
-    "lemma": "пеликан",
-    "weight": 35.3
-  },
-  {
-    "id": "ru-editorial-gap-20261123-d84927bcdfaf8b76",
-    "lemma": "коровник",
-    "weight": 35.3
-  },
-  {
-    "id": "lex-v2-d18fd0b3d183d0b0d180",
-    "lemma": "ягуар",
-    "weight": 35.1
-  },
-  {
-    "id": "lex-v2-d191d180d188",
-    "lemma": "ёрш",
-    "weight": 35.1
-  },
-  {
-    "id": "ru-r-add-d182d183d180d0bdd0b8d0ba",
-    "lemma": "турник",
-    "weight": 35.1
-  },
-  {
-    "id": "ru-home-20261105-4b7b88ff",
-    "lemma": "графин",
-    "weight": 35
-  },
-  {
-    "id": "ru-plant-20261104-d0bfd18bd0bbd18cd186d0b0",
-    "lemma": "пыльца",
-    "weight": 34.97
-  },
-  {
     "id": "ru-home-20261105-5465d78d",
     "lemma": "хижина",
     "weight": 34.92
@@ -198,5 +143,60 @@
     "id": "modular-noun-18c71326e40c47fb94d6f0bf",
     "lemma": "пряжка",
     "weight": 33.2
+  },
+  {
+    "id": "lex-v2-d188d0b2d0b5d18f",
+    "lemma": "швея",
+    "weight": 33.19
+  },
+  {
+    "id": "lex-v2-d180d0b5d0b2d0bdd0bed181d182d18c",
+    "lemma": "ревность",
+    "weight": 33.07
+  },
+  {
+    "id": "ru-plant-20261104-d185d183d180d0bcd0b0",
+    "lemma": "хурма",
+    "weight": 33.01
+  },
+  {
+    "id": "ru-home-20261105-856de104",
+    "lemma": "бритва",
+    "weight": 33
+  },
+  {
+    "id": "lex-v2-d185d0b0d0bcd0b5d0bbd0b5d0bed0bd",
+    "lemma": "хамелеон",
+    "weight": 32.85
+  },
+  {
+    "id": "ru-new-20261102-0020",
+    "lemma": "бурундук",
+    "weight": 32.85
+  },
+  {
+    "id": "lex-v2-d0b2d0b5d0bad0be",
+    "lemma": "веко",
+    "weight": 32.84
+  },
+  {
+    "id": "ru-home-20261105-1bed09e9",
+    "lemma": "чехол",
+    "weight": 32.8
+  },
+  {
+    "id": "lex-v2-d181d0b5d0bbd0b5d0b7d0b5d0bdd18c",
+    "lemma": "селезень",
+    "weight": 32.72
+  },
+  {
+    "id": "ru-action-20261109-0036",
+    "lemma": "дремать",
+    "weight": 32.7
+  },
+  {
+    "id": "ru-plant-20261104-d0b0d181d182d180d0b0",
+    "lemma": "астра",
+    "weight": 32.5
   }
 ]

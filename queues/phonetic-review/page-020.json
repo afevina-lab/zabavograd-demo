@@ -1,60 +1,5 @@
 [
   {
-    "id": "ru-action-20261109-0140",
-    "lemma": "ползти",
-    "weight": 56.83
-  },
-  {
-    "id": "ru-action-20261109-0222",
-    "lemma": "топать",
-    "weight": 56.82
-  },
-  {
-    "id": "lex-v2-d0b0d0bad182d191d180",
-    "lemma": "актёр",
-    "weight": 56.8
-  },
-  {
-    "id": "ru-noun-extra-20261109-028",
-    "lemma": "фонтан",
-    "weight": 56.8
-  },
-  {
-    "id": "ru-r-add-d0bad0b0d180d182d0bed0bd",
-    "lemma": "картон",
-    "weight": 56.8
-  },
-  {
-    "id": "ru-action-20261109-0046",
-    "lemma": "заботиться",
-    "weight": 56.73
-  },
-  {
-    "id": "ru-action-20261109-0082",
-    "lemma": "лепить",
-    "weight": 56.7
-  },
-  {
-    "id": "ru-attr-20261109-091",
-    "lemma": "школьный",
-    "weight": 56.7
-  },
-  {
-    "id": "ru-r-055",
-    "lemma": "помидор",
-    "weight": 56.7
-  },
-  {
-    "id": "ru-new-20261108-0a17165966",
-    "lemma": "доска",
-    "weight": 56.64
-  },
-  {
-    "id": "modular-noun-0da8b87565a754bf5838a057",
-    "lemma": "паутина",
-    "weight": 56.6
-  },
-  {
     "id": "ru-attr-20261109-057",
     "lemma": "здоровый",
     "weight": 56.6
@@ -198,5 +143,60 @@
     "id": "ru-noun-extra-20261109-045",
     "lemma": "мел",
     "weight": 55.87
+  },
+  {
+    "id": "ru-home-20261105-9d374cdb",
+    "lemma": "светильник",
+    "weight": 55.86
+  },
+  {
+    "id": "ru-r-add-d0b3d180d0b0d0b4",
+    "lemma": "град",
+    "weight": 55.8
+  },
+  {
+    "id": "ru-sem-20261105-c012eb6b",
+    "lemma": "бумажный",
+    "weight": 55.8
+  },
+  {
+    "id": "ru-new-20261102-0072",
+    "lemma": "сокровище",
+    "weight": 55.76
+  },
+  {
+    "id": "lex-v2-d0b4d0b5d0bbd18cd184d0b8d0bd",
+    "lemma": "дельфин",
+    "weight": 55.7
+  },
+  {
+    "id": "lex-v2-d0bdd0b5d0b7d0bdd0b0d0bad0bed0bcd0b5d186",
+    "lemma": "незнакомец",
+    "weight": 55.7
+  },
+  {
+    "id": "ru-r-036",
+    "lemma": "корона",
+    "weight": 55.7
+  },
+  {
+    "id": "useful-20261113-d0bcd183d0bad0b0",
+    "lemma": "мука",
+    "weight": 55.7
+  },
+  {
+    "id": "ru-attr-20261109-117",
+    "lemma": "аккуратно",
+    "weight": 55.63
+  },
+  {
+    "id": "ru-sem-20261105-9c5ea90d",
+    "lemma": "твёрдый",
+    "weight": 55.6
+  },
+  {
+    "id": "ru-r-020",
+    "lemma": "забор",
+    "weight": 55.53
   }
 ]

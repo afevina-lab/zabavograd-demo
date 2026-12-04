@@ -1,60 +1,5 @@
 [
   {
-    "id": "ru-attr-20261109-090",
-    "lemma": "взрослый",
-    "weight": 60.95
-  },
-  {
-    "id": "lex-v2-d0bed0b2d186d0b0",
-    "lemma": "овца",
-    "weight": 60.92
-  },
-  {
-    "id": "lex-v2-d0bfd0b5d182d183d185",
-    "lemma": "петух",
-    "weight": 60.83
-  },
-  {
-    "id": "ru-action-20261109-0032",
-    "lemma": "делиться",
-    "weight": 60.8
-  },
-  {
-    "id": "ru-action-20261109-0039",
-    "lemma": "дуть",
-    "weight": 60.8
-  },
-  {
-    "id": "ru-action-20261109-0180",
-    "lemma": "рассматривать",
-    "weight": 60.8
-  },
-  {
-    "id": "ru-attr-20261109-083",
-    "lemma": "зимний",
-    "weight": 60.75
-  },
-  {
-    "id": "ru-new-20261102-0030",
-    "lemma": "творог",
-    "weight": 60.7
-  },
-  {
-    "id": "ru-noun-extra-20261109-027",
-    "lemma": "музей",
-    "weight": 60.7
-  },
-  {
-    "id": "ru-r-058",
-    "lemma": "радуга",
-    "weight": 60.7
-  },
-  {
-    "id": "modular-noun-f4ec40292a1f0ff78dc3aaa5",
-    "lemma": "царь",
-    "weight": 60.61
-  },
-  {
     "id": "lex-v2-d187d0b5d180d0b5d0bfd0b0d185d0b0",
     "lemma": "черепаха",
     "weight": 60.6
@@ -198,5 +143,60 @@
     "id": "ru-sem-20261105-d5613d0a",
     "lemma": "варить",
     "weight": 59.81
+  },
+  {
+    "id": "ru-attr-20261109-175",
+    "lemma": "слабо",
+    "weight": 59.8
+  },
+  {
+    "id": "ru-sem-20261105-dc3979a9",
+    "lemma": "печь",
+    "weight": 59.79
+  },
+  {
+    "id": "ru-noun-20261109-0024",
+    "lemma": "ремень",
+    "weight": 59.65
+  },
+  {
+    "id": "lex-v2-d0bfd0bed0bfd183d0b3d0b0d0b9",
+    "lemma": "попугай",
+    "weight": 59.6
+  },
+  {
+    "id": "ru-new-20261102-0085",
+    "lemma": "треугольник",
+    "weight": 59.6
+  },
+  {
+    "id": "ru-noun-20261109-0097",
+    "lemma": "холм",
+    "weight": 59.6
+  },
+  {
+    "id": "ru-r-extra-028",
+    "lemma": "ручей",
+    "weight": 59.6
+  },
+  {
+    "id": "useful-20261113-d18fd0bcd0b0",
+    "lemma": "яма",
+    "weight": 59.6
+  },
+  {
+    "id": "ru-sem-20261105-f4d50744",
+    "lemma": "сухой",
+    "weight": 59.53
+  },
+  {
+    "id": "ru-r-006",
+    "lemma": "ведро",
+    "weight": 59.5
+  },
+  {
+    "id": "ru-r-024",
+    "lemma": "йогурт",
+    "weight": 59.49
   }
 ]

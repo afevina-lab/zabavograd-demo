@@ -1,15 +1,5 @@
 [
   {
-    "id": "modular-noun-f4ec40292a1f0ff78dc3aaa5",
-    "lemma": "царь",
-    "weight": 60.61
-  },
-  {
-    "id": "lex-v2-d187d0b5d180d0b5d0bfd0b0d185d0b0",
-    "lemma": "черепаха",
-    "weight": 60.6
-  },
-  {
     "id": "ru-sem-20261105-48aed37d",
     "lemma": "тяжёлый",
     "weight": 60.6
@@ -198,5 +188,15 @@
     "id": "ru-action-20261109-0157",
     "lemma": "проверять",
     "weight": 59.09
+  },
+  {
+    "id": "ru-action-20261109-0043",
+    "lemma": "жалеть",
+    "weight": 59.06
+  },
+  {
+    "id": "lex-v2-d0bcd0bed180d18fd0ba",
+    "lemma": "моряк",
+    "weight": 59
   }
 ]

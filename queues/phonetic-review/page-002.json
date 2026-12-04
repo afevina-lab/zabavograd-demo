@@ -1,80 +1,5 @@
 [
   {
-    "id": "ru-action-20261109-0024",
-    "lemma": "говорить",
-    "weight": 85.45
-  },
-  {
-    "id": "ru-action-20261109-0060",
-    "lemma": "играть",
-    "weight": 85.07
-  },
-  {
-    "id": "lex-v2-d0b3d0bed0bbd0bed0b2d0b0",
-    "lemma": "голова",
-    "weight": 84.8
-  },
-  {
-    "id": "lex-v2-d0bbd0b8d186d0be",
-    "lemma": "лицо",
-    "weight": 84.78
-  },
-  {
-    "id": "ru-action-20261109-0208",
-    "lemma": "спать",
-    "weight": 84.61
-  },
-  {
-    "id": "lex-v2-d181d18bd0bd",
-    "lemma": "сын",
-    "weight": 84.5
-  },
-  {
-    "id": "ru-action-20261109-0061",
-    "lemma": "идти",
-    "weight": 84.17
-  },
-  {
-    "id": "ru-new-20261102-0005",
-    "lemma": "завтра",
-    "weight": 83.35
-  },
-  {
-    "id": "lex-v2-d0b3d0bbd0b0d0b7",
-    "lemma": "глаз",
-    "weight": 83.34
-  },
-  {
-    "id": "ru-attr-20261109-149",
-    "lemma": "здесь",
-    "weight": 83.23
-  },
-  {
-    "id": "ru-action-20261109-0031",
-    "lemma": "делать",
-    "weight": 83.1
-  },
-  {
-    "id": "ru-attr-20261109-128",
-    "lemma": "хорошо",
-    "weight": 83
-  },
-  {
-    "id": "lex-v2-d0b1d0b0d0b1d183d188d0bad0b0",
-    "lemma": "бабушка",
-    "weight": 82.95
-  },
-  {
-    "id": "ru-r-extra-025",
-    "lemma": "рот",
-    "weight": 82.9
-  },
-  {
-    "id": "ru-attr-20261109-017",
-    "lemma": "маленький",
-    "weight": 82.64
-  },
-  {
     "id": "ru-action-20261109-0193",
     "lemma": "сидеть",
     "weight": 82.14
@@ -198,5 +123,80 @@
     "id": "ru-attr-20261109-162",
     "lemma": "всегда",
     "weight": 78.57
+  },
+  {
+    "id": "lex-v2-d181d0bed0b1d0b0d0bad0b0",
+    "lemma": "собака",
+    "weight": 78.52
+  },
+  {
+    "id": "ru-action-20261109-0006",
+    "lemma": "брать",
+    "weight": 78.5
+  },
+  {
+    "id": "ru-attr-20261109-095",
+    "lemma": "другой",
+    "weight": 78.5
+  },
+  {
+    "id": "ru-r-add-d0bad180d0bed0b2d0b0d182d18c",
+    "lemma": "кровать",
+    "weight": 78.44
+  },
+  {
+    "id": "ru-attr-20261109-001",
+    "lemma": "белый",
+    "weight": 78.26
+  },
+  {
+    "id": "ru-attr-20261109-110",
+    "lemma": "плохой",
+    "weight": 78.1
+  },
+  {
+    "id": "ru-noun-extra-20261109-040",
+    "lemma": "книга",
+    "weight": 77.93
+  },
+  {
+    "id": "ru-new-20261102-0066",
+    "lemma": "доктор",
+    "weight": 77.9
+  },
+  {
+    "id": "ru-attr-20261109-171",
+    "lemma": "долго",
+    "weight": 77.81
+  },
+  {
+    "id": "ru-r-add-d183d182d180d0be",
+    "lemma": "утро",
+    "weight": 77.8
+  },
+  {
+    "id": "ru-action-20261109-0214",
+    "lemma": "стоять",
+    "weight": 77.75
+  },
+  {
+    "id": "ru-r-add-d0b4d180d183d0b7d18cd18f",
+    "lemma": "друг",
+    "weight": 77.56
+  },
+  {
+    "id": "lex-v2-d0b4d0b5d0b2d0bed187d0bad0b0",
+    "lemma": "девочка",
+    "weight": 77.4
+  },
+  {
+    "id": "ru-attr-20261109-113",
+    "lemma": "быстро",
+    "weight": 77.4
+  },
+  {
+    "id": "ru-r-add-d181d0b5d181d182d180d0b0",
+    "lemma": "сестра",
+    "weight": 77.4
   }
 ]

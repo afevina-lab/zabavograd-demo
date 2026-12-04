@@ -1,65 +1,5 @@
 [
   {
-    "id": "ru-action-20261109-0018",
-    "lemma": "вырезать",
-    "weight": 49.9
-  },
-  {
-    "id": "image-pack-20261120-d523dfc5bedb",
-    "lemma": "мармелад",
-    "weight": 49.8
-  },
-  {
-    "id": "ru-action-20261109-0250",
-    "lemma": "шить",
-    "weight": 49.73
-  },
-  {
-    "id": "ru-noun-20261109-0073",
-    "lemma": "такси",
-    "weight": 49.7
-  },
-  {
-    "id": "ru-editorial-gap-20261123-4aa311850100a8de",
-    "lemma": "будка",
-    "weight": 49.69
-  },
-  {
-    "id": "ru-noun-extra-20261109-010",
-    "lemma": "батон",
-    "weight": 49.69
-  },
-  {
-    "id": "modular-noun-505e427d8c9bcc1902a8c275",
-    "lemma": "гречка",
-    "weight": 49.56
-  },
-  {
-    "id": "ru-action-20261109-0252",
-    "lemma": "щипать",
-    "weight": 49.51
-  },
-  {
-    "id": "lex-v2-d0b6d0b0d0bbd0bed181d182d18c",
-    "lemma": "жалость",
-    "weight": 49.5
-  },
-  {
-    "id": "ru-noun-20261109-0037",
-    "lemma": "неваляшка",
-    "weight": 49.5
-  },
-  {
-    "id": "ru-r-add-d0b6d183d180d0b0d0b2d0bbd18c",
-    "lemma": "журавль",
-    "weight": 49.5
-  },
-  {
-    "id": "ru-action-20261109-0225",
-    "lemma": "тянуть",
-    "weight": 49.4
-  },
-  {
     "id": "ru-attr-20261109-078",
     "lemma": "пожилой",
     "weight": 49.4
@@ -198,5 +138,65 @@
     "id": "ru-action-20261109-0075",
     "lemma": "кружиться",
     "weight": 48.72
+  },
+  {
+    "id": "ru-action-20261109-0096",
+    "lemma": "мяукать",
+    "weight": 48.7
+  },
+  {
+    "id": "ru-new-20261102-0076",
+    "lemma": "фейерверк",
+    "weight": 48.69
+  },
+  {
+    "id": "ru-home-20261105-ea9cbc4b",
+    "lemma": "бокал",
+    "weight": 48.63
+  },
+  {
+    "id": "ru-noun-20261109-0049",
+    "lemma": "скрипка",
+    "weight": 48.6
+  },
+  {
+    "id": "ru-r-add-d0bed185d180d0b0d0bdd0bdd0b8d0ba",
+    "lemma": "охранник",
+    "weight": 48.6
+  },
+  {
+    "id": "lex-v2-d0bfd182d0b5d0bdd0b5d186",
+    "lemma": "птенец",
+    "weight": 48.59
+  },
+  {
+    "id": "ru-attr-20261109-041",
+    "lemma": "прохладный",
+    "weight": 48.59
+  },
+  {
+    "id": "ru-attr-20261109-096",
+    "lemma": "одинаковый",
+    "weight": 48.5
+  },
+  {
+    "id": "modular-noun-666de362fdee772ce3c6ed41",
+    "lemma": "шланг",
+    "weight": 48.46
+  },
+  {
+    "id": "ru-new-20261108-4f67adafc5",
+    "lemma": "шуба",
+    "weight": 48.44
+  },
+  {
+    "id": "ru-noun-20261109-0013",
+    "lemma": "комбинезон",
+    "weight": 48.43
+  },
+  {
+    "id": "ru-new-20261102-0029",
+    "lemma": "икра",
+    "weight": 48.4
   }
 ]
