@@ -60,3 +60,49 @@ changes('src/task-presets.ts',[
  ["math:{kind:'examples',target:10,add:true","math:{kind:'examples',add:true"]
 ]);
 console.log('Patched shared selection, reading and six-level UI');
+
+changes('src/MathSettingsPanel.tsx',[
+ ["import {defaultMath,MATH_STOPS}","import {effectiveMathSettings,MATH_STOPS,MATH_ANSWER_STOPS,MAX_PRODUCT}"],
+ ["const m={...defaultMath,...l.math};","const m=effectiveMathSettings(l.math,l.materialDifficulty??6),max=m.multiply?MAX_PRODUCT:1000,stops=m.multiply?MATH_ANSWER_STOPS:MATH_STOPS;"],
+ ["math:{...m,...patch}","math:{...l.math,...patch}"],
+ ["values={MATH_STOPS.filter(value=>value>=2)} label=\"Состав числа от–до\" min={2} max={1000}","values={MATH_STOPS.filter(value=>value>=2&&value<=20)} label=\"Состав числа от–до\" min={2} max={20}"],
+ ["values={[0,...MATH_STOPS]} label=\"Ответы в диапазоне\" min={m.includeZero!==false?0:1} max={1000}","values={[0,...stops]} label=\"Ответы в диапазоне\" min={m.includeZero!==false?0:1} max={max}"],
+ ["max={1000} values={MATH_STOPS}","max={max} values={stops}"],
+ ["  <Choice className=\"v-choice check\" kind=\"switch\" label=\"Включить 0\"","  {l.math?.target!==undefined&&<button type=\"button\" className=\"v-control-button v-button v-button--secondary\" onClick={()=>setL({...l,math:{...l.math,target:undefined,from:undefined}})}>Автоматический диапазон</button>}\n  <Choice className=\"v-choice check\" kind=\"switch\" label=\"Включить 0\""]
+]);
+changes('src/ReadingSettings.tsx',[
+ [' {kinds.includes(\'syllables\')&&<details',' {l.mode===\'reading\'&&(l.reading?.min!==undefined||l.reading?.max!==undefined||l.reading?.excludeClusters!==undefined||l.reading?.withoutVowelReduction!==undefined||l.reading?.withoutConsonantChanges!==undefined||l.reading?.splitSyllables!==undefined||l.syllablePatterns!==undefined)&&<button type="button" className="v-control-button v-button v-button--secondary" onClick={()=>setL({...l,reading:{available:l.reading?.available,required:l.reading?.required},syllablePatterns:undefined})}>Автоматические настройки сложности</button>}\n {kinds.includes(\'syllables\')&&<details']
+]);
+// A default task is not a manually locked numeric range.
+changes('src/exercise-types.ts',[["limit?:number;","limit?:number;limitManual?:boolean;"]]);
+changes('src/task-presets.ts',[["limit:7};","limit:7,limitManual:false};"]]);
+changes('src/ExerciseSettings.tsx',[
+ ["import {useEffect,useMemo}","import {effectiveExerciseLimit} from './math-material.ts';\nimport {useEffect,useMemo}"],
+ ["const o:ExerciseOptions=l.exercise||","const raw:ExerciseOptions=l.exercise||"],
+ [" const update=(part:Partial<ExerciseOptions>)=>setL({...l,exercise:{...o,...part,game}});"," const o:ExerciseOptions={...raw,limit:effectiveExerciseLimit(raw,l.materialDifficulty??6)};\n const update=(part:Partial<ExerciseOptions>)=>setL({...l,exercise:{...raw,...part,game}});"],
+ ["limit:id==='composition'?7:10,seed:","limit:id==='composition'?7:10,limitManual:false,seed:"],
+ ["max={o.task==='number-quantity'?10:20}","max={o.task==='number-quantity'||o.task==='composition'?20:1000}"],
+ ["Math.min(o.task==='number-quantity'?10:20,Number(e.target.value))),target:undefined","Math.min(o.task==='number-quantity'||o.task==='composition'?20:1000,Number(e.target.value))),limitManual:true,target:undefined"]
+]);
+changes('src/learning.ts',[
+ ["import {mathMaterial,type MathSettings}","import {mathMaterial,effectiveExerciseLimit,type MathSettings}"],
+ ["generateExerciseWords(material,l.exercise,","generateExerciseWords(material,{...l.exercise,limit:effectiveExerciseLimit(l.exercise,materialLevel(l))},"],
+ [").map(w=>({...w,weight:w.weight*materialPreference(w,l)}));}if(l.mode==='math')",").map(w=>attachMaterialProfile(w,l));}if(l.mode==='math')"]
+]);
+changes('src/exercise-generator.ts',[
+ ["const result:Word[]=[],limit=Math.max(2,Math.min(20,o.limit??(o.task==='composition'?7:10))),seed=o.seed??0;","const result:Word[]=[],limit=Math.max(2,Math.min(['composition','number-quantity'].includes(o.task)?20:1000,o.limit??(o.task==='composition'?7:10))),seed=o.seed??0;"],
+ ["const w=base(String(n));","const w={...base(String(n)),mathBand:(o.task==='composition'?(n<=3?1:n<=5?2:n<=7?3:n<=9?4:5):o.task==='number-quantity'?(n<=3?1:n<=5?2:n<=7?3:n<=10?4:5):n<=5?1:n<=10?2:n<=20?3:n<=100?4:5) as 1|2|3|4|5};"],
+ ["&&n<=10){const q=quantity(n);","&&n<=20){const q=quantity(n);"]
+]);
+changes('src/MaterialSettings.tsx',[
+ ["exercise:{task:'composition',game,limit:l.math.target}","exercise:{task:'composition',game,limit:l.math.target,limitManual:l.math.target!==undefined}"],
+ ["reading:{splitSyllables:l.reading?.splitSyllables}","reading:l.reading?.splitSyllables===undefined?undefined:{splitSyllables:l.reading.splitSyllables}"]
+]);
+changes('src/settings/task-catalog.ts',[
+ ["materialDifficulty:1 as const,gameDifficulty:1 as const","materialDifficulty:6 as const,gameDifficulty:1 as const"]
+]);
+// Matching uses the common weighted sampler for any profiled material.
+changes('src/game-controllers/MatchingController.tsx',[
+ ["learning.mode==='reading'?balancedPick","(learning.mode==='reading'||displayCandidates.some(g=>g.elements[0].word.selectionProfile))?balancedPick"]
+]);
+console.log('Patched math panels and exercise defaults');
