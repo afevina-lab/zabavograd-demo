@@ -71,7 +71,7 @@ changes('src/MathSettingsPanel.tsx',[
  ["  <Choice className=\"v-choice check\" kind=\"switch\" label=\"Включить 0\"","  {l.math?.target!==undefined&&<button type=\"button\" className=\"v-control-button v-button v-button--secondary\" onClick={()=>setL({...l,math:{...l.math,target:undefined,from:undefined}})}>Автоматический диапазон</button>}\n  <Choice className=\"v-choice check\" kind=\"switch\" label=\"Включить 0\""]
 ]);
 changes('src/ReadingSettings.tsx',[
- [' {kinds.includes(\'syllables\')&&<details',' {l.mode===\'reading\'&&(l.reading?.min!==undefined||l.reading?.max!==undefined||l.reading?.excludeClusters!==undefined||l.reading?.withoutVowelReduction!==undefined||l.reading?.withoutConsonantChanges!==undefined||l.reading?.splitSyllables!==undefined||l.syllablePatterns!==undefined)&&<button type="button" className="v-control-button v-button v-button--secondary" onClick={()=>setL({...l,reading:{available:l.reading?.available,required:l.reading?.required},syllablePatterns:undefined})}>Автоматические настройки сложности</button>}\n {kinds.includes(\'syllables\')&&<details']
+ [' {kinds.includes(\'syllables\')&&<details',' {l.mode===\'reading\'&&(l.reading?.min!==undefined||l.reading?.max!==undefined||l.reading?.excludeClusters!==undefined||l.reading?.withoutVowelReduction!==undefined||l.reading?.withoutConsonantChanges!==undefined||l.reading?.splitSyllables!==undefined||l.syllablePatterns!==undefined)&&<button type="button" className="v-control-button v-button v-button--secondary" onClick={()=>setL({...l,reading:{...(l.reading?.available!==undefined?{available:l.reading.available}:{}),...(l.reading?.required!==undefined?{required:l.reading.required}:{})},syllablePatterns:undefined})}>Автоматические настройки сложности</button>}\n {kinds.includes(\'syllables\')&&<details']
 ]);
 // A default task is not a manually locked numeric range.
 changes('src/exercise-types.ts',[["limit?:number;","limit?:number;limitManual?:boolean;"]]);
@@ -85,8 +85,8 @@ changes('src/ExerciseSettings.tsx',[
  ["Math.min(o.task==='number-quantity'?10:20,Number(e.target.value))),target:undefined","Math.min(o.task==='number-quantity'||o.task==='composition'?20:1000,Number(e.target.value))),limitManual:true,target:undefined"]
 ]);
 changes('src/learning.ts',[
- ["import {mathMaterial,type MathSettings}","import {mathMaterial,effectiveExerciseLimit,type MathSettings}"],
- ["generateExerciseWords(material,l.exercise,","generateExerciseWords(material,{...l.exercise,limit:effectiveExerciseLimit(l.exercise,materialLevel(l))},"],
+ ["import {mathMaterial,type MathSettings}","import {mathMaterial,exerciseGenerationLimit,type MathSettings}"],
+ ["generateExerciseWords(material,l.exercise,","generateExerciseWords(material,{...l.exercise,limit:exerciseGenerationLimit(l.exercise,materialLevel(l))},"],
  [").map(w=>({...w,weight:w.weight*materialPreference(w,l)}));}if(l.mode==='math')",").map(w=>attachMaterialProfile(w,l));}if(l.mode==='math')"]
 ]);
 changes('src/exercise-generator.ts',[
@@ -106,3 +106,18 @@ changes('src/game-controllers/MatchingController.tsx',[
  ["learning.mode==='reading'?balancedPick","(learning.mode==='reading'||displayCandidates.some(g=>g.elements[0].word.selectionProfile))?balancedPick"]
 ]);
 console.log('Patched math panels and exercise defaults');
+
+changes('src/reading.ts',[
+ ["materialLevel,readingLengths,readingPatternBands","materialLevel,readingLengths"],
+ ["readingLengths[level-1]","readingLengths[Math.min(4,level-1)]"]
+]);
+changes('src/learning.ts',[
+ ["import {materialPreference} from './settings/difficulty.ts';\n",""]
+]);
+// Old tests assert the previous hard cutoff; now verify actual selection instead.
+changes('tests/pedagogical-difficulty.test.ts',[
+ ["initialLearning,learningPool,type Learning","initialLearning,learningPool,balancedPick,type Learning"],
+ ["learningPool([frame,rupor,table,outside],defaultFilters,both).map(w=>w.id)","balancedPick(learningPool([frame,rupor,table,outside],defaultFilters,both),1,both).map(w=>w.id)"],
+ ["assert.equal(learningPool(values,defaultFilters,lex).length,2);","assert.equal(balancedPick(learningPool(values,defaultFilters,lex),2,lex).every(w=>!['пуф','трон'].includes(w.label)),true);"],
+ ["assert.equal(learningPool(values,defaultFilters,{...lex,materialDifficulty:4}).length,3);","assert.equal(balancedPick(learningPool(values,defaultFilters,{...lex,materialDifficulty:4}),3,{...lex,materialDifficulty:4}).every(w=>w.label!=='трон'),true);"]
+]);
