@@ -100,7 +100,7 @@ function merge(e,target,context,role,object,scope){
  for(const c of e.categories)if(!target.categories.some(t=>t.path===c.path)){
   // These memberships identify a subtype/variant, not a new unconditional fact of all images.
   if(scope&&c.path!==scope)continue;
-  if(scope)addCat(target,c.path,'conditional',true);
+  if(scope)addCat(target,c.path,scope.includes('Части предметов/')?'typical':'conditional',true);
  }
  deleted.set(e.id,e);mergeMap.set(e.id,target.id);
  report.merged.push({id:e.id,from:e.lemma,target_id:target.id,to:target.lemma,variants:(e.illustrations?.senses||[]).flatMap(s=>s.variants||[]).map(v=>v.id)});
@@ -113,7 +113,8 @@ rename(doorHandle,'ручка','Деталь предмета, за котору
 merge(unique('ручка чашки'),doorHandle,'ручка чашки','part_of','чашка','Дом и быт/Части предметов/Части посуды');
 const spout=unique('носик чайника');contextFor(spout,'носик чайника','part_of',null);rename(spout,'носик','Часть сосуда, через которую наливают жидкость.',55,null,['н','о',"с'",'и','к'],1,4,'м');
 const balloon=unique('воздушный шар');contextFor(balloon,'воздушный шар','subtype',null);rename(balloon,'шар','Надувная игрушка для игры и украшения праздника.',85,by.get('ru-r-009'));
-merge(unique('пожарный шланг'),unique('шланг'),'пожарный шланг','purpose','пожар','Дом и быт/Предметы домашнего обихода/Прочие бытовые предметы');
+merge(unique('пожарный шланг'),unique('шланг'),'пожарный шланг','purpose','пожар','Общество и окружающая среда/Безопасность');
+addCat(unique('шланг'),'Общество и окружающая среда/Безопасность','conditional',true);
 merge(unique('письменный стол'),unique('стол'),'письменный стол','purpose',null,'Дом и быт/Мебель');
 merge(unique('книжный шкаф'),unique('шкаф'),'книжный шкаф','purpose','книга','Дом и быт/Мебель');
 merge(unique('северный олень'),unique('олень'),'северный олень','subtype',null,'Животный мир/Дикие животные/Севера');
@@ -131,6 +132,10 @@ db.relations=db.relations.filter(r=>{
   for(const k of endpoints){const e=by.get(r[k].id);if(e&&e.normalization_history&&r[k].lemma!==e.lemma){
    // Relation to a particular depicted handle or spout must not become a whole-word fact.
    if(['part_of','has_part'].includes(r.type)&&['ручка','носик'].includes(e.lemma)){
+    const other=endpoints.find(x=>x!==k),otherId=other&&targetId(r[other].id);
+    if(otherId&&!removedIds.has(otherId))for(const s of e.illustrations.senses||[])for(const v of s.variants||[])if(v.lexical_context?.some(x=>x.label===e.normalization_history.previous_label)){
+     (v.scoped_relations??=[]).push({source_relation_id:r.id,type:r.type,direction:k==='subject'?'forward':'inverse',target_id:otherId,target_label:by.get(otherId)?.lemma??r[other].lemma,characteristicness:'contextual'});
+    }
     removedRelations.push(r);report.retained_contextual_relations.push(r.id);return false;
    }
    r[k]={...r[k],lemma:e.lemma,...('meaning'in r[k]?{meaning:e.meaning}: {})};
