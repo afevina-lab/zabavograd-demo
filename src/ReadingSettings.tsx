@@ -2,12 +2,12 @@ import {SoundPicker} from './SoundPicker.tsx';
 import {Choice} from './visual/primitives/Choice.tsx';
 import {ControlWell} from './design-system/ControlWell.tsx';
 import {RangeSlider} from './design-system/RangeSlider.tsx';
-import {alphabet,vowels,consonants,readingOptions,contentKinds,effectivePatterns,syllablePatterns,maxWordLength,type ContentKind,type Pattern} from './reading.ts';
+import {alphabet,vowels,consonants,readingOptions,contentKinds,preferredPatterns,syllablePatterns,maxWordLength,type ContentKind,type Pattern} from './reading.ts';
 import type {Learning} from './learning.ts';
 import type {Word} from './model.ts';
 
 export function ReadingSettings({l,setL,words,textDisplayProvided=false}:{l:Learning;setL:(l:Learning)=>void;words:Word[];textDisplayProvided?:boolean}){
- const r=readingOptions(l),kinds=contentKinds(l),patterns=effectivePatterns(l),maximum=maxWordLength(words);
+ const r=readingOptions(l),kinds=contentKinds(l),patterns=preferredPatterns(l),maximum=maxWordLength(words);
  const update=(part:Partial<typeof r>)=>setL({...l,reading:{...l.reading,...part}});
  const toggle=(values:string[],v:string,on:boolean)=>on?[...new Set([...values,v])]:values.filter(x=>x!==v);
  return <div className="v-reading-settings reading-settings">
@@ -28,7 +28,7 @@ export function ReadingSettings({l,setL,words,textDisplayProvided=false}:{l:Lear
    </div></details>}
  </section>
  {kinds.includes('words')&&l.mode==='reading'&&<details className="v-filter-details"><summary>Звуки в читаемых словах{l.sounds.length?' · '+l.sounds.map(s=>s.toUpperCase()).join(', '):' · любые'}</summary><SoundPicker optional words={words} l={l} setL={setL}/></details>}
- {kinds.includes('words')&&<RangeSlider label="Длина слова, букв" min={2} max={Math.max(2,maximum)} from={Math.max(2,Math.min(r.min,maximum))} to={Math.max(2,Math.min(r.max,maximum))} onChange={(min,max)=>update({min,max})}/>}
+ {kinds.includes('words')&&<RangeSlider label="Длина слова, букв" min={1} max={Math.max(2,maximum)} from={Math.max(1,Math.min(r.min,maximum))} to={Math.max(1,Math.min(r.max,maximum))} onChange={(min,max)=>update({min,max})}/>}
  <label className="v-choice check"><input type="checkbox" role="switch" checked={r.excludeClusters} onChange={e=>update({excludeClusters:e.target.checked})}/>Исключить стечения согласных</label>
  </>}
  {l.mode==='reading'&&kinds.includes('words')&&<><Choice label="Без редукции гласных" checked={!!r.withoutVowelReduction} onChange={withoutVowelReduction=>update({withoutVowelReduction})}/><Choice label="Без оглушения, озвончения, непроизносимых согласных" checked={!!r.withoutConsonantChanges} onChange={withoutConsonantChanges=>update({withoutConsonantChanges})}/></>}
