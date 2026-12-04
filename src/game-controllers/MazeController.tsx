@@ -9,6 +9,7 @@ import {MOTION} from '../design-system/motion.ts';
 import {defaultFilters} from '../model.ts';
 import {initialLearning} from '../learning.ts';
 import {defaultPresentation,pickUniqueMaterial,pickDistractors,partitionDifferentiation} from '../task-material-policy.ts';
+import {effectiveMathSettings} from '../math-material.ts';
 import {arithmeticDeck,type ConveyorCard} from '../conveyor.ts';
 import {mazeWordPools} from '../maze-material.ts';
 import {createMaze,initialMaze,fixedMazeDimensions,moveMaze,type MazeBoard,type MazeProgress,type MazeMode,type MazeGrid,type MazeArrowPresentation,type MazeDirectionDisplay} from '../maze.ts';
@@ -26,7 +27,7 @@ export function useMazeController(){
  const touch=typeof window!=='undefined'&&(window.matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0);
  const effectiveMode=learning.mode==='structure'?'arrows':mode;
  const pools=useMemo<{yes:ConveyorCard[];no:ConveyorCard[];error?:string}>(()=>{try{
-  if(learning.mode==='math'){const m=learning.math;const cards=arithmeticDeck(200,m?.target||10,true,Math.random,{add:m?.add!==false,subtract:!!m?.subtract,multiply:!!m?.multiply,divide:!!m?.divide,includeZero:m?.includeZero!==false});return {yes:cards.filter(c=>c.expected),no:cards.filter(c=>!c.expected)}}
+  if(learning.mode==='math'){const m=effectiveMathSettings(learning.math,learning.materialDifficulty??6);const cards=arithmeticDeck(200,m.target,true,Math.random,m,learning);return {yes:cards.filter(c=>c.expected),no:cards.filter(c=>!c.expected)}}
   return mazeWordPools(words,filters,learning,material,effectiveMode);
  }catch(e){return {yes:[],no:[],error:e instanceof Error?e.message:'Не удалось подобрать материал.'}}
  },[words,filters,learning,material,effectiveMode]);
@@ -44,7 +45,7 @@ export function useMazeController(){
     return picked.map(w=>card(w,false));
    }
    const fresh=pool.filter(c=>!used.has(c.id)),key=(c:ConveyorCard)=>c.text.toLocaleLowerCase('ru');
-   return pickUniqueMaterial(fresh.length>=n?fresh:pool,n,key,Math.random,c=>c.word?.weight||1);
+   return pickUniqueMaterial(fresh.length>=n?fresh:pool,n,key,Math.random,c=>c.word?.weight||c.selectionWord?.weight||1,c=>c.word??c.selectionWord);
   };
   const b=createMaze(dimensions,yes,no,effectiveMode,level,Math.random,arrowPresentation,previous,select);
   b.cells.slice(1).forEach(c=>used.add(c.item.id));return {board:b,target:roundTarget};
