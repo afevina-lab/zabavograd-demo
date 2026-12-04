@@ -21,7 +21,7 @@ export function countedPhrase(w:Word,n:number){
 }
 const relationType:Record<string,string[]>={'part-whole':['part_of'],'dwelling':['dwells_in'],'nutrition':['eats','feeds_on'],'voice':['typical_voice'],'offspring':['offspring'],'produces':['produces'],'purpose':['used_for'],'source-product':['made_from'],'profession-tool':['needs_tool'],'property-object':['typically_has_property'],'synonyms':['synonym'],'antonyms':['antonym']};
 const figures:Record<string,string>={'круг':'circle','квадрат':'square','треугольник':'triangle','прямоугольник':'rectangle','овал':'oval','ромб':'rhombus','трапеция':'trapezoid','пятиугольник':'pentagon','шестиугольник':'hexagon'};
-export function generateExerciseWords(words:Word[],o:ExerciseOptions):Word[]{
+export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDifficulty?:1|2|3|4|5):Word[]{
  if(!compatibleTask(o.task,o.game))return [];
  const source=words.filter(w=>!w.aliasOf&&!w.dataDisputed&&!w.exercise&&(o.presentation!=='image'||!!w.variants?.length));
  const result:Word[]=[],limit=Math.max(2,Math.min(20,o.limit??(o.task==='composition'?7:10))),seed=o.seed??0;
@@ -53,12 +53,21 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions):Word[]{
  }else if(relationType[o.task]){
   const candidates:Array<{word:Word;target:string;label:string;all:Set<string>}>=[];
   for(const w of source){
-   const relations=(w.relations||[]).filter(r=>relationType[o.task].includes(r.type));
+   const types=relationType[o.task];
+   const relations=(w.relations||[]).filter(r=>types.includes(r.type));
+   const permitted=(s:string|undefined,scoped=false)=>!materialDifficulty||!s||s==='characteristic'||s==='allowed'&&materialDifficulty>=3||s==='contextual'&&(scoped||materialDifficulty===5);
+   const scoped=o.presentation==='image'?(w.variants||[]).flatMap(v=>{
+    const edges=(v.scopedRelations||[]).filter(r=>r.direction==='forward'&&types.includes(r.type)).map(r=>({targetId:r.target_id,label:r.target_label,characteristicness:r.characteristicness}));
+    if(types.includes('part_of'))for(const r of v.lexicalContext||[])if(r.role==='part_of'&&r.target_id&&r.target_label)edges.push({targetId:r.target_id,label:r.target_label,characteristicness:'contextual'});
+    return [...new Map(edges.map(r=>[r.targetId,r])).values()].filter(r=>permitted(r.characteristicness,true)).map(r=>({word:{...w,variants:[v]},target:r.targetId,label:r.label,all:new Set([...relations.map(x=>x.targetId),...edges.map(x=>x.targetId)])}));
+   }):[];
    for(const r of relations){
+    if(!permitted(r.characteristicness))continue;
     let label=r.label;
     if(o.task==='voice'){label=r.forms?.present_3sg||'';if(!label)continue;}
     candidates.push({word:w,target:r.targetId,label,all:new Set(relations.map(x=>x.targetId))});
    }
+   candidates.push(...scoped);
   }
   const chosen:typeof candidates=[];
   for(const c of candidates){
