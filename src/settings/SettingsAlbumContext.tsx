@@ -2,13 +2,14 @@ import {createContext,useContext,useEffect,useRef,useState,type ReactNode} from 
 import type {Filters,Word} from '../material-types.ts';
 import type {Learning} from '../learning.ts';
 import type {Mechanic} from '../exercise-types.ts';
+import {materialFallbackKey} from '../material-selection.ts';
 import type {MaterialDifficulty} from '../material-difficulty-profile.ts';
 import {gameRecommendations,recommendedSeconds,type Difficulty} from './difficulty.ts';
-export type AlbumPort={game:Mechanic;words:Word[];learning:Learning;filters:Filters;quantity:number;preview?:boolean;seconds:number;timed:boolean;lives:boolean;lifeCount:number;setSeconds:(n:number)=>void;setMaterialLevel:(n:MaterialDifficulty)=>void;setGameProfile:(p:ReturnType<typeof gameRecommendations>,manual?:{quantity:boolean;speed:boolean})=>void};
+export type AlbumPort={game:Mechanic;words:Word[];learning:Learning;filters:Filters;quantity:number;selection?:Word[];manualSelection?:boolean;preview?:boolean;seconds:number;timed:boolean;lives:boolean;lifeCount:number;setSeconds:(n:number)=>void;setMaterialLevel:(n:MaterialDifficulty)=>void;setGameProfile:(p:ReturnType<typeof gameRecommendations>,manual?:{quantity:boolean;speed:boolean})=>void};
 const initial=()=>({material:6 as MaterialDifficulty,play:null as Difficulty|null});
 const selected=new Map<string,ReturnType<typeof initial>>();
 export const MaterialEditorContext=createContext<'main'|'additional'|'exclusions'>('main');
-const Context=createContext<(AlbumPort&{material:MaterialDifficulty;play:Difficulty|null;chooseMaterial:(n:MaterialDifficulty)=>void;choosePlay:(n:Difficulty)=>void;taskSelected:()=>void;markManualGame:(field:'quantity'|'speed')=>void})|null>(null);
+const Context=createContext<(AlbumPort&{material:MaterialDifficulty;materialFallback:boolean;play:Difficulty|null;chooseMaterial:(n:MaterialDifficulty)=>void;choosePlay:(n:Difficulty)=>void;taskSelected:()=>void;markManualGame:(field:'quantity'|'speed')=>void})|null>(null);
 export const useSettingsAlbum=()=>useContext(Context);
 export function SettingsAlbumProvider({port,children}:{port:AlbumPort;children:ReactNode}){
  const [levels,setLevels]=useState(()=>({material:port.learning.materialDifficulty??selected.get(port.game)?.material??6,play:port.learning.gameDifficulty??selected.get(port.game)?.play??null}));
@@ -17,11 +18,15 @@ export function SettingsAlbumProvider({port,children}:{port:AlbumPort;children:R
  const [taskRevision,setTaskRevision]=useState(0),previousTask=useRef(0);
  useEffect(()=>{if(previousTask.current===taskRevision)return;previousTask.current=taskRevision;if(levels.material)port.setMaterialLevel(levels.material);if(levels.play)port.setGameProfile(gameRecommendations(port.game,levels.play),manualGame.current);},[taskRevision]);
  useEffect(()=>{selected.set(port.game,levels)},[port.game,levels]);
+ const actualLevel=port.learning.materialDifficulty??6;
+ const fallbackKey=materialFallbackKey(port.selection||[],actualLevel,port.manualSelection||port.learning.selectionMode==='approved');
+ const [materialFallback,setMaterialFallback]=useState(false);
+ useEffect(()=>{setMaterialFallback(Boolean(fallbackKey));if(!fallbackKey)return;const timeout=window.setTimeout(()=>setMaterialFallback(false),3500);return()=>window.clearTimeout(timeout);},[actualLevel,fallbackKey]);
  const estimate=levels.material&&(levels.play||port.game==='maze')?recommendedSeconds(port.game,port.quantity,levels.material,levels.play||3,port.preview):null;
  useEffect(()=>{
   if(estimate===null)return;
   if(timer.current.last!==null&&port.seconds!==timer.current.last){timer.current.manual=true;return;}
   if(!timer.current.manual&&port.seconds!==estimate){timer.current.last=estimate;port.setSeconds(estimate);}
  },[estimate,port.seconds]);
- return <Context.Provider value={{...port,...levels,taskSelected:()=>setTaskRevision(n=>n+1),markManualGame:field=>{manualGame.current[field]=true},chooseMaterial:n=>{setLevels(v=>({...v,material:n}));port.setMaterialLevel(n)},choosePlay:n=>{setLevels(v=>({...v,play:n}));port.setGameProfile(gameRecommendations(port.game,n),manualGame.current)}}}>{children}</Context.Provider>;
+ return <Context.Provider value={{...port,...levels,material:actualLevel,materialFallback:materialFallback&&!!fallbackKey,taskSelected:()=>setTaskRevision(n=>n+1),markManualGame:field=>{manualGame.current[field]=true},chooseMaterial:n=>{setLevels(v=>({...v,material:n}));port.setMaterialLevel(n)},choosePlay:n=>{setLevels(v=>({...v,play:n}));port.setGameProfile(gameRecommendations(port.game,n),manualGame.current)}}}>{children}</Context.Provider>;
 }

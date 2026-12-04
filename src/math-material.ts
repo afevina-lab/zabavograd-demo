@@ -92,7 +92,7 @@ export function mathMaterial(options:Partial<MathSettings>={},level?:MaterialDif
    const label=n+' = '+a+' + ?';rows.set(label,{label,answer:n-a,band:compositionBand(n)});
   }
  }else{
-  const cap=Math.min(1000,limit);
+  const cap=o.answerOnly&&o.subtract?Math.min(1000,Math.max(limit+20,limit*2)):Math.min(1000,limit);
   for(let total=0;total<=cap;total++){
    const choices=[0,1,2,Math.floor(total/3),Math.floor(total/2),Math.floor(total*.73),total-1,total];
    for(const a of new Set(choices.filter(x=>x>=0&&x<=total))){

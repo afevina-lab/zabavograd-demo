@@ -35,7 +35,8 @@ test('all source records have topics and requested everyday words exist',()=>{
   const w=runtime.find(e=>e.label===l);assert(w);assert(!w.categories.some(p=>p.startsWith(prefix)));assert(w.categories.includes('Игры, творчество и увлечения/Сказочные персонажи и предметы'));
  }
  for(const l of ['кровать','стол','стул','шкаф'])assert(runtime.find(e=>e.label===l).categories.includes('Дом и быт/Мебель'));
- for(const l of ['сервант','сотейник','личи','спатифиллум'])assert(runtime.find(e=>e.label===l).categories.every(p=>p.startsWith('Расширенный словарь/')));
+ for(const l of ['сервант','сотейник','личи'])assert(runtime.find(e=>e.label===l).categories.every(p=>p.startsWith('Расширенный словарь/')));
+ assert(!runtime.some(e=>['сансевиерия','скалярия','спатифиллум','хлорофитум'].includes(e.label)));
 });
 test('all word illustrations are linked except the two explicit author exclusions',()=>{
  const r=require('../scripts/library-image-audit.cjs').audit(require('../scripts/library-source.cjs').readSource().db);

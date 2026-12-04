@@ -1,6 +1,20 @@
 import {difficultyShares,lexicalShares} from './material-difficulty-profile.ts';
 import type {Word} from './material-types.ts';
 import {canSelectAutomatically} from './material-policy.ts';
+export const materialSelectionBand=(w:Word):number=>w.selectionProfile?.band??5;
+export const materialSelectionExcess=(w:Word):number=>w.selectionProfile?Math.max(0,w.selectionProfile.band-w.selectionProfile.level):0;
+export function materialFallbackKey(words:readonly Word[],level:number,manual=false):string{
+ if(manual||level>=6)return '';
+ return words.filter(w=>w.selectionProfile?.level===level&&materialSelectionExcess(w)>0).map(w=>w.id+':'+w.selectionProfile!.band).sort().join('|');
+}
+/** Use actual sample size, not the mere availability of reserve words. */
+export function preferredMaterialOrder(words:Word[],count:number,rng=Math.random):Word[]{
+ const pool=words.filter(canSelectAutomatically),profile=pool.find(w=>w.selectionProfile)?.selectionProfile;
+ if(!profile)return [...pool].map(w=>({w,r:rng()})).sort((a,b)=>a.r-b.r).map(x=>x.w);
+ const first=pickWords(pool,Math.min(count,pool.length),rng),ids=new Set(first.map(w=>w.id));
+ const rest=pool.filter(w=>!ids.has(w.id)).map(w=>({w,r:rng()})).sort((a,b)=>materialSelectionExcess(a.w)-materialSelectionExcess(b.w)||a.r-b.r).map(x=>x.w);
+ return [...first,...rest];
+}
 export function pickWords(words:Word[],count:number,rng=Math.random):Word[]{
  const pool=words.filter(canSelectAutomatically).slice(),result:Word[]=[];
  if(!Number.isInteger(count)||count<0||count>pool.length)throw new Error('Недостаточно слов для выбранного количества пар.');
