@@ -47,3 +47,19 @@ test('advanced multiplication and exact division use operand bands and allow lar
  assert.equal(effectiveExerciseLimit({task:'composition',limitManual:false},6),10);
  assert.equal(effectiveExerciseLimit({task:'composition',limit:18,limitManual:true},1),18);
 });
+
+import {arithmeticDeck} from '../src/conveyor.ts';
+import {makeSorting} from '../src/sorting.ts';
+test('conveyor and maze arithmetic path uses advanced profile, not legacy cap',()=>{
+ const l:Learning={...initialLearning,mode:'math',materialDifficulty:5,math:{add:false,subtract:false,multiply:true}};
+ const deck=arithmeticDeck(12,10,true,()=>.99,{add:false,subtract:false,multiply:true},l);
+ assert.ok(deck.some(c=>Number(c.original)>1000));
+ assert.ok(deck.every(c=>c.selectionWord?.mathBand===5));
+ for(const c of deck){const [left,shown]=c.text.split(' = '),[a,b]=left.split(' × ').map(Number);assert.equal(Number(shown)===a*b,c.expected);}
+ assert.ok(mathMaterial(l.math,5).every((w,i,rows)=>rows.findIndex(x=>x.answer===w.answer)===i));
+});
+test('sorting gives preferred bands priority, then lower reserves',()=>{
+ const pool=[word('primary',3),word('lower',1),word('hard',4),word('harder',5)];
+ const other=[word('other',3)];
+ assert.deepEqual(makeSorting([pool,other],[2,1],()=>.99).map(x=>x.word.id).sort(),['lower','other','primary']);
+});
