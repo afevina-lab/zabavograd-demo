@@ -7,7 +7,7 @@ import {generateExerciseWords} from '../src/exercise-generator.ts';
 import {createRequire} from 'node:module';
 const {soundIndex}=createRequire(import.meta.url)('../scripts/sound-index.cjs');
 const category='Дом и быт/Мебель';
-const word=(label:string,phonemes:string[],status:'prototype'|'typical'|'atypical'|'conditional'='typical'):Word=>({id:label,label,phonemes,topic:category,subcategory:null,position:'',type:null,opposition:[],weight:70,images:0,sounds:soundIndex(label,phonemes,{approved:true}),categories:[category],categoryTypicality:{[category]:status}});
+const word=(label:string,phonemes:string[],status:'prototype'|'typical'|'atypical'|'conditional'='typical'):Word=>({id:label,label,phonemes,topic:category,subcategory:null,position:'',type:null,opposition:[],weight:90,acquisitionAge:2.5,images:0,sounds:soundIndex(label,phonemes,{approved:true}),categories:[category],categoryTypicality:{[category]:status}});
 test('five-level speech complexity: target exempt, extra load applied only once',()=>{
  const frame=word('рама',['р','а','м','а']),rupor=word('рупор',['р','у','п','а','р']),pencil=word('карандаш',['к','а','р','а','н','д','а','ш']),mirror=word('зеркало',["з'",'э','р','к','а','л','а']);
  assert.equal(pronunciationLevel(frame,['р']),1);

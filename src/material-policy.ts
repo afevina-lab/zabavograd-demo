@@ -22,6 +22,7 @@ export function availableMaterial(words:Word[],pictures=false,automatic=true):Wo
 }
 /** A word-face matching game needs distinguishable captions; the library keeps every sense. */
 export function distinctCaptions(words:Word[]):Word[]{
- const seen=new Set<string>();
- return words.filter(word=>{const caption=word.label.normalize('NFC').toLowerCase();if(seen.has(caption))return false;seen.add(caption);return true;});
+ const seen=new Map<string,Word>();
+ for(const word of words){const caption=word.label.normalize('NFC').toLowerCase(),prior=seen.get(caption);if(!prior||word.selectionProfile&&prior.selectionProfile&&word.selectionProfile.band<prior.selectionProfile.band)seen.set(caption,word);}
+ return [...seen.values()];
 }

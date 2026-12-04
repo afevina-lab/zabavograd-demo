@@ -1,4 +1,5 @@
-import {pickWords} from './material-selection.ts';
+import {pickWords,materialSelectionExcess} from './material-selection.ts';
+import {attachMaterialProfile} from './material-difficulty-profile.ts';
 import type {Word} from './material-types.ts';
 import {groups,containsExcludedSound,matchesSound,typicalConfusions,type Learning} from './learning.ts';
 import {distinctCaptions} from './material-policy.ts';
@@ -54,14 +55,17 @@ export function pickUniqueMaterial<T>(items:T[],count:number,key:(v:T)=>string,r
  return out;
 }
 export function pickDistractors(words:Word[],count:number,l:Learning,rng=Math.random):Word[]{
- const mode=l.distractorMode||'similar',pool=distinctCaptions(words).filter(w=>validDistractor(w,l)&&(mode!=='varied'||distractorRank(w,l)!==0));
+ const mode=l.distractorMode||'similar',pool=distinctCaptions(words.map(w=>attachMaterialProfile(w,l))).filter(w=>validDistractor(w,l)&&(mode!=='varied'||distractorRank(w,l)!==0));
  const weights=mode==='varied'?[0,50,30,20]:[50,20,20,10],out:Word[]=[];
  if(count&&!pool.length)throw Error('Нет допустимых неверных ответов.');
  while(out.length<count){
   const bins=weights.map((_,rank)=>pool.filter(w=>distractorRank(w,l)===rank));
   while(out.length<count&&bins.some(b=>b.length)){
-   const active=weights.map((w,i)=>bins[i].length?w:0);let r=rng()*active.reduce((a,b)=>a+b,0),i=0;while(i<3&&(active[i]===0||r>=active[i]))r-=active[i++];
-   const word=pickUniqueMaterial(bins[i],1,w=>w.id,rng,w=>w.weight)[0];out.push(word);bins[i]=bins[i].filter(w=>w.id!==word.id);
+   const eligible=bins.flatMap((b,i)=>weights[i]>0?b:[]);if(!eligible.length)break;
+   const excess=Math.min(...eligible.map(materialSelectionExcess));
+   const tier=bins.map(b=>b.filter(w=>materialSelectionExcess(w)===excess));
+   const active=weights.map((w,i)=>tier[i].length?w:0);let r=rng()*active.reduce((a,b)=>a+b,0),i=0;while(i<3&&(active[i]===0||r>=active[i]))r-=active[i++];
+   const word=pickUniqueMaterial(tier[i],1,w=>w.id,rng,w=>w.weight,w=>w)[0];out.push(word);bins[i]=bins[i].filter(w=>w.id!==word.id);
   }
  }return out;
 }

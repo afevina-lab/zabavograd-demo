@@ -22,10 +22,14 @@ export function readingBand(w:Word):MaterialBand{
  if(n<=9)return 4;
  return 5;
 }
-function lexicalBand(w:Word,l:Learning):MaterialBand{
+export function familiarityBand(w:Word):MaterialBand{
  const age=w.acquisitionAge;
- const familiarity=age!==undefined?(age<=3?1:age<=5?2:age<=7?3:age<=12?4:5):w.weight>=75?1:w.weight>=55?2:w.weight>=35?3:w.weight>=15?4:5;
- return Math.max(familiarity,relevantCategoryTypicality(w,l)??1) as MaterialBand;
+ const ageBand=typeof age==='number'&&Number.isFinite(age)?(age<=3?1:age<=5?2:age<=7?3:age<=12?4:5):1;
+ const weightBand=w.weight>=75?1:w.weight>=55?2:w.weight>=35?3:w.weight>=15?4:5;
+ return Math.max(ageBand,weightBand) as MaterialBand;
+}
+function lexicalBand(w:Word,l:Learning):MaterialBand{
+ return Math.max(familiarityBand(w),relevantCategoryTypicality(w,l)??1) as MaterialBand;
 }
 export function attachMaterialProfile(w:Word,l:Learning):Word{
  const level=materialLevel(l);
@@ -35,11 +39,17 @@ export function attachMaterialProfile(w:Word,l:Learning):Word{
  const lex=rules.filter(r=>r.mode==='lexical');
  const reading=rules.some(r=>r.mode==='reading');
  const bands:number[]=[];
+ // A short word is not necessarily a familiar word. Letters, generated syllables,
+ // and mathematical material are not lexical concepts.
+ const isWord=!w.materialKind&&!w.mathBand&&!['math'].includes(l.mode);
+ if(isWord)bands.push(familiarityBand(w));
  for(const r of speech)bands.push(pronunciationLevel(w,r.sounds)??5);
  for(const r of lex)bands.push(lexicalBand(w,r));
  if(reading)bands.push(readingBand(w));
+ if(isWord&&l.mode==='exercise'&&l.categoryPaths?.length)bands.push(relevantCategoryTypicality(w,l)??1);
+ if(isWord&&l.mode==='exercise'&&['sound-analysis','sound-count','first-sound','last-sound','hard-soft','voiced-voiceless','sound-presence','stressed-vowel','syllable-count','syllable-schema','same-first','same-last'].includes(l.exercise?.task||''))bands.push(syllableDifficulty(w.phonemes||[])??5);
  if(rules.some(r=>r.mode==='structure'))bands.push(w.phonemes?.length?syllableDifficulty(w.phonemes)??5:5);
  if(w.mathBand)bands.push(w.mathBand);
  if(!bands.length)return w;
- return {...w,selectionProfile:{level,band:Math.max(...bands) as MaterialBand,lexical:lex.length>0&&!speech.length&&!reading}};
+ return {...w,selectionProfile:{level,band:Math.max(...bands) as MaterialBand,lexical:!speech.length&&!reading&&(lex.length>0||l.mode==='any'||l.mode==='exercise'&&!w.mathBand)}};
 }

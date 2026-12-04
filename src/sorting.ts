@@ -1,4 +1,4 @@
-import {pickWords} from './material-selection.ts';
+import {pickWords,materialSelectionExcess} from './material-selection.ts';
 import type {Word,Filters} from './material-types.ts';
 import {defaultFilters} from './model.ts';
 import {initialLearning,learningPool,type Learning} from './learning.ts';
@@ -35,11 +35,12 @@ export function makeSorting(pools:Word[][],counts:number[],rng=Math.random):Sort
   while(selected.length<n){let added=false;for(let i=0;i<kinds.length&&selected.length<n;i++)if(available[i]>0){selected.push(kinds[i]);available[i]--;added=true;}if(!added)break;}
   return selected.map(kind=>({group:g,kind}));
  });
- function assign(strict:boolean):Map<number,Word>|null{
+ function assign(strict:boolean,maxExcess:number):Map<number,Word>|null{
   const owners=new Map<string,number>(),assigned=new Map<number,Word>();
   function place(slot:number,seen:Set<string>):boolean{
    const {group,kind}=slots[slot];
    for(const w of shuffled[group]){
+    if(materialSelectionExcess(w)>maxExcess)continue;
     if(strict&&kind&&(w.materialKind||'words')!==kind)continue;
     if(seen.has(w.id))continue;seen.add(w.id);
     const prior=owners.get(w.id);
@@ -50,7 +51,8 @@ export function makeSorting(pools:Word[][],counts:number[],rng=Math.random):Sort
   for(let i=0;i<slots.length;i++)if(!place(i,new Set()))return null;
   return assigned;
  }
- const assigned=assign(true)||assign(false);
+ let assigned:Map<number,Word>|null=null;
+ for(let excess=0;excess<=4&&!assigned;excess++)assigned=assign(true,excess)||assign(false,excess);
  if(!assigned)throw Error('Не хватает разных элементов на все группы: подборки пересекаются. Уменьшите количество или уточните правила.');
  return [...assigned.values()].map(word=>({word,accepted:pools.flatMap((p,i)=>p.some(w=>w.id===word.id)?[i]:[])})).map(item=>({item,key:rng()})).sort((a,b)=>a.key-b.key).map(x=>x.item);
 }
