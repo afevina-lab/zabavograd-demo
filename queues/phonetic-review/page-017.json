@@ -1,5 +1,180 @@
 [
   {
+    "id": "ru-plant-20261104-d180d18fd0b1d0b8d0bdd0b03ad0b4d0b5d180d0b5d0b2d0be20d180d18fd0b1d0b8d0bdd0b0",
+    "lemma": "рябина",
+    "weight": 60.26
+  },
+  {
+    "id": "ru-new-20261102-0078",
+    "lemma": "игрок",
+    "weight": 60.22
+  },
+  {
+    "id": "ru-action-20261109-0069",
+    "lemma": "кидать",
+    "weight": 60.2
+  },
+  {
+    "id": "ru-action-20261109-0168",
+    "lemma": "работать",
+    "weight": 60.2
+  },
+  {
+    "id": "ru-attr-20261109-040",
+    "lemma": "тёплый",
+    "weight": 60.2
+  },
+  {
+    "id": "ru-r-094",
+    "lemma": "шарф",
+    "weight": 60.2
+  },
+  {
+    "id": "ru-r-extra-033",
+    "lemma": "перо",
+    "weight": 60.2
+  },
+  {
+    "id": "ru-action-20261109-0108",
+    "lemma": "нравиться",
+    "weight": 60.1
+  },
+  {
+    "id": "ru-attr-20261109-042",
+    "lemma": "жаркий",
+    "weight": 60.1
+  },
+  {
+    "id": "ru-r-069",
+    "lemma": "руль",
+    "weight": 60.1
+  },
+  {
+    "id": "ru-action-20261109-0091",
+    "lemma": "мешать",
+    "weight": 60
+  },
+  {
+    "id": "ru-attr-20261109-031",
+    "lemma": "квадратный",
+    "weight": 60
+  },
+  {
+    "id": "ru-home-20261105-b8a6519",
+    "lemma": "скотч",
+    "weight": 60
+  },
+  {
+    "id": "ru-r-090",
+    "lemma": "труба",
+    "weight": 60
+  },
+  {
+    "id": "ru-r-009",
+    "lemma": "шар",
+    "weight": 59.96
+  },
+  {
+    "id": "ru-new-20261102-0063",
+    "lemma": "продавец",
+    "weight": 59.94
+  },
+  {
+    "id": "ru-action-20261109-0251",
+    "lemma": "шуметь",
+    "weight": 59.9
+  },
+  {
+    "id": "ru-attr-20261109-131",
+    "lemma": "отдельно",
+    "weight": 59.9
+  },
+  {
+    "id": "ru-new-20261102-0045",
+    "lemma": "маркер",
+    "weight": 59.9
+  },
+  {
+    "id": "ru-noun-import-20261115-kaplya",
+    "lemma": "капля",
+    "weight": 59.88
+  },
+  {
+    "id": "ru-attr-20261109-097",
+    "lemma": "разный",
+    "weight": 59.85
+  },
+  {
+    "id": "ru-sem-20261105-d5613d0a",
+    "lemma": "варить",
+    "weight": 59.81
+  },
+  {
+    "id": "ru-attr-20261109-175",
+    "lemma": "слабо",
+    "weight": 59.8
+  },
+  {
+    "id": "ru-sem-20261105-dc3979a9",
+    "lemma": "печь",
+    "weight": 59.79
+  },
+  {
+    "id": "ru-noun-20261109-0024",
+    "lemma": "ремень",
+    "weight": 59.65
+  },
+  {
+    "id": "lex-v2-d0bfd0bed0bfd183d0b3d0b0d0b9",
+    "lemma": "попугай",
+    "weight": 59.6
+  },
+  {
+    "id": "ru-new-20261102-0085",
+    "lemma": "треугольник",
+    "weight": 59.6
+  },
+  {
+    "id": "ru-noun-20261109-0097",
+    "lemma": "холм",
+    "weight": 59.6
+  },
+  {
+    "id": "ru-r-extra-028",
+    "lemma": "ручей",
+    "weight": 59.6
+  },
+  {
+    "id": "useful-20261113-d18fd0bcd0b0",
+    "lemma": "яма",
+    "weight": 59.6
+  },
+  {
+    "id": "ru-sem-20261105-f4d50744",
+    "lemma": "сухой",
+    "weight": 59.53
+  },
+  {
+    "id": "lex-v2-d0b2d0bed0bbd188d0b5d0b1d0bdd0b8d186d0b0",
+    "lemma": "волшебница",
+    "weight": 59.5
+  },
+  {
+    "id": "ru-r-006",
+    "lemma": "ведро",
+    "weight": 59.5
+  },
+  {
+    "id": "ru-r-024",
+    "lemma": "йогурт",
+    "weight": 59.49
+  },
+  {
+    "id": "lex-v2-d0bad0bed182d191d0bdd0bed0ba",
+    "lemma": "котёнок",
+    "weight": 59.47
+  },
+  {
     "id": "modular-noun-5855ad0b18913f89d3cbf54c",
     "lemma": "покупка",
     "weight": 59.46
@@ -20,183 +195,8 @@
     "weight": 59.4
   },
   {
-    "id": "ru-plant-20261104-d0b2d0b8d188d0bdd18f",
-    "lemma": "вишня",
-    "weight": 59.3
-  },
-  {
-    "id": "ru-noun-extra-20261109-017",
-    "lemma": "варенье",
-    "weight": 59.23
-  },
-  {
-    "id": "lex-v2-d0bad0bed182d191d0bdd0bed0ba",
-    "lemma": "котёнок",
-    "weight": 59.2
-  },
-  {
-    "id": "ru-action-20261109-0078",
-    "lemma": "кусать",
-    "weight": 59.2
-  },
-  {
-    "id": "ru-action-20261109-0215",
-    "lemma": "стучать",
-    "weight": 59.2
-  },
-  {
-    "id": "ru-noun-extra-20261109-016",
-    "lemma": "конфета",
-    "weight": 59.19
-  },
-  {
-    "id": "image-pack-20261114-f7ad8c5b63c0",
-    "lemma": "чемодан",
-    "weight": 59.11
-  },
-  {
-    "id": "ru-action-20261109-0169",
-    "lemma": "радоваться",
-    "weight": 59.1
-  },
-  {
-    "id": "ru-home-20261105-85858c77",
-    "lemma": "лопата",
-    "weight": 59.1
-  },
-  {
-    "id": "ru-action-20261109-0043",
-    "lemma": "жалеть",
-    "weight": 59.06
-  },
-  {
-    "id": "ru-attr-20261109-068",
-    "lemma": "грустный",
-    "weight": 59.04
-  },
-  {
-    "id": "ru-r-add-d188d0bed180d182d18b",
-    "lemma": "шорты",
-    "weight": 59.04
-  },
-  {
-    "id": "lex-v2-d0bcd0bed180d18fd0ba",
-    "lemma": "моряк",
-    "weight": 59
-  },
-  {
-    "id": "ru-r-025",
-    "lemma": "карандаш",
-    "weight": 59
-  },
-  {
-    "id": "ru-r-extra-020",
-    "lemma": "пруд",
-    "weight": 59
-  },
-  {
-    "id": "ru-noun-import-20261115-zavod",
-    "lemma": "завод",
-    "weight": 58.9
-  },
-  {
-    "id": "ru-r-add-d182d0b5d182d180d0b0d0b4d18c",
-    "lemma": "тетрадь",
-    "weight": 58.9
-  },
-  {
-    "id": "ru-sem-20261105-ab4c872f",
-    "lemma": "тупой",
-    "weight": 58.9
-  },
-  {
-    "id": "lex-v2-d0bed0b1d0b8d0b4d0b0",
-    "lemma": "обида",
-    "weight": 58.85
-  },
-  {
-    "id": "image-pack-20261120-2c97720d10aa",
-    "lemma": "щит",
-    "weight": 58.8
-  },
-  {
-    "id": "ru-attr-20261109-036",
-    "lemma": "кривой",
-    "weight": 58.8
-  },
-  {
-    "id": "ru-plant-20261104-d0b1d0b0d0bdd0b0d0bd",
-    "lemma": "банан",
-    "weight": 58.77
-  },
-  {
-    "id": "modular-noun-79a2b0fa18b77d1eac2311e4",
-    "lemma": "ученик",
-    "weight": 58.76
-  },
-  {
-    "id": "image-pack-20261114-52f08014edee",
-    "lemma": "бассейн",
-    "weight": 58.75
-  },
-  {
-    "id": "ru-r-extra-014",
-    "lemma": "ковёр",
-    "weight": 58.7
-  },
-  {
-    "id": "ru-home-20261105-20b3798c",
-    "lemma": "ваза",
-    "weight": 58.68
-  },
-  {
-    "id": "ru-gen-20261104-insect",
-    "lemma": "насекомое",
-    "weight": 58.66
-  },
-  {
-    "id": "ru-plant-20261104-d0bcd0b0d0bbd0b8d0bdd0b0",
-    "lemma": "малина",
-    "weight": 58.66
-  },
-  {
-    "id": "modular-noun-ec2f763fe6e323c8bd51c9c5",
-    "lemma": "монета",
-    "weight": 58.6
-  },
-  {
-    "id": "ru-attr-20261109-104",
-    "lemma": "слабый",
-    "weight": 58.5
-  },
-  {
-    "id": "ru-noun-20261109-0007",
-    "lemma": "кофта",
-    "weight": 58.5
-  },
-  {
-    "id": "ru-r-082",
-    "lemma": "топор",
-    "weight": 58.5
-  },
-  {
-    "id": "lex-v2-d181d0bfd0bed180d182d181d0bcd0b5d0bd",
-    "lemma": "спортсмен",
-    "weight": 58.4
-  },
-  {
-    "id": "ru-home-20261105-d63a138e",
-    "lemma": "подъезд",
-    "weight": 58.4
-  },
-  {
-    "id": "ru-noun-extra-20261109-039",
-    "lemma": "океан",
-    "weight": 58.4
-  },
-  {
-    "id": "ru-r-060",
-    "lemma": "ракета",
-    "weight": 58.4
+    "id": "ru-plant-20261104-d181d0b5d0bcd0b5d187d0bad0be",
+    "lemma": "семечко",
+    "weight": 59.4
   }
 ]

@@ -1,5 +1,140 @@
 [
   {
+    "id": "ru-r-add-d0bad180d18bd0b6d0bed0b2d0bdd0b8d0ba",
+    "lemma": "крыжовник",
+    "weight": 44.6
+  },
+  {
+    "id": "ru-action-20261109-0022",
+    "lemma": "вязать",
+    "weight": 44.3
+  },
+  {
+    "id": "ru-r-add-d180d0bed189d0b0",
+    "lemma": "роща",
+    "weight": 43.97
+  },
+  {
+    "id": "ru-action-20261109-0218",
+    "lemma": "таять",
+    "weight": 43.9
+  },
+  {
+    "id": "ru-sem-20261105-6e1604f",
+    "lemma": "разогревать",
+    "weight": 43.7
+  },
+  {
+    "id": "ru-r-add-d0bad0b0d180d0b0d0bcd0b5d0bbd18c",
+    "lemma": "карамель",
+    "weight": 43.44
+  },
+  {
+    "id": "ru-action-20261109-0175",
+    "lemma": "разливать",
+    "weight": 43.4
+  },
+  {
+    "id": "ru-noun-extra-20261109-041",
+    "lemma": "пенал",
+    "weight": 42.91
+  },
+  {
+    "id": "ru-action-20261109-0055",
+    "lemma": "зашивать",
+    "weight": 42.6
+  },
+  {
+    "id": "ru-action-20261109-0234",
+    "lemma": "уносить",
+    "weight": 42.44
+  },
+  {
+    "id": "ru-action-20261109-0071",
+    "lemma": "клевать",
+    "weight": 42.16
+  },
+  {
+    "id": "ru-action-20261109-0177",
+    "lemma": "раскладывать",
+    "weight": 42
+  },
+  {
+    "id": "ru-attr-20261109-012",
+    "lemma": "серебристый",
+    "weight": 41.96
+  },
+  {
+    "id": "ru-r-add-d0bfd180d0bed180d183d0b1d18c",
+    "lemma": "прорубь",
+    "weight": 41.7
+  },
+  {
+    "id": "ru-sem-20261105-6b120a83",
+    "lemma": "закручивать",
+    "weight": 41.7
+  },
+  {
+    "id": "ru-attr-20261109-079",
+    "lemma": "древний",
+    "weight": 41.5
+  },
+  {
+    "id": "ru-attr-20261109-051",
+    "lemma": "ароматный",
+    "weight": 41.4
+  },
+  {
+    "id": "ru-action-20261109-0150",
+    "lemma": "приклеивать",
+    "weight": 40.9
+  },
+  {
+    "id": "ru-new-20261102-0024",
+    "lemma": "баранка",
+    "weight": 40.5
+  },
+  {
+    "id": "ru-action-20261109-0204",
+    "lemma": "солить",
+    "weight": 40
+  },
+  {
+    "id": "ru-new-20261102-0055",
+    "lemma": "маршрут",
+    "weight": 39.7
+  },
+  {
+    "id": "ru-action-20261109-0148",
+    "lemma": "прибивать",
+    "weight": 39.36
+  },
+  {
+    "id": "ru-noun-20261109-0020",
+    "lemma": "сандалия",
+    "weight": 39.33
+  },
+  {
+    "id": "ru-action-20261109-0142",
+    "lemma": "полоскать",
+    "weight": 39.2
+  },
+  {
+    "id": "ru-noun-extra-20261109-018",
+    "lemma": "лото",
+    "weight": 39.2
+  },
+  {
+    "id": "ru-action-20261109-0119",
+    "lemma": "отжимать",
+    "weight": 39
+  },
+  {
+    "id": "ru-action-20261109-0245",
+    "lemma": "чирикать",
+    "weight": 38.7
+  },
+  {
     "id": "modular-noun-d94e5d30943ddc81fc29dcd2",
     "lemma": "джип",
     "weight": 38.6
@@ -63,140 +198,5 @@
     "id": "ru-action-20261109-0036",
     "lemma": "дремать",
     "weight": 32.7
-  },
-  {
-    "id": "ru-attr-20261109-050",
-    "lemma": "душистый",
-    "weight": 31.25
-  },
-  {
-    "id": "ru-action-20261109-0120",
-    "lemma": "откручивать",
-    "weight": 30.6
-  },
-  {
-    "id": "ru-editorial-gap-20261123-2ba91fdab4a76ca8",
-    "lemma": "дверца",
-    "weight": 30
-  },
-  {
-    "id": "ru-noun-20261109-0041",
-    "lemma": "волчок",
-    "weight": 30
-  },
-  {
-    "id": "ru-r-add-d18ed0bfd0b8d182d0b5d180",
-    "lemma": "юпитер",
-    "weight": 30
-  },
-  {
-    "id": "ru-noun-extra-20261109-024",
-    "lemma": "дождевик",
-    "weight": 28.92
-  },
-  {
-    "id": "ru-sem-20261105-452a390c",
-    "lemma": "фарфоровый",
-    "weight": 27
-  },
-  {
-    "id": "ru-action-20261109-0170",
-    "lemma": "разбиваться",
-    "weight": 24.8
-  },
-  {
-    "id": "ru-r-add-d0b4d180d0b0d0b6d0b5",
-    "lemma": "драже",
-    "weight": 24.4
-  },
-  {
-    "id": "ru-editorial-gap-20261123-1b794ffe762af4ac",
-    "lemma": "сервант",
-    "weight": 21.9
-  },
-  {
-    "id": "ru-action-20261109-0123",
-    "lemma": "пастись",
-    "weight": 21.22
-  },
-  {
-    "id": "ru-r-add-d0bfd180d0bed0bfd0b8d181d18c",
-    "lemma": "пропись",
-    "weight": 20
-  },
-  {
-    "id": "ru-attr-20261109-076",
-    "lemma": "небрежный",
-    "weight": 18.2
-  },
-  {
-    "id": "ru-editorial-gap-20261123-ca0f1043a4221ecf",
-    "lemma": "подлокотник",
-    "weight": 18.16
-  },
-  {
-    "id": "ru-action-20261109-0020",
-    "lemma": "вытираться",
-    "weight": 0
-  },
-  {
-    "id": "ru-action-20261109-0047",
-    "lemma": "забывать",
-    "weight": 0
-  },
-  {
-    "id": "ru-action-20261109-0069",
-    "lemma": "кидать",
-    "weight": 0
-  },
-  {
-    "id": "ru-action-20261109-0086",
-    "lemma": "ложиться",
-    "weight": 0
-  },
-  {
-    "id": "ru-action-20261109-0098",
-    "lemma": "надевать",
-    "weight": 0
-  },
-  {
-    "id": "ru-action-20261109-0101",
-    "lemma": "наклоняться",
-    "weight": 0
-  },
-  {
-    "id": "ru-action-20261109-0105",
-    "lemma": "начинать",
-    "weight": 0
-  },
-  {
-    "id": "ru-action-20261109-0110",
-    "lemma": "обижаться",
-    "weight": 0
-  },
-  {
-    "id": "ru-action-20261109-0112",
-    "lemma": "обуваться",
-    "weight": 0
-  },
-  {
-    "id": "ru-action-20261109-0119",
-    "lemma": "отжимать",
-    "weight": 0
-  },
-  {
-    "id": "ru-action-20261109-0134",
-    "lemma": "поворачиваться",
-    "weight": 0
-  },
-  {
-    "id": "ru-action-20261109-0135",
-    "lemma": "повторять",
-    "weight": 0
-  },
-  {
-    "id": "ru-action-20261109-0149",
-    "lemma": "приглашать",
-    "weight": 0
   }
 ]

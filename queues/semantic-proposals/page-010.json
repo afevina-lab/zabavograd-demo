@@ -1,5 +1,130 @@
 [
   {
+    "id": "ru-new-20261102-0053",
+    "lemma": "мотор",
+    "weight": 48.73
+  },
+  {
+    "id": "ru-action-20261109-0075",
+    "lemma": "кружиться",
+    "weight": 48.72
+  },
+  {
+    "id": "ru-attr-20261109-041",
+    "lemma": "прохладный",
+    "weight": 48.59
+  },
+  {
+    "id": "modular-noun-666de362fdee772ce3c6ed41",
+    "lemma": "шланг",
+    "weight": 48.46
+  },
+  {
+    "id": "ru-new-20261108-4f67adafc5",
+    "lemma": "шуба",
+    "weight": 48.44
+  },
+  {
+    "id": "ru-new-20261102-0029",
+    "lemma": "икра",
+    "weight": 48.4
+  },
+  {
+    "id": "ru-noun-20261109-0036",
+    "lemma": "мозаика",
+    "weight": 48.4
+  },
+  {
+    "id": "ru-r-add-d183d180d0b0d0b3d0b0d0bd",
+    "lemma": "ураган",
+    "weight": 48.4
+  },
+  {
+    "id": "ru-attr-20261109-019",
+    "lemma": "крошечный",
+    "weight": 48.3
+  },
+  {
+    "id": "ru-sem-20261105-d3666f04",
+    "lemma": "пилить",
+    "weight": 48.28
+  },
+  {
+    "id": "ru-sem-20261105-d27a67ec",
+    "lemma": "забивать",
+    "weight": 48.17
+  },
+  {
+    "id": "ru-action-20261109-0020",
+    "lemma": "вытираться",
+    "weight": 48
+  },
+  {
+    "id": "ru-r-add-d0bfd180d0bed0bfd0b8d181d18c",
+    "lemma": "пропись",
+    "weight": 48
+  },
+  {
+    "id": "ru-action-20261109-0236",
+    "lemma": "ухаживать",
+    "weight": 47.95
+  },
+  {
+    "id": "ru-action-20261109-0226",
+    "lemma": "тянуться",
+    "weight": 47.9
+  },
+  {
+    "id": "ru-attr-20261109-037",
+    "lemma": "плоский",
+    "weight": 47.65
+  },
+  {
+    "id": "ru-sem-20261105-11add953",
+    "lemma": "тушить",
+    "weight": 47.49
+  },
+  {
+    "id": "ru-r-093",
+    "lemma": "черника",
+    "weight": 47.3
+  },
+  {
+    "id": "ru-action-20261109-0115",
+    "lemma": "опускать",
+    "weight": 47.2
+  },
+  {
+    "id": "ru-action-20261109-0185",
+    "lemma": "ремонтировать",
+    "weight": 46.9
+  },
+  {
+    "id": "ru-action-20261109-0121",
+    "lemma": "откусывать",
+    "weight": 46.8
+  },
+  {
+    "id": "ru-action-20261109-0067",
+    "lemma": "качаться",
+    "weight": 46.7
+  },
+  {
+    "id": "ru-noun-20261109-0009",
+    "lemma": "плащ",
+    "weight": 46.7
+  },
+  {
+    "id": "ru-r-add-d0b2d180d0b0d182d0b0d180d18c",
+    "lemma": "вратарь",
+    "weight": 46.7
+  },
+  {
+    "id": "ru-action-20261109-0206",
+    "lemma": "сочинять",
+    "weight": 46.4
+  },
+  {
     "id": "ru-action-20261109-0130",
     "lemma": "пищать",
     "weight": 46.28
@@ -73,130 +198,5 @@
     "id": "ru-sem-20261105-bbfb4ec2",
     "lemma": "ржавый",
     "weight": 44.7
-  },
-  {
-    "id": "ru-r-add-d0bad180d18bd0b6d0bed0b2d0bdd0b8d0ba",
-    "lemma": "крыжовник",
-    "weight": 44.6
-  },
-  {
-    "id": "ru-action-20261109-0022",
-    "lemma": "вязать",
-    "weight": 44.3
-  },
-  {
-    "id": "ru-r-add-d180d0bed189d0b0",
-    "lemma": "роща",
-    "weight": 43.97
-  },
-  {
-    "id": "ru-action-20261109-0218",
-    "lemma": "таять",
-    "weight": 43.9
-  },
-  {
-    "id": "ru-r-add-d0bad0b0d180d0b0d0bcd0b5d0bbd18c",
-    "lemma": "карамель",
-    "weight": 43.44
-  },
-  {
-    "id": "ru-action-20261109-0175",
-    "lemma": "разливать",
-    "weight": 43.4
-  },
-  {
-    "id": "ru-noun-extra-20261109-041",
-    "lemma": "пенал",
-    "weight": 42.91
-  },
-  {
-    "id": "ru-action-20261109-0055",
-    "lemma": "зашивать",
-    "weight": 42.6
-  },
-  {
-    "id": "ru-action-20261109-0234",
-    "lemma": "уносить",
-    "weight": 42.44
-  },
-  {
-    "id": "ru-action-20261109-0071",
-    "lemma": "клевать",
-    "weight": 42.16
-  },
-  {
-    "id": "ru-action-20261109-0177",
-    "lemma": "раскладывать",
-    "weight": 42
-  },
-  {
-    "id": "ru-attr-20261109-012",
-    "lemma": "серебристый",
-    "weight": 41.96
-  },
-  {
-    "id": "ru-r-add-d0bfd180d0bed180d183d0b1d18c",
-    "lemma": "прорубь",
-    "weight": 41.7
-  },
-  {
-    "id": "ru-sem-20261105-6b120a83",
-    "lemma": "закручивать",
-    "weight": 41.7
-  },
-  {
-    "id": "ru-attr-20261109-079",
-    "lemma": "древний",
-    "weight": 41.5
-  },
-  {
-    "id": "ru-attr-20261109-051",
-    "lemma": "ароматный",
-    "weight": 41.4
-  },
-  {
-    "id": "ru-action-20261109-0150",
-    "lemma": "приклеивать",
-    "weight": 40.9
-  },
-  {
-    "id": "ru-new-20261102-0024",
-    "lemma": "баранка",
-    "weight": 40.5
-  },
-  {
-    "id": "ru-action-20261109-0204",
-    "lemma": "солить",
-    "weight": 40
-  },
-  {
-    "id": "ru-new-20261102-0055",
-    "lemma": "маршрут",
-    "weight": 39.7
-  },
-  {
-    "id": "ru-action-20261109-0148",
-    "lemma": "прибивать",
-    "weight": 39.36
-  },
-  {
-    "id": "ru-noun-20261109-0020",
-    "lemma": "сандалия",
-    "weight": 39.33
-  },
-  {
-    "id": "ru-action-20261109-0142",
-    "lemma": "полоскать",
-    "weight": 39.2
-  },
-  {
-    "id": "ru-noun-extra-20261109-018",
-    "lemma": "лото",
-    "weight": 39.2
-  },
-  {
-    "id": "ru-action-20261109-0245",
-    "lemma": "чирикать",
-    "weight": 38.7
   }
 ]

@@ -1,5 +1,40 @@
 [
   {
+    "id": "ru-home-20261105-a0e6fb39",
+    "lemma": "гладильная доска",
+    "weight": 59.48
+  },
+  {
+    "id": "ru-home-20261105-d44bce60",
+    "lemma": "сушилка для белья",
+    "weight": 59.48
+  },
+  {
+    "id": "ru-home-20261105-f5cb09d3",
+    "lemma": "стиральный порошок",
+    "weight": 59.48
+  },
+  {
+    "id": "ru-action-20261109-0023",
+    "lemma": "глотать",
+    "weight": 59.4
+  },
+  {
+    "id": "lex-v2-d0bad0bed0bbd0bed180d0b0d0b4d181d0bad0b8d0b920d0b6d183d0ba",
+    "lemma": "колорадский жук",
+    "weight": 59.32
+  },
+  {
+    "id": "lex-v2-d0bcd0b0d0b9d181d0bad0b8d0b920d0b6d183d0ba",
+    "lemma": "майский жук",
+    "weight": 59.32
+  },
+  {
+    "id": "lex-v2-d0b2d0bed180d0bed0bd",
+    "lemma": "ворон",
+    "weight": 59.2
+  },
+  {
     "id": "ru-action-20261109-0056",
     "lemma": "защищать",
     "weight": 59.2
@@ -8,6 +43,16 @@
     "id": "ru-action-20261109-0157",
     "lemma": "проверять",
     "weight": 59.09
+  },
+  {
+    "id": "lex-v2-d180d18bd0b1d0b02dd0bcd0b5d187",
+    "lemma": "рыба-меч",
+    "weight": 59
+  },
+  {
+    "id": "modular-noun-16453926b0a24669c5bc84b9",
+    "lemma": "замочная скважина",
+    "weight": 59
   },
   {
     "id": "ru-noun-20261109-0065",
@@ -20,9 +65,34 @@
     "weight": 58.89
   },
   {
+    "id": "modular-noun-0a35bff80ff4ba057e7fbc9e",
+    "lemma": "суши",
+    "weight": 58.6
+  },
+  {
+    "id": "ru-home-20261105-624f6b16",
+    "lemma": "швейная машина",
+    "weight": 58.31
+  },
+  {
     "id": "image-pack-20261120-144dd4e65cc5",
     "lemma": "духи",
     "weight": 58.05
+  },
+  {
+    "id": "ru-plant-20261104-d0b1d0b5d0bbd18bd0b920d0b3d180d0b8d0b1",
+    "lemma": "белый гриб",
+    "weight": 57.94
+  },
+  {
+    "id": "ru-r-011",
+    "lemma": "гамбургер",
+    "weight": 57.5
+  },
+  {
+    "id": "ru-illustrated-sense-kashtan-plod",
+    "lemma": "каштан",
+    "weight": 57.2
   },
   {
     "id": "ru-sem-20261105-c02aa5dd",
@@ -55,6 +125,11 @@
     "weight": 56.55
   },
   {
+    "id": "ru-illustrated-sense-shayba-khokkeynaya",
+    "lemma": "шайба",
+    "weight": 56.4
+  },
+  {
     "id": "image-pack-20261114-48e041871e4e",
     "lemma": "желе",
     "weight": 55.9
@@ -73,6 +148,16 @@
     "id": "image-pack-20261114-128a960b0fb1",
     "lemma": "бочка",
     "weight": 55.8
+  },
+  {
+    "id": "ru-home-20261105-c69c01e1",
+    "lemma": "игровая приставка",
+    "weight": 55.61
+  },
+  {
+    "id": "ru-home-20261105-ce7981",
+    "lemma": "системный блок",
+    "weight": 55.61
   },
   {
     "id": "lex-v2-d0bfd18fd182d0bad0b0",
@@ -95,6 +180,11 @@
     "weight": 55
   },
   {
+    "id": "lex-v2-d180d18bd0b1d0b02dd0bad0bbd0bed183d0bd",
+    "lemma": "рыба-клоун",
+    "weight": 54.8
+  },
+  {
     "id": "ru-noun-20261109-0048",
     "lemma": "пианино",
     "weight": 54.8
@@ -108,95 +198,5 @@
     "id": "ru-action-20261109-0048",
     "lemma": "завязывать",
     "weight": 54.21
-  },
-  {
-    "id": "modular-noun-3d5fdd47393c26b0b0eb1da3",
-    "lemma": "магнит",
-    "weight": 53.77
-  },
-  {
-    "id": "ru-sem-20261105-2fc0c409",
-    "lemma": "вытирать",
-    "weight": 53.5
-  },
-  {
-    "id": "ru-r-028",
-    "lemma": "кенгуру",
-    "weight": 53.44
-  },
-  {
-    "id": "modular-noun-9678b687d015725b978ed0b7",
-    "lemma": "жвачка",
-    "weight": 53.2
-  },
-  {
-    "id": "ru-new-20261102-0035",
-    "lemma": "розетка",
-    "weight": 53.2
-  },
-  {
-    "id": "lex-v2-d0bfd0bed0bdd0b8",
-    "lemma": "пони",
-    "weight": 53
-  },
-  {
-    "id": "ru-r-add-d0bfd180d0bed0b2d0bed0b4",
-    "lemma": "провод",
-    "weight": 52.5
-  },
-  {
-    "id": "lex-v2-d0bcd0b5d0b4d181d0b5d181d182d180d0b0",
-    "lemma": "медсестра",
-    "weight": 52.4
-  },
-  {
-    "id": "modular-noun-3e88c1ef349cb363f5151545",
-    "lemma": "шоссе",
-    "weight": 52.4
-  },
-  {
-    "id": "ru-r-022",
-    "lemma": "зефир",
-    "weight": 51.6
-  },
-  {
-    "id": "modular-noun-6466b4caa2fc7c3ded67d278",
-    "lemma": "весы",
-    "weight": 51.49
-  },
-  {
-    "id": "ru-action-20261109-0229",
-    "lemma": "угощать",
-    "weight": 51.4
-  },
-  {
-    "id": "ru-action-20261109-0231",
-    "lemma": "узнавать",
-    "weight": 51.4
-  },
-  {
-    "id": "ru-action-20261109-0172",
-    "lemma": "развязывать",
-    "weight": 51.06
-  },
-  {
-    "id": "ru-attr-20261109-120",
-    "lemma": "смело",
-    "weight": 50.8
-  },
-  {
-    "id": "ru-action-20261109-0062",
-    "lemma": "измерять",
-    "weight": 50.6
-  },
-  {
-    "id": "image-pack-20261114-b0e3e8a40c2c",
-    "lemma": "пиджак",
-    "weight": 50.5
-  },
-  {
-    "id": "ru-action-20261109-0017",
-    "lemma": "выращивать",
-    "weight": 50.45
   }
 ]

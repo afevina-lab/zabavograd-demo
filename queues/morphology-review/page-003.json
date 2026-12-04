@@ -1,15 +1,5 @@
 [
   {
-    "id": "ru-action-20261109-0033",
-    "lemma": "держать",
-    "weight": 74.66
-  },
-  {
-    "id": "ru-noun-20261109-0061",
-    "lemma": "суп",
-    "weight": 74.61
-  },
-  {
     "id": "lex-v2-d0b6d0b5d0bdd189d0b8d0bdd0b0",
     "lemma": "женщина",
     "weight": 74.6
@@ -60,6 +50,11 @@
     "weight": 73.85
   },
   {
+    "id": "lex-v2-d0bad0bed181d182d18c",
+    "lemma": "кость",
+    "weight": 73.82
+  },
+  {
     "id": "lex-v2-d0b2d0bed0bbd0ba",
     "lemma": "волк",
     "weight": 73.8
@@ -82,6 +77,11 @@
   {
     "id": "ru-home-20261105-de0741f",
     "lemma": "ключ",
+    "weight": 73.6
+  },
+  {
+    "id": "ru-noun-20261109-0006",
+    "lemma": "майка",
     "weight": 73.6
   },
   {
@@ -185,6 +185,11 @@
     "weight": 72.04
   },
   {
+    "id": "ru-action-20261109-0105",
+    "lemma": "начинать",
+    "weight": 72
+  },
+  {
     "id": "ru-home-20261105-5423908",
     "lemma": "ложка",
     "weight": 71.81
@@ -192,11 +197,6 @@
   {
     "id": "lex-v2-d0bbd0bed0b1",
     "lemma": "лоб",
-    "weight": 71.8
-  },
-  {
-    "id": "ru-action-20261109-0224",
-    "lemma": "трогать",
     "weight": 71.8
   }
 ]

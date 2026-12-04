@@ -1,415 +1,53 @@
 [
   {
-    "id": "image-pack-20261114-08f02b56866a",
-    "lemma": "сладкая вата",
+    "id": "ru-home-20261105-94e8e871",
+    "lemma": "секатор",
     "weight": 0,
     "kind": "word",
     "pos": null,
     "categories": [
-      "Еда и напитки/Сладости"
-    ],
-    "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "pending",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "pending_automatic_analysis"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
-    "id": "image-pack-20261114-504adad504c0",
-    "lemma": "учительница",
-    "weight": 0,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Человек/Профессии"
+      "Дом и быт/Инструменты/Садовые инструменты",
+      "Игры, творчество и увлечения/Инструменты/Садовые инструменты"
     ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
       "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
+      "draft_status": "candidate_needs_review",
+      "draft_tokens": true
     },
     "morphology": {
-      "status": "pending",
-      "stored_candidate_forms": false,
-      "draft_status": null
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": true,
+      "draft_status": "candidate_needs_review"
     },
     "metadata_status": {
-      "speech": "automatic_candidate_needs_review"
+      "speech": "automatic_candidate_needs_review",
+      "forms": "automatic_candidate_needs_review"
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 3,
+      "by_type": {
+        "typically_has_property": 1,
+        "possibly_has_property": 2
+      },
+      "verified": 3,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
     "external_review_proposals": 0,
     "ambiguous_external_proposals": 0,
-    "illustrations": 1
+    "illustrations": 0
   },
   {
-    "id": "image-pack-20261114-8d30681c5417",
-    "lemma": "след медведя",
+    "id": "ru-new-20261102-0097",
+    "lemma": "0",
     "weight": 0,
-    "kind": "word",
+    "kind": "digit",
     "pos": null,
     "categories": [
-      "Животный мир/Вспомогательные/Следы животных"
-    ],
-    "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "pending",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "pending_automatic_analysis"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
-    "id": "image-pack-20261120-ac746bb25fd4",
-    "lemma": "художница",
-    "weight": 0,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Человек/Профессии"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "pending",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
-    "id": "image-pack-20261120-de5275ef5c64",
-    "lemma": "дорожный знак",
-    "weight": 0,
-    "kind": "word",
-    "pos": null,
-    "categories": [
-      "Общество и окружающая среда/Транспорт и специальная техника/Дорожные понятия"
-    ],
-    "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "pending",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "pending_automatic_analysis"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
-    "id": "modular-noun-0a35bff80ff4ba057e7fbc9e",
-    "lemma": "суши",
-    "weight": 0,
-    "kind": "word",
-    "pos": "noun",
-    "categories": [
-      "Еда и напитки/Готовые блюда"
-    ],
-    "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "forms": "automatic_candidate_needs_review",
-      "speech": "pending_automatic_analysis"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
-    "id": "modular-noun-102309a120364fe596a14ad5",
-    "lemma": "пустышка",
-    "weight": 0,
-    "kind": "word",
-    "pos": "noun",
-    "categories": [
-      "Дом и быт/Предметы домашнего обихода/Прочие бытовые предметы"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "forms": "automatic_candidate_needs_review",
-      "speech": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
-    "id": "modular-noun-ccf302483fd6e2d057da79a3",
-    "lemma": "йог",
-    "weight": 0,
-    "kind": "word",
-    "pos": "noun",
-    "categories": [
-      "Человек/Люди",
-      "Расширенный словарь/Профессии и занятия"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "forms": "automatic_candidate_needs_review",
-      "speech": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
-    "id": "modular-noun-d7583047bdb49ed8c6c0226a",
-    "lemma": "пожарный шланг",
-    "weight": 0,
-    "kind": "word",
-    "pos": "noun",
-    "categories": [
-      "Дом и быт/Предметы домашнего обихода/Прочие бытовые предметы"
-    ],
-    "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "pending_automatic_analysis",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "pending_automatic_analysis"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
-    "id": "modular-noun-d8ae1283edd65027f404d1be",
-    "lemma": "ведьмочка",
-    "weight": 0,
-    "kind": "word",
-    "pos": "noun",
-    "categories": [
-      "Человек/Люди",
-      "Игры, творчество и увлечения/Сказочные персонажи и предметы"
-    ],
-    "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "forms": "automatic_candidate_needs_review",
-      "speech": "pending_automatic_analysis"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
-    "id": "modular-noun-e8bdb5d5683af2a4b1e6e45a",
-    "lemma": "пингвинёнок",
-    "weight": 0,
-    "kind": "word",
-    "pos": "noun",
-    "categories": [
-      "Животный мир/Вспомогательные/Детёныши"
-    ],
-    "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "forms": "automatic_candidate_needs_review",
-      "speech": "pending_automatic_analysis"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 1
-  },
-  {
-    "id": "ru-action-20261109-0010",
-    "lemma": "вкручивать",
-    "weight": 0,
-    "kind": "word",
-    "pos": "verb",
-    "categories": [
-      "Действия/Ремонт"
+      "Математические представления/Числа и счёт/Цифры"
     ],
     "phonetic": {
       "status": "pending_automatic_analysis",
@@ -419,14 +57,18 @@
       "draft_tokens": false
     },
     "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
+      "status": "pending_automatic_analysis",
+      "stored_candidate_forms": false,
+      "draft_status": "needs_review"
     },
     "metadata_status": {
       "speech": "pending_automatic_analysis",
-      "forms": "automatic_candidate_needs_review",
-      "lexical": "editorial_draft"
+      "lexical": "editorial_draft",
+      "forms": "pending_automatic_analysis",
+      "prepositions": "pending",
+      "riddles": "pending",
+      "descriptions": "pending",
+      "antonym_attributes": "pending"
     },
     "syllable_type": null,
     "relation_counts": {
@@ -441,165 +83,13 @@
     "illustrations": 0
   },
   {
-    "id": "ru-action-20261109-0020",
-    "lemma": "вытираться",
+    "id": "ru-new-20261102-0098",
+    "lemma": "1",
     "weight": 0,
-    "kind": "word",
-    "pos": "verb",
+    "kind": "digit",
+    "pos": null,
     "categories": [
-      "Действия/Повседневные действия/Самообслуживание и гигиена"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review",
-      "lexical": "editorial_draft"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 1,
-    "ambiguous_external_proposals": 1,
-    "illustrations": 0
-  },
-  {
-    "id": "ru-action-20261109-0047",
-    "lemma": "забывать",
-    "weight": 0,
-    "kind": "word",
-    "pos": "verb",
-    "categories": [
-      "Действия/Мышление и обучение"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review",
-      "lexical": "editorial_draft"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 23,
-    "ambiguous_external_proposals": 2,
-    "illustrations": 0
-  },
-  {
-    "id": "ru-action-20261109-0069",
-    "lemma": "кидать",
-    "weight": 0,
-    "kind": "word",
-    "pos": "verb",
-    "categories": [
-      "Действия/Повседневные действия/Действия с предметами"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review",
-      "lexical": "editorial_draft"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 26,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "ru-action-20261109-0086",
-    "lemma": "ложиться",
-    "weight": 0,
-    "kind": "word",
-    "pos": "verb",
-    "categories": [
-      "Действия/Движение и положение тела/Положение и движения тела"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review",
-      "lexical": "editorial_draft"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 29,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "ru-action-20261109-0098",
-    "lemma": "надевать",
-    "weight": 0,
-    "kind": "word",
-    "pos": "verb",
-    "categories": [
-      "Действия/Повседневные действия/Самообслуживание и гигиена"
+      "Математические представления/Числа и счёт/Цифры"
     ],
     "phonetic": {
       "status": "pending_automatic_analysis",
@@ -609,54 +99,18 @@
       "draft_tokens": false
     },
     "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
+      "status": "pending_automatic_analysis",
+      "stored_candidate_forms": false,
+      "draft_status": "needs_review"
     },
     "metadata_status": {
       "speech": "pending_automatic_analysis",
-      "forms": "automatic_candidate_needs_review",
-      "lexical": "editorial_draft"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 1,
-      "by_type": {
-        "antonym": 1
-      },
-      "verified": 1,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 6,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "ru-action-20261109-0101",
-    "lemma": "наклоняться",
-    "weight": 0,
-    "kind": "word",
-    "pos": "verb",
-    "categories": [
-      "Действия/Движение и положение тела/Положение и движения тела"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review",
-      "lexical": "editorial_draft"
+      "lexical": "editorial_draft",
+      "forms": "pending_automatic_analysis",
+      "prepositions": "pending",
+      "riddles": "pending",
+      "descriptions": "pending",
+      "antonym_attributes": "pending"
     },
     "syllable_type": null,
     "relation_counts": {
@@ -666,136 +120,18 @@
       "suggested": 0
     },
     "semantic_review_proposals": 0,
-    "external_review_proposals": 5,
+    "external_review_proposals": 0,
     "ambiguous_external_proposals": 0,
     "illustrations": 0
   },
   {
-    "id": "ru-action-20261109-0105",
-    "lemma": "начинать",
+    "id": "ru-new-20261102-0099",
+    "lemma": "2",
     "weight": 0,
-    "kind": "word",
-    "pos": "verb",
+    "kind": "digit",
+    "pos": null,
     "categories": [
-      "Действия/Общие действия"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review",
-      "lexical": "editorial_draft"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 1,
-      "by_type": {
-        "antonym": 1
-      },
-      "verified": 1,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 7,
-    "ambiguous_external_proposals": 1,
-    "illustrations": 0
-  },
-  {
-    "id": "ru-action-20261109-0110",
-    "lemma": "обижаться",
-    "weight": 0,
-    "kind": "word",
-    "pos": "verb",
-    "categories": [
-      "Действия/Эмоции и реакции"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review",
-      "lexical": "editorial_draft"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 9,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "ru-action-20261109-0112",
-    "lemma": "обуваться",
-    "weight": 0,
-    "kind": "word",
-    "pos": "verb",
-    "categories": [
-      "Действия/Повседневные действия/Самообслуживание и гигиена"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review",
-      "lexical": "editorial_draft"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 1,
-      "by_type": {
-        "antonym": 1
-      },
-      "verified": 1,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 1,
-    "ambiguous_external_proposals": 1,
-    "illustrations": 0
-  },
-  {
-    "id": "ru-action-20261109-0119",
-    "lemma": "отжимать",
-    "weight": 0,
-    "kind": "word",
-    "pos": "verb",
-    "categories": [
-      "Действия/Стирка и уход за одеждой"
+      "Математические представления/Числа и счёт/Цифры"
     ],
     "phonetic": {
       "status": "pending_automatic_analysis",
@@ -805,14 +141,18 @@
       "draft_tokens": false
     },
     "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
+      "status": "pending_automatic_analysis",
+      "stored_candidate_forms": false,
+      "draft_status": "needs_review"
     },
     "metadata_status": {
       "speech": "pending_automatic_analysis",
-      "forms": "automatic_candidate_needs_review",
-      "lexical": "editorial_draft"
+      "lexical": "editorial_draft",
+      "forms": "pending_automatic_analysis",
+      "prepositions": "pending",
+      "riddles": "pending",
+      "descriptions": "pending",
+      "antonym_attributes": "pending"
     },
     "syllable_type": null,
     "relation_counts": {
@@ -822,94 +162,18 @@
       "suggested": 0
     },
     "semantic_review_proposals": 0,
-    "external_review_proposals": 1,
-    "ambiguous_external_proposals": 1,
-    "illustrations": 0
-  },
-  {
-    "id": "ru-action-20261109-0134",
-    "lemma": "поворачиваться",
-    "weight": 0,
-    "kind": "word",
-    "pos": "verb",
-    "categories": [
-      "Действия/Движение и положение тела/Положение и движения тела"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review",
-      "lexical": "editorial_draft"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 10,
+    "external_review_proposals": 0,
     "ambiguous_external_proposals": 0,
     "illustrations": 0
   },
   {
-    "id": "ru-action-20261109-0135",
-    "lemma": "повторять",
+    "id": "ru-new-20261102-0100",
+    "lemma": "3",
     "weight": 0,
-    "kind": "word",
-    "pos": "verb",
+    "kind": "digit",
+    "pos": null,
     "categories": [
-      "Действия/Речь и общение"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review",
-      "lexical": "editorial_draft"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 16,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "ru-action-20261109-0149",
-    "lemma": "приглашать",
-    "weight": 0,
-    "kind": "word",
-    "pos": "verb",
-    "categories": [
-      "Действия/Забота и отношения"
+      "Математические представления/Числа и счёт/Цифры"
     ],
     "phonetic": {
       "status": "pending_automatic_analysis",
@@ -919,52 +183,18 @@
       "draft_tokens": false
     },
     "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
+      "status": "pending_automatic_analysis",
+      "stored_candidate_forms": false,
+      "draft_status": "needs_review"
     },
     "metadata_status": {
       "speech": "pending_automatic_analysis",
-      "forms": "automatic_candidate_needs_review",
-      "lexical": "editorial_draft"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 15,
-    "ambiguous_external_proposals": 2,
-    "illustrations": 0
-  },
-  {
-    "id": "ru-action-20261109-0154",
-    "lemma": "причёсываться",
-    "weight": 0,
-    "kind": "word",
-    "pos": "verb",
-    "categories": [
-      "Действия/Повседневные действия/Самообслуживание и гигиена"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review",
-      "lexical": "editorial_draft"
+      "lexical": "editorial_draft",
+      "forms": "pending_automatic_analysis",
+      "prepositions": "pending",
+      "riddles": "pending",
+      "descriptions": "pending",
+      "antonym_attributes": "pending"
     },
     "syllable_type": null,
     "relation_counts": {
@@ -979,111 +209,34 @@
     "illustrations": 0
   },
   {
-    "id": "ru-action-20261109-0176",
-    "lemma": "разуваться",
+    "id": "ru-new-20261102-0101",
+    "lemma": "4",
     "weight": 0,
-    "kind": "word",
-    "pos": "verb",
+    "kind": "digit",
+    "pos": null,
     "categories": [
-      "Действия/Повседневные действия/Самообслуживание и гигиена"
+      "Математические представления/Числа и счёт/Цифры"
     ],
     "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
       "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
+      "draft_status": "needs_review",
+      "draft_tokens": false
     },
     "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
+      "status": "pending_automatic_analysis",
+      "stored_candidate_forms": false,
+      "draft_status": "needs_review"
     },
     "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review",
-      "lexical": "editorial_draft"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 1,
-      "by_type": {
-        "antonym": 1
-      },
-      "verified": 1,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 1,
-    "ambiguous_external_proposals": 1,
-    "illustrations": 0
-  },
-  {
-    "id": "ru-action-20261109-0183",
-    "lemma": "расчёсывать",
-    "weight": 0,
-    "kind": "word",
-    "pos": "verb",
-    "categories": [
-      "Действия/Повседневные действия/Самообслуживание и гигиена"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review",
-      "lexical": "editorial_draft"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 2,
-      "by_type": {
-        "used_for": 1,
-        "typically_does": 1
-      },
-      "verified": 2,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "ru-action-20261109-0184",
-    "lemma": "расчёсываться",
-    "weight": 0,
-    "kind": "word",
-    "pos": "verb",
-    "categories": [
-      "Действия/Повседневные действия/Самообслуживание и гигиена"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review",
-      "lexical": "editorial_draft"
+      "speech": "pending_automatic_analysis",
+      "lexical": "editorial_draft",
+      "forms": "pending_automatic_analysis",
+      "prepositions": "pending",
+      "riddles": "pending",
+      "descriptions": "pending",
+      "antonym_attributes": "pending"
     },
     "syllable_type": null,
     "relation_counts": {
@@ -1098,13 +251,225 @@
     "illustrations": 0
   },
   {
-    "id": "ru-action-20261109-0211",
-    "lemma": "спускаться",
+    "id": "ru-new-20261102-0102",
+    "lemma": "5",
+    "weight": 0,
+    "kind": "digit",
+    "pos": null,
+    "categories": [
+      "Математические представления/Числа и счёт/Цифры"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": "needs_review",
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "pending_automatic_analysis",
+      "stored_candidate_forms": false,
+      "draft_status": "needs_review"
+    },
+    "metadata_status": {
+      "speech": "pending_automatic_analysis",
+      "lexical": "editorial_draft",
+      "forms": "pending_automatic_analysis",
+      "prepositions": "pending",
+      "riddles": "pending",
+      "descriptions": "pending",
+      "antonym_attributes": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-new-20261102-0103",
+    "lemma": "6",
+    "weight": 0,
+    "kind": "digit",
+    "pos": null,
+    "categories": [
+      "Математические представления/Числа и счёт/Цифры"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": "needs_review",
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "pending_automatic_analysis",
+      "stored_candidate_forms": false,
+      "draft_status": "needs_review"
+    },
+    "metadata_status": {
+      "speech": "pending_automatic_analysis",
+      "lexical": "editorial_draft",
+      "forms": "pending_automatic_analysis",
+      "prepositions": "pending",
+      "riddles": "pending",
+      "descriptions": "pending",
+      "antonym_attributes": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-new-20261102-0104",
+    "lemma": "7",
+    "weight": 0,
+    "kind": "digit",
+    "pos": null,
+    "categories": [
+      "Математические представления/Числа и счёт/Цифры"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": "needs_review",
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "pending_automatic_analysis",
+      "stored_candidate_forms": false,
+      "draft_status": "needs_review"
+    },
+    "metadata_status": {
+      "speech": "pending_automatic_analysis",
+      "lexical": "editorial_draft",
+      "forms": "pending_automatic_analysis",
+      "prepositions": "pending",
+      "riddles": "pending",
+      "descriptions": "pending",
+      "antonym_attributes": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-new-20261102-0105",
+    "lemma": "8",
+    "weight": 0,
+    "kind": "digit",
+    "pos": null,
+    "categories": [
+      "Математические представления/Числа и счёт/Цифры"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": "needs_review",
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "pending_automatic_analysis",
+      "stored_candidate_forms": false,
+      "draft_status": "needs_review"
+    },
+    "metadata_status": {
+      "speech": "pending_automatic_analysis",
+      "lexical": "editorial_draft",
+      "forms": "pending_automatic_analysis",
+      "prepositions": "pending",
+      "riddles": "pending",
+      "descriptions": "pending",
+      "antonym_attributes": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-new-20261102-0106",
+    "lemma": "9",
+    "weight": 0,
+    "kind": "digit",
+    "pos": null,
+    "categories": [
+      "Математические представления/Числа и счёт/Цифры"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": "needs_review",
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "pending_automatic_analysis",
+      "stored_candidate_forms": false,
+      "draft_status": "needs_review"
+    },
+    "metadata_status": {
+      "speech": "pending_automatic_analysis",
+      "lexical": "editorial_draft",
+      "forms": "pending_automatic_analysis",
+      "prepositions": "pending",
+      "riddles": "pending",
+      "descriptions": "pending",
+      "antonym_attributes": "pending"
+    },
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "ru-plant-20261104-d0bfd0b0d182d0b8d181d181d0bed0bd",
+    "lemma": "патиссон",
     "weight": 0,
     "kind": "word",
-    "pos": "verb",
+    "pos": null,
     "categories": [
-      "Действия/Движение и положение тела/Передвижение"
+      "Растительный мир и грибы/Овощи",
+      "Еда и напитки/Овощи",
+      "Расширенный словарь/Продукты и растения"
     ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
@@ -1120,412 +485,14 @@
     },
     "metadata_status": {
       "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review",
-      "lexical": "editorial_draft"
+      "forms": "automatic_candidate_needs_review"
     },
     "syllable_type": null,
     "relation_counts": {
       "total": 1,
       "by_type": {
-        "antonym": 1
+        "is_a": 1
       },
-      "verified": 1,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 12,
-    "ambiguous_external_proposals": 1,
-    "illustrations": 0
-  },
-  {
-    "id": "ru-action-20261109-0213",
-    "lemma": "становиться",
-    "weight": 0,
-    "kind": "word",
-    "pos": "verb",
-    "categories": [
-      "Действия/Общие действия"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review",
-      "lexical": "editorial_draft"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 38,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "ru-action-20261109-gladit-stroke",
-    "lemma": "гладить",
-    "weight": 0,
-    "kind": "word",
-    "pos": "verb",
-    "categories": [
-      "Действия/Забота и отношения"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review",
-      "lexical": "editorial_draft"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 18,
-    "ambiguous_external_proposals": 18,
-    "illustrations": 0
-  },
-  {
-    "id": "ru-attr-20261109-002",
-    "lemma": "чёрный",
-    "weight": 0,
-    "kind": "word",
-    "pos": "adjective",
-    "categories": [
-      "Признаки/Цвета"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "editorial_draft",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "editorial_draft",
-      "lexical": "editorial_draft"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 5,
-      "by_type": {
-        "antonym": 1,
-        "typically_has_property": 3,
-        "possibly_has_property": 1
-      },
-      "verified": 5,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "ru-attr-20261109-015",
-    "lemma": "тёмный",
-    "weight": 0,
-    "kind": "word",
-    "pos": "adjective",
-    "categories": [
-      "Признаки/Цвета"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "editorial_draft",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "editorial_draft",
-      "lexical": "editorial_draft"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 1,
-      "by_type": {
-        "antonym": 1
-      },
-      "verified": 1,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "ru-attr-20261109-040",
-    "lemma": "тёплый",
-    "weight": 0,
-    "kind": "word",
-    "pos": "adjective",
-    "categories": [
-      "Признаки/Температура"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "editorial_draft",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "editorial_draft",
-      "lexical": "editorial_draft"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 15,
-      "by_type": {
-        "antonym": 1,
-        "same_root": 1,
-        "possibly_has_property": 9,
-        "typically_has_property": 4
-      },
-      "verified": 15,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "ru-attr-20261109-061",
-    "lemma": "порванный",
-    "weight": 0,
-    "kind": "word",
-    "pos": "adjective",
-    "categories": [
-      "Признаки/Состояние"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "editorial_draft",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "editorial_draft",
-      "lexical": "editorial_draft"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "ru-attr-20261109-064",
-    "lemma": "неспелый",
-    "weight": 0,
-    "kind": "word",
-    "pos": "adjective",
-    "categories": [
-      "Признаки/Состояние"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "editorial_draft",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "editorial_draft",
-      "lexical": "editorial_draft"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 1,
-      "by_type": {
-        "antonym": 1
-      },
-      "verified": 1,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "ru-attr-20261109-136",
-    "lemma": "вверху",
-    "weight": 0,
-    "kind": "word",
-    "pos": "adverb",
-    "categories": [
-      "Наречия/Место и направление"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "editorial_draft",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "editorial_draft",
-      "lexical": "editorial_draft"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 1,
-      "by_type": {
-        "antonym": 1
-      },
-      "verified": 1,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "ru-attr-20261109-157",
-    "lemma": "позже",
-    "weight": 0,
-    "kind": "word",
-    "pos": "adverb",
-    "categories": [
-      "Наречия/Время"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "editorial_draft",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "editorial_draft",
-      "lexical": "editorial_draft"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 1,
-      "by_type": {
-        "antonym": 1
-      },
-      "verified": 1,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "ru-attr-20261109-158",
-    "lemma": "утром",
-    "weight": 0,
-    "kind": "word",
-    "pos": "adverb",
-    "categories": [
-      "Наречия/Время"
-    ],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "editorial_draft",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "editorial_draft",
-      "lexical": "editorial_draft"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 0,
-      "by_type": {},
       "verified": 0,
       "suggested": 0
     },

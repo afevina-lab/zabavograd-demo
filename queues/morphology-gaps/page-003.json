@@ -1,8 +1,8 @@
 [
   {
-    "id": "modular-noun-e3f93117a4a1ec6c7822e508",
-    "lemma": "тележка",
-    "weight": 48.1
+    "id": "lex-v2-d0b2d0bed180d0bed0b1d18cd0b8d0bdd18bd0b920d181d18bd187",
+    "lemma": "воробьиный сыч",
+    "weight": 48
   },
   {
     "id": "modular-noun-25a0a895c28acc5c0cd0f2e7",
@@ -25,6 +25,11 @@
     "weight": 47.23
   },
   {
+    "id": "ru-plant-20261104-d0bfd0b5d0bad0b8d0bdd181d0bad0b0d18f20d0bad0b0d0bfd183d181d182d0b0",
+    "lemma": "пекинская капуста",
+    "weight": 46.68
+  },
+  {
     "id": "modular-noun-2aa09085a21f40d5f12da787",
     "lemma": "бинт",
     "weight": 46.6
@@ -40,6 +45,11 @@
     "weight": 45.4
   },
   {
+    "id": "modular-noun-87903bf976af58e5d5e455d6",
+    "lemma": "горлышко",
+    "weight": 44.8
+  },
+  {
     "id": "modular-noun-c7fe574e557212f7bbba7ae6",
     "lemma": "багажник",
     "weight": 44.76
@@ -48,6 +58,11 @@
     "id": "modular-noun-419d46dd1fbed78e187b8515",
     "lemma": "чек",
     "weight": 44.44
+  },
+  {
+    "id": "modular-noun-228a01b156d507f13e7d632d",
+    "lemma": "манка",
+    "weight": 44.4
   },
   {
     "id": "modular-noun-eefeded1774d6c56124c96d3",
@@ -65,6 +80,11 @@
     "weight": 42.45
   },
   {
+    "id": "modular-noun-7cf94eaacaee97f59973dc0b",
+    "lemma": "фундук",
+    "weight": 41.7
+  },
+  {
     "id": "modular-noun-217fa794c9951fbda0e62395",
     "lemma": "подошва",
     "weight": 40.73
@@ -73,6 +93,11 @@
     "id": "modular-noun-ef42a6047551af8a4f128d86",
     "lemma": "клумба",
     "weight": 40.6
+  },
+  {
+    "id": "modular-noun-f316a68657389c42dee6e536",
+    "lemma": "переноска",
+    "weight": 40.4
   },
   {
     "id": "modular-noun-6bcc1c41c609dde8ed0067f7",
@@ -115,56 +140,6 @@
     "weight": 33.2
   },
   {
-    "id": "lex-v2-d0bcd0b0d0b9d181d0bad0b8d0b920d0b6d183d0ba",
-    "lemma": "майский жук",
-    "weight": 30
-  },
-  {
-    "id": "lex-v2-d0bcd0bed180d181d0bad0b0d18f20d187d0b5d180d0b5d0bfd0b0d185d0b0",
-    "lemma": "морская черепаха",
-    "weight": 30
-  },
-  {
-    "id": "lex-v2-d0bcd0bed180d181d0bad0bed0b920d0bad0bed0bdd191d0ba",
-    "lemma": "морской конёк",
-    "weight": 30
-  },
-  {
-    "id": "lex-v2-d0bcd0bed180d181d0bad0bed0b920d0bad0bed182d0b8d0ba",
-    "lemma": "морской котик",
-    "weight": 30
-  },
-  {
-    "id": "lex-v2-d0bcd0bed180d181d0bad0bed0b920d191d0b6",
-    "lemma": "морской ёж",
-    "weight": 30
-  },
-  {
-    "id": "ru-home-20261105-42e89bf4",
-    "lemma": "дверной звонок",
-    "weight": 30
-  },
-  {
-    "id": "ru-home-20261105-4766e3b0",
-    "lemma": "дверная ручка",
-    "weight": 30
-  },
-  {
-    "id": "ru-home-20261105-59295c6c",
-    "lemma": "кухонные весы",
-    "weight": 30
-  },
-  {
-    "id": "ru-home-20261105-c69c01e1",
-    "lemma": "игровая приставка",
-    "weight": 30
-  },
-  {
-    "id": "ru-home-20261105-f5cb09d3",
-    "lemma": "стиральный порошок",
-    "weight": 30
-  },
-  {
     "id": "modular-noun-d816cdfc48b8eafaf7f5b4e7",
     "lemma": "рассада",
     "weight": 29.8
@@ -185,18 +160,13 @@
     "weight": 24.04
   },
   {
-    "id": "lex-v2-d0b2d0bed180d0bed0b1d18cd0b8d0bdd18bd0b920d181d18bd187",
-    "lemma": "воробьиный сыч",
-    "weight": 20
+    "id": "modular-noun-8ff85ede1dcfddd9d933193d",
+    "lemma": "лежанка",
+    "weight": 18.6
   },
   {
-    "id": "lex-v2-d0bad0bed0bbd0bed180d0b0d0b4d181d0bad0b8d0b920d0b6d183d0ba",
-    "lemma": "колорадский жук",
-    "weight": 20
-  },
-  {
-    "id": "lex-v2-d0bcd0bed180d181d0bad0b0d18f20d181d0b2d0b8d0bdd0bad0b0",
-    "lemma": "морская свинка",
-    "weight": 20
+    "id": "modular-noun-f575b2da80a798b9cc83e367",
+    "lemma": "манжета",
+    "weight": 1.7
   }
 ]

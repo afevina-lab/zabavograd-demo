@@ -1,53 +1,58 @@
 [
   {
-    "id": "modular-noun-ba272c37779f3e32e46ea1b2",
-    "lemma": "цена",
-    "weight": 67.15
+    "id": "ru-home-20261105-b00c041",
+    "lemma": "зарядное устройство",
+    "weight": 60.14
   },
   {
-    "id": "modular-noun-52f587b04d8dd80d4cb97048",
-    "lemma": "лекарство",
-    "weight": 66.99
+    "id": "lex-v2-d0b7d0bed0bbd0bed182d0b0d18f20d180d18bd0b1d0bad0b0",
+    "lemma": "золотая рыбка",
+    "weight": 59.68
   },
   {
-    "id": "modular-noun-5b67906812f9ce35661e1b0d",
-    "lemma": "соль",
-    "weight": 66.96
+    "id": "lex-v2-d0bcd0bed180d181d0bad0bed0b920d0bad0bed0bdd191d0ba",
+    "lemma": "морской конёк",
+    "weight": 59.68
   },
   {
-    "id": "modular-noun-e4b16ee4be9e8cdeab4548ad",
-    "lemma": "сад",
-    "weight": 66.93
+    "id": "ru-home-20261105-3bc32fc",
+    "lemma": "средство для мытья посуды",
+    "weight": 59.48
   },
   {
-    "id": "modular-noun-51cdccb8236d89f32d3da689",
-    "lemma": "класс",
-    "weight": 65.53
+    "id": "ru-home-20261105-a0e6fb39",
+    "lemma": "гладильная доска",
+    "weight": 59.48
   },
   {
-    "id": "modular-noun-47335d405c9ace5983323ced",
-    "lemma": "рис",
-    "weight": 64.6
+    "id": "ru-home-20261105-d44bce60",
+    "lemma": "сушилка для белья",
+    "weight": 59.48
   },
   {
-    "id": "modular-noun-683ac6a96f662a5b2135ddb9",
-    "lemma": "гнездо",
-    "weight": 61.1
-  },
-  {
-    "id": "ru-attr-20261129-cunning",
-    "lemma": "хитрый",
-    "weight": 60.4
-  },
-  {
-    "id": "modular-noun-374e698c130d296aaac78f26",
-    "lemma": "колбаса",
-    "weight": 60.3
+    "id": "ru-home-20261105-f5cb09d3",
+    "lemma": "стиральный порошок",
+    "weight": 59.48
   },
   {
     "id": "modular-noun-5855ad0b18913f89d3cbf54c",
     "lemma": "покупка",
     "weight": 59.46
+  },
+  {
+    "id": "lex-v2-d0bad0bed0bbd0bed180d0b0d0b4d181d0bad0b8d0b920d0b6d183d0ba",
+    "lemma": "колорадский жук",
+    "weight": 59.32
+  },
+  {
+    "id": "lex-v2-d0bcd0b0d0b9d181d0bad0b8d0b920d0b6d183d0ba",
+    "lemma": "майский жук",
+    "weight": 59.32
+  },
+  {
+    "id": "modular-noun-16453926b0a24669c5bc84b9",
+    "lemma": "замочная скважина",
+    "weight": 59
   },
   {
     "id": "modular-noun-79a2b0fa18b77d1eac2311e4",
@@ -60,6 +65,16 @@
     "weight": 58.6
   },
   {
+    "id": "ru-home-20261105-624f6b16",
+    "lemma": "швейная машина",
+    "weight": 58.31
+  },
+  {
+    "id": "ru-plant-20261104-d0b1d0b5d0bbd18bd0b920d0b3d180d0b8d0b1",
+    "lemma": "белый гриб",
+    "weight": 57.94
+  },
+  {
     "id": "modular-noun-1271a15ab70a3a716fbcb331",
     "lemma": "дневник",
     "weight": 57.21
@@ -68,6 +83,16 @@
     "id": "modular-noun-03cf8634624472a060488428",
     "lemma": "маска",
     "weight": 56.1
+  },
+  {
+    "id": "ru-home-20261105-c69c01e1",
+    "lemma": "игровая приставка",
+    "weight": 55.61
+  },
+  {
+    "id": "ru-home-20261105-ce7981",
+    "lemma": "системный блок",
+    "weight": 55.61
   },
   {
     "id": "modular-noun-a5e49b2e7c25389445cc1b93",
@@ -100,6 +125,11 @@
     "weight": 53.2
   },
   {
+    "id": "lex-v2-d0bcd0bed180d181d0bad0bed0b920d0bad0bed182d0b8d0ba",
+    "lemma": "морской котик",
+    "weight": 52.64
+  },
+  {
     "id": "modular-noun-4b6d2590b82a05179869c582",
     "lemma": "орех",
     "weight": 52.58
@@ -115,64 +145,29 @@
     "weight": 52.4
   },
   {
+    "id": "ru-home-20261105-b6233cd5",
+    "lemma": "посудомоечная машина",
+    "weight": 51.88
+  },
+  {
+    "id": "ru-home-20261105-c980618f",
+    "lemma": "микроволновая печь",
+    "weight": 51.88
+  },
+  {
     "id": "modular-noun-6466b4caa2fc7c3ded67d278",
     "lemma": "весы",
     "weight": 51.49
   },
   {
+    "id": "ru-home-20261105-691e73d6",
+    "lemma": "разделочная доска",
+    "weight": 51.06
+  },
+  {
     "id": "modular-noun-f352565e022a05b4bdc02a07",
     "lemma": "сосиска",
     "weight": 50.6
-  },
-  {
-    "id": "lex-v2-d0b4d0bed0b6d0b4d0b5d0b2d0bed0b920d187d0b5d180d0b2d18c",
-    "lemma": "дождевой червь",
-    "weight": 50
-  },
-  {
-    "id": "lex-v2-d0b7d0bed0bbd0bed182d0b0d18f20d180d18bd0b1d0bad0b0",
-    "lemma": "золотая рыбка",
-    "weight": 50
-  },
-  {
-    "id": "ru-home-20261105-3bc32fc",
-    "lemma": "средство для мытья посуды",
-    "weight": 50
-  },
-  {
-    "id": "ru-home-20261105-a0e6fb39",
-    "lemma": "гладильная доска",
-    "weight": 50
-  },
-  {
-    "id": "ru-home-20261105-b6233cd5",
-    "lemma": "посудомоечная машина",
-    "weight": 50
-  },
-  {
-    "id": "ru-home-20261105-ce7981",
-    "lemma": "системный блок",
-    "weight": 50
-  },
-  {
-    "id": "ru-home-20261105-d44bce60",
-    "lemma": "сушилка для белья",
-    "weight": 50
-  },
-  {
-    "id": "ru-home-20261105-d5ab07eb",
-    "lemma": "гель для душа",
-    "weight": 50
-  },
-  {
-    "id": "ru-plant-20261104-d0b1d0bbd0b5d0b4d0bdd0b0d18f20d0bfd0bed0b3d0b0d0bdd0bad0b0",
-    "lemma": "бледная поганка",
-    "weight": 50
-  },
-  {
-    "id": "ru-plant-20261104-d186d0b2d0b5d182d0bdd0b0d18f20d0bad0b0d0bfd183d181d182d0b0",
-    "lemma": "цветная капуста",
-    "weight": 50
   },
   {
     "id": "modular-noun-505e427d8c9bcc1902a8c275",
@@ -198,5 +193,10 @@
     "id": "modular-noun-167ab8d3a355d669a509b81f",
     "lemma": "петля",
     "weight": 48.7
+  },
+  {
+    "id": "modular-noun-e3f93117a4a1ec6c7822e508",
+    "lemma": "тележка",
+    "weight": 48.1
   }
 ]

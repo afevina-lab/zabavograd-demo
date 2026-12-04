@@ -1,5 +1,115 @@
 [
   {
+    "id": "modular-noun-ce0299e65efb439072509bbd",
+    "lemma": "копилка",
+    "weight": 47.43
+  },
+  {
+    "id": "lex-v2-d188d0b8d0bcd0bfd0b0d0bdd0b7d0b5",
+    "lemma": "шимпанзе",
+    "weight": 47.3
+  },
+  {
+    "id": "ru-action-20261109-0125",
+    "lemma": "переворачивать",
+    "weight": 47.27
+  },
+  {
+    "id": "ru-action-20261109-0115",
+    "lemma": "опускать",
+    "weight": 47.2
+  },
+  {
+    "id": "ru-home-20261105-7406ced9",
+    "lemma": "флешка",
+    "weight": 47
+  },
+  {
+    "id": "ru-home-20261105-bcf016f0",
+    "lemma": "блендер",
+    "weight": 47
+  },
+  {
+    "id": "ru-noun-extra-20261109-019",
+    "lemma": "домино",
+    "weight": 47
+  },
+  {
+    "id": "modular-noun-111763ea88c452752a58215e",
+    "lemma": "берет",
+    "weight": 46.93
+  },
+  {
+    "id": "ru-action-20261109-0185",
+    "lemma": "ремонтировать",
+    "weight": 46.9
+  },
+  {
+    "id": "modular-noun-0545354abff77654f7a44f27",
+    "lemma": "мошка",
+    "weight": 46.8
+  },
+  {
+    "id": "ru-action-20261109-0121",
+    "lemma": "откусывать",
+    "weight": 46.8
+  },
+  {
+    "id": "ru-plant-20261104-d0bfd0b5d0bad0b8d0bdd181d0bad0b0d18f20d0bad0b0d0bfd183d181d182d0b0",
+    "lemma": "пекинская капуста",
+    "weight": 46.68
+  },
+  {
+    "id": "modular-noun-8c8eb419f8e14ed298c2c9bb",
+    "lemma": "мята",
+    "weight": 46.56
+  },
+  {
+    "id": "ru-action-20261109-0206",
+    "lemma": "сочинять",
+    "weight": 46.4
+  },
+  {
+    "id": "ru-action-20261109-0070",
+    "lemma": "кипятить",
+    "weight": 46.2
+  },
+  {
+    "id": "ru-action-20261109-0052",
+    "lemma": "запоминать",
+    "weight": 46
+  },
+  {
+    "id": "ru-home-20261105-48a3ab48",
+    "lemma": "совок",
+    "weight": 45.77
+  },
+  {
+    "id": "ru-sem-20261105-b7724eeb",
+    "lemma": "упаковывать",
+    "weight": 45.6
+  },
+  {
+    "id": "ru-home-20261105-9e01d521",
+    "lemma": "креманка",
+    "weight": 45.44
+  },
+  {
+    "id": "ru-action-20261109-0155",
+    "lemma": "пришивать",
+    "weight": 45.4
+  },
+  {
+    "id": "modular-noun-13fe8fe36c33f27548aebe58",
+    "lemma": "шиповник",
+    "weight": 45.1
+  },
+  {
+    "id": "modular-noun-e8bdb5d5683af2a4b1e6e45a",
+    "lemma": "пингвинёнок",
+    "weight": 45
+  },
+  {
     "id": "ru-action-20261109-0158",
     "lemma": "провожать",
     "weight": 45
@@ -15,9 +125,19 @@
     "weight": 45
   },
   {
+    "id": "modular-noun-cfcfd296f16b77c560ecba47",
+    "lemma": "пастушка",
+    "weight": 44.8
+  },
+  {
     "id": "ru-sem-20261105-aca36a39",
     "lemma": "стирать",
     "weight": 44.8
+  },
+  {
+    "id": "modular-noun-228a01b156d507f13e7d632d",
+    "lemma": "манка",
+    "weight": 44.4
   },
   {
     "id": "ru-action-20261109-0181",
@@ -35,6 +155,11 @@
     "weight": 43.8
   },
   {
+    "id": "ru-sem-20261105-6e1604f",
+    "lemma": "разогревать",
+    "weight": 43.7
+  },
+  {
     "id": "modular-noun-68e09715a3a9fd88ef9c820e",
     "lemma": "батут",
     "weight": 43.5
@@ -47,6 +172,11 @@
   {
     "id": "ru-plant-20261104-d0bfd0bed0b4d181d0bdd0b5d0b6d0bdd0b8d0ba",
     "lemma": "подснежник",
+    "weight": 43.4
+  },
+  {
+    "id": "ru-r-add-d0bcd0b5d180d0bad183d180d0b8d0b9",
+    "lemma": "меркурий",
     "weight": 43.4
   },
   {
@@ -65,138 +195,8 @@
     "weight": 42.5
   },
   {
-    "id": "ru-action-20261109-0177",
-    "lemma": "раскладывать",
-    "weight": 42
-  },
-  {
-    "id": "modular-noun-3893ac4fbbc17dd05f36cc37",
-    "lemma": "косынка",
-    "weight": 41.93
-  },
-  {
-    "id": "ru-sem-20261105-6b120a83",
-    "lemma": "закручивать",
-    "weight": 41.7
-  },
-  {
-    "id": "ru-action-20261109-0150",
-    "lemma": "приклеивать",
-    "weight": 40.9
-  },
-  {
-    "id": "ru-noun-20261109-0019",
-    "lemma": "тапочка",
-    "weight": 40.6
-  },
-  {
-    "id": "modular-noun-ff24ba8e29e73cec17ae6339",
-    "lemma": "боксёр",
-    "weight": 40.3
-  },
-  {
-    "id": "ru-sem-20261105-e1c91700",
-    "lemma": "раскатывать",
-    "weight": 39.49
-  },
-  {
-    "id": "ru-action-20261109-0148",
-    "lemma": "прибивать",
-    "weight": 39.36
-  },
-  {
-    "id": "ru-action-20261109-0053",
-    "lemma": "застёгивать",
-    "weight": 39.3
-  },
-  {
-    "id": "ru-action-20261109-0142",
-    "lemma": "полоскать",
-    "weight": 39.2
-  },
-  {
-    "id": "ru-noun-extra-20261109-018",
-    "lemma": "лото",
-    "weight": 39.2
-  },
-  {
-    "id": "modular-noun-859d4914d06d7665f4639463",
-    "lemma": "лукошко",
-    "weight": 39.16
-  },
-  {
-    "id": "modular-noun-3d775d586379d3af3135e9d4",
-    "lemma": "канарейка",
-    "weight": 39.1
-  },
-  {
-    "id": "modular-noun-85d6b3a9d44fb364145433a7",
-    "lemma": "шип",
-    "weight": 38.9
-  },
-  {
-    "id": "modular-noun-d94e5d30943ddc81fc29dcd2",
-    "lemma": "джип",
-    "weight": 38.6
-  },
-  {
-    "id": "ru-plant-20261104-d0b3d0b2d0bed0b7d0b4d0b8d0bad0b0",
-    "lemma": "гвоздика",
-    "weight": 38.4
-  },
-  {
-    "id": "ru-plant-20261104-d0b8d180d0b8d181",
-    "lemma": "ирис",
-    "weight": 38.34
-  },
-  {
-    "id": "modular-noun-44041ea8c7ea167548ee416d",
-    "lemma": "шпага",
-    "weight": 38.3
-  },
-  {
-    "id": "ru-noun-20261109-0052",
-    "lemma": "бубен",
-    "weight": 38.3
-  },
-  {
-    "id": "ru-plant-20261104-d0bad0b8d0b2d0b8",
-    "lemma": "киви",
-    "weight": 37.24
-  },
-  {
-    "id": "ru-plant-20261104-d185d0b2d0bed18f",
-    "lemma": "хвоя",
-    "weight": 36.6
-  },
-  {
-    "id": "ru-new-20261108-42569368f9",
-    "lemma": "водолазка",
-    "weight": 36.45
-  },
-  {
-    "id": "ru-action-20261109-0089",
-    "lemma": "мастерить",
-    "weight": 36
-  },
-  {
-    "id": "modular-noun-855a57e60f891eb86d1da9f2",
-    "lemma": "шахта",
-    "weight": 35.1
-  },
-  {
-    "id": "modular-noun-58fb7a5d96253d82f5444fd9",
-    "lemma": "конфетти",
-    "weight": 35.09
-  },
-  {
-    "id": "ru-plant-20261104-d0b0d0bbd0bed18d",
-    "lemma": "алоэ",
-    "weight": 34.74
-  },
-  {
-    "id": "ru-home-20261105-4addc343",
-    "lemma": "жалюзи",
-    "weight": 33.87
+    "id": "lex-v2-d0b3d183d0bfd0bfd0b8",
+    "lemma": "гуппи",
+    "weight": 42.4
   }
 ]

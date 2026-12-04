@@ -1,115 +1,5 @@
 [
   {
-    "id": "ru-home-20261105-c980618f",
-    "lemma": "микроволновая печь",
-    "weight": 70
-  },
-  {
-    "id": "ru-home-20261105-f93c9433",
-    "lemma": "кухня",
-    "weight": 70
-  },
-  {
-    "id": "ru-new-20261102-0062",
-    "lemma": "родители",
-    "weight": 70
-  },
-  {
-    "id": "ru-new-20261102-0096",
-    "lemma": "шар",
-    "weight": 70
-  },
-  {
-    "id": "ru-noun-20261109-0022",
-    "lemma": "кеды",
-    "weight": 70
-  },
-  {
-    "id": "ru-noun-20261109-0033",
-    "lemma": "пирамидка",
-    "weight": 70
-  },
-  {
-    "id": "ru-noun-20261109-0038",
-    "lemma": "ведёрко",
-    "weight": 70
-  },
-  {
-    "id": "ru-noun-20261109-0039",
-    "lemma": "матрёшка",
-    "weight": 70
-  },
-  {
-    "id": "ru-noun-20261109-0040",
-    "lemma": "пазл",
-    "weight": 70
-  },
-  {
-    "id": "ru-noun-20261109-0044",
-    "lemma": "лыжа",
-    "weight": 70
-  },
-  {
-    "id": "ru-noun-extra-20261109-009",
-    "lemma": "булочка",
-    "weight": 70
-  },
-  {
-    "id": "ru-plant-20261104-d0b1d0b5d0bbd18bd0b920d0b3d180d0b8d0b1",
-    "lemma": "белый гриб",
-    "weight": 70
-  },
-  {
-    "id": "ru-plant-20261104-d180d18fd0b1d0b8d0bdd0b03ad0b4d0b5d180d0b5d0b2d0be20d180d18fd0b1d0b8d0bdd0b0",
-    "lemma": "рябина",
-    "weight": 70
-  },
-  {
-    "id": "ru-plant-20261104-d181d0b5d0bcd0b5d187d0bad0be",
-    "lemma": "семечко",
-    "weight": 70
-  },
-  {
-    "id": "ru-action-20261109-0146",
-    "lemma": "понимать",
-    "weight": 69.96
-  },
-  {
-    "id": "ru-sem-20261105-62942200",
-    "lemma": "целый",
-    "weight": 69.93
-  },
-  {
-    "id": "ru-action-20261109-0083",
-    "lemma": "летать",
-    "weight": 69.9
-  },
-  {
-    "id": "ru-new-20261102-0082",
-    "lemma": "кормить",
-    "weight": 69.9
-  },
-  {
-    "id": "ru-attr-20261109-018",
-    "lemma": "огромный",
-    "weight": 69.89
-  },
-  {
-    "id": "ru-action-20261109-0021",
-    "lemma": "выходить",
-    "weight": 69.86
-  },
-  {
-    "id": "ru-new-20261102-0071",
-    "lemma": "герой",
-    "weight": 69.8
-  },
-  {
-    "id": "ru-noun-20261109-0067",
-    "lemma": "автомобиль",
-    "weight": 69.8
-  },
-  {
     "id": "ru-action-20261109-0012",
     "lemma": "вставать",
     "weight": 69.7
@@ -165,6 +55,11 @@
     "weight": 69.44
   },
   {
+    "id": "ru-home-20261105-42e89bf4",
+    "lemma": "дверной звонок",
+    "weight": 69.44
+  },
+  {
     "id": "ru-sem-20261105-50d9efe5",
     "lemma": "старый",
     "weight": 69.32
@@ -190,6 +85,11 @@
     "weight": 69.25
   },
   {
+    "id": "modular-noun-a0978dbda5cf699e1dcdf8e1",
+    "lemma": "растительное масло",
+    "weight": 69.2
+  },
+  {
     "id": "ru-noun-extra-20261109-025",
     "lemma": "школа",
     "weight": 69.2
@@ -198,5 +98,105 @@
     "id": "ru-home-20261105-383c63b3",
     "lemma": "мыло",
     "weight": 69.19
+  },
+  {
+    "id": "ru-home-20261105-e096449e",
+    "lemma": "часы",
+    "weight": 69.18
+  },
+  {
+    "id": "lex-v2-d0bbd18ed0b1d0bed0b2d18c",
+    "lemma": "любовь",
+    "weight": 69.1
+  },
+  {
+    "id": "ru-action-20261109-0074",
+    "lemma": "кричать",
+    "weight": 69.09
+  },
+  {
+    "id": "ru-action-20261109-0030",
+    "lemma": "двигать",
+    "weight": 68.72
+  },
+  {
+    "id": "ru-action-20261109-0077",
+    "lemma": "купаться",
+    "weight": 68.7
+  },
+  {
+    "id": "ru-home-20261105-aad3efca",
+    "lemma": "одеяло",
+    "weight": 68.7
+  },
+  {
+    "id": "ru-action-20261109-0107",
+    "lemma": "носить",
+    "weight": 68.69
+  },
+  {
+    "id": "useful-20261113-d188d183d0bc",
+    "lemma": "шум",
+    "weight": 68.65
+  },
+  {
+    "id": "ru-action-20261109-0219",
+    "lemma": "терять",
+    "weight": 68.61
+  },
+  {
+    "id": "lex-v2-d183d0bbd18bd0b1d0bad0b0",
+    "lemma": "улыбка",
+    "weight": 68.53
+  },
+  {
+    "id": "ru-new-20261102-0049",
+    "lemma": "размер",
+    "weight": 68.5
+  },
+  {
+    "id": "ru-noun-extra-20261109-047",
+    "lemma": "бумага",
+    "weight": 68.5
+  },
+  {
+    "id": "ru-action-20261109-0106",
+    "lemma": "нести",
+    "weight": 68.41
+  },
+  {
+    "id": "ru-action-20261109-0135",
+    "lemma": "повторять",
+    "weight": 68.4
+  },
+  {
+    "id": "ru-attr-20261109-098",
+    "lemma": "быстрый",
+    "weight": 68.4
+  },
+  {
+    "id": "ru-action-20261109-0042",
+    "lemma": "ехать",
+    "weight": 68.36
+  },
+  {
+    "id": "ru-r-add-d186d0b8d184d180d0b0",
+    "lemma": "цифра",
+    "weight": 68.2
+  },
+  {
+    "id": "ru-noun-20261109-0080",
+    "lemma": "мост",
+    "weight": 68.16
+  },
+  {
+    "id": "ru-home-20261105-589c7243",
+    "lemma": "потолок",
+    "weight": 68.15
+  },
+  {
+    "id": "ru-r-add-d0bad0b2d0b0d180d182d0b8d180d0b0",
+    "lemma": "квартира",
+    "weight": 68.13
   }
 ]

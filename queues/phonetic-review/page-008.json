@@ -1,55 +1,5 @@
 [
   {
-    "id": "ru-action-20261109-0074",
-    "lemma": "кричать",
-    "weight": 69.09
-  },
-  {
-    "id": "lex-v2-d181d0bed0bbd0b4d0b0d182",
-    "lemma": "солдат",
-    "weight": 69
-  },
-  {
-    "id": "ru-new-20261108-53796f6d09",
-    "lemma": "штаны",
-    "weight": 68.9
-  },
-  {
-    "id": "modular-noun-8e2b04dc36463383c8d11c2f",
-    "lemma": "осень",
-    "weight": 68.8
-  },
-  {
-    "id": "ru-action-20261109-0030",
-    "lemma": "двигать",
-    "weight": 68.72
-  },
-  {
-    "id": "ru-action-20261109-0077",
-    "lemma": "купаться",
-    "weight": 68.7
-  },
-  {
-    "id": "ru-home-20261105-aad3efca",
-    "lemma": "одеяло",
-    "weight": 68.7
-  },
-  {
-    "id": "ru-action-20261109-0107",
-    "lemma": "носить",
-    "weight": 68.69
-  },
-  {
-    "id": "useful-20261113-d188d183d0bc",
-    "lemma": "шум",
-    "weight": 68.65
-  },
-  {
-    "id": "ru-action-20261109-0219",
-    "lemma": "терять",
-    "weight": 68.61
-  },
-  {
     "id": "lex-v2-d183d0bbd18bd0b1d0bad0b0",
     "lemma": "улыбка",
     "weight": 68.53
@@ -78,6 +28,11 @@
     "id": "ru-action-20261109-0106",
     "lemma": "нести",
     "weight": 68.41
+  },
+  {
+    "id": "ru-action-20261109-0135",
+    "lemma": "повторять",
+    "weight": 68.4
   },
   {
     "id": "ru-attr-20261109-098",
@@ -160,6 +115,16 @@
     "weight": 67.7
   },
   {
+    "id": "ru-action-20261109-0213",
+    "lemma": "становиться",
+    "weight": 67.7
+  },
+  {
+    "id": "ru-home-20261105-444ca938",
+    "lemma": "чайник",
+    "weight": 67.7
+  },
+  {
     "id": "useful-20261113-d0b7d0b0d0bb",
     "lemma": "зал",
     "weight": 67.7
@@ -168,6 +133,11 @@
     "id": "ru-noun-20261109-0028",
     "lemma": "очки",
     "weight": 67.62
+  },
+  {
+    "id": "modular-noun-e9693d582998baffb250aed3",
+    "lemma": "Снегурочка",
+    "weight": 67.6
   },
   {
     "id": "ru-r-034",
@@ -198,5 +168,35 @@
     "id": "ru-action-20261109-0241",
     "lemma": "хотеть",
     "weight": 67.5
+  },
+  {
+    "id": "ru-attr-20261109-165",
+    "lemma": "часто",
+    "weight": 67.49
+  },
+  {
+    "id": "image-pack-20261114-504adad504c0",
+    "lemma": "учительница",
+    "weight": 67.4
+  },
+  {
+    "id": "ru-noun-20261109-0068",
+    "lemma": "автобус",
+    "weight": 67.4
+  },
+  {
+    "id": "ru-r-059",
+    "lemma": "рак",
+    "weight": 67.4
+  },
+  {
+    "id": "ru-r-084",
+    "lemma": "трава",
+    "weight": 67.4
+  },
+  {
+    "id": "lex-v2-d0b8d0bdd182d0b5d180d0b5d181",
+    "lemma": "интерес",
+    "weight": 67.32
   }
 ]

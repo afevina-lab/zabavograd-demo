@@ -6,7 +6,8 @@
     "kind": "word",
     "pos": "noun",
     "categories": [
-      "Общество и окружающая среда/Торговля и покупки"
+      "Общество и окружающая среда/Торговля и покупки",
+      "Дом и быт/Бытовая техника и электроника/Кухонная техника"
     ],
     "phonetic": {
       "status": "pending_automatic_analysis",
@@ -25,9 +26,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 1,
+      "by_type": {
+        "used_for": 1
+      },
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

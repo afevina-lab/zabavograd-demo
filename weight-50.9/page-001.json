@@ -1,36 +1,34 @@
 [
   {
-    "id": "lex-v2-d183d182d191d0bdd0bed0ba",
-    "lemma": "утёнок",
+    "id": "modular-noun-d8ae1283edd65027f404d1be",
+    "lemma": "ведьмочка",
     "weight": 50.9,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
-      "Животный мир/Вспомогательные/Детёныши"
+      "Человек/Люди",
+      "Игры, творчество и увлечения/Сказочные персонажи и предметы"
     ],
     "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
       "review_proposal": false,
-      "draft_status": "candidate_needs_review",
-      "draft_tokens": true
+      "draft_status": null,
+      "draft_tokens": false
     },
     "morphology": {
       "status": "automatic_candidate_needs_review",
       "stored_candidate_forms": true,
-      "draft_status": "candidate_needs_review"
+      "draft_status": null
     },
     "metadata_status": {
-      "speech": "automatic_candidate_needs_review",
-      "forms": "automatic_candidate_needs_review"
+      "forms": "automatic_candidate_needs_review",
+      "speech": "pending_automatic_analysis"
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 2,
-      "by_type": {
-        "animal_family": 1,
-        "is_a": 1
-      },
+      "total": 0,
+      "by_type": {},
       "verified": 0,
       "suggested": 0
     },

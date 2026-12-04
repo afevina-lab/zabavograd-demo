@@ -1,5 +1,90 @@
 [
   {
+    "id": "ru-noun-extra-20261109-034",
+    "lemma": "туча",
+    "weight": 62
+  },
+  {
+    "id": "ru-plant-20261104-d0b2d0b5d182d0bad0b0",
+    "lemma": "ветка",
+    "weight": 62
+  },
+  {
+    "id": "ru-r-004",
+    "lemma": "баран",
+    "weight": 62
+  },
+  {
+    "id": "ru-r-add-d0b1d180d0bed0b2d18c",
+    "lemma": "бровь",
+    "weight": 62
+  },
+  {
+    "id": "lex-v2-d0bfd0bed0b4d0b1d0bed180d0bed0b4d0bed0ba",
+    "lemma": "подбородок",
+    "weight": 61.99
+  },
+  {
+    "id": "ru-sem-20261105-32bf7ba6",
+    "lemma": "пустой",
+    "weight": 61.98
+  },
+  {
+    "id": "ru-noun-20261109-0016",
+    "lemma": "ботинок",
+    "weight": 61.96
+  },
+  {
+    "id": "image-pack-20261120-ac746bb25fd4",
+    "lemma": "художница",
+    "weight": 61.9
+  },
+  {
+    "id": "ru-home-20261105-3f180428",
+    "lemma": "ванная",
+    "weight": 61.88
+  },
+  {
+    "id": "lex-v2-d0bad0bbd0bed183d0bd",
+    "lemma": "клоун",
+    "weight": 61.82
+  },
+  {
+    "id": "lex-v2-d0bed0b1d0b5d0b7d18cd18fd0bdd0b0",
+    "lemma": "обезьяна",
+    "weight": 61.8
+  },
+  {
+    "id": "ru-attr-20261109-067",
+    "lemma": "весёлый",
+    "weight": 61.8
+  },
+  {
+    "id": "ru-home-20261105-966495cc",
+    "lemma": "душ",
+    "weight": 61.8
+  },
+  {
+    "id": "ru-noun-extra-20261109-031",
+    "lemma": "туман",
+    "weight": 61.8
+  },
+  {
+    "id": "ru-action-20261109-0143",
+    "lemma": "получать",
+    "weight": 61.7
+  },
+  {
+    "id": "ru-attr-20261109-008",
+    "lemma": "коричневый",
+    "weight": 61.7
+  },
+  {
+    "id": "ru-plant-20261104-d0bad0b0d0bfd183d181d182d0b0",
+    "lemma": "капуста",
+    "weight": 61.7
+  },
+  {
     "id": "ru-plant-20261104-d0bed0b2d0bed189",
     "lemma": "овощ",
     "weight": 61.7
@@ -8,6 +93,16 @@
     "id": "ru-r-add-d0bfd0b8d180d0bed0b3",
     "lemma": "пирог",
     "weight": 61.7
+  },
+  {
+    "id": "ru-new-20261102-0322",
+    "lemma": "мышь",
+    "weight": 61.61
+  },
+  {
+    "id": "modular-noun-102309a120364fe596a14ad5",
+    "lemma": "пустышка",
+    "weight": 61.6
   },
   {
     "id": "ru-action-20261109-0144",
@@ -75,6 +170,11 @@
     "weight": 61.4
   },
   {
+    "id": "ru-attr-20261109-015",
+    "lemma": "тёмный",
+    "weight": 61.33
+  },
+  {
     "id": "ru-r-001",
     "lemma": "арбуз",
     "weight": 61.22
@@ -85,118 +185,18 @@
     "weight": 61.2
   },
   {
-    "id": "ru-action-20261109-0159",
-    "lemma": "продолжать",
+    "id": "lex-v2-d180d0b5d181d0bdd0b8d186d18b",
+    "lemma": "ресницы",
     "weight": 61.2
   },
   {
-    "id": "modular-noun-683ac6a96f662a5b2135ddb9",
-    "lemma": "гнездо",
-    "weight": 61.1
+    "id": "ru-action-20261109-0110",
+    "lemma": "обижаться",
+    "weight": 61.2
   },
   {
-    "id": "ru-action-20261109-0196",
-    "lemma": "скучать",
-    "weight": 61.1
-  },
-  {
-    "id": "ru-new-20261102-0016",
-    "lemma": "крокодил",
-    "weight": 61.1
-  },
-  {
-    "id": "ru-r-016",
-    "lemma": "груша",
-    "weight": 61.1
-  },
-  {
-    "id": "ru-r-add-d0b4d18bd180d0b0",
-    "lemma": "дыра",
-    "weight": 61.1
-  },
-  {
-    "id": "lex-v2-d181d0bbd0b5d0b7d0b0",
-    "lemma": "слеза",
-    "weight": 61.07
-  },
-  {
-    "id": "ru-noun-extra-20261109-032",
-    "lemma": "лужа",
-    "weight": 61.07
-  },
-  {
-    "id": "ru-action-20261109-0227",
-    "lemma": "убегать",
-    "weight": 61.03
-  },
-  {
-    "id": "ru-action-20261109-0186",
-    "lemma": "решать",
-    "weight": 61
-  },
-  {
-    "id": "ru-action-20261109-0248",
-    "lemma": "шагать",
-    "weight": 61
-  },
-  {
-    "id": "ru-action-20261109-0109",
-    "lemma": "нюхать",
-    "weight": 60.95
-  },
-  {
-    "id": "ru-attr-20261109-090",
-    "lemma": "взрослый",
-    "weight": 60.95
-  },
-  {
-    "id": "lex-v2-d0bed0b2d186d0b0",
-    "lemma": "овца",
-    "weight": 60.92
-  },
-  {
-    "id": "lex-v2-d0bfd0b5d182d183d185",
-    "lemma": "петух",
-    "weight": 60.83
-  },
-  {
-    "id": "ru-action-20261109-0032",
-    "lemma": "делиться",
-    "weight": 60.8
-  },
-  {
-    "id": "ru-action-20261109-0039",
-    "lemma": "дуть",
-    "weight": 60.8
-  },
-  {
-    "id": "ru-action-20261109-0180",
-    "lemma": "рассматривать",
-    "weight": 60.8
-  },
-  {
-    "id": "ru-attr-20261109-083",
-    "lemma": "зимний",
-    "weight": 60.75
-  },
-  {
-    "id": "ru-new-20261102-0030",
-    "lemma": "творог",
-    "weight": 60.7
-  },
-  {
-    "id": "ru-noun-extra-20261109-027",
-    "lemma": "музей",
-    "weight": 60.7
-  },
-  {
-    "id": "ru-r-058",
-    "lemma": "радуга",
-    "weight": 60.7
-  },
-  {
-    "id": "modular-noun-f4ec40292a1f0ff78dc3aaa5",
-    "lemma": "царь",
-    "weight": 60.61
+    "id": "ru-action-20261109-0159",
+    "lemma": "продолжать",
+    "weight": 61.2
   }
 ]

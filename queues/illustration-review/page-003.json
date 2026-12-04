@@ -1,5 +1,20 @@
 [
   {
+    "id": "lex-v2-d0bcd0bed180d181d0bad0b0d18f20d181d0b2d0b8d0bdd0bad0b0",
+    "lemma": "морская свинка",
+    "weight": 75.93
+  },
+  {
+    "id": "ru-home-20261105-2de40894",
+    "lemma": "комната",
+    "weight": 75.8
+  },
+  {
+    "id": "ru-attr-20261109-002",
+    "lemma": "чёрный",
+    "weight": 75.78
+  },
+  {
     "id": "ru-attr-20261109-133",
     "lemma": "трудно",
     "weight": 75.73
@@ -58,6 +73,31 @@
     "id": "ru-action-20261109-0092",
     "lemma": "молчать",
     "weight": 75.05
+  },
+  {
+    "id": "modular-noun-0d34257050e046e79bf5954c",
+    "lemma": "день рождения",
+    "weight": 74.8
+  },
+  {
+    "id": "modular-noun-3a60f197e41634cccf9776ec",
+    "lemma": "Новый год",
+    "weight": 74.8
+  },
+  {
+    "id": "modular-noun-8a18dc72abd8141b06230674",
+    "lemma": "ёлочная игрушка",
+    "weight": 74.68
+  },
+  {
+    "id": "ru-home-20261105-4a814f4",
+    "lemma": "зубная паста",
+    "weight": 74.68
+  },
+  {
+    "id": "ru-home-20261105-92d7e826",
+    "lemma": "зубная щётка",
+    "weight": 74.68
   },
   {
     "id": "ru-action-20261109-0033",
@@ -140,6 +180,11 @@
     "weight": 73.85
   },
   {
+    "id": "lex-v2-d0bad0bed181d182d18c",
+    "lemma": "кость",
+    "weight": 73.82
+  },
+  {
     "id": "ru-action-20261109-0122",
     "lemma": "падать",
     "weight": 73.8
@@ -153,50 +198,5 @@
     "id": "ru-home-20261105-5db28abf",
     "lemma": "банка",
     "weight": 73.67
-  },
-  {
-    "id": "ru-attr-20261109-132",
-    "lemma": "легко",
-    "weight": 73.64
-  },
-  {
-    "id": "ru-attr-20261109-126",
-    "lemma": "правильно",
-    "weight": 73.6
-  },
-  {
-    "id": "ru-noun-20261109-0079",
-    "lemma": "улица",
-    "weight": 73.5
-  },
-  {
-    "id": "ru-plant-20261104-d18fd0b1d0bbd0bed0bad0be",
-    "lemma": "яблоко",
-    "weight": 73.42
-  },
-  {
-    "id": "ru-home-20261105-1e2c3905",
-    "lemma": "стакан",
-    "weight": 73.4
-  },
-  {
-    "id": "ru-action-20261109-0117",
-    "lemma": "отдавать",
-    "weight": 73.32
-  },
-  {
-    "id": "modular-noun-be1529175d30a3c3126c28e2",
-    "lemma": "мясо",
-    "weight": 73.3
-  },
-  {
-    "id": "ru-noun-20261109-0092",
-    "lemma": "поле",
-    "weight": 73.2
-  },
-  {
-    "id": "ru-action-20261109-0081",
-    "lemma": "лежать",
-    "weight": 73.19
   }
 ]

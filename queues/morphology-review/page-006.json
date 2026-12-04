@@ -1,70 +1,5 @@
 [
   {
-    "id": "ru-action-20261109-0077",
-    "lemma": "купаться",
-    "weight": 68.7
-  },
-  {
-    "id": "ru-home-20261105-aad3efca",
-    "lemma": "одеяло",
-    "weight": 68.7
-  },
-  {
-    "id": "ru-action-20261109-0107",
-    "lemma": "носить",
-    "weight": 68.69
-  },
-  {
-    "id": "useful-20261113-d188d183d0bc",
-    "lemma": "шум",
-    "weight": 68.65
-  },
-  {
-    "id": "ru-action-20261109-0219",
-    "lemma": "терять",
-    "weight": 68.61
-  },
-  {
-    "id": "lex-v2-d183d0bbd18bd0b1d0bad0b0",
-    "lemma": "улыбка",
-    "weight": 68.53
-  },
-  {
-    "id": "ru-home-20261105-a7f282c0",
-    "lemma": "нож",
-    "weight": 68.5
-  },
-  {
-    "id": "ru-new-20261102-0049",
-    "lemma": "размер",
-    "weight": 68.5
-  },
-  {
-    "id": "ru-noun-extra-20261109-047",
-    "lemma": "бумага",
-    "weight": 68.5
-  },
-  {
-    "id": "ru-action-20261109-0106",
-    "lemma": "нести",
-    "weight": 68.41
-  },
-  {
-    "id": "ru-action-20261109-0042",
-    "lemma": "ехать",
-    "weight": 68.36
-  },
-  {
-    "id": "lex-v2-d0b6d183d0ba",
-    "lemma": "жук",
-    "weight": 68.3
-  },
-  {
-    "id": "ru-new-20261108-a88df7da50",
-    "lemma": "яйцо",
-    "weight": 68.2
-  },
-  {
     "id": "ru-noun-20261109-0080",
     "lemma": "мост",
     "weight": 68.16
@@ -92,6 +27,16 @@
   {
     "id": "ru-action-20261109-0005",
     "lemma": "бояться",
+    "weight": 67.7
+  },
+  {
+    "id": "ru-action-20261109-0213",
+    "lemma": "становиться",
+    "weight": 67.7
+  },
+  {
+    "id": "ru-home-20261105-444ca938",
+    "lemma": "чайник",
     "weight": 67.7
   },
   {
@@ -128,6 +73,11 @@
     "id": "lex-v2-d0b8d0bdd182d0b5d180d0b5d181",
     "lemma": "интерес",
     "weight": 67.32
+  },
+  {
+    "id": "ru-home-20261105-e02fd2f5",
+    "lemma": "иголка",
+    "weight": 67.31
   },
   {
     "id": "ru-home-20261105-accfb2b4",
@@ -185,6 +135,11 @@
     "weight": 67
   },
   {
+    "id": "ru-noun-extra-20261109-001",
+    "lemma": "пельмени",
+    "weight": 67
+  },
+  {
     "id": "ru-noun-extra-20261109-048",
     "lemma": "самолёт",
     "weight": 66.93
@@ -198,5 +153,50 @@
     "id": "ru-action-20261109-0118",
     "lemma": "отдыхать",
     "weight": 66.9
+  },
+  {
+    "id": "ru-home-20261105-7074370",
+    "lemma": "кресло",
+    "weight": 66.9
+  },
+  {
+    "id": "ru-sem-20261105-ba58b1c2",
+    "lemma": "мокрый",
+    "weight": 66.9
+  },
+  {
+    "id": "ru-sem-20261105-f1de7375",
+    "lemma": "мягкий",
+    "weight": 66.9
+  },
+  {
+    "id": "ru-new-20261108-97b71638c2",
+    "lemma": "облако",
+    "weight": 66.86
+  },
+  {
+    "id": "lex-v2-d0bbd0b8d181d0b0",
+    "lemma": "лиса",
+    "weight": 66.84
+  },
+  {
+    "id": "ru-action-20261109-0210",
+    "lemma": "спрашивать",
+    "weight": 66.71
+  },
+  {
+    "id": "lex-v2-d0b1d0b0d0b1d0bed187d0bad0b0",
+    "lemma": "бабочка",
+    "weight": 66.7
+  },
+  {
+    "id": "ru-action-20261109-0104",
+    "lemma": "находить",
+    "weight": 66.7
+  },
+  {
+    "id": "ru-plant-20261104-d0bbd183d0ba3ad180d0b5d0bfd187d0b0d182d18bd0b920d0bbd183d0ba2028d0bed0b2d0bed18929",
+    "lemma": "лук",
+    "weight": 66.61
   }
 ]

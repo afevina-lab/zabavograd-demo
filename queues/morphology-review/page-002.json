@@ -1,30 +1,5 @@
 [
   {
-    "id": "ru-action-20261109-0201",
-    "lemma": "смотреть",
-    "weight": 78.9
-  },
-  {
-    "id": "ru-action-20261109-0009",
-    "lemma": "видеть",
-    "weight": 78.8
-  },
-  {
-    "id": "ru-home-20261105-7f2d4b7",
-    "lemma": "пол",
-    "weight": 78.76
-  },
-  {
-    "id": "lex-v2-d0b4d0bed187d18c",
-    "lemma": "дочь",
-    "weight": 78.6
-  },
-  {
-    "id": "ru-noun-extra-20261109-049",
-    "lemma": "машина",
-    "weight": 78.6
-  },
-  {
     "id": "lex-v2-d181d0bed0b1d0b0d0bad0b0",
     "lemma": "собака",
     "weight": 78.52
@@ -110,6 +85,11 @@
     "weight": 76.96
   },
   {
+    "id": "ru-new-20261102-0320",
+    "lemma": "кран",
+    "weight": 76.84
+  },
+  {
     "id": "ru-noun-20261109-0056",
     "lemma": "молоко",
     "weight": 76.76
@@ -123,6 +103,11 @@
     "id": "lex-v2-d0bbd0b5d0b2",
     "lemma": "лев",
     "weight": 76.43
+  },
+  {
+    "id": "lex-v2-d0b4d0b5d0b4d183d188d0bad0b0",
+    "lemma": "дедушка",
+    "weight": 76.3
   },
   {
     "id": "ru-new-20261102-0060",
@@ -148,6 +133,11 @@
     "id": "ru-home-20261105-2de40894",
     "lemma": "комната",
     "weight": 75.8
+  },
+  {
+    "id": "ru-new-20261102-0321",
+    "lemma": "мышь",
+    "weight": 75.6
   },
   {
     "id": "ru-action-20261109-0088",
@@ -198,5 +188,15 @@
     "id": "lex-v2-d0b6d0b8d0b2d0bed182",
     "lemma": "живот",
     "weight": 75
+  },
+  {
+    "id": "ru-action-20261109-0033",
+    "lemma": "держать",
+    "weight": 74.66
+  },
+  {
+    "id": "ru-noun-20261109-0061",
+    "lemma": "суп",
+    "weight": 74.61
   }
 ]

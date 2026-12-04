@@ -1,5 +1,25 @@
 [
   {
+    "id": "ru-action-20261109-0202",
+    "lemma": "снимать",
+    "weight": 65.6
+  },
+  {
+    "id": "ru-noun-extra-20261109-005",
+    "lemma": "кофе",
+    "weight": 65.59
+  },
+  {
+    "id": "lex-v2-d0bbd0b0d0b4d0bed0bdd18c",
+    "lemma": "ладонь",
+    "weight": 65.57
+  },
+  {
+    "id": "lex-v2-d0bad0bed0b7d0b0",
+    "lemma": "коза",
+    "weight": 65.56
+  },
+  {
     "id": "modular-noun-51cdccb8236d89f32d3da689",
     "lemma": "класс",
     "weight": 65.53
@@ -90,6 +110,11 @@
     "weight": 65
   },
   {
+    "id": "ru-noun-20261109-0022",
+    "lemma": "кеды",
+    "weight": 65
+  },
+  {
     "id": "ru-action-20261109-0239",
     "lemma": "учиться",
     "weight": 64.95
@@ -173,30 +198,5 @@
     "id": "lex-v2-d183d181d18b",
     "lemma": "усы",
     "weight": 64.6
-  },
-  {
-    "id": "modular-noun-47335d405c9ace5983323ced",
-    "lemma": "рис",
-    "weight": 64.6
-  },
-  {
-    "id": "ru-action-20261109-0100",
-    "lemma": "называть",
-    "weight": 64.6
-  },
-  {
-    "id": "ru-sem-20261105-86d3d4dc",
-    "lemma": "закрывать",
-    "weight": 64.6
-  },
-  {
-    "id": "lex-v2-d0bfd0bbd0b5d187d0be",
-    "lemma": "плечо",
-    "weight": 64.56
-  },
-  {
-    "id": "ru-r-047",
-    "lemma": "мороженое",
-    "weight": 64.55
   }
 ]

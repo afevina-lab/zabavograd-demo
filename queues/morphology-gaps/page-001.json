@@ -1,33 +1,53 @@
 [
   {
-    "id": "ru-home-20261105-4a814f4",
-    "lemma": "зубная паста",
-    "weight": 100
-  },
-  {
-    "id": "ru-home-20261105-5e049672",
-    "lemma": "стиральная машина",
-    "weight": 100
-  },
-  {
-    "id": "ru-home-20261105-691e73d6",
-    "lemma": "разделочная доска",
-    "weight": 100
-  },
-  {
-    "id": "ru-home-20261105-92d7e826",
-    "lemma": "зубная щётка",
-    "weight": 100
+    "id": "modular-noun-9f93793ced4e91e368f5703e",
+    "lemma": "деньги",
+    "weight": 80.7
   },
   {
     "id": "ru-noun-extra-20261109-026",
     "lemma": "детский сад",
-    "weight": 100
+    "weight": 78.48
   },
   {
-    "id": "modular-noun-9f93793ced4e91e368f5703e",
-    "lemma": "деньги",
-    "weight": 80.7
+    "id": "modular-noun-35a4a967463d32d5a5a78d34",
+    "lemma": "Дед Мороз",
+    "weight": 78.16
+  },
+  {
+    "id": "lex-v2-d0bcd0bed180d181d0bad0b0d18f20d181d0b2d0b8d0bdd0bad0b0",
+    "lemma": "морская свинка",
+    "weight": 75.93
+  },
+  {
+    "id": "lex-v2-d0b1d0bed0b6d18cd18f20d0bad0bed180d0bed0b2d0bad0b0",
+    "lemma": "божья коровка",
+    "weight": 75.52
+  },
+  {
+    "id": "modular-noun-0d34257050e046e79bf5954c",
+    "lemma": "день рождения",
+    "weight": 74.8
+  },
+  {
+    "id": "modular-noun-3a60f197e41634cccf9776ec",
+    "lemma": "Новый год",
+    "weight": 74.8
+  },
+  {
+    "id": "modular-noun-8a18dc72abd8141b06230674",
+    "lemma": "ёлочная игрушка",
+    "weight": 74.68
+  },
+  {
+    "id": "ru-home-20261105-4a814f4",
+    "lemma": "зубная паста",
+    "weight": 74.68
+  },
+  {
+    "id": "ru-home-20261105-92d7e826",
+    "lemma": "зубная щётка",
+    "weight": 74.68
   },
   {
     "id": "modular-noun-be1529175d30a3c3126c28e2",
@@ -40,149 +60,14 @@
     "weight": 72
   },
   {
+    "id": "modular-noun-ab646207248436f800da9248",
+    "lemma": "сливочное масло",
+    "weight": 70.54
+  },
+  {
     "id": "modular-noun-320aa54e9263352017278d7b",
     "lemma": "весна",
     "weight": 70.45
-  },
-  {
-    "id": "lex-v2-d0b1d0b5d0bbd18bd0b920d0bcd0b5d0b4d0b2d0b5d0b4d18c",
-    "lemma": "белый медведь",
-    "weight": 70
-  },
-  {
-    "id": "lex-v2-d0b1d0bed0b6d18cd18f20d0bad0bed180d0bed0b2d0bad0b0",
-    "lemma": "божья коровка",
-    "weight": 70
-  },
-  {
-    "id": "lex-v2-d0bcd0bed180d181d0bad0b0d18f20d0b7d0b2d0b5d0b7d0b4d0b0",
-    "lemma": "морская звезда",
-    "weight": 70
-  },
-  {
-    "id": "lex-v2-d181d0b5d0b2d0b5d180d0bdd18bd0b920d0bed0bbd0b5d0bdd18c",
-    "lemma": "северный олень",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-0933c980d18a1e578ec4cf10",
-    "lemma": "воздушный шар",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-0d34257050e046e79bf5954c",
-    "lemma": "день рождения",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-12b8ac91ffa3728225326545",
-    "lemma": "новогодняя ёлка",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-16453926b0a24669c5bc84b9",
-    "lemma": "замочная скважина",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-228a01b156d507f13e7d632d",
-    "lemma": "манка",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-35a4a967463d32d5a5a78d34",
-    "lemma": "Дед Мороз",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-3a60f197e41634cccf9776ec",
-    "lemma": "Новый год",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-60ed6213cb54e920f17aaf7b",
-    "lemma": "ручка чашки",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-7cf94eaacaee97f59973dc0b",
-    "lemma": "фундук",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-821313ba6ce4f4addf4460a0",
-    "lemma": "носик чайника",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-87903bf976af58e5d5e455d6",
-    "lemma": "горлышко",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-8a18dc72abd8141b06230674",
-    "lemma": "ёлочная игрушка",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-a0978dbda5cf699e1dcdf8e1",
-    "lemma": "растительное масло",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-aa2c4f3d944d0fe7b97d65b3",
-    "lemma": "праздничный колпак",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-ab646207248436f800da9248",
-    "lemma": "сливочное масло",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-e9693d582998baffb250aed3",
-    "lemma": "Снегурочка",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-f316a68657389c42dee6e536",
-    "lemma": "переноска",
-    "weight": 70
-  },
-  {
-    "id": "modular-noun-f8f3d2c774368db36bb49912",
-    "lemma": "грецкий орех",
-    "weight": 70
-  },
-  {
-    "id": "ru-home-20261105-5a7d5589",
-    "lemma": "гаечный ключ",
-    "weight": 70
-  },
-  {
-    "id": "ru-home-20261105-5b28f6e6",
-    "lemma": "чайная ложка",
-    "weight": 70
-  },
-  {
-    "id": "ru-home-20261105-624f6b16",
-    "lemma": "швейная машина",
-    "weight": 70
-  },
-  {
-    "id": "ru-home-20261105-b00c041",
-    "lemma": "зарядное устройство",
-    "weight": 70
-  },
-  {
-    "id": "ru-home-20261105-c980618f",
-    "lemma": "микроволновая печь",
-    "weight": 70
-  },
-  {
-    "id": "ru-plant-20261104-d0b1d0b5d0bbd18bd0b920d0b3d180d0b8d0b1",
-    "lemma": "белый гриб",
-    "weight": 70
   },
   {
     "id": "modular-noun-1c76dc1f7979ef34ee06294d",
@@ -190,13 +75,128 @@
     "weight": 69.7
   },
   {
+    "id": "ru-home-20261105-42e89bf4",
+    "lemma": "дверной звонок",
+    "weight": 69.44
+  },
+  {
     "id": "modular-noun-f0dd6315c85b71c705f426c6",
     "lemma": "колесо",
     "weight": 69.3
   },
   {
+    "id": "modular-noun-a0978dbda5cf699e1dcdf8e1",
+    "lemma": "растительное масло",
+    "weight": 69.2
+  },
+  {
     "id": "modular-noun-8e2b04dc36463383c8d11c2f",
     "lemma": "осень",
     "weight": 68.8
+  },
+  {
+    "id": "ru-plant-20261104-d186d0b2d0b5d182d0bdd0b0d18f20d0bad0b0d0bfd183d181d182d0b0",
+    "lemma": "цветная капуста",
+    "weight": 67.68
+  },
+  {
+    "id": "modular-noun-e9693d582998baffb250aed3",
+    "lemma": "Снегурочка",
+    "weight": 67.6
+  },
+  {
+    "id": "modular-noun-12b8ac91ffa3728225326545",
+    "lemma": "новогодняя ёлка",
+    "weight": 67.48
+  },
+  {
+    "id": "modular-noun-aa2c4f3d944d0fe7b97d65b3",
+    "lemma": "праздничный колпак",
+    "weight": 67.48
+  },
+  {
+    "id": "ru-home-20261105-d5ab07eb",
+    "lemma": "гель для душа",
+    "weight": 67.48
+  },
+  {
+    "id": "modular-noun-ba272c37779f3e32e46ea1b2",
+    "lemma": "цена",
+    "weight": 67.15
+  },
+  {
+    "id": "modular-noun-52f587b04d8dd80d4cb97048",
+    "lemma": "лекарство",
+    "weight": 66.99
+  },
+  {
+    "id": "modular-noun-5b67906812f9ce35661e1b0d",
+    "lemma": "соль",
+    "weight": 66.96
+  },
+  {
+    "id": "modular-noun-e4b16ee4be9e8cdeab4548ad",
+    "lemma": "сад",
+    "weight": 66.93
+  },
+  {
+    "id": "ru-home-20261105-5e049672",
+    "lemma": "стиральная машина",
+    "weight": 66.85
+  },
+  {
+    "id": "lex-v2-d0b1d0b5d0bbd18bd0b920d0bcd0b5d0b4d0b2d0b5d0b4d18c",
+    "lemma": "белый медведь",
+    "weight": 66.76
+  },
+  {
+    "id": "modular-noun-51cdccb8236d89f32d3da689",
+    "lemma": "класс",
+    "weight": 65.53
+  },
+  {
+    "id": "modular-noun-47335d405c9ace5983323ced",
+    "lemma": "рис",
+    "weight": 64.6
+  },
+  {
+    "id": "lex-v2-d0b4d0bed0b6d0b4d0b5d0b2d0bed0b920d187d0b5d180d0b2d18c",
+    "lemma": "дождевой червь",
+    "weight": 64.36
+  },
+  {
+    "id": "lex-v2-d0bcd0bed180d181d0bad0b0d18f20d0b7d0b2d0b5d0b7d0b4d0b0",
+    "lemma": "морская звезда",
+    "weight": 61.64
+  },
+  {
+    "id": "lex-v2-d0bcd0bed180d181d0bad0b0d18f20d187d0b5d180d0b5d0bfd0b0d185d0b0",
+    "lemma": "морская черепаха",
+    "weight": 61.64
+  },
+  {
+    "id": "lex-v2-d0bcd0bed180d181d0bad0bed0b920d191d0b6",
+    "lemma": "морской ёж",
+    "weight": 61.64
+  },
+  {
+    "id": "modular-noun-683ac6a96f662a5b2135ddb9",
+    "lemma": "гнездо",
+    "weight": 61.1
+  },
+  {
+    "id": "ru-attr-20261129-cunning",
+    "lemma": "хитрый",
+    "weight": 60.4
+  },
+  {
+    "id": "modular-noun-374e698c130d296aaac78f26",
+    "lemma": "колбаса",
+    "weight": 60.3
+  },
+  {
+    "id": "modular-noun-f8f3d2c774368db36bb49912",
+    "lemma": "грецкий орех",
+    "weight": 60.2
   }
 ]

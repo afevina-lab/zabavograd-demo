@@ -1,202 +1,202 @@
 [
   {
-    "id": "ru-new-20261102-0014",
-    "lemma": "крона",
-    "weight": 24.2
+    "id": "ru-action-20261109-0036",
+    "lemma": "дремать",
+    "weight": 32.7
   },
   {
-    "id": "lex-v2-d183d0b3d0bed180d18c",
-    "lemma": "угорь",
-    "weight": 24.14
+    "id": "ru-plant-20261104-d0b1d0b0d182d0b0d182",
+    "lemma": "батат",
+    "weight": 32.6
   },
   {
-    "id": "modular-noun-7c822f029bc5f33aa9626db9",
-    "lemma": "купюра",
-    "weight": 24.04
+    "id": "ru-plant-20261104-d0b0d181d182d180d0b0",
+    "lemma": "астра",
+    "weight": 32.5
   },
   {
-    "id": "ru-noun-20261109-0051",
-    "lemma": "саксофон",
-    "weight": 23.7
-  },
-  {
-    "id": "ru-images-20261105-181_shatyor",
-    "lemma": "шатёр",
-    "weight": 23.69
-  },
-  {
-    "id": "lex-v2-d187d0b0d181d0bed0b2d189d0b8d0ba",
-    "lemma": "часовщик",
-    "weight": 23.64
-  },
-  {
-    "id": "lex-v2-d0bad0bed0b0d0bbd0b0",
-    "lemma": "коала",
-    "weight": 23.1
-  },
-  {
-    "id": "ru-home-20261105-8224c0b5",
-    "lemma": "клавиатура",
-    "weight": 23.01
-  },
-  {
-    "id": "ru-plant-20261104-d0bfd0b5d182d183d0bdd0b8d18f",
-    "lemma": "петуния",
-    "weight": 22.79
-  },
-  {
-    "id": "ru-plant-20261104-d185d180d0b8d0b7d0b0d0bdd182d0b5d0bcd0b0",
-    "lemma": "хризантема",
-    "weight": 22.7
-  },
-  {
-    "id": "lex-v2-d184d0bed180d0b5d0bbd18c",
-    "lemma": "форель",
-    "weight": 22.5
-  },
-  {
-    "id": "ru-home-20261105-93866eb7",
-    "lemma": "особняк",
-    "weight": 22.5
-  },
-  {
-    "id": "lex-v2-d0bfd0b8d180d0b0d0bdd18cd18f",
-    "lemma": "пиранья",
-    "weight": 22.2
-  },
-  {
-    "id": "ru-editorial-gap-20261123-1b794ffe762af4ac",
-    "lemma": "сервант",
-    "weight": 21.9
-  },
-  {
-    "id": "ru-sem-20261105-61d8ff8a",
-    "lemma": "измельчать",
-    "weight": 21.8
-  },
-  {
-    "id": "lex-v2-d0bad183d0bdd0b8d186d0b0",
-    "lemma": "куница",
-    "weight": 21.7
-  },
-  {
-    "id": "ru-plant-20261104-d0b3d180d183d0b7d0b4d18c",
-    "lemma": "груздь",
-    "weight": 21.41
-  },
-  {
-    "id": "ru-action-20261109-0123",
-    "lemma": "пастись",
-    "weight": 21.22
-  },
-  {
-    "id": "lex-v2-d0bfd180d0bed0b3d180d0b0d0bcd0bcd0b8d181d182",
-    "lemma": "программист",
-    "weight": 20.3
-  },
-  {
-    "id": "ru-home-20261105-ee6142ae",
-    "lemma": "ножовка",
-    "weight": 20.24
-  },
-  {
-    "id": "ru-noun-20261109-0076",
-    "lemma": "бетономешалка",
-    "weight": 20.23
-  },
-  {
-    "id": "lex-v2-d0bad0b0d0bcd0b1d0b0d0bbd0b0",
-    "lemma": "камбала",
-    "weight": 20.2
-  },
-  {
-    "id": "lex-v2-d0b0d0b8d181d182d191d0bdd0bed0ba",
-    "lemma": "аистёнок",
-    "weight": 20
-  },
-  {
-    "id": "lex-v2-d0b1d0b5d0bbd18cd187d0bed0bdd0bed0ba",
-    "lemma": "бельчонок",
-    "weight": 20
-  },
-  {
-    "id": "lex-v2-d0b1d0bbd0b8d0b7d0bdd0b5d186d18b",
-    "lemma": "близнецы",
-    "weight": 20
-  },
-  {
-    "id": "lex-v2-d0b1d0bed0b1d180d191d0bdd0bed0ba",
-    "lemma": "бобрёнок",
-    "weight": 20
-  },
-  {
-    "id": "lex-v2-d0b2d0b5d180d0b1d0bbd18ed0b6d0bed0bdd0bed0ba",
-    "lemma": "верблюжонок",
-    "weight": 20
-  },
-  {
-    "id": "lex-v2-d0b2d0b5d181d0bdd183d188d0bad0b8",
-    "lemma": "веснушки",
-    "weight": 20
-  },
-  {
-    "id": "lex-v2-d0b2d0bdd183d0bad0b8",
-    "lemma": "внуки",
-    "weight": 20
-  },
-  {
-    "id": "lex-v2-d0b2d0bed0bbd187d0b8d186d0b0",
-    "lemma": "волчица",
-    "weight": 20
-  },
-  {
-    "id": "lex-v2-d0b2d0bed0bbd187d0bed0bdd0bed0ba",
-    "lemma": "волчонок",
-    "weight": 20
-  },
-  {
-    "id": "lex-v2-d0b2d0bed0bbd188d0b5d0b1d0bdd0b8d186d0b0",
-    "lemma": "волшебница",
-    "weight": 20
-  },
-  {
-    "id": "lex-v2-d0b2d0bed180d0bed0b1d18cd191d0bdd0bed0ba",
-    "lemma": "воробьёнок",
-    "weight": 20
-  },
-  {
-    "id": "lex-v2-d0b2d0bed180d0bed0bdd191d0bdd0bed0ba",
-    "lemma": "воронёнок",
-    "weight": 20
-  },
-  {
-    "id": "lex-v2-d0b3d0bed0bbd183d0b1d191d0bdd0bed0ba",
-    "lemma": "голубёнок",
-    "weight": 20
+    "id": "ru-home-20261105-13068448",
+    "lemma": "рулетка",
+    "weight": 32.38
   },
   {
     "id": "lex-v2-d0b3d180d0b0d187d0bed0bdd0bed0ba",
     "lemma": "грачонок",
-    "weight": 20
+    "weight": 32.24
   },
   {
-    "id": "lex-v2-d0b3d183d181d18bd0bdd18f",
-    "lemma": "гусыня",
-    "weight": 20
+    "id": "ru-r-add-d188d183d180d183d0bf",
+    "lemma": "шуруп",
+    "weight": 32.22
   },
   {
-    "id": "lex-v2-d0b3d183d181d191d0bdd0bed0ba",
-    "lemma": "гусёнок",
-    "weight": 20
+    "id": "modular-noun-ccf302483fd6e2d057da79a3",
+    "lemma": "йог",
+    "weight": 32.2
   },
   {
-    "id": "lex-v2-d0b5d0b6d0bed0bdd0bed0ba",
-    "lemma": "ежонок",
-    "weight": 20
+    "id": "ru-home-20261105-723ab1af",
+    "lemma": "пуф",
+    "weight": 32.2
   },
   {
-    "id": "lex-v2-d0b6d183d180d0b0d0b2d0bbd191d0bdd0bed0ba",
-    "lemma": "журавлёнок",
-    "weight": 20
+    "id": "ru-home-20261105-c3a262fe",
+    "lemma": "кофеварка",
+    "weight": 32.2
+  },
+  {
+    "id": "lex-v2-d0bad180d0bed0bbd18cd187d0bed0bdd0bed0ba",
+    "lemma": "крольчонок",
+    "weight": 31.92
+  },
+  {
+    "id": "ru-home-20261105-5cb9b062",
+    "lemma": "противень",
+    "weight": 31.92
+  },
+  {
+    "id": "ru-r-add-d180d0b0d186d0b8d18f",
+    "lemma": "рация",
+    "weight": 31.8
+  },
+  {
+    "id": "ru-r-add-d18dd181d0bad0b0d0bbd0b0d182d0bed180",
+    "lemma": "эскалатор",
+    "weight": 31.65
+  },
+  {
+    "id": "lex-v2-d0bed182d0b2d180d0b0d189d0b5d0bdd0b8d0b5",
+    "lemma": "отвращение",
+    "weight": 31.63
+  },
+  {
+    "id": "modular-noun-6b818be3eec8a27cf52a5b02",
+    "lemma": "жонглёр",
+    "weight": 31.43
+  },
+  {
+    "id": "ru-attr-20261109-050",
+    "lemma": "душистый",
+    "weight": 31.25
+  },
+  {
+    "id": "lex-v2-d0bbd0b5d189",
+    "lemma": "лещ",
+    "weight": 31.01
+  },
+  {
+    "id": "lex-v2-d181d0bad0b2d0bed180d187d0bed0bdd0bed0ba",
+    "lemma": "скворчонок",
+    "weight": 30.82
+  },
+  {
+    "id": "ru-plant-20261104-d0bed0bfd191d0bdd0bed0ba",
+    "lemma": "опёнок",
+    "weight": 30.77
+  },
+  {
+    "id": "lex-v2-d0bdd0b0d180d0b2d0b0d0bb",
+    "lemma": "нарвал",
+    "weight": 30.6
+  },
+  {
+    "id": "ru-home-20261105-bfaf578c",
+    "lemma": "плоскогубцы",
+    "weight": 30.59
+  },
+  {
+    "id": "ru-home-20261105-124dae33",
+    "lemma": "вилы",
+    "weight": 30.4
+  },
+  {
+    "id": "image-pack-20261114-7bacd0e90471",
+    "lemma": "маляр",
+    "weight": 30.2
+  },
+  {
+    "id": "ru-home-20261105-2518ba59",
+    "lemma": "фундамент",
+    "weight": 30.19
+  },
+  {
+    "id": "ru-attr-20261109-118",
+    "lemma": "небрежно",
+    "weight": 30.04
+  },
+  {
+    "id": "ru-home-20261105-3dd17450",
+    "lemma": "отвёртка",
+    "weight": 30
+  },
+  {
+    "id": "ru-new-20261102-0094",
+    "lemma": "цилиндр",
+    "weight": 30
+  },
+  {
+    "id": "ru-new-20261102-0185",
+    "lemma": "Франция",
+    "weight": 30
+  },
+  {
+    "id": "ru-new-20261102-0189",
+    "lemma": "Германия",
+    "weight": 30
+  },
+  {
+    "id": "ru-new-20261102-0191",
+    "lemma": "Греция",
+    "weight": 30
+  },
+  {
+    "id": "ru-new-20261102-0201",
+    "lemma": "Индия",
+    "weight": 30
+  },
+  {
+    "id": "ru-new-20261102-0207",
+    "lemma": "Италия",
+    "weight": 30
+  },
+  {
+    "id": "ru-new-20261102-0302",
+    "lemma": "Турция",
+    "weight": 30
+  },
+  {
+    "id": "ru-r-add-d0bcd0b8d0bad181d0b5d180",
+    "lemma": "миксер",
+    "weight": 30
+  },
+  {
+    "id": "image-pack-20261114-28b5e1833f5c",
+    "lemma": "кувшинка",
+    "weight": 29.94
+  },
+  {
+    "id": "ru-plant-20261104-d0b3d180d0b5d0b9d0bfd184d180d183d182",
+    "lemma": "грейпфрут",
+    "weight": 29.94
+  },
+  {
+    "id": "modular-noun-d816cdfc48b8eafaf7f5b4e7",
+    "lemma": "рассада",
+    "weight": 29.8
+  },
+  {
+    "id": "image-pack-20261120-3deecb9cef23",
+    "lemma": "тушь",
+    "weight": 29.76
+  },
+  {
+    "id": "ru-plant-20261104-d18fd181d0b5d0bdd18c",
+    "lemma": "ясень",
+    "weight": 29.75
+  },
+  {
+    "id": "ru-home-20261105-4c24628c",
+    "lemma": "футляр",
+    "weight": 29.7
   }
 ]

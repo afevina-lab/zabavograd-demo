@@ -1,5 +1,60 @@
 [
   {
+    "id": "ru-action-20261109-0186",
+    "lemma": "решать",
+    "weight": 61
+  },
+  {
+    "id": "ru-action-20261109-0109",
+    "lemma": "нюхать",
+    "weight": 60.95
+  },
+  {
+    "id": "ru-action-20261109-0032",
+    "lemma": "делиться",
+    "weight": 60.8
+  },
+  {
+    "id": "ru-action-20261109-0039",
+    "lemma": "дуть",
+    "weight": 60.8
+  },
+  {
+    "id": "ru-action-20261109-0156",
+    "lemma": "пробовать",
+    "weight": 60.8
+  },
+  {
+    "id": "ru-action-20261109-0180",
+    "lemma": "рассматривать",
+    "weight": 60.8
+  },
+  {
+    "id": "ru-editorial-gap-20261123-e77ad0485e6c6c5c",
+    "lemma": "смотреться",
+    "weight": 60.5
+  },
+  {
+    "id": "ru-action-20261109-0045",
+    "lemma": "жевать",
+    "weight": 60.44
+  },
+  {
+    "id": "ru-r-add-d180d0bed0bcd0b0d188d0bad0b0",
+    "lemma": "ромашка",
+    "weight": 60.4
+  },
+  {
+    "id": "ru-attr-20261109-026",
+    "lemma": "толстый",
+    "weight": 60.35
+  },
+  {
+    "id": "ru-action-20261109-0069",
+    "lemma": "кидать",
+    "weight": 60.2
+  },
+  {
     "id": "ru-action-20261109-0168",
     "lemma": "работать",
     "weight": 60.2
@@ -25,8 +80,18 @@
     "weight": 60.1
   },
   {
+    "id": "ru-r-090",
+    "lemma": "труба",
+    "weight": 60
+  },
+  {
     "id": "ru-action-20261109-0251",
     "lemma": "шуметь",
+    "weight": 59.9
+  },
+  {
+    "id": "ru-new-20261102-0045",
+    "lemma": "маркер",
     "weight": 59.9
   },
   {
@@ -85,6 +150,11 @@
     "weight": 59.2
   },
   {
+    "id": "ru-new-20261102-0075",
+    "lemma": "уровень",
+    "weight": 59.19
+  },
+  {
     "id": "ru-action-20261109-0169",
     "lemma": "радоваться",
     "weight": 59.1
@@ -105,6 +175,11 @@
     "weight": 59.04
   },
   {
+    "id": "ru-new-20261102-0096",
+    "lemma": "шар",
+    "weight": 58.94
+  },
+  {
     "id": "ru-noun-import-20261115-zavod",
     "lemma": "завод",
     "weight": 58.9
@@ -123,80 +198,5 @@
     "id": "ru-r-add-d0bcd0b5d182d180d0be",
     "lemma": "метро",
     "weight": 58.4
-  },
-  {
-    "id": "ru-attr-20261109-082",
-    "lemma": "свежий",
-    "weight": 58.33
-  },
-  {
-    "id": "ru-sem-20261105-45f4b504",
-    "lemma": "чистить",
-    "weight": 58.21
-  },
-  {
-    "id": "ru-sem-20261105-8e48d4c",
-    "lemma": "резать",
-    "weight": 58.18
-  },
-  {
-    "id": "ru-attr-20261109-025",
-    "lemma": "узкий",
-    "weight": 58.16
-  },
-  {
-    "id": "ru-new-20261102-0041",
-    "lemma": "квадрат",
-    "weight": 58.1
-  },
-  {
-    "id": "useful-20261113-d0bfd183d185",
-    "lemma": "пух",
-    "weight": 57.96
-  },
-  {
-    "id": "ru-new-20261102-0068",
-    "lemma": "родина",
-    "weight": 57.81
-  },
-  {
-    "id": "ru-sem-20261105-e61e389e",
-    "lemma": "жарить",
-    "weight": 57.73
-  },
-  {
-    "id": "ru-noun-20261109-0082",
-    "lemma": "остановка",
-    "weight": 57.7
-  },
-  {
-    "id": "ru-new-20261102-0048",
-    "lemma": "конструктор",
-    "weight": 57.6
-  },
-  {
-    "id": "modular-noun-b5983479bff1dbf2d6c397fc",
-    "lemma": "вокзал",
-    "weight": 57.5
-  },
-  {
-    "id": "ru-action-20261109-0054",
-    "lemma": "засыпать",
-    "weight": 57.5
-  },
-  {
-    "id": "ru-action-20261109-0163",
-    "lemma": "прощаться",
-    "weight": 57.43
-  },
-  {
-    "id": "ru-action-20261109-0233",
-    "lemma": "умываться",
-    "weight": 57.4
-  },
-  {
-    "id": "ru-action-20261109-0111",
-    "lemma": "обнимать",
-    "weight": 57.27
   }
 ]

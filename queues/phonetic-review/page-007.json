@@ -1,65 +1,5 @@
 [
   {
-    "id": "ru-pack77-20261125-roliki",
-    "lemma": "ролики",
-    "weight": 70
-  },
-  {
-    "id": "ru-plant-20261104-d0bad0bbd191d0bd",
-    "lemma": "клён",
-    "weight": 70
-  },
-  {
-    "id": "ru-plant-20261104-d0bbd0b8d181d0b8d187d0bad0b0",
-    "lemma": "лисичка",
-    "weight": 70
-  },
-  {
-    "id": "ru-plant-20261104-d180d18fd0b1d0b8d0bdd0b03ad0b4d0b5d180d0b5d0b2d0be20d180d18fd0b1d0b8d0bdd0b0",
-    "lemma": "рябина",
-    "weight": 70
-  },
-  {
-    "id": "ru-plant-20261104-d181d0b2d191d0bad0bbd0b0",
-    "lemma": "свёкла",
-    "weight": 70
-  },
-  {
-    "id": "ru-plant-20261104-d181d0b5d0bcd0b5d187d0bad0be",
-    "lemma": "семечко",
-    "weight": 70
-  },
-  {
-    "id": "ru-r-009",
-    "lemma": "шар",
-    "weight": 70
-  },
-  {
-    "id": "ru-r-039",
-    "lemma": "кран",
-    "weight": 70
-  },
-  {
-    "id": "ru-r-062",
-    "lemma": "ракушка",
-    "weight": 70
-  },
-  {
-    "id": "ru-action-20261109-0146",
-    "lemma": "понимать",
-    "weight": 69.96
-  },
-  {
-    "id": "ru-sem-20261105-62942200",
-    "lemma": "целый",
-    "weight": 69.93
-  },
-  {
-    "id": "ru-action-20261109-0083",
-    "lemma": "летать",
-    "weight": 69.9
-  },
-  {
     "id": "ru-attr-20261109-018",
     "lemma": "огромный",
     "weight": 69.89
@@ -77,6 +17,11 @@
   {
     "id": "ru-noun-20261109-0067",
     "lemma": "автомобиль",
+    "weight": 69.8
+  },
+  {
+    "id": "ru-r-014",
+    "lemma": "горка",
     "weight": 69.8
   },
   {
@@ -140,6 +85,11 @@
     "weight": 69.44
   },
   {
+    "id": "ru-images-20261105-152_truba_vodoprovodnaya",
+    "lemma": "труба",
+    "weight": 69.44
+  },
+  {
     "id": "lex-v2-d181d0b2d0b8d0bdd18cd18f",
     "lemma": "свинья",
     "weight": 69.39
@@ -198,5 +148,55 @@
     "id": "lex-v2-d0bbd18ed0b1d0bed0b2d18c",
     "lemma": "любовь",
     "weight": 69.1
+  },
+  {
+    "id": "ru-action-20261109-0074",
+    "lemma": "кричать",
+    "weight": 69.09
+  },
+  {
+    "id": "lex-v2-d181d0bed0bbd0b4d0b0d182",
+    "lemma": "солдат",
+    "weight": 69
+  },
+  {
+    "id": "ru-new-20261108-53796f6d09",
+    "lemma": "штаны",
+    "weight": 68.9
+  },
+  {
+    "id": "modular-noun-8e2b04dc36463383c8d11c2f",
+    "lemma": "осень",
+    "weight": 68.8
+  },
+  {
+    "id": "ru-action-20261109-0030",
+    "lemma": "двигать",
+    "weight": 68.72
+  },
+  {
+    "id": "ru-action-20261109-0077",
+    "lemma": "купаться",
+    "weight": 68.7
+  },
+  {
+    "id": "ru-home-20261105-aad3efca",
+    "lemma": "одеяло",
+    "weight": 68.7
+  },
+  {
+    "id": "ru-action-20261109-0107",
+    "lemma": "носить",
+    "weight": 68.69
+  },
+  {
+    "id": "useful-20261113-d188d183d0bc",
+    "lemma": "шум",
+    "weight": 68.65
+  },
+  {
+    "id": "ru-action-20261109-0219",
+    "lemma": "терять",
+    "weight": 68.61
   }
 ]

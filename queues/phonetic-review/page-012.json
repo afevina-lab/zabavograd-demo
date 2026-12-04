@@ -1,5 +1,30 @@
 [
   {
+    "id": "modular-noun-47335d405c9ace5983323ced",
+    "lemma": "рис",
+    "weight": 64.6
+  },
+  {
+    "id": "ru-action-20261109-0100",
+    "lemma": "называть",
+    "weight": 64.6
+  },
+  {
+    "id": "ru-sem-20261105-86d3d4dc",
+    "lemma": "закрывать",
+    "weight": 64.6
+  },
+  {
+    "id": "lex-v2-d0bfd0bbd0b5d187d0be",
+    "lemma": "плечо",
+    "weight": 64.56
+  },
+  {
+    "id": "ru-r-047",
+    "lemma": "мороженое",
+    "weight": 64.55
+  },
+  {
     "id": "lex-v2-d0bfd0b8d0bbd0bed182",
     "lemma": "пилот",
     "weight": 64.5
@@ -25,8 +50,18 @@
     "weight": 64.47
   },
   {
+    "id": "lex-v2-d0b2d0bdd183d0bad0b8",
+    "lemma": "внуки",
+    "weight": 64.4
+  },
+  {
     "id": "lex-v2-d0bbd0b5d0b1d0b5d0b4d18c",
     "lemma": "лебедь",
+    "weight": 64.4
+  },
+  {
+    "id": "ru-noun-extra-20261109-009",
+    "lemma": "булочка",
     "weight": 64.4
   },
   {
@@ -100,6 +135,11 @@
     "weight": 64.1
   },
   {
+    "id": "ru-pack77-20261125-roliki",
+    "lemma": "ролики",
+    "weight": 64.1
+  },
+  {
     "id": "ru-r-add-d0bad0bed180d0b0d0b1d0bbd18c",
     "lemma": "корабль",
     "weight": 64.1
@@ -135,68 +175,28 @@
     "weight": 63.9
   },
   {
+    "id": "ru-attr-20261109-136",
+    "lemma": "вверху",
+    "weight": 63.9
+  },
+  {
+    "id": "ru-editorial-gap-20261123-435ddffa8137120a",
+    "lemma": "спинка",
+    "weight": 63.9
+  },
+  {
     "id": "ru-r-add-d180d18bd0bdd0bed0ba",
     "lemma": "рынок",
     "weight": 63.9
   },
   {
+    "id": "ru-home-20261105-524ccbc8",
+    "lemma": "чайник",
+    "weight": 63.88
+  },
+  {
     "id": "lex-v2-d0bad0b8d182",
     "lemma": "кит",
     "weight": 63.8
-  },
-  {
-    "id": "ru-action-20261109-0136",
-    "lemma": "поднимать",
-    "weight": 63.8
-  },
-  {
-    "id": "ru-new-20261102-0046",
-    "lemma": "карта",
-    "weight": 63.8
-  },
-  {
-    "id": "ru-sem-20261105-f84f7551",
-    "lemma": "острый",
-    "weight": 63.8
-  },
-  {
-    "id": "ru-action-20261109-0029",
-    "lemma": "дарить",
-    "weight": 63.74
-  },
-  {
-    "id": "ru-attr-20261109-153",
-    "lemma": "низко",
-    "weight": 63.74
-  },
-  {
-    "id": "ru-sem-20261105-b80cd8a9",
-    "lemma": "ломать",
-    "weight": 63.72
-  },
-  {
-    "id": "ru-attr-20261109-060",
-    "lemma": "закрытый",
-    "weight": 63.7
-  },
-  {
-    "id": "ru-plant-20261104-d0bad0bed0bbd0bed0bad0bed0bbd18cd187d0b8d0ba",
-    "lemma": "колокольчик",
-    "weight": 63.7
-  },
-  {
-    "id": "ru-sem-20261105-87f58e97",
-    "lemma": "действие",
-    "weight": 63.7
-  },
-  {
-    "id": "ru-home-20261105-62ced432",
-    "lemma": "ножницы",
-    "weight": 63.69
-  },
-  {
-    "id": "ru-home-20261105-bd699907",
-    "lemma": "сумка",
-    "weight": 63.6
   }
 ]
