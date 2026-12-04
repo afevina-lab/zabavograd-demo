@@ -20,6 +20,7 @@ jobs:
         run: node scripts/apply-material-profiles.cjs
       - name: Targeted tests
         run: |
+          node scripts/sync-runtime.cjs
           node --experimental-strip-types --test tests/material-difficulty-profiles.test.ts tests/pedagogical-difficulty.test.ts tests/reading.test.ts tests/sound-selection.test.ts
           node scripts/check-architecture.cjs
       - name: Check compilation
