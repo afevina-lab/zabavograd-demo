@@ -16,7 +16,7 @@ export function materialPreference(w:Word,l:Learning):number{
  const syllables=w.syllableCount??3;
  const complexity=speech?((pronunciationLevel(w,speech.sounds)??5)-1)/4:lexical?0:Math.min(1,(syllables-1)/5+Math.max(0,w.label.length-7)/30);
  const pressure=(3-level)/2;
- const agePreference=w.acquisitionAge&&lexical&&w.acquisitionAge>[3,5,7,12,Infinity][level-1]?.valueOf()?0.45:1;
+ const agePreference=w.acquisitionAge&&lexical&&w.acquisitionAge>[3,5,7,12,Infinity][level-1]?0.45:1;
  return Math.max(.15,Math.exp(pressure*(1.7*familiarity-1.2*complexity)))*agePreference;
 }
 export function recommendedSeconds(game:string,quantity:number,material:Difficulty,play:Difficulty,preview=false):number{
