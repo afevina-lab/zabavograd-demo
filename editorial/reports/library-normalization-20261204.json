@@ -1332,11 +1332,195 @@
       }
     }
   ],
-  "result_source_sha256": "6a9755bda243458b31065efad6dbd077e3059cd19d709cf2ad7cb892733a433e",
+  "result_source_sha256": "de7143fa5716924ae8d244cf71975c272b2ac9fd400691faf85e6694a1f66c02",
   "entries_before": 2127,
   "entries_after": 2115,
   "relations_before": 3194,
-  "relations_after": 3166,
+  "relations_after": 3167,
   "images_before": 607,
-  "images_after": 607
+  "images_after": 607,
+  "pending_image_contexts": [
+    {
+      "source_id": "modular-noun-60ed6213cb54e920f17aaf7b",
+      "entry_id": "ru-home-20261105-4766e3b0",
+      "label": "ручка чашки",
+      "role": "part_of",
+      "target_id": "ru-home-20261105-6f1d7df8",
+      "target_label": "чашка",
+      "category_path": "Дом и быт/Части предметов/Части посуды",
+      "status": "awaiting_image",
+      "scoped_relations": []
+    },
+    {
+      "source_id": "lex-v2-d181d0b5d0b2d0b5d180d0bdd18bd0b920d0bed0bbd0b5d0bdd18c",
+      "entry_id": "lex-v2-d0bed0bbd0b5d0bdd18c",
+      "label": "северный олень",
+      "role": "subtype",
+      "category_path": "Животный мир/Дикие животные/Севера",
+      "status": "awaiting_image",
+      "scoped_relations": [
+        {
+          "source_relation_id": "is-a:lex-v2-d181d0b5d0b2d0b5d180d0bdd18bd0b920d0bed0bbd0b5d0bdd18c:ru-gen-20261104-animal",
+          "type": "is_a",
+          "direction": "forward",
+          "target_id": "ru-gen-20261104-animal",
+          "target_label": "животное",
+          "characteristicness": "allowed"
+        },
+        {
+          "source_relation_id": "semantic-standard-09db16f3dcde4e686a5f52b7",
+          "type": "possibly_does",
+          "direction": "forward",
+          "target_id": "ru-action-20261109-0214",
+          "target_label": "стоять",
+          "characteristicness": "allowed"
+        },
+        {
+          "source_relation_id": "semantic-standard-41a3bdce199d6ca8beef8dda",
+          "type": "possibly_does",
+          "direction": "forward",
+          "target_id": "ru-action-20261109-0081",
+          "target_label": "лежать",
+          "characteristicness": "allowed"
+        },
+        {
+          "source_relation_id": "semantic-standard-b789a7cd6b6ae0fa100318a9",
+          "type": "possibly_does",
+          "direction": "forward",
+          "target_id": "ru-action-20261109-0240",
+          "target_label": "ходить",
+          "characteristicness": "allowed"
+        },
+        {
+          "source_relation_id": "semantic-standard-06704fe1b31e90f47d1d13f0",
+          "type": "possibly_does",
+          "direction": "forward",
+          "target_id": "ru-action-20261109-0208",
+          "target_label": "спать",
+          "characteristicness": "allowed"
+        },
+        {
+          "source_relation_id": "semantic-standard-99b613447b648befc7ed1833",
+          "type": "possibly_does",
+          "direction": "forward",
+          "target_id": "ru-action-20261109-0041",
+          "target_label": "есть",
+          "characteristicness": "allowed"
+        },
+        {
+          "source_relation_id": "semantic-standard-01b8fedc41f2d375e20f5136",
+          "type": "possibly_does",
+          "direction": "forward",
+          "target_id": "ru-action-20261109-0129",
+          "target_label": "пить",
+          "characteristicness": "allowed"
+        },
+        {
+          "source_relation_id": "semantic-standard-8ef4ad542f1d494a58303846",
+          "type": "typically_does",
+          "direction": "forward",
+          "target_id": "ru-action-20261109-0123",
+          "target_label": "пастись",
+          "characteristicness": "characteristic"
+        },
+        {
+          "source_relation_id": "semantic-standard-f1fef0db3537d96aa5310c69",
+          "type": "typically_does",
+          "direction": "forward",
+          "target_id": "ru-action-20261109-0045",
+          "target_label": "жевать",
+          "characteristicness": "characteristic"
+        }
+      ]
+    },
+    {
+      "source_id": "ru-home-20261105-5b28f6e6",
+      "entry_id": "ru-home-20261105-5423908",
+      "label": "чайная ложка",
+      "role": "subtype",
+      "category_path": "Дом и быт/Посуда и кухонные принадлежности/Столовые приборы",
+      "status": "awaiting_image",
+      "scoped_relations": []
+    },
+    {
+      "source_id": "ru-home-20261105-59295c6c",
+      "entry_id": "modular-noun-6466b4caa2fc7c3ded67d278",
+      "label": "кухонные весы",
+      "role": "subtype",
+      "category_path": "Дом и быт/Бытовая техника и электроника/Кухонная техника",
+      "status": "awaiting_image",
+      "scoped_relations": [
+        {
+          "source_relation_id": "semantic-editorial-ae207b9811b2c4b4329ed9",
+          "type": "used_for",
+          "direction": "forward",
+          "target_id": "ru-action-20261109-0062",
+          "target_label": "измерять",
+          "characteristicness": "characteristic"
+        }
+      ]
+    },
+    {
+      "source_id": "ru-home-20261105-5a7d5589",
+      "entry_id": "ru-home-20261105-5a7d5589",
+      "label": "гаечный ключ",
+      "role": "subtype",
+      "status": "awaiting_image",
+      "scoped_relations": []
+    },
+    {
+      "source_id": "ru-home-20261105-4766e3b0",
+      "entry_id": "ru-home-20261105-4766e3b0",
+      "label": "дверная ручка",
+      "role": "part_of",
+      "target_id": "ru-home-20261105-f31fd446",
+      "target_label": "дверь",
+      "category_path": "Дом и быт/Части предметов/Части дверей и окон",
+      "status": "awaiting_image",
+      "scoped_relations": [
+        {
+          "source_relation_id": "semantic-editorial-734394513244e33651b059",
+          "type": "part_of",
+          "direction": "forward",
+          "target_id": "ru-home-20261105-f31fd446",
+          "target_label": "дверь",
+          "characteristicness": "characteristic"
+        }
+      ]
+    },
+    {
+      "source_id": "modular-noun-821313ba6ce4f4addf4460a0",
+      "entry_id": "modular-noun-821313ba6ce4f4addf4460a0",
+      "label": "носик чайника",
+      "role": "part_of",
+      "target_id": "ru-home-20261105-444ca938",
+      "target_label": "чайник",
+      "status": "awaiting_image",
+      "scoped_relations": []
+    },
+    {
+      "source_id": "modular-noun-0933c980d18a1e578ec4cf10",
+      "entry_id": "modular-noun-0933c980d18a1e578ec4cf10",
+      "label": "воздушный шар",
+      "role": "subtype",
+      "status": "awaiting_image",
+      "scoped_relations": []
+    }
+  ],
+  "template_relation_ids": [
+    "is-a:lex-v2-d181d0b5d0b2d0b5d180d0bdd18bd0b920d0bed0bbd0b5d0bdd18c:ru-gen-20261104-animal",
+    "semantic-editorial-734394513244e33651b059",
+    "semantic-editorial-ae207b9811b2c4b4329ed9",
+    "semantic-standard-09db16f3dcde4e686a5f52b7",
+    "semantic-standard-41a3bdce199d6ca8beef8dda",
+    "semantic-standard-b789a7cd6b6ae0fa100318a9",
+    "semantic-standard-06704fe1b31e90f47d1d13f0",
+    "semantic-standard-99b613447b648befc7ed1833",
+    "semantic-standard-01b8fedc41f2d375e20f5136",
+    "semantic-standard-8ef4ad542f1d494a58303846",
+    "semantic-standard-f1fef0db3537d96aa5310c69"
+  ],
+  "self_or_removed_target_relation_ids": [
+    "semantic-standard-5d651ea29d95427c42421ffe"
+  ]
 }
