@@ -64,5 +64,6 @@
 {"id":"image-pack-20261120-7ea474a52ebe","fields":{"phonetic_tags":{"status":"automatic_candidate_needs_review","data":{"sound_tokens":["б","а","л'","и","р'","и","н","а"],"stress_syllable":3,"syllable_count":4,"stressed_vowel":"и","stressed_letter":"и","sound_count":8,"consonant_count":4,"stress_status":"automatic_g2p","automatic_proposal":{"source":"nsu-ai/russian_g2p","status":"suggested","accented":"балери+на","usable_for_automatic_target_selection":"only_letter_aligned_and_not_before_soft_consonant"}}}}},
 {"id":"modular-noun-d4231fc05e54e956ecd0b03d","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
 {"id":"modular-noun-be7bcaf5f8bac7dbde17ac38","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
-{"id":"modular-noun-dc267f15d090c85b96b7e31e","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}}
+{"id":"modular-noun-dc267f15d090c85b96b7e31e","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"image-pack-20261204-vorota-futbolnye","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}}
 ]
