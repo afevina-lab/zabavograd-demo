@@ -17,8 +17,9 @@ export function readingBand(w:Word):MaterialBand{
  const clusters=/[бвгджзйклмнпрстфхцчшщ]{2}/iu.test(w.label);
  if(n<=4&&!clusters&&facts&&!facts.vowelReduction&&!facts.consonantChange)return 1;
  if(n<=5&&!clusters&&facts&&!facts.vowelReduction&&!facts.consonantChange)return 2;
+ if(n>=7&&(n>=10||/[бвгджзйклмнпрстфхцчшщ]{3}/iu.test(w.label)||clusters&&facts?.consonantChange&&facts?.vowelReduction))return 5;
  if(n<=7)return 3;
- if(n<=9&&!/[бвгджзйклмнпрстфхцчшщ]{3}/iu.test(w.label))return 4;
+ if(n<=9)return 4;
  return 5;
 }
 function lexicalBand(w:Word,l:Learning):MaterialBand{
@@ -28,7 +29,7 @@ function lexicalBand(w:Word,l:Learning):MaterialBand{
 }
 export function attachMaterialProfile(w:Word,l:Learning):Word{
  const level=materialLevel(l);
- if(level===6||l.selectionMode==='approved')return w;
+ if(level===6||l.selectionMode==='approved'){const {selectionProfile,...plain}=w;return plain;}
  const rules=[l,...(l.additional||[]).map(r=>r.learning)];
  const speech=rules.filter(r=>r.mode==='automation'||r.mode==='differentiation');
  const lex=rules.filter(r=>r.mode==='lexical');
