@@ -135,7 +135,7 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
  return filtered;
 }
 export function availableExerciseTasks(words:Word[],game:ExerciseOptions['game']){
- return exerciseTasks.filter(t=>{if(!compatibleTask(t.id,game))return false;const rows=generateExerciseWords(words,{task:t.id,game,level:'positions',sound:t.id==='voiced-voiceless'?'б':'с',limit:7});if(game==='sorting'){const counts=new Map<string,number>();for(const w of rows)counts.set(w.exercise!.group,(counts.get(w.exercise!.group)||0)+1);return [...counts.values()].filter(n=>n>=2).length>=2;}if(game==='conveyor')return rows.some(w=>w.exercise?.expected===true)&&rows.some(w=>w.exercise?.expected===false);return rows.length>=(game==='memory'?3:game==='matching'?2:1);});
+ return exerciseTasks.filter(t=>{if(!compatibleTask(t.id,game))return false;const rows=generateExerciseWords(words,{task:t.id,game,presentation:t.presentations.length===1?t.presentations[0]:undefined,level:'positions',sound:t.id==='voiced-voiceless'?'б':'с',limit:7});if(game==='sorting'){const counts=new Map<string,number>();for(const w of rows)counts.set(w.exercise!.group,(counts.get(w.exercise!.group)||0)+1);return [...counts.values()].filter(n=>n>=2).length>=2;}if(game==='conveyor')return rows.some(w=>w.exercise?.expected===true)&&rows.some(w=>w.exercise?.expected===false);return rows.length>=(game==='memory'?3:game==='matching'?2:1);});
 }
 
 /** The catalog remains inspectable even when a task is hidden for lack of data. */
