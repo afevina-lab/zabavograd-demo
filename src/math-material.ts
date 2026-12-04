@@ -68,7 +68,7 @@ const tableBand=(a:number,b:number):MaterialBand=>a<=3||b<=3?1:[4,5,10].includes
 const compositionBand=(n:number):MaterialBand=>n<=3?1:n<=5?2:n<=7?3:n<=9?4:5;
 function arithmeticBand(a:number,b:number,answer:number,subtract=false):MaterialBand{
  const max=Math.max(a,b,answer);
- const cross=subtract?Math.floor(a/10)!==Math.floor(answer/10)&&b%10>a%10:a%10+b%10>=10;
+ const cross=max>10&&(subtract?Math.floor(a/10)!==Math.floor(answer/10)&&b%10>a%10:a%10+b%10>=10);
  return Math.max(magnitude(max),cross?3:1) as MaterialBand;
 }
 /** Explicit answer range is a hard condition. Automatic profiles are soft and
@@ -78,7 +78,7 @@ export function mathMaterial(options:Partial<MathSettings>={},level?:MaterialDif
  // Preserve direct legacy callers that explicitly ask for the historical range.
  if(level===undefined&&!(options.target&&options.target>1000))return legacyMathMaterial(options);
  const selected=level??6,o={...defaultMath,...options};
- const limit=Math.max(1,Math.min(MAX_PRODUCT,options.target??(o.kind==='composition'?10:o.multiply?MAX_PRODUCT:1000)));
+ const limit=Math.max(1,Math.min(MAX_PRODUCT,options.target??(o.answerOnly?effectiveMathSettings(options,selected).target:o.kind==='composition'?10:o.multiply?MAX_PRODUCT:1000)));
  const from=Math.max(0,Math.min(limit,options.from??(o.kind==='composition'?2:0)));
  const includeZero=o.includeZero!==false;
  const rows=new Map<string,{label:string;answer:number;band:MaterialBand}>();
@@ -107,7 +107,7 @@ export function mathMaterial(options:Partial<MathSettings>={},level?:MaterialDif
    for(let a=1;a<=10;a++)for(let b=1;b<=10;b++){
     const band=tableBand(a,b);
     if(o.multiply)add(a+' × '+b,a*b,band);
-    if(o.divide)add(a*b+' ÷ '+a,b,band);
+    if(o.divide)add(a*b+' ÷ '+a,b,a<=3?1:[4,5,10].includes(a)?2:3);
    }
    for(let a=10;a<=999;a++){
     for(let b=1;b<=9;b++){
@@ -130,7 +130,17 @@ export function mathMaterial(options:Partial<MathSettings>={},level?:MaterialDif
   const key=o.answerOnly?row.label:row.band+':'+row.answer;
   if(!groups.has(key)||row.label.length>groups.get(key)!.label.length)groups.set(key,row);
  }
- return [...groups.values()].map(({label,answer,band})=>({id:'math:'+label,label,answer:String(answer),topic:null,subcategory:null,position:'',type:null,opposition:[],weight:50,images:0,mathBand:band}));
+ const uniqueAnswers=new Map<number,Array<{label:string;answer:number;band:MaterialBand}>>();
+ for(const row of groups.values()){const a=uniqueAnswers.get(row.answer)||[];a.push(row);uniqueAnswers.set(row.answer,a);}
+ const profiles=[[100,0,0,0,0],[25,75,0,0,0],[10,25,65,0,0],[0,10,30,60,0],[0,0,10,35,55]];
+ const distinct=o.answerOnly?[...groups.values()]:[...uniqueAnswers.entries()].map(([answer,values])=>{
+  if(selected===6)return values[answer%values.length];
+  const shares=profiles[selected-1],preferred=values.filter(v=>shares[v.band-1]>0);
+  if(!preferred.length){const lower=values.filter(v=>v.band<=selected);return (lower.length?lower.sort((a,b)=>b.band-a.band):values.sort((a,b)=>a.band-b.band))[0];}
+  let draw=((answer*37+17)%100)/100*preferred.reduce((n,v)=>n+shares[v.band-1],0);
+  for(const v of preferred){draw-=shares[v.band-1];if(draw<0)return v;}return preferred.at(-1)!;
+ });
+ return distinct.map(({label,answer,band})=>({id:'math:'+label,label,answer:String(answer),topic:null,subcategory:null,position:'',type:null,opposition:[],weight:50,images:0,mathBand:band}));
 }
 
 export function effectiveExerciseLimit(o:{task:string;limit?:number;limitManual?:boolean;quantityPictures?:boolean},level:MaterialDifficulty=6):number|undefined{
