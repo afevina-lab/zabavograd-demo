@@ -1,0 +1,36 @@
+name: Apply and verify material difficulty profiles
+on:
+  push:
+    branches:
+      - feat/material-difficulty-profiles
+    paths:
+      - scripts/apply-material-profiles.cjs
+      - .github/workflows/material-difficulty-profiles.yml
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Apply integration
+        run: node scripts/apply-material-profiles.cjs
+      - name: Targeted tests
+        run: |
+          node --experimental-strip-types --test tests/material-difficulty-profiles.test.ts tests/pedagogical-difficulty.test.ts tests/reading.test.ts tests/sound-selection.test.ts
+          node scripts/check-architecture.cjs
+      - name: Check compilation
+        run: |
+          npm install --no-audit --no-fund --package-lock=false
+          npx tsc --noEmit
+      - name: Commit checked changes on working branch
+        run: |
+          git add src tests
+          git diff --cached --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Connect six-level difficulty profiles to shared selection and settings"
+          git push origin "HEAD:$GITHUB_REF_NAME"
