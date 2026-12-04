@@ -1,0 +1,32 @@
+name: Preserve normalized image contexts
+on:
+  push:
+    branches:
+      - feat/library-pedagogical-revision-20261204
+    paths:
+      - .github/workflows/library-contexts-20261204.yml
+      - scripts/preserve-normalized-contexts.cjs
+permissions:
+  contents: write
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          node scripts/preserve-normalized-contexts.cjs "$RUNNER_TEMP/contexts"
+          rm -rf outputs/library-modules
+          cp -a "$RUNNER_TEMP/contexts/candidate-source" outputs/library-modules
+          cp "$RUNNER_TEMP/contexts/report.json" editorial/reports/library-normalization-20261204.json
+          node scripts/sync-runtime.cjs
+          node --experimental-strip-types --test tests/pedagogical-difficulty.test.ts tests/sound-selection.test.ts tests/library-data-publish.test.ts
+          node scripts/check-architecture.cjs
+          git add outputs/library-modules editorial/reports/library-normalization-20261204.json
+          git diff --cached --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Preserve normalized contexts awaiting illustrations"
+          git push origin "HEAD:$GITHUB_REF_NAME"
