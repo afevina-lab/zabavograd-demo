@@ -2,15 +2,16 @@ import {createContext,useContext,useEffect,useRef,useState,type ReactNode} from 
 import type {Filters,Word} from '../material-types.ts';
 import type {Learning} from '../learning.ts';
 import type {Mechanic} from '../exercise-types.ts';
+import type {MaterialDifficulty} from '../material-difficulty-profile.ts';
 import {gameRecommendations,recommendedSeconds,type Difficulty} from './difficulty.ts';
-export type AlbumPort={game:Mechanic;words:Word[];learning:Learning;filters:Filters;quantity:number;preview?:boolean;seconds:number;timed:boolean;lives:boolean;lifeCount:number;setSeconds:(n:number)=>void;setMaterialLevel:(n:Difficulty)=>void;setGameProfile:(p:ReturnType<typeof gameRecommendations>,manual?:{quantity:boolean;speed:boolean})=>void};
-const initial=()=>({material:null as Difficulty|null,play:null as Difficulty|null});
+export type AlbumPort={game:Mechanic;words:Word[];learning:Learning;filters:Filters;quantity:number;preview?:boolean;seconds:number;timed:boolean;lives:boolean;lifeCount:number;setSeconds:(n:number)=>void;setMaterialLevel:(n:MaterialDifficulty)=>void;setGameProfile:(p:ReturnType<typeof gameRecommendations>,manual?:{quantity:boolean;speed:boolean})=>void};
+const initial=()=>({material:6 as MaterialDifficulty,play:null as Difficulty|null});
 const selected=new Map<string,ReturnType<typeof initial>>();
 export const MaterialEditorContext=createContext<'main'|'additional'|'exclusions'>('main');
-const Context=createContext<(AlbumPort&{material:Difficulty|null;play:Difficulty|null;chooseMaterial:(n:Difficulty)=>void;choosePlay:(n:Difficulty)=>void;taskSelected:()=>void;markManualGame:(field:'quantity'|'speed')=>void})|null>(null);
+const Context=createContext<(AlbumPort&{material:MaterialDifficulty;play:Difficulty|null;chooseMaterial:(n:MaterialDifficulty)=>void;choosePlay:(n:Difficulty)=>void;taskSelected:()=>void;markManualGame:(field:'quantity'|'speed')=>void})|null>(null);
 export const useSettingsAlbum=()=>useContext(Context);
 export function SettingsAlbumProvider({port,children}:{port:AlbumPort;children:ReactNode}){
- const [levels,setLevels]=useState(()=>({material:port.learning.materialDifficulty??selected.get(port.game)?.material??null,play:port.learning.gameDifficulty??selected.get(port.game)?.play??null}));
+ const [levels,setLevels]=useState(()=>({material:port.learning.materialDifficulty??selected.get(port.game)?.material??6,play:port.learning.gameDifficulty??selected.get(port.game)?.play??null}));
  const manualGame=useRef({quantity:false,speed:false});
  const timer=useRef<{last:number|null;manual:boolean}>({last:null,manual:false});
  const [taskRevision,setTaskRevision]=useState(0),previousTask=useRef(0);
