@@ -111,8 +111,8 @@ export function mathMaterial(options:Partial<MathSettings>={},level?:MaterialDif
    }
    for(let a=10;a<=999;a++){
     for(let b=1;b<=9;b++){
-     if(o.multiply)add(a+' × '+b,a*b,4);
-     if(o.divide&&a%b===0)add(a+' ÷ '+b,a/b,4);
+     if(o.multiply&&a>10)add(a+' × '+b,a*b,4);
+     if(o.divide&&a%b===0&&(a/b>10||a>100))add(a+' ÷ '+b,a/b,4);
     }
     const factors=[10,11,12,25,50,100,125,250,500,999,10+(a*37)%990,10+(a*73)%990,10+(a*113)%990];
     if(o.multiply)for(const b of new Set(factors))add(a+' × '+b,a*b,5);
@@ -131,4 +131,17 @@ export function mathMaterial(options:Partial<MathSettings>={},level?:MaterialDif
   if(!groups.has(key)||row.label.length>groups.get(key)!.label.length)groups.set(key,row);
  }
  return [...groups.values()].map(({label,answer,band})=>({id:'math:'+label,label,answer:String(answer),topic:null,subcategory:null,position:'',type:null,opposition:[],weight:50,images:0,mathBand:band}));
+}
+
+export function effectiveExerciseLimit(o:{task:string;limit?:number;limitManual?:boolean;quantityPictures?:boolean},level:MaterialDifficulty=6):number|undefined{
+ if(o.limit!==undefined&&o.limitManual!==false)return o.limit;
+ const i=Math.min(5,level)-1;
+ if(o.task==='composition')return compCaps[i];
+ if(o.task==='number-quantity'||o.task==='comparison'&&o.quantityPictures)return [3,5,7,10,20][i];
+ if(['neighbors','comparison','parity'].includes(o.task))return caps[i];
+ return o.limit;
+}
+export function exerciseGenerationLimit(o:{task:string;limit?:number;limitManual?:boolean;quantityPictures?:boolean},level:MaterialDifficulty=6):number|undefined{
+ if(o.limit!==undefined&&o.limitManual!==false||o.task==='composition')return effectiveExerciseLimit(o,level);
+ return effectiveExerciseLimit(o,6);
 }
