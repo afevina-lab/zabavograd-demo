@@ -67,7 +67,7 @@ MID_IMAGE=split("лоб|карман|запястье|горлышко|спин�
 LOW_CONTEXT=split("тяжёлый|далеко|помогать|ждать|обижаться|приглашать|вверху|внутри")
 # Actual images are not evaluated by this offline job. Store a clearly preliminary concept estimate only.
 def imageability(e):
-    w=norm(e["lemma"]); p=paths(e); pos=e.get("part_of_speech") or e.get("legacy_source",{}).get("raw",{}).get("part_of_speech")
+    w=norm(e["lemma"]); p=paths(e); pos=e.get("part_of_speech") or ((e.get("legacy_source") or {}).get("raw") or {}).get("part_of_speech")
     if w in LOW_IMAGE:return "very_low"
     if w in LOW_CONTEXT:return "low"
     if w in MID_IMAGE or any("Части " in x for x in p):return "medium"
