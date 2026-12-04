@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useLibrary } from "../useLibrary.ts";
 import { useTheme } from "../design-system/useTheme.ts";
 import { defaultFilters } from "../model.ts";
+import {effectiveMathSettings} from '../math-material.ts';
 import { groups, initialLearning, learningPool, balancedPick } from "../learning.ts";
 import { arithmeticDeck, compositionDeck, corruptWord, conveyorConditions, materialConveyorDeck, conveyorErrorCount, validConveyorNegative, startConveyor, stepConveyor, answerConveyor, conveyorTarget, type ConveyorCard, type ConveyorState, type ConveyorLevel } from "../conveyor.ts";
 
@@ -40,7 +41,7 @@ const legal=learning.mode==='structure'&&condition==='material'?false:learning.m
 const preparation=useMemo(()=>{try{if(!legal)throw Error('Выберите совместимое задание.');const selectedPositive=manualIds?positives.filter(w=>manualIds.includes(w.id)):positives;const selectedNegative=manualIds?negatives.filter(w=>manualIds.includes(w.id)):negatives;
    let next:ConveyorCard[]=[];
    if(learning.mode==='exercise'){if(selectedPositive.length<count)throw Error('Недостаточно заданий: уменьшите количество.');next=balancedPick(selectedPositive,count,learning).map(w=>({id:w.id,text:w.label,word:w,expected:w.exercise?.expected===true}));}
-   else if(material==='math'){if(mathKind==='examples'&&!add&&!subtract&&!multiply&&!divide)throw Error('Выберите хотя бы одно арифметическое действие.');next=mathKind==='composition'?compositionDeck(count,max,includeZero):arithmeticDeck(count,max,condition==='math',Math.random,{add,subtract,multiply,divide,includeZero});}
+   else if(material==='math'){const m=effectiveMathSettings(learning.math,learning.materialDifficulty??6);if(m.kind==='examples'&&!m.add&&!m.subtract&&!m.multiply&&!m.divide)throw Error('Выберите хотя бы одно арифметическое действие.');next=m.kind==='composition'?compositionDeck(count,m.target,m.includeZero):arithmeticDeck(count,m.target,condition==='math',Math.random,m,learning);}
    else if(condition==='material'){
     next=materialConveyorDeck(selectedPositive,selectedNegative,count,learning);
    }else{
