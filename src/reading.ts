@@ -1,4 +1,4 @@
-import {materialLevel,readingLengths} from './material-difficulty-profile.ts';
+import {materialLevel,readingLengths,readingPatternBands,difficultyShares} from './material-difficulty-profile.ts';
 import {readingPhenomena} from './reading-phenomena.ts';
 import type {Word,MemoryMode} from './material-types.ts';
 import type {Learning} from './learning.ts';
@@ -22,12 +22,13 @@ export type ReadingOptions={splitSyllables?:boolean;available:string[];required:
 export const textOf=(s:string)=>s.normalize('NFC').toLocaleLowerCase('ru').replace(/\u0301/g,'');
 export const wordLength=(s:string)=>[...textOf(s)].length;
 export const maxWordLength=(words:Word[])=>Math.max(3,...words.filter(w=>/^[а-яё]+$/i.test(textOf(w.label))).map(w=>wordLength(w.label)));
-export const readingOptions=(l:Learning):ReadingOptions=>{const level=materialLevel(l),profile=l.mode==='reading'&&level<6?readingLengths[Math.min(4,level-1)]:[2,Infinity];const simple=l.mode==='reading'&&level<=2;return {available:alphabet,required:[],min:profile[0],max:profile[1],excludeClusters:simple,withoutVowelReduction:simple,withoutConsonantChanges:simple,splitSyllables:l.mode==='reading'&&level<=3,...l.reading};};
+export const readingOptions=(l:Learning):ReadingOptions=>{const level=materialLevel(l),profile=l.mode==='reading'&&level<6?readingLengths[Math.min(4,level-1)]:[1,Infinity];const simple=l.mode==='reading'&&level<=2;return {available:alphabet,required:[],min:profile[0],max:profile[1],excludeClusters:simple,withoutVowelReduction:simple,withoutConsonantChanges:simple,splitSyllables:l.mode==='reading'&&level<=3,...l.reading};};
 export const contentKinds=(l:Learning):ContentKind[]=>l.contentKinds??['words'];
 export const effectivePatterns=(l:Learning):Pattern[]=>(l.syllablePatterns??(l.mode==='reading'?(Object.keys(syllablePatterns) as Pattern[]):['CV','VC'])).filter(p=>!(l.reading?.excludeClusters&&p.includes('CC')));
+export const preferredPatterns=(l:Learning):Pattern[]=>{const all=effectivePatterns(l),level=materialLevel(l);return l.mode==='reading'&&!l.syllablePatterns&&level<6?all.filter(p=>difficultyShares[level-1][(readingPatternBands[p]??5)-1]>0):all;};
 export const hasClusters=(s:string)=>new RegExp('['+consonants.join('')+']{2}').test(textOf(s));
 export function matchesReading(w:Word,l:Learning){
- const r={...readingOptions(l),min:l.reading?.min??2,max:l.reading?.max??Infinity,excludeClusters:l.reading?.excludeClusters??false,withoutVowelReduction:l.reading?.withoutVowelReduction??false,withoutConsonantChanges:l.reading?.withoutConsonantChanges??false},text=textOf(w.label),letters=[...text];
+ const r={...readingOptions(l),min:l.reading?.min??1,max:l.reading?.max??Infinity,excludeClusters:l.reading?.excludeClusters??false,withoutVowelReduction:l.reading?.withoutVowelReduction??false,withoutConsonantChanges:l.reading?.withoutConsonantChanges??false},text=textOf(w.label),letters=[...text];
  const phenomena=w.readingPhenomena??readingPhenomena(w.label,w.phonemes);
  if(!w.materialKind&&((r.withoutVowelReduction&&(!phenomena||phenomena.vowelReduction))||(r.withoutConsonantChanges&&(!phenomena||phenomena.consonantChange))))return false;
  return /^[а-яё]+$/.test(text)&&letters.every(c=>r.available.includes(c))&&
@@ -72,6 +73,7 @@ export function generateCombinations(l:Learning):Word[]{
  for(const pattern of effectivePatterns(l)){
   let texts=[''];
   for(const slot of pattern as Iterable<'C'|'V'>)texts=texts.flatMap(prefix=>pools[slot].map(c=>prefix+c));
+  if(l.mode==='reading')texts=texts.filter(t=>(l.reading?.required||[]).every(c=>t.includes(c)));
   if(texts.length>2400){const step=Math.ceil(texts.length/2400);texts=texts.filter((_,i)=>i%step===0);}
   for(const label of texts){
    const phonetics=l.mode==='reading'?{}:combinationSounds(label);
