@@ -83,8 +83,8 @@ function validateExport(db){
    if(!editorial&&!clearedExternal)throw Error('Non-cleared external relation');
    relations.push({id:r.id,type:r.type,subject_id:r.subject.id,object_id:r.object.id,inverse_type:inverse[r.type],provenance:r.provenance});
   }else{
-   for(const field of ['male','female','offspring'])if(r[field]?.id&&!entries.has(r[field].id))throw Error('Broken family reference');
-   families.push({id:r.id,type:r.type,male_id:r.male?.id||null,female_id:r.female?.id||null,offspring_id:r.offspring?.id||null,provenance:{source:'zabavograd_editorial'}});
+   for(const field of ['male','female','adult','offspring'])if(r[field]?.id&&!entries.has(r[field].id))throw Error('Broken family reference');
+   families.push({id:r.id,type:r.type,male_id:r.male?.id||null,female_id:r.female?.id||null,adult_id:r.adult?.id||null,offspring_id:r.offspring?.id||null,provenance:{source:'zabavograd_editorial'}});
   }
  }
  const pairs=new Set();
@@ -119,7 +119,7 @@ function validateExport(db){
   add(r.object_id,r.subject_id,r.id,r.inverse_type,'inverse',{inverse_type:r.type});
  }
  for(const r of families){
-  for(const [adult,role] of [[r.male_id,'male'],[r.female_id,'female']]){
+  for(const [adult,role] of [[r.male_id,'male'],[r.female_id,'female'],[r.adult_id,'adult']]){
    if(!adult)continue;
    const other=role==='male'?r.female_id:r.male_id;
    if(other)add(adult,other,r.id,'family_partner','family',{family_role:role});
