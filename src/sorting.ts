@@ -1,3 +1,4 @@
+import {pickWords} from './material-selection.ts';
 import type {Word,Filters} from './material-types.ts';
 import {defaultFilters} from './model.ts';
 import {initialLearning,learningPool,type Learning} from './learning.ts';
@@ -26,7 +27,7 @@ export function sortingPools(words:Word[],groups:SortGroup[],exclusions:{learnin
 export function makeSorting(pools:Word[][],counts:number[],rng=Math.random):SortItem[]{
  if(pools.some((p,i)=>p.length<counts[i]))throw Error('Недостаточно материала в одной из групп. Измените правила или количество элементов.');
  for(let i=0;i<pools.length;i++)for(let j=0;j<i;j++)if(pools[i].length===pools[j].length&&pools[i].every(w=>pools[j].some(v=>v.id===w.id)))throw Error('Группы '+(j+1)+' и '+(i+1)+' имеют одинаковый состав. Уточните их характеристики.');
- const shuffled=pools.map(p=>p.map(w=>({w,key:rng()})).sort((a,b)=>a.key-b.key).map(x=>x.w));
+ const shuffled=pools.map((p,i)=>{const randomized=p.map(w=>({w,key:rng()})).sort((a,b)=>a.key-b.key).map(x=>x.w);if(!p.some(w=>w.selectionProfile))return randomized;const preferred=pickWords(p,Math.min(p.length,Math.max(1,counts[i])),rng),used=new Set(preferred.map(w=>w.id));const level=p.find(w=>w.selectionProfile)?.selectionProfile?.level??5;const rank=(w:Word)=>{const b=w.selectionProfile?.band??5;return b<=level?level-b:5+b-level;};return [...preferred,...randomized.filter(w=>!used.has(w.id)).sort((a,b)=>rank(a)-rank(b))];});
  // Each group gets approximately half words and half syllables when both
  // are enabled and available. Strict matching keeps all meaning IDs unique.
  const slots=counts.flatMap((n,g)=>{

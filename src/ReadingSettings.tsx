@@ -2,13 +2,13 @@ import {SoundPicker} from './SoundPicker.tsx';
 import {Choice} from './visual/primitives/Choice.tsx';
 import {ControlWell} from './design-system/ControlWell.tsx';
 import {RangeSlider} from './design-system/RangeSlider.tsx';
-import {alphabet,vowels,consonants,readingOptions,contentKinds,effectivePatterns,syllablePatterns,maxWordLength,type ContentKind,type Pattern} from './reading.ts';
+import {alphabet,vowels,consonants,readingOptions,contentKinds,preferredPatterns,syllablePatterns,maxWordLength,type ContentKind,type Pattern} from './reading.ts';
 import type {Learning} from './learning.ts';
 import type {Word} from './model.ts';
 
 export function ReadingSettings({l,setL,words,textDisplayProvided=false}:{l:Learning;setL:(l:Learning)=>void;words:Word[];textDisplayProvided?:boolean}){
- const r=readingOptions(l),kinds=contentKinds(l),patterns=effectivePatterns(l),maximum=maxWordLength(words);
- const update=(part:Partial<typeof r>)=>setL({...l,reading:{...r,...part}});
+ const r=readingOptions(l),kinds=contentKinds(l),patterns=preferredPatterns(l),maximum=maxWordLength(words);
+ const update=(part:Partial<typeof r>)=>setL({...l,reading:{...l.reading,...part}});
  const toggle=(values:string[],v:string,on:boolean)=>on?[...new Set([...values,v])]:values.filter(x=>x!==v);
  return <div className="v-reading-settings reading-settings">
 
@@ -28,11 +28,12 @@ export function ReadingSettings({l,setL,words,textDisplayProvided=false}:{l:Lear
    </div></details>}
  </section>
  {kinds.includes('words')&&l.mode==='reading'&&<details className="v-filter-details"><summary>Звуки в читаемых словах{l.sounds.length?' · '+l.sounds.map(s=>s.toUpperCase()).join(', '):' · любые'}</summary><SoundPicker optional words={words} l={l} setL={setL}/></details>}
- {kinds.includes('words')&&<RangeSlider label="Длина слова, букв" min={3} max={Math.max(3,maximum)} from={Math.max(3,Math.min(r.min,maximum))} to={Math.max(3,Math.min(r.max,maximum))} onChange={(min,max)=>update({min,max})}/>}
- <label className="v-choice check"><input type="checkbox" role="switch" checked={r.excludeClusters} onChange={e=>setL({...l,reading:{...r,excludeClusters:e.target.checked},syllablePatterns:e.target.checked?patterns.filter(p=>p!=='CCV'&&p!=='VCC'):patterns})}/>Исключить стечения согласных</label>
+ {kinds.includes('words')&&<RangeSlider label="Длина слова, букв" min={1} max={Math.max(2,maximum)} from={Math.max(1,Math.min(r.min,maximum))} to={Math.max(1,Math.min(r.max,maximum))} onChange={(min,max)=>update({min,max})}/>}
+ <label className="v-choice check"><input type="checkbox" role="switch" checked={r.excludeClusters} onChange={e=>update({excludeClusters:e.target.checked})}/>Исключить стечения согласных</label>
  </>}
  {l.mode==='reading'&&kinds.includes('words')&&<><Choice label="Без редукции гласных" checked={!!r.withoutVowelReduction} onChange={withoutVowelReduction=>update({withoutVowelReduction})}/><Choice label="Без оглушения, озвончения, непроизносимых согласных" checked={!!r.withoutConsonantChanges} onChange={withoutConsonantChanges=>update({withoutConsonantChanges})}/></>}
- {kinds.includes('syllables')&&<details className="v-filter-details filter-details" open><summary>Виды слогов и сочетаний</summary>{Object.entries(syllablePatterns).map(([p,label])=><div key={p}><label className="v-choice check" key={p}><input type="checkbox" checked={patterns.includes(p as Pattern)} disabled={r.excludeClusters&&['CCV','VCC'].includes(p)} onChange={e=>setL({...l,syllablePatterns:toggle(patterns,p,e.target.checked) as Pattern[]})}/>{label}</label>{l.mode!=='reading'&&patterns.includes(p as Pattern)&&<div className="v-target-slots target-slots">{[...p].map((slot,i)=>{const applicable=l.sounds.some(s=>slot===(vowels.includes(s)?'V':'C'));return applicable&&<label className="v-choice check" key={i}><input type="checkbox" checked={(l.targetSlots?.[p as Pattern]??[...p].flatMap((c,j)=>l.sounds.some(s=>c===(vowels.includes(s)?'V':'C'))?[j]:[])).includes(i)} onChange={e=>{const current=l.targetSlots?.[p as Pattern]??[...p].flatMap((c,j)=>l.sounds.some(s=>c===(vowels.includes(s)?'V':'C'))?[j]:[]);setL({...l,targetSlots:{...l.targetSlots,[p]:e.target.checked?[...current,i]:current.filter(j=>j!==i)}})}}/>{[...p].map((c,j)=>(c==='C'?'согласный':'гласный')+(j===i?' (целевой)':' (любой)')).join(' + ')}</label>})}</div>}</div>)}<p className="v-help-copy hint">Слоги и сочетания используются в режиме «Слово — слово».</p></details>}
+ {l.mode==='reading'&&(l.reading?.min!==undefined||l.reading?.max!==undefined||l.reading?.excludeClusters!==undefined||l.reading?.withoutVowelReduction!==undefined||l.reading?.withoutConsonantChanges!==undefined||l.reading?.splitSyllables!==undefined||l.syllablePatterns!==undefined)&&<button type="button" className="v-control-button v-button v-button--secondary" onClick={()=>setL({...l,reading:{...(l.reading?.available!==undefined?{available:l.reading.available}:{}),...(l.reading?.required!==undefined?{required:l.reading.required}:{})},syllablePatterns:undefined})}>Автоматические настройки сложности</button>}
+ {kinds.includes('syllables')&&<details className="v-filter-details filter-details" open><summary>Виды слогов и сочетаний</summary>{Object.entries(syllablePatterns).map(([p,label])=><div key={p}><label className="v-choice check" key={p}><input type="checkbox" checked={patterns.includes(p as Pattern)} disabled={l.reading?.excludeClusters&&p.includes('CC')} onChange={e=>setL({...l,syllablePatterns:toggle(patterns,p,e.target.checked) as Pattern[]})}/>{label}</label>{l.mode!=='reading'&&patterns.includes(p as Pattern)&&<div className="v-target-slots target-slots">{[...p].map((slot,i)=>{const applicable=l.sounds.some(s=>slot===(vowels.includes(s)?'V':'C'));return applicable&&<label className="v-choice check" key={i}><input type="checkbox" checked={(l.targetSlots?.[p as Pattern]??[...p].flatMap((c,j)=>l.sounds.some(s=>c===(vowels.includes(s)?'V':'C'))?[j]:[])).includes(i)} onChange={e=>{const current=l.targetSlots?.[p as Pattern]??[...p].flatMap((c,j)=>l.sounds.some(s=>c===(vowels.includes(s)?'V':'C'))?[j]:[]);setL({...l,targetSlots:{...l.targetSlots,[p]:e.target.checked?[...current,i]:current.filter(j=>j!==i)}})}}/>{[...p].map((c,j)=>(c==='C'?'согласный':'гласный')+(j===i?' (целевой)':' (любой)')).join(' + ')}</label>})}</div>}</div>)}<p className="v-help-copy hint">Слоги и сочетания используются в режиме «Слово — слово».</p></details>}
  </div>;
 }
 

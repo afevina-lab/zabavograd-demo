@@ -1,3 +1,4 @@
+import {pickWords} from './material-selection.ts';
 import type {Word} from './material-types.ts';
 import {groups,containsExcludedSound,matchesSound,typicalConfusions,type Learning} from './learning.ts';
 import {distinctCaptions} from './material-policy.ts';
@@ -45,9 +46,10 @@ export function partitionDifferentiation(words:Word[],l:Learning,target:string){
  return {yes:words.filter(w=>matchesSound(w,target,l)&&!rest.some(s=>contains(w,s))),no:words.filter(w=>!contains(w,target)&&rest.some(s=>matchesSound(w,s,l)))};
 }
 /** Exact request: exhaust distinct elements before repeating, even with uneven weights. */
-export function pickUniqueMaterial<T>(items:T[],count:number,key:(v:T)=>string,rng=Math.random,weight:(v:T)=>number=()=>1):T[]{
+export function pickUniqueMaterial<T>(items:T[],count:number,key:(v:T)=>string,rng=Math.random,weight:(v:T)=>number=()=>1,profile?:(v:T)=>Word|undefined):T[]{
  const unique=[...new Map(items.map(v=>[key(v),v])).values()],out:T[]=[];
  if(count>0&&!unique.length)throw Error('Недостаточно подходящих карточек.');
+ if(profile&&unique.some(v=>profile(v)?.selectionProfile)){while(out.length<count){const source=unique.map((v,i)=>{const w=profile(v);return {...w,id:String(i),label:key(v),weight:Math.max(.001,weight(v)),topic:null,subcategory:null,position:'',type:null,opposition:[],images:0} as Word;});const chosen=pickWords(source,Math.min(source.length,count-out.length),rng);out.push(...chosen.map(w=>unique[Number(w.id)]));}return out;}
  while(out.length<count){const remaining=[...unique];while(remaining.length&&out.length<count){const adjusted=(v:T)=>Math.max(.001,weight(v))**2;let r=rng()*remaining.reduce((s,v)=>s+adjusted(v),0),i=0;while(i<remaining.length-1&&r>=adjusted(remaining[i]))r-=adjusted(remaining[i++]);out.push(remaining.splice(i,1)[0])}}
  return out;
 }

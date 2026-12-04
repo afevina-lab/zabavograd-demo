@@ -63,7 +63,7 @@ export function relevantCategoryTypicality(w:Word,l:Learning):SpeechLevel|null{
 }
 export function meetsDifficulty(w:Word,l:Learning):boolean{
  const level=l.materialDifficulty;
- if(!level||l.selectionMode==='approved'||level===5)return true;
+ if(!level||l.selectionMode==='approved'||level>=5)return true;
  if(l.mode==='automation'||l.mode==='differentiation'){
   const p=pronunciationLevel(w,l.sounds);
   return p!==null&&p<=level;

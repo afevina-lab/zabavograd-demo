@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {pronunciationLevel,syllableDifficulty} from '../src/speech-difficulty.ts';
-import {initialLearning,learningPool,type Learning} from '../src/learning.ts';
+import {initialLearning,learningPool,balancedPick,type Learning} from '../src/learning.ts';
 import {defaultFilters,type Word} from '../src/model.ts';
 import {generateExerciseWords} from '../src/exercise-generator.ts';
 import {createRequire} from 'node:module';
@@ -23,15 +23,15 @@ test('lexical and automation tasks intersect, manual selection bypasses level no
  const speech:Learning={...initialLearning,mode:'automation',sounds:['р'],materialDifficulty:1};
  const lexical:Learning={...initialLearning,mode:'lexical',categoryPaths:[category]};
  const both:Learning={...speech,additional:[{learning:lexical,filters:defaultFilters}]};
- assert.deepEqual(learningPool([frame,rupor,table,outside],defaultFilters,both).map(w=>w.id),['рама']);
+ assert.deepEqual(balancedPick(learningPool([frame,rupor,table,outside],defaultFilters,both),1,both).map(w=>w.id),['рама']);
  const approved:Learning={...both,selectionMode:'approved',approvedWordIds:['рупор']};
  assert.deepEqual(learningPool([frame,rupor,table,outside],defaultFilters,approved).map(w=>w.id),['рупор']);
 });
 test('middle lexical level excludes atypical and conditional; level five admits contextual',()=>{
  const values=[word('рама',['р','а','м','а'],'prototype'),word('стол',['с','т','о','л'],'typical'),word('пуф',['п','у','ф'],'atypical'),word('трон',['т','р','о','н'],'conditional')];
  const lex:Learning={...initialLearning,mode:'lexical',categoryPaths:[category],materialDifficulty:3};
- assert.equal(learningPool(values,defaultFilters,lex).length,2);
- assert.equal(learningPool(values,defaultFilters,{...lex,materialDifficulty:4}).length,3);
+ assert.equal(balancedPick(learningPool(values,defaultFilters,lex),2,lex).every(w=>!['пуф','трон'].includes(w.label)),true);
+ assert.equal(balancedPick(learningPool(values,defaultFilters,{...lex,materialDifficulty:4}),3,{...lex,materialDifficulty:4}).every(w=>w.label!=='трон'),true);
  assert.equal(learningPool(values,defaultFilters,{...lex,materialDifficulty:5}).length,4);
 });
 test('track relationships belong to selected image, not all variants of the lemma',()=>{

@@ -24,13 +24,13 @@ const figures:Record<string,string>={'круг':'circle','квадрат':'squar
 export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDifficulty?:1|2|3|4|5):Word[]{
  if(!compatibleTask(o.task,o.game))return [];
  const source=words.filter(w=>!w.aliasOf&&!w.dataDisputed&&!w.exercise&&(o.presentation!=='image'||!!w.variants?.length));
- const result:Word[]=[],limit=Math.max(2,Math.min(20,o.limit??(o.task==='composition'?7:10))),seed=o.seed??0;
+ const result:Word[]=[],limit=Math.max(2,Math.min(['composition','number-quantity'].includes(o.task)?20:1000,o.limit??(o.task==='composition'?7:10))),seed=o.seed??0;
  const add=(w:Word,p:Display,r:Display,suffix='',expected?:boolean)=>result.push(entry(o.task,w.id+suffix,p,r,w,expected));
  if(['composition','neighbors','comparison','parity','number-quantity'].includes(o.task)){
   const pictures=source.filter(w=>countingImage(w)).map(w=>({...w,variants:[countingImage(w)!]}));
   const quantity=(n:number):Display=>({kind:'quantity',count:n,srcs:Array.from({length:Math.max(1,n)},(_,i)=>pictures[o.heterogeneous?(i+seed)%pictures.length:seed%pictures.length]?.variants?.[0].src).filter((src):src is string=>Boolean(src)),seed});
   for(let n=o.task==='composition'?limit:1;n<=limit;n++){
-   const w=base(String(n));
+   const w={...base(String(n)),mathBand:(o.task==='composition'?(n<=3?1:n<=5?2:n<=7?3:n<=9?4:5):o.task==='number-quantity'?(n<=3?1:n<=5?2:n<=7?3:n<=10?4:5):n<=5?1:n<=10?2:n<=20?3:n<=100?4:5) as 1|2|3|4|5};
    if(o.task==='composition'){
     for(let a=1;a<n;a++){
      if(o.game==='conveyor'){
@@ -40,7 +40,7 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
    }
    if(o.task==='neighbors'&&n<limit)add(w,text((n-1)+'  ?  '+(n+1)),text(String(n)));
    if(o.task==='parity')add(w,text(String(n)),text(n%2?'Нечётные':'Чётные'));
-   if(o.task==='number-quantity'&&pictures.length&&n<=10){const q=quantity(n);add(w,o.reverse?text(String(n)):q,o.reverse?q:text(String(n)));}
+   if(o.task==='number-quantity'&&pictures.length&&n<=20){const q=quantity(n);add(w,o.reverse?text(String(n)):q,o.reverse?q:text(String(n)));}
    if(o.task==='comparison')for(const other of [Math.max(0,n-1),n,n+1].filter(value=>value<=limit)){
     if(o.quantityPictures&&!pictures.length)continue;
     const sign=n<other?'<':n>other?'>':'=';

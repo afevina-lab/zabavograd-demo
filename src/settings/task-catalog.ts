@@ -80,7 +80,7 @@ export function buildTaskCatalog(presets:TaskPreset[],words:Word[]):CatalogNode{
    // gateway in a game whose existing mechanic actually pairs items.
    if(alias[0]==='Познавательное развитие'&&p.id==='setup:lexical'&&p.game!=='memory')continue;
    const early=alias[0]==='Раннее развитие';
-   let contextual=early?{...p,learning:{...p.learning,materialDifficulty:1 as const,gameDifficulty:1 as const},count:Math.min(3,p.count)}:p;
+   let contextual=early?{...p,learning:{...p.learning,materialDifficulty:6 as const,gameDifficulty:1 as const},count:Math.min(3,p.count)}:p;
    if(alias[0]==='Русский язык'||alias[0]==='Математика'){
     const presentation=defaultPresentation(contextual.learning,alias[0]);
     const exercise=contextual.learning.exercise;
