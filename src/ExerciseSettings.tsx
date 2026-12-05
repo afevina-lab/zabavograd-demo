@@ -1,3 +1,4 @@
+import {effectiveExerciseLimit} from './math-material.ts';
 import {useEffect,useMemo} from 'react';
 import {GameSelect} from './GameSelect.tsx';
 import {Choice} from './visual/primitives/Choice.tsx';
@@ -9,8 +10,9 @@ import type {Word} from './material-types.ts';
 import type {ExerciseOptions,Mechanic} from './exercise-types.ts';
 export function ExerciseSettings({words,l,setL,game,groupIndex=0,allowTaskSelection=false}:{words:Word[];l:Learning;setL:(l:Learning)=>void;game:Mechanic;groupIndex?:number;allowTaskSelection?:boolean}){
  const tasks=useMemo(()=>availableExerciseTasks(words,game),[words,game]);
- const o:ExerciseOptions=l.exercise||{task:tasks[0]?.id||'',game,level:'positions',sound:'с'};
- const update=(part:Partial<ExerciseOptions>)=>setL({...l,exercise:{...o,...part,game}});
+ const raw:ExerciseOptions=l.exercise||{task:tasks[0]?.id||'',game,level:'positions',sound:'с'};
+ const o:ExerciseOptions={...raw,limit:effectiveExerciseLimit(raw,l.materialDifficulty??6)};
+ const update=(part:Partial<ExerciseOptions>)=>setL({...l,exercise:{...raw,...part,game}});
  useEffect(()=>{if(!o.task&&tasks.length)update({task:tasks[0].id});else if(o.game!==game)update({});},[o.task,o.game,game,tasks.length]);
  const scopedWords=useMemo(()=>l.categoryPaths?.length?words.filter(w=>w.categories?.some(c=>l.categoryPaths!.includes(c))):words,[words,l.categoryPaths]);
  const answers=useMemo(()=>[...new Set(generateExerciseWords(scopedWords,{...o,target:undefined,game}).map(w=>w.exercise!.group))],[scopedWords,JSON.stringify(o),game]);
@@ -18,14 +20,14 @@ export function ExerciseSettings({words,l,setL,game,groupIndex=0,allowTaskSelect
  const modules=[...new Set(tasks.map(t=>t.module))],task=taskById(o.task);
  const soundOptions=o.task==='voiced-voiceless'?['б','в','г','д','ж','з']:o.task==='hard-soft'?[...'бвгдзклмнпрстфх']:[...new Set(words.flatMap(w=>w.phonemes||[]))].sort((a,b)=>a.localeCompare(b,'ru'));
  return <div className="exercise-settings">
- {allowTaskSelection&&<GameSelect label="Упражнение" value={o.task} onChange={id=>setL({...l,categoryPaths:undefined,exercise:{task:id,game,level:'positions',sound:id==='voiced-voiceless'?'б':'с',limit:id==='composition'?7:10,seed:Date.now()%997}})}>{modules.map(module=><optgroup label={module} key={module}>{tasks.filter(t=>t.module===module).map(t=><option key={t.id} value={t.id}>{t.title}</option>)}</optgroup>)}</GameSelect>}
+ {allowTaskSelection&&<GameSelect label="Упражнение" value={o.task} onChange={id=>setL({...l,categoryPaths:undefined,exercise:{task:id,game,level:'positions',sound:id==='voiced-voiceless'?'б':'с',limit:id==='composition'?7:10,limitManual:false,seed:Date.now()%997}})}>{modules.map(module=><optgroup label={module} key={module}>{tasks.filter(t=>t.module===module).map(t=><option key={t.id} value={t.id}>{t.title}</option>)}</optgroup>)}</GameSelect>}
  {o.task&&!compatibleTask(o.task,game)&&<p role="status">Сохранённое упражнение не подходит этой игре. Выберите другое.</p>}
  {!tasks.length&&<p role="status">Для этой механики пока нет упражнений с подходящими данными.</p>}
  {o.task==='sound-analysis'&&<GameSelect label="Уровень" value={o.level||'positions'} onChange={level=>update({level:level as ExerciseOptions['level'],target:undefined})}><option value="positions">Простой: начало, середина, конец</option><option value="sounds">Средний: каждый звук</option><option value="school">Школьный: слияния</option></GameSelect>}
  {(['sound-presence','hard-soft','voiced-voiceless'].includes(o.task)||o.task==='sound-analysis'&&o.level==='positions')&&<GameSelect label="Целевой звук" value={o.sound||'с'} onChange={sound=>update({sound,target:undefined})}>{soundOptions.map(s=><option key={s} value={s}>{s.toUpperCase()}</option>)}</GameSelect>}
  {o.task==='vowel-consonant'&&<Choice label="Включить гласные второго ряда" checked={!!o.includeIotated} onChange={includeIotated=>update({includeIotated})}/>}
  {o.task==='gender'&&<><GameSelect label="Отображение" value={o.genderDisplay||'gender'} onChange={genderDisplay=>update({genderDisplay:genderDisplay as ExerciseOptions['genderDisplay'],target:undefined})}><option value="gender">Род</option><option value="possessive">Мой, моя, моё, мои</option></GameSelect>{o.genderDisplay==='possessive'&&<Choice label="Включить множественное число" checked={!!o.includePlural} onChange={includePlural=>update({includePlural})}/>}</>}
- {['composition','neighbors','comparison','parity','number-quantity'].includes(o.task)&&<label>{o.task==='composition'?'Состав числа':'Числа до'}<input type="number" min="2" max={o.task==='number-quantity'?10:20} value={o.limit||10} onChange={e=>update({limit:Math.max(2,Math.min(o.task==='number-quantity'?10:20,Number(e.target.value))),target:undefined})}/></label>}
+ {['composition','neighbors','comparison','parity','number-quantity'].includes(o.task)&&<label>{o.task==='composition'?'Состав числа':'Числа до'}<input type="number" min="2" max={o.task==='number-quantity'||o.task==='composition'?20:1000} value={o.limit||10} onChange={e=>update({limit:Math.max(2,Math.min(o.task==='number-quantity'||o.task==='composition'?20:1000,Number(e.target.value))),limitManual:true,target:undefined})}/></label>}
  {['number-quantity','comparison'].includes(o.task)&&<Choice label={o.task==='comparison'?'Показывать предметы':'Разные предметы в группе'} checked={o.task==='comparison'?!!o.quantityPictures:!!o.heterogeneous} onChange={checked=>update(o.task==='comparison'?{quantityPictures:checked}:{heterogeneous:checked})}/>}
  {o.task==='translation'&&<><GameSelect label="Язык" value={o.language||'en'} onChange={language=>update({language:language as ExerciseOptions['language']})}><option value="en">Английский</option><option value="fr">Французский</option><option value="de">Немецкий</option><option value="es">Испанский</option></GameSelect><Choice label="С артиклем" checked={!!o.article} onChange={article=>update({article})}/></>}
  {(['number-quantity','translation','part-whole','dwelling','source-product','synonyms','antonyms'].includes(o.task))&&<Choice label="Обратное направление" checked={!!o.reverse} onChange={reverse=>update({reverse})}/>}

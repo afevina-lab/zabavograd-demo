@@ -11,8 +11,9 @@ export async function verifySettingsAlbum(api){
  if(await evaluate('innerWidth>780'))assert(await evaluate("getComputedStyle(document.querySelector('.v-lesson-card')).overflowY==='hidden'&&!!document.querySelector('.v-lesson-scroll')"),'Frame stays fixed; only inner lesson scrolls');
  assert(await evaluate("(()=>{const e=document.querySelector('.v-settings-footer .v-fit-copy'),b=[...document.querySelectorAll('.v-settings-footer>button')].find(b=>b.getBoundingClientRect().height>0);return !!e&&!!b&&Math.abs(e.getBoundingClientRect().height-b.getBoundingClientRect().height)<2})()"),'Preview and launch control have the same outer height');
  if(await evaluate('innerWidth<=780')){assert(await evaluate("!document.querySelector('.v-lesson-card,.v-settings-appearance')&&[...document.querySelectorAll('[role=tab]')].some(e=>e.textContent==='Предпросмотр')"));await openAlbumTab(api,'Предпросмотр');}
- assert.equal(await evaluate("document.querySelectorAll('.v-difficulty.is-required').length"),2);
- await setDifficulty(api,'Сложность материала',3);assert.equal(await evaluate("document.querySelectorAll('.v-difficulty.is-required').length"),1);await setDifficulty(api,'Сложность игры',3);
+ assert.equal(await evaluate("document.querySelectorAll('.v-difficulty.is-required').length"),1);
+ assert.deepEqual(await evaluate("(()=>{const e=document.querySelector('input[aria-label=\"Сложность материала\"]');return [e.value,e.max]})()"),['6','6'],'Material defaults to Любая on six-step scale');
+ await setDifficulty(api,'Сложность материала',3);assert.equal(await evaluate("document.querySelector('input[aria-label=\"Сложность материала\"]').value"),'3');assert.equal(await evaluate("document.querySelectorAll('.v-difficulty.is-required').length"),1);await setDifficulty(api,'Сложность игры',3);
  await openAlbumTab(api,'Материал');
  assert(await evaluate("[...document.querySelectorAll('.v-task-tile')].every(e=>{const r=e.getBoundingClientRect();return Math.abs(r.width-r.height)<2&&r.width>=108})"),'Square comfortable tiles');
 

@@ -1,17 +1,18 @@
-import {materialPreference} from './settings/difficulty.ts';
+import {attachMaterialProfile,materialLevel,type MaterialDifficulty} from './material-difficulty-profile.ts';
+import {meetsDifficulty} from './speech-difficulty.ts';
 import {generateExerciseWords} from './exercise-generator.ts';
 import type {ExerciseOptions} from './exercise-types.ts';
-import {mathMaterial,type MathSettings} from './math-material.ts';
+import {mathMaterial,exerciseGenerationLimit,type MathSettings} from './math-material.ts';
 import {contentKinds,effectivePatterns,matchesReading,materialCandidates,type ReadingOptions,type ContentKind,type Pattern} from './reading.ts';
 import type {Word,Filters,SoundOccurrence as MaterialSoundOccurrence} from './material-types.ts';
-import {pickWords} from './material-selection.ts';
+import {pickWords,materialSelectionBand} from './material-selection.ts';
 import {hasROpposition,canSelectAutomatically,isCanonicalMaterial,materialWeight} from './material-policy.ts';
 export const groups:Record<string,string[]>={'Ранний онтогенез':['м',"м'",'н',"н'",'п',"п'",'б',"б'",'т',"т'",'д',"д'",'к',"к'",'г',"г'",'х',"х'",'в',"в'",'ф',"ф'"],'Гласные':['а','о','у','ы','э','и'],'Свистящие':['с',"с'",'з',"з'",'ц'],'Шипящие':['ш','ж',"ч'","щ'"],'Соноры':["й'",'р',"р'",'л',"л'"]};
 export const positions=['начало','середина','конец','после согласного','перед согласным','несколько вхождений'];
 export type SoundOccurrence=MaterialSoundOccurrence;
 export type SoundRule={allowAssimilation?:boolean;positions:string[];clusters:string[]|null;clusterDirections?:('before'|'after')[];atLeastTwo?:boolean;excludeMultiple?:boolean;searchClusters?:'any'|'only'|'without'};
-export type Learning={distractorMode?:'similar'|'varied';gameDifficulty?:1|2|3|4|5;materialDifficulty?:1|2|3|4|5;math?:Partial<MathSettings>;targetSlots?:Partial<Record<Pattern,number[]>>;reading?:Partial<ReadingOptions>;contentKinds?:ContentKind[];syllablePatterns?:Pattern[];categoryPaths?:string[];exercise?:ExerciseOptions;mode:'exercise'|'any'|'lexical'|'automation'|'differentiation'|'structure'|'search'|'reading'|'math';searchTarget?:'sound'|'letter';sounds:string[];rules:Record<string,SoundRule>;preferShared:boolean;excludedSounds?:string[];exclusionsEdited?:boolean;topics?:string[];subtopics?:Record<string,string[]>;additional?:{learning:Learning;filters:Filters}[];exclusions?:{learning:Learning;filters:Filters}[];selectionMode?:'automatic'|'approved';approvedWordIds?:string[]};
-export const initialLearning:Learning={mode:'any',sounds:[],rules:{},preferShared:false,excludedSounds:[]};
+export type Learning={distractorMode?:'similar'|'varied';gameDifficulty?:1|2|3|4|5;materialDifficulty?:MaterialDifficulty;math?:Partial<MathSettings>;targetSlots?:Partial<Record<Pattern,number[]>>;reading?:Partial<ReadingOptions>;contentKinds?:ContentKind[];syllablePatterns?:Pattern[];categoryPaths?:string[];exercise?:ExerciseOptions;mode:'exercise'|'any'|'lexical'|'automation'|'differentiation'|'structure'|'search'|'reading'|'math';searchTarget?:'sound'|'letter';sounds:string[];rules:Record<string,SoundRule>;preferShared:boolean;excludedSounds?:string[];exclusionsEdited?:boolean;topics?:string[];subtopics?:Record<string,string[]>;additional?:{learning:Learning;filters:Filters}[];exclusions?:{learning:Learning;filters:Filters}[];selectionMode?:'automatic'|'approved';approvedWordIds?:string[]};
+export const initialLearning:Learning={materialDifficulty:6,mode:'any',sounds:[],rules:{},preferShared:false,excludedSounds:[]};
 export const defaultSoundRule=(mode:Learning['mode']):SoundRule=>({
   positions:mode==='search'?['начало','середина','конец']:['начало','середина','конец','после согласного','перед согласным'],
   clusters:null,clusterDirections:['before','after'],atLeastTwo:false,searchClusters:'any'
@@ -64,23 +65,48 @@ export function containsExcludedSound(w:Word,sound:string):boolean{
  // Contextual softening is not permission to bypass exclusion of the underlying hard sound.
  return !sound.endsWith("'")&&Boolean(w.sounds?.[sound+"'"]?.some(o=>o.eligibility==='before_soft_consonant'));
 }
-function matchesMaterial(w:Word,f:Filters,l:Learning):boolean {
+function matchesMaterial(w:Word,f:Filters,l:Learning,applyDifficulty=true):boolean {
  const structure=w.type===null?f.untyped:f.types.includes(w.type);
  const topics=l.topics??(f.topic?[f.topic]:[]);
- const lexical=l.categoryPaths!==undefined?(w.categories||[]).some(p=>l.categoryPaths!.includes(p)):topics.length>0&&topics.some(t=>w.topic===t&&(!l.subtopics?.[t]?.length||l.subtopics[t].includes(w.subcategory||'')));
+ const lexical=l.categoryPaths!==undefined?(w.categories||[]).some(p=>l.categoryPaths!.some(c=>p===c||p.startsWith(c+'/'))):topics.length>0&&topics.some(t=>w.topic===t&&(!l.subtopics?.[t]?.length||l.subtopics[t].includes(w.subcategory||'')));
  const contentAllowed=['reading','automation','differentiation'].includes(l.mode)?contentKinds(l).includes(w.materialKind||'words')&&(w.materialKind!=='syllables'||effectivePatterns(l).includes(w.syllablePattern as Pattern)):!w.materialKind;
  const base=contentAllowed&&(l.mode==='reading'?matchesReading(w,l)&&(!!w.materialKind||!l.sounds.length||l.sounds.some(s=>matchesSound(w,s,l))):l.mode==='any'?true:l.mode==='lexical'?lexical:l.mode==='structure'?structure:(w.materialKind==='syllables'||structure)&&l.sounds.some(s=>matchesSound(w,s,l)));
- const forbidden=(l.excludedSounds||[]).filter(s=>!l.sounds.includes(s));
+ const forbidden=(l.exclusionsEdited===false?[]:l.excludedSounds||[]).filter(s=>!l.sounds.includes(s));
  const soundAllowed=l.mode==='reading'&&!l.sounds.length||!forbidden.length||(!!w.phonemes&&!forbidden.some(s=>containsExcludedSound(w,s)));
  const allowed=base&&(!f.noOpposition||l.mode!=='automation'||l.sounds[0]!=='р'||!hasROpposition(w));
- return soundAllowed&&(allowed||(l.additional||[]).some(r=>matchesMaterial(w,r.filters,r.learning)))&&!(l.exclusions||[]).some(r=>matchesMaterial(w,r.filters,r.learning));
+ const speech=(mode:Learning['mode'])=>mode==='automation'||mode==='differentiation';
+ const cross=(r:Learning)=>l.mode==='lexical'&&speech(r.mode)||speech(l.mode)&&r.mode==='lexical';
+ const inherited=(r:Learning):Learning=>({...r,materialDifficulty:l.materialDifficulty??r.materialDifficulty,selectionMode:l.selectionMode??r.selectionMode});
+ const additional=l.additional||[],parallel=additional.filter(r=>!cross(r.learning)),combined=additional.filter(r=>cross(r.learning));
+ const primary=allowed&&(!applyDifficulty||meetsDifficulty(w,{...l,topics}));
+ const other=parallel.some(r=>matchesMaterial(w,r.filters,inherited(r.learning),applyDifficulty));
+ const shared=!combined.length||combined.some(r=>matchesMaterial(w,r.filters,inherited(r.learning),applyDifficulty));
+ return soundAllowed&&(primary||other)&&shared&&!(l.exclusions||[]).some(r=>matchesMaterial(w,r.filters,r.learning,false));
 }
-export function learningPool(words:Word[],f:Filters,l:Learning,automatic=true){if(l.mode==='exercise'){if(!l.exercise)return [];const approved=l.selectionMode==='approved'?new Set((l.approvedWordIds||[]).map(id=>words.find(w=>w.id===id)?.aliasOf||id)):null;const material=words.filter(w=>(!approved||approved.has(w.id))&&(!l.categoryPaths?.length||w.categories?.some(p=>l.categoryPaths!.includes(p))));return generateExerciseWords(material,l.exercise).map(w=>({...w,weight:w.weight*materialPreference(w,l)}));}if(l.mode==='math')return mathMaterial(l.math).map(w=>({...w,weight:w.weight*materialPreference(w,l)}));const aliases=new Map(words.filter(w=>w.aliasOf).map(w=>[w.id,w.aliasOf!]));const approved=l.selectionMode==='approved'?new Set((l.approvedWordIds||[]).map(id=>aliases.get(id)??id)):null;const candidates=materialCandidates(words,l).filter(w=>isCanonicalMaterial(w)&&(!l.categoryPaths?.length||w.categories?.some(c=>l.categoryPaths!.some(p=>c===p||c.startsWith(p+'/'))))&&matchesMaterial(w,f,l)&&(!approved||approved.has(w.id))).map(w=>l.mode==='lexical'?{...w,weight:materialWeight(w,true)}:w).map(w=>({...w,weight:w.weight*materialPreference(w,l)})).filter(w=>!automatic||canSelectAutomatically(w)||Boolean(approved?.has(w.id)));
+export function learningPool(words:Word[],f:Filters,l:Learning,automatic=true){if(l.mode==='exercise'){if(!l.exercise)return [];const approved=l.selectionMode==='approved'?new Set((l.approvedWordIds||[]).map(id=>words.find(w=>w.id===id)?.aliasOf||id)):null;const material=words.filter(w=>isCanonicalMaterial(w)&&(!approved||approved.has(w.id))&&(!automatic||canSelectAutomatically(w)||Boolean(approved?.has(w.id)))&&(!l.categoryPaths?.length||w.categories?.some(p=>l.categoryPaths!.some(c=>p===c||p.startsWith(c+'/'))))).map(w=>attachMaterialProfile(w,l)).sort((a,b)=>materialSelectionBand(a)-materialSelectionBand(b)||b.weight-a.weight);return generateExerciseWords(material,{...l.exercise,limit:exerciseGenerationLimit(l.exercise,materialLevel(l))},l.selectionMode==='approved'||materialLevel(l)===6?undefined:materialLevel(l) as 1|2|3|4|5).map(w=>w.selectionProfile?w:attachMaterialProfile(w,l));}if(l.mode==='math')return mathMaterial(l.math,materialLevel(l)).map(w=>attachMaterialProfile(w,l));const aliases=new Map(words.filter(w=>w.aliasOf).map(w=>[w.id,w.aliasOf!]));const approved=l.selectionMode==='approved'?new Set((l.approvedWordIds||[]).map(id=>aliases.get(id)??id)):null;const candidates=materialCandidates(words,l).filter(w=>isCanonicalMaterial(w)&&(!l.categoryPaths?.length||w.categories?.some(c=>l.categoryPaths!.some(p=>c===p||c.startsWith(p+'/'))))&&matchesMaterial(w,f,l,false)&&(!approved||approved.has(w.id))).map(w=>attachMaterialProfile(w,l)).map(w=>(l.mode==='lexical'||l.additional?.some(r=>r.learning.mode==='lexical'))?{...w,weight:materialWeight(w,true)}:w).filter(w=>!automatic||canSelectAutomatically(w)||Boolean(approved?.has(w.id)));
  const seen=new Set<string>();return candidates.filter(w=>{const key=w.id;if(seen.has(key))return false;seen.add(key);return true;});}
 /** Keep words and generated syllables near 50:50 whenever both kinds are enabled.
  * Reallocate only when one eligible kind is genuinely too small; do not repeat IDs.
  */
 export function balancedPick(pool:Word[],count:number,l:Learning,rng=Math.random):Word[]{
+ const level=materialLevel(l);
+ if(level<6&&l.selectionMode!=='approved'&&pool.some(w=>w.selectionProfile)){
+  const eligible=pool.filter(canSelectAutomatically),base=eligible.filter(w=>materialSelectionBand(w)<=level);
+  if(base.length>=count)return balancedWithin(base,count,l,rng);
+  // Exhaust the available lower/equal bands BEFORE balancing a harder reserve.
+  const selected=balancedWithin(base,base.length,l,rng);
+  const rest=eligible.filter(w=>materialSelectionBand(w)>level);
+  for(let band=level+1;band<=5&&selected.length<count;band++){
+   const rows=rest.filter(w=>materialSelectionBand(w)===band);
+   selected.push(...balancedWithin(rows,Math.min(rows.length,count-selected.length),l,rng));
+  }
+  if(selected.length<count)throw Error('Недостаточно материала');
+  return selected;
+ }
+ return balancedWithin(pool,count,l,rng);
+}
+function balancedWithin(pool:Word[],count:number,l:Learning,rng:()=>number):Word[]{
+ if(count===0)return [];
  if(l.mode==='reading'&&contentKinds(l).includes('letters')){const groups=contentKinds(l).map(kind=>pool.filter(w=>(w.materialKind||'words')===kind));const selected:Word[]=[];while(selected.length<count){let added=false;for(const group of groups){if(selected.length>=count)break;const remaining=group.filter(w=>!selected.some(s=>s.id===w.id));if(remaining.length){selected.push(pickWords(remaining,1,rng)[0]);added=true;}}if(!added)throw Error('Недостаточно материала');}return selected;}
  if(contentKinds(l).includes('words')&&contentKinds(l).includes('syllables')){
   const words=pool.filter(w=>w.materialKind!=='syllables');

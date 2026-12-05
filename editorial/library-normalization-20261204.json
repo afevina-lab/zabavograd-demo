@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "revision": "author-corrections-20261204",
+  "removed": [
+    {
+      "id": "ru-plant-20261104-d181d0b0d0bdd181d0b5d0b2d0b8d0b5d180d0b8d18f",
+      "label": "сансевиерия",
+      "meaning": null,
+      "reason": "explicit_author_removal"
+    },
+    {
+      "id": "lex-v2-d181d0bad0b0d0bbd18fd180d0b8d18f",
+      "label": "скалярия",
+      "meaning": null,
+      "reason": "explicit_author_removal"
+    },
+    {
+      "id": "ru-plant-20261104-d181d0bfd0b0d182d0b8d184d0b8d0bbd0bbd183d0bc",
+      "label": "спатифиллум",
+      "meaning": null,
+      "reason": "explicit_author_removal"
+    },
+    {
+      "id": "ru-plant-20261104-d185d0bbd0bed180d0bed184d0b8d182d183d0bc",
+      "label": "хлорофитум",
+      "meaning": null,
+      "reason": "explicit_author_removal"
+    },
+    {
+      "id": "ru-home-20261105-e263753",
+      "label": "шайба",
+      "meaning": null,
+      "reason": "explicit_author_removal"
+    },
+    {
+      "id": "modular-noun-60ed6213cb54e920f17aaf7b",
+      "label": "ручка чашки",
+      "meaning": "Часть чашки, за которую её держат.",
+      "target_id": "ru-home-20261105-4766e3b0",
+      "target_label": "ручка"
+    },
+    {
+      "id": "modular-noun-d7583047bdb49ed8c6c0226a",
+      "label": "пожарный шланг",
+      "meaning": "пожарный шланг",
+      "target_id": "modular-noun-666de362fdee772ce3c6ed41",
+      "target_label": "шланг"
+    },
+    {
+      "id": "image-pack-20261123-c5fa0717ea6d",
+      "label": "письменный стол",
+      "meaning": null,
+      "target_id": "ru-home-20261105-9769581b",
+      "target_label": "стол"
+    },
+    {
+      "id": "image-pack-20261123-58f5ba4e43f3",
+      "label": "книжный шкаф",
+      "meaning": null,
+      "target_id": "ru-home-20261105-f2834e7d",
+      "target_label": "шкаф"
+    },
+    {
+      "id": "lex-v2-d181d0b5d0b2d0b5d180d0bdd18bd0b920d0bed0bbd0b5d0bdd18c",
+      "label": "северный олень",
+      "meaning": null,
+      "target_id": "lex-v2-d0bed0bbd0b5d0bdd18c",
+      "target_label": "олень"
+    },
+    {
+      "id": "ru-home-20261105-5b28f6e6",
+      "label": "чайная ложка",
+      "meaning": null,
+      "target_id": "ru-home-20261105-5423908",
+      "target_label": "ложка"
+    },
+    {
+      "id": "ru-home-20261105-59295c6c",
+      "label": "кухонные весы",
+      "meaning": null,
+      "target_id": "modular-noun-6466b4caa2fc7c3ded67d278",
+      "target_label": "весы"
+    }
+  ]
+}

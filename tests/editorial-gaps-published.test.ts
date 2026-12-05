@@ -20,8 +20,18 @@ test('missing furniture parts, animal dwellings and products have concrete canon
 });
 test('new relationships are verified independently, bidirectional and never copied from FrameBank',()=>{
  const graph=read('public/semantic-graph.json');
+ const migration=read('editorial/reports/library-normalization-20261204.json');
+ const merged=new Map(migration.merged.map((r:any)=>[r.id,r.target_id]));
  for(const row of report.new_relations){
   const r=db.relations.find((r:any)=>r.id===row.id);
+  if(!r){
+   const old=migration.removed_relations.find((x:any)=>x.id===row.id);assert(old&&old.approval?.usable_for_generation===true&&old.provenance?.source==='zabavograd_editorial',row.id);
+   const endpoints=[old.subject?.id,old.object?.id];
+   const owners=db.entries.filter((e:any)=>endpoints.includes(e.id)||endpoints.some(id=>merged.get(id)===e.id));
+   const scopes=owners.flatMap((e:any)=>[...(e.illustrations?.senses||[]).flatMap((s:any)=>(s.variants||[]).flatMap((v:any)=>v.scoped_relations||[])),...(e.variant_context_templates||[]).flatMap((v:any)=>v.scoped_relations||[])]);
+   assert(scopes.some((s:any)=>s.source_relation_id===row.id&&endpoints.some(id=>(merged.get(id)??id)===s.target_id)), 'Migrated scoped relation missing '+row.id);
+   continue;
+  }
   assert.equal(r?.approval?.usable_for_generation,true,row.id);
   assert.equal(r?.provenance?.source,'zabavograd_editorial');
   assert(graph.by_entry[r.subject.id].some((l:any)=>l.relation_id===r.id&&l.target_id===r.object.id));

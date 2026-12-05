@@ -1,3 +1,4 @@
+import {attachMaterialProfile,materialLevel} from './material-difficulty-profile.ts';
 import {mathMaterial} from './math-material.ts';
 import type {Word} from './material-types.ts';
 import {alphabet} from './reading.ts';
@@ -5,7 +6,7 @@ import {balancedPick,containsExcludedSound,typicalConfusions,type Learning} from
 import {pickDistractors,partitionDifferentiation,pickUniqueMaterial} from './task-material-policy.ts';
 import {distinctCaptions} from './material-policy.ts';
 export type ConveyorLevel='easy'|'medium'|'hard';
-export type ConveyorCard={id:string;text:string;word?:Word;expected:boolean;original?:string;targetSound?:string};
+export type ConveyorCard={id:string;text:string;word?:Word;selectionWord?:Word;expected:boolean;original?:string;targetSound?:string};
 export type MovingCard={card:ConveyorCard;position:number;answered:boolean;correct?:boolean;feedbackLeft?:number;exitSpeed?:number};
 export type ConveyorState={cards:MovingCard[];next:number;finished:boolean;correct:number;marked:number;missed:number};
 export function conveyorSpeed(level:ConveyorLevel,progress:number,conditional=true){return (level==='easy'?.09:level==='medium'?.035:.065)*(conditional?1:2)*(level==='easy'?1:1+Math.min(.5,Math.max(0,progress)*.5));}
@@ -88,26 +89,27 @@ export function materialConveyorDeck(positives:Word[],negatives:Word[],count:num
  const differentiated=target?partitionDifferentiation(positives,learning,target):null;
  const yes=distinctCaptions(differentiated?.yes||positives),no=distinctCaptions(differentiated?.no||negatives);
  const invalid=Math.min(conveyorIncorrectCount(count),no.length?conveyorIncorrectCount(count):0);
- const valid=pickUniqueMaterial(yes,count-invalid,w=>w.label.toLocaleLowerCase('ru'),rng,w=>w.weight);
+ const valid=pickUniqueMaterial(yes,count-invalid,w=>w.label.toLocaleLowerCase('ru'),rng,w=>w.weight,w=>w);
  const validLabels=new Set(valid.map(w=>w.label.toLocaleLowerCase('ru')));
  const wrongPool=no.filter(w=>!validLabels.has(w.label.toLocaleLowerCase('ru')));
- const incorrect=target?pickUniqueMaterial(wrongPool,invalid,w=>w.label.toLocaleLowerCase('ru'),rng,w=>w.weight):pickDistractors(wrongPool,invalid,learning,rng);
+ const incorrect=target?pickUniqueMaterial(wrongPool,invalid,w=>w.label.toLocaleLowerCase('ru'),rng,w=>w.weight,w=>w):pickDistractors(wrongPool,invalid,learning,rng);
  const flags=conveyorConditions(count,invalid>0,rng);
  let good=0,bad=0;
  return flags.map((expected,i)=>{const word=expected?valid[good++]:incorrect[bad++];return {id:'word-'+i,text:word.label,word,original:word.label,expected,targetSound:target};});
 }
-export function arithmeticDeck(count:number,max:number,conditional:boolean,rng=Math.random,operations:{add:boolean;subtract:boolean;multiply?:boolean;divide?:boolean;includeZero?:boolean}={add:true,subtract:true}):ConveyorCard[]{
+export function arithmeticDeck(count:number,max:number,conditional:boolean,rng=Math.random,operations:{add:boolean;subtract:boolean;multiply?:boolean;divide?:boolean;includeZero?:boolean}={add:true,subtract:true},learning?:Learning):ConveyorCard[]{
  const available=([
   ['add','add'],['subtract','subtract'],['multiply','multiply'],['divide','divide']
  ] as const).filter(([key])=>operations[key]===true);
  if(!available.length)throw Error('Выберите хотя бы одно арифметическое действие.');
- const pools=available.map(([key])=>mathMaterial({target:max,add:key==='add',subtract:key==='subtract',multiply:key==='multiply',divide:key==='divide',includeZero:operations.includeZero})).filter(pool=>pool.length>0);
+ const pools=available.map(([key])=>mathMaterial({...(learning?learning.math:{target:max}),add:key==='add',subtract:key==='subtract',multiply:key==='multiply',divide:key==='divide',includeZero:operations.includeZero},learning?materialLevel(learning):undefined).map(w=>learning?attachMaterialProfile(w,learning):w)).filter(pool=>pool.length>0);
  if(!pools.length)throw Error('Для выбранных условий нет примеров. Увеличьте число или включите 0.');
  const flags=conveyorConditions(count,conditional,rng);
+ const selections=learning?pools.map((pool,i)=>pickUniqueMaterial(pool,Math.floor(count/pools.length)+Number(i<count%pools.length),w=>w.id,rng,w=>w.weight,w=>w)):null;
  return flags.map((expected,i)=>{
-  const pool=pools[i%pools.length],w=pool[Math.floor(rng()*pool.length)],result=Number(w.answer);
+  const pool=pools[i%pools.length],w=selections?selections[i%pools.length][Math.floor(i/pools.length)]:pool[Math.floor(rng()*pool.length)],result=Number(w.answer);
   const wrong=result===max?result-1:result+1;
-  return {id:'math-'+i,text:conditional?w.label+' = '+(expected?result:wrong):w.label,original:w.answer,expected};
+  return {id:'math-'+i,text:conditional?w.label+' = '+(expected?result:wrong):w.label,original:w.answer,expected,selectionWord:learning?w:undefined};
  });
 }
 

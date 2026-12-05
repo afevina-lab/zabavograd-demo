@@ -4,7 +4,7 @@ export const defaultMath:MathSettings={includeZero:true,kind:'examples',target:1
 /** Ordered curriculum stops for the numeric slider, not a linear 1–1000 scale. */
 export const MATH_STOPS=[...Array.from({length:20},(_,i)=>i+1),30,40,50,60,70,80,90,100,200,300,400,500,1000];
 export const maxMathTarget=1000;
-export function mathMaterial(options:Partial<MathSettings>={}):Word[]{
+function legacyMathMaterial(options:Partial<MathSettings>={}):Word[]{
  const o={...defaultMath,...options},limit=Math.max(1,Math.min(maxMathTarget,Number.isFinite(o.target)?Math.trunc(o.target):defaultMath.target)),from=Math.max(1,Math.min(limit,Number.isFinite(o.from)?Math.trunc(o.from!):2));
  const includeZero=o.includeZero!==false,rows:Array<[string,number]>=[];
  if(o.kind==='composition'){
@@ -50,4 +50,108 @@ export function mathMaterial(options:Partial<MathSettings>={}):Word[]{
  for(const row of filtered){const group=byAnswer.get(row[1])||[];group.push(row);byAnswer.set(row[1],group);}
  const distinct=o.answerOnly&&o.kind==='examples'?[...byAnswer.values()].flat().filter(row=>row[1]===limit):[...byAnswer.entries()].map(([answer,group])=>group[answer%group.length]);
  return distinct.map(([label,answer])=>({id:'math:'+label,label,answer:String(answer),topic:null,subcategory:null,position:'',type:null,opposition:[],weight:50,images:0}));
+}
+
+import type {MaterialDifficulty,MaterialBand} from './material-difficulty-profile.ts';
+export const MAX_PRODUCT=999*999;
+export const MATH_ANSWER_STOPS=[...MATH_STOPS,2000,3000,5000,10000,20000,50000,100000,200000,500000,MAX_PRODUCT];
+const caps=[5,10,20,100,1000] as const;
+const compCaps=[3,5,7,9,10] as const;
+export function effectiveMathSettings(options:Partial<MathSettings>={},level:MaterialDifficulty=6):MathSettings{
+ const i=Math.min(5,level)-1;
+ const o={...defaultMath,...options};
+ const limit=o.kind==='composition'?compCaps[i]:o.multiply&&level>=5?MAX_PRODUCT:o.multiply&&level===4?8991:o.divide&&level>=4?999:caps[i];
+ return {...o,target:options.target??limit,from:options.from??(o.kind==='composition'?2:0)};
+}
+const magnitude=(n:number):MaterialBand=>n<=5?1:n<=10?2:n<=20?3:n<=100?4:5;
+const tableBand=(a:number,b:number):MaterialBand=>a<=3||b<=3?1:[4,5,10].includes(a)||[4,5,10].includes(b)?2:3;
+const compositionBand=(n:number):MaterialBand=>n<=3?1:n<=5?2:n<=7?3:n<=9?4:5;
+function arithmeticBand(a:number,b:number,answer:number,subtract=false):MaterialBand{
+ const max=Math.max(a,b,answer);
+ const cross=max>10&&(subtract?Math.floor(a/10)!==Math.floor(answer/10)&&b%10>a%10:a%10+b%10>=10);
+ return Math.max(magnitude(max),cross?3:1) as MaterialBand;
+}
+/** Explicit answer range is a hard condition. Automatic profiles are soft and
+ * the shared sampler uses lower bands before higher reserves. Products may
+ * have up to six digits; division is always exact and has a positive divisor. */
+export function mathMaterial(options:Partial<MathSettings>={},level?:MaterialDifficulty):Word[]{
+ // Preserve direct legacy callers that explicitly ask for the historical range.
+ if(level===undefined&&!(options.target&&options.target>1000))return legacyMathMaterial(options);
+ const selected=level??6,o={...defaultMath,...options};
+ const limit=Math.max(1,Math.min(MAX_PRODUCT,options.target??(o.answerOnly?effectiveMathSettings(options,selected).target:o.kind==='composition'?10:o.multiply?MAX_PRODUCT:1000)));
+ const from=Math.max(0,Math.min(limit,options.from??(o.kind==='composition'?2:0)));
+ const includeZero=o.includeZero!==false;
+ const rows=new Map<string,{label:string;answer:number;band:MaterialBand}>();
+ function add(label:string,answer:number,band:MaterialBand){
+  if(answer<from||answer>limit||o.answerOnly&&answer!==limit||!includeZero&&(answer===0||/(^|\D)0(\D|$)/.test(label)))return;
+  rows.set(label,{label,answer,band});
+ }
+ if(o.kind==='composition'){
+  for(let n=Math.max(2,from);n<=Math.min(20,limit);n++)for(let a=includeZero?0:1;a<=n-(includeZero?0:1);a++){
+   // The answer is a part, but the manually selected range refers to the whole.
+   const label=n+' = '+a+' + ?';rows.set(label,{label,answer:n-a,band:compositionBand(n)});
+  }
+ }else{
+  const cap=o.answerOnly&&o.subtract?Math.min(1000,Math.max(limit+20,limit*2)):Math.min(1000,limit);
+  for(let total=0;total<=cap;total++){
+   const choices=[0,1,2,Math.floor(total/3),Math.floor(total/2),Math.floor(total*.73),total-1,total];
+   for(const a of new Set(choices.filter(x=>x>=0&&x<=total))){
+    const b=total-a;
+    if(o.add)add(a+' + '+b,total,arithmeticBand(a,b,total));
+    if(o.subtract)add(total+' − '+a,b,arithmeticBand(total,a,b,true));
+   }
+  }
+  // Full times tables, then bounded multi-digit samples with deterministic,
+  // varied second factors. No quadratic million-row candidate pool.
+  if(o.multiply||o.divide){
+   for(let a=1;a<=10;a++)for(let b=1;b<=10;b++){
+    const band=tableBand(a,b);
+    if(o.multiply)add(a+' × '+b,a*b,band);
+    if(o.divide)add(a*b+' ÷ '+a,b,a<=3?1:[4,5,10].includes(a)?2:3);
+   }
+   for(let a=10;a<=999;a++){
+    for(let b=1;b<=9;b++){
+     if(o.multiply&&a>10)add(a+' × '+b,a*b,4);
+     if(o.divide&&a%b===0&&(a/b>10||a>100))add(a+' ÷ '+b,a/b,4);
+    }
+    const factors=[10,11,12,25,50,100,125,250,500,999,10+(a*37)%990,10+(a*73)%990,10+(a*113)%990];
+    if(o.multiply)for(const b of new Set(factors))add(a+' × '+b,a*b,5);
+    if(o.divide)for(let b=10;b<=Math.min(a,999);b++)if(a%b===0)add(a+' ÷ '+b,a/b,5);
+   }
+   if(o.multiply&&includeZero)for(const a of [1,2,3,4,5,10,25,125])add(a+' × 0',0,a<4?1:a<=10?2:4);
+   if(o.divide&&includeZero)for(const b of [1,2,3,4,5,10,25,125])add('0 ÷ '+b,0,b<4?1:b<=10?2:4);
+   if(o.answerOnly&&o.multiply)for(let a=1;a<=999;a++)if(limit%a===0&&limit/a<=999){const b=limit/a;add(a+' × '+b,limit,a<=10&&b<=10?tableBand(a,b):Math.min(a,b)<10?4:5);}
+  }
+ }
+ // Keep one visible answer per band, so the profile can genuinely choose
+ // among levels; matching/memory consumers can still deduplicate answers.
+ const groups=new Map<string,typeof rows extends Map<string,infer T>?T:never>();
+ for(const row of rows.values()){
+  const key=o.answerOnly?row.label:row.band+':'+row.answer;
+  if(!groups.has(key)||row.label.length>groups.get(key)!.label.length)groups.set(key,row);
+ }
+ const uniqueAnswers=new Map<number,Array<{label:string;answer:number;band:MaterialBand}>>();
+ for(const row of groups.values()){const a=uniqueAnswers.get(row.answer)||[];a.push(row);uniqueAnswers.set(row.answer,a);}
+ const profiles=[[100,0,0,0,0],[25,75,0,0,0],[10,25,65,0,0],[0,10,30,60,0],[0,0,10,35,55]];
+ const distinct=o.answerOnly?[...groups.values()]:[...uniqueAnswers.entries()].map(([answer,values])=>{
+  if(selected===6)return values[answer%values.length];
+  const shares=profiles[selected-1],preferred=values.filter(v=>shares[v.band-1]>0);
+  if(!preferred.length){const lower=values.filter(v=>v.band<=selected);return (lower.length?lower.sort((a,b)=>b.band-a.band):values.sort((a,b)=>a.band-b.band))[0];}
+  let draw=((answer*37+17)%100)/100*preferred.reduce((n,v)=>n+shares[v.band-1],0);
+  for(const v of preferred){draw-=shares[v.band-1];if(draw<0)return v;}return preferred.at(-1)!;
+ });
+ return distinct.map(({label,answer,band})=>({id:'math:'+label,label,answer:String(answer),topic:null,subcategory:null,position:'',type:null,opposition:[],weight:50,images:0,mathBand:band}));
+}
+
+export function effectiveExerciseLimit(o:{task:string;limit?:number;limitManual?:boolean;quantityPictures?:boolean},level:MaterialDifficulty=6):number|undefined{
+ if(o.limit!==undefined&&o.limitManual!==false)return o.limit;
+ const i=Math.min(5,level)-1;
+ if(o.task==='composition')return compCaps[i];
+ if(o.task==='number-quantity'||o.task==='comparison'&&o.quantityPictures)return [3,5,7,10,20][i];
+ if(['neighbors','comparison','parity'].includes(o.task))return caps[i];
+ return o.limit;
+}
+export function exerciseGenerationLimit(o:{task:string;limit?:number;limitManual?:boolean;quantityPictures?:boolean},level:MaterialDifficulty=6):number|undefined{
+ if(o.limit!==undefined&&o.limitManual!==false||o.task==='composition')return effectiveExerciseLimit(o,level);
+ return effectiveExerciseLimit(o,6);
 }
