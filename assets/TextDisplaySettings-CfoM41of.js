@@ -1,0 +1,1 @@
+import{$ as e,q as t}from"./task-material-policy-CV2aTcus.js";import{x as n}from"./model-DSTE6-SG.js";var r=n();function i({l:n,setL:i}){return(0,r.jsx)(e,{className:`v-choice v-text-display-setting check text-display-setting`,kind:`switch`,label:`Разделить на слоги`,checked:!!t(n).splitSyllables,onChange:e=>i({...n,reading:{...n.reading,splitSyllables:e}})})}export{i as t};
