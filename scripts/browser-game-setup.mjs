@@ -10,13 +10,15 @@ async function choose(selector,value){await evaluate("(()=>{const e=document.que
 async function setup(game,{timed=false,rounds=1,lives=5,maxMaterial=false,exerciseTask,captionMatching=false,mazeMode='rule',mazeLevel=3}={}){
  await cmd('Page.navigate',{url:origin+'?game='+game});await until("!!document.querySelector('.v-task-tile')");
  await setThemeChoice({cmd,evaluate},themeIndex);
- assert(await evaluate("!!document.querySelector('.v-task-catalog')"),'Menu must start at task catalog with both difficulties unselected');
+ assert(await evaluate("!!document.querySelector('.v-task-catalog')"),'Menu must start at task catalog');
  assert(await evaluate("[...document.querySelectorAll('.v-task-tile')].every(e=>e.querySelector('img,svg image'))"),'Every task category needs a library picture');
  if(screenshot)await screenshot('menu-'+game+'-'+await evaluate('innerWidth'));
  if(await evaluate("[...document.querySelectorAll('[role=tab]')].some(e=>e.textContent==='Предпросмотр')"))await openAlbumTab({evaluate},'Предпросмотр');
- assert.equal(await evaluate("document.querySelectorAll('.v-difficulty.is-required').length"),game==='maze'?1:2);
+ assert.equal(await evaluate("document.querySelectorAll('.v-difficulty.is-required').length"),game==='maze'?0:1);
+ assert.deepEqual(await evaluate("(()=>{const e=document.querySelector('input[aria-label=\"Сложность материала\"]');return [e.value,e.max]})()"),['6','6']);
  await setDifficulty({cmd,evaluate},'Сложность материала',3);
- assert.equal(await evaluate("document.querySelectorAll('.v-difficulty.is-required').length"),game==='maze'?0:1,'Only selected difficulty loses red frame');
+ assert.equal(await evaluate("document.querySelector('input[aria-label=\"Сложность материала\"]').value"),'3');
+ assert.equal(await evaluate("document.querySelectorAll('.v-difficulty.is-required').length"),game==='maze'?0:1,'Game difficulty remains the only required selection');
  if(game!=='maze')await setDifficulty({cmd,evaluate},'Сложность игры',3);await openAlbumTab({evaluate},'Материал');await evaluate("document.querySelector('input[aria-label=\"Поиск задачи\"]').focus()");await cmd('Input.insertText',{text:'грибы'});await until("[...document.querySelectorAll('.v-task-suggestions button')].some(e=>e.querySelector('strong')?.textContent==='Грибы')");await evaluate("[...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent==='Грибы').click()");
  assert.equal(await evaluate("document.querySelectorAll('.v-difficulty.is-required').length"),0);
  if(!exerciseTask&&!captionMatching&&['memory','conveyor','transformations'].includes(game)){
