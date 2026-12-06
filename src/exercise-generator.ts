@@ -8,7 +8,7 @@ const text=(value:string):Display=>({kind:'text',text:value});
 export function displayText(d:Display):string{
  switch(d.kind){case 'text':return d.text;case 'image':return d.label;case 'sounds':return d.level==='positions'?(d.positions||[]).map(n=>['Начало','Середина','Конец'][n]).join(', '):d.tokens.map(s=>vowels.includes(clean(s))?'🟥':(s.endsWith("'")||['ч','щ','й'].includes(clean(s)))?'🟩':'🟦').join(' ');case 'syllables':return Array.from({length:d.count},(_,i)=>i+1===d.stress?'▬́':'▬').join(' ');case 'quantity':return String(d.count);case 'composition':return (d.whole??'?')+' = '+(d.parts[0]??'?')+' + '+(d.parts[1]??'?');case 'comparison':return d.left+' '+(d.operator||'?')+' '+d.right;case 'shape':return d.shape;}
 }
-function visualKey(d:Display){if(d.kind==='quantity')return JSON.stringify([d.kind,d.count,d.srcs]);if(d.kind==='image')return d.src;return displayText(d).toLocaleLowerCase('ru');}
+function visualKey(d:Display){if(d.kind==='quantity')return JSON.stringify([d.kind,d.count,d.srcs]);if(d.kind==='image')return JSON.stringify([d.src,d.scale??1]);return displayText(d).toLocaleLowerCase('ru');}
 const base=(id:string):Word=>({id,label:'',topic:null,subcategory:null,position:'',type:null,opposition:[],weight:70,images:0});
 export const countingImage=(w:Word)=>w.variants?.find(v=>v.depictedCount===1)|| (w.autoQuantityAllowed?w.variants?.find(v=>v.depictedCount==null&&v.quantityUnit==='inferred'):undefined);
 const wordDisplay=(w:Word,o:ExerciseOptions):Display=>o.presentation==='image'&&w.variants?.[0]?{kind:'image',src:w.variants[0].src,label:w.label}:text(w.label);
@@ -112,7 +112,12 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
   }
   if(o.task==='diminutive'){
    const form=w.verifiedForms?.diminutive||w.suggestedForms?.diminutive;
-   if(form)add(w,p,text(form),'',undefined,[formMaterial(w,form)]);
+   if(form){
+     const matches=universe.filter(v=>!v.aliasOf&&!v.dataDisputed&&v.label.toLocaleLowerCase('ru')===form.toLocaleLowerCase('ru'));
+     const own=matches.length===1?matches[0].variants?.[0]:undefined;
+     const response:Display=o.presentation==='image'&&w.variants?.[0]?own?{kind:'image',src:own.src,label:form}:{kind:'image',src:w.variants[0].src,label:form,scale:.5}:text(form);
+     add(w,p,response,'',undefined,[formMaterial(w,form)]);
+    }
   }
   if(o.task==='gender'){
    const gender=genderOf(w),plural=w.gender==='мн'||(!w.inflections?.nomn_sing&&!!w.inflections?.nomn_plur);

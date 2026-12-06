@@ -17,7 +17,7 @@ function links(row){
  return out;
 }
 async function run(input,dest,report){
- const current=readSource(),db=structuredClone(current.db),byLemma=new Map(),evidence=new Map(),reverse=new Map();
+ const source=readSource(),current=store.load(source.path),db=structuredClone(current.db),byLemma=new Map(),evidence=new Map(),reverse=new Map();
  for(const e of db.entries){
   const pos=e.part_of_speech||e.legacy_source?.raw?.part_of_speech||e.morphology?.data?.automatic_proposal?.part_of_speech;
   if(e.kind==='word'&&e.language==='ru'&&!e.same_lexical_meaning_as&&['noun','NOUN'].includes(pos)){
@@ -50,7 +50,7 @@ async function run(input,dest,report){
  }
  const changed=writer.verifyUpdate(current.db,db,{fields:['morphology']});assert.equal(changed,added.length);
  const staged=writer.stageVerified(current,db,dest,{changed});
- fs.writeFileSync(report,JSON.stringify({source_sha256:current.sha256,dictionary_sha256:digest,lines,pairs,before,after:db.entries.filter(e=>diminutive(e)).length,added,review,staged},null,2)+'\n');
+ fs.writeFileSync(report,JSON.stringify({source_sha256:current.source_sha256,dictionary_sha256:digest,lines,pairs,before,after:db.entries.filter(e=>diminutive(e)).length,added,review,staged},null,2)+'\n');
  console.log(JSON.stringify({before,after:before+added.length,added:added.length,review:review.length}));
 }
 module.exports={links};

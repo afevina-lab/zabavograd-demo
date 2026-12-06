@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
-import {countingImage} from '../src/exercise-generator.ts';
+import {countingImage,generateExerciseWords} from '../src/exercise-generator.ts';
 import {transformationAnswer} from '../src/transformations.ts';
 import type {Word} from '../src/material-types.ts';
 const require=createRequire(import.meta.url);
@@ -35,4 +35,15 @@ test('external diminutive requires explicit relation, preserves editorial form a
  assert.equal(diminutive({morphology:{data:{external_diminutive:external}}}),'котик');
  assert.equal(diminutive({morphology:{data:{external_diminutive:external,diminutive:'коток'}}}),'коток');
  assert.equal(diminutive({morphology:{data:{external_diminutive:external,form_reviews:{diminutive:{status:'rejected'}}}}}),undefined);
+});
+
+test('diminutive visual mode uses dedicated artwork or half-size original, text mode needs neither',()=>{
+ const w={id:'cat',label:'кот',topic:null,subcategory:null,position:'',type:null,opposition:[],weight:90,images:1,variants:[{id:'cat',src:'/cat.webp'}],verifiedForms:{diminutive:'котик'},acquisitionAge:2,formMaterials:{котик:{label:'котик',weight:90,acquisitionAge:2,ageSource:'inherited'}}} as Word;
+ const own={...w,id:'kitten',label:'котик',variants:[{id:'kitten',src:'/kitten.webp'}],verifiedForms:{}};
+ for(const game of ['memory','matching','transformations'] as const){
+  const options={task:'diminutive',game,presentation:'image' as const};
+  assert.deepEqual(generateExerciseWords([w],options,undefined,[w])[0]?.exercise?.response,{kind:'image',src:'/cat.webp',label:'котик',scale:.5});
+  assert.deepEqual(generateExerciseWords([w],options,undefined,[w,own])[0]?.exercise?.response,{kind:'image',src:'/kitten.webp',label:'котик'});
+  assert.deepEqual(generateExerciseWords([{...w,variants:[]}],{...options,presentation:'word'},undefined,[w])[0]?.exercise?.response,{kind:'text',text:'котик'});
+ }
 });

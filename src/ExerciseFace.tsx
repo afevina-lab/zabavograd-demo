@@ -6,7 +6,7 @@ import type {Display} from './exercise-types.ts';
 import type {Word} from './material-types.ts';
 export function TaskDisplay({display:d}:{display:Display}){
  if(d.kind==='text')return <FitCopy game>{d.text}</FitCopy>;
- if(d.kind==='image')return <CardArtwork image={{id:d.src,src:d.src}} label={d.label}/>;
+ if(d.kind==='image')return d.scale&&d.scale!==1?<div className="exercise-scaled-image" style={{width:d.scale*100+'%',height:d.scale*100+'%'}}><CardArtwork image={{id:d.src,src:d.src}} label={d.label}/></div>:<CardArtwork image={{id:d.src,src:d.src}} label={d.label}/>;
  if(d.kind==='comparison'&&!d.srcs?.length)return <FitCopy game nowrap>{`${d.left} ${d.operator||'?'} ${d.right}`}</FitCopy>;
  if(d.kind==='comparison')return <div className="exercise-comparison"><div><TaskDisplay display={d.srcs?.length?{kind:'quantity',count:d.left,srcs:d.srcs,seed:d.seed}:{kind:'text',text:String(d.left)}}/></div><div className="exercise-operator"><FitCopy game nowrap>{d.operator||'?'}</FitCopy></div><div><TaskDisplay display={d.srcs?.length?{kind:'quantity',count:d.right,srcs:d.srcs,seed:d.seed}:{kind:'text',text:String(d.right)}}/></div></div>;
  if(d.kind==='quantity')return <div className="exercise-quantity" role="img" aria-label={d.count+' предметов'}>{quantityLayout(d.count,d.seed).map((box,i)=><div key={i} style={{left:box.x*100+'%',top:box.y*100+'%',width:box.width*100+'%',height:box.height*100+'%'}}><CardArtwork image={{id:d.srcs[i%d.srcs.length],src:d.srcs[i%d.srcs.length]}} label=""/></div>)}</div>;
