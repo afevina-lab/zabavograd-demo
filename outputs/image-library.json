@@ -613,6 +613,23 @@
           "master_png_src": "/assets/words/korzina.png",
           "master_png_sha256": "49ecfc1dfd6ace1ee347cbed9f6625c5a70f24114ebee317a7272ac81e01a22a",
           "format": "webp"
+        },
+        {
+          "id": "image-pack-20261204-korzinka-image",
+          "src": "/assets/words/korzinka-20261204.webp",
+          "label": "корзинка",
+          "sha256": "76255b1071b9ba9b988731a053b65f8ae64c837bbe4fee16fbe691499a06878b",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Пластиковая корзинка для покупок; вариант родового слова «корзина».",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "76255b1071b9ba9b988731a053b65f8ae64c837bbe4fee16fbe691499a06878b"
+          }
         }
       ]
     },
@@ -2015,6 +2032,23 @@
           "sha256": "24736b90267be715bbda8a91b071d172d1a6455b6bdacce5ad5176ed80189b54",
           "format": "webp",
           "review_note": null
+        },
+        {
+          "id": "image-pack-20261204-parovoz-image",
+          "src": "/assets/words/parovoz-20261204.webp",
+          "label": "паровоз",
+          "sha256": "4fb09b6324a0b17635681fb60f2c10bc392a395cd2954c65339964366fb6ac62",
+          "width": 960,
+          "height": 480,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "4fb09b6324a0b17635681fb60f2c10bc392a395cd2954c65339964366fb6ac62"
+          }
         }
       ]
     },
@@ -11439,6 +11473,1070 @@
           "width": 960,
           "height": 640,
           "review_note": "Иллюстрация к указанному значению из пакета «Инжир — машинист»."
+        }
+      ]
+    },
+    {
+      "id": "ru-home-20261105-8bcb0907-image-pack-20261204-sense",
+      "word_id": "ru-home-20261105-8bcb0907",
+      "label": "дом",
+      "meaning": "дом",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-dom-image",
+          "src": "/assets/words/dom-20261204.webp",
+          "label": "дом",
+          "sha256": "89f325311d819e51adfaf42fe95f3550387fe6d0316a83336028e28d329c444e",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "89f325311d819e51adfaf42fe95f3550387fe6d0316a83336028e28d329c444e"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru-noun-extra-20261109-026-image-pack-20261204-sense",
+      "word_id": "ru-noun-extra-20261109-026",
+      "label": "детский сад",
+      "meaning": "детский сад",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-detskiy-sad-image",
+          "src": "/assets/words/detskiy-sad-20261204.webp",
+          "label": "детский сад",
+          "sha256": "f085693b3acf645e96d2e3d01b414fc28b5e92d3bcefff9a38ca5926f56949d1",
+          "width": 960,
+          "height": 640,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально."
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d18fd0b7d18bd0ba-image-pack-20261204-sense",
+      "word_id": "lex-v2-d18fd0b7d18bd0ba",
+      "label": "язык",
+      "meaning": "язык",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-yazyk-image",
+          "src": "/assets/words/yazyk-20261204.webp",
+          "label": "язык",
+          "sha256": "ff6eb4dc6912b630374a720bb11d06d4923c03849799d0eece35c12c31c4078c",
+          "width": 960,
+          "height": 640,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально."
+        }
+      ]
+    },
+    {
+      "id": "ru-home-20261105-f31fd446-image-pack-20261204-sense",
+      "word_id": "ru-home-20261105-f31fd446",
+      "label": "дверь",
+      "meaning": "дверь",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-dver-image",
+          "src": "/assets/words/dver-20261204.webp",
+          "label": "дверь",
+          "sha256": "fe14f5111af806cd2b1d5af674283932886a649c9f60c822cc9aa756e395bfb9",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "fe14f5111af806cd2b1d5af674283932886a649c9f60c822cc9aa756e395bfb9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru-noun-extra-20261109-030-image-pack-20261204-sense",
+      "word_id": "ru-noun-extra-20261109-030",
+      "label": "дождь",
+      "meaning": "дождь",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-dozhd-image",
+          "src": "/assets/words/dozhd-20261204.webp",
+          "label": "дождь",
+          "sha256": "736cf2d138b6ef7a86e42ab94eefd013ae4a2d52216068ea616fe4f3b1e11309",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально."
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d183d185d0be-image-pack-20261204-sense",
+      "word_id": "lex-v2-d183d185d0be",
+      "label": "ухо",
+      "meaning": "ухо",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-uho-image",
+          "src": "/assets/words/uho-20261204.webp",
+          "label": "ухо",
+          "sha256": "648da8b77543dcd21d3a1a4b934443bf51cd497bc127af033a79ba37b0fdfd86",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "648da8b77543dcd21d3a1a4b934443bf51cd497bc127af033a79ba37b0fdfd86"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru-noun-20261109-0061-image-pack-20261204-sense",
+      "word_id": "ru-noun-20261109-0061",
+      "label": "суп",
+      "meaning": "суп",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-sup-image",
+          "src": "/assets/words/sup-20261204.webp",
+          "label": "суп",
+          "sha256": "53589432ff19b6ca66cca00eb09262ac4932ab30bc7d208a1a4e92cd80b4033c",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально."
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bfd0b0d0bbd0b5d186-image-pack-20261204-sense",
+      "word_id": "lex-v2-d0bfd0b0d0bbd0b5d186",
+      "label": "палец",
+      "meaning": "палец",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-palets-image",
+          "src": "/assets/words/palets-20261204.webp",
+          "label": "палец",
+          "sha256": "2a7532521592363edcdb542a733ebcc22dce82a459a584122f1f334a32f3daf2",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально."
+        }
+      ]
+    },
+    {
+      "id": "ru-noun-extra-20261109-008-image-pack-20261204-sense",
+      "word_id": "ru-noun-extra-20261109-008",
+      "label": "хлеб",
+      "meaning": "хлеб",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-hleb-image",
+          "src": "/assets/words/hleb-20261204.webp",
+          "label": "хлеб",
+          "sha256": "d88435a616a226c82bec1a0ca296dace5ebe78d88fec7cd9f2dd7f8f24cc8d26",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально."
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d0b2d0b5d182d0b5d180-image-pack-20261204-sense",
+      "word_id": "ru-r-add-d0b2d0b5d182d0b5d180",
+      "label": "ветер",
+      "meaning": "ветер",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-veter-image",
+          "src": "/assets/words/veter-20261204.webp",
+          "label": "ветер",
+          "sha256": "bc25f25821bd9657c5f97c146d87b1fcc076fec6a68853e0b8a2c925bf2f2823",
+          "width": 960,
+          "height": 640,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально."
+        }
+      ]
+    },
+    {
+      "id": "ru-noun-20261109-0100-image-pack-20261204-sense",
+      "word_id": "ru-noun-20261109-0100",
+      "label": "камень",
+      "meaning": "отдельный кусок горной породы",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-kamen-image",
+          "src": "/assets/words/kamen-20261204.webp",
+          "label": "камень",
+          "sha256": "26f26888c8dd4ab229fd7afdd5b3eee2112b20ac79202f97729be4dda41698f1",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "26f26888c8dd4ab229fd7afdd5b3eee2112b20ac79202f97729be4dda41698f1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru-home-20261105-5db28abf-image-pack-20261204-sense",
+      "word_id": "ru-home-20261105-5db28abf",
+      "label": "банка",
+      "meaning": "банка",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-banka-image",
+          "src": "/assets/words/banka-20261204.webp",
+          "label": "банка",
+          "sha256": "4a2162b093ded5391ae125c3d89cab3ccd0a8c14900119bab5879a10bb6cdc4e",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "4a2162b093ded5391ae125c3d89cab3ccd0a8c14900119bab5879a10bb6cdc4e"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru-gen-20261104-bird-image-pack-20261204-sense",
+      "word_id": "ru-gen-20261104-bird",
+      "label": "птица",
+      "meaning": "птица",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-ptitsa-image",
+          "src": "/assets/words/ptitsa-20261204.webp",
+          "label": "птица",
+          "sha256": "343c5a30066625a2798ec93a22e59729c2376dd9c0e5745fa37d7c8832d1ab8d",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "343c5a30066625a2798ec93a22e59729c2376dd9c0e5745fa37d7c8832d1ab8d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bcd0bed180d181d0bad0b0d18f20d0b7d0b2d0b5d0b7d0b4d0b0-image-pack-20261204-sense",
+      "word_id": "lex-v2-d0bcd0bed180d181d0bad0b0d18f20d0b7d0b2d0b5d0b7d0b4d0b0",
+      "label": "морская звезда",
+      "meaning": "морская звезда",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-morskaya-zvezda-image",
+          "src": "/assets/words/morskaya-zvezda-20261204.webp",
+          "label": "морская звезда",
+          "sha256": "603f219382b4f1409cbbfea3047b0c45cbd82cb47e6b403f1abcec0c956c0689",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "603f219382b4f1409cbbfea3047b0c45cbd82cb47e6b403f1abcec0c956c0689"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d0bad180d0bed0b2d18c-image-pack-20261204-sense",
+      "word_id": "ru-r-add-d0bad180d0bed0b2d18c",
+      "label": "кровь",
+      "meaning": "кровь",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-krov-image",
+          "src": "/assets/words/krov-20261204.webp",
+          "label": "кровь",
+          "sha256": "6946f61f84c050773f172cf855ae4539017208f9b93a6b0619f298556ee183d8",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально."
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bbd0bed0b1-image-pack-20261204-sense",
+      "word_id": "lex-v2-d0bbd0bed0b1",
+      "label": "лоб",
+      "meaning": "лоб",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-lob-image",
+          "src": "/assets/words/lob-20261204.webp",
+          "label": "лоб",
+          "sha256": "efa1464194c7472aa3059c669c0a873f15d8d13c1b213609fa5579d84e579edb",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально."
+        }
+      ]
+    },
+    {
+      "id": "ru-noun-20261109-0022-image-pack-20261204-sense",
+      "word_id": "ru-noun-20261109-0022",
+      "label": "кеды",
+      "meaning": "кеды",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-kedy-image",
+          "src": "/assets/words/kedy-20261204.webp",
+          "label": "кеды",
+          "sha256": "30d80f13593ad53a05d43d8283f053f5f9e41d1590087c9a9c2776e6d1df9acc",
+          "width": 960,
+          "height": 640,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально."
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261204-semena-image-pack-20261204-sense",
+      "word_id": "image-pack-20261204-semena",
+      "label": "семена",
+      "meaning": "Несколько семян растений, множественное число слова «семя».",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-semena-image",
+          "src": "/assets/words/semena-20261204.webp",
+          "label": "семена",
+          "sha256": "cb28de967f9333b0869791b2653918cb88f449fff5847cdc172687d52d3e0fa1",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Несколько семян; только множественная форма, не единичный объект для счёта.",
+          "quantity_observation": {
+            "status": "unverified",
+            "review_note": "Группа семян разных видов; точный счёт не задан."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru-home-20261105-2de40894-image-pack-20261204-sense",
+      "word_id": "ru-home-20261105-2de40894",
+      "label": "комната",
+      "meaning": "комната",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-komnata-image",
+          "src": "/assets/words/komnata-20261204.webp",
+          "label": "комната",
+          "sha256": "5544dc18b8275b3bf45ac826fecd6f07e148265eaa74b1bd8474c3a6c7bdc917",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально."
+        }
+      ]
+    },
+    {
+      "id": "ru-home-20261105-f93c9433-image-pack-20261204-sense",
+      "word_id": "ru-home-20261105-f93c9433",
+      "label": "кухня",
+      "meaning": "кухня",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-kuhnya-image",
+          "src": "/assets/words/kuhnya-20261204.webp",
+          "label": "кухня",
+          "sha256": "8a432594bc7750379da2069c1aee92dffa30ef0fd2bc8691fce2752270cd4a3b",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально."
+        }
+      ]
+    },
+    {
+      "id": "ru-home-20261105-b1f41f23-image-pack-20261204-sense",
+      "word_id": "ru-home-20261105-b1f41f23",
+      "label": "гостиная",
+      "meaning": "гостиная",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-gostinaya-image",
+          "src": "/assets/words/gostinaya-20261204.webp",
+          "label": "гостиная",
+          "sha256": "e559ac04fe4758c913ae9d53abe2adbaf32071ce4936b9af2a5543509d81c96d",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально."
+        }
+      ]
+    },
+    {
+      "id": "ru-home-20261105-90406b80-image-pack-20261204-sense",
+      "word_id": "ru-home-20261105-90406b80",
+      "label": "спальня",
+      "meaning": "спальня",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-spalnya-image",
+          "src": "/assets/words/spalnya-20261204.webp",
+          "label": "спальня",
+          "sha256": "c5d2e7d1b1d9254136c97b6d6546c99be8c1fbdc345b4d0c252e3c90506c8953",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально."
+        }
+      ]
+    },
+    {
+      "id": "ru-home-20261105-3f180428-image-pack-20261204-sense",
+      "word_id": "ru-home-20261105-3f180428",
+      "label": "ванная",
+      "meaning": "ванная",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-vannaya-image",
+          "src": "/assets/words/vannaya-20261204.webp",
+          "label": "ванная",
+          "sha256": "bfb85f2aba80a9984d57ad763386aa95e987fccd84d8806df05b017df2473fa9",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально."
+        }
+      ]
+    },
+    {
+      "id": "ru-home-20261105-c0df24fa-image-pack-20261204-sense",
+      "word_id": "ru-home-20261105-c0df24fa",
+      "label": "кабинет",
+      "meaning": "кабинет",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-kabinet-image",
+          "src": "/assets/words/kabinet-20261204.webp",
+          "label": "кабинет",
+          "sha256": "24f9971ad893628a211b10eedf4b07b5b1490f61a076db71a7d755462583a06f",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально."
+        }
+      ]
+    },
+    {
+      "id": "ru-home-20261105-c4c47b60-image-pack-20261204-sense",
+      "word_id": "ru-home-20261105-c4c47b60",
+      "label": "столовая",
+      "meaning": "столовая",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-stolovaya-image",
+          "src": "/assets/words/stolovaya-20261204.webp",
+          "label": "столовая",
+          "sha256": "479ce0780a47877deb617c0f46e6decee33deb5ba9c3dd11a0e23a6ab0f8221e",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально."
+        }
+      ]
+    },
+    {
+      "id": "ru-home-20261105-515322e7-image-pack-20261204-sense",
+      "word_id": "ru-home-20261105-515322e7",
+      "label": "коридор",
+      "meaning": "коридор",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-koridor-image",
+          "src": "/assets/words/koridor-20261204.webp",
+          "label": "коридор",
+          "sha256": "8b7ca514c91c4a62595be492481c7f871d9c28ab6a6abca7b7a6d2f2b1ba8b14",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально."
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261204-teremok-image-pack-20261204-sense",
+      "word_id": "image-pack-20261204-teremok",
+      "label": "теремок",
+      "meaning": "Сказочный домик, в котором живут звери.",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-teremok-image",
+          "src": "/assets/words/teremok-20261204.webp",
+          "label": "теремок",
+          "sha256": "70c03eecba5e54b5cc696f1e76432130f78b3657fc0b0da5e1aec439be3bc543",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально."
+        }
+      ]
+    },
+    {
+      "id": "modular-noun-e3f93117a4a1ec6c7822e508-image-pack-20261204-sense",
+      "word_id": "modular-noun-e3f93117a4a1ec6c7822e508",
+      "label": "тележка",
+      "meaning": "Небольшая колёсная тележка для покупок в магазине.",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-telezhka-image",
+          "src": "/assets/words/telezhka-20261204.webp",
+          "label": "тележка",
+          "sha256": "c5a23defeb14b0c7072c65a153befdeb1577b73b0aedc0dd541ac5db0f6903ad",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "c5a23defeb14b0c7072c65a153befdeb1577b73b0aedc0dd541ac5db0f6903ad"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru-noun-extra-20261109-037-image-pack-20261204-sense",
+      "word_id": "ru-noun-extra-20261109-037",
+      "label": "сосулька",
+      "meaning": "сосулька",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-sosulka-image",
+          "src": "/assets/words/sosulka-20261204.webp",
+          "label": "сосулька",
+          "sha256": "de22b1cf2be678900d36f6be59c3635edff465a88c2c4eab0a52e7aebec5e20c",
+          "width": 640,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "de22b1cf2be678900d36f6be59c3635edff465a88c2c4eab0a52e7aebec5e20c"
+          }
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261204-vorota-futbolnye-image-pack-20261204-sense",
+      "word_id": "image-pack-20261204-vorota-futbolnye",
+      "label": "футбольные ворота",
+      "meaning": "Спортивные ворота с сеткой для игры в футбол.",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-vorota-futbolnye-image",
+          "src": "/assets/words/vorota-futbolnye-20261204.webp",
+          "label": "ворота",
+          "sha256": "bee192e24d7f6223fe6c9a0a0c845d27dfea6f08a17544359c1d2eae93d8e89c",
+          "width": 960,
+          "height": 640,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Футбольные ворота с сеткой; отдельное значение от въездных ворот.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "bee192e24d7f6223fe6c9a0a0c845d27dfea6f08a17544359c1d2eae93d8e89c"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d184d183d182d0b1d0bed0bbd0b8d181d182-image-pack-20261204-sense",
+      "word_id": "lex-v2-d184d183d182d0b1d0bed0bbd0b8d181d182",
+      "label": "футболист",
+      "meaning": "футболист",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-futbolist-image",
+          "src": "/assets/words/futbolist-20261204.webp",
+          "label": "футболист",
+          "sha256": "483be11601f1349e22222e8caaf45c2756c9bdebbf560fc91e2889ac8e3aaf52",
+          "width": 640,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "483be11601f1349e22222e8caaf45c2756c9bdebbf560fc91e2889ac8e3aaf52"
+          }
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261204-mumiya-image-pack-20261204-sense",
+      "word_id": "image-pack-20261204-mumiya",
+      "label": "мумия",
+      "meaning": "Мумия в бинтах, изображённая как сказочный персонаж.",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-mumiya-image",
+          "src": "/assets/words/mumiya-20261204.webp",
+          "label": "мумия",
+          "sha256": "e41043acaff667ee9cc373cba65784f9803f32cc12bbeb56e2d72f9ff3084fe3",
+          "width": 640,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "e41043acaff667ee9cc373cba65784f9803f32cc12bbeb56e2d72f9ff3084fe3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261204-faraon-image-pack-20261204-sense",
+      "word_id": "image-pack-20261204-faraon",
+      "label": "фараон",
+      "meaning": "Правитель Древнего Египта.",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-faraon-image",
+          "src": "/assets/words/faraon-20261204.webp",
+          "label": "фараон",
+          "sha256": "a89f757ef725d2866ff731abbe7f01d22b1b8fb63478a5681dbc8474042b4e5d",
+          "width": 640,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "a89f757ef725d2866ff731abbe7f01d22b1b8fb63478a5681dbc8474042b4e5d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261204-prividenie-image-pack-20261204-sense",
+      "word_id": "image-pack-20261204-prividenie",
+      "label": "привидение",
+      "meaning": "Сказочное привидение в виде белой полупрозрачной фигуры.",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-prividenie-image",
+          "src": "/assets/words/prividenie-20261204.webp",
+          "label": "привидение",
+          "sha256": "ff1ca85ac5e599a3255850eb0bd2fad60f3665427cbd3d12e3bb7e66584f3d1a",
+          "width": 877,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "ff1ca85ac5e599a3255850eb0bd2fad60f3665427cbd3d12e3bb7e66584f3d1a"
+          }
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261204-prizrak-image-pack-20261204-sense",
+      "word_id": "image-pack-20261204-prizrak",
+      "label": "призрак",
+      "meaning": "Сказочный призрак в виде полупрозрачной человеческой фигуры.",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-prizrak-image",
+          "src": "/assets/words/prizrak-20261204.webp",
+          "label": "призрак",
+          "sha256": "74c2303236fa0a4493025671aaabb9dd8042b828bce498dcfba0435c54ab4bdc",
+          "width": 877,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "74c2303236fa0a4493025671aaabb9dd8042b828bce498dcfba0435c54ab4bdc"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bbd18cd0b2d191d0bdd0bed0ba-image-pack-20261204-sense",
+      "word_id": "lex-v2-d0bbd18cd0b2d191d0bdd0bed0ba",
+      "label": "львёнок",
+      "meaning": "львёнок",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-lvenok-image",
+          "src": "/assets/words/lvenok-20261204.webp",
+          "label": "львёнок",
+          "sha256": "e6616f339a929d8601d4dd8e94e0817b85e52f54375a0cef944c1ed675a86c49",
+          "width": 960,
+          "height": 877,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "e6616f339a929d8601d4dd8e94e0817b85e52f54375a0cef944c1ed675a86c49"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d181d0bbd0bed0bdd191d0bdd0bed0ba-image-pack-20261204-sense",
+      "word_id": "lex-v2-d181d0bbd0bed0bdd191d0bdd0bed0ba",
+      "label": "слонёнок",
+      "meaning": "слонёнок",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-slonenok-image",
+          "src": "/assets/words/slonenok-20261204.webp",
+          "label": "слонёнок",
+          "sha256": "e3cf0ff872c350de715e95848de128c720307d9d1f70fb7efb28beb3c165be66",
+          "width": 877,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "e3cf0ff872c350de715e95848de128c720307d9d1f70fb7efb28beb3c165be66"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bbd18cd0b2d0b8d186d0b0-image-pack-20261204-sense",
+      "word_id": "lex-v2-d0bbd18cd0b2d0b8d186d0b0",
+      "label": "львица",
+      "meaning": "львица",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-lvitsa-image",
+          "src": "/assets/words/lvitsa-20261204.webp",
+          "label": "львица",
+          "sha256": "eb3597695acdb8dc3683189ae7903a92b8b631d09385ef35380054948476d485",
+          "width": 877,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "eb3597695acdb8dc3683189ae7903a92b8b631d09385ef35380054948476d485"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bad0bed181d0b0d182d0bad0b0-image-pack-20261204-sense",
+      "word_id": "lex-v2-d0bad0bed181d0b0d182d0bad0b0",
+      "label": "косатка",
+      "meaning": "косатка",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-kosatka-image",
+          "src": "/assets/words/kosatka-20261204.webp",
+          "label": "косатка",
+          "sha256": "dff6edc6cfe4d0e481b0b334411b7fd4810ec9a16c7e6129993f0d6861f17c8e",
+          "width": 960,
+          "height": 640,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "dff6edc6cfe4d0e481b0b334411b7fd4810ec9a16c7e6129993f0d6861f17c8e"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bcd0bed180d181d0bad0bed0b920d0bad0bed0bdd191d0ba-image-pack-20261204-sense",
+      "word_id": "lex-v2-d0bcd0bed180d181d0bad0bed0b920d0bad0bed0bdd191d0ba",
+      "label": "морской конёк",
+      "meaning": "морской конёк",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-morskoy-konek-image",
+          "src": "/assets/words/morskoy-konek-20261204.webp",
+          "label": "морской конёк",
+          "sha256": "b9f81f9e7cac4405b7518f23c98424d47e05258c4481ca71059c97df24b3e805",
+          "width": 640,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "b9f81f9e7cac4405b7518f23c98424d47e05258c4481ca71059c97df24b3e805"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d180d183d0b6d18cd191-image-pack-20261204-sense",
+      "word_id": "ru-r-add-d180d183d0b6d18cd191",
+      "label": "ружьё",
+      "meaning": "ружьё",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-ruzhyo-image",
+          "src": "/assets/words/ruzhyo-20261204.webp",
+          "label": "ружьё",
+          "sha256": "dd8e4ed634e5cd2bfaa98d3b847cae238feb388891e777c64e54ae3a36ae3a05",
+          "width": 960,
+          "height": 384,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "dd8e4ed634e5cd2bfaa98d3b847cae238feb388891e777c64e54ae3a36ae3a05"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru-noun-20261109-0058-image-pack-20261204-sense",
+      "word_id": "ru-noun-20261109-0058",
+      "label": "чай",
+      "meaning": "чай",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-chay-image",
+          "src": "/assets/words/chay-20261204.webp",
+          "label": "чай",
+          "sha256": "28a292ea54a8f645ef69bd3d9538bf48dfc3c7fd1a9ab511c6e6c851d07a6514",
+          "width": 960,
+          "height": 640,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально."
+        }
+      ]
+    },
+    {
+      "id": "ru-noun-20261109-0069-image-pack-20261204-sense",
+      "word_id": "ru-noun-20261109-0069",
+      "label": "поезд",
+      "meaning": "поезд",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261204-poezd-image",
+          "src": "/assets/words/poezd-20261204.webp",
+          "label": "поезд",
+          "sha256": "0e91fe23d5e1449d6ebb003b32065c93673eb57f738b232e6d8b371c9b0d87ef",
+          "width": 960,
+          "height": 416,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "0e91fe23d5e1449d6ebb003b32065c93673eb57f738b232e6d8b371c9b0d87ef"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bed0bbd0b5d0bdd18c-sense",
+      "word_id": "lex-v2-d0bed0bbd0b5d0bdd18c",
+      "label": "олень",
+      "meaning": "олень",
+      "variants": [
+        {
+          "id": "image-pack-20261204-severnyy-olen-image",
+          "src": "/assets/words/severnyy-olen-20261204.webp",
+          "label": "северный олень",
+          "sha256": "3c57b826d17f9298d58ae4a2516759f5680461cc75fbaee62e9af2b714cf33ed",
+          "width": 877,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261204",
+          "review_note": "Соответствие изображению и словарному значению проверено визуально.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "3c57b826d17f9298d58ae4a2516759f5680461cc75fbaee62e9af2b714cf33ed"
+          }
         }
       ]
     }

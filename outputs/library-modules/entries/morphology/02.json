@@ -64,5 +64,6 @@
 {"id":"image-pack-20261120-7ea474a52ebe","fields":{"morphology":{"status":"pending","data":{}}}},
 {"id":"modular-noun-d4231fc05e54e956ecd0b03d","fields":{"morphology":{"status":"filled","data":{"approved_form_subset":{"status":"machine_checked","usable_for_generation":true,"forms":{"nomn_sing":"каска","nomn_plur":"каски"}}}}}},
 {"id":"modular-noun-be7bcaf5f8bac7dbde17ac38","fields":{"morphology":{"status":"filled","data":{"approved_form_subset":{"status":"machine_checked","usable_for_generation":true,"forms":{"nomn_sing":"точилка","nomn_plur":"точилки"}}}}}},
-{"id":"modular-noun-dc267f15d090c85b96b7e31e","fields":{"morphology":{"status":"filled","data":{"approved_form_subset":{"status":"machine_checked","usable_for_generation":true,"forms":{"nomn_sing":"шашлык"}}}}}}
+{"id":"modular-noun-dc267f15d090c85b96b7e31e","fields":{"morphology":{"status":"filled","data":{"approved_form_subset":{"status":"machine_checked","usable_for_generation":true,"forms":{"nomn_sing":"шашлык"}}}}}},
+{"id":"image-pack-20261204-vorota-futbolnye","fields":{"morphology":{"status":"pending_automatic_analysis","data":{}}}}
 ]

@@ -65,9 +65,14 @@ try{
   async function until(predicate,timeoutMs=20000){const end=Date.now()+timeoutMs;let last,error;while(Date.now()<end){try{last=await evaluate(predicate);if(last)return last}catch(e){error=e.message}await sleep(100)}throw Error('Timed out waiting for '+predicate.slice(0,180)+'; last='+last+'; '+(error||''))}
   async function screenshot(name,{quietMs=0}={}){const capture=async()=>(await cmd('Page.captureScreenshot',{format:'png',captureBeyondViewport:false})).data;const data=quietMs?await captureStableFrame({capture,sleep,quietMs}):await capture();writeFileSync(join(output,name+'.png'),Buffer.from(data,'base64'))}
 
-await probe({cmd,evaluate,until,screenshot,failures,origin,themeIndex});
+try{await probe({cmd,evaluate,until,screenshot,failures,origin,themeIndex});}
+catch(error){
+ console.error('Browser diagnostics',JSON.stringify({exceptions,failures,state:await evaluate("({url:location.href,canvas:document.querySelector('[data-phaser-pilot] canvas')?.dataset})").catch(()=>null)}));
+ await screenshot('failure').catch(()=>{});throw error;
+}
 assert.deepEqual(failures,[],'Missing HTTP resources');
 assert.deepEqual(exceptions,[],'Uncaught browser exceptions');
 }finally{ws?.close();proc.kill('SIGTERM');server.close();server.closeAllConnections();await Promise.race([new Promise(r=>proc.once('exit',r)),sleep(1500)]);try{rmSync(profile,{recursive:true,force:true,maxRetries:5,retryDelay:100})}catch{}}
 
 }
+
