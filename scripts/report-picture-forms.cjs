@@ -1,0 +1,18 @@
+'use strict';
+const fs=require('node:fs'),{generationData}=require('./library-generation-data.cjs');
+const db=require('./library-source.cjs').readSource().db;
+const raw=JSON.parse(fs.readFileSync('public/library.json','utf8')), entries=new Map(db.entries.map(e=>[e.id,e]));
+const pictured=raw.filter(w=>!w.aliasOf&&!w.dataDisputed&&w.variants?.length);
+const nouns=pictured.filter(w=>['noun','NOUN'].includes(w.partOfSpeech));
+const unit=w=>w.variants.some(v=>v.depictedCount===1||w.autoQuantityAllowed&&v.quantityUnit==='inferred');
+const plural=w=>w.verifiedForms?.plural||w.suggestedForms?.plural||w.inflections?.nomn_plur;
+const dim=w=>w.verifiedForms?.diminutive||w.suggestedForms?.diminutive;
+const rows=nouns.map(w=>{const e=entries.get(w.id),m=e?.morphology?.data||{};
+ const reasons=[];if(!dim(w))reasons.push('missing_diminutive');
+ if(!plural(w))reasons.push('missing_nominative_plural');
+ if(!w.countForms)reasons.push(m.counting_enabled===false?'explicit_counting_disabled':'missing_or_excluded_count_forms');
+ if(!w.gender)reasons.push('missing_gender');
+ if(!unit(w))reasons.push(w.autoQuantityAllowed?'image_metadata_or_group':'quantity_policy_excluded');
+ return {id:w.id,label:w.label,diminutive:dim(w)||null,plural:plural(w)||null,countForms:w.countForms||null,unit:unit(w),gender:w.gender,reasons};});
+const out={pictured:pictured.length,picturedNouns:nouns.length,diminutiveImages:nouns.filter(dim).length,pluralImages:nouns.filter(w=>plural(w)&&unit(w)&&(w.autoQuantityAllowed!==false||w.variants.some(v=>v.depictedCount>1))).length,countableImages:nouns.filter(w=>unit(w)&&w.countForms&&w.gender).length,reasons:rows.reduce((a,r)=>{for(const k of r.reasons)a[k]=(a[k]||0)+1;return a;},{}),rows};
+fs.writeFileSync(process.argv[2],JSON.stringify(out,null,2));console.log(JSON.stringify({...out,rows:undefined}));

@@ -77,9 +77,9 @@ const entries=db.entries.map(e=>{
   formMaterials:formMaterials(e),
   ...(scopedIndex.byWord.has(e.id)?{semanticFacts:scopedIndex.byWord.get(e.id)}:{}),
   ...(e.part_of_speech==='adjective'||e.legacy_source?.raw?.part_of_speech==='adjective'?{attributeFacet:scoped.facet(e)}:{}),
-  suggestedForms:{diminutive:require('./library-diminutive-policy.cjs').diminutive(e),plural:e.morphology?.data?.plural_nominative||generated.forms.nomn_plur},
+  suggestedForms:{diminutive:require('./library-diminutive-policy.cjs').diminutive(e),plural:generated.forms.nomn_plur},
    autoQuantityAllowed:generated.autoQuantity,
-  verifiedForms:['verified','approved','editorial_verified'].includes(e.morphology?.data?.review_status)?{diminutive:e.morphology.data.diminutive?require('./library-diminutive-policy.cjs').diminutive(e):undefined,plural:e.morphology.data.plural_nominative}:{},
+  verifiedForms:['verified','approved','editorial_verified'].includes(e.morphology?.data?.review_status)?{diminutive:e.morphology.data.diminutive?require('./library-diminutive-policy.cjs').diminutive(e):undefined,plural:generated.forms.nomn_plur}:{},
   // Exact, undisputed automatic paradigms are usable without a human-review gate.
   // Provenance and disputed analyses remain in the editorial source.
   inflections:generated.forms,inflectionStatus:Object.keys(generated.forms).length?'machine_checked':'not_available',

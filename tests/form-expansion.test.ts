@@ -17,6 +17,8 @@ test('concrete nouns not on a fixed whitelist are eligible for automatic quantit
  assert.equal(autoQuantityAllowed({...base,morphology:{data:{counting_enabled:false}}},forms),false);
  assert.equal(autoQuantityAllowed(base,forms,'NOUN,inan,masc,Sgtm'),false);
  assert.equal(probableUnit(base,{label:'карандаш'},true),true);
+ assert.equal(probableUnit({...base,imageability:undefined},{label:'другая подпись',depiction:'default'},true),true);
+ assert.equal(autoQuantityAllowed({...base,imageability:{level:'low'},illustrations:{senses:[{variants:[{src:'/x.webp'}]}]}},forms),true);
  assert.equal(probableUnit(base,{label:'карандаш',quantity_observation:{count:2}},true),false);
  assert.equal(probableUnit(base,{label:'карандаш',depiction:'группа'},true),false);
 });
@@ -60,4 +62,10 @@ test('quantity eligibility is independent for plural and counting forms',()=>{
  assert.equal(plural.autoQuantity,true);
  assert.equal(plural.forms.nomn_plur,'карандаши');
  assert.equal(plural.countForms,undefined);
+});
+
+test('consensus fills missing paradigms but never overrides a rejected form',()=>{
+ const {generationData}=require('../scripts/library-generation-data.cjs');
+ const w={...base,morphology:{data:{picture_form_consensus:{status:'machine_checked',grammemes:'NOUN,masc',forms:{nomn_sing:'карандаш',nomn_plur:'карандаши',gent_sing:'карандаша',gent_plur:'карандашей'}},form_reviews:{nomn_plur:{status:'rejected'}}}}};
+ const g=generationData(w);assert.equal(g.forms.nomn_plur,undefined);assert.equal(g.gender,'м');assert.equal(g.countForms.five,'карандашей');
 });

@@ -1,0 +1,67 @@
+name: Expand illustrated word forms and measure coverage
+on:
+  push:
+    branches: ['forms/coverage-20261207']
+    paths: ['.github/workflows/picture-form-coverage.yml','scripts/**','tests/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: picture-form-coverage
+  cancel-in-progress: false
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Record baseline with previous policy
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/base" 8f3a125be1fea8c08e9013b7c1770c06041dfd0a
+          cp scripts/report-picture-forms.cjs "$RUNNER_TEMP/base/scripts/"
+          (cd "$RUNNER_TEMP/base" && node scripts/sync-runtime.cjs && node scripts/report-picture-forms.cjs "$RUNNER_TEMP/before.json")
+      - name: Retrieve both dictionary editions and analyze illustrated nouns
+        run: |
+          set -euo pipefail
+          python -m pip install pymorphy3==2.0.6 wordfreq==3.1.1
+          curl -fL --retry 3 --max-time 900 'https://kaikki.org/dictionary/Russian/kaikki.org-dictionary-Russian.jsonl' -o "$RUNNER_TEMP/en.jsonl" &
+          a=$!
+          curl -fL --retry 3 --max-time 900 'https://kaikki.org/ruwiktionary/raw-wiktextract-data.jsonl.gz' -o "$RUNNER_TEMP/ru.jsonl.gz" &
+          b=$!
+          wait "$a"; wait "$b"
+          node scripts/library-source.cjs export > "$RUNNER_TEMP/source.json"
+          python scripts/expand-picture-forms.py "$RUNNER_TEMP/source.json" "$RUNNER_TEMP/en.jsonl" "$RUNNER_TEMP/ru.jsonl.gz" "$RUNNER_TEMP/next.json" "$RUNNER_TEMP/enrichment.json"
+          node scripts/stage-picture-forms.cjs "$RUNNER_TEMP/next.json" "$RUNNER_TEMP/candidate"
+          if test -d "$RUNNER_TEMP/candidate"; then rm -rf outputs/library-modules; mv "$RUNNER_TEMP/candidate" outputs/library-modules; fi
+      - name: Validate data and all relevant task contracts
+        run: |
+          node scripts/sync-runtime.cjs
+          node scripts/check-library-v2.cjs
+          node --experimental-strip-types --test tests/form-expansion.test.ts tests/roadmap-exercises.test.ts tests/transformations.test.ts tests/counting.test.ts tests/material-age-contract.test.ts tests/material-eligibility-regression.test.ts
+          node scripts/report-picture-forms.cjs "$RUNNER_TEMP/after.json"
+          node -e 'const fs=require("fs"),r=n=>JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/"+n+".json"));const a=r("after"),b=r("before");for(const k of ["pictured","picturedNouns","diminutiveImages","pluralImages","countableImages"])console.log(k,b[k],"->",a[k]);'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: picture-form-coverage-report
+          path: |
+            ${{ runner.temp }}/before.json
+            ${{ runner.temp }}/after.json
+            ${{ runner.temp }}/enrichment.json
+      - name: Commit only validated data to working branch
+        if: github.ref_name == 'forms/coverage-20261207'
+        run: |
+          git add -A -- outputs/library-modules
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Enrich illustrated noun forms using dictionary consensus'
+          git push origin HEAD:forms/coverage-20261207

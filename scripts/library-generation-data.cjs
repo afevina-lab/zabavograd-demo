@@ -6,14 +6,17 @@ function generationData(e){
  const disputed=e.editorial?.disputed===true||['rejected','disputed'].includes(e.editorial?.status);
  const safe=p&&p.lemma?.toLocaleLowerCase('ru')===e.lemma.toLocaleLowerCase('ru')&&!p.flags?.some(f=>blocked.has(f))&&p.status!=='rejected'&&p.status!=='disputed';
  const admitted=m.approved_form_subset?.status==='machine_checked'&&m.approved_form_subset.usable_for_generation===true;
- const rawForms=disputed?{}:admitted?m.approved_form_subset.forms:safe?p.forms||{}:{};
+ const consensus=m.picture_form_consensus?.status==='machine_checked'?m.picture_form_consensus:{};
+ const direct={nomn_sing:m.count_one,nomn_plur:m.plural_nominative,gent_sing:m.genitive_singular||m.count_three,gent_plur:m.genitive_plural||m.count_five};
+ const explicit=Object.fromEntries(Object.entries(direct).filter(([k,v])=>typeof v==='string'&&v.trim()));
+ const rawForms=disputed?{}:{...(consensus.forms||{}),...(admitted?m.approved_form_subset.forms:safe?p.forms||{}:{}),...explicit};
  const formReviews=m.form_reviews||{};
  const forms=Object.fromEntries(Object.entries(rawForms).filter(([key,value])=>typeof value==='string'&&value.trim()&&!['disputed','rejected'].includes(formReviews[key]?.status)&&formReviews[key]?.disputed!==true));
- const gram=(safe?p.grammemes:'')||'',match=gram.match(/\b(masc|femn|neut)\b/);
+ const gram=(safe?p.grammemes:consensus.grammemes)||'',match=gram.match(/\b(masc|femn|neut)\b/);
  const gender=['rejected','disputed'].includes(m.gender_review?.status)?null:m.gender||({masc:'м',femn:'ж',neut:'ср'}[match?.[1]])||null;
  const autoQuantity=!disputed&&autoQuantityAllowed(e,forms,gram);
  const counting=!disputed&&m.counting_enabled!==false&&(m.counting_enabled===true||autoQuantity);
- const countForms=counting&&!['disputed','rejected'].includes(m.counting_review?.status)?{one:m.count_one||forms.nomn_sing,two:m.count_three||forms.gent_sing,five:m.count_five||forms.gent_plur}:undefined;
+ const countForms=counting&&!['disputed','rejected'].includes(m.counting_review?.status)?{one:forms.nomn_sing,two:forms.gent_sing,five:forms.gent_plur}:undefined;
  return {forms,gender,autoQuantity,countForms:countForms?.one&&countForms.two&&countForms.five?countForms:undefined,disputed};
 }
 module.exports={generationData};
