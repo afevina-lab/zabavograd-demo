@@ -1,140 +1,5 @@
 [
   {
-    "id": "ru-home-20261105-b8a6519",
-    "lemma": "скотч",
-    "weight": 60
-  },
-  {
-    "id": "ru-action-20261109-0251",
-    "lemma": "шуметь",
-    "weight": 59.9
-  },
-  {
-    "id": "ru-attr-20261109-131",
-    "lemma": "отдельно",
-    "weight": 59.9
-  },
-  {
-    "id": "ru-new-20261102-0045",
-    "lemma": "маркер",
-    "weight": 59.9
-  },
-  {
-    "id": "ru-action-20261109-0207",
-    "lemma": "спасать",
-    "weight": 59.89
-  },
-  {
-    "id": "ru-attr-20261109-097",
-    "lemma": "разный",
-    "weight": 59.85
-  },
-  {
-    "id": "ru-sem-20261105-d5613d0a",
-    "lemma": "варить",
-    "weight": 59.81
-  },
-  {
-    "id": "ru-attr-20261109-175",
-    "lemma": "слабо",
-    "weight": 59.8
-  },
-  {
-    "id": "ru-sem-20261105-dc3979a9",
-    "lemma": "печь",
-    "weight": 59.79
-  },
-  {
-    "id": "lex-v2-d0b7d0bed0bbd0bed182d0b0d18f20d180d18bd0b1d0bad0b0",
-    "lemma": "золотая рыбка",
-    "weight": 59.68
-  },
-  {
-    "id": "lex-v2-d0bcd0bed180d181d0bad0bed0b920d0bad0bed0bdd191d0ba",
-    "lemma": "морской конёк",
-    "weight": 59.68
-  },
-  {
-    "id": "ru-noun-20261109-0024",
-    "lemma": "ремень",
-    "weight": 59.65
-  },
-  {
-    "id": "ru-new-20261102-0085",
-    "lemma": "треугольник",
-    "weight": 59.6
-  },
-  {
-    "id": "ru-noun-20261109-0097",
-    "lemma": "холм",
-    "weight": 59.6
-  },
-  {
-    "id": "useful-20261113-d18fd0bcd0b0",
-    "lemma": "яма",
-    "weight": 59.6
-  },
-  {
-    "id": "ru-sem-20261105-f4d50744",
-    "lemma": "сухой",
-    "weight": 59.53
-  },
-  {
-    "id": "lex-v2-d0b2d0bed0bbd188d0b5d0b1d0bdd0b8d186d0b0",
-    "lemma": "волшебница",
-    "weight": 59.5
-  },
-  {
-    "id": "ru-home-20261105-3bc32fc",
-    "lemma": "средство для мытья посуды",
-    "weight": 59.48
-  },
-  {
-    "id": "ru-home-20261105-a0e6fb39",
-    "lemma": "гладильная доска",
-    "weight": 59.48
-  },
-  {
-    "id": "ru-home-20261105-d44bce60",
-    "lemma": "сушилка для белья",
-    "weight": 59.48
-  },
-  {
-    "id": "ru-home-20261105-f5cb09d3",
-    "lemma": "стиральный порошок",
-    "weight": 59.48
-  },
-  {
-    "id": "modular-noun-5855ad0b18913f89d3cbf54c",
-    "lemma": "покупка",
-    "weight": 59.46
-  },
-  {
-    "id": "ru-editorial-gap-20261123-2d7a9783377d7d54",
-    "lemma": "шерсть",
-    "weight": 59.45
-  },
-  {
-    "id": "ru-action-20261109-0023",
-    "lemma": "глотать",
-    "weight": 59.4
-  },
-  {
-    "id": "ru-action-20261109-0151",
-    "lemma": "приносить",
-    "weight": 59.4
-  },
-  {
-    "id": "ru-plant-20261104-d181d0b5d0bcd0b5d187d0bad0be",
-    "lemma": "семечко",
-    "weight": 59.4
-  },
-  {
-    "id": "lex-v2-d0bad0bed0bbd0bed180d0b0d0b4d181d0bad0b8d0b920d0b6d183d0ba",
-    "lemma": "колорадский жук",
-    "weight": 59.32
-  },
-  {
     "id": "lex-v2-d0bcd0b0d0b9d181d0bad0b8d0b920d0b6d183d0ba",
     "lemma": "майский жук",
     "weight": 59.32
@@ -198,5 +63,140 @@
     "id": "lex-v2-d0b2d0bed0bbd187d0bed0bdd0bed0ba",
     "lemma": "волчонок",
     "weight": 59.04
+  },
+  {
+    "id": "ru-attr-20261109-068",
+    "lemma": "грустный",
+    "weight": 59.04
+  },
+  {
+    "id": "lex-v2-d0bcd0bed180d18fd0ba",
+    "lemma": "моряк",
+    "weight": 59
+  },
+  {
+    "id": "lex-v2-d180d18bd0b1d0b02dd0bcd0b5d187",
+    "lemma": "рыба-меч",
+    "weight": 59
+  },
+  {
+    "id": "modular-noun-16453926b0a24669c5bc84b9",
+    "lemma": "замочная скважина",
+    "weight": 59
+  },
+  {
+    "id": "ru-noun-20261109-0065",
+    "lemma": "пюре",
+    "weight": 59
+  },
+  {
+    "id": "ru-new-20261102-0096",
+    "lemma": "шар",
+    "weight": 58.94
+  },
+  {
+    "id": "ru-r-add-d0bcd0b0d180d181",
+    "lemma": "марс",
+    "weight": 58.9
+  },
+  {
+    "id": "ru-sem-20261105-ab4c872f",
+    "lemma": "тупой",
+    "weight": 58.9
+  },
+  {
+    "id": "ru-action-20261109-0141",
+    "lemma": "поливать",
+    "weight": 58.89
+  },
+  {
+    "id": "lex-v2-d0bed0b1d0b8d0b4d0b0",
+    "lemma": "обида",
+    "weight": 58.85
+  },
+  {
+    "id": "ru-attr-20261109-036",
+    "lemma": "кривой",
+    "weight": 58.8
+  },
+  {
+    "id": "modular-noun-79a2b0fa18b77d1eac2311e4",
+    "lemma": "ученик",
+    "weight": 58.76
+  },
+  {
+    "id": "ru-gen-20261104-insect",
+    "lemma": "насекомое",
+    "weight": 58.66
+  },
+  {
+    "id": "modular-noun-ec2f763fe6e323c8bd51c9c5",
+    "lemma": "монета",
+    "weight": 58.6
+  },
+  {
+    "id": "ru-attr-20261109-104",
+    "lemma": "слабый",
+    "weight": 58.5
+  },
+  {
+    "id": "ru-noun-20261109-0007",
+    "lemma": "кофта",
+    "weight": 58.5
+  },
+  {
+    "id": "lex-v2-d181d0bfd0bed180d182d181d0bcd0b5d0bd",
+    "lemma": "спортсмен",
+    "weight": 58.4
+  },
+  {
+    "id": "ru-home-20261105-d63a138e",
+    "lemma": "подъезд",
+    "weight": 58.4
+  },
+  {
+    "id": "ru-noun-extra-20261109-039",
+    "lemma": "океан",
+    "weight": 58.4
+  },
+  {
+    "id": "ru-attr-20261109-082",
+    "lemma": "свежий",
+    "weight": 58.33
+  },
+  {
+    "id": "ru-r-add-d0bad0b8d180d0bfd0b8d187",
+    "lemma": "кирпич",
+    "weight": 58.3
+  },
+  {
+    "id": "lex-v2-d0b3d183d181d0b5d0bdd0b8d186d0b0",
+    "lemma": "гусеница",
+    "weight": 58.24
+  },
+  {
+    "id": "ru-home-20261105-c2aed056",
+    "lemma": "дача",
+    "weight": 58.22
+  },
+  {
+    "id": "ru-sem-20261105-45f4b504",
+    "lemma": "чистить",
+    "weight": 58.21
+  },
+  {
+    "id": "ru-attr-20261109-028",
+    "lemma": "крупный",
+    "weight": 58.2
+  },
+  {
+    "id": "ru-r-add-d0b4d180d0b0d0bad0b0",
+    "lemma": "драка",
+    "weight": 58.2
+  },
+  {
+    "id": "ru-sem-20261105-6fb63dd2",
+    "lemma": "грязный",
+    "weight": 58.2
   }
 ]

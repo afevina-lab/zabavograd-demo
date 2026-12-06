@@ -1,140 +1,5 @@
 [
   {
-    "id": "ru-attr-20261109-068",
-    "lemma": "грустный",
-    "weight": 59.04
-  },
-  {
-    "id": "lex-v2-d0bcd0bed180d18fd0ba",
-    "lemma": "моряк",
-    "weight": 59
-  },
-  {
-    "id": "lex-v2-d180d18bd0b1d0b02dd0bcd0b5d187",
-    "lemma": "рыба-меч",
-    "weight": 59
-  },
-  {
-    "id": "modular-noun-16453926b0a24669c5bc84b9",
-    "lemma": "замочная скважина",
-    "weight": 59
-  },
-  {
-    "id": "ru-noun-20261109-0065",
-    "lemma": "пюре",
-    "weight": 59
-  },
-  {
-    "id": "ru-new-20261102-0096",
-    "lemma": "шар",
-    "weight": 58.94
-  },
-  {
-    "id": "ru-r-add-d0bcd0b0d180d181",
-    "lemma": "марс",
-    "weight": 58.9
-  },
-  {
-    "id": "ru-sem-20261105-ab4c872f",
-    "lemma": "тупой",
-    "weight": 58.9
-  },
-  {
-    "id": "ru-action-20261109-0141",
-    "lemma": "поливать",
-    "weight": 58.89
-  },
-  {
-    "id": "lex-v2-d0bed0b1d0b8d0b4d0b0",
-    "lemma": "обида",
-    "weight": 58.85
-  },
-  {
-    "id": "ru-attr-20261109-036",
-    "lemma": "кривой",
-    "weight": 58.8
-  },
-  {
-    "id": "modular-noun-79a2b0fa18b77d1eac2311e4",
-    "lemma": "ученик",
-    "weight": 58.76
-  },
-  {
-    "id": "ru-gen-20261104-insect",
-    "lemma": "насекомое",
-    "weight": 58.66
-  },
-  {
-    "id": "modular-noun-ec2f763fe6e323c8bd51c9c5",
-    "lemma": "монета",
-    "weight": 58.6
-  },
-  {
-    "id": "ru-attr-20261109-104",
-    "lemma": "слабый",
-    "weight": 58.5
-  },
-  {
-    "id": "ru-noun-20261109-0007",
-    "lemma": "кофта",
-    "weight": 58.5
-  },
-  {
-    "id": "lex-v2-d181d0bfd0bed180d182d181d0bcd0b5d0bd",
-    "lemma": "спортсмен",
-    "weight": 58.4
-  },
-  {
-    "id": "ru-home-20261105-d63a138e",
-    "lemma": "подъезд",
-    "weight": 58.4
-  },
-  {
-    "id": "ru-noun-extra-20261109-039",
-    "lemma": "океан",
-    "weight": 58.4
-  },
-  {
-    "id": "ru-attr-20261109-082",
-    "lemma": "свежий",
-    "weight": 58.33
-  },
-  {
-    "id": "ru-r-add-d0bad0b8d180d0bfd0b8d187",
-    "lemma": "кирпич",
-    "weight": 58.3
-  },
-  {
-    "id": "lex-v2-d0b3d183d181d0b5d0bdd0b8d186d0b0",
-    "lemma": "гусеница",
-    "weight": 58.24
-  },
-  {
-    "id": "ru-home-20261105-c2aed056",
-    "lemma": "дача",
-    "weight": 58.22
-  },
-  {
-    "id": "ru-sem-20261105-45f4b504",
-    "lemma": "чистить",
-    "weight": 58.21
-  },
-  {
-    "id": "ru-attr-20261109-028",
-    "lemma": "крупный",
-    "weight": 58.2
-  },
-  {
-    "id": "ru-r-add-d0b4d180d0b0d0bad0b0",
-    "lemma": "драка",
-    "weight": 58.2
-  },
-  {
-    "id": "ru-sem-20261105-6fb63dd2",
-    "lemma": "грязный",
-    "weight": 58.2
-  },
-  {
     "id": "ru-plant-20261104-d18fd0b3d0bed0b4d0b0",
     "lemma": "ягода",
     "weight": 58.19
@@ -148,11 +13,6 @@
     "id": "ru-attr-20261109-025",
     "lemma": "узкий",
     "weight": 58.16
-  },
-  {
-    "id": "ru-home-20261105-c0df24fa",
-    "lemma": "кабинет",
-    "weight": 58.15
   },
   {
     "id": "lex-v2-d0bad0bed181d0b8d187d0bad0b0",
@@ -198,5 +58,145 @@
     "id": "lex-v2-d0bfd183d0bfd0bed0ba",
     "lemma": "пупок",
     "weight": 57.8
+  },
+  {
+    "id": "ru-editorial-gap-20261123-2ba91fdab4a76ca8",
+    "lemma": "дверца",
+    "weight": 57.8
+  },
+  {
+    "id": "useful-20261113-d0bfd0b5d0bdd0b0",
+    "lemma": "пена",
+    "weight": 57.8
+  },
+  {
+    "id": "ru-home-20261105-89ad3e8",
+    "lemma": "шампунь",
+    "weight": 57.75
+  },
+  {
+    "id": "ru-sem-20261105-e61e389e",
+    "lemma": "жарить",
+    "weight": 57.73
+  },
+  {
+    "id": "ru-noun-20261109-0041",
+    "lemma": "волчок",
+    "weight": 57.7
+  },
+  {
+    "id": "ru-home-20261105-91ca6828",
+    "lemma": "балкон",
+    "weight": 57.63
+  },
+  {
+    "id": "ru-noun-20261109-0059",
+    "lemma": "компот",
+    "weight": 57.6
+  },
+  {
+    "id": "ru-noun-extra-20261109-004",
+    "lemma": "макароны",
+    "weight": 57.6
+  },
+  {
+    "id": "ru-action-20261109-0054",
+    "lemma": "засыпать",
+    "weight": 57.5
+  },
+  {
+    "id": "ru-new-20261102-0079",
+    "lemma": "рычать",
+    "weight": 57.5
+  },
+  {
+    "id": "ru-action-20261109-0163",
+    "lemma": "прощаться",
+    "weight": 57.43
+  },
+  {
+    "id": "ru-noun-extra-20261109-020",
+    "lemma": "санки",
+    "weight": 57.41
+  },
+  {
+    "id": "ru-action-20261109-0233",
+    "lemma": "умываться",
+    "weight": 57.4
+  },
+  {
+    "id": "ru-attr-20261109-071",
+    "lemma": "спокойный",
+    "weight": 57.4
+  },
+  {
+    "id": "ru-attr-20261109-077",
+    "lemma": "молодой",
+    "weight": 57.4
+  },
+  {
+    "id": "ru-new-20261102-0022",
+    "lemma": "рог",
+    "weight": 57.3
+  },
+  {
+    "id": "ru-action-20261109-0111",
+    "lemma": "обнимать",
+    "weight": 57.27
+  },
+  {
+    "id": "ru-attr-20261109-085",
+    "lemma": "осенний",
+    "weight": 57.27
+  },
+  {
+    "id": "modular-noun-1271a15ab70a3a716fbcb331",
+    "lemma": "дневник",
+    "weight": 57.21
+  },
+  {
+    "id": "lex-v2-d0bcd0b5d0b4d0b2d0b5d0b6d0bed0bdd0bed0ba",
+    "lemma": "медвежонок",
+    "weight": 57.16
+  },
+  {
+    "id": "ru-home-20261105-8022030e",
+    "lemma": "унитаз",
+    "weight": 57.1
+  },
+  {
+    "id": "lex-v2-d0bfd0b0d181d181d0b0d0b6d0b8d180",
+    "lemma": "пассажир",
+    "weight": 57.09
+  },
+  {
+    "id": "ru-action-20261109-0165",
+    "lemma": "прятаться",
+    "weight": 57
+  },
+  {
+    "id": "ru-attr-20261109-029",
+    "lemma": "мелкий",
+    "weight": 57
+  },
+  {
+    "id": "ru-attr-20261109-052",
+    "lemma": "колючий",
+    "weight": 57
+  },
+  {
+    "id": "ru-noun-20261109-0038",
+    "lemma": "ведёрко",
+    "weight": 57
+  },
+  {
+    "id": "ru-sem-20261105-c02aa5dd",
+    "lemma": "выключать",
+    "weight": 57
+  },
+  {
+    "id": "lex-v2-d0bed181d191d0bb",
+    "lemma": "осёл",
+    "weight": 56.97
   }
 ]

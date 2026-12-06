@@ -1,100 +1,5 @@
 [
   {
-    "id": "lex-v2-d181d182d0b0d180d0b8d0ba",
-    "lemma": "старик",
-    "weight": 68.1
-  },
-  {
-    "id": "ru-attr-20261109-035",
-    "lemma": "прямой",
-    "weight": 68.1
-  },
-  {
-    "id": "ru-r-add-d0b7d0b0d0b2d182d180d0b0d0ba",
-    "lemma": "завтрак",
-    "weight": 68.1
-  },
-  {
-    "id": "lex-v2-d0bfd180d0b8d0bdd186",
-    "lemma": "принц",
-    "weight": 68.03
-  },
-  {
-    "id": "ru-gen-20261104-dishes",
-    "lemma": "посуда",
-    "weight": 67.9
-  },
-  {
-    "id": "ru-attr-20261109-004",
-    "lemma": "голубой",
-    "weight": 67.8
-  },
-  {
-    "id": "ru-attr-20261109-100",
-    "lemma": "громкий",
-    "weight": 67.8
-  },
-  {
-    "id": "ru-action-20261109-0005",
-    "lemma": "бояться",
-    "weight": 67.7
-  },
-  {
-    "id": "ru-action-20261109-0213",
-    "lemma": "становиться",
-    "weight": 67.7
-  },
-  {
-    "id": "ru-home-20261105-444ca938",
-    "lemma": "чайник",
-    "weight": 67.7
-  },
-  {
-    "id": "useful-20261113-d0b7d0b0d0bb",
-    "lemma": "зал",
-    "weight": 67.7
-  },
-  {
-    "id": "ru-plant-20261104-d186d0b2d0b5d182d0bdd0b0d18f20d0bad0b0d0bfd183d181d182d0b0",
-    "lemma": "цветная капуста",
-    "weight": 67.68
-  },
-  {
-    "id": "modular-noun-e9693d582998baffb250aed3",
-    "lemma": "Снегурочка",
-    "weight": 67.6
-  },
-  {
-    "id": "ru-attr-20261109-180",
-    "lemma": "жарко",
-    "weight": 67.55
-  },
-  {
-    "id": "ru-plant-20261104-d180d0b0d181d182d0b5d0bdd0b8d0b5",
-    "lemma": "растение",
-    "weight": 67.53
-  },
-  {
-    "id": "ru-r-add-d184d0bed182d0bed0b3d180d0b0d184d0b8d18f",
-    "lemma": "фотография",
-    "weight": 67.53
-  },
-  {
-    "id": "ru-action-20261109-0114",
-    "lemma": "одеваться",
-    "weight": 67.5
-  },
-  {
-    "id": "ru-action-20261109-0241",
-    "lemma": "хотеть",
-    "weight": 67.5
-  },
-  {
-    "id": "ru-attr-20261109-165",
-    "lemma": "часто",
-    "weight": 67.49
-  },
-  {
     "id": "modular-noun-12b8ac91ffa3728225326545",
     "lemma": "новогодняя ёлка",
     "weight": 67.48
@@ -198,5 +103,100 @@
     "id": "modular-noun-52f587b04d8dd80d4cb97048",
     "lemma": "лекарство",
     "weight": 66.99
+  },
+  {
+    "id": "ru-attr-20261109-007",
+    "lemma": "фиолетовый",
+    "weight": 66.95
+  },
+  {
+    "id": "modular-noun-e4b16ee4be9e8cdeab4548ad",
+    "lemma": "сад",
+    "weight": 66.93
+  },
+  {
+    "id": "ru-noun-extra-20261109-048",
+    "lemma": "самолёт",
+    "weight": 66.93
+  },
+  {
+    "id": "ru-action-20261109-0118",
+    "lemma": "отдыхать",
+    "weight": 66.9
+  },
+  {
+    "id": "ru-attr-20261109-039",
+    "lemma": "холодный",
+    "weight": 66.9
+  },
+  {
+    "id": "ru-sem-20261105-ba58b1c2",
+    "lemma": "мокрый",
+    "weight": 66.9
+  },
+  {
+    "id": "ru-sem-20261105-f1de7375",
+    "lemma": "мягкий",
+    "weight": 66.9
+  },
+  {
+    "id": "ru-home-20261105-5e049672",
+    "lemma": "стиральная машина",
+    "weight": 66.85
+  },
+  {
+    "id": "ru-action-20261109-0210",
+    "lemma": "спрашивать",
+    "weight": 66.71
+  },
+  {
+    "id": "ru-action-20261109-0104",
+    "lemma": "находить",
+    "weight": 66.7
+  },
+  {
+    "id": "lex-v2-d0b1d0bbd0b8d0b7d0bdd0b5d186d18b",
+    "lemma": "близнецы",
+    "weight": 66.6
+  },
+  {
+    "id": "lex-v2-d182d0b5d0bbd0be",
+    "lemma": "тело",
+    "weight": 66.6
+  },
+  {
+    "id": "ru-action-20261109-0137",
+    "lemma": "подниматься",
+    "weight": 66.6
+  },
+  {
+    "id": "ru-attr-20261109-044",
+    "lemma": "сладкий",
+    "weight": 66.6
+  },
+  {
+    "id": "ru-editorial-gap-20261123-f544370d096c311e",
+    "lemma": "ножка",
+    "weight": 66.5
+  },
+  {
+    "id": "ru-new-20261102-0070",
+    "lemma": "король",
+    "weight": 66.5
+  },
+  {
+    "id": "ru-new-20261102-0080",
+    "lemma": "строить",
+    "weight": 66.5
+  },
+  {
+    "id": "ru-new-20261102-0115",
+    "lemma": "октябрь",
+    "weight": 66.5
+  },
+  {
+    "id": "ru-r-add-d180d0bed0b7d0bed0b2d18bd0b9",
+    "lemma": "розовый",
+    "weight": 66.5
   }
 ]

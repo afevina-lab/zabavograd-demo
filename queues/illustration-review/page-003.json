@@ -1,55 +1,5 @@
 [
   {
-    "id": "lex-v2-d0bcd0bed180d181d0bad0b0d18f20d181d0b2d0b8d0bdd0bad0b0",
-    "lemma": "морская свинка",
-    "weight": 75.93
-  },
-  {
-    "id": "ru-home-20261105-2de40894",
-    "lemma": "комната",
-    "weight": 75.8
-  },
-  {
-    "id": "ru-attr-20261109-002",
-    "lemma": "чёрный",
-    "weight": 75.78
-  },
-  {
-    "id": "ru-attr-20261109-133",
-    "lemma": "трудно",
-    "weight": 75.73
-  },
-  {
-    "id": "ru-action-20261109-0088",
-    "lemma": "любить",
-    "weight": 75.5
-  },
-  {
-    "id": "ru-r-add-d0b2d0b5d182d0b5d180",
-    "lemma": "ветер",
-    "weight": 75.5
-  },
-  {
-    "id": "lex-v2-d183d185d0be",
-    "lemma": "ухо",
-    "weight": 75.4
-  },
-  {
-    "id": "ru-attr-20261109-112",
-    "lemma": "красивый",
-    "weight": 75.36
-  },
-  {
-    "id": "ru-attr-20261109-121",
-    "lemma": "весело",
-    "weight": 75.32
-  },
-  {
-    "id": "ru-action-20261109-0197",
-    "lemma": "слушать",
-    "weight": 75.24
-  },
-  {
     "id": "ru-action-20261109-0173",
     "lemma": "разговаривать",
     "weight": 75.2
@@ -63,11 +13,6 @@
     "id": "ru-noun-extra-20261109-029",
     "lemma": "снег",
     "weight": 75.13
-  },
-  {
-    "id": "ru-gen-20261104-bird",
-    "lemma": "птица",
-    "weight": 75.11
   },
   {
     "id": "ru-action-20261109-0092",
@@ -105,11 +50,6 @@
     "weight": 74.66
   },
   {
-    "id": "ru-noun-20261109-0061",
-    "lemma": "суп",
-    "weight": 74.61
-  },
-  {
     "id": "lex-v2-d0b6d0b5d0bdd189d0b8d0bdd0b0",
     "lemma": "женщина",
     "weight": 74.6
@@ -127,11 +67,6 @@
   {
     "id": "ru-attr-20261109-174",
     "lemma": "сильно",
-    "weight": 74.4
-  },
-  {
-    "id": "ru-noun-20261109-0100",
-    "lemma": "камень",
     "weight": 74.4
   },
   {
@@ -195,8 +130,73 @@
     "weight": 73.8
   },
   {
-    "id": "ru-home-20261105-5db28abf",
-    "lemma": "банка",
-    "weight": 73.67
+    "id": "ru-attr-20261109-132",
+    "lemma": "легко",
+    "weight": 73.64
+  },
+  {
+    "id": "ru-attr-20261109-126",
+    "lemma": "правильно",
+    "weight": 73.6
+  },
+  {
+    "id": "ru-noun-20261109-0079",
+    "lemma": "улица",
+    "weight": 73.5
+  },
+  {
+    "id": "ru-plant-20261104-d18fd0b1d0bbd0bed0bad0be",
+    "lemma": "яблоко",
+    "weight": 73.42
+  },
+  {
+    "id": "ru-home-20261105-1e2c3905",
+    "lemma": "стакан",
+    "weight": 73.4
+  },
+  {
+    "id": "ru-action-20261109-0117",
+    "lemma": "отдавать",
+    "weight": 73.32
+  },
+  {
+    "id": "modular-noun-be1529175d30a3c3126c28e2",
+    "lemma": "мясо",
+    "weight": 73.3
+  },
+  {
+    "id": "ru-noun-20261109-0092",
+    "lemma": "поле",
+    "weight": 73.2
+  },
+  {
+    "id": "ru-action-20261109-0081",
+    "lemma": "лежать",
+    "weight": 73.19
+  },
+  {
+    "id": "ru-noun-20261109-0062",
+    "lemma": "каша",
+    "weight": 73.17
+  },
+  {
+    "id": "ru-gen-20261104-clothes",
+    "lemma": "одежда",
+    "weight": 73.11
+  },
+  {
+    "id": "ru-attr-20261109-003",
+    "lemma": "синий",
+    "weight": 72.9
+  },
+  {
+    "id": "ru-action-20261109-0128",
+    "lemma": "писать",
+    "weight": 72.86
+  },
+  {
+    "id": "ru-attr-20261109-155",
+    "lemma": "потом",
+    "weight": 72.8
   }
 ]

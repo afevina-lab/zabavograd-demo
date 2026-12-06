@@ -1,100 +1,5 @@
 [
   {
-    "id": "ru-action-20261109-0012",
-    "lemma": "вставать",
-    "weight": 69.7
-  },
-  {
-    "id": "ru-attr-20261109-139",
-    "lemma": "справа",
-    "weight": 69.7
-  },
-  {
-    "id": "ru-noun-20261109-0058",
-    "lemma": "чай",
-    "weight": 69.7
-  },
-  {
-    "id": "ru-attr-20261109-144",
-    "lemma": "близко",
-    "weight": 69.61
-  },
-  {
-    "id": "ru-attr-20261109-127",
-    "lemma": "неправильно",
-    "weight": 69.6
-  },
-  {
-    "id": "ru-action-20261109-0127",
-    "lemma": "петь",
-    "weight": 69.51
-  },
-  {
-    "id": "ru-action-20261109-0216",
-    "lemma": "считать",
-    "weight": 69.5
-  },
-  {
-    "id": "ru-action-20261109-0217",
-    "lemma": "танцевать",
-    "weight": 69.5
-  },
-  {
-    "id": "ru-noun-20261109-0069",
-    "lemma": "поезд",
-    "weight": 69.5
-  },
-  {
-    "id": "ru-noun-extra-20261109-011",
-    "lemma": "печенье",
-    "weight": 69.5
-  },
-  {
-    "id": "ru-attr-20261109-151",
-    "lemma": "вокруг",
-    "weight": 69.44
-  },
-  {
-    "id": "ru-home-20261105-42e89bf4",
-    "lemma": "дверной звонок",
-    "weight": 69.44
-  },
-  {
-    "id": "ru-sem-20261105-50d9efe5",
-    "lemma": "старый",
-    "weight": 69.32
-  },
-  {
-    "id": "modular-noun-f0dd6315c85b71c705f426c6",
-    "lemma": "колесо",
-    "weight": 69.3
-  },
-  {
-    "id": "ru-attr-20261109-115",
-    "lemma": "громко",
-    "weight": 69.3
-  },
-  {
-    "id": "ru-attr-20261109-137",
-    "lemma": "внизу",
-    "weight": 69.27
-  },
-  {
-    "id": "ru-attr-20261109-152",
-    "lemma": "высоко",
-    "weight": 69.25
-  },
-  {
-    "id": "modular-noun-a0978dbda5cf699e1dcdf8e1",
-    "lemma": "растительное масло",
-    "weight": 69.2
-  },
-  {
-    "id": "ru-noun-extra-20261109-025",
-    "lemma": "школа",
-    "weight": 69.2
-  },
-  {
     "id": "ru-home-20261105-383c63b3",
     "lemma": "мыло",
     "weight": 69.19
@@ -198,5 +103,100 @@
     "id": "ru-r-add-d0bad0b2d0b0d180d182d0b8d180d0b0",
     "lemma": "квартира",
     "weight": 68.13
+  },
+  {
+    "id": "lex-v2-d181d182d0b0d180d0b8d0ba",
+    "lemma": "старик",
+    "weight": 68.1
+  },
+  {
+    "id": "ru-attr-20261109-035",
+    "lemma": "прямой",
+    "weight": 68.1
+  },
+  {
+    "id": "ru-r-add-d0b7d0b0d0b2d182d180d0b0d0ba",
+    "lemma": "завтрак",
+    "weight": 68.1
+  },
+  {
+    "id": "lex-v2-d0bfd180d0b8d0bdd186",
+    "lemma": "принц",
+    "weight": 68.03
+  },
+  {
+    "id": "ru-gen-20261104-dishes",
+    "lemma": "посуда",
+    "weight": 67.9
+  },
+  {
+    "id": "ru-attr-20261109-004",
+    "lemma": "голубой",
+    "weight": 67.8
+  },
+  {
+    "id": "ru-attr-20261109-100",
+    "lemma": "громкий",
+    "weight": 67.8
+  },
+  {
+    "id": "ru-action-20261109-0005",
+    "lemma": "бояться",
+    "weight": 67.7
+  },
+  {
+    "id": "ru-action-20261109-0213",
+    "lemma": "становиться",
+    "weight": 67.7
+  },
+  {
+    "id": "ru-home-20261105-444ca938",
+    "lemma": "чайник",
+    "weight": 67.7
+  },
+  {
+    "id": "useful-20261113-d0b7d0b0d0bb",
+    "lemma": "зал",
+    "weight": 67.7
+  },
+  {
+    "id": "ru-plant-20261104-d186d0b2d0b5d182d0bdd0b0d18f20d0bad0b0d0bfd183d181d182d0b0",
+    "lemma": "цветная капуста",
+    "weight": 67.68
+  },
+  {
+    "id": "modular-noun-e9693d582998baffb250aed3",
+    "lemma": "Снегурочка",
+    "weight": 67.6
+  },
+  {
+    "id": "ru-attr-20261109-180",
+    "lemma": "жарко",
+    "weight": 67.55
+  },
+  {
+    "id": "ru-plant-20261104-d180d0b0d181d182d0b5d0bdd0b8d0b5",
+    "lemma": "растение",
+    "weight": 67.53
+  },
+  {
+    "id": "ru-r-add-d184d0bed182d0bed0b3d180d0b0d184d0b8d18f",
+    "lemma": "фотография",
+    "weight": 67.53
+  },
+  {
+    "id": "ru-action-20261109-0114",
+    "lemma": "одеваться",
+    "weight": 67.5
+  },
+  {
+    "id": "ru-action-20261109-0241",
+    "lemma": "хотеть",
+    "weight": 67.5
+  },
+  {
+    "id": "ru-attr-20261109-165",
+    "lemma": "часто",
+    "weight": 67.49
   }
 ]

@@ -1,105 +1,5 @@
 [
   {
-    "id": "lex-v2-d0bad183d0bbd0b0d0ba",
-    "lemma": "кулак",
-    "weight": 65.8
-  },
-  {
-    "id": "ru-new-20261102-0121",
-    "lemma": "четверг",
-    "weight": 65.8
-  },
-  {
-    "id": "ru-action-20261109-0015",
-    "lemma": "выбирать",
-    "weight": 65.71
-  },
-  {
-    "id": "ru-editorial-gap-20261123-edf837b9e99a588d",
-    "lemma": "сиденье",
-    "weight": 65.7
-  },
-  {
-    "id": "ru-home-20261105-314a1d69",
-    "lemma": "ноутбук",
-    "weight": 65.7
-  },
-  {
-    "id": "ru-new-20261102-0108",
-    "lemma": "февраль",
-    "weight": 65.66
-  },
-  {
-    "id": "lex-v2-d0bad0bed0bbd0b5d0bdd0be",
-    "lemma": "колено",
-    "weight": 65.6
-  },
-  {
-    "id": "ru-action-20261109-0202",
-    "lemma": "снимать",
-    "weight": 65.6
-  },
-  {
-    "id": "ru-noun-extra-20261109-005",
-    "lemma": "кофе",
-    "weight": 65.59
-  },
-  {
-    "id": "lex-v2-d0bbd0b0d0b4d0bed0bdd18c",
-    "lemma": "ладонь",
-    "weight": 65.57
-  },
-  {
-    "id": "modular-noun-51cdccb8236d89f32d3da689",
-    "lemma": "класс",
-    "weight": 65.53
-  },
-  {
-    "id": "ru-home-20261105-515322e7",
-    "lemma": "коридор",
-    "weight": 65.51
-  },
-  {
-    "id": "ru-attr-20261109-022",
-    "lemma": "длинный",
-    "weight": 65.5
-  },
-  {
-    "id": "ru-action-20261109-0149",
-    "lemma": "приглашать",
-    "weight": 65.4
-  },
-  {
-    "id": "ru-new-20261102-0122",
-    "lemma": "пятница",
-    "weight": 65.4
-  },
-  {
-    "id": "ru-new-20261102-0117",
-    "lemma": "декабрь",
-    "weight": 65.39
-  },
-  {
-    "id": "ru-sem-20261105-cd915596",
-    "lemma": "чистый",
-    "weight": 65.39
-  },
-  {
-    "id": "ru-noun-20261109-0089",
-    "lemma": "деревня",
-    "weight": 65.31
-  },
-  {
-    "id": "ru-new-20261102-0113",
-    "lemma": "август",
-    "weight": 65.25
-  },
-  {
-    "id": "ru-sem-20261105-f209457e",
-    "lemma": "включать",
-    "weight": 65.23
-  },
-  {
     "id": "ru-gen-20261104-footwear",
     "lemma": "обувь",
     "weight": 65.2
@@ -117,11 +17,6 @@
   {
     "id": "lex-v2-d183d0b6",
     "lemma": "уж",
-    "weight": 65
-  },
-  {
-    "id": "ru-noun-20261109-0022",
-    "lemma": "кеды",
     "weight": 65
   },
   {
@@ -198,5 +93,110 @@
     "id": "lex-v2-d183d181d18b",
     "lemma": "усы",
     "weight": 64.6
+  },
+  {
+    "id": "modular-noun-47335d405c9ace5983323ced",
+    "lemma": "рис",
+    "weight": 64.6
+  },
+  {
+    "id": "ru-action-20261109-0100",
+    "lemma": "называть",
+    "weight": 64.6
+  },
+  {
+    "id": "ru-sem-20261105-86d3d4dc",
+    "lemma": "закрывать",
+    "weight": 64.6
+  },
+  {
+    "id": "lex-v2-d0bfd0bbd0b5d187d0be",
+    "lemma": "плечо",
+    "weight": 64.56
+  },
+  {
+    "id": "lex-v2-d0bfd0b8d0bbd0bed182",
+    "lemma": "пилот",
+    "weight": 64.5
+  },
+  {
+    "id": "ru-action-20261109-0139",
+    "lemma": "ползать",
+    "weight": 64.5
+  },
+  {
+    "id": "ru-home-20261105-b90057d6",
+    "lemma": "крышка",
+    "weight": 64.47
+  },
+  {
+    "id": "ru-new-20261102-0023",
+    "lemma": "крыло",
+    "weight": 64.46
+  },
+  {
+    "id": "lex-v2-d0b2d0bdd183d0bad0b8",
+    "lemma": "внуки",
+    "weight": 64.4
+  },
+  {
+    "id": "ru-noun-extra-20261109-009",
+    "lemma": "булочка",
+    "weight": 64.4
+  },
+  {
+    "id": "lex-v2-d0b4d0bed0b6d0b4d0b5d0b2d0bed0b920d187d0b5d180d0b2d18c",
+    "lemma": "дождевой червь",
+    "weight": 64.36
+  },
+  {
+    "id": "ru-attr-20261109-087",
+    "lemma": "домашний",
+    "weight": 64.31
+  },
+  {
+    "id": "ru-home-20261105-f7cfdfb1",
+    "lemma": "ящик",
+    "weight": 64.3
+  },
+  {
+    "id": "lex-v2-d182d191d182d18f",
+    "lemma": "тётя",
+    "weight": 64.22
+  },
+  {
+    "id": "ru-action-20261109-0065",
+    "lemma": "кататься",
+    "weight": 64.2
+  },
+  {
+    "id": "ru-plant-20261104-d0b3d180d0b8d0b1",
+    "lemma": "гриб",
+    "weight": 64.2
+  },
+  {
+    "id": "lex-v2-d0bad0bed0b6d0b0",
+    "lemma": "кожа",
+    "weight": 64.1
+  },
+  {
+    "id": "ru-attr-20261109-024",
+    "lemma": "широкий",
+    "weight": 64.1
+  },
+  {
+    "id": "ru-noun-20261109-0087",
+    "lemma": "больница",
+    "weight": 64.1
+  },
+  {
+    "id": "ru-sem-20261105-c390b4f",
+    "lemma": "полный",
+    "weight": 64.1
+  },
+  {
+    "id": "ru-attr-20261109-066",
+    "lemma": "злой",
+    "weight": 63.92
   }
 ]
