@@ -10,7 +10,7 @@ export function displayText(d:Display):string{
 }
 function visualKey(d:Display){if(d.kind==='quantity')return JSON.stringify([d.kind,d.count,d.srcs]);if(d.kind==='image')return d.src;return displayText(d).toLocaleLowerCase('ru');}
 const base=(id:string):Word=>({id,label:'',topic:null,subcategory:null,position:'',type:null,opposition:[],weight:70,images:0});
-export const countingImage=(w:Word)=>w.variants?.find(v=>v.depictedCount===1);
+export const countingImage=(w:Word)=>w.variants?.find(v=>v.depictedCount===1)|| (w.autoQuantityAllowed?w.variants?.find(v=>v.depictedCount==null&&v.quantityUnit==='inferred'):undefined);
 const wordDisplay=(w:Word,o:ExerciseOptions):Display=>o.presentation==='image'&&w.variants?.[0]?{kind:'image',src:w.variants[0].src,label:w.label}:text(w.label);
 function entry(task:string,id:string,prompt:Display,response:Display,source?:Word,expected?:boolean):Word{
  return {...(source||base(id)),id:'exercise:'+task+':'+id,label:displayText(prompt),answer:displayText(response),exercise:{task,prompt,response,group:displayText(response),sourceId:source?.id,expected},materialKind:undefined,weight:Math.max(1,source?.weight||70)};
@@ -107,12 +107,12 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
   if(o.task==='voiced-voiceless'&&sounds.length){const pairs:Record<string,string>={б:'п',в:'ф',г:'к',д:'т',ж:'ш',з:'с'},voiced=clean(target),voiceless=pairs[voiced]||'с',a=sounds.some(s=>clean(s)===voiced),b=sounds.some(s=>clean(s)===voiceless);if(a!==b)add(w,p,text(a?'Звонкий':'Глухой'));}
   if(o.task==='one-many'){
    const plural=w.verifiedForms?.plural||w.suggestedForms?.plural||w.inflections?.nomn_plur;
-   const image=countingImage(w);if(plural&&image)add(w,{kind:'image',src:image.src,label:w.label},{kind:'quantity',count:7,srcs:[image.src],seed},'',undefined,[formMaterial(w,plural)]);
+   const image=countingImage(w),group=w.variants?.find(v=>(v.depictedCount??0)>1);if(plural&&image&&(group||w.autoQuantityAllowed!==false))add(w,{kind:'image',src:image.src,label:w.label},group?{kind:'image',src:group.src,label:plural}:{kind:'quantity',count:7,srcs:[image.src],seed},'',undefined,[formMaterial(w,plural)]);
    if(result.at(-1)?.exercise?.sourceId===w.id){result.at(-1)!.answer=plural!;result.at(-1)!.exercise!.group=plural!;}
   }
   if(o.task==='diminutive'){
    const form=w.verifiedForms?.diminutive||w.suggestedForms?.diminutive;
-   if(form&&w.variants?.length)add(w,p,text(form),'',undefined,[formMaterial(w,form)]);
+   if(form)add(w,p,text(form),'',undefined,[formMaterial(w,form)]);
   }
   if(o.task==='gender'){
    const gender=genderOf(w),plural=w.gender==='мн'||(!w.inflections?.nomn_sing&&!!w.inflections?.nomn_plur);

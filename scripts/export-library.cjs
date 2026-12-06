@@ -68,7 +68,7 @@ const entries=db.entries.map(e=>{
  const sounds=Object.fromEntries(Object.entries(rawSounds).map(([key,list])=>[key==='й'?"й'":key,list.map(o=>({...o,before:o.before==='й'?"й'":o.before,after:o.after==='й'?"й'":o.after}))]));
  const senses=e.illustrations?.senses||[];
  const variants=senses.flatMap(s=>s.variants||[]).filter(v=>canReadImage(v.src))
-    .map(exportVariant);
+    .map(v=>{const out=exportVariant(v);return {...out,...(require('./library-quantity-policy.cjs').probableUnit(e,v,generated.autoQuantity)?{quantityUnit:'inferred'}:{})};});
  const cat=category(e);
  return {
   id:e.id,label:e.lemma,meaning:e.meaning||null,relations:relationIndex.get(e.id)||[],translations:e.translations,
@@ -77,8 +77,9 @@ const entries=db.entries.map(e=>{
   formMaterials:formMaterials(e),
   ...(scopedIndex.byWord.has(e.id)?{semanticFacts:scopedIndex.byWord.get(e.id)}:{}),
   ...(e.part_of_speech==='adjective'||e.legacy_source?.raw?.part_of_speech==='adjective'?{attributeFacet:scoped.facet(e)}:{}),
-  suggestedForms:{diminutive:e.morphology?.data?.diminutive,plural:e.morphology?.data?.plural_nominative},
-  verifiedForms:['verified','approved','editorial_verified'].includes(e.morphology?.data?.review_status)?{diminutive:e.morphology.data.diminutive,plural:e.morphology.data.plural_nominative}:{},
+  suggestedForms:{diminutive:require('./library-diminutive-policy.cjs').diminutive(e),plural:e.morphology?.data?.plural_nominative||generated.forms.nomn_plur},
+   autoQuantityAllowed:generated.autoQuantity,
+  verifiedForms:['verified','approved','editorial_verified'].includes(e.morphology?.data?.review_status)?{diminutive:e.morphology.data.diminutive?require('./library-diminutive-policy.cjs').diminutive(e):undefined,plural:e.morphology.data.plural_nominative}:{},
   // Exact, undisputed automatic paradigms are usable without a human-review gate.
   // Provenance and disputed analyses remain in the editorial source.
   inflections:generated.forms,inflectionStatus:Object.keys(generated.forms).length?'machine_checked':'not_available',

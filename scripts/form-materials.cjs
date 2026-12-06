@@ -8,7 +8,7 @@ function formMaterialExporter(entries){
  const index=new Map();
  for(const e of entries.filter(e=>!e.same_lexical_meaning_as)){const key=norm(e.lemma);index.set(key,[...(index.get(key)||[]),e]);}
  return e=>{
-  const m=e.morphology?.data||{},generated=generationData(e),forms={...generated.forms,plural:m.plural_nominative||generated.forms.nomn_plur,diminutive:m.diminutive,one:generated.countForms?.one,two:generated.countForms?.two,five:generated.countForms?.five};
+  const m=e.morphology?.data||{},generated=generationData(e),forms={...generated.forms,plural:m.plural_nominative||generated.forms.nomn_plur,diminutive:require('./library-diminutive-policy.cjs').diminutive(e),one:generated.countForms?.one,two:generated.countForms?.two,five:generated.countForms?.five};
   const result={};
   for(const [role,label] of Object.entries(forms)){
    if(typeof label!=='string'||!label.trim()||norm(label)===norm(e.lemma))continue;
