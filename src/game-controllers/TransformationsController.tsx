@@ -1,3 +1,6 @@
+import {matchesMaterial} from '../learning.ts';
+import {combineMaterial,formMaterial} from '../material-eligibility.ts';
+import {transformationAnswer} from '../transformations.ts';
 import { usePausableDeadline } from "../design-system/usePausableDeadline.ts";
 import { playGameSound, useGameSoundOutcome, resetSoundCombo } from "../design-system/game-audio.ts";
 import { useGameViewport, enterGameViewport } from "../design-system/useGameViewport.ts";
@@ -22,10 +25,26 @@ const[index,setIndex]=useState(0),[started,setStarted]=useState(false);
 const limits=useGameLimits(started,paused);
 const [learning,setLearning]=useState(initialLearning),[filters,setFilters]=useState(defaultFilters),[count,setCount]=useState(10);
 const [manual,setManual]=useState<{source:Word[];ids:string[]}|null>(null),[random,setRandom]=useState(true),[session,setSession]=useState<Word[]>([]);
-const candidates=useMemo(()=>learningPool(words,filters,learning,false).filter(w=>learning.mode==='math'||learning.mode==='exercise'||transformationEligibility(w,mode,learning.mode)==='eligible'),[words,filters,learning,mode]);
+const prepare=(automatic:boolean)=>learningPool(words,filters,learning,automatic).filter(w=>learning.mode==='math'||learning.mode==='exercise'||transformationEligibility(w,mode,learning.mode)==='eligible').flatMap(w=>{
+ if(learning.mode==='math'||learning.mode==='exercise'||mode==='reading')return [w];
+ const answer=transformationAnswer(w,mode);if(!answer)return [];
+ const form=formMaterial(w,answer);
+ if(!['any','lexical'].includes(learning.mode)&&!matchesMaterial(form,filters,learning,false))return [];
+ const checked=combineMaterial(w,[form],automatic?learning:{...learning,selectionMode:'approved'});return checked?[checked]:[];
+});
+const candidates=useMemo(()=>prepare(false),[words,filters,learning,mode]);
+const automaticCandidates=useMemo(()=>prepare(true),[words,filters,learning,mode]);
 useEffect(()=>{if(learning.mode==='exercise'){setCount(learning.exercise?.task==='speech-count'?5:Math.min(10,candidates.length));setManual(null)}},[learning.mode,learning.exercise?.task,learning.exercise?.sourceId]);
 const [shuffleKey,setShuffleKey]=useState(0);
-const pool=useMemo(()=>learning.exercise?.task==='speech-count'?candidates.slice(0,count):manual?.source===candidates?candidates.filter(w=>manual.ids.includes(w.id)):balancedPick(candidates.filter(canSelectAutomatically),Math.min(count,candidates.filter(canSelectAutomatically).length),learning),[manual,candidates,count,shuffleKey]);
+const pool=useMemo(()=>{
+ if(manual?.source===candidates)return candidates.filter(w=>manual.ids.includes(w.id));
+ if(learning.exercise?.task==='speech-count'){
+  const sources=[...new Map(automaticCandidates.map(w=>[w.exercise!.sourceId,w])).values()];
+  const chosen=balancedPick(sources,Math.min(1,sources.length),learning)[0]?.exercise?.sourceId;
+  return automaticCandidates.filter(w=>w.exercise?.sourceId===chosen);
+ }
+ return balancedPick(automaticCandidates,Math.min(count,automaticCandidates.length),learning);
+},[manual,candidates,automaticCandidates,count,shuffleKey,learning]);
 const activeWords=started?session:pool;
 const word=activeWords[index];
 useGameSoundOutcome(limits.lost?'lose':completed?'win':null);
@@ -37,3 +56,4 @@ usePausableDeadline(started&&!completed&&!limits.lost&&phase!=='question'?index+
 useGameViewport(started);
 return {theme,setTheme,mode,setMode,phase,setPhase,library,error,words,paused,setPaused,completed,setCompleted,errors,index,setIndex,started,setStarted,limits,learning,setLearning,filters,setFilters,count,setCount,manual,setManual,random,setRandom,session,setSession,candidates,shuffleKey,setShuffleKey,pool,activeWords,word,reset,loadRound,start,reveal};
 }
+

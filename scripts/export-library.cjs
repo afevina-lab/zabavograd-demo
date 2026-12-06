@@ -10,6 +10,7 @@ const fs=require('node:fs');
 const assert=require('node:assert/strict');
 const {soundIndex,letterMap}=require('./sound-index.cjs');
 const db=require('./library-source.cjs').readSource().db;
+const formMaterials=require('./form-materials.cjs').formMaterialExporter(db.entries);
 const scoped=require('./semantic-scopes.cjs');
 scoped.validate(db,{assetPath:src=>'public'+src});
 const scopedIndex=scoped.build(db);
@@ -73,6 +74,7 @@ const entries=db.entries.map(e=>{
   id:e.id,label:e.lemma,meaning:e.meaning||null,relations:relationIndex.get(e.id)||[],translations:e.translations,
   stressSyllable:editorial?.stress_syllable??null,stressedVowel:editorial?.stressed_vowel?.toLocaleLowerCase('ru')??null,syllableCount:editorial?.syllable_count??null,
   dataDisputed:generated.disputed,
+  formMaterials:formMaterials(e),
   ...(scopedIndex.byWord.has(e.id)?{semanticFacts:scopedIndex.byWord.get(e.id)}:{}),
   ...(e.part_of_speech==='adjective'||e.legacy_source?.raw?.part_of_speech==='adjective'?{attributeFacet:scoped.facet(e)}:{}),
   suggestedForms:{diminutive:e.morphology?.data?.diminutive,plural:e.morphology?.data?.plural_nominative},

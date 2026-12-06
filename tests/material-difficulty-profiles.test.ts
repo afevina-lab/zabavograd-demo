@@ -5,14 +5,15 @@ import {defaultFilters,type Word} from '../src/model.ts';
 import {mathMaterial,effectiveMathSettings,effectiveExerciseLimit,MAX_PRODUCT} from '../src/math-material.ts';
 import {readingOptions,readingLabel,generateCombinations} from '../src/reading.ts';
 import {pickWords} from '../src/material-selection.ts';
-const word=(id:string,band:1|2|3|4|5,level:1|2|3|4|5=3):Word=>({id,label:id,weight:70,topic:null,subcategory:null,position:'',type:null,opposition:[],images:0,selectionProfile:{level,band,lexical:false}});
+const word=(id:string,band:1|2|3|4|5,level:1|2|3|4|5=3):Word=>({id,label:id,weight:70,acquisitionAge:2,topic:null,subcategory:null,position:'',type:null,opposition:[],images:0,selectionProfile:{level,band,lexical:false}});
 test('automatic default is any; game scale stays separate',()=>{
  assert.equal(initialLearning.materialDifficulty,6);
  assert.equal(readingOptions({...initialLearning,mode:'reading'}).splitSyllables,false);
 });
 test('depletion exhausts simpler bands before choosing harder ones',()=>{
  const pool=[word('primary',3),word('lower',1),word('hard',4),word('harder',5)];
- assert.deepEqual(pickWords(pool,4,()=>.99).map(w=>w.id),['primary','lower','hard','harder']);
+ assert.deepEqual(pickWords(pool,3,()=>.99).map(w=>w.id),['primary','lower','hard']);
+ assert.throws(()=>pickWords(pool,4,()=>.99));
 });
 test('manual reading settings override profile; syllables survive fallback',()=>{
  const l:Learning={...initialLearning,mode:'reading',materialDifficulty:3};
@@ -63,3 +64,4 @@ test('sorting gives preferred bands priority, then lower reserves',()=>{
  const other=[word('other',3)];
  assert.deepEqual(makeSorting([pool,other],[2,1],()=>.99).map(x=>x.word.id).sort(),['lower','other','primary']);
 });
+

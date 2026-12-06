@@ -45,11 +45,14 @@ test('specialized exercises use real source familiarity before choosing prompts'
  assert(rows.filter(w=>w.exercise?.sourceId==='catfish').every(w=>w.selectionProfile!.band===4));
 });
 test('real reserve exhausted from easiest before harder; notice only for final automatic selection',()=>{
- const pool=learningPool([...simple,...difficult],defaultFilters,l);
+ const reserve=[make('near1','простое1',2.5,60),make('near2','простое2',2.8,60)];
+ const pool=learningPool([...simple,...reserve,...difficult],defaultFilters,l);
  const chosen=balancedPick(pool,8,l,()=>.999);
  assert.equal(chosen.filter(w=>w.selectionProfile!.band===1).length,6);
  assert.equal(chosen.filter(w=>w.selectionProfile!.band>1).length,2);
- assert(chosen.some(w=>w.label==='голубь'));
+ assert(chosen.some(w=>w.id==='near1'));
+ assert(chosen.every(w=>w.acquisitionAge!<=3));
+ assert.throws(()=>balancedPick(pool,9,l));
  assert(!chosen.some(w=>w.label==='сом'));
  assert(materialFallbackKey(chosen,1).length>0);
  assert.equal(materialFallbackKey(chosen,1,true),'');
@@ -73,3 +76,4 @@ test('negative examples cannot outrank the available easy bank merely by being s
  const picked=pickDistractors([close,...simple.map(outside)],4,lex,()=>.999);
  assert(picked.every(w=>w.selectionProfile?.band===1));
 });
+

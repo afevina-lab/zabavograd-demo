@@ -54,13 +54,13 @@ pausedRef.current=paused;
 const rawPool=useMemo(()=>(mode==='image-image'?learningPool(words,filters,learning):distinctCaptions(learningPool(words,filters,learning))).filter(w=>hasMaterial(w,mode!=='word-word')),[words,filters,learning,mode]);
 const rawManualPool=useMemo(()=>(mode==='image-image'?learningPool(words,filters,learning,false):distinctCaptions(learningPool(words,filters,learning,false))).filter(w=>hasMaterial(w,mode!=='word-word')),[words,filters,learning,mode]);
 useEffect(()=>{if(learning.mode==='exercise')setPairs(p=>Math.max(3,Math.min(p,Math.floor(rawPool.length/rounds))))},[learning.mode,learning.exercise?.task,rawPool.length,rounds]);
-const prepared=usePreparedMaterial(rawManualPool,derivedKind,pairs*rounds);
+const prepared=usePreparedMaterial(rawManualPool,derivedKind,pairs*rounds,rawPool);
 const manualPool=derivedKind?rawManualPool:prepared.words;
-const pool=useMemo(()=>derivedKind?prepared.words.filter(w=>rawPool.some(x=>x.id===w.id)):rawPool,[prepared.words,rawPool,derivedKind]);
+const pool=useMemo(()=>derivedKind?prepared.words.filter(w=>prepared.manual||rawPool.some(x=>x.id===w.id)):rawPool,[prepared.words,prepared.manual,rawPool,derivedKind]);
 const automaticSelection=useMemo(()=>pool.length>=pairs*rounds?balancedPick(pool,pairs*rounds,learning):[],[pool,pairs,rounds,learning]);
 const overrideCurrent=selectionOverride?.pool===pool&&selectionOverride.pairs===pairs&&selectionOverride.rounds===rounds;
 const selection=overrideCurrent?selectionOverride!.words:automaticSelection;
-const manual=Boolean(overrideCurrent&&selectionOverride!.manual);
+const manual=Boolean(prepared.manual||overrideCurrent&&selectionOverride!.manual);
 const cardCount=round?.deck.length||pairs*2;
 const best=memoryLayout(cardCount,board.width,board.height);
 const active=round?.phase==='playing'||round?.phase==='preview';
@@ -77,3 +77,4 @@ function openPicker(){setChosen(selection.map(w=>w.id));setSearch('');setShowPic
 useGameViewport(!!round&&!settingsOpen);
 return {readPrefs,prefs,formatTime,lifeCount,setLifeCount,lifeMode,setLifeMode,stageRef,cameraRef,board,setBoard,requestedMode,setMode,captions,setCaptions,learning,setLearning,settingsOpen,setSettingsOpen,mode,derivedKind,gameRoot,deal,setDeal,soundOn,setSoundOn,roundPlan,rounds,setRounds,sessionStats,playSound,nextRound,words,loadError,filters,setFilters,pairs,setPairs,theme,setTheme,preview,setPreview,timed,setTimed,seconds,setSeconds,withLives,setWithLives,selectionOverride,setSelectionOverride,round,setRound,paused,setPaused,previewLeft,setPreviewLeft,showPicker,setShowPicker,chosen,setChosen,search,setSearch,message,setMessage,pairAnimating,setPairAnimating,matchedKey,undo,pausedRef,rawPool,rawManualPool,prepared,manualPool,pool,automaticSelection,overrideCurrent,selection,manual,cardCount,best,active,setFilter,launchMemory,start,shuffle,openPicker};
 }
+

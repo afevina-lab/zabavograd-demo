@@ -1,3 +1,4 @@
+import {eligibleMaterial} from './material-eligibility.ts';
 import {attachMaterialProfile,materialLevel} from './material-difficulty-profile.ts';
 import {mathMaterial} from './math-material.ts';
 import type {Word} from './material-types.ts';
@@ -83,6 +84,8 @@ export function isCloseConveyorDistractor(word:Word,learning:Learning):boolean{
  * Positive and negative items cannot repeat an ID or displayed caption.
  */
 export function materialConveyorDeck(positives:Word[],negatives:Word[],count:number,learning:Learning,rng=Math.random):ConveyorCard[]{
+ positives=positives.map(w=>eligibleMaterial(w,learning)).filter((w):w is Word=>!!w);
+ negatives=negatives.map(w=>eligibleMaterial(w,learning)).filter((w):w is Word=>!!w);
  const targets=learning.mode==='differentiation'&&learning.sounds.length>1?learning.sounds.filter(s=>{const p=partitionDifferentiation(positives,learning,s);return p.yes.length&&p.no.length}):[];
  if(learning.mode==='differentiation'&&!targets.length)throw Error('Недостаточно материала для дифференциации.');
  const target=targets[Math.floor(rng()*targets.length)];
@@ -114,3 +117,4 @@ export function arithmeticDeck(count:number,max:number,conditional:boolean,rng=M
 }
 
 export function compositionDeck(count:number,target:number,includeZero=true):ConveyorCard[]{if(!includeZero&&target<2)throw Error('Состав числа без нуля доступен от 2.');return Array.from({length:count},(_,i)=>{const a=includeZero?i%(target+1):1+i%(target-1);return {id:'composition-'+i,text:target+' = '+a+' + ?',original:String(target-a),expected:true}})}
+

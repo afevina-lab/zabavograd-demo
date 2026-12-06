@@ -1,3 +1,4 @@
+import {withinMaterialLevel} from './material-eligibility.ts';
 import {pickWords,materialSelectionExcess} from './material-selection.ts';
 import type {Word,Filters} from './material-types.ts';
 import {defaultFilters} from './model.ts';
@@ -16,15 +17,16 @@ export function updateGroup(groups:SortGroup[],index:number,section:'learning'|'
  });
 }
 export type SortItem={word:Word;accepted:number[]};
-export function sortingPools(words:Word[],groups:SortGroup[],exclusions:{learning:Learning;filters:Filters}[],pictures:boolean){
+export function sortingPools(words:Word[],groups:SortGroup[],exclusions:{learning:Learning;filters:Filters}[],pictures:boolean,automatic=true){
  const banned=new Set(exclusions.flatMap(e=>learningPool(words,e.filters,e.learning,false).map(w=>w.id)));
- const pools=groups.map(g=>learningPool(words,g.filters,{...g.learning,exclusions:[...(g.learning.exclusions||[]),...exclusions]}).filter(w=>!banned.has(w.id)&&!banned.has(w.exercise?.sourceId||'')&&hasMaterial(w,pictures&&g.learning.mode!=='exercise')));
+ const pools=groups.map(g=>learningPool(words,g.filters,{...g.learning,exclusions:[...(g.learning.exclusions||[]),...exclusions]},automatic).filter(w=>!banned.has(w.id)&&!banned.has(w.exercise?.sourceId||'')&&hasMaterial(w,pictures&&g.learning.mode!=='exercise')));
  const soundGroup=(i:number)=>['automation','differentiation'].includes(groups[i].learning.mode)&&groups[i].learning.sounds.length>0;
  const membership=new Map<string,number[]>();
  pools.forEach((pool,i)=>{if(soundGroup(i))for(const word of pool)membership.set(word.id,[...(membership.get(word.id)||[]),i]);});
  return pools.map((pool,i)=>soundGroup(i)?pool.filter(word=>!(membership.get(word.id)||[]).some(j=>j!==i&&groups[j].learning.sounds.every(sound=>!groups[i].learning.sounds.includes(sound)))):pool);
 }
 export function makeSorting(pools:Word[][],counts:number[],rng=Math.random):SortItem[]{
+ pools=pools.map(p=>p.filter(withinMaterialLevel));
  if(pools.some((p,i)=>p.length<counts[i]))throw Error('Недостаточно материала в одной из групп. Измените правила или количество элементов.');
  for(let i=0;i<pools.length;i++)for(let j=0;j<i;j++)if(pools[i].length===pools[j].length&&pools[i].every(w=>pools[j].some(v=>v.id===w.id)))throw Error('Группы '+(j+1)+' и '+(i+1)+' имеют одинаковый состав. Уточните их характеристики.');
  const shuffled=pools.map((p,i)=>{const randomized=p.map(w=>({w,key:rng()})).sort((a,b)=>a.key-b.key).map(x=>x.w);if(!p.some(w=>w.selectionProfile))return randomized;const preferred=pickWords(p,Math.min(p.length,Math.max(1,counts[i])),rng),used=new Set(preferred.map(w=>w.id));const level=p.find(w=>w.selectionProfile)?.selectionProfile?.level??5;const rank=(w:Word)=>{const b=w.selectionProfile?.band??5;return b<=level?level-b:5+b-level;};return [...preferred,...randomized.filter(w=>!used.has(w.id)).sort((a,b)=>rank(a)-rank(b))];});
@@ -52,7 +54,7 @@ export function makeSorting(pools:Word[][],counts:number[],rng=Math.random):Sort
   return assigned;
  }
  let assigned:Map<number,Word>|null=null;
- for(let excess=0;excess<=4&&!assigned;excess++)assigned=assign(true,excess)||assign(false,excess);
+ for(let excess=0;excess<=1&&!assigned;excess++)assigned=assign(true,excess)||assign(false,excess);
  if(!assigned)throw Error('Не хватает разных элементов на все группы: подборки пересекаются. Уменьшите количество или уточните правила.');
  return [...assigned.values()].map(word=>({word,accepted:pools.flatMap((p,i)=>p.some(w=>w.id===word.id)?[i]:[])})).map(item=>({item,key:rng()})).sort((a,b)=>a.key-b.key).map(x=>x.item);
 }
@@ -68,3 +70,4 @@ export function groupTitle(g:SortGroup){
  if(l.sounds.length){const position=l.rules[l.sounds[0]]?.positions||[];const names:Record<string,string>={'начало':'в начале слова','середина':'в середине слова','конец':'в конце слова'};return 'Звук '+l.sounds.map(s=>s.toUpperCase()).join(', ')+(position.length===1?' '+(names[position[0]]||position[0]):'');}
  return l.mode==='reading'?'Чтение':l.mode==='structure'?'Слоговая структура':g.name;
 }
+
