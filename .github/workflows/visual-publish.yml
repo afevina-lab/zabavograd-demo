@@ -151,6 +151,16 @@ jobs:
           if(p.build){const f='dist/index.html';fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace('</head>','<meta name="zabavograd-ui-release" content="'+p.source_commit+'"></head>'))}
           const hashes=Object.fromEntries(['library.json','semantic-graph.json','grammar-frames.json'].map(f=>[f,createHash('sha256').update(fs.readFileSync('dist/'+f)).digest('hex')]));
           const images=p.paths.filter(f=>f.startsWith('public/assets/words/')&&f.endsWith('.webp')&&fs.existsSync('dist/'+f.slice(7)));
+          for(const batch of p.paths.filter(f=>/^editorial\/image-batches\/[^/]+\.json$/.test(f)&&fs.existsSync(f))){
+            const library=JSON.parse(fs.readFileSync('dist/library.json'));
+            for(const image of JSON.parse(fs.readFileSync(batch)).images){
+              if(!/^\/assets\/words\/[a-z0-9-]+\.webp$/.test(image.src))throw Error('Invalid image path in '+batch);
+              if(!library.find(w=>w.id===image.entry_id)?.variants.some(v=>v.src===image.src))throw Error('Missing image binding: '+image.src);
+              const actual=createHash('sha256').update(fs.readFileSync('dist'+image.src)).digest('hex');
+              if(actual!==image.sha256)throw Error('Image batch hash mismatch: '+image.src);
+              images.push('public'+image.src);
+            }
+          }
           const imageHashes=Object.fromEntries(images.map(f=>[f.slice(7),createHash('sha256').update(fs.readFileSync('dist/'+f.slice(7))).digest('hex')]));
           fs.writeFileSync('dist/release.json',JSON.stringify({source_commit:p.source_commit,kind:p.kind,builds:p.build?1:0,library_checks:p.library?1:0,data_sha256:hashes,image_sha256:imageHashes,removed_public:p.removedPublic},null,2));
           NODE
