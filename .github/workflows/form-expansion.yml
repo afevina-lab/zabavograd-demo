@@ -1,0 +1,72 @@
+name: Expand diminutives and quantity material
+on:
+  push:
+    branches: ['forms/expand-20261206']
+    paths: ['.github/workflows/form-expansion.yml','scripts/import-diminutives.cjs','scripts/library-quantity-policy.cjs']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: form-expansion-20261206
+  cancel-in-progress: false
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Test targeted contracts and record baseline
+        run: |
+          set -euo pipefail
+          node scripts/sync-runtime.cjs
+          node --experimental-strip-types --test tests/form-expansion.test.ts tests/transformations.test.ts tests/counting.test.ts
+          node -e 'const w=require("./public/library.json"); console.log(Array.isArray(w)?w.length:Object.keys(w));'
+      - name: Download dictionary and create checked candidate
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --max-time 900 'https://kaikki.org/dictionary/Russian/kaikki.org-dictionary-Russian.jsonl' -o "$RUNNER_TEMP/russian.jsonl"
+          node scripts/import-diminutives.cjs "$RUNNER_TEMP/russian.jsonl" "$RUNNER_TEMP/candidate" "$RUNNER_TEMP/form-report.json"
+          if test -d "$RUNNER_TEMP/candidate"; then
+            rm -rf outputs/library-modules
+            mv "$RUNNER_TEMP/candidate" outputs/library-modules
+          fi
+          node scripts/sync-runtime.cjs
+          node scripts/check-library-v2.cjs
+          node --experimental-strip-types --test tests/form-expansion.test.ts tests/transformations.test.ts tests/counting.test.ts tests/material-age-contract.test.ts tests/material-eligibility-regression.test.ts
+      - name: Summarize coverage
+        run: |
+          node - <<'JS'
+          const fs=require('node:fs');
+          const raw=JSON.parse(fs.readFileSync('public/library.json','utf8'));
+          const words=Array.isArray(raw)?raw:raw.words||raw.entries;
+          if(!Array.isArray(words))throw Error('Unknown export structure');
+          const available=words.filter(w=>!w.aliasOf&&!w.dataDisputed);
+          const unit=w=>w.variants?.some(v=>v.depictedCount===1||w.autoQuantityAllowed&&v.quantityUnit==='inferred');
+          const out={words:available.length,diminutives:available.filter(w=>w.verifiedForms?.diminutive||w.suggestedForms?.diminutive).length,pluralImages:available.filter(w=>w.autoQuantityAllowed&&unit(w)&&(w.verifiedForms?.plural||w.suggestedForms?.plural||w.inflections?.nomn_plur)).length,countableImages:available.filter(w=>unit(w)&&w.countForms).length,inferredUnitImages:available.filter(w=>w.variants?.some(v=>v.quantityUnit==='inferred')).length};
+          fs.writeFileSync(process.env.RUNNER_TEMP+'/coverage.json',JSON.stringify(out,null,2));
+          console.log(out);
+          JS
+          cat "$RUNNER_TEMP/coverage.json" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: form-expansion-report
+          path: |
+            ${{ runner.temp }}/form-report.json
+            ${{ runner.temp }}/coverage.json
+          retention-days: 14
+      - name: Commit only validated canonical data to candidate branch
+        if: github.ref_name == 'forms/expand-20261206'
+        run: |
+          set -euo pipefail
+          git add -A -- outputs/library-modules
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Import dictionary-backed diminutives into canonical candidate'
+          git push origin HEAD:forms/expand-20261206
