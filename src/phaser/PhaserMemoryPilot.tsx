@@ -1,6 +1,9 @@
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {AUTO,Game,Scene,Scale, type GameObjects} from 'phaser';
-import {newRound,flip,type Card,type Round,type Word} from '../model.ts';
+import {newRound,flip,defaultFilters,type Card,type Round,type Word} from '../model.ts';
+import {initialLearning,learningPool,balancedPick} from '../learning.ts';
+import {MATERIAL_DIFFICULTY_LABELS} from '../settings/difficulty.ts';
+import type {MaterialDifficulty} from '../material-difficulty-profile.ts';
 import {useLibrary} from '../useLibrary.ts';
 import {availableMaterial,distinctCaptions} from '../material-policy.ts';
 import {memoryLayout} from '../board-layout.ts';
@@ -177,12 +180,14 @@ export default function PhaserMemoryPilot(){
  const {words,error}=useLibrary();
  const [theme,setTheme]=useState<ThemeId>('forest'),[count,setCount]=useState(3),[seed,setSeed]=useState(0),[quiet,setQuiet]=useState(false);
  const [report,setReport]=useState<Report>({matched:0,total:3,done:false});
+ const [materialLevel,setMaterialLevel]=useState<MaterialDifficulty>(6);
  useEffect(()=>{setGameSound(!quiet);return()=>setGameSound(true);},[quiet]);
  const selected=useMemo(()=>{
   void seed;
-  const pool=distinctCaptions(availableMaterial(words,true)).sort((a,b)=>b.weight-a.weight).slice(0,100);
-  return pool.map(w=>({w,r:Math.random()})).sort((a,b)=>a.r-b.r).slice(0,count).map(x=>x.w);
- },[words,count,seed]);
+  const learning={...initialLearning,materialDifficulty:materialLevel};
+  const pool=distinctCaptions(availableMaterial(learningPool(words,defaultFilters,learning),true));
+  return balancedPick(pool,Math.min(count,pool.length),learning);
+ },[words,count,seed,materialLevel]);
  return <GameScreen theme={theme} style={{display:'flex',flexDirection:'column',height:'100dvh',overflow:'hidden'}}>
   <header style={{display:'flex',alignItems:'center',gap:12,flexWrap:'wrap',padding:12,zIndex:5}}>
    <a href={import.meta.env.BASE_URL}>← К играм</a><strong>Мемори · Phaser / прототип</strong>
@@ -190,8 +195,10 @@ export default function PhaserMemoryPilot(){
    <label>Пары <select value={count} onChange={e=>{const n=Number(e.target.value);setCount(n);setReport({matched:0,total:n,done:false});}}>{[3,4,6,8,10].map(n=><option key={n}>{n}</option>)}</select></label>
    <label><input type="checkbox" checked={quiet} onChange={e=>{setQuiet(e.target.checked);setReport({matched:0,total:count,done:false});}}/> Без звука</label>
    <button onClick={()=>{setSeed(n=>n+1);setReport({matched:0,total:count,done:false});}}>Новая игра</button>
+   <label>Сложность материала <select value={materialLevel} onChange={e=>{setMaterialLevel(Number(e.target.value) as MaterialDifficulty);setReport({matched:0,total:count,done:false});}}>{MATERIAL_DIFFICULTY_LABELS.map((label,i)=><option key={label} value={i+1}>{label}</option>)}</select></label>
    <span data-phaser-progress="true" aria-live="polite">{report.done?'Все пары найдены!':`Пары: ${report.matched}/${report.total}`}</span>
   </header>
-  <GameStage theme={theme} style={{position:'relative',flex:'1 1 0',minHeight:0,overflow:'hidden'}}>{error?<p role="alert">{error}</p>:selected.length===count?<Canvas words={selected} theme={theme} quiet={quiet} report={setReport}/>:<p>Загрузка учебного материала…</p>}</GameStage>
+  <GameStage theme={theme} style={{position:'relative',flex:'1 1 0',minHeight:0,overflow:'hidden'}}>{error?<p role="alert">{error}</p>:selected.length===count?<Canvas words={selected} theme={theme} quiet={quiet} report={setReport}/>:<p>{words.length?'Недостаточно подходящих слов. Уменьшите число пар или измените сложность материала.':'Загрузка учебного материала…'}</p>}</GameStage>
  </GameScreen>;
 }
+

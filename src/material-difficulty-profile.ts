@@ -33,12 +33,13 @@ function lexicalBand(w:Word,l:Learning):MaterialBand{
 }
 export function attachMaterialProfile(w:Word,l:Learning):Word{
  const level=materialLevel(l);
- if(level===6||l.selectionMode==='approved'){const {selectionProfile,...plain}=w;return plain;}
+ if(level===6||l.selectionMode==='approved'){const {selectionProfile,selectionManual,...plain}=w;return l.selectionMode==='approved'?{...plain,selectionManual:true}:plain;}
  const rules=[l,...(l.additional||[]).map(r=>r.learning)];
  const speech=rules.filter(r=>r.mode==='automation'||r.mode==='differentiation');
  const lex=rules.filter(r=>r.mode==='lexical');
  const reading=rules.some(r=>r.mode==='reading');
  const bands:number[]=[];
+ if(w.exercise&&w.selectionProfile?.level===level)bands.push(w.selectionProfile.band);
  // A short word is not necessarily a familiar word. Letters, generated syllables,
  // and mathematical material are not lexical concepts.
  const isWord=!w.materialKind&&!w.mathBand&&!['math'].includes(l.mode);
@@ -51,5 +52,6 @@ export function attachMaterialProfile(w:Word,l:Learning):Word{
  if(rules.some(r=>r.mode==='structure'))bands.push(w.phonemes?.length?syllableDifficulty(w.phonemes)??5:5);
  if(w.mathBand)bands.push(w.mathBand);
  if(!bands.length)return w;
- return {...w,selectionProfile:{level,band:Math.max(...bands) as MaterialBand,lexical:!speech.length&&!reading&&(lex.length>0||l.mode==='any'||l.mode==='exercise'&&!w.mathBand)}};
+ return {...w,selectionManual:undefined,selectionProfile:{level,band:Math.max(...bands) as MaterialBand,lexical:!speech.length&&!reading&&(lex.length>0||l.mode==='any'||l.mode==='exercise'&&!w.mathBand)}};
 }
+

@@ -37,7 +37,8 @@ test('middle lexical level excludes atypical and conditional; level five admits 
 test('track relationships belong to selected image, not all variants of the lemma',()=>{
  const trace=word('след',['с',"л'",'э','т']);
  trace.variants=[{id:'bear-track',src:'/bear.webp',lexicalContext:[{label:'след медведя',role:'belongs_to',target_id:'bear',target_label:'медведь'}]},{id:'hare-track',src:'/hare.webp',lexicalContext:[{label:'след зайца',role:'belongs_to',target_id:'hare',target_label:'заяц'}]},{id:'unknown',src:'/unknown.webp'}];
- const out=generateExerciseWords([trace],{task:'whose-trace',game:'matching',presentation:'image'},3);
+ const out=generateExerciseWords([trace],{task:'whose-trace',game:'matching',presentation:'image'},3,[trace,{...word('медведь',["м'",'э','д','в',"э","т'"]),id:'bear'},{...word('заяц',['з','а','й','э','ц']),id:'hare'}]);
  assert.equal(out.length,2);
  assert.deepEqual(out.map(w=>[w.exercise?.prompt.kind==='image'?w.exercise.prompt.src:null,w.answer]),[['/bear.webp','медведь'],['/hare.webp','заяц']]);
 });
+

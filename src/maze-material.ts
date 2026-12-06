@@ -1,3 +1,4 @@
+import {eligibleMaterial} from './material-eligibility.ts';
 import type {Word,Filters} from './material-types.ts';
 import {initialLearning,learningPool,type Learning} from './learning.ts';
 import {alphabet,contentKinds,materialCandidates,readingOptions,textOf} from './reading.ts';
@@ -23,6 +24,7 @@ export function mazeWordPools(words:Word[],filters:Filters,l:Learning,material:'
   const unrestricted:Learning={...l,sounds:[],rules:{},excludedSounds:[],targetSlots:undefined,categoryPaths:undefined,additional:undefined,exclusions:undefined,approvedWordIds:undefined,selectionMode:'automatic'};
   universe=materialCandidates(words,unrestricted).filter(w=>kinds.includes(w.materialKind||'words'));
  }else universe=learningPool(words,filters,initialLearning);
- const negative=universe.filter(w=>isCanonicalMaterial(w)&&canSelectAutomatically(w)&&display(w)&&!ids.has(w.id)&&!labels.has(textOf(w.label))&&(!['automation','search'].includes(l.mode)||l.searchTarget==='letter'||!!w.phonemes)&&validConveyorNegative(w,l)&&validDistractor(w,l)&&(l.mode!=='lexical'||!!w.categories?.length));
+ const negative=universe.map(w=>eligibleMaterial(w,l)).filter((w):w is Word=>!!w).filter(w=>isCanonicalMaterial(w)&&canSelectAutomatically(w)&&display(w)&&!ids.has(w.id)&&!labels.has(textOf(w.label))&&(!['automation','search'].includes(l.mode)||l.searchTarget==='letter'||!!w.phonemes)&&validConveyorNegative(w,l)&&validDistractor(w,l)&&(l.mode!=='lexical'||!!w.categories?.length));
  return {yes:suitable.map(w=>card(w,true)),no:negative.map(w=>card(w,false))};
 }
+

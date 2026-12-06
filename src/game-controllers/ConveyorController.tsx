@@ -1,3 +1,5 @@
+import {eligibleMaterial,manualMaterial} from '../material-eligibility.ts';
+import {validDistractor} from '../task-material-policy.ts';
 import { playGameSound, useGameSoundOutcome, setGameSound, resetSoundCombo } from "../design-system/game-audio.ts";
 import { useGameViewport, enterGameViewport } from "../design-system/useGameViewport.ts";
 import { useGameLimits } from "../design-system/GameLimits.tsx";
@@ -32,21 +34,24 @@ const universe=useMemo(()=>{
   const combinations=learning.mode==='reading'?materialCandidates([],learning):syllableMode?generateCombinations({...learning,mode:'differentiation',sounds:Object.values(groups).flat(),targetSlots:undefined}):[];
   return [...lexical,...combinations].filter(w=>w.weight>0&&(learning.mode==='exercise'||material!=='pictures'||w.variants?.length));
  },[words,filters,learning,syllableMode,material]);
+const manualSuitable=useMemo(()=>learningPool(words,filters,learning,false).filter(w=>learning.mode==='exercise'||material!=='pictures'||w.variants?.length),[words,filters,learning,material]);
 const suitable=useMemo(()=>learningPool(words,filters,learning).filter(w=>learning.mode==='exercise'||material!=='pictures'||w.variants?.length),[words,filters,learning,material]);
 const suitableIds=useMemo(()=>new Set(suitable.map(w=>w.id)),[suitable]);
 const classifiedUniverse=useMemo(()=>condition==='material'&&['automation','differentiation','search'].includes(learning.mode)?universe.filter(w=>learning.searchTarget==='letter'||Boolean(w.phonemes)):condition==='material'&&learning.mode==='structure'?universe.filter(w=>w.type!==null):condition==='material'&&learning.mode==='lexical'?universe.filter(w=>w.categories?.length):universe,[condition,learning,universe]);
 const positives=useMemo(()=>learning.mode==='exercise'?suitable:condition==='material'?suitable.filter(w=>classifiedUniverse.some(c=>c.id===w.id)):condition==='correct'?suitable.filter(w=>/^[а-яё]{2,}$/i.test(w.label)):suitable,[condition,classifiedUniverse,suitableIds,suitable]);
-const negatives=useMemo(()=>condition==='material'?classifiedUniverse.filter(w=>!suitableIds.has(w.id)&&validConveyorNegative(w,learning)):[],[condition,classifiedUniverse,suitableIds,learning]);
+const manualNegatives=useMemo(()=>condition==='material'?classifiedUniverse.filter(w=>!manualSuitable.some(v=>v.id===w.id)&&validConveyorNegative(w,learning)&&validDistractor(w,learning)).map(manualMaterial):[],[condition,classifiedUniverse,manualSuitable,learning]);
+const negatives=useMemo(()=>manualNegatives.map(w=>eligibleMaterial(w,learning)).filter((w):w is typeof words[number]=>!!w),[manualNegatives,learning]);
 const legal=learning.mode==='structure'&&condition==='material'?false:learning.mode==='exercise'?true:material==='math'?condition==='none'||condition==='math':condition==='none'||condition==='material'||material==='words'&&condition==='correct';
-const preparation=useMemo(()=>{try{if(!legal)throw Error('Выберите совместимое задание.');const selectedPositive=manualIds?positives.filter(w=>manualIds.includes(w.id)):positives;const selectedNegative=manualIds?negatives.filter(w=>manualIds.includes(w.id)):negatives;
+const preparation=useMemo(()=>{try{if(!legal)throw Error('Выберите совместимое задание.');const selectedPositive=manualIds?manualSuitable.filter(w=>manualIds.includes(w.id)):positives;const selectedNegative=manualIds?manualNegatives.filter(w=>manualIds.includes(w.id)):negatives;
+   const selectionLearning=manualIds?{...learning,selectionMode:'approved' as const}:learning;
    let next:ConveyorCard[]=[];
-   if(learning.mode==='exercise'){if(selectedPositive.length<count)throw Error('Недостаточно заданий: уменьшите количество.');next=balancedPick(selectedPositive,count,learning).map(w=>({id:w.id,text:w.label,word:w,expected:w.exercise?.expected===true}));}
+   if(learning.mode==='exercise'){if(selectedPositive.length<count)throw Error('Недостаточно заданий: уменьшите количество.');next=balancedPick(selectedPositive,count,selectionLearning).map(w=>({id:w.id,text:w.label,word:w,expected:w.exercise?.expected===true}));}
    else if(material==='math'){const m=effectiveMathSettings(learning.math,learning.materialDifficulty??6);if(m.kind==='examples'&&!m.add&&!m.subtract&&!m.multiply&&!m.divide)throw Error('Выберите хотя бы одно арифметическое действие.');next=m.kind==='composition'?compositionDeck(count,m.target,m.includeZero):arithmeticDeck(count,m.target,condition==='math',Math.random,m,learning);}
    else if(condition==='material'){
-    next=materialConveyorDeck(selectedPositive,selectedNegative,count,learning);
+    next=materialConveyorDeck(selectedPositive,selectedNegative,count,selectionLearning);
    }else{
     if(selectedPositive.length<count)throw Error('Недостаточно подходящих карточек. Уменьшите количество или измените условие.');
-    const items=balancedPick(selectedPositive,count,learning);
+    const items=balancedPick(selectedPositive,count,selectionLearning);
     const flags=conveyorConditions(count,condition==='correct');
     const known=new Set(words.map(w=>w.label.toLocaleLowerCase('ru')));
     next=items.map((word,i)=>{
@@ -56,7 +61,7 @@ const preparation=useMemo(()=>{try{if(!legal)throw Error('Выберите со�
    }
    return {deck:next,error:''};
   }catch(e){return {deck:[],error:e instanceof Error?e.message:'Не удалось подобрать карточки.'}}
- },[legal,material,condition,count,max,learning,positives,negatives,words,shuffleKey,manualIds,mathKind,add,subtract,multiply,divide,includeZero]);
+ },[legal,material,condition,count,max,learning,positives,negatives,manualSuitable,manualNegatives,words,shuffleKey,manualIds,mathKind,add,subtract,multiply,divide,includeZero]);
 useEffect(()=>setGameSound(sound),[sound]);
 useGameSoundOutcome(limits.lost?'lose':state?.finished?(limits.stars(state.correct,deck.length)>0?'win':'lose'):null);
 const countedMisses=useRef(0);
@@ -72,5 +77,6 @@ function answer(yes:boolean){const current=latest.current;if(!current||paused||c
 useEffect(()=>{const handler=(e:KeyboardEvent)=>{if((e.target as HTMLElement).closest('input,select,textarea,button')||e.repeat)return;if(e.key==='ArrowRight'){e.preventDefault();answer(true)}if(e.key==='ArrowLeft'){e.preventDefault();answer(false)}};window.addEventListener('keydown',handler);return()=>window.removeEventListener('keydown',handler)});
 const active=state?conveyorTarget(state):undefined;
 useGameViewport(!!state);
-return {words,error,theme,setTheme,learning,setLearning,filters,setFilters,task,setTask,mathKind,setMathKind,add,setAdd,subtract,setSubtract,multiply,setMultiply,divide,setDivide,includeZero,setIncludeZero,sound,setSound,captions,setCaptions,material,setMaterial,condition,setCondition,level,setLevel,count,setCount,max,setMax,deck,setDeck,state,setState,paused,setPaused,message,setMessage,limits,shuffleKey,setShuffleKey,manualIds,setManualIds,latest,syllableMode,universe,suitable,suitableIds,classifiedUniverse,positives,negatives,legal,preparation,loadRound,start,answer,active};
+return {words,error,theme,setTheme,learning,setLearning,filters,setFilters,task,setTask,mathKind,setMathKind,add,setAdd,subtract,setSubtract,multiply,setMultiply,divide,setDivide,includeZero,setIncludeZero,sound,setSound,captions,setCaptions,material,setMaterial,condition,setCondition,level,setLevel,count,setCount,max,setMax,deck,setDeck,state,setState,paused,setPaused,message,setMessage,limits,shuffleKey,setShuffleKey,manualIds,setManualIds,latest,syllableMode,universe,suitable,suitableIds,classifiedUniverse,positives,negatives,manualSuitable,manualNegatives,legal,preparation,loadRound,start,answer,active};
 }
+

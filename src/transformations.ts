@@ -11,7 +11,7 @@ export function transformationEligibility(word:Word,mode:TransformationMode,lear
  if(mode==='reading'&&word.materialKind)return 'eligible';
  if(!word.variants?.length)return 'missing-image';
  if(!transformationAnswer(word,mode))return 'unverified-form';
- if(mode!=='reading'&&!['any','lexical'].includes(learningMode))return 'missing-form-phonetics';
+ if(mode!=='reading'&&!['any','lexical'].includes(learningMode)&&!word.formMaterials?.[transformationAnswer(word,mode)!]?.phonemes?.length)return 'missing-form-phonetics';
  return 'eligible';
 }
 export function transformationWords(words:Word[]){return availableMaterial(words,true)}

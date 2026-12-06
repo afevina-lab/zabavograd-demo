@@ -1,3 +1,4 @@
+import {withinMaterialLevel} from './material-eligibility.ts';
 import {attachMaterialProfile,materialLevel,type MaterialDifficulty} from './material-difficulty-profile.ts';
 import {meetsDifficulty} from './speech-difficulty.ts';
 import {generateExerciseWords} from './exercise-generator.ts';
@@ -65,7 +66,7 @@ export function containsExcludedSound(w:Word,sound:string):boolean{
  // Contextual softening is not permission to bypass exclusion of the underlying hard sound.
  return !sound.endsWith("'")&&Boolean(w.sounds?.[sound+"'"]?.some(o=>o.eligibility==='before_soft_consonant'));
 }
-function matchesMaterial(w:Word,f:Filters,l:Learning,applyDifficulty=true):boolean {
+export function matchesMaterial(w:Word,f:Filters,l:Learning,applyDifficulty=true):boolean {
  const structure=w.type===null?f.untyped:f.types.includes(w.type);
  const topics=l.topics??(f.topic?[f.topic]:[]);
  const lexical=l.categoryPaths!==undefined?(w.categories||[]).some(p=>l.categoryPaths!.some(c=>p===c||p.startsWith(c+'/'))):topics.length>0&&topics.some(t=>w.topic===t&&(!l.subtopics?.[t]?.length||l.subtopics[t].includes(w.subcategory||'')));
@@ -83,27 +84,36 @@ function matchesMaterial(w:Word,f:Filters,l:Learning,applyDifficulty=true):boole
  const shared=!combined.length||combined.some(r=>matchesMaterial(w,r.filters,inherited(r.learning),applyDifficulty));
  return soundAllowed&&(primary||other)&&shared&&!(l.exclusions||[]).some(r=>matchesMaterial(w,r.filters,r.learning,false));
 }
-export function learningPool(words:Word[],f:Filters,l:Learning,automatic=true){if(l.mode==='exercise'){if(!l.exercise)return [];const approved=l.selectionMode==='approved'?new Set((l.approvedWordIds||[]).map(id=>words.find(w=>w.id===id)?.aliasOf||id)):null;const material=words.filter(w=>isCanonicalMaterial(w)&&(!approved||approved.has(w.id))&&(!automatic||canSelectAutomatically(w)||Boolean(approved?.has(w.id)))&&(!l.categoryPaths?.length||w.categories?.some(p=>l.categoryPaths!.some(c=>p===c||p.startsWith(c+'/'))))).map(w=>attachMaterialProfile(w,l)).sort((a,b)=>materialSelectionBand(a)-materialSelectionBand(b)||b.weight-a.weight);return generateExerciseWords(material,{...l.exercise,limit:exerciseGenerationLimit(l.exercise,materialLevel(l))},l.selectionMode==='approved'||materialLevel(l)===6?undefined:materialLevel(l) as 1|2|3|4|5).map(w=>w.selectionProfile?w:attachMaterialProfile(w,l));}if(l.mode==='math')return mathMaterial(l.math,materialLevel(l)).map(w=>attachMaterialProfile(w,l));const aliases=new Map(words.filter(w=>w.aliasOf).map(w=>[w.id,w.aliasOf!]));const approved=l.selectionMode==='approved'?new Set((l.approvedWordIds||[]).map(id=>aliases.get(id)??id)):null;const candidates=materialCandidates(words,l).filter(w=>isCanonicalMaterial(w)&&(!l.categoryPaths?.length||w.categories?.some(c=>l.categoryPaths!.some(p=>c===p||c.startsWith(p+'/'))))&&matchesMaterial(w,f,l,false)&&(!approved||approved.has(w.id))).map(w=>attachMaterialProfile(w,l)).map(w=>(l.mode==='lexical'||l.additional?.some(r=>r.learning.mode==='lexical'))?{...w,weight:materialWeight(w,true)}:w).filter(w=>!automatic||canSelectAutomatically(w)||Boolean(approved?.has(w.id)));
- const seen=new Set<string>();return candidates.filter(w=>{const key=w.id;if(seen.has(key))return false;seen.add(key);return true;});}
+export function learningPool(words:Word[],f:Filters,l:Learning,automatic=true){
+ const manual=!automatic||l.selectionMode==='approved';
+ const profileLearning=manual?{...l,selectionMode:'approved' as const}:l;
+ const aliases=new Map(words.filter(w=>w.aliasOf).map(w=>[w.id,w.aliasOf!]));
+ const approved=l.selectionMode==='approved'?new Set((l.approvedWordIds||[]).map(id=>aliases.get(id)??id)):null;
+ const profile=(w:Word)=>attachMaterialProfile(w,profileLearning);
+ const selected=(w:Word)=>isCanonicalMaterial(w)&&(!approved||approved.has(w.id))&&(manual||canSelectAutomatically(w));
+ const inCategory=(w:Word)=>!l.categoryPaths?.length||w.categories?.some(c=>l.categoryPaths!.some(p=>c===p||c.startsWith(p+'/')));
+ if(l.mode==='exercise'){
+  if(!l.exercise)return [];
+  const material=words.filter(w=>selected(w)&&inCategory(w)).map(profile).filter(withinMaterialLevel);
+  return generateExerciseWords(material,{...l.exercise,limit:exerciseGenerationLimit(l.exercise,manual?6:materialLevel(l))},manual||materialLevel(l)===6?undefined:materialLevel(l) as 1|2|3|4|5,words,profileLearning).filter(withinMaterialLevel);
+ }
+ if(l.mode==='math')return mathMaterial(l.math,manual?6:materialLevel(l)).map(profile).filter(withinMaterialLevel);
+ const candidates=materialCandidates(words,l).filter(w=>selected(w)&&inCategory(w)&&matchesMaterial(w,f,l,false)).map(profile).filter(withinMaterialLevel).map(w=>(l.mode==='lexical'||l.additional?.some(r=>r.learning.mode==='lexical'))?{...w,weight:materialWeight(w,true)}:w).filter(w=>manual||canSelectAutomatically(w));
+ const seen=new Set<string>();return candidates.filter(w=>{if(seen.has(w.id))return false;seen.add(w.id);return true;});
+}
 /** Keep words and generated syllables near 50:50 whenever both kinds are enabled.
  * Reallocate only when one eligible kind is genuinely too small; do not repeat IDs.
  */
 export function balancedPick(pool:Word[],count:number,l:Learning,rng=Math.random):Word[]{
- const level=materialLevel(l);
- if(level<6&&l.selectionMode!=='approved'&&pool.some(w=>w.selectionProfile)){
-  const eligible=pool.filter(canSelectAutomatically),base=eligible.filter(w=>materialSelectionBand(w)<=level);
-  if(base.length>=count)return balancedWithin(base,count,l,rng);
-  // Exhaust the available lower/equal bands BEFORE balancing a harder reserve.
-  const selected=balancedWithin(base,base.length,l,rng);
-  const rest=eligible.filter(w=>materialSelectionBand(w)>level);
-  for(let band=level+1;band<=5&&selected.length<count;band++){
-   const rows=rest.filter(w=>materialSelectionBand(w)===band);
-   selected.push(...balancedWithin(rows,Math.min(rows.length,count-selected.length),l,rng));
-  }
-  if(selected.length<count)throw Error('Недостаточно материала');
-  return selected;
+ const eligible=pool.filter(withinMaterialLevel),level=materialLevel(l);
+ if(level<6&&l.selectionMode!=='approved'){
+  const preferred=eligible.filter(w=>!w.selectionProfile||w.selectionProfile.band<=level);
+  if(preferred.length>=count)return balancedWithin(preferred,count,l,rng);
+  const reserve=eligible.filter(w=>w.selectionProfile&&w.selectionProfile.band>level);
+  if(eligible.length<count)throw Error('Недостаточно подходящего по возрасту материала. Уменьшите количество карточек.');
+  return [...balancedWithin(preferred,preferred.length,l,rng),...balancedWithin(reserve,count-preferred.length,l,rng)];
  }
- return balancedWithin(pool,count,l,rng);
+ return balancedWithin(eligible,count,l,rng);
 }
 function balancedWithin(pool:Word[],count:number,l:Learning,rng:()=>number):Word[]{
  if(count===0)return [];
@@ -198,3 +208,4 @@ export function confirmSoundSelection(draft:Learning):Learning{
  const clean={...draft,sounds,rules:Object.fromEntries(Object.entries(draft.rules).filter(([sound])=>sounds.includes(sound))),excludedSounds:(draft.excludedSounds||[]).filter(sound=>!sounds.includes(sound))};
  return sounds.length===1?changeTargetSound({...clean,mode:'automation'},sounds[0],true):{...clean,mode:sounds.length>1?'differentiation':'automation'};
 }
+
