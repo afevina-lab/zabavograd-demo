@@ -47,3 +47,17 @@ test('diminutive visual mode uses dedicated artwork or half-size original, text 
   assert.deepEqual(generateExerciseWords([{...w,variants:[]}],{...options,presentation:'word'},undefined,[w])[0]?.exercise?.response,{kind:'text',text:'котик'});
  }
 });
+
+test('quantity eligibility is independent for plural and counting forms',()=>{
+ const {generationData}=require('../scripts/library-generation-data.cjs');
+ const entry={...base,morphology:{data:{automatic_proposal:{lemma:'карандаш',grammemes:'NOUN,inan,masc',forms:{nomn_sing:'карандаш',nomn_plur:'карандаши',gent_sing:'карандаша',gent_plur:'карандашей'}},form_reviews:{nomn_plur:{status:'disputed'}}}}};
+ const count=generationData(entry);
+ assert.equal(count.forms.nomn_plur,undefined);
+ assert.equal(count.autoQuantity,true);
+ assert.deepEqual(count.countForms,{one:'карандаш',two:'карандаша',five:'карандашей'});
+ assert.equal(probableUnit(entry,{label:'карандаш'},count.autoQuantity),true);
+ const plural=generationData({...entry,morphology:{data:{...entry.morphology.data,form_reviews:{gent_plur:{status:'rejected'}}}}});
+ assert.equal(plural.autoQuantity,true);
+ assert.equal(plural.forms.nomn_plur,'карандаши');
+ assert.equal(plural.countForms,undefined);
+});
