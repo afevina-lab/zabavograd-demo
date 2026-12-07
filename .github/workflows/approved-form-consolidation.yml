@@ -2,7 +2,7 @@ name: Apply approved lexical consolidation and launch publication
 on:
   push:
     branches: ['forms/coverage-20261207']
-    paths: ['.github/workflows/approved-form-consolidation.yml','editorial/tools/consolidate-approved-forms.cjs']
+    paths: ['.github/workflows/approved-form-consolidation.yml','editorial/tools/consolidate-approved-forms.cjs','src/material-types.ts']
   workflow_dispatch:
 permissions:
   contents: write
