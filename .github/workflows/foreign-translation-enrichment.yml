@@ -1,0 +1,73 @@
+name: Enrich four-language dictionary and export lexical candidates
+on:
+  push:
+    branches: ['forms/coverage-20261207']
+    paths: ['.github/workflows/foreign-translation-enrichment.yml','.github/linguistic/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: foreign-translation-enrichment
+  cancel-in-progress: false
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Export candidate list from completed lexical audit
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 47784156814 --repo "${{ github.repository }}" --name lexical-gap-audit --dir "$RUNNER_TEMP/lexical-audit"
+          python .github/linguistic/export-lexical-candidates.py "$RUNNER_TEMP/lexical-audit/lexical-gaps.json" editorial/lexical-candidates-20261207.csv
+      - name: Install tools and check source and ambiguity contracts
+        run: |
+          python -m pip install wordfreq==3.1.1
+          python .github/linguistic/foreign-enrichment.py --self-test
+          node scripts/sync-runtime.cjs
+          node scripts/report-picture-forms.cjs "$RUNNER_TEMP/before.json"
+      - name: Download licensed dictionaries and enrich translations
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/dictionaries"
+          curl -fL --retry 3 --max-time 900 'https://kaikki.org/ruwiktionary/raw-wiktextract-data.jsonl.gz' -o "$RUNNER_TEMP/dictionaries/ru.jsonl.gz"
+          node scripts/library-source.cjs export > "$RUNNER_TEMP/source.json"
+          python .github/linguistic/foreign-enrichment.py "$RUNNER_TEMP/source.json" "$RUNNER_TEMP/next.json" "$RUNNER_TEMP/foreign-report.json" "$RUNNER_TEMP/dictionaries"
+          node .github/linguistic/stage-foreign.cjs "$RUNNER_TEMP/next.json" "$RUNNER_TEMP/candidate"
+          if test -d "$RUNNER_TEMP/candidate"; then rm -rf outputs/library-modules; mv "$RUNNER_TEMP/candidate" outputs/library-modules; fi
+      - name: Check integrity and actual game coverage
+        run: |
+          node scripts/sync-runtime.cjs
+          node scripts/check-library-v2.cjs
+          node --experimental-strip-types --test tests/form-expansion.test.ts tests/roadmap-exercises.test.ts tests/material-age-contract.test.ts tests/material-eligibility-regression.test.ts
+          node scripts/report-picture-forms.cjs "$RUNNER_TEMP/after.json"
+          node -e 'const fs=require("fs"),r=n=>JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/"+n+".json"));const a=r("after"),b=r("before");for(const k of ["translations","translationsWithImages","allFour","allFourWithImages"])console.log(k,JSON.stringify(b[k]),"->",JSON.stringify(a[k]));'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: foreign-translation-enrichment
+          path: |
+            ${{ runner.temp }}/foreign-report.json
+            ${{ runner.temp }}/before.json
+            ${{ runner.temp }}/after.json
+            editorial/lexical-candidates-20261207.csv
+      - name: Commit only validated data and requested candidate list to working branch
+        if: github.ref_name == 'forms/coverage-20261207'
+        run: |
+          set -euo pipefail
+          git add -A -- outputs/library-modules
+          if test -f editorial/lexical-candidates-20261207.csv; then git add editorial/lexical-candidates-20261207.csv; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Enrich four-language translations and preserve lexical candidate list'
+          git push origin HEAD:forms/coverage-20261207
