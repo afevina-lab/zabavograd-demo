@@ -9,10 +9,10 @@ src,en_path,ru_path,dest,report=map(Path,sys.argv[1:6])
 db=json.loads(src.read_text())
 morph=pymorphy3.MorphAnalyzer()
 def norm(s): return unicodedata.normalize('NFC',str(s or '')).lower().replace('\u0301','').strip()
-def pictured(e): return any(v.get('src') for s in e.get('illustrations',{}).get('senses',[]) for v in s.get('variants',[]))
-def noun(e): return (e.get('part_of_speech') or e.get('legacy_source',{}).get('raw',{}).get('part_of_speech') or ((e.get('morphology',{}).get('data') or {}).get('automatic_proposal') or {}).get('part_of_speech')) in ('noun','NOUN')
-def protected(e): return e.get('same_lexical_meaning_as') or e.get('editorial',{}).get('disputed') or e.get('editorial',{}).get('status') in ('rejected','disputed')
-def rejected(r): return r.get('disputed') or r.get('status') in ('rejected','disputed')
+def pictured(e): return any(v.get('src') for s in (e.get('illustrations') or {}).get('senses',[]) or [] for v in (s.get('variants') or []))
+def noun(e): return (e.get('part_of_speech') or ((e.get('legacy_source') or {}).get('raw') or {}).get('part_of_speech') or (((e.get('morphology') or {}).get('data') or {}).get('automatic_proposal') or {}).get('part_of_speech')) in ('noun','NOUN')
+def protected(e): return e.get('same_lexical_meaning_as') or (e.get('editorial') or {}).get('disputed') or (e.get('editorial') or {}).get('status') in ('rejected','disputed')
+def rejected(r): return (r or {}).get('disputed') or (r or {}).get('status') in ('rejected','disputed')
 scope=[e for e in db['entries'] if e.get('language')=='ru' and e.get('kind')=='word' and noun(e) and pictured(e) and not protected(e)]
 bases=defaultdict(list)
 for e in db['entries']:
@@ -35,26 +35,26 @@ for lang,path in [('en',en_path),('ru',ru_path)]:
             if row.get('lang_code')!='ru' or row.get('pos')!='noun': continue
             child=norm(row.get('word'))
             if not valid.fullmatch(child): continue
-            for sense in row.get('senses',[]):
-                tags=set(sense.get('tags',[]))
-                glosses=sense.get('glosses',[])
-                if tags&bad or any(bad_ru.search(x) for x in sense.get('raw_tags',[])+glosses): continue
+            for sense in (row.get('senses') or []):
+                tags=set((sense.get('tags') or []))
+                glosses=(sense.get('glosses') or [])
+                if tags&bad or any(bad_ru.search(x) for x in (sense.get('raw_tags') or [])+glosses): continue
                 parents=set()
                 if tags&{'diminutive','endearing','affectionate','hypocoristic'}:
-                    parents.update(norm(x.get('word')) for x in sense.get('form_of',[]))
+                    parents.update(norm(x.get('word')) for x in (sense.get('form_of') or []))
                 if lang=='ru':
                     for gloss in glosses:
                         match=explicit_ru.fullmatch(gloss.strip())
                         if match: parents.add(norm(match.group(1)))
-                    if any(re.match(r'^(уменьш|ласкат)',x,re.I) for x in sense.get('raw_tags',[])):
-                        parents.update(norm(x.get('word')) for x in sense.get('form_of',[]))
+                    if any(re.match(r'^(уменьш|ласкат)',x,re.I) for x in (sense.get('raw_tags') or [])):
+                        parents.update(norm(x.get('word')) for x in (sense.get('form_of') or []))
                 for base in parents:
                     if not valid.fullmatch(base) or base==child: continue
                     reverse[child].add(base)
                     if base in target: evidence[base][child].add(lang);stats['dictionary_links_'+lang]+=1
     if not stats['dictionary_links_'+lang]: raise RuntimeError('No explicit diminutive links from '+lang)
 for e in scope:
-    lemma=norm(e['lemma']); m=e.setdefault('morphology',{'status':'automatic_candidate_needs_review','data':{}})
+    lemma=norm(e['lemma']); m=e.get('morphology') or {'status':'automatic_candidate_needs_review','data':{}}; e['morphology']=m
     if m.get('data') is None: m['data']={}
     data=m['data']; row={'id':e['id'],'lemma':e['lemma']}
     # Consensus by individual case, not by entire paradigm: no new value on conflicting parses.
@@ -65,7 +65,7 @@ for e in scope:
         forms={}
         for key,req in [('nomn_sing',{'nomn','sing'}),('nomn_plur',{'nomn','plur'}),('gent_sing',{'gent','sing'}),('gent_plur',{'gent','plur'})]:
             values=[p.inflect(req) for p in parses]
-            if all(values) and len({v.word for v in values})==1 and not rejected(data.get('form_reviews',{}).get(key,{})):
+            if all(values) and len({v.word for v in values})==1 and not rejected((data.get('form_reviews') or {}).get(key,{})):
                 forms[key]=values[0].word
         genders={p.tag.gender for p in parses}
         gram='NOUN'+(','+next(iter(genders)) if len(genders)==1 and None not in genders else '')
@@ -75,7 +75,7 @@ for e in scope:
                 data['picture_form_consensus']=candidate;stats['morphology_consensus']+=1
             row['consensus']=forms
     else: row['morphology_reason']='no_unambiguous_dictionary_number'
-    if not data.get('diminutive') and not data.get('external_diminutive') and not rejected(data.get('form_reviews',{}).get('diminutive',{})):
+    if not data.get('diminutive') and not data.get('external_diminutive') and not rejected((data.get('form_reviews') or {}).get('diminutive',{})):
         choices=[c for c in evidence[lemma] if reverse[c]=={lemma} and len(bases[lemma])==1]
         # Lexical attestation is mandatory; corpus frequency ranks real alternatives only.
         ranked=sorted(choices,key=lambda c:(-zipf_frequency(c,'ru'),-len(evidence[lemma][c]),len(c),c))
