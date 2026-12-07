@@ -1,0 +1,111 @@
+name: Validate and promote a prepared working branch
+on:
+  workflow_dispatch:
+    inputs:
+      source_branch:
+        description: Prepared working branch
+        type: string
+        required: true
+      expected_sha:
+        description: Exact 40-character prepared commit SHA
+        type: string
+        required: true
+      promote:
+        description: Fast-forward main and request publication after validation
+        type: boolean
+        default: false
+  push:
+    branches: ['branch-release-request/**']
+    paths: ['editorial/requests/branch-release.json']
+permissions:
+  contents: read
+concurrency:
+  group: branch-release-gate
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      source_branch: ${{ steps.request.outputs.source_branch }}
+      source_sha: ${{ steps.request.outputs.source_sha }}
+      base_sha: ${{ steps.request.outputs.base_sha }}
+      promote: ${{ steps.request.outputs.promote }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Resolve and pin request
+        id: request
+        env:
+          REQUEST_BRANCH: ${{ inputs.source_branch }}
+          REQUEST_SHA: ${{ inputs.expected_sha }}
+          REQUEST_PROMOTE: ${{ inputs.promote }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs=require('node:fs'),{execFileSync}=require('node:child_process');
+          const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
+          const r=process.env.EVENT_NAME==='push'
+            ? JSON.parse(fs.readFileSync('editorial/requests/branch-release.json','utf8'))
+            : {version:1,source_branch:process.env.REQUEST_BRANCH,expected_sha:process.env.REQUEST_SHA,promote:process.env.REQUEST_PROMOTE==='true'};
+          if(r.version!==1||typeof r.source_branch!=='string'||!/^([a-zA-Z0-9][a-zA-Z0-9._/-]{0,180})$/.test(r.source_branch)||typeof r.promote!=='boolean'||!/^[0-9a-f]{40}$/.test(r.expected_sha||''))throw Error('Invalid release request');
+          if(['main','gh-pages'].includes(r.source_branch)||r.source_branch.startsWith('branch-release-request/'))throw Error('Source must be a prepared working branch, not main or a request branch');
+          git('check-ref-format','refs/heads/'+r.source_branch);
+          git('fetch','--no-tags','origin','refs/heads/main:refs/remotes/origin/main','refs/heads/'+r.source_branch+':refs/remotes/origin/release-candidate');
+          const sha=git('rev-parse','refs/remotes/origin/release-candidate'),base=git('rev-parse','refs/remotes/origin/main');
+          if(sha!==r.expected_sha)throw Error('Prepared branch changed; create a fresh request');
+          if(sha===base)throw Error('No changes to promote');
+          git('merge-base','--is-ancestor',base,sha);
+          fs.appendFileSync(process.env.GITHUB_OUTPUT,'source_branch='+r.source_branch+'\nsource_sha='+sha+'\nbase_sha='+base+'\npromote='+r.promote+'\n');
+          git('checkout','--detach',sha);
+          NODE
+      - name: Verify the exact prepared source
+        run: |
+          set -euo pipefail
+          npm install --no-package-lock --ignore-scripts
+          node scripts/sync-runtime.cjs
+          node node_modules/typescript/bin/tsc --noEmit
+          node scripts/check-library-v2.cjs
+          npm test
+          node scripts/check-architecture.cjs
+          node scripts/check-design-system.cjs
+          node node_modules/vite/bin/vite.js build --base /zabavograd-demo/
+      - name: Validation summary
+        env:
+          SOURCE_SHA: ${{ steps.request.outputs.source_sha }}
+          PROMOTE: ${{ steps.request.outputs.promote }}
+        run: printf 'Validated prepared revision %s; promotion requested: %s\n' "$SOURCE_SHA" "$PROMOTE" >> "$GITHUB_STEP_SUMMARY"
+  promote:
+    needs: validate
+    if: needs.validate.outputs.promote == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.validate.outputs.base_sha }}
+          fetch-depth: 0
+      - name: Fast-forward only the validated source and dispatch standard release
+        env:
+          SOURCE_BRANCH: ${{ needs.validate.outputs.source_branch }}
+          SOURCE_SHA: ${{ needs.validate.outputs.source_sha }}
+          BASE_SHA: ${{ needs.validate.outputs.base_sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git check-ref-format "refs/heads/$SOURCE_BRANCH"
+          git fetch --no-tags origin "refs/heads/main:refs/remotes/origin/main" "refs/heads/$SOURCE_BRANCH:refs/remotes/origin/release-candidate"
+          test "$(git rev-parse origin/main)" = "$BASE_SHA"
+          test "$(git rev-parse origin/release-candidate)" = "$SOURCE_SHA"
+          git merge-base --is-ancestor "$BASE_SHA" "$SOURCE_SHA"
+          git push origin "$SOURCE_SHA:refs/heads/main"
+          gh workflow run visual-publish.yml --ref main -f mode=FULL
