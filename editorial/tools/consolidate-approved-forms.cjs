@@ -3,6 +3,7 @@
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const store=require('../../scripts/library-store.cjs'),source=require('../../scripts/library-source.cjs'),writer=require('../../scripts/library-analysis-writer.cjs');
 const [dest,reportFile]=process.argv.slice(2);assert(dest&&reportFile);
+console.log('Consolidating approved forms for the current checked-out revision');
 const cur=store.load(source.resolveSource().path),db=structuredClone(cur.db),original=cur.db;
 const approved=require('../approved-form-consolidation-20261207.json');
 const by=new Map(db.entries.map(e=>[e.id,e])),redirect=new Map();
