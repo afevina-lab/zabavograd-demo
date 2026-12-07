@@ -138,7 +138,13 @@ for(const e of db.entries){
  assert.deepEqual(e.legacy_source,old.legacy_source,'Legacy archive altered '+e.id);
  for(const v of formImages(old))assert(formImages(e).some(x=>x.id===v.id&&x.src===v.src),'Source image lost '+e.id);
 }
-report.summary={active_lexical_records_before:original.entries.filter(e=>!e.same_lexical_meaning_as).length,active_lexical_records_after:db.entries.filter(e=>!e.same_lexical_meaning_as).length,consolidated:redirect.size,relations_redirected:report.relation_changes.length,redundant_relations_archived:removedRelationRecords.length};
+// Unclassified imported nouns are a deliberate editorial queue, not fabricated themes.
+// Preserve exact IDs; report the missing coverage and prevent them from entering thematic exercises.
+report.unclassified_imports=db.entries.filter(e=>!e.categories.length).map(e=>{
+ assert(/^candidate-lex-[a-f0-9]{24}$/.test(e.id)&&e.editorial?.source==='aoa-lexical-candidates-20261207'&&e.lexical_eligible_by_default===false&&e.illustrations.senses.length===0,'Unexpected unclassified source record '+e.id);
+ return {id:e.id,lemma:e.lemma,part_of_speech:e.part_of_speech};
+});
+report.summary={unclassified_imports:report.unclassified_imports.length,active_lexical_records_before:original.entries.filter(e=>!e.same_lexical_meaning_as).length,active_lexical_records_after:db.entries.filter(e=>!e.same_lexical_meaning_as).length,consolidated:redirect.size,relations_redirected:report.relation_changes.length,redundant_relations_archived:removedRelationRecords.length};
 save();
 report.stage=writer.stageVerified(cur,db,dest,{changed:redirect.size+report.other_changes.length});
 save();console.log(JSON.stringify(report.summary,null,2));

@@ -46,6 +46,12 @@ test('diminutive visual mode uses dedicated artwork or half-size original, text 
   const options={task:'diminutive',game,presentation:'image' as const};
   assert.deepEqual(generateExerciseWords([w],options,undefined,[w])[0]?.exercise?.response,{kind:'image',src:'/cat.webp',label:'котик',scale:.5});
   assert.deepEqual(generateExerciseWords([w],options,undefined,[w,own])[0]?.exercise?.response,{kind:'image',src:'/kitten.webp',label:'котик'});
+  const blocked={...w,formMaterials:{котик:{...w.formMaterials!.котик,diminutiveImageAllowed:false,variants:own.variants}}};
+  assert.deepEqual(generateExerciseWords([blocked],options,undefined,[blocked,own])[0]?.exercise?.response,{kind:'image',src:'/cat.webp',label:'котик',scale:.5});
+  const distinct={...own,meaning:'самостоятельное значение',categories:['Другая тема']};
+  assert.deepEqual(generateExerciseWords([w],options,undefined,[w,distinct])[0]?.exercise?.response,{kind:'image',src:'/cat.webp',label:'котик',scale:.5});
+  const linked={...w,formMaterials:{котик:{...w.formMaterials!.котик,sourceId:own.id,diminutiveImageAllowed:true,variants:own.variants}}};
+  assert.deepEqual(generateExerciseWords([linked],options,undefined,[linked])[0]?.exercise?.response,{kind:'image',src:'/kitten.webp',label:'котик'});
   assert.deepEqual(generateExerciseWords([{...w,variants:[]}],{...options,presentation:'word'},undefined,[w])[0]?.exercise?.response,{kind:'text',text:'котик'});
  }
 });

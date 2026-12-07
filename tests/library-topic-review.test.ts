@@ -21,11 +21,19 @@ test('published category permission is limited to exact old and new lists',()=>{
  assert.throws(()=>verifyPublishedCategories('a',['other'],['Животные'],packet));
  assert.throws(()=>verifyPublishedCategories('a',[],['other'],packet));
 });
-test('all source records have topics and requested everyday words exist',()=>{
+test('all established records have topics; imported unresolved themes are explicitly not lexical material',()=>{
  const db=require('../scripts/library-source.cjs').readSource().db;
- assert(db.entries.every(e=>e.categories.length>0));
+ const pending=db.entries.filter(e=>!e.categories.length);
+ for(const e of pending){
+  assert(/^candidate-lex-[a-f0-9]{24}$/.test(e.id),'Established record without topic '+e.id);
+  assert.equal(e.editorial?.source,'aoa-lexical-candidates-20261207','Unknown source for unclassified word '+e.id);
+  assert.equal(e.lexical_eligible_by_default,false,'Unclassified word must not be used as thematic material '+e.id);
+  assert.equal(e.illustrations.senses.length,0,'Illustrated word still needs thematic classification '+e.id);
+ }
  for(const l of ['грядка','клумба','теплица','урожай','ученик','дневник','перемена','гнездо','дупло','поводок','бинт','пластырь','сироп','лекарство','таблетка','касса','монета','весна','лето','осень','зима','колесо','подошва','соль','сметана'])assert(db.entries.some(e=>e.lemma===l),l);
  const runtime=require('../public/library.json');
+ const runtimeById=new Map(runtime.map(w=>[w.id,w]));
+ for(const e of pending){const w=runtimeById.get(e.id);assert(w,'Imported word lost '+e.id);assert.equal(w.lexicalEligibleByDefault,false);assert.deepEqual(w.categories,[]);}
  const furniture=learningPool(runtime,defaultFilters,{...initialLearning,mode:'lexical',categoryPaths:['Дом и быт/Мебель']});
  assert(furniture.some(w=>w.label==='стул'));assert(!furniture.some(w=>w.label==='трон'));
  const dishes=learningPool(runtime,defaultFilters,{...initialLearning,mode:'lexical',categoryPaths:['Дом и быт/Посуда и кухонные принадлежности/Посуда для приготовления пищи']});

@@ -114,8 +114,16 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
    const form=w.verifiedForms?.diminutive||w.suggestedForms?.diminutive;
    if(form){
      const linked=w.formMaterials?.[form];
-     const own=linked?.diminutiveImageAllowed!==false?linked?.variants?.[0]:undefined;
-     // A matching spelling is not evidence that a picture shows the diminutive meaning.
+     // A confirmed form image takes precedence. An explicit prohibition or
+     // consolidation with no suitable image must never fall back to another sense.
+     const candidates=universe.filter(v=>!v.aliasOf&&!v.dataDisputed&&v.label.toLocaleLowerCase('ru')===form.toLocaleLowerCase('ru'));
+     const compatible=(v:Word)=>{
+      if(v.meaning&&v.meaning!==w.meaning)return false;
+      const a=w.categories||[],b=v.categories||[];
+      return (!a.length&&!b.length)||a.some(x=>b.some(y=>x===y||x.startsWith(y+'/')||y.startsWith(x+'/')));
+     };
+     const fallback=candidates.length===1&&compatible(candidates[0])?candidates[0].variants?.[0]:undefined;
+     const own=linked?.diminutiveImageAllowed===false?undefined:linked?.variants?.[0]??(linked?.sourceId?undefined:fallback);
      const response:Display=o.presentation==='image'&&w.variants?.[0]?own?{kind:'image',src:own.src,label:form}:{kind:'image',src:w.variants[0].src,label:form,scale:.5}:text(form);
      add(w,p,response,'',undefined,[formMaterial(w,form)]);
     }
