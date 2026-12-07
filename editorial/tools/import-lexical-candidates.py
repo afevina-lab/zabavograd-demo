@@ -81,7 +81,7 @@ def main(src,csvpath,en,ru,dest,report):
             for section in ("lexical_consensus","picture_form_consensus","approved_form_subset","automatic_proposal"):
                 for k,v in ((m.get(section) or {}).get("forms") or {}).items():
                     if isinstance(v,str) and norm(v)!=base:existing_inflections[norm(v)].add(base)
-    evidence=defaultdict(lambda:{"lexical":set(),"bad":set(),"dims":defaultdict(set),"inflected":defaultdict(set),"unknown":set()})
+    evidence=defaultdict(lambda:{"lexical":set(),"bad":set(),"dims":defaultdict(set),"inflected":defaultdict(set),"variant":set(),"unknown":set()})
     hashes={"en":digest(en),"ru":digest(ru)};source_count=Counter()
     for edition,path in [("en",en),("ru",ru)]:
         for row in read_rows(path):
@@ -179,6 +179,8 @@ def main(src,csvpath,en,ru,dest,report):
                 record(row,"review_part_of_speech",proposed=p,analyses=sorted({str(q.tag) for q in morph.parse(lemma) if q.is_known}));continue
         if ev["bad"] and not(ev["lexical"] or ev["dims"]):
             record(row,"review_register");continue
+        if lemma not in KEEP_INDEPENDENT and ev["variant"] and not (ev["lexical"] or ev["dims"] or ev["inflected"] or existing_dims[lemma]):
+            record(row,"review_alternative_spelling",editions=sorted(ev["variant"]));continue
         parents=set(ev["dims"])|existing_dims[lemma]
         if lemma not in KEEP_INDEPENDENT and parents and not ev["lexical"]:
             deferred.append((row,p,parses,ev,parents,"diminutive"));continue
