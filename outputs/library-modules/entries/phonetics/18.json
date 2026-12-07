@@ -72,5 +72,12 @@
 {"id":"modular-noun-683ac6a96f662a5b2135ddb9","fields":{"phonetic_tags":{"status":"automatic_candidate_needs_review","data":{"sound_tokens":["г","н'","и","з","д","о"],"stress_syllable":2,"syllable_count":2,"stressed_vowel":"о","stressed_letter":"о","sound_count":6,"consonant_count":4,"stress_status":"automatic_g2p","automatic_proposal":{"source":"nsu-ai/russian_g2p","status":"suggested","accented":"гнездо+","usable_for_automatic_target_selection":"only_letter_aligned_and_not_before_soft_consonant"}}}}},
 {"id":"modular-noun-8f871b39f044ba793fe4c12b","fields":{"phonetic_tags":{"status":"automatic_candidate_needs_review","data":{"sound_tokens":["к","а","р","м","у","ш","к","а"],"stress_syllable":2,"syllable_count":3,"stressed_vowel":"у","stressed_letter":"у","sound_count":8,"consonant_count":5,"stress_status":"automatic_g2p","automatic_proposal":{"source":"nsu-ai/russian_g2p","status":"suggested","accented":"корму+шка","usable_for_automatic_target_selection":"only_letter_aligned_and_not_before_soft_consonant"}}}}},
 {"id":"modular-noun-6466b4caa2fc7c3ded67d278","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":null,"analysis":{"source":"nsu-ai/russian_g2p","status":"unavailable","reason":"unknown_or_ambiguous_stress"}}}},
-{"id":"modular-noun-5e17ef44aa2def75a47c96b3","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}}
+{"id":"modular-noun-5e17ef44aa2def75a47c96b3","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-5fbec2d5f4c030efe327efd1","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-8dfd841c5837820acb3ca9df","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-4c7f170b5ab5b84fb6e240a3","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-946c29c9ad0bfd3018672bb1","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-0755c342bbf36348cbe960b0","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-cedafe59a17236e41a95f3cd","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-3e36d1869cde0fc76246dd1d","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}}
 ]

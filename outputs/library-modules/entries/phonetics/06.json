@@ -70,5 +70,15 @@
 {"id":"modular-noun-47335d405c9ace5983323ced","fields":{"phonetic_tags":{"status":"automatic_candidate_needs_review","data":{"sound_tokens":["р'","и","с"],"stress_syllable":1,"syllable_count":1,"stressed_vowel":"и","stressed_letter":"и","sound_count":3,"consonant_count":2,"stress_status":"automatic_g2p","automatic_proposal":{"source":"nsu-ai/russian_g2p","status":"suggested","accented":"ри+с","usable_for_automatic_target_selection":"only_letter_aligned_and_not_before_soft_consonant"}}}}},
 {"id":"modular-noun-8c8eb419f8e14ed298c2c9bb","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
 {"id":"ru-illustrated-sense-shayba-khokkeynaya","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
-{"id":"image-pack-20261204-faraon","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}}
+{"id":"image-pack-20261204-faraon","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-b50e73610c5b91bc4eb554dc","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-b19052793b063cb03033470b","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-52f007e35469cbcc0b3e24fd","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-128afc5840ba503fb223ff8f","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-313135987baa9a18e8f0315f","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-3ef720d23aafe563f534e471","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-818bd97021dbc40bffe86c7c","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-c1231a749d1049fc4d7a5e93","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-4407ba10a2e7b8ce70805979","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-6767b4e804f6262d77018560","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}}
 ]

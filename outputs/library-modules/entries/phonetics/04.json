@@ -70,5 +70,14 @@
 {"id":"ru-editorial-gap-20261123-50b5335ce0f9d9dd","fields":{"phonetic_tags":{"status":"automatic_candidate_needs_review","data":{"sound_tokens":["к","р","а","л'","ч'","а","т","н'","и","к"],"stress_syllable":2,"syllable_count":3,"stressed_vowel":"а","stressed_letter":"а","sound_count":10,"consonant_count":7,"stress_status":"automatic_g2p","automatic_proposal":{"source":"nsu-ai/russian_g2p","status":"suggested","accented":"крольча+тник","usable_for_automatic_target_selection":"only_letter_aligned_and_not_before_soft_consonant"}}}}},
 {"id":"modular-noun-79a2b0fa18b77d1eac2311e4","fields":{"phonetic_tags":{"status":"automatic_candidate_needs_review","data":{"sound_tokens":["у","ч'","и","н'","и","к"],"stress_syllable":3,"syllable_count":3,"stressed_vowel":"и","stressed_letter":"и","sound_count":6,"consonant_count":3,"stress_status":"automatic_g2p","automatic_proposal":{"source":"nsu-ai/russian_g2p","status":"suggested","accented":"учени+к","usable_for_automatic_target_selection":"only_letter_aligned_and_not_before_soft_consonant"}}}}},
 {"id":"modular-noun-8a18dc72abd8141b06230674","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":null,"analysis":{"source":"nsu-ai/russian_g2p","status":"unavailable","reason":"multiword_or_nonlexical"}}}},
-{"id":"modular-noun-2227bc8c4c2b5e4537b17e78","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}}
+{"id":"modular-noun-2227bc8c4c2b5e4537b17e78","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-15f6c61878fb42c3633f233b","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-b6392329b67ede2a1c6fdc0e","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-ff0a98aabe6ef245cacb6dc9","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-c3a699dbda7d7f47370f650c","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-d4c6b134917d4e99fbfaa616","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-149f2a4fe2e919b2fd17a1a3","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-b3fd8a51adf5c5afc61cadbb","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-6739a95e8a6cbbac3bd91a96","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-cbe3d26907ba0979073b951d","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}}
 ]

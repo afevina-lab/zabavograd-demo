@@ -71,5 +71,12 @@
 {"id":"ru-editorial-gap-20261123-e443e93fdf99178f","fields":{"illustrations":{"policy":null,"planned_variants":null,"art_status":"not_assigned","senses":[]}}},
 {"id":"ru-editorial-gap-20261123-2d7a9783377d7d54","fields":{"illustrations":{"policy":null,"planned_variants":null,"art_status":"not_assigned","senses":[]}}},
 {"id":"modular-noun-4dc0aff8b16799538d5887ab","fields":{"illustrations":{"policy":"illustration_planned","planned_variants":1,"art_status":"assigned","senses":[{"id":"modular-noun-4dc0aff8b16799538d5887ab-pack60-sense","word_id":"modular-noun-4dc0aff8b16799538d5887ab","label":"ведьма","meaning":"ведьма","topic":null,"subcategory":null,"variants":[{"id":"approved-pack60-vedma","src":"/assets/words/vedma-20261127.webp","label":"ведьма","sha256":"f1f971802a20e168fa544618636b60f49b56ef15415b231e25857b1741f2c034","width":640,"height":960,"format":"webp","source":"approved_pack60_20261127","review_note":"Авторский пакет; визуально проверено значение, прозрачность сохранена."}]}]}}},
-{"id":"modular-noun-374e698c130d296aaac78f26","fields":{"illustrations":{"policy":"illustration_planned","planned_variants":1,"art_status":"not_assigned","senses":[]}}}
+{"id":"modular-noun-374e698c130d296aaac78f26","fields":{"illustrations":{"policy":"illustration_planned","planned_variants":1,"art_status":"not_assigned","senses":[]}}},
+{"id":"core-lex-046afad9e6c4dd15e6d0fa57","fields":{"illustrations":{"policy":"text_only","planned_variants":0,"art_status":"not_required","senses":[]}}},
+{"id":"core-lex-865f69f34fea9e33710b59b3","fields":{"illustrations":{"policy":"text_only","planned_variants":0,"art_status":"not_required","senses":[]}}},
+{"id":"core-lex-23a487910df446d027ea7560","fields":{"illustrations":{"policy":"text_only","planned_variants":0,"art_status":"not_required","senses":[]}}},
+{"id":"core-lex-2cf3b01c0d72a9b62fc2ce26","fields":{"illustrations":{"policy":"text_only","planned_variants":0,"art_status":"not_required","senses":[]}}},
+{"id":"core-lex-560c25a708abc056e72390e8","fields":{"illustrations":{"policy":"text_only","planned_variants":0,"art_status":"not_required","senses":[]}}},
+{"id":"core-lex-feeda671e8b0a88821a54e0b","fields":{"illustrations":{"policy":"text_only","planned_variants":0,"art_status":"not_required","senses":[]}}},
+{"id":"core-lex-06d23237633b30c213c61504","fields":{"illustrations":{"policy":"text_only","planned_variants":0,"art_status":"not_required","senses":[]}}}
 ]

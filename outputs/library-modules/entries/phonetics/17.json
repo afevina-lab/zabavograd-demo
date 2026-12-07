@@ -67,5 +67,12 @@
 {"id":"modular-noun-7cf94eaacaee97f59973dc0b","fields":{"phonetic_tags":{"status":"automatic_candidate_needs_review","data":{"sound_tokens":["ф","у","н","д","у","к"],"stress_syllable":2,"syllable_count":2,"stressed_vowel":"у","stressed_letter":"у","sound_count":6,"consonant_count":4,"stress_status":"automatic_g2p","automatic_proposal":{"source":"nsu-ai/russian_g2p","status":"suggested","accented":"фунду+к","usable_for_automatic_target_selection":"only_letter_aligned_and_not_before_soft_consonant"}}}}},
 {"id":"modular-noun-859d4914d06d7665f4639463","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
 {"id":"modular-noun-dc6151a5473cd6c20366a9d0","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
-{"id":"modular-noun-f70b0427ded473a8bcef9bdc","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}}
+{"id":"modular-noun-f70b0427ded473a8bcef9bdc","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-875012e844d981dd060173a1","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-1f477b69cb7e24406cf20e09","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-a4e559e9d25fe40da3ad4216","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-234d5eee4ad5a2a95fc581ee","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-f7dc3c2b85b22213a64af071","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-79a5900daed260d6b0628e06","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-20b91c7aa8bb35fbd8c6b8e7","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}}
 ]

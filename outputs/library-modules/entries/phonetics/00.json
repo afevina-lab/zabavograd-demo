@@ -59,5 +59,11 @@
 {"id":"modular-noun-4b6d2590b82a05179869c582","fields":{"phonetic_tags":{"status":"automatic_candidate_needs_review","data":{"sound_tokens":["а","р'","э","х"],"stress_syllable":2,"syllable_count":2,"stressed_vowel":"э","stressed_letter":"е","sound_count":4,"consonant_count":2,"stress_status":"automatic_g2p","automatic_proposal":{"source":"nsu-ai/russian_g2p","status":"suggested","accented":"оре+х","usable_for_automatic_target_selection":"only_letter_aligned_and_not_before_soft_consonant"}}}}},
 {"id":"modular-noun-ec2f763fe6e323c8bd51c9c5","fields":{"phonetic_tags":{"status":"automatic_candidate_needs_review","data":{"sound_tokens":["м","а","н'","э","т","а"],"stress_syllable":2,"syllable_count":3,"stressed_vowel":"э","stressed_letter":"е","sound_count":6,"consonant_count":3,"stress_status":"automatic_g2p","automatic_proposal":{"source":"nsu-ai/russian_g2p","status":"suggested","accented":"моне+та","usable_for_automatic_target_selection":"only_letter_aligned_and_not_before_soft_consonant"}}}}},
 {"id":"modular-noun-f6ca66210aaf6767a81894c6","fields":{"phonetic_tags":{"status":"automatic_candidate_needs_review","data":{"sound_tokens":["л'","э","т","а"],"stress_syllable":1,"syllable_count":2,"stressed_vowel":"э","stressed_letter":"е","sound_count":4,"consonant_count":2,"stress_status":"automatic_g2p","automatic_proposal":{"source":"nsu-ai/russian_g2p","status":"suggested","accented":"ле+то","usable_for_automatic_target_selection":"only_letter_aligned_and_not_before_soft_consonant"}}}}},
-{"id":"modular-noun-cfcfd296f16b77c560ecba47","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}}
+{"id":"modular-noun-cfcfd296f16b77c560ecba47","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-5dd03343f457a23d920b38fa","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-30f4105aed328bb6cc09ef8f","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-65bd11b562f7529d4a2b4d02","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-a69464d4b1643fb739f91fca","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-14236504bdebf1c3927e21fd","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-3712f89fdb4a8b6fa7ff08f8","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}}
 ]

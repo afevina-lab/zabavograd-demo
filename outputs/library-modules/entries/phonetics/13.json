@@ -80,5 +80,12 @@
 {"id":"ru-noun-import-20261115-udochka","fields":{"phonetic_tags":{"status":"automatic_candidate_needs_review","data":{"sound_tokens":["у","д","а","ч'","к","а"],"stress_syllable":1,"syllable_count":3,"stressed_vowel":"у","stressed_letter":"у","sound_count":6,"consonant_count":3,"stress_status":"automatic_g2p","automatic_proposal":{"source":"nsu-ai/russian_g2p","status":"suggested","accented":"у+дочка","usable_for_automatic_target_selection":"only_letter_aligned_and_not_before_soft_consonant"}}}}},
 {"id":"modular-noun-4c9cfa152d345bc1258e5f5c","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
 {"id":"modular-noun-85d6b3a9d44fb364145433a7","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
-{"id":"image-pack-20261204-mumiya","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}}
+{"id":"image-pack-20261204-mumiya","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-9ab4438d0343a0a74b7c47da","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-47f9e86d2dff55265aeb348b","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-f9ece888d0cd23d6596d0262","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-de59775d4f5e55142b05d9f6","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-702299449ff7cb5ac28607c1","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-c8193877f51b55a7fe978071","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-ef9ac44adc839ff52d9bd443","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}}
 ]

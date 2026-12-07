@@ -71,5 +71,10 @@
 {"id":"modular-noun-f316a68657389c42dee6e536","fields":{"phonetic_tags":{"status":"automatic_candidate_needs_review","data":{"sound_tokens":["п'","и","р'","и","н","о","с","к","а"],"stress_syllable":3,"syllable_count":4,"stressed_vowel":"о","stressed_letter":"о","sound_count":9,"consonant_count":5,"stress_status":"automatic_g2p","automatic_proposal":{"source":"nsu-ai/russian_g2p","status":"suggested","accented":"перено+ска","usable_for_automatic_target_selection":"only_letter_aligned_and_not_before_soft_consonant"}}}}},
 {"id":"modular-noun-ba272c37779f3e32e46ea1b2","fields":{"phonetic_tags":{"status":"automatic_candidate_needs_review","data":{"sound_tokens":["ц","ы","н","а"],"stress_syllable":2,"syllable_count":2,"stressed_vowel":"а","stressed_letter":"а","sound_count":4,"consonant_count":2,"stress_status":"automatic_g2p","automatic_proposal":{"source":"nsu-ai/russian_g2p","status":"suggested","accented":"цена+","usable_for_automatic_target_selection":"only_letter_aligned_and_not_before_soft_consonant"}}}}},
 {"id":"modular-noun-3893ac4fbbc17dd05f36cc37","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
-{"id":"modular-noun-44041ea8c7ea167548ee416d","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}}
+{"id":"modular-noun-44041ea8c7ea167548ee416d","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-a4f180a137f5aaf325df7106","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-d94e23af49b36a3928c15f71","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-142fad0233a972c0e0502cf1","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-3dfcb78099cc4a795b58f16d","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}},
+{"id":"core-lex-86b7485b64af210e9db2f3cb","fields":{"phonetic_tags":{"status":"pending_automatic_analysis","data":{}}}}
 ]
