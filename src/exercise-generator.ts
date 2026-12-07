@@ -113,8 +113,9 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
   if(o.task==='diminutive'){
    const form=w.verifiedForms?.diminutive||w.suggestedForms?.diminutive;
    if(form){
-     const matches=universe.filter(v=>!v.aliasOf&&!v.dataDisputed&&v.label.toLocaleLowerCase('ru')===form.toLocaleLowerCase('ru'));
-     const own=matches.length===1?matches[0].variants?.[0]:undefined;
+     const linked=w.formMaterials?.[form];
+     const own=linked?.diminutiveImageAllowed!==false?linked?.variants?.[0]:undefined;
+     // A matching spelling is not evidence that a picture shows the diminutive meaning.
      const response:Display=o.presentation==='image'&&w.variants?.[0]?own?{kind:'image',src:own.src,label:form}:{kind:'image',src:w.variants[0].src,label:form,scale:.5}:text(form);
      add(w,p,response,'',undefined,[formMaterial(w,form)]);
     }

@@ -1,0 +1,70 @@
+name: Apply approved lexical consolidation and launch publication
+on:
+  push:
+    branches: ['forms/coverage-20261207']
+    paths: ['.github/workflows/approved-form-consolidation.yml','editorial/tools/consolidate-approved-forms.cjs']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: import-lexical-candidates
+  cancel-in-progress: false
+jobs:
+  consolidate:
+    if: github.ref_name == 'forms/coverage-20261207'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Apply exact approved decisions to canonical modules
+        run: |
+          set -euo pipefail
+          git fetch origin
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/forms/coverage-20261207)"
+          node --check editorial/tools/consolidate-approved-forms.cjs
+          node editorial/tools/consolidate-approved-forms.cjs "$RUNNER_TEMP/form-candidate" "$RUNNER_TEMP/approved-form-consolidation.json"
+          test -d "$RUNNER_TEMP/form-candidate"
+          rm -rf outputs/library-modules
+          mv "$RUNNER_TEMP/form-candidate" outputs/library-modules
+      - name: Validate full library, application tests and build
+        run: |
+          set -euo pipefail
+          npm install --no-package-lock --ignore-scripts
+          node scripts/check-library-v2.cjs
+          npm test
+          node node_modules/typescript/bin/tsc --noEmit
+          node node_modules/vite/bin/vite.js build --base /zabavograd-demo/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: approved-form-consolidation
+          path: ${{ runner.temp }}/approved-form-consolidation.json
+          if-no-files-found: warn
+      - name: Commit validated consolidation to working branch
+        run: |
+          set -euo pipefail
+          git fetch origin
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/forms/coverage-20261207)"
+          mkdir -p editorial/reports
+          cp "$RUNNER_TEMP/approved-form-consolidation.json" editorial/reports/approved-form-consolidation-20261207.json
+          git add -A -- outputs/library-modules editorial/reports/approved-form-consolidation-20261207.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Consolidate author-approved forms without losing source identities or images'
+          git push origin HEAD:forms/coverage-20261207
+      - name: Integrate validated branch and dispatch standard release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git fetch origin main forms/coverage-20261207
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/forms/coverage-20261207)"
+          git merge-base --is-ancestor origin/main HEAD
+          git push origin HEAD:main
+          gh workflow run visual-publish.yml --ref main -f mode=FULL

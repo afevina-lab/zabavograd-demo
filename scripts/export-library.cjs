@@ -10,7 +10,7 @@ const fs=require('node:fs');
 const assert=require('node:assert/strict');
 const {soundIndex,letterMap}=require('./sound-index.cjs');
 const db=require('./library-source.cjs').readSource().db;
-const formMaterials=require('./form-materials.cjs').formMaterialExporter(db.entries);
+const formMaterials=require('./form-materials.cjs').formMaterialExporter(db.entries,exportVariant);
 const scoped=require('./semantic-scopes.cjs');
 scoped.validate(db,{assetPath:src=>'public'+src});
 const scopedIndex=scoped.build(db);
@@ -107,6 +107,7 @@ const entries=db.entries.map(e=>{
   grammar:e.morphology?.data?.lexical_consensus?.status==='machine_checked'?{...e.morphology.data.lexical_consensus.features,surface:e.morphology.data.lexical_consensus.surface_features}:undefined,
   lexicalEligibleByDefault:!e.same_lexical_meaning_as&&e.lexical_eligible_by_default!==false,
   ...(e.same_lexical_meaning_as?{aliasOf:e.same_lexical_meaning_as}:{}),
+  ...(e.consolidated_form?{formRole:e.consolidated_form.role,formWeight:e.selection?.base_weight??0,diminutiveImageAllowed:e.consolidated_form.diminutive_image_allowed}:{}),
  };
 });
 const words=[];

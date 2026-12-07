@@ -90,7 +90,7 @@ export function learningPool(words:Word[],f:Filters,l:Learning,automatic=true){
  const aliases=new Map(words.filter(w=>w.aliasOf).map(w=>[w.id,w.aliasOf!]));
  const approved=l.selectionMode==='approved'?new Set((l.approvedWordIds||[]).map(id=>aliases.get(id)??id)):null;
  const profile=(w:Word)=>attachMaterialProfile(w,profileLearning);
- const selected=(w:Word)=>isCanonicalMaterial(w)&&(!approved||approved.has(w.id))&&(manual||canSelectAutomatically(w));
+ const selected=(w:Word)=>isCanonicalMaterial(w)&&(!approved||approved.has(w.formOf??w.id))&&(manual||canSelectAutomatically(w));
  const inCategory=(w:Word)=>!l.categoryPaths?.length||w.categories?.some(c=>l.categoryPaths!.some(p=>c===p||c.startsWith(p+'/')));
  if(l.mode==='exercise'){
   if(!l.exercise)return [];
@@ -98,8 +98,20 @@ export function learningPool(words:Word[],f:Filters,l:Learning,automatic=true){
   return generateExerciseWords(material,{...l.exercise,limit:exerciseGenerationLimit(l.exercise,manual?6:materialLevel(l))},manual||materialLevel(l)===6?undefined:materialLevel(l) as 1|2|3|4|5,words,profileLearning).filter(withinMaterialLevel);
  }
  if(l.mode==='math')return mathMaterial(l.math,manual?6:materialLevel(l)).map(profile).filter(withinMaterialLevel);
- const candidates=materialCandidates(words,l).filter(w=>selected(w)&&inCategory(w)&&matchesMaterial(w,f,l,false)).map(profile).filter(withinMaterialLevel).map(w=>(l.mode==='lexical'||l.additional?.some(r=>r.learning.mode==='lexical'))?{...w,weight:materialWeight(w,true)}:w).filter(w=>manual||canSelectAutomatically(w));
- const seen=new Set<string>();return candidates.filter(w=>{if(seen.has(w.id))return false;seen.add(w.id);return true;});
+ const speechModes=['reading','automation','differentiation','structure','search'];
+ const speech=speechModes.includes(l.mode)||l.additional?.some(r=>speechModes.includes(r.learning.mode));
+ const canonicalById=new Map(words.filter(w=>!w.aliasOf).map(w=>[w.id,w]));
+ const variants=words.filter(w=>w.aliasOf&&w.formRole&&canonicalById.has(w.aliasOf)).flatMap(w=>{
+  const base=canonicalById.get(w.aliasOf!)!;
+  if(!speech&&(!['any','lexical'].includes(l.mode)||base.variants?.length||!w.variants?.length))return [];
+  return [{...w,aliasOf:undefined,formOf:base.id,weight:w.formWeight??base.weight,categories:base.categories,topic:base.topic,subcategory:base.subcategory}];
+ });
+ const candidates=materialCandidates([...words,...variants],l).filter(w=>selected(w)&&inCategory(w)&&matchesMaterial(w,f,l,false)).map(profile).filter(withinMaterialLevel).map(w=>(l.mode==='lexical'||l.additional?.some(r=>r.learning.mode==='lexical'))?{...w,weight:materialWeight(w,true)}:w).filter(w=>manual||canSelectAutomatically(w));
+ const grouped=new Map<string,Word>();
+ for(const w of candidates){const key=w.formOf??w.id,previous=grouped.get(key);
+  if(!previous||(!previous.variants?.length&&w.variants?.length)||Boolean(previous.variants?.length)===Boolean(w.variants?.length)&&w.weight>previous.weight)grouped.set(key,w);
+ }
+ return [...grouped.values()];
 }
 /** Keep words and generated syllables near 50:50 whenever both kinds are enabled.
  * Reallocate only when one eligible kind is genuinely too small; do not repeat IDs.

@@ -1,0 +1,206 @@
+{
+  "version": 1,
+  "decision": "author_approved_20261207",
+  "pairs": [
+    {
+      "target_id": "lex-v2-d0bfd0b5d182d183d185",
+      "form_id": "candidate-lex-71ba807f231bd4cdd35bc662",
+      "target_label": "петух",
+      "form_label": "петушок",
+      "target_meaning": null,
+      "form_meaning": null,
+      "role": "diminutive",
+      "diminutive_image_allowed": true
+    },
+    {
+      "target_id": "candidate-lex-f223a36ec59bd019594f00ad",
+      "form_id": "ru-home-20261105-8c94dacc",
+      "target_label": "фонарь",
+      "form_label": "фонарик",
+      "target_meaning": null,
+      "form_meaning": null,
+      "role": "diminutive",
+      "diminutive_image_allowed": false
+    },
+    {
+      "target_id": "ru-r-extra-004",
+      "form_id": "candidate-lex-9eecc84831986f175734270b",
+      "target_label": "рама",
+      "form_label": "рамка",
+      "target_meaning": null,
+      "form_meaning": null,
+      "role": "diminutive",
+      "diminutive_image_allowed": true
+    },
+    {
+      "target_id": "lex-v2-d0b2d0bdd183d0ba",
+      "form_id": "lex-v2-d0b2d0bdd183d0bad0b8",
+      "target_label": "внук",
+      "form_label": "внуки",
+      "target_meaning": null,
+      "form_meaning": null,
+      "role": "plural",
+      "diminutive_image_allowed": true
+    },
+    {
+      "target_id": "ru-noun-20261109-0044",
+      "form_id": "ru-noun-extra-20261109-021",
+      "target_label": "лыжа",
+      "form_label": "лыжи",
+      "target_meaning": null,
+      "form_meaning": null,
+      "role": "plural",
+      "diminutive_image_allowed": true
+    },
+    {
+      "target_id": "candidate-lex-743bab82a48988c1b09ec25f",
+      "form_id": "ru-new-20261102-0062",
+      "target_label": "родитель",
+      "form_label": "родители",
+      "target_meaning": null,
+      "form_meaning": null,
+      "role": "plural",
+      "diminutive_image_allowed": true
+    },
+    {
+      "target_id": "ru-plant-20261104-d181d0b5d0bcd18f",
+      "form_id": "image-pack-20261204-semena",
+      "target_label": "семя",
+      "form_label": "семена",
+      "target_meaning": null,
+      "form_meaning": "Несколько семян растений, множественное число слова «семя».",
+      "role": "plural",
+      "diminutive_image_allowed": true
+    },
+    {
+      "target_id": "ru-plant-20261104-d181d0b5d0bcd18f",
+      "form_id": "ru-plant-20261104-d181d0b5d0bcd0b5d187d0bad0be",
+      "target_label": "семя",
+      "form_label": "семечко",
+      "target_meaning": null,
+      "form_meaning": null,
+      "role": "diminutive",
+      "diminutive_image_allowed": true
+    },
+    {
+      "target_id": "lex-v2-d0b1d0bed0b1d180",
+      "form_id": "ru-r-extra-002",
+      "target_label": "бобр",
+      "form_label": "бобёр",
+      "target_meaning": null,
+      "form_meaning": null,
+      "role": "alternative",
+      "diminutive_image_allowed": true
+    },
+    {
+      "target_id": "candidate-lex-81f475ac73b6261225f1fedb",
+      "form_id": "lex-v2-d0b2d0bed0bbd0bed181d18b",
+      "target_label": "волос",
+      "form_label": "волосы",
+      "target_meaning": null,
+      "form_meaning": null,
+      "role": "plural",
+      "diminutive_image_allowed": true
+    },
+    {
+      "target_id": "ru-noun-20261109-0045",
+      "form_id": "ru-noun-extra-20261109-022",
+      "target_label": "конёк",
+      "form_label": "коньки",
+      "target_meaning": "конёк для катания на льду; спортивная обувь",
+      "form_meaning": null,
+      "role": "plural",
+      "diminutive_image_allowed": true
+    },
+    {
+      "target_id": "ru-plant-20261104-d0b2d0b5d182d0bad0b0",
+      "form_id": "ru-plant-20261104-d0b2d0b5d182d0b2d18c",
+      "target_label": "ветка",
+      "form_label": "ветвь",
+      "target_meaning": null,
+      "form_meaning": null,
+      "role": "alternative",
+      "diminutive_image_allowed": true
+    },
+    {
+      "target_id": "candidate-lex-8c2ba3580c51dbd569567c6a",
+      "form_id": "ru-r-040",
+      "target_label": "краска",
+      "form_label": "краски",
+      "target_meaning": null,
+      "form_meaning": null,
+      "role": "plural",
+      "diminutive_image_allowed": true
+    },
+    {
+      "target_id": "ru-noun-extra-20261109-020",
+      "form_id": "candidate-lex-387271d070ba0e4ed582d4c1",
+      "target_label": "санки",
+      "form_label": "сани",
+      "target_meaning": null,
+      "form_meaning": null,
+      "role": "alternative",
+      "diminutive_image_allowed": true
+    },
+    {
+      "target_id": "image-pack-20261114-b11c136a808b",
+      "form_id": "ru-noun-extra-20261109-009",
+      "target_label": "булка",
+      "form_label": "булочка",
+      "target_meaning": null,
+      "form_meaning": null,
+      "role": "diminutive",
+      "diminutive_image_allowed": true
+    },
+    {
+      "target_id": "candidate-lex-8516fe2b2aea557b867af6c4",
+      "form_id": "lex-v2-d0bad0bed181d0b8d187d0bad0b0",
+      "target_label": "коса",
+      "form_label": "косичка",
+      "target_meaning": null,
+      "form_meaning": null,
+      "role": "diminutive",
+      "diminutive_image_allowed": true
+    },
+    {
+      "target_id": "ru-r-extra-018",
+      "form_id": "candidate-lex-e397815184f9ea776ca676d2",
+      "target_label": "круг",
+      "form_label": "кружок",
+      "target_meaning": null,
+      "form_meaning": null,
+      "role": "diminutive",
+      "diminutive_image_allowed": true
+    },
+    {
+      "target_id": "lex-v2-d181d182d0b0d180d183d188d0bad0b0",
+      "form_id": "candidate-lex-1dfe51d64b45c61cef5949fb",
+      "target_label": "старушка",
+      "form_label": "старуха",
+      "target_meaning": null,
+      "form_meaning": null,
+      "role": "alternative",
+      "diminutive_image_allowed": true
+    },
+    {
+      "target_id": "candidate-lex-4dc02d300ff8543b1ef08a8a",
+      "form_id": "ru-home-20261105-e02fd2f5",
+      "target_label": "игла",
+      "form_label": "иголка",
+      "target_meaning": null,
+      "form_meaning": "швейная иголка",
+      "role": "diminutive",
+      "diminutive_image_allowed": true
+    },
+    {
+      "target_id": "ru-r-add-d0bfd180d0bed0b4d183d0bad182d18b",
+      "form_id": "candidate-lex-804654603ff9af65ec9f7101",
+      "target_label": "продукты",
+      "form_label": "продукт",
+      "target_meaning": "обобщённая группа продуктов питания",
+      "form_meaning": null,
+      "role": "singular",
+      "diminutive_image_allowed": true
+    }
+  ]
+}
