@@ -1,0 +1,57 @@
+name: Audit lexical gaps and add core grammatical vocabulary
+on:
+  push:
+    branches: ['forms/coverage-20261207']
+    paths: ['.github/workflows/lexical-gap-audit.yml','editorial/core-lexical-audit.json','scripts/lexical-gap-audit.py','scripts/stage-core-lexical-audit.cjs','scripts/audit-sound-coverage.ts']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: lexical-gap-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Audit existing material with real game filters
+        run: |
+          node scripts/sync-runtime.cjs
+          node --experimental-strip-types scripts/audit-sound-coverage.ts "$RUNNER_TEMP/sounds-before.json"
+      - name: Add core grammatical words and rank missing vocabulary
+        run: |
+          python -m pip install pymorphy3==2.0.6 wordfreq==3.1.1 openpyxl==3.1.5
+          node scripts/library-source.cjs export > "$RUNNER_TEMP/source.json"
+          python scripts/lexical-gap-audit.py "$RUNNER_TEMP/source.json" "$RUNNER_TEMP/next.json" "$RUNNER_TEMP/lexical-gaps.json"
+          node scripts/stage-core-lexical-audit.cjs "$RUNNER_TEMP/next.json" "$RUNNER_TEMP/candidate"
+          if test -d "$RUNNER_TEMP/candidate"; then rm -rf outputs/library-modules; mv "$RUNNER_TEMP/candidate" outputs/library-modules; fi
+      - name: Validate candidate and compare coverage
+        run: |
+          node scripts/sync-runtime.cjs
+          node scripts/check-library-v2.cjs
+          node --experimental-strip-types --test tests/form-expansion.test.ts tests/roadmap-exercises.test.ts tests/material-age-contract.test.ts tests/material-eligibility-regression.test.ts
+          node --experimental-strip-types scripts/audit-sound-coverage.ts "$RUNNER_TEMP/sounds-after.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lexical-gap-audit
+          path: |
+            ${{ runner.temp }}/lexical-gaps.json
+            ${{ runner.temp }}/sounds-before.json
+            ${{ runner.temp }}/sounds-after.json
+      - name: Save validated candidate to working branch only
+        if: github.ref_name == 'forms/coverage-20261207'
+        run: |
+          git add -A -- outputs/library-modules
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Add core grammatical vocabulary after lexical gap audit'
+          git push origin HEAD:forms/coverage-20261207
