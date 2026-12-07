@@ -1,0 +1,54 @@
+name: Final canonical library audit
+on:
+  push:
+    branches: ['forms/coverage-20261207']
+    paths: ['.github/workflows/final-library-audit.yml','editorial/tools/final-library-audit.cjs']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: import-lexical-candidates
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.ref_name == 'forms/coverage-20261207'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Audit canonical modules and reachable media history
+        run: |
+          set -euo pipefail
+          git fetch origin
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/forms/coverage-20261207)"
+          node --check editorial/tools/final-library-audit.cjs
+          node editorial/tools/final-library-audit.cjs "$RUNNER_TEMP/audit-candidate" "$RUNNER_TEMP/final-library-audit.json"
+          if test -d "$RUNNER_TEMP/audit-candidate"; then rm -rf outputs/library-modules; mv "$RUNNER_TEMP/audit-candidate" outputs/library-modules; fi
+      - name: Validate library and game contracts
+        run: |
+          node scripts/sync-runtime.cjs
+          node scripts/check-library-v2.cjs
+          node --experimental-strip-types --test tests/form-expansion.test.ts tests/roadmap-exercises.test.ts tests/material-age-contract.test.ts tests/material-eligibility-regression.test.ts tests/transformations.test.ts tests/counting.test.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-library-audit
+          path: ${{ runner.temp }}/final-library-audit.json
+          if-no-files-found: warn
+      - name: Commit only validated audit corrections
+        run: |
+          set -euo pipefail
+          git fetch origin
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/forms/coverage-20261207)"
+          cp "$RUNNER_TEMP/final-library-audit.json" editorial/reports/final-library-audit-20261207.json
+          git add -A -- outputs/library-modules public/assets/words editorial/reports/final-library-audit-20261207.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Apply validated domestic-bird taxonomy and library audit'
+          git push origin HEAD:forms/coverage-20261207
