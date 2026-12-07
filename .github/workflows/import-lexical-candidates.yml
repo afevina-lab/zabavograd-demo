@@ -1,0 +1,58 @@
+name: Import lexical candidates and reconcile diminutive forms
+on:
+  push:
+    branches: ['forms/coverage-20261207']
+    paths: ['.github/workflows/import-lexical-candidates.yml','editorial/tools/import-lexical-candidates.py','editorial/tools/stage-lexical-candidates.cjs']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: import-lexical-candidates
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Load dictionaries and reconcile candidates
+        run: |
+          set -euo pipefail
+          python -m pip install pymorphy3==2.0.6 wordfreq==3.1.1 openpyxl==3.1.5
+          curl -fL --retry 3 --max-time 900 'https://kaikki.org/dictionary/Russian/kaikki.org-dictionary-Russian.jsonl' -o "$RUNNER_TEMP/en.jsonl" &
+          a=$!
+          curl -fL --retry 3 --max-time 900 'https://kaikki.org/ruwiktionary/raw-wiktextract-data.jsonl.gz' -o "$RUNNER_TEMP/ru.jsonl.gz" &
+          b=$!
+          wait "$a"; wait "$b"
+          node scripts/library-source.cjs export > "$RUNNER_TEMP/source.json"
+          python editorial/tools/import-lexical-candidates.py "$RUNNER_TEMP/source.json" editorial/lexical-candidates-20261207.csv "$RUNNER_TEMP/en.jsonl" "$RUNNER_TEMP/ru.jsonl.gz" "$RUNNER_TEMP/next.json" "$RUNNER_TEMP/candidate-import-report.json"
+          node editorial/tools/stage-lexical-candidates.cjs "$RUNNER_TEMP/next.json" "$RUNNER_TEMP/candidate"
+          if test -d "$RUNNER_TEMP/candidate"; then rm -rf outputs/library-modules; mv "$RUNNER_TEMP/candidate" outputs/library-modules; fi
+      - name: Validate library and game contracts
+        run: |
+          node scripts/sync-runtime.cjs
+          node scripts/check-library-v2.cjs
+          node --experimental-strip-types --test tests/form-expansion.test.ts tests/roadmap-exercises.test.ts tests/material-age-contract.test.ts tests/material-eligibility-regression.test.ts tests/transformations.test.ts tests/counting.test.ts
+          node scripts/report-picture-forms.cjs "$RUNNER_TEMP/coverage.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lexical-candidate-import-report
+          path: |
+            ${{ runner.temp }}/candidate-import-report.json
+            ${{ runner.temp }}/coverage.json
+      - name: Commit only validated modules to working branch
+        if: github.ref_name == 'forms/coverage-20261207'
+        run: |
+          git add -A -- outputs/library-modules
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Import candidate lemmas with dictionary-backed form reconciliation'
+          git push origin HEAD:forms/coverage-20261207
