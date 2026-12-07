@@ -12,11 +12,11 @@ concurrency:
 jobs:
   enrich:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -25,6 +25,7 @@ jobs:
           python-version: '3.12'
       - name: Record baseline with previous policy
         run: |
+          git fetch --no-tags origin 8f3a125be1fea8c08e9013b7c1770c06041dfd0a
           git worktree add --detach "$RUNNER_TEMP/base" 8f3a125be1fea8c08e9013b7c1770c06041dfd0a
           cp scripts/report-picture-forms.cjs "$RUNNER_TEMP/base/scripts/"
           (cd "$RUNNER_TEMP/base" && node scripts/sync-runtime.cjs && node scripts/report-picture-forms.cjs "$RUNNER_TEMP/before.json")
@@ -38,7 +39,8 @@ jobs:
           b=$!
           wait "$a"; wait "$b"
           node scripts/library-source.cjs export > "$RUNNER_TEMP/source.json"
-          python scripts/expand-picture-forms.py "$RUNNER_TEMP/source.json" "$RUNNER_TEMP/en.jsonl" "$RUNNER_TEMP/ru.jsonl.gz" "$RUNNER_TEMP/next.json" "$RUNNER_TEMP/enrichment.json"
+          python scripts/enrich-lexical-metadata.py "$RUNNER_TEMP/source.json" "$RUNNER_TEMP/ru.jsonl.gz" "$RUNNER_TEMP/en.jsonl" "$RUNNER_TEMP/lexical.json" "$RUNNER_TEMP/lexical-report.json"
+          python scripts/expand-picture-forms.py "$RUNNER_TEMP/lexical.json" "$RUNNER_TEMP/en.jsonl" "$RUNNER_TEMP/ru.jsonl.gz" "$RUNNER_TEMP/next.json" "$RUNNER_TEMP/enrichment.json"
           node scripts/stage-picture-forms.cjs "$RUNNER_TEMP/next.json" "$RUNNER_TEMP/candidate"
           if test -d "$RUNNER_TEMP/candidate"; then rm -rf outputs/library-modules; mv "$RUNNER_TEMP/candidate" outputs/library-modules; fi
       - name: Validate data and all relevant task contracts
@@ -56,6 +58,7 @@ jobs:
             ${{ runner.temp }}/before.json
             ${{ runner.temp }}/after.json
             ${{ runner.temp }}/enrichment.json
+            ${{ runner.temp }}/lexical-report.json
       - name: Commit only validated data to working branch
         if: github.ref_name == 'forms/coverage-20261207'
         run: |
@@ -63,5 +66,5 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Enrich illustrated noun forms using dictionary consensus'
+          git commit -m 'Enrich lexical metadata, translations and illustrated noun forms'
           git push origin HEAD:forms/coverage-20261207

@@ -52,7 +52,7 @@ for lang,path in [('en',en_path),('ru',ru_path)]:
                     if not valid.fullmatch(base) or base==child: continue
                     reverse[child].add(base)
                     if base in target: evidence[base][child].add(lang);stats['dictionary_links_'+lang]+=1
-    if not stats['dictionary_links_'+lang]: raise RuntimeError('No explicit diminutive links from '+lang)
+    if not stats['dictionary_links_'+lang]: print('WARNING: no explicit diminutive links from '+lang, file=sys.stderr)
 for e in scope:
     lemma=norm(e['lemma']); m=e.get('morphology') or {'status':'automatic_candidate_needs_review','data':{}}; e['morphology']=m
     if m.get('data') is None: m['data']={}

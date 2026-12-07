@@ -103,7 +103,8 @@ const entries=db.entries.map(e=>{
   images:e.illustrations?.planned_variants??null,
   variants,soundTokens:tokens,sounds,letters:letterMap(e.lemma),
   phoneticStatus,kind:e.kind,scope:e.selection?.scope||'general',
-  partOfSpeech:e.part_of_speech||e.legacy_source?.raw?.part_of_speech||null,
+  partOfSpeech:e.part_of_speech||e.legacy_source?.raw?.part_of_speech||e.morphology?.data?.lexical_consensus?.part_of_speech||null,
+  grammar:e.morphology?.data?.lexical_consensus?.status==='machine_checked'?{...e.morphology.data.lexical_consensus.features,surface:e.morphology.data.lexical_consensus.surface_features}:undefined,
   lexicalEligibleByDefault:!e.same_lexical_meaning_as&&e.lexical_eligible_by_default!==false,
   ...(e.same_lexical_meaning_as?{aliasOf:e.same_lexical_meaning_as}:{}),
  };
