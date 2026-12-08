@@ -35,3 +35,5 @@
 
 /* A closed picker must not cover an open card editor. Only the active editor owns the overlay layer. */
 .motion-page:has(.fan-item.raised),.motion-page:has(.fan-item.returning){z-index:20}.theme-picker:has(.theme-current[aria-expanded=true]){z-index:25}
+
+@media(max-width:600px) and (orientation:portrait){.theme-picker{width:100%;justify-items:start}.theme-options{left:0;right:auto;width:100%;max-width:340px;max-height:45dvh}.theme-picker:has(.theme-current[aria-expanded=true]){z-index:25}}
