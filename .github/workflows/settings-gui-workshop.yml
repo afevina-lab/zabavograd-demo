@@ -23,7 +23,7 @@ jobs:
           python -m pip install pillow
           python workshops/settings-gui/prepare.py
           mkdir -p site/preview/gui-workshop screens
-          cp workshops/settings-gui/{index.html,ui.css,ui.js,outline.webp} site/preview/gui-workshop/
+          cp workshops/settings-gui/{index.html,ui.css,ui.js,outline.webp,paper-grain.webp} site/preview/gui-workshop/
           ln -s "$PWD/public/assets" site/assets
           echo "$GITHUB_SHA" > site/preview/gui-workshop/revision.txt
       - name: Browser checks and screenshots
@@ -89,30 +89,3 @@ jobs:
             sleep 8
           done
           exit 1
-      - name: Remove confirmed obsolete prototype and merged implementation branches
-        working-directory: published
-        shell: bash
-        run: |
-          set -euo pipefail
-          # Never remove active library jobs, seasonal work, backups, or unmerged features.
-          old='ui/memory-interactive-preview-20261208'
-          expected='99a62964d157daa9a557df844dc100525da9c81e'
-          actual="$(git ls-remote --heads origin "refs/heads/$old" | cut -f1)"
-          if [ "$actual" = "$expected" ]; then
-            git push --force-with-lease="refs/heads/$old:$expected" origin ":refs/heads/$old"
-            echo "Retired superseded prototype branch: $old" >> "$GITHUB_STEP_SUMMARY"
-          elif [ -n "$actual" ]; then
-            echo "Old prototype changed; preserved for review" >> "$GITHUB_STEP_SUMMARY"
-          fi
-          git fetch --unshallow --no-tags origin || git fetch --no-tags origin
-          git fetch --no-tags origin '+refs/heads/*:refs/remotes/origin/*'
-          while IFS=' ' read -r ref sha; do
-            name="${ref#refs/remotes/origin/}"
-            case "$name" in fix/*|refactor/*|feat/*|feature/*|ui/*|ci/*|planning/*|migration/*|image-import/*|dev-tooling-skills-*) ;; *) continue;; esac
-            [ "$name" != 'ui/settings-gui-workshop-20261208' ] || continue
-            if git merge-base --is-ancestor "$sha" refs/remotes/origin/main; then
-              if git push --force-with-lease="refs/heads/$name:$sha" origin ":refs/heads/$name"; then
-                echo "Removed merged branch: $name" >> "$GITHUB_STEP_SUMMARY"
-              fi
-            fi
-          done < <(git for-each-ref --format='%(refname) %(objectname)' refs/remotes/origin/)

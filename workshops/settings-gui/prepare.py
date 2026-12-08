@@ -14,3 +14,12 @@ from PIL import ImageChops
 edge=ImageChops.subtract(outer,inner)
 out=Image.new('RGBA',im.size,(56,49,39,0));out.putalpha(edge)
 out.save('workshops/settings-gui/outline.webp','WEBP',lossless=True)
+
+# Extract achromatic paper relief, not the original background colour.
+# Retain a light texture multiplier so all visible paper colour comes from theme tokens.
+from PIL import ImageOps, ImageStat
+paper=Image.open('public/assets/neutral/approved-paper-4k.webp').convert('L')
+paper.thumbnail((1024,1024),Image.Resampling.LANCZOS)
+mean=ImageStat.Stat(paper).mean[0]
+paper=paper.point(lambda x: max(220,min(255,249+(x-mean)*1.5)))
+paper.save('workshops/settings-gui/paper-grain.webp','WEBP',quality=92)

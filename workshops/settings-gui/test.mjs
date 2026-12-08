@@ -8,7 +8,9 @@ for(const [width,height] of [[1920,1080],[1366,768],[844,390],[390,844]]){
  await page.setViewportSize({width,height});
  await page.goto('http://127.0.0.1:8765/preview/gui-workshop/');
  assert(!failed.length,'Initial script error: '+failed.join('\n'));
- await page.locator('[data-choice=forest]').click();assert.equal(await page.locator('[data-choice=forest]').getAttribute('aria-pressed'),'true');await page.evaluate(()=>document.fonts.ready);assert(await page.evaluate(()=>[...document.fonts].some(f=>f.family==='Akt'&&f.status==='loaded')),'Akt font not loaded');assert(await page.locator('.album').evaluate(e=>getComputedStyle(e,'::before').backgroundImage.includes('approved-paper-4k.webp')));assert(await page.locator('.heart-art img').evaluate(e=>e.complete&&e.naturalWidth>0));
+ assert(!(await page.locator('#theme-options').isVisible()));await page.locator('#theme-trigger').click();await page.locator('[data-choice=forest]').click();assert(!(await page.locator('#theme-options').isVisible()));assert.equal(await page.locator('[data-choice=forest]').getAttribute('aria-pressed'),'true');await page.evaluate(()=>document.fonts.ready);assert(await page.evaluate(()=>[...document.fonts].some(f=>f.family==='Akt'&&f.status==='loaded')),'Akt font not loaded');assert(await page.locator('.album').evaluate(e=>getComputedStyle(e,'::before').backgroundImage.includes('paper-grain.webp')));assert(await page.locator('.heart-art img').evaluate(e=>e.complete&&e.naturalWidth>0));
+ await page.locator('#task-trigger').click();assert(await page.locator('#task-options').isVisible());await page.locator('[data-task="Чтение"]').click();assert.equal(await page.locator('#task-value').textContent(),'Чтение');assert(!(await page.locator('#task-options').isVisible()));
+ await page.locator('.search input').click();assert.equal(await page.locator('.search input').evaluate(e=>getComputedStyle(e).outlineStyle),'none');
  await page.screenshot({path:'screens/components-'+width+'.png'});
  if(width>height){const d=await page.evaluate(()=>({document:[document.documentElement.scrollWidth,document.documentElement.scrollHeight],viewport:[innerWidth,innerHeight],samples:[...document.querySelectorAll('.sample')].map(e=>[e.clientHeight,e.scrollHeight]),album:document.querySelector('.album').getBoundingClientRect().toJSON()}));assert(d.document[0]<=width+2&&d.document[1]<=height+2&&d.samples.every(([c,s])=>s<=c+3),'Components overflow '+width+' '+JSON.stringify(d))}
  await page.locator('#timer').click();assert(await page.locator('#limit-pop').isVisible());assert.equal(await page.locator('#timer').getAttribute('class'),'limit');
@@ -21,7 +23,7 @@ for(const [width,height] of [[1920,1080],[1366,768],[844,390],[390,844]]){
  await page.locator('.back .face').click();await page.locator('.back [data-value=shapes]').click();assert(await page.locator('.back-mark').evaluate(e=>e.classList.contains('shape')));
  await page.waitForTimeout(300);
  await page.screenshot({path:'screens/motion-'+width+'.png'});
- await page.locator('[data-choice=space]').click();assert.equal(await page.locator('html').getAttribute('data-theme'),'space');await page.screenshot({path:'screens/space-'+width+'.png'});
+ await page.locator('#theme-trigger').click();await page.screenshot({path:'screens/themes-'+width+'.png'});await page.locator('[data-choice=space]').click();assert.equal(await page.locator('html').getAttribute('data-theme'),'space');await page.screenshot({path:'screens/space-'+width+'.png'});
  if(width>height){const overflow=await page.evaluate(()=>document.documentElement.scrollHeight>innerHeight+2||document.documentElement.scrollWidth>innerWidth+2);assert(!overflow,'Motion overflow '+width)}
 }
 assert(!failed.length,failed.join('\n'));assert(!errors.length,errors.join('\n'));assert(!requests.some(r=>/library\.json|semantic-graph\.json/.test(r)),'Unexpected library download');await browser.close();
