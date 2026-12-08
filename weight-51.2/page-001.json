@@ -1,10 +1,212 @@
 [
   {
+    "id": "candidate-lex-15c35d9a53e26ed1e4b0dc56",
+    "lemma": "сравнить",
+    "weight": 51.2,
+    "kind": "word",
+    "pos": "verb",
+    "categories": [
+      "Действия"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "candidate-lex-3d504e99303902510b36bae4",
+    "lemma": "ненавидеть",
+    "weight": 51.2,
+    "kind": "word",
+    "pos": "verb",
+    "categories": [
+      "Действия"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "candidate-lex-5810431541a7bdc8e51a6aed",
+    "lemma": "закончиться",
+    "weight": 51.2,
+    "kind": "word",
+    "pos": "verb",
+    "categories": [
+      "Действия"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "candidate-lex-a65439f3f50d2db2ae8fb8f5",
+    "lemma": "ранение",
+    "weight": 51.2,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "candidate-lex-b215c9b97594ac4548451839",
+    "lemma": "твёрдо",
+    "weight": 51.2,
+    "kind": "word",
+    "pos": "adverb",
+    "categories": [
+      "Наречия"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "candidate-lex-d9b2a35c354417cb8efc33e8",
+    "lemma": "обвинить",
+    "weight": 51.2,
+    "kind": "word",
+    "pos": "verb",
+    "categories": [
+      "Действия"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
     "id": "lex-v2-d0bbd0bed181d18c",
     "lemma": "лось",
     "weight": 51.2,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
       "Животный мир/Дикие животные/Лесные"
     ],
@@ -47,7 +249,7 @@
     "lemma": "спокойствие",
     "weight": 51.2,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
       "Человек/Эмоции и состояния"
     ],

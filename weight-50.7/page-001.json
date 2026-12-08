@@ -1,10 +1,308 @@
 [
   {
+    "id": "candidate-lex-16e91570dc4c26492acadc56",
+    "lemma": "ласковый",
+    "weight": 50.7,
+    "kind": "word",
+    "pos": "adjective",
+    "categories": [
+      "Признаки"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "candidate-lex-21a8677ff536b08cd6d9c5d5",
+    "lemma": "развлечение",
+    "weight": 50.7,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "candidate-lex-46b3dc2fd654204de7f8afb1",
+    "lemma": "толстяк",
+    "weight": 50.7,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "candidate-lex-65b49fcbe5820d96697898c6",
+    "lemma": "дружный",
+    "weight": 50.7,
+    "kind": "word",
+    "pos": "adjective",
+    "categories": [
+      "Признаки"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "candidate-lex-6d43dae8c08abf1398307748",
+    "lemma": "взлететь",
+    "weight": 50.7,
+    "kind": "word",
+    "pos": "verb",
+    "categories": [
+      "Действия"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "candidate-lex-79fc5385c0db86cc09e32e42",
+    "lemma": "заря",
+    "weight": 50.7,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "candidate-lex-96f4b46e09e68f4f886ac83a",
+    "lemma": "заслужить",
+    "weight": 50.7,
+    "kind": "word",
+    "pos": "verb",
+    "categories": [
+      "Действия"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "candidate-lex-a910ae380c5a7ad58acf5792",
+    "lemma": "безобразие",
+    "weight": 50.7,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "candidate-lex-cbb70dde2847afc3fcf864bb",
+    "lemma": "выспаться",
+    "weight": 50.7,
+    "kind": "word",
+    "pos": "verb",
+    "categories": [
+      "Действия"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
     "id": "ru-home-20261105-e3e0c479",
     "lemma": "гвоздь",
     "weight": 50.7,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
       "Дом и быт/Инструменты/Крепёжные и вспомогательные материалы",
       "Игры, творчество и увлечения/Инструменты/Крепёжные и вспомогательные материалы"

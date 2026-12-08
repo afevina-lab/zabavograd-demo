@@ -1,5 +1,171 @@
 [
   {
+    "id": "candidate-lex-3bc667f75b6daabbc6461c3a",
+    "lemma": "выставка",
+    "weight": 57.5,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "candidate-lex-ad1d3f3def41c91f00b4e610",
+    "lemma": "глубокий",
+    "weight": 57.5,
+    "kind": "word",
+    "pos": "adjective",
+    "categories": [
+      "Признаки"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "candidate-lex-bdfd0ac06340436360d17578",
+    "lemma": "хозяйство",
+    "weight": 57.5,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "candidate-lex-eaf216be3d594c8ca42283cf",
+    "lemma": "вредный",
+    "weight": 57.5,
+    "kind": "word",
+    "pos": "adjective",
+    "categories": [
+      "Признаки"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "candidate-lex-fda78ba48ba3de2033355ec2",
+    "lemma": "болтать",
+    "weight": 57.5,
+    "kind": "word",
+    "pos": "verb",
+    "categories": [
+      "Действия"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
     "id": "modular-noun-b5983479bff1dbf2d6c397fc",
     "lemma": "вокзал",
     "weight": 57.5,
@@ -126,7 +292,7 @@
     "lemma": "гамбургер",
     "weight": 57.5,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
       "Еда и напитки/Прочие продукты"
     ],
@@ -171,7 +337,7 @@
     "lemma": "театр",
     "weight": 57.5,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
       "Общество и окружающая среда/Город и село/Здания и учреждения"
     ],

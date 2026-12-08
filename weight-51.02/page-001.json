@@ -1,0 +1,68 @@
+[
+  {
+    "id": "candidate-lex-bd79051544ad3ac34b4f47c8",
+    "lemma": "выезжать",
+    "weight": 51.02,
+    "kind": "word",
+    "pos": "verb",
+    "categories": [
+      "Действия"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "candidate-lex-d70d5de53a98164f2eca32b2",
+    "lemma": "порода",
+    "weight": 51.02,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  }
+]

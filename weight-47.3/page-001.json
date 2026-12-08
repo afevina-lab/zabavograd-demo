@@ -1,10 +1,180 @@
 [
   {
+    "id": "candidate-lex-55ca60cc645c86cf96b7e871",
+    "lemma": "замедлить",
+    "weight": 47.3,
+    "kind": "word",
+    "pos": "verb",
+    "categories": [
+      "Действия"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "candidate-lex-5701580a35e6e881b06fe39d",
+    "lemma": "отнимать",
+    "weight": 47.3,
+    "kind": "word",
+    "pos": "verb",
+    "categories": [
+      "Действия"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "candidate-lex-b11311f0f13080648cb82330",
+    "lemma": "опускаться",
+    "weight": 47.3,
+    "kind": "word",
+    "pos": "verb",
+    "categories": [
+      "Действия"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "candidate-lex-d37e93ae3f8fac2844dab9c3",
+    "lemma": "усталый",
+    "weight": 47.3,
+    "kind": "word",
+    "pos": "adjective",
+    "categories": [
+      "Признаки"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "candidate-lex-f785c295e1ee1634c40a539f",
+    "lemma": "гнаться",
+    "weight": 47.3,
+    "kind": "word",
+    "pos": "verb",
+    "categories": [
+      "Действия"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
     "id": "lex-v2-d0b6d0b5d0bbd183d0b4d0bed0ba",
     "lemma": "желудок",
     "weight": 47.3,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
       "Человек/Части тела",
       "Расширенный словарь/Строение тела"
@@ -44,7 +214,7 @@
     "lemma": "шимпанзе",
     "weight": 47.3,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
       "Животный мир/Дикие животные/Жарких стран и других регионов"
     ],
@@ -158,7 +328,7 @@
     "lemma": "самовар",
     "weight": 47.3,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
       "Дом и быт/Посуда и кухонные принадлежности/Чайная посуда",
       "Расширенный словарь/Старинные бытовые предметы"
@@ -203,7 +373,7 @@
     "lemma": "черника",
     "weight": 47.3,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
       "Растительный мир и грибы/Ягоды/Лесные",
       "Еда и напитки/Ягоды"

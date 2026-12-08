@@ -1,10 +1,110 @@
 [
   {
+    "id": "candidate-lex-300bdccb903bcf495ae53fed",
+    "lemma": "грязь",
+    "weight": 67.4,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "candidate-lex-d62e3835e8fc934a995edd4a",
+    "lemma": "однажды",
+    "weight": 67.4,
+    "kind": "word",
+    "pos": "adverb",
+    "categories": [
+      "Наречия"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "core-lex-0755c342bbf36348cbe960b0",
+    "lemma": "любой",
+    "weight": 67.4,
+    "kind": "word",
+    "pos": "pronoun",
+    "categories": [
+      "Местоимения"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
     "id": "image-pack-20261114-504adad504c0",
     "lemma": "учительница",
     "weight": 67.4,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
       "Человек/Профессии"
     ],
@@ -85,7 +185,7 @@
     "lemma": "рак",
     "weight": 67.4,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
       "Животный мир/Другие беспозвоночные",
       "Животный мир/Пресноводные обитатели"
@@ -130,7 +230,7 @@
     "lemma": "трава",
     "weight": 67.4,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
       "Растительный мир и грибы/Травянистые растения"
     ],

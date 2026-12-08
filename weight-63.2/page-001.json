@@ -1,10 +1,112 @@
 [
   {
+    "id": "candidate-lex-4dc40dfbfd893013c599421d",
+    "lemma": "милый",
+    "weight": 63.2,
+    "kind": "word",
+    "pos": "adjective",
+    "categories": [
+      "Признаки"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "candidate-lex-afefc38d94de9935f1f8ae7e",
+    "lemma": "волшебный",
+    "weight": 63.2,
+    "kind": "word",
+    "pos": "adjective",
+    "categories": [
+      "Признаки"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "candidate-lex-ce29e8da7f02c90db30c240a",
+    "lemma": "неприятно",
+    "weight": 63.2,
+    "kind": "word",
+    "pos": "adverb",
+    "categories": [
+      "Наречия"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
     "id": "lex-v2-d0bcd0bed0b7d0b3",
     "lemma": "мозг",
     "weight": 63.2,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
       "Человек/Части тела",
       "Расширенный словарь/Строение тела"
@@ -85,7 +187,7 @@
     "lemma": "цветок",
     "weight": 63.2,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
       "Растительный мир и грибы/Вспомогательные/Части растений"
     ],
@@ -124,7 +226,7 @@
     "lemma": "иголка",
     "weight": 63.2,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
       "Растительный мир и грибы/Вспомогательные/Части растений"
     ],
@@ -163,7 +265,7 @@
     "lemma": "двор",
     "weight": 63.2,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
       "Общество и окружающая среда/Город и село/Улицы и общественные пространства"
     ],

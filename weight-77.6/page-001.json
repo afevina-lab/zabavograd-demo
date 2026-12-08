@@ -1,0 +1,41 @@
+[
+  {
+    "id": "candidate-lex-81f475ac73b6261225f1fedb",
+    "lemma": "волос",
+    "weight": 77.6,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Человек/Части тела/Лицо"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 6,
+      "by_type": {
+        "part_of": 2,
+        "same_root": 1,
+        "made_of": 1,
+        "possibly_has_property": 2
+      },
+      "verified": 6,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  }
+]

@@ -1,10 +1,44 @@
 [
   {
+    "id": "candidate-lex-ac4dc195c8472d3da5e04364",
+    "lemma": "убежать",
+    "weight": 66.9,
+    "kind": "word",
+    "pos": "verb",
+    "categories": [
+      "Действия"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
     "id": "lex-v2-d0b7d0bcd0b5d18f",
     "lemma": "змея",
     "weight": 66.9,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
       "Животный мир/Пресмыкающиеся и земноводные"
     ],
@@ -127,7 +161,7 @@
     "lemma": "кресло",
     "weight": 66.9,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
       "Дом и быт/Мебель"
     ],
@@ -169,7 +203,7 @@
     "lemma": "горшок",
     "weight": 66.9,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
       "Растительный мир и грибы/Сад и огород/Предметы и сооружения"
     ],

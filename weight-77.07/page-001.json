@@ -4,7 +4,7 @@
     "lemma": "дерево",
     "weight": 77.07,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
       "Обобщающие понятия"
     ],
@@ -26,14 +26,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 30,
+      "total": 29,
       "by_type": {
         "is_a": 21,
-        "part_of": 6,
+        "part_of": 5,
         "typically_contains": 1,
         "made_from": 2
       },
-      "verified": 9,
+      "verified": 8,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

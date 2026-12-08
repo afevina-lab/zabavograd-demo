@@ -4,7 +4,7 @@
     "lemma": "подсвечник",
     "weight": 29.2,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
       "Дом и быт/Интерьер и украшения"
     ],
@@ -41,7 +41,7 @@
     "lemma": "семя",
     "weight": 29.2,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
       "Растительный мир и грибы/Вспомогательные/Части растений"
     ],
@@ -63,12 +63,13 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 2,
+      "total": 5,
       "by_type": {
-        "part_of": 1,
+        "part_of": 3,
+        "produces": 1,
         "typically_has_property": 1
       },
-      "verified": 2,
+      "verified": 5,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

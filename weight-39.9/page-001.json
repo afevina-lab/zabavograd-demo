@@ -4,7 +4,7 @@
     "lemma": "крольчиха",
     "weight": 39.9,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
       "Животный мир/Вспомогательные/Самки"
     ],
@@ -45,7 +45,7 @@
     "lemma": "сахарница",
     "weight": 39.9,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
       "Дом и быт/Посуда и кухонные принадлежности/Чайная посуда"
     ],
@@ -91,7 +91,7 @@
     "lemma": "бобёр",
     "weight": 39.9,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
       "Животный мир/Дикие животные/Лесные"
     ],
@@ -118,14 +118,9 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 9,
-      "by_type": {
-        "is_a": 1,
-        "synonym": 1,
-        "possibly_does": 6,
-        "typically_does": 1
-      },
-      "verified": 8,
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

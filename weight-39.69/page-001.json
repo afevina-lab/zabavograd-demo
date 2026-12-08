@@ -4,7 +4,7 @@
     "lemma": "плод",
     "weight": 39.69,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
       "Растительный мир и грибы/Вспомогательные/Части растений"
     ],
@@ -26,11 +26,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 5,
+      "total": 4,
       "by_type": {
-        "part_of": 5
+        "part_of": 4
       },
-      "verified": 5,
+      "verified": 4,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

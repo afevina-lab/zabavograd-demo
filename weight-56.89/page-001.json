@@ -4,7 +4,7 @@
     "lemma": "фонарик",
     "weight": 56.89,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
       "Дом и быт/Предметы домашнего обихода/Освещение и электричество/Осветительные приборы"
     ],
@@ -26,12 +26,9 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 2,
-      "by_type": {
-        "used_for": 1,
-        "typically_does": 1
-      },
-      "verified": 2,
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

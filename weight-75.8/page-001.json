@@ -4,7 +4,7 @@
     "lemma": "комната",
     "weight": 75.8,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
       "Дом и быт/Жилище/Помещения"
     ],
@@ -70,12 +70,9 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 4,
-      "by_type": {
-        "used_for": 1,
-        "same_root": 3
-      },
-      "verified": 4,
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

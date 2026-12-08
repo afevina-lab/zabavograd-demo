@@ -1,5 +1,71 @@
 [
   {
+    "id": "candidate-lex-6b3bd1bbed473ddd1725a3c3",
+    "lemma": "награда",
+    "weight": 61.1,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
+    "id": "candidate-lex-d20aa25f4cf6c657bfe72ceb",
+    "lemma": "повернуть",
+    "weight": 61.1,
+    "kind": "word",
+    "pos": "verb",
+    "categories": [
+      "Действия"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
     "id": "modular-noun-683ac6a96f662a5b2135ddb9",
     "lemma": "гнездо",
     "weight": 61.1,
@@ -78,7 +144,7 @@
     "lemma": "крокодил",
     "weight": 61.1,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
       "Животный мир/Дикие животные",
       "Животный мир/Пресмыкающиеся и земноводные"
@@ -123,7 +189,7 @@
     "lemma": "груша",
     "weight": 61.1,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
       "Растительный мир и грибы/Фрукты",
       "Еда и напитки/Фрукты"
@@ -169,7 +235,7 @@
     "lemma": "дыра",
     "weight": 61.1,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
       "Расширенный словарь/Материалы и детали"
     ],

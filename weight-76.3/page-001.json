@@ -1,10 +1,44 @@
 [
   {
+    "id": "core-lex-352381a81d880e9342bfd8de",
+    "lemma": "даже",
+    "weight": 76.3,
+    "kind": "word",
+    "pos": "particle",
+    "categories": [
+      "Служебные слова/Частицы"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
     "id": "lex-v2-d0b4d0b5d0b4d183d188d0bad0b0",
     "lemma": "дедушка",
     "weight": 76.3,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
       "Человек/Люди/Семья"
     ],
@@ -45,7 +79,7 @@
     "lemma": "врач",
     "weight": 76.3,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
       "Человек/Профессии"
     ],

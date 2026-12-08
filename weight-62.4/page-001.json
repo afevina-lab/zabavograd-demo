@@ -1,13 +1,46 @@
 [
   {
+    "id": "candidate-lex-47fd99dd4a387b800650a971",
+    "lemma": "причина",
+    "weight": 62.4,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "automatic_candidate_needs_review",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 0
+  },
+  {
     "id": "lex-v2-d0b3d183d181d18c",
     "lemma": "гусь",
     "weight": 62.4,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
       "Животный мир/Птицы/Домашние",
-      "Животный мир/Птицы/Водоплавающие и околоводные"
+      "Животный мир/Птицы/Водоплавающие и околоводные",
+      "Животный мир/Домашние животные/Домашние птицы"
     ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
@@ -49,7 +82,7 @@
     "lemma": "лягушка",
     "weight": 62.4,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
       "Животный мир/Пресмыкающиеся и земноводные"
     ],
@@ -90,7 +123,7 @@
     "lemma": "поворот",
     "weight": 62.4,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
       "Общество и окружающая среда/Транспорт и специальная техника/Дорожные понятия"
     ],

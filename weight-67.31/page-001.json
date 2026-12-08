@@ -4,7 +4,7 @@
     "lemma": "иголка",
     "weight": 67.31,
     "kind": "word",
-    "pos": null,
+    "pos": "noun",
     "categories": [
       "Игры, творчество и увлечения/Шитьё и рукоделие"
     ],
@@ -26,13 +26,9 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 5,
-      "by_type": {
-        "used_for": 1,
-        "typically_has_property": 2,
-        "possibly_has_property": 2
-      },
-      "verified": 5,
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
