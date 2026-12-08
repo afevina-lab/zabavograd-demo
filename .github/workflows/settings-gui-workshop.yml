@@ -24,6 +24,14 @@ jobs:
           python workshops/settings-gui/prepare.py
           mkdir -p site/preview/gui-workshop screens
           cp workshops/settings-gui/{index.html,ui.css,ui.js,outline.webp,paper-grain.webp} site/preview/gui-workshop/
+          # Version asset URLs so cached older styles/scripts cannot be paired with new HTML.
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          p=Path("site/preview/gui-workshop/index.html")
+          rev=os.environ["GITHUB_SHA"][:12]
+          p.write_text(p.read_text().replace('href="ui.css"',f'href="ui.css?v={rev}"').replace('src="ui.js"',f'src="ui.js?v={rev}"'))
+          PY
           ln -s "$PWD/public/assets" site/assets
           echo "$GITHUB_SHA" > site/preview/gui-workshop/revision.txt
       - name: Browser checks and screenshots
@@ -82,7 +90,15 @@ jobs:
       - name: Verify live workshop revision
         run: |
           for attempt in $(seq 1 45); do
-            if [ "$(curl -fsSL --max-time 10 "https://afevina-lab.github.io/zabavograd-demo/preview/gui-workshop/revision.txt?sha=$GITHUB_SHA" || true)" = "$GITHUB_SHA" ]; then
+            base='https://afevina-lab.github.io/zabavograd-demo/preview/gui-workshop'
+            rev="${GITHUB_SHA:0:12}"
+            if [ "$(curl -fsSL --max-time 10 "$base/revision.txt?sha=$GITHUB_SHA" || true)" = "$GITHUB_SHA" ] &&
+               curl -fsSL --max-time 10 "$base/index.html?v=$rev" -o /tmp/gui-index.html &&
+               grep -Fq "ui.css?v=$rev" /tmp/gui-index.html &&
+               grep -Fq "ui.js?v=$rev" /tmp/gui-index.html &&
+               curl -fsSL --max-time 10 "$base/ui.css?v=$rev" -o /tmp/gui-ui.css &&
+               curl -fsSL --max-time 10 "$base/ui.js?v=$rev" -o /tmp/gui-ui.js &&
+               cmp -s /tmp/gui-ui.css candidate/ui.css && cmp -s /tmp/gui-ui.js candidate/ui.js; then
               echo 'https://afevina-lab.github.io/zabavograd-demo/preview/gui-workshop/' >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi
