@@ -1,5 +1,5 @@
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const root=document.documentElement, feedback=$('#feedback'), themeTiles=$('.theme-tile');
+const root=document.documentElement, feedback=$('#feedback'), themeTiles=$$('.theme-tile');
 const saved=(()=>{try{return JSON.parse(localStorage.getItem('zg-gui-demo')||'{}')}catch{return {}}})();
 function chooseTheme(id,announce=true){const selected=themeTiles.find(t=>t.dataset.choice===id)||themeTiles[0];root.dataset.theme=selected.dataset.choice;for(const t of themeTiles)t.setAttribute('aria-pressed',String(t===selected));if(announce){feedback.textContent='Оформление: '+selected.getAttribute('aria-label');closeAll()}}
 chooseTheme(saved.theme,false);for(const t of themeTiles)t.onclick=()=>chooseTheme(t.dataset.choice);
@@ -9,8 +9,8 @@ $('#secondary-demo').onclick=()=>{feedback.textContent='Пример второ�
 function rangeFill(el){el.style.setProperty('--fill',100*(Number(el.value)-Number(el.min))/(Number(el.max)-Number(el.min))+'%')}
 const levels=['Очень простая','Простая','Средняя','Сложная','Очень сложная'];
 for(const id of ['material','pairs']){const el=$('#'+id);rangeFill(el);el.oninput=()=>{rangeFill(el);$('#'+id+'-value').textContent=id==='material'?levels[Number(el.value)-1]:el.value}}
-for(const b of $('.chip-remove'))b.onclick=()=>{b.closest('.chip-wrap').hidden=true};
-$('.chip.add').onclick=()=>{for(const b of $('.chip-wrap'))b.hidden=false};
+for(const b of $$('.chip-remove'))b.onclick=()=>{b.closest('.chip-wrap').hidden=true};
+$('.chip.add').onclick=()=>{for(const b of $$('.chip-wrap'))b.hidden=false};
 function sparks(el){for(let i=0;i<7;i++){const node=document.createElement('i'),a=i*2*Math.PI/7;node.className='spark';node.style.setProperty('--dx',Math.round(Math.cos(a)*76)+'px');node.style.setProperty('--dy',Math.round(Math.sin(a)*49)+'px');el.append(node);node.addEventListener('animationend',()=>node.remove(),{once:true})}}
 for(const id of ['spark-button','spark-motion'])$('#'+id).onclick=e=>{sparks(e.currentTarget);feedback.textContent='Пример короткой анимации готовности'};
 let openedLimit=null,values={timer:0,lives:0};const limitPop=$('#limit-pop'),limitInput=$('#limit-value'),limitStops={timer:[0,1,2,3,4,5,6,7,8,9,10],lives:[0,3,4,5,6,7,8,9,10]};
