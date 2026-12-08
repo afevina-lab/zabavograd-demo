@@ -59,7 +59,7 @@ jobs:
         with:
           name: gui-workshop-static
           path: candidate
-      - name: Publish new workshop and retire old prototype
+      - name: Publish new workshop
         run: |
           set -euo pipefail
           test "$(cat candidate/revision.txt)" = "$GITHUB_SHA"
@@ -71,11 +71,10 @@ jobs:
             git reset --hard FETCH_HEAD
             mkdir -p preview/gui-workshop
             rsync -a --delete ../candidate/ preview/gui-workshop/
-            rm -rf preview/memory-settings
-            git add -A -- preview
-            git diff --cached --name-only -z | python3 -c 'import sys; p=sys.stdin.buffer.read().split(b"\x00"); bad=[x for x in p if x and not x.startswith((b"preview/gui-workshop/",b"preview/memory-settings/"))]; print(bad); sys.exit(bool(bad))'
+            git add -A -- preview/gui-workshop
+            git diff --cached --name-only -z | python3 -c 'import sys; p=sys.stdin.buffer.read().split(b"\x00"); bad=[x for x in p if x and not x.startswith(b"preview/gui-workshop/")]; print(bad); sys.exit(bool(bad))'
             if git diff --cached --quiet; then exit 0; fi
-            git commit -m "Publish GUI workshop $GITHUB_SHA and retire old preview"
+            git commit -m "Publish GUI workshop $GITHUB_SHA"
             if git push origin HEAD:gh-pages; then exit 0; fi
           done
           exit 1
@@ -89,3 +88,30 @@ jobs:
             sleep 8
           done
           exit 1
+      - name: Remove confirmed obsolete prototype and merged implementation branches
+        working-directory: published
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Never remove active library jobs, seasonal work, backups, or unmerged features.
+          old='ui/memory-interactive-preview-20261208'
+          expected='99a62964d157daa9a557df844dc100525da9c81e'
+          actual="$(git ls-remote --heads origin "refs/heads/$old" | cut -f1)"
+          if [ "$actual" = "$expected" ]; then
+            git push --force-with-lease="refs/heads/$old:$expected" origin ":refs/heads/$old"
+            echo "Retired superseded prototype branch: $old" >> "$GITHUB_STEP_SUMMARY"
+          elif [ -n "$actual" ]; then
+            echo "Old prototype changed; preserved for review" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          git fetch --unshallow --no-tags origin || git fetch --no-tags origin
+          git fetch --no-tags origin '+refs/heads/*:refs/remotes/origin/*'
+          while IFS=' ' read -r ref sha; do
+            name="${ref#refs/remotes/origin/}"
+            case "$name" in fix/*|refactor/*|feat/*|feature/*|ui/*|ci/*|planning/*|migration/*|image-import/*|dev-tooling-skills-*) ;; *) continue;; esac
+            [ "$name" != 'ui/settings-gui-workshop-20261208' ] || continue
+            if git merge-base --is-ancestor "$sha" refs/remotes/origin/main; then
+              if git push --force-with-lease="refs/heads/$name:$sha" origin ":refs/heads/$name"; then
+                echo "Removed merged branch: $name" >> "$GITHUB_STEP_SUMMARY"
+              fi
+            fi
+          done < <(git for-each-ref --format='%(refname) %(objectname)' refs/remotes/origin/)
