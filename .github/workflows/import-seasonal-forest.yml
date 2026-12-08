@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [visual/seasonal-forest]
-    paths: [seasonal-assets.zip]
+    paths: [seasonal-assets.zip, '.github/workflows/import-seasonal-forest.yml', 'src/design-system/**']
 permissions:
   contents: write
 concurrency:
@@ -41,7 +41,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: npm ci
+      - run: npm install --no-audit --no-fund
       - run: npm test
       - run: npm run check:design-system
       - run: npm run build
