@@ -179,7 +179,7 @@ jobs:
     needs: [plan,build]
     if: needs.plan.outputs.browser == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       max-parallel: 4
