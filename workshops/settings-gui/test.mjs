@@ -1,0 +1,26 @@
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME||undefined,args:['--no-sandbox']});
+const page=await browser.newPage();
+const failed=[], requests=[];
+page.on('pageerror',e=>failed.push(e.message));page.on('request',r=>requests.push(r.url()));
+for(const [width,height] of [[1920,1080],[1366,768],[844,390],[390,844]]){
+ await page.setViewportSize({width,height});
+ await page.goto('http://127.0.0.1:8765/preview/gui-workshop/');
+ await page.locator('#theme').selectOption('forest');
+ await page.screenshot({path:'screens/components-'+width+'.png'});
+ if(width>height){const overflow=await page.evaluate(()=>document.documentElement.scrollHeight>innerHeight+2||document.documentElement.scrollWidth>innerWidth+2||[...document.querySelectorAll('.sample')].some(e=>e.scrollHeight>e.clientHeight+3));assert(!overflow,'Components overflow '+width)}
+ await page.locator('#timer').click();assert(await page.locator('#limit-pop').isVisible());assert.equal(await page.locator('#timer').getAttribute('class'),'limit');
+ await page.locator('#limit-value').focus();await page.keyboard.press('End');assert(await page.locator('#timer').evaluate(e=>e.classList.contains('active')));
+ await page.locator('#lives').click();await page.locator('#limit-value').focus();await page.keyboard.press('Home');await page.keyboard.press('ArrowRight');assert.equal(await page.locator('#heart-count').textContent(),'3');
+ await page.locator('[data-tab=motion]').click();assert(!(await page.locator('#limit-pop').isVisible()));
+ await page.locator('.pair .face').click();await page.locator('.pair [data-value=outline]').click();assert(await page.locator('.pair img').evaluate(e=>e.src.endsWith('outline.webp')));
+ await page.locator('.center .caption-toggle').click();assert((await page.locator('.caption-toggle').textContent()).includes('лиса'));
+ await page.locator('#syllables').check();assert((await page.locator('.caption-toggle').textContent()).includes('ли-са'));
+ await page.locator('.back .face').click();await page.locator('.back [data-value=shapes]').click();assert(await page.locator('.back-mark').evaluate(e=>e.classList.contains('shape')));
+ await page.waitForTimeout(300);
+ await page.screenshot({path:'screens/motion-'+width+'.png'});
+ await page.locator('#theme').selectOption('space');await page.screenshot({path:'screens/space-'+width+'.png'});
+ if(width>height){const overflow=await page.evaluate(()=>document.documentElement.scrollHeight>innerHeight+2||document.documentElement.scrollWidth>innerWidth+2);assert(!overflow,'Motion overflow '+width)}
+}
+assert(!failed.length,failed.join('\n'));assert(!requests.some(r=>/library\.json|semantic-graph\.json/.test(r)),'Unexpected library download');await browser.close();

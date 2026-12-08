@@ -1,0 +1,91 @@
+name: Settings GUI workshop
+on:
+  push:
+    branches:
+      - ui/settings-gui-workshop-20261208
+permissions:
+  contents: read
+concurrency:
+  group: settings-gui-workshop
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Prepare lightweight assets
+        run: |
+          node --check workshops/settings-gui/ui.js
+          python -m pip install pillow
+          python workshops/settings-gui/prepare.py
+          mkdir -p site/preview/gui-workshop screens
+          cp workshops/settings-gui/{index.html,ui.css,ui.js,outline.webp} site/preview/gui-workshop/
+          ln -s "$PWD/public/assets" site/assets
+          echo "$GITHUB_SHA" > site/preview/gui-workshop/revision.txt
+      - name: Browser checks and screenshots
+        run: |
+          npm install --prefix "$RUNNER_TEMP/gui-test" playwright
+          cp workshops/settings-gui/test.mjs "$RUNNER_TEMP/gui-test/test.mjs"
+          python -m http.server 8765 -d site >/tmp/gui-server.log 2>&1 &
+          export CHROME="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$CHROME" ]; then "$RUNNER_TEMP/gui-test/node_modules/.bin/playwright" install chromium; fi
+          node "$RUNNER_TEMP/gui-test/test.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gui-workshop-screens
+          path: screens/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gui-workshop-static
+          path: site/preview/gui-workshop/
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          fetch-depth: 1
+          path: published
+      - uses: actions/download-artifact@v4
+        with:
+          name: gui-workshop-static
+          path: candidate
+      - name: Publish new workshop and retire old prototype
+        run: |
+          set -euo pipefail
+          test "$(cat candidate/revision.txt)" = "$GITHUB_SHA"
+          cd published
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch --no-tags --depth=1 origin gh-pages
+            git reset --hard FETCH_HEAD
+            mkdir -p preview/gui-workshop
+            rsync -a --delete ../candidate/ preview/gui-workshop/
+            rm -rf preview/memory-settings
+            git add -A -- preview
+            git diff --cached --name-only -z | python3 -c 'import sys; p=sys.stdin.buffer.read().split(b"\x00"); bad=[x for x in p if x and not x.startswith((b"preview/gui-workshop/",b"preview/memory-settings/"))]; print(bad); sys.exit(bool(bad))'
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Publish GUI workshop $GITHUB_SHA and retire old preview"
+            if git push origin HEAD:gh-pages; then exit 0; fi
+          done
+          exit 1
+      - name: Verify live workshop revision
+        run: |
+          for attempt in $(seq 1 45); do
+            if [ "$(curl -fsSL --max-time 10 "https://afevina-lab.github.io/zabavograd-demo/preview/gui-workshop/revision.txt?sha=$GITHUB_SHA" || true)" = "$GITHUB_SHA" ]; then
+              echo 'https://afevina-lab.github.io/zabavograd-demo/preview/gui-workshop/' >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 8
+          done
+          exit 1
