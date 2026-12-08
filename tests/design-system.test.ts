@@ -1,9 +1,10 @@
 import {test} from 'node:test';
+import {existsSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {THEMES,THEME_IDS,assetUrl,asThemeId,themeAttributes,themeVars,soundFile} from '../src/design-system/themes.ts';
 import {MOTION} from '../src/design-system/motion.ts';
 test('Every theme has one complete, validated visual configuration',()=>{
- assert.deepEqual([...THEME_IDS],['neutral','forest','space','children-room']);
+ assert.deepEqual([...THEME_IDS],['neutral','forest','forest-spring','forest-autumn','forest-winter','space','children-room']);
  assert.deepEqual(Object.keys(THEMES),[...THEME_IDS]);
  for(const id of THEME_IDS){
   const t=THEMES[id],a=themeAttributes(id),vars=themeVars(id,'/demo/');
@@ -32,19 +33,22 @@ test('Every theme has one complete, validated visual configuration',()=>{
  assert.equal(THEMES.neutral.cards.back,'assets/themes/neutral/back.webp');
  assert.equal(THEMES.neutral.cards.front,'assets/themes/neutral/front.webp');
  assert.equal(THEMES.space.scene.background,'assets/space/background.webp');
- assert.equal(THEMES.forest.scene.background,'assets/themes/forest/forest_background.webp');
+ assert.equal(THEMES.forest.scene.background,'assets/themes/seasonal/summer/background.webp');
  assert.equal(THEMES.forest.cards.back,'assets/themes/forest/back.webp');
  assert.equal(THEMES.forest.cards.front,'assets/themes/forest/front.webp');
  assert.equal(THEMES.forest.toolbarArt,'assets/themes/forest/header.webp');
- assert(THEMES.forest.scene.sprites.length>=12);
- for(const tree of ['tree-depth-left','tree-depth-right','tree-far-left','tree-far-right','tree-left','tree-right']){
-  assert(THEMES.forest.scene.sprites.some(sprite=>sprite.id===tree),`Forest must include ${tree}`);
+ for(const [id,season] of [['forest','summer'],['forest-spring','spring'],['forest-autumn','autumn'],['forest-winter','winter']] as const){
+  const scene=THEMES[id].scene;
+  const root='assets/themes/seasonal/'+season+'/';
+  assert.equal(scene.background,root+'background.webp');
+  assert.equal(scene.motion,'static');
+  assert.equal(scene.sprites.length,0,'The shared seasonal renderer owns the scenery');
+  assert.equal(scene.effects.stars,0);
+  assert.equal(scene.effects.comets,0);
+  assert.equal(asThemeId(id),id);
+  for(const name of ['background','tree_1','tree_2','tree_3','tree_4'])assert(existsSync('public/'+root+name+'.webp'),'Missing seasonal artwork: '+root+name);
+  if(season==='summer'||season==='autumn')for(const name of ['oak','maple','birch'])assert(existsSync('public/'+root+'leaf_'+name+'.webp'),'Missing seasonal leaf: '+root+name);
  }
- assert.equal(new Set(THEMES.forest.scene.sprites.map(sprite=>sprite.id)).size,THEMES.forest.scene.sprites.length);
- assert(THEMES.forest.scene.sprites.some(x=>x.id==='tree-far-left'));
- assert(THEMES.forest.scene.sprites.some(x=>x.id==='flowers-right'));
- assert(THEMES.forest.scene.sprites.filter(x=>x.motion==='sway').every(x=>x.origin==='50% 94%'));
- assert.equal(THEMES.forest.scene.effects.stars,0);
  assert.equal(THEMES.space.scene.sprites.length,11);
  assert.equal(THEMES.space.scene.effects.stars,30);
  assert.equal(THEMES.space.scene.effects.comets,2);
