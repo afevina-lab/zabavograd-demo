@@ -3,9 +3,9 @@ import type {CSSProperties} from 'react';
 import {MOTION} from './motion.ts';
 
 /** Themes are visual configuration, never game rules. */
-export const THEME_IDS=['neutral','forest','space','children-room'] as const;
+export const THEME_IDS=['neutral','forest','forest-spring','forest-autumn','forest-winter','space','children-room'] as const;
 export type ThemeId=typeof THEME_IDS[number];
-export const MAZE_ACTORS:Record<ThemeId,readonly [string,string]>={neutral:['бабочка','дерево'],forest:['белка','дерево'],space:['ракета','планета'],'children-room':['мяч','корзина']};
+export const MAZE_ACTORS:Record<ThemeId,readonly [string,string]>={neutral:['бабочка','дерево'],forest:['белка','дерево'],'forest-spring':['белка','дерево'],'forest-autumn':['белка','дерево'],'forest-winter':['белка','дерево'],space:['ракета','планета'],'children-room':['мяч','корзина']};
 type Palette={accent:string;deep:string;pale:string;outline:string;text:string;paper:string;page:string;stageText:string};
 export type SceneLayout={minimumAspect:number;minimumScale:number;scaleHeightRatio:number};
 export type SceneSprite={id:string;src:string;motion:'none'|'float'|'breathe'|'twinkle'|'sway'|'fall'|'cloud';width:string;left?:string;right?:string;top?:string;bottom?:string;opacity?:number;durationMs?:number;delayMs?:number;origin?:string;spinMs?:number;layer?:number};
@@ -15,7 +15,7 @@ type ThemeConfig={
  cards:{kind:'watercolor'|'procedural';back:string|null;front:string|null};
  sounds:Partial<Record<'flip'|'match',string>>;
 };
-export const THEMES:Record<ThemeId,ThemeConfig>={
+const BASE_THEMES:Record<'neutral'|'forest'|'space'|'children-room',ThemeConfig>={
  neutral:{
   label:'Нейтральное',
   palette:{accent:'#9bb8d0',deep:'#4c6c8d',pale:'#edf3f8',outline:'#97a9b8',text:'#334559',paper:'#fffdf6',page:'#f4f0e8',stageText:'#5b5059'},
@@ -75,6 +75,17 @@ export const THEMES:Record<ThemeId,ThemeConfig>={
  cards:{kind:'watercolor',back:'assets/themes/neutral/back.webp',front:'assets/themes/neutral/front.webp'},sounds:{}
  }
 };
+const seasonalTheme=(season:'summer'|'spring'|'autumn'|'winter',label:string,fill:string):ThemeConfig=>({
+ ...BASE_THEMES.forest,label,
+ scene:{background:'assets/themes/seasonal/'+season+'/background.webp',fill,motion:'static',sprites:[],effects:{stars:0,comets:0}}
+});
+export const THEMES:Record<ThemeId,ThemeConfig>={
+ ...BASE_THEMES,
+ forest:seasonalTheme('summer','Лес · лето','#c9dd91'),
+ 'forest-spring':seasonalTheme('spring','Лес · весна','#c8dda6'),
+ 'forest-autumn':seasonalTheme('autumn','Лес · осень','#d9c47f'),
+ 'forest-winter':seasonalTheme('winter','Лес · зима','#dfe9f3')
+};
 export const asThemeId=(x:unknown):ThemeId=>typeof x==='string'&&(THEME_IDS as readonly string[]).includes(x)?x as ThemeId:'space';
 export const assetUrl=(p:string,base='/')=>base.replace(/\/?$/,'/')+p.replace(/^\//,'');
 const url=(p:string|null,base:string)=>p?`url("${assetUrl(p,base)}")`:'none';
@@ -101,7 +112,7 @@ const setupSurfaces:Record<ThemeId,typeof warmSurface>={
  '--ui-surface-glint':'#fffdf6','--ui-field-glint':'#ffffff','--ui-surface-edge':'#d5ccb9','--ui-field-edge':'#d4cbb7','--ui-tray-edge':'#d5ccb9','--ui-tray-shadow':'#ded5c3',
  '--ui-muted-text':'#687064','--ui-button-inset':'#53617118','--ui-button-inset-strong':'#33485e30','--ui-soft-shadow':'#514b3e10','--ui-icon-shadow':'#514b3e18','--ui-empty-edge':'#c4bba7',
  '--ui-thumb-edge':'#b7a173','--ui-thumb-base':'#ad986d','--ui-highlight':'#e4c996','--ui-icon-surface':'#e4e9ee','--ui-setup-paper':'#f6f0e3','--ui-setup-field':'#fffdf6'
- },forest:warmSurface,
+ },forest:warmSurface,'forest-spring':warmSurface,'forest-autumn':warmSurface,'forest-winter':warmSurface,
  space:{
  '--ui-control-face':'linear-gradient(180deg,#ffffff 0%,#f2f6ff 38%,#d9e3f4 100%)','--ui-control-bottom':'#9aaccc','--ui-control-shadow':'#1b30502d','--ui-control-ambient':'#1b30501e','--ui-frame-inset':'13px','--ui-surface-texture':'none',
  '--ui-frame-base':'#8397b1','--ui-frame-light':'#e8f2ff','--ui-frame-dark':'#273c56',
@@ -117,7 +128,7 @@ const setupSurfaces:Record<ThemeId,typeof warmSurface>={
 };
 
 export function themeVars(id:ThemeId,base='/'):CSSProperties{
- const t=THEMES[id],p=t.palette,c=t.skin,frame=CARD_FRAMES[id==='children-room'?'neutral':id];
+ const t=THEMES[id],p=t.palette,c=t.skin,frame=CARD_FRAMES[id==='children-room'?'neutral':id==='space'?'space':id==='neutral'?'neutral':'forest'];
  const kit=(dir:string,name:string)=>url(`assets/theme-ui/${dir}/${name}.webp`,base);
  return {
   '--v-card-slice-percent':frame.slice*100+'%','--v-card-slice-ratio':String(frame.slice),'--v-card-safe-ratio':String(frame.safe),
@@ -172,6 +183,9 @@ export const TRANSFORMATION_SCENES:Record<ThemeId,{kind:'flip'|'depth'|'rays';ba
  'children-room':{kind:'flip',back:'assets/themes/neutral/back.webp',frame:'assets/themes/neutral/front.webp'},
  neutral:{kind:'flip',back:'assets/themes/neutral/back.webp',frame:'assets/themes/neutral/front.webp'},
  forest:{kind:'depth',frame:'assets/flashcards/tree-hollow.webp'},
+ 'forest-spring':{kind:'depth',frame:'assets/flashcards/tree-hollow.webp'},
+ 'forest-autumn':{kind:'depth',frame:'assets/flashcards/tree-hollow.webp'},
+ 'forest-winter':{kind:'depth',frame:'assets/flashcards/tree-hollow.webp'},
  space:{kind:'rays',background:'assets/flashcards/space-laboratory.webp',back:'assets/flashcards/camera-back.webp',glass:'assets/flashcards/camera-glass.webp',frame:'assets/flashcards/camera-frame.webp'}
 };
 
