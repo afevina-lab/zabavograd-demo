@@ -5,7 +5,7 @@ const page=await browser.newPage();
 const failed=[], requests=[], errors=[];page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
 page.on('pageerror',e=>failed.push(e.message));page.on('request',r=>requests.push(r.url()));
 for(const [width,height] of [[1920,1080],[1366,768],[844,390],[390,844]]){
- await page.setViewportSize({width,height});
+ console.log('Viewport',width,height);await page.setViewportSize({width,height});
  await page.goto('http://127.0.0.1:8765/preview/gui-workshop/');
  assert(!failed.length,'Initial script error: '+failed.join('\n'));
  assert(!(await page.locator('#theme-options').isVisible()));await page.locator('#theme-trigger').click();await page.locator('[data-choice=forest]').click();assert(!(await page.locator('#theme-options').isVisible()));assert.equal(await page.locator('[data-choice=forest]').getAttribute('aria-pressed'),'true');await page.evaluate(()=>document.fonts.ready);assert(await page.evaluate(()=>[...document.fonts].some(f=>f.family==='Akt'&&f.status==='loaded')),'Akt font not loaded');assert(await page.locator('.album').evaluate(e=>getComputedStyle(e,'::before').backgroundImage.includes('paper-grain.webp')));assert(await page.locator('.heart-art img').evaluate(e=>e.complete&&e.naturalWidth>0));
@@ -20,7 +20,7 @@ for(const [width,height] of [[1920,1080],[1366,768],[844,390],[390,844]]){
  await page.locator('.pair .face').click();await page.locator('.pair [data-value=outline]').click();assert(await page.locator('.pair img').evaluate(e=>e.src.endsWith('outline.webp')));
  await page.locator('.center .caption-toggle').click();assert((await page.locator('.caption-toggle').textContent()).includes('лиса'));
  await page.locator('#syllables').check();assert((await page.locator('.caption-toggle').textContent()).includes('ли-са'));assert(await page.locator('.caption-remove').isVisible());await page.locator('.caption-remove').click();assert.equal(await page.locator('.caption-toggle').textContent(),'Без подписей');await page.locator('.center .caption-toggle').click();
- await page.locator('.back .face').click();await page.locator('.back [data-value=shapes]').click();assert(await page.locator('.back-mark').evaluate(e=>e.classList.contains('shape')));
+ await page.locator('.back .face').click();assert(await page.locator('.back .face-pop').isVisible());await page.locator('.back [data-value=shapes]').click();assert(await page.locator('.back-mark').evaluate(e=>e.classList.contains('shape')));
  await page.waitForTimeout(300);
  await page.screenshot({path:'screens/motion-'+width+'.png'});
  await page.locator('#theme-trigger').click();await page.screenshot({path:'screens/themes-'+width+'.png'});await page.locator('[data-choice=space]').click();assert.equal(await page.locator('html').getAttribute('data-theme'),'space');await page.screenshot({path:'screens/space-'+width+'.png'});
