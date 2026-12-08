@@ -80,11 +80,13 @@ const seasonalTheme=(season:'summer'|'spring'|'autumn'|'winter',label:string,fil
  scene:{background:'assets/themes/seasonal/'+season+'/background.webp',fill,motion:'static',sprites:[],effects:{stars:0,comets:0}}
 });
 export const THEMES:Record<ThemeId,ThemeConfig>={
- ...BASE_THEMES,
+ neutral:BASE_THEMES.neutral,
  forest:seasonalTheme('summer','Лес · лето','#c9dd91'),
  'forest-spring':seasonalTheme('spring','Лес · весна','#c8dda6'),
  'forest-autumn':seasonalTheme('autumn','Лес · осень','#d9c47f'),
- 'forest-winter':seasonalTheme('winter','Лес · зима','#dfe9f3')
+ 'forest-winter':seasonalTheme('winter','Лес · зима','#dfe9f3'),
+ space:BASE_THEMES.space,
+ 'children-room':BASE_THEMES['children-room']
 };
 export const asThemeId=(x:unknown):ThemeId=>typeof x==='string'&&(THEME_IDS as readonly string[]).includes(x)?x as ThemeId:'space';
 export const assetUrl=(p:string,base='/')=>base.replace(/\/?$/,'/')+p.replace(/^\//,'');
