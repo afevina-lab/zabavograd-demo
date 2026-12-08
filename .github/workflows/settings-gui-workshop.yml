@@ -70,7 +70,8 @@ jobs:
             git fetch --no-tags --depth=1 origin gh-pages
             git reset --hard FETCH_HEAD
             mkdir -p preview/gui-workshop
-            rsync -a --delete ../candidate/ preview/gui-workshop/
+            rsync -a --checksum --delete ../candidate/ preview/gui-workshop/
+            test "$(cat preview/gui-workshop/revision.txt)" = "$GITHUB_SHA"
             git add -A -- preview/gui-workshop
             git diff --cached --name-only -z | python3 -c 'import sys; p=sys.stdin.buffer.read().split(b"\x00"); bad=[x for x in p if x and not x.startswith(b"preview/gui-workshop/")]; print(bad); sys.exit(bool(bad))'
             if git diff --cached --quiet; then exit 0; fi

@@ -2,12 +2,12 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME||undefined,args:['--no-sandbox']});
 const page=await browser.newPage();
-const failed=[], requests=[];
+const failed=[], requests=[], errors=[];page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
 page.on('pageerror',e=>failed.push(e.message));page.on('request',r=>requests.push(r.url()));
 for(const [width,height] of [[1920,1080],[1366,768],[844,390],[390,844]]){
  await page.setViewportSize({width,height});
  await page.goto('http://127.0.0.1:8765/preview/gui-workshop/');
- await page.locator('#theme').selectOption('forest');
+ await page.locator('[data-choice=forest]').click();await page.evaluate(()=>document.fonts.ready);assert(await page.evaluate(()=>[...document.fonts].some(f=>f.family==='Akt'&&f.status==='loaded')),'Akt font not loaded');assert(await page.locator('.album').evaluate(e=>getComputedStyle(e,'::before').backgroundImage.includes('approved-paper-4k.webp')));assert(await page.locator('.heart-art img').evaluate(e=>e.complete&&e.naturalWidth>0));
  await page.screenshot({path:'screens/components-'+width+'.png'});
  if(width>height){const d=await page.evaluate(()=>({document:[document.documentElement.scrollWidth,document.documentElement.scrollHeight],viewport:[innerWidth,innerHeight],samples:[...document.querySelectorAll('.sample')].map(e=>[e.clientHeight,e.scrollHeight]),album:document.querySelector('.album').getBoundingClientRect().toJSON()}));assert(d.document[0]<=width+2&&d.document[1]<=height+2&&d.samples.every(([c,s])=>s<=c+3),'Components overflow '+width+' '+JSON.stringify(d))}
  await page.locator('#timer').click();assert(await page.locator('#limit-pop').isVisible());assert.equal(await page.locator('#timer').getAttribute('class'),'limit');
@@ -16,11 +16,11 @@ for(const [width,height] of [[1920,1080],[1366,768],[844,390],[390,844]]){
  await page.locator('[data-tab=motion]').click();assert(!(await page.locator('#limit-pop').isVisible()));
  await page.locator('.pair .face').click();await page.locator('.pair [data-value=outline]').click();assert(await page.locator('.pair img').evaluate(e=>e.src.endsWith('outline.webp')));
  await page.locator('.center .caption-toggle').click();assert((await page.locator('.caption-toggle').textContent()).includes('лиса'));
- await page.locator('#syllables').check();assert((await page.locator('.caption-toggle').textContent()).includes('ли-са'));
+ await page.locator('#syllables').check();assert((await page.locator('.caption-toggle').textContent()).includes('ли-са'));assert(await page.locator('.caption-remove').isVisible());await page.locator('.caption-remove').click();assert.equal(await page.locator('.caption-toggle').textContent(),'Без подписей');await page.locator('.center .caption-toggle').click();
  await page.locator('.back .face').click();await page.locator('.back [data-value=shapes]').click();assert(await page.locator('.back-mark').evaluate(e=>e.classList.contains('shape')));
  await page.waitForTimeout(300);
  await page.screenshot({path:'screens/motion-'+width+'.png'});
- await page.locator('#theme').selectOption('space');await page.screenshot({path:'screens/space-'+width+'.png'});
+ await page.locator('[data-choice=space]').click();assert.equal(await page.locator('html').getAttribute('data-theme'),'space');await page.screenshot({path:'screens/space-'+width+'.png'});
  if(width>height){const overflow=await page.evaluate(()=>document.documentElement.scrollHeight>innerHeight+2||document.documentElement.scrollWidth>innerWidth+2);assert(!overflow,'Motion overflow '+width)}
 }
-assert(!failed.length,failed.join('\n'));assert(!requests.some(r=>/library\.json|semantic-graph\.json/.test(r)),'Unexpected library download');await browser.close();
+assert(!failed.length,failed.join('\n'));assert(!errors.length,errors.join('\n'));assert(!requests.some(r=>/library\.json|semantic-graph\.json/.test(r)),'Unexpected library download');await browser.close();
