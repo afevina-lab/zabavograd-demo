@@ -1,0 +1,55 @@
+name: Import seasonal forest assets
+on:
+  workflow_dispatch:
+  push:
+    branches: [visual/seasonal-forest]
+    paths: [seasonal-assets.zip]
+permissions:
+  contents: write
+concurrency:
+  group: seasonal-forest-import
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.ref == 'refs/heads/visual/seasonal-forest'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and extract seasonal WebP resources
+        run: |
+          python3 - <<'PY'
+          import zipfile
+          from pathlib import Path
+          archive = Path('seasonal-assets.zip')
+          if not archive.exists():
+              raise SystemExit('Upload seasonal-assets.zip to this branch before running the import.')
+          dest = Path('public/assets/themes/seasonal')
+          expected = {f'{s}/{n}.webp' for s in ('spring','summer','autumn','winter') for n in ('background','tree_1','tree_2','tree_3','tree_4')}
+          expected |= {f'{s}/leaf_{n}.webp' for s in ('summer','autumn') for n in ('oak','maple','birch')}
+          with zipfile.ZipFile(archive) as z:
+              if set(z.namelist()) != expected or len(z.namelist()) != len(expected):
+                  raise SystemExit('Unexpected or missing seasonal assets')
+              for name in sorted(expected):
+                  data = z.read(name)
+                  if not (data.startswith(b'RIFF') and data[8:12] == b'WEBP') or len(data) > 8_000_000:
+                      raise SystemExit(f'Invalid WebP: {name}')
+                  path = dest / name
+                  path.parent.mkdir(parents=True, exist_ok=True)
+                  path.write_bytes(data)
+              print(f'Imported {len(expected)} seasonal resources.')
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm test
+      - run: npm run check:design-system
+      - run: npm run build
+      - name: Commit imported artwork to the working branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/assets/themes/seasonal
+          git rm seasonal-assets.zip
+          git commit -m "Import validated seasonal forest artwork"
+          git push origin HEAD:visual/seasonal-forest
