@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-2000143c559ecee77022d292",
+    "lemma": "холод",
+    "weight": 72.4
+  },
+  {
     "id": "candidate-lex-88cc0919d47db0d8d1d86e9e",
     "lemma": "смех",
     "weight": 72.4
@@ -170,6 +175,11 @@
     "weight": 71.3
   },
   {
+    "id": "image-pack-20261209-form-356c0a4b3c300711b559",
+    "lemma": "животные",
+    "weight": 71.3
+  },
+  {
     "id": "ru-action-20261109-0098",
     "lemma": "надевать",
     "weight": 71.2
@@ -188,15 +198,5 @@
     "id": "candidate-lex-e39eff66d610eae99697847f",
     "lemma": "крик",
     "weight": 71.1
-  },
-  {
-    "id": "core-lex-47f9e86d2dff55265aeb348b",
-    "lemma": "про",
-    "weight": 70.92
-  },
-  {
-    "id": "candidate-lex-77a2fb0afd7ec35cfb360775",
-    "lemma": "войти",
-    "weight": 70.9
   }
 ]

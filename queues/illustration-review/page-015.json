@@ -1,30 +1,5 @@
 [
   {
-    "id": "candidate-lex-b09f761b315b28850319310a",
-    "lemma": "постель",
-    "weight": 67.6
-  },
-  {
-    "id": "candidate-lex-f095dc6826447dedffc448df",
-    "lemma": "подумать",
-    "weight": 67.6
-  },
-  {
-    "id": "modular-noun-e9693d582998baffb250aed3",
-    "lemma": "Снегурочка",
-    "weight": 67.6
-  },
-  {
-    "id": "candidate-lex-fda52e82756a83a357b17e30",
-    "lemma": "газета",
-    "weight": 67.57
-  },
-  {
-    "id": "candidate-lex-74f25f2ae0d9870787a0c2e2",
-    "lemma": "поймать",
-    "weight": 67.56
-  },
-  {
     "id": "ru-attr-20261109-180",
     "lemma": "жарко",
     "weight": 67.55
@@ -97,11 +72,6 @@
   {
     "id": "core-lex-0755c342bbf36348cbe960b0",
     "lemma": "любой",
-    "weight": 67.4
-  },
-  {
-    "id": "ru-noun-20261109-0068",
-    "lemma": "автобус",
     "weight": 67.4
   },
   {
@@ -198,5 +168,35 @@
     "id": "modular-noun-ba272c37779f3e32e46ea1b2",
     "lemma": "цена",
     "weight": 67.15
+  },
+  {
+    "id": "ru-action-20261109-0063",
+    "lemma": "искать",
+    "weight": 67.15
+  },
+  {
+    "id": "candidate-lex-508b1c5c1e5b3d94bb8d3fd4",
+    "lemma": "понять",
+    "weight": 67.11
+  },
+  {
+    "id": "candidate-lex-1c30209787b584fbb4487a2e",
+    "lemma": "оставить",
+    "weight": 67.1
+  },
+  {
+    "id": "candidate-lex-4a794fcadf551f2d928bdd69",
+    "lemma": "сходить",
+    "weight": 67.1
+  },
+  {
+    "id": "ru-action-20261109-0247",
+    "lemma": "чувствовать",
+    "weight": 67.1
+  },
+  {
+    "id": "ru-new-20261102-0110",
+    "lemma": "май",
+    "weight": 67.05
   }
 ]

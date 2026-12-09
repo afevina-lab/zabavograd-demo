@@ -1,5 +1,20 @@
 [
   {
+    "id": "candidate-lex-64c445a45fdd07c4825d8d27",
+    "lemma": "обучать",
+    "weight": 46.34
+  },
+  {
+    "id": "candidate-lex-c27204fc93ac9770c7c15237",
+    "lemma": "древесина",
+    "weight": 46.31
+  },
+  {
+    "id": "candidate-lex-03f562a26b6b99fa3003fbae",
+    "lemma": "непонятный",
+    "weight": 46.3
+  },
+  {
     "id": "candidate-lex-2ad9731e5f6c701ed4f9497f",
     "lemma": "молот",
     "weight": 46.3
@@ -182,21 +197,6 @@
   {
     "id": "candidate-lex-086809661532fc4ceda24f36",
     "lemma": "отовсюду",
-    "weight": 45.8
-  },
-  {
-    "id": "candidate-lex-1e01cfb30c47c918ac1c8e09",
-    "lemma": "вдалеке",
-    "weight": 45.8
-  },
-  {
-    "id": "candidate-lex-3cc2390712a6474641b028c0",
-    "lemma": "забытый",
-    "weight": 45.8
-  },
-  {
-    "id": "candidate-lex-692924a49345410327f1d9a8",
-    "lemma": "сдача",
     "weight": 45.8
   }
 ]

@@ -1,5 +1,20 @@
 [
   {
+    "id": "candidate-lex-1e6fba39048089d88025a7de",
+    "lemma": "обман",
+    "weight": 55.2
+  },
+  {
+    "id": "candidate-lex-69e63e890eda6085ae6385cc",
+    "lemma": "сообщить",
+    "weight": 55.2
+  },
+  {
+    "id": "candidate-lex-72ff9ca65b03124a9ff636b4",
+    "lemma": "поступок",
+    "weight": 55.2
+  },
+  {
     "id": "candidate-lex-7391f4b55cf83e97184f3937",
     "lemma": "ширина",
     "weight": 55.2
@@ -183,20 +198,5 @@
     "id": "candidate-lex-a28bafc5b25d30d8b6e7eeed",
     "lemma": "пламя",
     "weight": 54.9
-  },
-  {
-    "id": "candidate-lex-a6045c52e3717a9533e4f120",
-    "lemma": "чаша",
-    "weight": 54.9
-  },
-  {
-    "id": "candidate-lex-6b2b172204f2d44fdc0aae59",
-    "lemma": "рыдать",
-    "weight": 54.89
-  },
-  {
-    "id": "candidate-lex-b9184125aec1db2b84104a9f",
-    "lemma": "посчитать",
-    "weight": 54.89
   }
 ]

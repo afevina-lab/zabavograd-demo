@@ -1,5 +1,20 @@
 [
   {
+    "id": "candidate-lex-693a9ede593bea5394782fef",
+    "lemma": "резиновый",
+    "weight": 45.03
+  },
+  {
+    "id": "candidate-lex-7e9f7b41867cef15e2a3e03f",
+    "lemma": "одноклассник",
+    "weight": 45.03
+  },
+  {
+    "id": "candidate-lex-d2d05b3c094145350af570e1",
+    "lemma": "полнолуние",
+    "weight": 45.01
+  },
+  {
     "id": "candidate-lex-162dc510d4076cbbae6cf913",
     "lemma": "неподалёку",
     "weight": 45
@@ -183,20 +198,5 @@
     "id": "candidate-lex-5361658e25c32b705af06e4b",
     "lemma": "отделить",
     "weight": 44.7
-  },
-  {
-    "id": "candidate-lex-b86c5bdcf836a2031a5fe36b",
-    "lemma": "прозрачно",
-    "weight": 44.69
-  },
-  {
-    "id": "candidate-lex-d4338cd08a2a77e094c9d445",
-    "lemma": "разрывать",
-    "weight": 44.67
-  },
-  {
-    "id": "core-lex-234d5eee4ad5a2a95fc581ee",
-    "lemma": "некоторый",
-    "weight": 44.67
   }
 ]

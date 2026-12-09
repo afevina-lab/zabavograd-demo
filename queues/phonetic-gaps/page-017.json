@@ -1,5 +1,20 @@
 [
   {
+    "id": "candidate-lex-f7c01545bed8390a991f0698",
+    "lemma": "глава",
+    "weight": 62.2
+  },
+  {
+    "id": "candidate-lex-36074745e6e066ce70898345",
+    "lemma": "проезд",
+    "weight": 62.19
+  },
+  {
+    "id": "candidate-lex-7d4217b99bc7c17dd9df2fd1",
+    "lemma": "случиться",
+    "weight": 62.17
+  },
+  {
     "id": "candidate-lex-888888d28be1f595ad098e6f",
     "lemma": "ошибка",
     "weight": 62.16
@@ -182,21 +197,6 @@
   {
     "id": "candidate-lex-6154df9f76ff15383b9572dd",
     "lemma": "путешествие",
-    "weight": 61.6
-  },
-  {
-    "id": "candidate-lex-83a795c3bc683224a51bca77",
-    "lemma": "вырасти",
-    "weight": 61.6
-  },
-  {
-    "id": "candidate-lex-a38102a8df0ec79575f1872f",
-    "lemma": "интернет",
-    "weight": 61.6
-  },
-  {
-    "id": "candidate-lex-a4f4e23b67bf5e11e1f6f648",
-    "lemma": "музыкальный",
     "weight": 61.6
   }
 ]

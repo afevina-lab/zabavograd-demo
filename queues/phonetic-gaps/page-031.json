@@ -1,5 +1,20 @@
 [
   {
+    "id": "candidate-lex-0ea0fb7d2e51b8065a23b3ae",
+    "lemma": "задание",
+    "weight": 55.96
+  },
+  {
+    "id": "candidate-lex-f3a82cdbdce3e799c0667430",
+    "lemma": "запустить",
+    "weight": 55.94
+  },
+  {
+    "id": "candidate-lex-10a08ac150f28344c37d7e97",
+    "lemma": "доверять",
+    "weight": 55.93
+  },
+  {
     "id": "candidate-lex-ac2bf0abddd3de92160febf6",
     "lemma": "печаль",
     "weight": 55.93
@@ -183,20 +198,5 @@
     "id": "candidate-lex-d45cc96ba17d525f3c9377aa",
     "lemma": "тратить",
     "weight": 55.7
-  },
-  {
-    "id": "candidate-lex-54bf23567cb1c2ba60d77ec8",
-    "lemma": "украсть",
-    "weight": 55.68
-  },
-  {
-    "id": "candidate-lex-7e9b9f3b110bad386d9b06e9",
-    "lemma": "воздушный",
-    "weight": 55.67
-  },
-  {
-    "id": "candidate-lex-77f834d1b96981ca358a6473",
-    "lemma": "клад",
-    "weight": 55.65
   }
 ]

@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-be8c1aa697b70995318ffd89",
+    "lemma": "число",
+    "weight": 77.1
+  },
+  {
     "id": "candidate-lex-7af531aeb5a47d436873236f",
     "lemma": "начать",
     "weight": 77.04
@@ -193,10 +198,5 @@
     "id": "candidate-lex-0832e3d19a111938a0a60c53",
     "lemma": "начало",
     "weight": 74.6
-  },
-  {
-    "id": "ru-r-017",
-    "lemma": "дорога",
-    "weight": 74.5
   }
 ]

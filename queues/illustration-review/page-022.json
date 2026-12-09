@@ -1,55 +1,5 @@
 [
   {
-    "id": "ru-attr-20261109-066",
-    "lemma": "злой",
-    "weight": 63.92
-  },
-  {
-    "id": "candidate-lex-4bf0ead72edc0925d19bf6b2",
-    "lemma": "приготовить",
-    "weight": 63.9
-  },
-  {
-    "id": "candidate-lex-a92a64ceb19eb4b3ccacf25b",
-    "lemma": "злиться",
-    "weight": 63.9
-  },
-  {
-    "id": "candidate-lex-b225bfe9b8ca4c52e24bc2e3",
-    "lemma": "настоящий",
-    "weight": 63.9
-  },
-  {
-    "id": "lex-v2-d0bfd0b0d183d0ba",
-    "lemma": "паук",
-    "weight": 63.9
-  },
-  {
-    "id": "lex-v2-d183d187d0b8d182d0b5d0bbd18c",
-    "lemma": "учитель",
-    "weight": 63.9
-  },
-  {
-    "id": "ru-attr-20261109-136",
-    "lemma": "вверху",
-    "weight": 63.9
-  },
-  {
-    "id": "ru-editorial-gap-20261123-435ddffa8137120a",
-    "lemma": "спинка",
-    "weight": 63.9
-  },
-  {
-    "id": "ru-home-20261105-524ccbc8",
-    "lemma": "чайник",
-    "weight": 63.88
-  },
-  {
-    "id": "candidate-lex-7c088020da20fb0a60d1680a",
-    "lemma": "выключить",
-    "weight": 63.8
-  },
-  {
     "id": "candidate-lex-83f7e2f18f49e23a94ce00ea",
     "lemma": "природа",
     "weight": 63.8
@@ -198,5 +148,55 @@
     "id": "candidate-lex-9f24da74506860f689813afd",
     "lemma": "терпеть",
     "weight": 63.55
+  },
+  {
+    "id": "ru-home-20261105-9ee9a0f2",
+    "lemma": "полотенце",
+    "weight": 63.54
+  },
+  {
+    "id": "candidate-lex-bdddb5676284da8771eb3c91",
+    "lemma": "память",
+    "weight": 63.5
+  },
+  {
+    "id": "candidate-lex-be332131520a5246a4f182b1",
+    "lemma": "остановиться",
+    "weight": 63.5
+  },
+  {
+    "id": "ru-action-20261109-0232",
+    "lemma": "улыбаться",
+    "weight": 63.5
+  },
+  {
+    "id": "ru-new-20261102-0114",
+    "lemma": "сентябрь",
+    "weight": 63.5
+  },
+  {
+    "id": "ru-sem-20261105-57222209",
+    "lemma": "мыть",
+    "weight": 63.5
+  },
+  {
+    "id": "candidate-lex-79f9f8ff8e54d55544384407",
+    "lemma": "победитель",
+    "weight": 63.4
+  },
+  {
+    "id": "candidate-lex-fe3365991cbb67f5ddc68daf",
+    "lemma": "напротив",
+    "weight": 63.4
+  },
+  {
+    "id": "lex-v2-d181d0bed181d0b5d0b4",
+    "lemma": "сосед",
+    "weight": 63.39
+  },
+  {
+    "id": "candidate-lex-49ced89245bec9e09c30d592",
+    "lemma": "плевать",
+    "weight": 63.37
   }
 ]

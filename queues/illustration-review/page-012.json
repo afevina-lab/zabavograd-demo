@@ -1,25 +1,5 @@
 [
   {
-    "id": "ru-action-20261109-0012",
-    "lemma": "вставать",
-    "weight": 69.7
-  },
-  {
-    "id": "ru-attr-20261109-139",
-    "lemma": "справа",
-    "weight": 69.7
-  },
-  {
-    "id": "candidate-lex-ebb24bc123731620e21cd988",
-    "lemma": "обратно",
-    "weight": 69.63
-  },
-  {
-    "id": "candidate-lex-be6731ccd51fc6b19c8936b3",
-    "lemma": "пешком",
-    "weight": 69.61
-  },
-  {
     "id": "ru-attr-20261109-144",
     "lemma": "близко",
     "weight": 69.61
@@ -198,5 +178,25 @@
     "id": "candidate-lex-70df7085b658d355ef7144fa",
     "lemma": "выход",
     "weight": 69.1
+  },
+  {
+    "id": "candidate-lex-bfdabfe0ebbdc6872f259db5",
+    "lemma": "отлично",
+    "weight": 69.1
+  },
+  {
+    "id": "candidate-lex-eb214e4fc1ec80517312c345",
+    "lemma": "кино",
+    "weight": 69.1
+  },
+  {
+    "id": "lex-v2-d0bbd18ed0b1d0bed0b2d18c",
+    "lemma": "любовь",
+    "weight": 69.1
+  },
+  {
+    "id": "ru-action-20261109-0074",
+    "lemma": "кричать",
+    "weight": 69.09
   }
 ]

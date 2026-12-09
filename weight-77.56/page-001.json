@@ -36,6 +36,41 @@
     "illustrations": 1
   },
   {
+    "id": "image-pack-20261209-form-3b751d1bbb42608fbe4c",
+    "lemma": "друзья",
+    "weight": 77.56,
+    "kind": "word",
+    "pos": "noun",
+    "categories": [
+      "Человек/Люди",
+      "Человек/Люди/Общение и социальные роли"
+    ],
+    "phonetic": {
+      "status": "pending_automatic_analysis",
+      "stored_tokens": false,
+      "review_proposal": false,
+      "draft_status": null,
+      "draft_tokens": false
+    },
+    "morphology": {
+      "status": "pending_automatic_analysis",
+      "stored_candidate_forms": false,
+      "draft_status": null
+    },
+    "metadata_status": null,
+    "syllable_type": null,
+    "relation_counts": {
+      "total": 0,
+      "by_type": {},
+      "verified": 0,
+      "suggested": 0
+    },
+    "semantic_review_proposals": 0,
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 1
+  },
+  {
     "id": "ru-r-add-d0b4d180d183d0b7d18cd18f",
     "lemma": "друг",
     "weight": 77.56,

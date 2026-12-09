@@ -1,25 +1,5 @@
 [
   {
-    "id": "candidate-lex-9937a9ef6f4568d30a1bca09",
-    "lemma": "работа",
-    "weight": 72.16
-  },
-  {
-    "id": "core-lex-7ae425824d1114e7ace57781",
-    "lemma": "вверх",
-    "weight": 72.14
-  },
-  {
-    "id": "ru-attr-20261109-084",
-    "lemma": "летний",
-    "weight": 72.1
-  },
-  {
-    "id": "ru-attr-20261109-122",
-    "lemma": "грустно",
-    "weight": 72.09
-  },
-  {
     "id": "lex-v2-d0bcd0b0d0bbd18bd188",
     "lemma": "малыш",
     "weight": 72.04
@@ -198,5 +178,25 @@
     "id": "candidate-lex-454822a4a46d05eafacd3b10",
     "lemma": "ужин",
     "weight": 71.3
+  },
+  {
+    "id": "ru-gen-20261104-animal",
+    "lemma": "животное",
+    "weight": 71.3
+  },
+  {
+    "id": "ru-action-20261109-0098",
+    "lemma": "надевать",
+    "weight": 71.2
+  },
+  {
+    "id": "ru-sem-20261105-5c588971",
+    "lemma": "открывать",
+    "weight": 71.2
+  },
+  {
+    "id": "ru-new-20261102-0081",
+    "lemma": "прыгать",
+    "weight": 71.16
   }
 ]

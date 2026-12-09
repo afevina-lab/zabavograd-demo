@@ -1,5 +1,20 @@
 [
   {
+    "id": "candidate-lex-e767f7dea3b389cd750ef259",
+    "lemma": "простуда",
+    "weight": 56.43
+  },
+  {
+    "id": "candidate-lex-fe8ca2d6e6a0bcab52306531",
+    "lemma": "непонятно",
+    "weight": 56.43
+  },
+  {
+    "id": "candidate-lex-52744b14e25b22a437441445",
+    "lemma": "мясной",
+    "weight": 56.41
+  },
+  {
     "id": "candidate-lex-2e7fd4ab4479a217011cbf44",
     "lemma": "голод",
     "weight": 56.4
@@ -183,20 +198,5 @@
     "id": "candidate-lex-5e1f3bd61f4f5993d99c7cae",
     "lemma": "злодей",
     "weight": 55.97
-  },
-  {
-    "id": "candidate-lex-0ea0fb7d2e51b8065a23b3ae",
-    "lemma": "задание",
-    "weight": 55.96
-  },
-  {
-    "id": "candidate-lex-f3a82cdbdce3e799c0667430",
-    "lemma": "запустить",
-    "weight": 55.94
-  },
-  {
-    "id": "candidate-lex-10a08ac150f28344c37d7e97",
-    "lemma": "доверять",
-    "weight": 55.93
   }
 ]

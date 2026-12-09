@@ -1,25 +1,5 @@
 [
   {
-    "id": "candidate-lex-bfdabfe0ebbdc6872f259db5",
-    "lemma": "отлично",
-    "weight": 69.1
-  },
-  {
-    "id": "candidate-lex-eb214e4fc1ec80517312c345",
-    "lemma": "кино",
-    "weight": 69.1
-  },
-  {
-    "id": "lex-v2-d0bbd18ed0b1d0bed0b2d18c",
-    "lemma": "любовь",
-    "weight": 69.1
-  },
-  {
-    "id": "ru-action-20261109-0074",
-    "lemma": "кричать",
-    "weight": 69.09
-  },
-  {
     "id": "candidate-lex-f498a6927c4c878ca6dfcf3d",
     "lemma": "воздух",
     "weight": 69.05
@@ -198,5 +178,25 @@
     "id": "candidate-lex-27861cca9c668c874efc4307",
     "lemma": "слух",
     "weight": 68.35
+  },
+  {
+    "id": "core-lex-6358a2fc135ac643df7778cc",
+    "lemma": "что-нибудь",
+    "weight": 68.32
+  },
+  {
+    "id": "candidate-lex-e57463419d0090902c3ff0f7",
+    "lemma": "возраст",
+    "weight": 68.3
+  },
+  {
+    "id": "candidate-lex-5d6df0f79b04e5a1d9a731a9",
+    "lemma": "ребята",
+    "weight": 68.2
+  },
+  {
+    "id": "candidate-lex-f680543211dc38cea1ec3c8f",
+    "lemma": "фото",
+    "weight": 68.2
   }
 ]

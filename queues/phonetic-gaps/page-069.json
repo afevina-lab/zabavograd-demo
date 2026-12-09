@@ -1,5 +1,20 @@
 [
   {
+    "id": "lex-v2-d0bad0b0d0b1d0b0d0bdd0b8d185d0b0",
+    "lemma": "кабаниха",
+    "weight": 39
+  },
+  {
+    "id": "lex-v2-d0bed0bbd0b5d0bdd0b8d185d0b0",
+    "lemma": "олениха",
+    "weight": 39
+  },
+  {
+    "id": "lex-v2-d181d183d180d0b8d0bad0b0d182",
+    "lemma": "сурикат",
+    "weight": 39
+  },
+  {
     "id": "lex-v2-d182d183d0bad0b0d0bd",
     "lemma": "тукан",
     "weight": 39
@@ -183,20 +198,5 @@
     "id": "ru-plant-20261104-d182d0bed0bbd181d182d18fd0bdd0bad0b0",
     "lemma": "толстянка",
     "weight": 27
-  },
-  {
-    "id": "lex-v2-d0bad0bed0bbd0b8d0b1d180d0b8",
-    "lemma": "колибри",
-    "weight": 26.8
-  },
-  {
-    "id": "modular-noun-74c0b232d8975c9156a63906",
-    "lemma": "скрепка",
-    "weight": 26.6
-  },
-  {
-    "id": "ru-sem-20261105-5786fd54",
-    "lemma": "взбивать",
-    "weight": 26.5
   }
 ]

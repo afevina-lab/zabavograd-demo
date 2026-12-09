@@ -1,5 +1,15 @@
 [
   {
+    "id": "candidate-lex-666eb3d98cc894722865ba15",
+    "lemma": "шарик",
+    "weight": 68.7
+  },
+  {
+    "id": "core-lex-52f007e35469cbcc0b3e24fd",
+    "lemma": "кроме",
+    "weight": 68.7
+  },
+  {
     "id": "ru-r-extra-016",
     "lemma": "ворота",
     "weight": 68.66
@@ -187,16 +197,6 @@
   {
     "id": "candidate-lex-41af5f1e533ecc7c960dd045",
     "lemma": "плач",
-    "weight": 67.6
-  },
-  {
-    "id": "candidate-lex-72be70d90bb760e7394ad0da",
-    "lemma": "заснуть",
-    "weight": 67.6
-  },
-  {
-    "id": "candidate-lex-b09f761b315b28850319310a",
-    "lemma": "постель",
     "weight": 67.6
   }
 ]

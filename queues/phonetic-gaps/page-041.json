@@ -1,5 +1,20 @@
 [
   {
+    "id": "candidate-lex-9a6975881d179226ede6d17b",
+    "lemma": "хвастаться",
+    "weight": 52.4
+  },
+  {
+    "id": "lex-v2-d0bcd0b5d0b4d181d0b5d181d182d180d0b0",
+    "lemma": "медсестра",
+    "weight": 52.4
+  },
+  {
+    "id": "modular-noun-3e88c1ef349cb363f5151545",
+    "lemma": "шоссе",
+    "weight": 52.4
+  },
+  {
     "id": "candidate-lex-4c419e206163d6a9ab4ca37b",
     "lemma": "кошмар",
     "weight": 52.39
@@ -182,21 +197,6 @@
   {
     "id": "candidate-lex-50fc0e221825ae90264c0140",
     "lemma": "фотоаппарат",
-    "weight": 52
-  },
-  {
-    "id": "candidate-lex-57408e1528e87c8708cbcdca",
-    "lemma": "цепочка",
-    "weight": 52
-  },
-  {
-    "id": "candidate-lex-733cab1f44d18195ed514cda",
-    "lemma": "развязать",
-    "weight": 52
-  },
-  {
-    "id": "candidate-lex-98863601e2445c03443e0d58",
-    "lemma": "значок",
     "weight": 52
   }
 ]

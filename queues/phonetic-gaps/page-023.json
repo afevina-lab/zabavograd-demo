@@ -1,5 +1,20 @@
 [
   {
+    "id": "candidate-lex-a2d39e886fa3b6d7cbac5f4e",
+    "lemma": "наказывать",
+    "weight": 59.3
+  },
+  {
+    "id": "candidate-lex-e70c82c08b51efc7a7069b83",
+    "lemma": "закат",
+    "weight": 59.3
+  },
+  {
+    "id": "candidate-lex-f40d303ef67a337a023165bd",
+    "lemma": "лишний",
+    "weight": 59.3
+  },
+  {
     "id": "candidate-lex-61505bfe9671aaf0a8e585e8",
     "lemma": "отключить",
     "weight": 59.26
@@ -183,20 +198,5 @@
     "id": "candidate-lex-687ae53c90a65d4d388ad32c",
     "lemma": "жар",
     "weight": 58.93
-  },
-  {
-    "id": "candidate-lex-d39489031571f8818c171b0f",
-    "lemma": "забирать",
-    "weight": 58.93
-  },
-  {
-    "id": "candidate-lex-ee667e0ebc89f5b30a653ebb",
-    "lemma": "пожелать",
-    "weight": 58.93
-  },
-  {
-    "id": "candidate-lex-daa6f4e02cf3373592d649f2",
-    "lemma": "вес",
-    "weight": 58.91
   }
 ]

@@ -1,5 +1,20 @@
 [
   {
+    "id": "candidate-lex-a3502d5d232d39aa1c824ae3",
+    "lemma": "повтор",
+    "weight": 51.3
+  },
+  {
+    "id": "candidate-lex-f49893018da8654237eea22c",
+    "lemma": "кража",
+    "weight": 51.3
+  },
+  {
+    "id": "candidate-lex-ff1cf3e544995a49460d129f",
+    "lemma": "уголь",
+    "weight": 51.3
+  },
+  {
     "id": "ru-sem-20261105-516202fc",
     "lemma": "пылесосить",
     "weight": 51.3
@@ -183,20 +198,5 @@
     "id": "candidate-lex-f90613724fd14832cae4822c",
     "lemma": "отказывать",
     "weight": 51
-  },
-  {
-    "id": "candidate-lex-e8563941fc25e2210c46ea77",
-    "lemma": "трудиться",
-    "weight": 50.99
-  },
-  {
-    "id": "candidate-lex-e78a1e8ba4b948a16dfa26b9",
-    "lemma": "поздравлять",
-    "weight": 50.98
-  },
-  {
-    "id": "candidate-lex-142892f6dd29e1db6be24455",
-    "lemma": "рогатый",
-    "weight": 50.96
   }
 ]

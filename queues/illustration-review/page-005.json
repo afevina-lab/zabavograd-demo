@@ -1,10 +1,5 @@
 [
   {
-    "id": "core-lex-bd50ecf5f8aab01e600ae4a5",
-    "lemma": "если",
-    "weight": 77.8
-  },
-  {
     "id": "core-lex-c0e4943ac58b9f29eeec3cfa",
     "lemma": "кто-то",
     "weight": 77.8
@@ -198,5 +193,10 @@
     "id": "lex-v2-d0bcd0bed180d181d0bad0b0d18f20d181d0b2d0b8d0bdd0bad0b0",
     "lemma": "морская свинка",
     "weight": 75.93
+  },
+  {
+    "id": "ru-attr-20261109-002",
+    "lemma": "чёрный",
+    "weight": 75.78
   }
 ]

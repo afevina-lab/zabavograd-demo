@@ -1,5 +1,20 @@
 [
   {
+    "id": "modular-noun-f7a0b3860459ad011e348a6a",
+    "lemma": "аквариум",
+    "weight": 48.8
+  },
+  {
+    "id": "modular-noun-167ab8d3a355d669a509b81f",
+    "lemma": "петля",
+    "weight": 48.7
+  },
+  {
+    "id": "modular-noun-e3f93117a4a1ec6c7822e508",
+    "lemma": "тележка",
+    "weight": 48.1
+  },
+  {
     "id": "lex-v2-d0b2d0bed180d0bed0b1d18cd0b8d0bdd18bd0b920d181d18bd187",
     "lemma": "воробьиный сыч",
     "weight": 48
@@ -182,21 +197,6 @@
   {
     "id": "image-pack-20261204-prividenie",
     "lemma": "привидение",
-    "weight": 0
-  },
-  {
-    "id": "image-pack-20261204-prizrak",
-    "lemma": "призрак",
-    "weight": 0
-  },
-  {
-    "id": "image-pack-20261204-semena",
-    "lemma": "семена",
-    "weight": 0
-  },
-  {
-    "id": "image-pack-20261204-teremok",
-    "lemma": "теремок",
     "weight": 0
   }
 ]

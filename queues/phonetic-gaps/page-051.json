@@ -1,5 +1,20 @@
 [
   {
+    "id": "candidate-lex-018d40ff4ec2bb4a0e54762a",
+    "lemma": "примерить",
+    "weight": 49.4
+  },
+  {
+    "id": "candidate-lex-51aaa0ff3680a3bd6407912b",
+    "lemma": "отступать",
+    "weight": 49.4
+  },
+  {
+    "id": "candidate-lex-9e978c9b2eb1a82482317b43",
+    "lemma": "заглядывать",
+    "weight": 49.4
+  },
+  {
     "id": "candidate-lex-c5bb66b0bd716a0ad95e0800",
     "lemma": "прикрывать",
     "weight": 49.4
@@ -183,20 +198,5 @@
     "id": "candidate-lex-c2a056fe42e8503dfab51e89",
     "lemma": "мякоть",
     "weight": 49
-  },
-  {
-    "id": "candidate-lex-c71185d9c1c8a91158aca486",
-    "lemma": "хорошенько",
-    "weight": 49
-  },
-  {
-    "id": "ru-r-add-d181d0b0d182d183d180d0bd",
-    "lemma": "сатурн",
-    "weight": 49
-  },
-  {
-    "id": "candidate-lex-25215bc5d8ee0302e6b34502",
-    "lemma": "привыкать",
-    "weight": 48.99
   }
 ]

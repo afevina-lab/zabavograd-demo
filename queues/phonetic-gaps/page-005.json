@@ -1,5 +1,10 @@
 [
   {
+    "id": "ru-r-017",
+    "lemma": "дорога",
+    "weight": 74.5
+  },
+  {
     "id": "core-lex-8b2713c1434eeaca618c6c6b",
     "lemma": "восемь",
     "weight": 74.46
@@ -192,11 +197,6 @@
   {
     "id": "candidate-lex-10995595a6983815bd4dcf9e",
     "lemma": "пойти",
-    "weight": 72.4
-  },
-  {
-    "id": "candidate-lex-2000143c559ecee77022d292",
-    "lemma": "холод",
     "weight": 72.4
   }
 ]

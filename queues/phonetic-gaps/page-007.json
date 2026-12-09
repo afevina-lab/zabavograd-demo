@@ -1,5 +1,15 @@
 [
   {
+    "id": "core-lex-47f9e86d2dff55265aeb348b",
+    "lemma": "про",
+    "weight": 70.92
+  },
+  {
+    "id": "candidate-lex-77a2fb0afd7ec35cfb360775",
+    "lemma": "войти",
+    "weight": 70.9
+  },
+  {
     "id": "candidate-lex-b998f0901499c6ac6d445140",
     "lemma": "случайно",
     "weight": 70.9
@@ -188,15 +198,5 @@
     "id": "core-lex-dd7581e2708bf05e007b7a04",
     "lemma": "хотя",
     "weight": 69.8
-  },
-  {
-    "id": "candidate-lex-7db7f26beff75b5583b76fc1",
-    "lemma": "смерть",
-    "weight": 69.79
-  },
-  {
-    "id": "candidate-lex-57a2a0052866038c347a0054",
-    "lemma": "команда",
-    "weight": 69.7
   }
 ]

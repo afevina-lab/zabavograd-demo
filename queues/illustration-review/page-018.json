@@ -1,45 +1,5 @@
 [
   {
-    "id": "ru-noun-20261109-0094",
-    "lemma": "река",
-    "weight": 66.1
-  },
-  {
-    "id": "ru-action-20261109-0037",
-    "lemma": "дружить",
-    "weight": 66.05
-  },
-  {
-    "id": "ru-sem-20261105-8678262e",
-    "lemma": "гладить",
-    "weight": 66.04
-  },
-  {
-    "id": "ru-new-20261102-0008",
-    "lemma": "прогулка",
-    "weight": 66.03
-  },
-  {
-    "id": "candidate-lex-88090f68dddb2cb9cfa52b0d",
-    "lemma": "сколько-нибудь",
-    "weight": 66.01
-  },
-  {
-    "id": "candidate-lex-9d372aac6b50fce41076cd49",
-    "lemma": "прекрасно",
-    "weight": 66.01
-  },
-  {
-    "id": "candidate-lex-54f7f69c2cda4a1b8553a9f8",
-    "lemma": "выехать",
-    "weight": 66
-  },
-  {
-    "id": "ru-action-20261109-0085",
-    "lemma": "ловить",
-    "weight": 66
-  },
-  {
     "id": "candidate-lex-b0c31700206232cb786fcdbd",
     "lemma": "пара",
     "weight": 65.99
@@ -198,5 +158,45 @@
     "id": "ru-action-20261109-0202",
     "lemma": "снимать",
     "weight": 65.6
+  },
+  {
+    "id": "ru-noun-extra-20261109-005",
+    "lemma": "кофе",
+    "weight": 65.59
+  },
+  {
+    "id": "lex-v2-d0bbd0b0d0b4d0bed0bdd18c",
+    "lemma": "ладонь",
+    "weight": 65.57
+  },
+  {
+    "id": "candidate-lex-a01edb8ebf02684b25fc8c05",
+    "lemma": "детство",
+    "weight": 65.55
+  },
+  {
+    "id": "core-lex-a4f180a137f5aaf325df7106",
+    "lemma": "возле",
+    "weight": 65.54
+  },
+  {
+    "id": "modular-noun-51cdccb8236d89f32d3da689",
+    "lemma": "класс",
+    "weight": 65.53
+  },
+  {
+    "id": "candidate-lex-364089f466048c2d226ebc5c",
+    "lemma": "неделя",
+    "weight": 65.5
+  },
+  {
+    "id": "candidate-lex-46cb48fe917339e7517b8d78",
+    "lemma": "лечиться",
+    "weight": 65.5
+  },
+  {
+    "id": "candidate-lex-7b56e8c07f28e89ce494f182",
+    "lemma": "лечение",
+    "weight": 65.5
   }
 ]

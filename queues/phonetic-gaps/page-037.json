@@ -1,5 +1,20 @@
 [
   {
+    "id": "candidate-lex-eadc44a583fb54af8043d800",
+    "lemma": "вырастить",
+    "weight": 53.8
+  },
+  {
+    "id": "core-lex-95b25b08c5ef589698854e46",
+    "lemma": "ничто",
+    "weight": 53.8
+  },
+  {
+    "id": "candidate-lex-999ed8ebdfe00a39b71c2e17",
+    "lemma": "завязать",
+    "weight": 53.77
+  },
+  {
     "id": "modular-noun-3d5fdd47393c26b0b0eb1da3",
     "lemma": "магнит",
     "weight": 53.77
@@ -183,20 +198,5 @@
     "id": "ru-sem-20261105-2fc0c409",
     "lemma": "вытирать",
     "weight": 53.5
-  },
-  {
-    "id": "candidate-lex-02f5c55c2b96212cf81c8b74",
-    "lemma": "двойной",
-    "weight": 53.45
-  },
-  {
-    "id": "ru-r-028",
-    "lemma": "кенгуру",
-    "weight": 53.44
-  },
-  {
-    "id": "candidate-lex-0f46ce178ba8c5f343a671aa",
-    "lemma": "бревно",
-    "weight": 53.4
   }
 ]

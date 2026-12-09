@@ -1,125 +1,5 @@
 [
   {
-    "id": "ru-attr-20261109-164",
-    "lemma": "редко",
-    "weight": 54.9
-  },
-  {
-    "id": "candidate-lex-6b2b172204f2d44fdc0aae59",
-    "lemma": "рыдать",
-    "weight": 54.89
-  },
-  {
-    "id": "candidate-lex-b9184125aec1db2b84104a9f",
-    "lemma": "посчитать",
-    "weight": 54.89
-  },
-  {
-    "id": "candidate-lex-7954f813a3f1b94b81dd00a1",
-    "lemma": "бросок",
-    "weight": 54.88
-  },
-  {
-    "id": "candidate-lex-1e2977fb4a4aa45f14b38fd5",
-    "lemma": "слабость",
-    "weight": 54.8
-  },
-  {
-    "id": "candidate-lex-355ff213a8ecac08a82782a8",
-    "lemma": "товарищ",
-    "weight": 54.8
-  },
-  {
-    "id": "candidate-lex-5cde543fa280269d48153ac5",
-    "lemma": "хвалить",
-    "weight": 54.8
-  },
-  {
-    "id": "candidate-lex-b282a3d806956b2deee401b2",
-    "lemma": "собачий",
-    "weight": 54.8
-  },
-  {
-    "id": "candidate-lex-f916cd5d0221ce090d5f178b",
-    "lemma": "послезавтра",
-    "weight": 54.8
-  },
-  {
-    "id": "candidate-lex-fc264bf9ded6d68cb2db56e7",
-    "lemma": "ил",
-    "weight": 54.8
-  },
-  {
-    "id": "lex-v2-d0bdd0bed0b3d0bed182d18c",
-    "lemma": "ноготь",
-    "weight": 54.8
-  },
-  {
-    "id": "lex-v2-d180d18bd0b1d0b02dd0bad0bbd0bed183d0bd",
-    "lemma": "рыба-клоун",
-    "weight": 54.8
-  },
-  {
-    "id": "ru-noun-20261109-0048",
-    "lemma": "пианино",
-    "weight": 54.8
-  },
-  {
-    "id": "ru-noun-extra-20261109-046",
-    "lemma": "клей",
-    "weight": 54.75
-  },
-  {
-    "id": "candidate-lex-38444d1e8a81959912873ce2",
-    "lemma": "присесть",
-    "weight": 54.73
-  },
-  {
-    "id": "candidate-lex-f03ffc0cd79122e3eeb9867e",
-    "lemma": "сундук",
-    "weight": 54.73
-  },
-  {
-    "id": "candidate-lex-c6032a1fe6b1d5fe251e1252",
-    "lemma": "математика",
-    "weight": 54.72
-  },
-  {
-    "id": "ru-home-20261105-5a10ab0e",
-    "lemma": "ткань",
-    "weight": 54.71
-  },
-  {
-    "id": "candidate-lex-1f1389dfd7cadd53da2b55df",
-    "lemma": "проигрывать",
-    "weight": 54.7
-  },
-  {
-    "id": "candidate-lex-278694a03ffd80a2c9b23721",
-    "lemma": "позор",
-    "weight": 54.7
-  },
-  {
-    "id": "candidate-lex-2bb6fa1634c6e0e417a1a993",
-    "lemma": "находиться",
-    "weight": 54.7
-  },
-  {
-    "id": "candidate-lex-3844fa964f689e1f6f6b0f44",
-    "lemma": "кошачий",
-    "weight": 54.7
-  },
-  {
-    "id": "candidate-lex-7e40a5e8592131c5706a0b11",
-    "lemma": "приглашение",
-    "weight": 54.7
-  },
-  {
-    "id": "candidate-lex-97917d549509767de9076e5f",
-    "lemma": "целиком",
-    "weight": 54.7
-  },
-  {
     "id": "candidate-lex-c3dbfe95595eb62b0ec3db87",
     "lemma": "придумывать",
     "weight": 54.7
@@ -198,5 +78,125 @@
     "id": "modular-noun-563c5a36f9ee101aa1b68c38",
     "lemma": "товар",
     "weight": 54.6
+  },
+  {
+    "id": "ru-action-20261109-0171",
+    "lemma": "разбирать",
+    "weight": 54.6
+  },
+  {
+    "id": "ru-noun-20261109-0045",
+    "lemma": "конёк",
+    "weight": 54.6
+  },
+  {
+    "id": "candidate-lex-c0bfbe962ac05aefd34976d6",
+    "lemma": "усатый",
+    "weight": 54.58
+  },
+  {
+    "id": "candidate-lex-1777e7198692bae1fa1c72ff",
+    "lemma": "люк",
+    "weight": 54.57
+  },
+  {
+    "id": "candidate-lex-74aeb1e178c79dbc52a649b0",
+    "lemma": "перекусить",
+    "weight": 54.55
+  },
+  {
+    "id": "candidate-lex-08019f13434cbd2aecc431fa",
+    "lemma": "собраться",
+    "weight": 54.5
+  },
+  {
+    "id": "candidate-lex-0ed052bcb98c2984b8a06ffd",
+    "lemma": "готовый",
+    "weight": 54.5
+  },
+  {
+    "id": "candidate-lex-18fa5cd649a305ced466b64b",
+    "lemma": "убираться",
+    "weight": 54.5
+  },
+  {
+    "id": "candidate-lex-30903b2eecb8a87256eb721a",
+    "lemma": "участник",
+    "weight": 54.5
+  },
+  {
+    "id": "candidate-lex-31f827cc70640d3eaa0f9856",
+    "lemma": "праздничный",
+    "weight": 54.5
+  },
+  {
+    "id": "candidate-lex-33912c731d53f3982da4f0fe",
+    "lemma": "салют",
+    "weight": 54.5
+  },
+  {
+    "id": "candidate-lex-bf99a8afe6ef49a620bf8eb0",
+    "lemma": "книжный",
+    "weight": 54.5
+  },
+  {
+    "id": "candidate-lex-d52ccda15f117a9c51777e19",
+    "lemma": "выгнать",
+    "weight": 54.5
+  },
+  {
+    "id": "candidate-lex-f832ddd074bd5550deb23ef3",
+    "lemma": "телефонный",
+    "weight": 54.5
+  },
+  {
+    "id": "ru-action-20261109-0013",
+    "lemma": "встречать",
+    "weight": 54.5
+  },
+  {
+    "id": "ru-action-20261109-0058",
+    "lemma": "здороваться",
+    "weight": 54.5
+  },
+  {
+    "id": "ru-attr-20261109-053",
+    "lemma": "липкий",
+    "weight": 54.5
+  },
+  {
+    "id": "ru-editorial-gap-20261123-7d873ad573e2697f",
+    "lemma": "муравейник",
+    "weight": 54.5
+  },
+  {
+    "id": "ru-home-20261105-d616cb35",
+    "lemma": "утюг",
+    "weight": 54.5
+  },
+  {
+    "id": "ru-noun-20261109-0015",
+    "lemma": "халат",
+    "weight": 54.5
+  },
+  {
+    "id": "lex-v2-d183d0bbd0b8d182d0bad0b0",
+    "lemma": "улитка",
+    "weight": 54.48
+  },
+  {
+    "id": "candidate-lex-4ae296ef4beb1a3fdc63c65d",
+    "lemma": "знакомиться",
+    "weight": 54.44
+  },
+  {
+    "id": "candidate-lex-17f687c86fe04f210bef9859",
+    "lemma": "крупно",
+    "weight": 54.4
+  },
+  {
+    "id": "candidate-lex-20abd72c0a53e0387622a00d",
+    "lemma": "проиграть",
+    "weight": 54.4
   }
 ]

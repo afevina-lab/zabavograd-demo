@@ -1,10 +1,5 @@
 [
   {
-    "id": "ru-attr-20261109-002",
-    "lemma": "чёрный",
-    "weight": 75.78
-  },
-  {
     "id": "ru-attr-20261109-133",
     "lemma": "трудно",
     "weight": 75.73
@@ -198,5 +193,10 @@
     "id": "core-lex-8b2713c1434eeaca618c6c6b",
     "lemma": "восемь",
     "weight": 74.46
+  },
+  {
+    "id": "candidate-lex-1e25653c2ea1c86c1c7d9dee",
+    "lemma": "купить",
+    "weight": 74.4
   }
 ]

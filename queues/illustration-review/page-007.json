@@ -1,10 +1,5 @@
 [
   {
-    "id": "candidate-lex-1e25653c2ea1c86c1c7d9dee",
-    "lemma": "купить",
-    "weight": 74.4
-  },
-  {
     "id": "candidate-lex-bbdf712553ca9c3ce823e536",
     "lemma": "музыка",
     "weight": 74.4
@@ -23,11 +18,6 @@
     "id": "candidate-lex-dd13b5d35adc375b53441a30",
     "lemma": "встать",
     "weight": 74.36
-  },
-  {
-    "id": "lex-v2-d0bad0bed188d0bad0b0",
-    "lemma": "кошка",
-    "weight": 74.34
   },
   {
     "id": "candidate-lex-1156fd34ea74c15b19516c4f",
@@ -165,11 +155,6 @@
     "weight": 73.5
   },
   {
-    "id": "ru-plant-20261104-d18fd0b1d0bbd0bed0bad0be",
-    "lemma": "яблоко",
-    "weight": 73.42
-  },
-  {
     "id": "candidate-lex-1f84ae53fadb9f932b3f630b",
     "lemma": "мир",
     "weight": 73.4
@@ -177,11 +162,6 @@
   {
     "id": "core-lex-9f65a6d9c7e4c5d857179b95",
     "lemma": "какой-то",
-    "weight": 73.4
-  },
-  {
-    "id": "ru-home-20261105-1e2c3905",
-    "lemma": "стакан",
     "weight": 73.4
   },
   {
@@ -198,5 +178,25 @@
     "id": "candidate-lex-c2cca8ed158d91f7545e994c",
     "lemma": "тогда",
     "weight": 73.3
+  },
+  {
+    "id": "core-lex-4c4dcaecad783b682cbe8d4a",
+    "lemma": "шесть",
+    "weight": 73.3
+  },
+  {
+    "id": "core-lex-c6dcaa5779d375a0e9d1281f",
+    "lemma": "каждый",
+    "weight": 73.3
+  },
+  {
+    "id": "modular-noun-be1529175d30a3c3126c28e2",
+    "lemma": "мясо",
+    "weight": 73.3
+  },
+  {
+    "id": "candidate-lex-604882f897f63b1fb7501671",
+    "lemma": "снова",
+    "weight": 73.2
   }
 ]

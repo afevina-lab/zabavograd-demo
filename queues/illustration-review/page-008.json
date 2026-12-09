@@ -1,25 +1,5 @@
 [
   {
-    "id": "core-lex-4c4dcaecad783b682cbe8d4a",
-    "lemma": "шесть",
-    "weight": 73.3
-  },
-  {
-    "id": "core-lex-c6dcaa5779d375a0e9d1281f",
-    "lemma": "каждый",
-    "weight": 73.3
-  },
-  {
-    "id": "modular-noun-be1529175d30a3c3126c28e2",
-    "lemma": "мясо",
-    "weight": 73.3
-  },
-  {
-    "id": "candidate-lex-604882f897f63b1fb7501671",
-    "lemma": "снова",
-    "weight": 73.2
-  },
-  {
     "id": "ru-noun-20261109-0092",
     "lemma": "поле",
     "weight": 73.2
@@ -198,5 +178,25 @@
     "id": "ru-attr-20261109-009",
     "lemma": "серый",
     "weight": 72.2
+  },
+  {
+    "id": "candidate-lex-9937a9ef6f4568d30a1bca09",
+    "lemma": "работа",
+    "weight": 72.16
+  },
+  {
+    "id": "core-lex-7ae425824d1114e7ace57781",
+    "lemma": "вверх",
+    "weight": 72.14
+  },
+  {
+    "id": "ru-attr-20261109-084",
+    "lemma": "летний",
+    "weight": 72.1
+  },
+  {
+    "id": "ru-attr-20261109-122",
+    "lemma": "грустно",
+    "weight": 72.09
   }
 ]

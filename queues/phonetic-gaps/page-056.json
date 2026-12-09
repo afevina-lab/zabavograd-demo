@@ -1,5 +1,20 @@
 [
   {
+    "id": "candidate-lex-3e7af67f0f95d7382a02e8f4",
+    "lemma": "запретный",
+    "weight": 47.45
+  },
+  {
+    "id": "candidate-lex-4fcd2205e24cdc4a0046ab99",
+    "lemma": "развлекать",
+    "weight": 47.43
+  },
+  {
+    "id": "candidate-lex-e1763b1f506402cffe57c441",
+    "lemma": "препятствие",
+    "weight": 47.43
+  },
+  {
     "id": "modular-noun-ce0299e65efb439072509bbd",
     "lemma": "копилка",
     "weight": 47.43
@@ -183,20 +198,5 @@
     "id": "candidate-lex-fa424192c8470a6f4d08f780",
     "lemma": "безымянный",
     "weight": 47.14
-  },
-  {
-    "id": "candidate-lex-9506ce2240ff6ac7e2f009d7",
-    "lemma": "джунгли",
-    "weight": 47.13
-  },
-  {
-    "id": "candidate-lex-0f1154a39f2e2ef8ed6a7378",
-    "lemma": "переложить",
-    "weight": 47.1
-  },
-  {
-    "id": "candidate-lex-30300ef3dc09e72b2d192705",
-    "lemma": "жильё",
-    "weight": 47.1
   }
 ]

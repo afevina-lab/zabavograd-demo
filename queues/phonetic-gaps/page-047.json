@@ -1,5 +1,20 @@
 [
   {
+    "id": "candidate-lex-6b8c97a9c9cafd82cb3b60c7",
+    "lemma": "поклон",
+    "weight": 50.4
+  },
+  {
+    "id": "candidate-lex-e7de14f9f2636d4f6d868d7f",
+    "lemma": "забить",
+    "weight": 50.4
+  },
+  {
+    "id": "candidate-lex-f5255bdf63372e5af73d5597",
+    "lemma": "раздавать",
+    "weight": 50.4
+  },
+  {
     "id": "ru-r-add-d18ed0bfd0b8d182d0b5d180",
     "lemma": "юпитер",
     "weight": 50.4
@@ -182,21 +197,6 @@
   {
     "id": "candidate-lex-9876c42b926207e239eeb7c2",
     "lemma": "копейка",
-    "weight": 50
-  },
-  {
-    "id": "candidate-lex-bbf6747a38d392d026d23294",
-    "lemma": "уступить",
-    "weight": 50
-  },
-  {
-    "id": "candidate-lex-c13fe092ce6290d1e590e001",
-    "lemma": "лень",
-    "weight": 50
-  },
-  {
-    "id": "candidate-lex-ecf6ac9d1b65a7646b527147",
-    "lemma": "остальной",
     "weight": 50
   }
 ]

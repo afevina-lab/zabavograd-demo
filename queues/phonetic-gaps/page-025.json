@@ -1,5 +1,20 @@
 [
   {
+    "id": "candidate-lex-d3f8513f8485dae61aead5e1",
+    "lemma": "заплатить",
+    "weight": 58.5
+  },
+  {
+    "id": "candidate-lex-f3e4134d22c825f80bcb3a94",
+    "lemma": "разница",
+    "weight": 58.5
+  },
+  {
+    "id": "candidate-lex-ccab0a028a6419891f415172",
+    "lemma": "железный",
+    "weight": 58.49
+  },
+  {
     "id": "candidate-lex-d6ab0cd106a6034d81ad3c73",
     "lemma": "дыхание",
     "weight": 58.46
@@ -183,20 +198,5 @@
     "id": "candidate-lex-565573ed1d21561a586f3c47",
     "lemma": "скорость",
     "weight": 58.1
-  },
-  {
-    "id": "candidate-lex-9e7acb66db1dd7cd65795747",
-    "lemma": "повесить",
-    "weight": 58.1
-  },
-  {
-    "id": "candidate-lex-e0408b1a68fd5537d2daa942",
-    "lemma": "свист",
-    "weight": 58.1
-  },
-  {
-    "id": "image-pack-20261120-144dd4e65cc5",
-    "lemma": "духи",
-    "weight": 58.05
   }
 ]

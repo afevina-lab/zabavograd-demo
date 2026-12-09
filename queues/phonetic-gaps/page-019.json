@@ -1,5 +1,20 @@
 [
   {
+    "id": "candidate-lex-db8cdb9e60a7e836ce756ac6",
+    "lemma": "молчание",
+    "weight": 61.15
+  },
+  {
+    "id": "ru-action-20261109-0003",
+    "lemma": "благодарить",
+    "weight": 61.14
+  },
+  {
+    "id": "candidate-lex-0ce940209f85c425bbf08273",
+    "lemma": "крепкий",
+    "weight": 61.12
+  },
+  {
     "id": "candidate-lex-4c5d9c1c4c3d761093f8667f",
     "lemma": "особенный",
     "weight": 61.12
@@ -182,21 +197,6 @@
   {
     "id": "candidate-lex-854c1f5d2bade905393a32d5",
     "lemma": "война",
-    "weight": 60.6
-  },
-  {
-    "id": "candidate-lex-94c5de809a1bc37789587c4e",
-    "lemma": "похоже",
-    "weight": 60.6
-  },
-  {
-    "id": "candidate-lex-be0384b7d0d37c76cc7465b3",
-    "lemma": "столб",
-    "weight": 60.6
-  },
-  {
-    "id": "candidate-lex-f939b9f0dcf23c03932b34af",
-    "lemma": "идея",
     "weight": 60.6
   }
 ]

@@ -1,5 +1,20 @@
 [
   {
+    "id": "candidate-lex-9506ce2240ff6ac7e2f009d7",
+    "lemma": "джунгли",
+    "weight": 47.13
+  },
+  {
+    "id": "candidate-lex-0f1154a39f2e2ef8ed6a7378",
+    "lemma": "переложить",
+    "weight": 47.1
+  },
+  {
+    "id": "candidate-lex-30300ef3dc09e72b2d192705",
+    "lemma": "жильё",
+    "weight": 47.1
+  },
+  {
     "id": "candidate-lex-515f4dd0e6c3be0b90a97299",
     "lemma": "резина",
     "weight": 47.1
@@ -183,20 +198,5 @@
     "id": "candidate-lex-fc8d4ad784a0b3584eb0ac22",
     "lemma": "превращать",
     "weight": 46.72
-  },
-  {
-    "id": "candidate-lex-7116c4a9eac90e4dd925de9b",
-    "lemma": "финиш",
-    "weight": 46.7
-  },
-  {
-    "id": "candidate-lex-36cc67aac834fa612b747f62",
-    "lemma": "станцевать",
-    "weight": 46.68
-  },
-  {
-    "id": "core-lex-560c25a708abc056e72390e8",
-    "lemma": "поскольку",
-    "weight": 46.68
   }
 ]

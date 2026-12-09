@@ -1,5 +1,20 @@
 [
   {
+    "id": "candidate-lex-35a8ac2baa7e2b56b3c9f708",
+    "lemma": "лишать",
+    "weight": 48.6
+  },
+  {
+    "id": "candidate-lex-39886fcae258542a1ce1d35c",
+    "lemma": "удерживать",
+    "weight": 48.6
+  },
+  {
+    "id": "candidate-lex-46c018e9bdcdce4874ee6a94",
+    "lemma": "денежный",
+    "weight": 48.6
+  },
+  {
     "id": "candidate-lex-480c4e72f82e51c8f564c12f",
     "lemma": "физкультура",
     "weight": 48.6
@@ -183,20 +198,5 @@
     "id": "candidate-lex-5851a78bba4f3a1ba78682de",
     "lemma": "отравление",
     "weight": 48.26
-  },
-  {
-    "id": "candidate-lex-0c3019ba9aa52190feaf9f63",
-    "lemma": "выписать",
-    "weight": 48.22
-  },
-  {
-    "id": "candidate-lex-0e23869539bcf683cb4dfbd4",
-    "lemma": "скинуть",
-    "weight": 48.2
-  },
-  {
-    "id": "candidate-lex-2c6c67686dbdf4c9fa48b692",
-    "lemma": "глянуть",
-    "weight": 48.2
   }
 ]

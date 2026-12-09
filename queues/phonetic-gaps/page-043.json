@@ -1,5 +1,20 @@
 [
   {
+    "id": "candidate-lex-22b96dc88eb90b39f0f4c7b0",
+    "lemma": "поработать",
+    "weight": 51.6
+  },
+  {
+    "id": "candidate-lex-3f99a35c662bf6779a1de948",
+    "lemma": "шут",
+    "weight": 51.6
+  },
+  {
+    "id": "candidate-lex-52aa148e8e527b3e0dc1693e",
+    "lemma": "трясти",
+    "weight": 51.6
+  },
+  {
     "id": "candidate-lex-6ef6f71fa5c9b01da303089f",
     "lemma": "пепел",
     "weight": 51.6
@@ -182,21 +197,6 @@
   {
     "id": "candidate-lex-9e1c6fffedb452eca6a19362",
     "lemma": "бардак",
-    "weight": 51.3
-  },
-  {
-    "id": "candidate-lex-a3502d5d232d39aa1c824ae3",
-    "lemma": "повтор",
-    "weight": 51.3
-  },
-  {
-    "id": "candidate-lex-f49893018da8654237eea22c",
-    "lemma": "кража",
-    "weight": 51.3
-  },
-  {
-    "id": "candidate-lex-ff1cf3e544995a49460d129f",
-    "lemma": "уголь",
     "weight": 51.3
   }
 ]

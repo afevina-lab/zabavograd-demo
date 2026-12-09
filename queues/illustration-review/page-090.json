@@ -1,180 +1,5 @@
 [
   {
-    "id": "candidate-lex-a461945b76e7640d88c4ea99",
-    "lemma": "рыболовство",
-    "weight": 41.9
-  },
-  {
-    "id": "candidate-lex-eb69d811e500f532f6f63250",
-    "lemma": "героический",
-    "weight": 41.9
-  },
-  {
-    "id": "lex-v2-d0b3d183d181d18bd0bdd18f",
-    "lemma": "гусыня",
-    "weight": 41.9
-  },
-  {
-    "id": "ru-home-20261105-821917f1",
-    "lemma": "мясорубка",
-    "weight": 41.9
-  },
-  {
-    "id": "candidate-lex-d32cf6bf92ad5215e4f173fb",
-    "lemma": "уклониться",
-    "weight": 41.86
-  },
-  {
-    "id": "candidate-lex-2b87b07391a615d863dac50e",
-    "lemma": "изобрести",
-    "weight": 41.83
-  },
-  {
-    "id": "candidate-lex-3ca9232851b72de891b170a8",
-    "lemma": "излечить",
-    "weight": 41.8
-  },
-  {
-    "id": "candidate-lex-d9ba8f04b1e0be9f9f2a74f5",
-    "lemma": "копить",
-    "weight": 41.76
-  },
-  {
-    "id": "lex-v2-d0bad183d0bad183d188d0bed0bdd0bed0ba",
-    "lemma": "кукушонок",
-    "weight": 41.76
-  },
-  {
-    "id": "ru-r-add-d0b6d0b0d0b2d0bed180d0bed0bdd0bed0ba",
-    "lemma": "жаворонок",
-    "weight": 41.76
-  },
-  {
-    "id": "candidate-lex-40f8e6cf17f672d92c3cf591",
-    "lemma": "разлив",
-    "weight": 41.7
-  },
-  {
-    "id": "lex-v2-d0bad0b0d181d181d0b8d180",
-    "lemma": "кассир",
-    "weight": 41.7
-  },
-  {
-    "id": "lex-v2-d18dd0bad181d0bad0b0d0b2d0b0d182d0bed180d189d0b8d0ba",
-    "lemma": "экскаваторщик",
-    "weight": 41.7
-  },
-  {
-    "id": "modular-noun-7cf94eaacaee97f59973dc0b",
-    "lemma": "фундук",
-    "weight": 41.7
-  },
-  {
-    "id": "ru-sem-20261105-6b120a83",
-    "lemma": "закручивать",
-    "weight": 41.7
-  },
-  {
-    "id": "candidate-lex-b0a27cd8e96d8e224ab5382e",
-    "lemma": "занятый",
-    "weight": 41.6
-  },
-  {
-    "id": "lex-v2-d0b3d0b0d0bbd0bad0b0",
-    "lemma": "галка",
-    "weight": 41.6
-  },
-  {
-    "id": "lex-v2-d181d0bad0bed180d0bfd0b8d0bed0bd",
-    "lemma": "скорпион",
-    "weight": 41.6
-  },
-  {
-    "id": "candidate-lex-43f73f9d7d8f2c75454251d5",
-    "lemma": "учащийся",
-    "weight": 41.57
-  },
-  {
-    "id": "candidate-lex-19e4e930606cec1ccf4deb0b",
-    "lemma": "дрожать",
-    "weight": 41.56
-  },
-  {
-    "id": "ru-home-20261105-b1462dee",
-    "lemma": "монитор",
-    "weight": 41.53
-  },
-  {
-    "id": "candidate-lex-3022d310b4afa2b5b47d90b5",
-    "lemma": "интересовать",
-    "weight": 41.5
-  },
-  {
-    "id": "lex-v2-d0bcd0bdd0bed0b3d0bed0bdd0bed0b6d0bad0b0",
-    "lemma": "многоножка",
-    "weight": 41.5
-  },
-  {
-    "id": "ru-attr-20261109-079",
-    "lemma": "древний",
-    "weight": 41.5
-  },
-  {
-    "id": "ru-editorial-gap-20261123-f64e065e73be6f67",
-    "lemma": "буфет",
-    "weight": 41.5
-  },
-  {
-    "id": "ru-home-20261105-cfd513e2",
-    "lemma": "удлинитель",
-    "weight": 41.5
-  },
-  {
-    "id": "ru-r-add-d182d0b8d180",
-    "lemma": "тир",
-    "weight": 41.5
-  },
-  {
-    "id": "candidate-lex-a828d85a0ecd9ba1fd49845b",
-    "lemma": "здоровенный",
-    "weight": 41.45
-  },
-  {
-    "id": "candidate-lex-6a7df3bf64137199d9103ea8",
-    "lemma": "избить",
-    "weight": 41.4
-  },
-  {
-    "id": "candidate-lex-a5ad0be7e5061fe7d5dcbf5b",
-    "lemma": "посредине",
-    "weight": 41.4
-  },
-  {
-    "id": "candidate-lex-f82170a28ac28a093b9c420a",
-    "lemma": "неудобство",
-    "weight": 41.4
-  },
-  {
-    "id": "ru-attr-20261109-051",
-    "lemma": "ароматный",
-    "weight": 41.4
-  },
-  {
-    "id": "ru-plant-20261104-d0bad0b0d0bbd0b8d0bdd0b0",
-    "lemma": "калина",
-    "weight": 41.4
-  },
-  {
-    "id": "candidate-lex-801419762f3d885c0ed3a527",
-    "lemma": "затормозить",
-    "weight": 41.34
-  },
-  {
-    "id": "candidate-lex-1bcdd8264086910697b80764",
-    "lemma": "переписывать",
-    "weight": 41.32
-  },
-  {
     "id": "candidate-lex-4afe1c8d865317c1f7b9cd56",
     "lemma": "рожь",
     "weight": 41.3
@@ -198,5 +23,180 @@
     "id": "candidate-lex-0d13525f1dcc7e707a417511",
     "lemma": "обнаруживать",
     "weight": 41.1
+  },
+  {
+    "id": "candidate-lex-e4af56b2fde6dbf416a40639",
+    "lemma": "укладывать",
+    "weight": 41.1
+  },
+  {
+    "id": "candidate-lex-f448d47ae004d5e42131f353",
+    "lemma": "дискотека",
+    "weight": 41.1
+  },
+  {
+    "id": "candidate-lex-9351d6beea7aeb0ca7952ccf",
+    "lemma": "сочный",
+    "weight": 41.06
+  },
+  {
+    "id": "candidate-lex-0bc1cbabb57ce0ae9581675a",
+    "lemma": "умолять",
+    "weight": 41.03
+  },
+  {
+    "id": "lex-v2-d184d0b8d0bbd0b8d0bd",
+    "lemma": "филин",
+    "weight": 41.01
+  },
+  {
+    "id": "candidate-lex-2d6a4a64bc0730dc6a486eca",
+    "lemma": "тупица",
+    "weight": 41
+  },
+  {
+    "id": "candidate-lex-af786f250ac114f4935c5cec",
+    "lemma": "лесник",
+    "weight": 41
+  },
+  {
+    "id": "ru-action-20261109-0205",
+    "lemma": "сохнуть",
+    "weight": 41
+  },
+  {
+    "id": "ru-attr-20261109-101",
+    "lemma": "аккуратный",
+    "weight": 41
+  },
+  {
+    "id": "ru-home-20261105-a08f14d9",
+    "lemma": "болт",
+    "weight": 41
+  },
+  {
+    "id": "ru-plant-20261104-d187d0b5d180d0b5d188d0bdd18f",
+    "lemma": "черешня",
+    "weight": 40.99
+  },
+  {
+    "id": "candidate-lex-ad34a077280f4315df3c72d5",
+    "lemma": "отодвинуть",
+    "weight": 40.96
+  },
+  {
+    "id": "lex-v2-d0bbd0bed181d191d0bdd0bed0ba",
+    "lemma": "лосёнок",
+    "weight": 40.96
+  },
+  {
+    "id": "candidate-lex-d0b20a0b86dbbf4d1ebdc807",
+    "lemma": "плитка",
+    "weight": 40.9
+  },
+  {
+    "id": "candidate-lex-e9447abfba1484eba47767f0",
+    "lemma": "пересказ",
+    "weight": 40.9
+  },
+  {
+    "id": "lex-v2-d0bad0b0d180d0bbd0b8d0ba",
+    "lemma": "карлик",
+    "weight": 40.9
+  },
+  {
+    "id": "ru-action-20261109-0150",
+    "lemma": "приклеивать",
+    "weight": 40.9
+  },
+  {
+    "id": "ru-home-20261105-e1c07d48",
+    "lemma": "кладовка",
+    "weight": 40.9
+  },
+  {
+    "id": "candidate-lex-596e1f9faa4d9ac08e85b939",
+    "lemma": "мотоциклист",
+    "weight": 40.81
+  },
+  {
+    "id": "candidate-lex-3c4e135c5b72e4b9c2a4bdf3",
+    "lemma": "свечение",
+    "weight": 40.8
+  },
+  {
+    "id": "candidate-lex-884ae544eb2a5f62db28ac3e",
+    "lemma": "слетать",
+    "weight": 40.8
+  },
+  {
+    "id": "candidate-lex-12cb4554f893b3acb5663255",
+    "lemma": "грузить",
+    "weight": 40.76
+  },
+  {
+    "id": "modular-noun-217fa794c9951fbda0e62395",
+    "lemma": "подошва",
+    "weight": 40.73
+  },
+  {
+    "id": "ru-plant-20261104-d0bed181d0b8d0bdd0b0",
+    "lemma": "осина",
+    "weight": 40.7
+  },
+  {
+    "id": "candidate-lex-643b3d83949d953909f0e083",
+    "lemma": "красочный",
+    "weight": 40.67
+  },
+  {
+    "id": "lex-v2-d181d0b2d0b5d182d0bbd18fd187d0bed0ba",
+    "lemma": "светлячок",
+    "weight": 40.61
+  },
+  {
+    "id": "candidate-lex-705d8196469c921b531ba14d",
+    "lemma": "пышный",
+    "weight": 40.6
+  },
+  {
+    "id": "candidate-lex-c490bb4ec4118b87329a70d6",
+    "lemma": "ласка",
+    "weight": 40.6
+  },
+  {
+    "id": "candidate-lex-cc853111ed36e7cd0489e75a",
+    "lemma": "успокоение",
+    "weight": 40.6
+  },
+  {
+    "id": "modular-noun-ef42a6047551af8a4f128d86",
+    "lemma": "клумба",
+    "weight": 40.6
+  },
+  {
+    "id": "ru-noun-20261109-0019",
+    "lemma": "тапочка",
+    "weight": 40.6
+  },
+  {
+    "id": "ru-noun-20261109-0074",
+    "lemma": "самосвал",
+    "weight": 40.6
+  },
+  {
+    "id": "lex-v2-d0bed181d0bbd0b8d186d0b0",
+    "lemma": "ослица",
+    "weight": 40.5
+  },
+  {
+    "id": "ru-new-20261102-0024",
+    "lemma": "баранка",
+    "weight": 40.5
+  },
+  {
+    "id": "candidate-lex-22716d38c27acd3761a54c14",
+    "lemma": "прекратиться",
+    "weight": 40.4
   }
 ]

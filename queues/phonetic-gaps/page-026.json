@@ -1,5 +1,20 @@
 [
   {
+    "id": "candidate-lex-9e7acb66db1dd7cd65795747",
+    "lemma": "повесить",
+    "weight": 58.1
+  },
+  {
+    "id": "candidate-lex-e0408b1a68fd5537d2daa942",
+    "lemma": "свист",
+    "weight": 58.1
+  },
+  {
+    "id": "image-pack-20261120-144dd4e65cc5",
+    "lemma": "духи",
+    "weight": 58.05
+  },
+  {
     "id": "candidate-lex-00cd5e8c68135d1323c786a2",
     "lemma": "парад",
     "weight": 58
@@ -182,21 +197,6 @@
   {
     "id": "candidate-lex-29d624716bddb503ad120f45",
     "lemma": "поместить",
-    "weight": 57.6
-  },
-  {
-    "id": "candidate-lex-3937bb0c4d6f0dee8c7948fd",
-    "lemma": "позвонить",
-    "weight": 57.6
-  },
-  {
-    "id": "candidate-lex-65e2cda24c6f1d4f075e0dab",
-    "lemma": "крутить",
-    "weight": 57.6
-  },
-  {
-    "id": "candidate-lex-700419ac659430eb5f9e4591",
-    "lemma": "кашель",
     "weight": 57.6
   }
 ]

@@ -1,5 +1,20 @@
 [
   {
+    "id": "candidate-lex-0c3019ba9aa52190feaf9f63",
+    "lemma": "выписать",
+    "weight": 48.22
+  },
+  {
+    "id": "candidate-lex-0e23869539bcf683cb4dfbd4",
+    "lemma": "скинуть",
+    "weight": 48.2
+  },
+  {
+    "id": "candidate-lex-2c6c67686dbdf4c9fa48b692",
+    "lemma": "глянуть",
+    "weight": 48.2
+  },
+  {
     "id": "candidate-lex-5e24f613a41983b552390494",
     "lemma": "нападать",
     "weight": 48.2
@@ -182,21 +197,6 @@
   {
     "id": "candidate-lex-0c3828530e79609411d8f42f",
     "lemma": "начинка",
-    "weight": 47.8
-  },
-  {
-    "id": "candidate-lex-87f20d82371398758da258f4",
-    "lemma": "самостоятельность",
-    "weight": 47.8
-  },
-  {
-    "id": "candidate-lex-b035bb757e158613dab9cb91",
-    "lemma": "блокнот",
-    "weight": 47.8
-  },
-  {
-    "id": "candidate-lex-c94cd588c9b508b306e728db",
-    "lemma": "хоккейный",
     "weight": 47.8
   }
 ]

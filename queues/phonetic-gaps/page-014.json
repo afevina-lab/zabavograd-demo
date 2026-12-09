@@ -1,5 +1,15 @@
 [
   {
+    "id": "candidate-lex-1700ad65cd270666edc0d2a5",
+    "lemma": "вдруг",
+    "weight": 64.23
+  },
+  {
+    "id": "candidate-lex-03aeaf04a1f350acb81fc888",
+    "lemma": "нигде",
+    "weight": 64.2
+  },
+  {
     "id": "ru-noun-20261109-0029",
     "lemma": "носок",
     "weight": 64.2
@@ -188,15 +198,5 @@
     "id": "candidate-lex-9f24da74506860f689813afd",
     "lemma": "терпеть",
     "weight": 63.55
-  },
-  {
-    "id": "candidate-lex-bdddb5676284da8771eb3c91",
-    "lemma": "память",
-    "weight": 63.5
-  },
-  {
-    "id": "candidate-lex-be332131520a5246a4f182b1",
-    "lemma": "остановиться",
-    "weight": 63.5
   }
 ]

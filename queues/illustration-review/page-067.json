@@ -1,155 +1,5 @@
 [
   {
-    "id": "ru-action-20261109-0212",
-    "lemma": "сравнивать",
-    "weight": 49.9
-  },
-  {
-    "id": "candidate-lex-81c81dd2a07d329fa93e68f3",
-    "lemma": "вытянуть",
-    "weight": 49.89
-  },
-  {
-    "id": "candidate-lex-86be96c6d00be3ab8a1ce1f7",
-    "lemma": "положительный",
-    "weight": 49.89
-  },
-  {
-    "id": "candidate-lex-b9eeaf1e2c13cabc251e0f11",
-    "lemma": "дорожный",
-    "weight": 49.89
-  },
-  {
-    "id": "candidate-lex-af44efa6788b9ba3755e6f85",
-    "lemma": "жечь",
-    "weight": 49.87
-  },
-  {
-    "id": "candidate-lex-b267731547d3bf97557f6650",
-    "lemma": "насморк",
-    "weight": 49.87
-  },
-  {
-    "id": "candidate-lex-3138aa508249f62c34eebf49",
-    "lemma": "стая",
-    "weight": 49.86
-  },
-  {
-    "id": "candidate-lex-34652c38d7ddaca7daa91c91",
-    "lemma": "отличать",
-    "weight": 49.85
-  },
-  {
-    "id": "candidate-lex-bad21f13c3670c676f3bc6cc",
-    "lemma": "жареный",
-    "weight": 49.85
-  },
-  {
-    "id": "candidate-lex-f401c1dd7c49618db5756406",
-    "lemma": "красавец",
-    "weight": 49.85
-  },
-  {
-    "id": "candidate-lex-075c596e9c72353a7a4d01ef",
-    "lemma": "чайный",
-    "weight": 49.8
-  },
-  {
-    "id": "candidate-lex-1450b889691b18d53fd05f41",
-    "lemma": "разворот",
-    "weight": 49.8
-  },
-  {
-    "id": "candidate-lex-44d0afc593fa9eef655c7714",
-    "lemma": "прекращать",
-    "weight": 49.8
-  },
-  {
-    "id": "candidate-lex-92a285249a09d3114ec1876b",
-    "lemma": "килограмм",
-    "weight": 49.8
-  },
-  {
-    "id": "candidate-lex-98ffc6e31cbf5c5eb4a76a32",
-    "lemma": "сотня",
-    "weight": 49.8
-  },
-  {
-    "id": "candidate-lex-a9da9ed7db5ba9e39d166ddb",
-    "lemma": "понос",
-    "weight": 49.8
-  },
-  {
-    "id": "candidate-lex-eb9711445f7684a2ba5dc883",
-    "lemma": "подземный",
-    "weight": 49.8
-  },
-  {
-    "id": "candidate-lex-d3c6d34e7c859c856ea3fbb2",
-    "lemma": "колдовство",
-    "weight": 49.79
-  },
-  {
-    "id": "candidate-lex-5beb205a9316ff5cdb2d7dc5",
-    "lemma": "покрасить",
-    "weight": 49.77
-  },
-  {
-    "id": "candidate-lex-f4136796730e6dec70163371",
-    "lemma": "грубый",
-    "weight": 49.77
-  },
-  {
-    "id": "ru-action-20261109-0250",
-    "lemma": "шить",
-    "weight": 49.73
-  },
-  {
-    "id": "candidate-lex-20091779451ce89b709347b8",
-    "lemma": "просмотреть",
-    "weight": 49.7
-  },
-  {
-    "id": "candidate-lex-55910265182cc64c9064299e",
-    "lemma": "природный",
-    "weight": 49.7
-  },
-  {
-    "id": "candidate-lex-6a71d86b722c5741550b46c1",
-    "lemma": "опустить",
-    "weight": 49.7
-  },
-  {
-    "id": "candidate-lex-7d2036ecbb592c5d16d64060",
-    "lemma": "поплакать",
-    "weight": 49.7
-  },
-  {
-    "id": "candidate-lex-f2117d3f8f99128b790420db",
-    "lemma": "причёска",
-    "weight": 49.7
-  },
-  {
-    "id": "candidate-lex-f656cc3f274eb6e2f39938ca",
-    "lemma": "осмотр",
-    "weight": 49.7
-  },
-  {
-    "id": "lex-v2-d181d0bed0b2d191d0bdd0bed0ba",
-    "lemma": "совёнок",
-    "weight": 49.68
-  },
-  {
-    "id": "candidate-lex-2231d04d3dff4ed1448ccfc3",
-    "lemma": "вершина",
-    "weight": 49.65
-  },
-  {
-    "id": "candidate-lex-248a0c48120d6b74d1b1b1de",
-    "lemma": "краснеть",
-    "weight": 49.65
-  },
-  {
     "id": "candidate-lex-3bec13c364c01867904d1393",
     "lemma": "попросту",
     "weight": 49.65
@@ -198,5 +48,155 @@
     "id": "candidate-lex-d45ecc83dafe44055665b25a",
     "lemma": "баскетболист",
     "weight": 49.6
+  },
+  {
+    "id": "candidate-lex-e8352988c554568032fd255f",
+    "lemma": "хлопать",
+    "weight": 49.6
+  },
+  {
+    "id": "core-lex-e900f707b9c658f871f026ce",
+    "lemma": "ничей",
+    "weight": 49.6
+  },
+  {
+    "id": "candidate-lex-1d3989240b25e4b73585c38f",
+    "lemma": "вмешиваться",
+    "weight": 49.59
+  },
+  {
+    "id": "candidate-lex-0acd3f87d06207235b262f03",
+    "lemma": "воспитанный",
+    "weight": 49.58
+  },
+  {
+    "id": "modular-noun-505e427d8c9bcc1902a8c275",
+    "lemma": "гречка",
+    "weight": 49.56
+  },
+  {
+    "id": "candidate-lex-085e0c97f15e767d1adb0e6e",
+    "lemma": "глазок",
+    "weight": 49.54
+  },
+  {
+    "id": "candidate-lex-ff9d16fe91cdeb2b8064543b",
+    "lemma": "сойти",
+    "weight": 49.53
+  },
+  {
+    "id": "candidate-lex-5755440573aa564d45435bb1",
+    "lemma": "перевозить",
+    "weight": 49.52
+  },
+  {
+    "id": "ru-action-20261109-0252",
+    "lemma": "щипать",
+    "weight": 49.51
+  },
+  {
+    "id": "candidate-lex-505022751468c04e5fa29eef",
+    "lemma": "воспоминание",
+    "weight": 49.5
+  },
+  {
+    "id": "candidate-lex-52d893ddfb828eaddf0bf78a",
+    "lemma": "бандит",
+    "weight": 49.5
+  },
+  {
+    "id": "candidate-lex-79733b14e622cf4b8bebd92f",
+    "lemma": "занимать",
+    "weight": 49.5
+  },
+  {
+    "id": "candidate-lex-95355ffdd3b5580e1638ea2a",
+    "lemma": "щель",
+    "weight": 49.5
+  },
+  {
+    "id": "candidate-lex-9be3ffd863e83734cd1472d5",
+    "lemma": "жилище",
+    "weight": 49.5
+  },
+  {
+    "id": "candidate-lex-d4594f8bc221635048abb24d",
+    "lemma": "балет",
+    "weight": 49.5
+  },
+  {
+    "id": "candidate-lex-e3181aec1e6af1223a1e0ae3",
+    "lemma": "шприц",
+    "weight": 49.5
+  },
+  {
+    "id": "lex-v2-d0b6d0b0d0bbd0bed181d182d18c",
+    "lemma": "жалость",
+    "weight": 49.5
+  },
+  {
+    "id": "ru-noun-20261109-0037",
+    "lemma": "неваляшка",
+    "weight": 49.5
+  },
+  {
+    "id": "candidate-lex-90d04dd3e8abc87a7acb3864",
+    "lemma": "командовать",
+    "weight": 49.49
+  },
+  {
+    "id": "candidate-lex-d2ac86e43f46a52f0d7cd8cd",
+    "lemma": "неудача",
+    "weight": 49.47
+  },
+  {
+    "id": "candidate-lex-bb51498f1eb761fcae9c0eee",
+    "lemma": "колдун",
+    "weight": 49.44
+  },
+  {
+    "id": "candidate-lex-86cb74289120dc8b7fec7c70",
+    "lemma": "удивительный",
+    "weight": 49.42
+  },
+  {
+    "id": "candidate-lex-14ba2697b7484fcd6f51421a",
+    "lemma": "миленький",
+    "weight": 49.41
+  },
+  {
+    "id": "candidate-lex-018d40ff4ec2bb4a0e54762a",
+    "lemma": "примерить",
+    "weight": 49.4
+  },
+  {
+    "id": "candidate-lex-51aaa0ff3680a3bd6407912b",
+    "lemma": "отступать",
+    "weight": 49.4
+  },
+  {
+    "id": "candidate-lex-9e978c9b2eb1a82482317b43",
+    "lemma": "заглядывать",
+    "weight": 49.4
+  },
+  {
+    "id": "candidate-lex-c5bb66b0bd716a0ad95e0800",
+    "lemma": "прикрывать",
+    "weight": 49.4
+  },
+  {
+    "id": "ru-action-20261109-0225",
+    "lemma": "тянуть",
+    "weight": 49.4
+  },
+  {
+    "id": "ru-attr-20261109-078",
+    "lemma": "пожилой",
+    "weight": 49.4
+  },
+  {
+    "id": "ru-new-20261102-0092",
+    "lemma": "куб",
+    "weight": 49.4
   }
 ]

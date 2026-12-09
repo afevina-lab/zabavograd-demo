@@ -1,85 +1,5 @@
 [
   {
-    "id": "candidate-lex-3c0891ba15a1987bf2cbb11d",
-    "lemma": "пища",
-    "weight": 61.7
-  },
-  {
-    "id": "candidate-lex-4ef354b4a915f6ce4e0be520",
-    "lemma": "дурак",
-    "weight": 61.7
-  },
-  {
-    "id": "candidate-lex-74faa52682d644d4f163c1e8",
-    "lemma": "питаться",
-    "weight": 61.7
-  },
-  {
-    "id": "candidate-lex-ce98989b87be2ecb6682dbf7",
-    "lemma": "удобно",
-    "weight": 61.7
-  },
-  {
-    "id": "ru-action-20261109-0143",
-    "lemma": "получать",
-    "weight": 61.7
-  },
-  {
-    "id": "ru-attr-20261109-008",
-    "lemma": "коричневый",
-    "weight": 61.7
-  },
-  {
-    "id": "ru-plant-20261104-d0bad0b0d0bfd183d181d182d0b0",
-    "lemma": "капуста",
-    "weight": 61.7
-  },
-  {
-    "id": "ru-plant-20261104-d0bed0b2d0bed189",
-    "lemma": "овощ",
-    "weight": 61.7
-  },
-  {
-    "id": "candidate-lex-cd953864fe205e2abd21f26b",
-    "lemma": "гонка",
-    "weight": 61.69
-  },
-  {
-    "id": "lex-v2-d0bcd0bed180d181d0bad0b0d18f20d187d0b5d180d0b5d0bfd0b0d185d0b0",
-    "lemma": "морская черепаха",
-    "weight": 61.64
-  },
-  {
-    "id": "lex-v2-d0bcd0bed180d181d0bad0bed0b920d191d0b6",
-    "lemma": "морской ёж",
-    "weight": 61.64
-  },
-  {
-    "id": "candidate-lex-ed131513d8c27ae5e608c8f3",
-    "lemma": "поблагодарить",
-    "weight": 61.62
-  },
-  {
-    "id": "ru-new-20261102-0322",
-    "lemma": "мышь",
-    "weight": 61.61
-  },
-  {
-    "id": "candidate-lex-6154df9f76ff15383b9572dd",
-    "lemma": "путешествие",
-    "weight": 61.6
-  },
-  {
-    "id": "candidate-lex-83a795c3bc683224a51bca77",
-    "lemma": "вырасти",
-    "weight": 61.6
-  },
-  {
-    "id": "candidate-lex-a38102a8df0ec79575f1872f",
-    "lemma": "интернет",
-    "weight": 61.6
-  },
-  {
     "id": "candidate-lex-a4f4e23b67bf5e11e1f6f648",
     "lemma": "музыкальный",
     "weight": 61.6
@@ -198,5 +118,85 @@
     "id": "ru-new-20261102-0111",
     "lemma": "июнь",
     "weight": 61.4
+  },
+  {
+    "id": "candidate-lex-266b6fe2f84a4ea603b9db5f",
+    "lemma": "отпустить",
+    "weight": 61.38
+  },
+  {
+    "id": "candidate-lex-25c0d25f410951402e4251e9",
+    "lemma": "одевать",
+    "weight": 61.37
+  },
+  {
+    "id": "candidate-lex-ed25cae8b68fb5ca2531f832",
+    "lemma": "накормить",
+    "weight": 61.33
+  },
+  {
+    "id": "ru-attr-20261109-015",
+    "lemma": "тёмный",
+    "weight": 61.33
+  },
+  {
+    "id": "candidate-lex-1242f097521e9a2f8b625ac6",
+    "lemma": "выглядеть",
+    "weight": 61.31
+  },
+  {
+    "id": "candidate-lex-18f98d34878d7b22270e9a0e",
+    "lemma": "средний",
+    "weight": 61.3
+  },
+  {
+    "id": "candidate-lex-5a1c998ce5a33f25608c5999",
+    "lemma": "крест",
+    "weight": 61.3
+  },
+  {
+    "id": "candidate-lex-69ce9a5b7f7e5b573d146b08",
+    "lemma": "коляска",
+    "weight": 61.3
+  },
+  {
+    "id": "candidate-lex-82cce4d855d63d7eebf34deb",
+    "lemma": "башня",
+    "weight": 61.3
+  },
+  {
+    "id": "candidate-lex-f197cb14df825ccc7e3352cc",
+    "lemma": "противно",
+    "weight": 61.3
+  },
+  {
+    "id": "candidate-lex-5f3ad5dbe6ed852248d69c40",
+    "lemma": "давить",
+    "weight": 61.27
+  },
+  {
+    "id": "candidate-lex-fad4649c15cf53d08a5bb74b",
+    "lemma": "флаг",
+    "weight": 61.27
+  },
+  {
+    "id": "candidate-lex-d6c5e5f90039e5f8d0cb77bf",
+    "lemma": "угадать",
+    "weight": 61.24
+  },
+  {
+    "id": "candidate-lex-b59500b971fc948bef370fd5",
+    "lemma": "асфальт",
+    "weight": 61.21
+  },
+  {
+    "id": "candidate-lex-059fe7a95da289e999d6b88f",
+    "lemma": "резко",
+    "weight": 61.2
+  },
+  {
+    "id": "candidate-lex-83db7965390f8ac8a827f8a3",
+    "lemma": "заплакать",
+    "weight": 61.2
   }
 ]

@@ -1,5 +1,20 @@
 [
   {
+    "id": "candidate-lex-173be53d3a1322f52be8d0e1",
+    "lemma": "узел",
+    "weight": 59.6
+  },
+  {
+    "id": "candidate-lex-20d8c5ec49da74b39460cdb4",
+    "lemma": "результат",
+    "weight": 59.6
+  },
+  {
+    "id": "candidate-lex-4a487b74fa13376f0cbe8f98",
+    "lemma": "смысл",
+    "weight": 59.6
+  },
+  {
     "id": "candidate-lex-37fc6c1583d15ed549fcbeaf",
     "lemma": "хоккей",
     "weight": 59.55
@@ -182,21 +197,6 @@
   {
     "id": "candidate-lex-9d73103ae7999809cb0e5c3d",
     "lemma": "выбрасывать",
-    "weight": 59.3
-  },
-  {
-    "id": "candidate-lex-a2d39e886fa3b6d7cbac5f4e",
-    "lemma": "наказывать",
-    "weight": 59.3
-  },
-  {
-    "id": "candidate-lex-e70c82c08b51efc7a7069b83",
-    "lemma": "закат",
-    "weight": 59.3
-  },
-  {
-    "id": "candidate-lex-f40d303ef67a337a023165bd",
-    "lemma": "лишний",
     "weight": 59.3
   }
 ]

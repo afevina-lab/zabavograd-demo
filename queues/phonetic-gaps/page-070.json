@@ -1,5 +1,20 @@
 [
   {
+    "id": "lex-v2-d0bad0bed0bbd0b8d0b1d180d0b8",
+    "lemma": "колибри",
+    "weight": 26.8
+  },
+  {
+    "id": "modular-noun-74c0b232d8975c9156a63906",
+    "lemma": "скрепка",
+    "weight": 26.6
+  },
+  {
+    "id": "ru-sem-20261105-5786fd54",
+    "lemma": "взбивать",
+    "weight": 26.5
+  },
+  {
     "id": "ru-r-add-d0b4d180d0b0d0b6d0b5",
     "lemma": "драже",
     "weight": 24.4
@@ -97,6 +112,11 @@
   {
     "id": "image-pack-20261204-vorota-futbolnye",
     "lemma": "футбольные ворота",
+    "weight": 0
+  },
+  {
+    "id": "modular-noun-0b190d37bf3b7636dc917b41",
+    "lemma": "мопед",
     "weight": 0
   }
 ]

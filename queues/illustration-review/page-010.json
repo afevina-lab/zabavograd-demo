@@ -1,25 +1,5 @@
 [
   {
-    "id": "ru-gen-20261104-animal",
-    "lemma": "животное",
-    "weight": 71.3
-  },
-  {
-    "id": "ru-action-20261109-0098",
-    "lemma": "надевать",
-    "weight": 71.2
-  },
-  {
-    "id": "ru-sem-20261105-5c588971",
-    "lemma": "открывать",
-    "weight": 71.2
-  },
-  {
-    "id": "ru-new-20261102-0081",
-    "lemma": "прыгать",
-    "weight": 71.16
-  },
-  {
     "id": "candidate-lex-bd07067e9c84836c1778f576",
     "lemma": "трусы",
     "weight": 71.12
@@ -198,5 +178,25 @@
     "id": "ru-home-20261105-769360c2",
     "lemma": "детская",
     "weight": 70.4
+  },
+  {
+    "id": "candidate-lex-6e9df6b20d8988025ae831dc",
+    "lemma": "бить",
+    "weight": 70.38
+  },
+  {
+    "id": "ru-attr-20261109-156",
+    "lemma": "раньше",
+    "weight": 70.32
+  },
+  {
+    "id": "candidate-lex-03a7d4afe8f1205a7a751d65",
+    "lemma": "уехать",
+    "weight": 70.3
+  },
+  {
+    "id": "candidate-lex-22fc5dcfb878280b43cb2e8b",
+    "lemma": "ясно",
+    "weight": 70.3
   }
 ]

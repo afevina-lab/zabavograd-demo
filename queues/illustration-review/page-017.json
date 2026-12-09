@@ -1,40 +1,5 @@
 [
   {
-    "id": "candidate-lex-e720b626d970517603fc9e60",
-    "lemma": "погода",
-    "weight": 66.5
-  },
-  {
-    "id": "candidate-lex-ec9ddc6b1bf4365308b1bae1",
-    "lemma": "название",
-    "weight": 66.5
-  },
-  {
-    "id": "ru-editorial-gap-20261123-f544370d096c311e",
-    "lemma": "ножка",
-    "weight": 66.5
-  },
-  {
-    "id": "ru-new-20261102-0070",
-    "lemma": "король",
-    "weight": 66.5
-  },
-  {
-    "id": "ru-new-20261102-0080",
-    "lemma": "строить",
-    "weight": 66.5
-  },
-  {
-    "id": "ru-new-20261102-0115",
-    "lemma": "октябрь",
-    "weight": 66.5
-  },
-  {
-    "id": "ru-r-add-d180d0bed0b7d0bed0b2d18bd0b9",
-    "lemma": "розовый",
-    "weight": 66.5
-  },
-  {
     "id": "candidate-lex-c84ce20ee4f3bc1e0f07a9e4",
     "lemma": "наверху",
     "weight": 66.45
@@ -130,11 +95,6 @@
     "weight": 66.3
   },
   {
-    "id": "ru-home-20261105-6f1d7df8",
-    "lemma": "чашка",
-    "weight": 66.3
-  },
-  {
     "id": "ru-action-20261109-0007",
     "lemma": "бросать",
     "weight": 66.28
@@ -198,5 +158,45 @@
     "id": "lex-v2-d181d0bed181d0b5d0b4d0bad0b0",
     "lemma": "соседка",
     "weight": 66.1
+  },
+  {
+    "id": "ru-noun-20261109-0094",
+    "lemma": "река",
+    "weight": 66.1
+  },
+  {
+    "id": "ru-action-20261109-0037",
+    "lemma": "дружить",
+    "weight": 66.05
+  },
+  {
+    "id": "ru-sem-20261105-8678262e",
+    "lemma": "гладить",
+    "weight": 66.04
+  },
+  {
+    "id": "ru-new-20261102-0008",
+    "lemma": "прогулка",
+    "weight": 66.03
+  },
+  {
+    "id": "candidate-lex-88090f68dddb2cb9cfa52b0d",
+    "lemma": "сколько-нибудь",
+    "weight": 66.01
+  },
+  {
+    "id": "candidate-lex-9d372aac6b50fce41076cd49",
+    "lemma": "прекрасно",
+    "weight": 66.01
+  },
+  {
+    "id": "candidate-lex-54f7f69c2cda4a1b8553a9f8",
+    "lemma": "выехать",
+    "weight": 66
+  },
+  {
+    "id": "ru-action-20261109-0085",
+    "lemma": "ловить",
+    "weight": 66
   }
 ]

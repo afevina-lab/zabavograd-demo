@@ -1,5 +1,20 @@
 [
   {
+    "id": "candidate-lex-7116c4a9eac90e4dd925de9b",
+    "lemma": "финиш",
+    "weight": 46.7
+  },
+  {
+    "id": "candidate-lex-36cc67aac834fa612b747f62",
+    "lemma": "станцевать",
+    "weight": 46.68
+  },
+  {
+    "id": "core-lex-560c25a708abc056e72390e8",
+    "lemma": "поскольку",
+    "weight": 46.68
+  },
+  {
     "id": "ru-plant-20261104-d0bfd0b5d0bad0b8d0bdd181d0bad0b0d18f20d0bad0b0d0bfd183d181d182d0b0",
     "lemma": "пекинская капуста",
     "weight": 46.68
@@ -183,20 +198,5 @@
     "id": "candidate-lex-273fb16fc8fa4b47d8a6e351",
     "lemma": "хлам",
     "weight": 46.34
-  },
-  {
-    "id": "candidate-lex-64c445a45fdd07c4825d8d27",
-    "lemma": "обучать",
-    "weight": 46.34
-  },
-  {
-    "id": "candidate-lex-c27204fc93ac9770c7c15237",
-    "lemma": "древесина",
-    "weight": 46.31
-  },
-  {
-    "id": "candidate-lex-03f562a26b6b99fa3003fbae",
-    "lemma": "непонятный",
-    "weight": 46.3
   }
 ]

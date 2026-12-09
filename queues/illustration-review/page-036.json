@@ -1,110 +1,5 @@
 [
   {
-    "id": "candidate-lex-b54a9a4901e789e415c710af",
-    "lemma": "каменный",
-    "weight": 58.6
-  },
-  {
-    "id": "candidate-lex-d1ba213e99bf19a6f56a59f8",
-    "lemma": "порадоваться",
-    "weight": 58.6
-  },
-  {
-    "id": "candidate-lex-dc8087176b8ce1db625862ce",
-    "lemma": "порадовать",
-    "weight": 58.6
-  },
-  {
-    "id": "candidate-lex-ec21b661d4fa6eb7e5cb9057",
-    "lemma": "отсутствие",
-    "weight": 58.6
-  },
-  {
-    "id": "candidate-lex-fd96ca6584ad5686ec014e97",
-    "lemma": "обещание",
-    "weight": 58.6
-  },
-  {
-    "id": "modular-noun-ec2f763fe6e323c8bd51c9c5",
-    "lemma": "монета",
-    "weight": 58.6
-  },
-  {
-    "id": "candidate-lex-0c88997d15130527d9d50b0c",
-    "lemma": "отпускать",
-    "weight": 58.57
-  },
-  {
-    "id": "candidate-lex-3e090086c8e5d1f698850424",
-    "lemma": "отобрать",
-    "weight": 58.57
-  },
-  {
-    "id": "candidate-lex-da99df0184c80addd794fe1f",
-    "lemma": "завершить",
-    "weight": 58.54
-  },
-  {
-    "id": "candidate-lex-f3d060ea5daddf225185eba8",
-    "lemma": "площадка",
-    "weight": 58.51
-  },
-  {
-    "id": "candidate-lex-d3f8513f8485dae61aead5e1",
-    "lemma": "заплатить",
-    "weight": 58.5
-  },
-  {
-    "id": "candidate-lex-f3e4134d22c825f80bcb3a94",
-    "lemma": "разница",
-    "weight": 58.5
-  },
-  {
-    "id": "ru-attr-20261109-104",
-    "lemma": "слабый",
-    "weight": 58.5
-  },
-  {
-    "id": "ru-noun-20261109-0007",
-    "lemma": "кофта",
-    "weight": 58.5
-  },
-  {
-    "id": "candidate-lex-ccab0a028a6419891f415172",
-    "lemma": "железный",
-    "weight": 58.49
-  },
-  {
-    "id": "candidate-lex-d6ab0cd106a6034d81ad3c73",
-    "lemma": "дыхание",
-    "weight": 58.46
-  },
-  {
-    "id": "candidate-lex-459a390ef0c3e2a609723636",
-    "lemma": "взглянуть",
-    "weight": 58.4
-  },
-  {
-    "id": "candidate-lex-6cccf884af465a391c5ff844",
-    "lemma": "оттуда",
-    "weight": 58.4
-  },
-  {
-    "id": "candidate-lex-a243a56eed79664d2448f3f8",
-    "lemma": "гадость",
-    "weight": 58.4
-  },
-  {
-    "id": "candidate-lex-aa694d7fd5723dccdd0feca5",
-    "lemma": "запретить",
-    "weight": 58.4
-  },
-  {
-    "id": "candidate-lex-e1d259345cde4cc04761bcf0",
-    "lemma": "стоимость",
-    "weight": 58.4
-  },
-  {
     "id": "candidate-lex-ef164e4887f68335ec31a999",
     "lemma": "шоколадный",
     "weight": 58.4
@@ -198,5 +93,110 @@
     "id": "candidate-lex-7fdaf918e6e99e87760ccf26",
     "lemma": "мириться",
     "weight": 58.3
+  },
+  {
+    "id": "candidate-lex-a09f31eb9ff4eb06f5ff76e1",
+    "lemma": "укрыться",
+    "weight": 58.3
+  },
+  {
+    "id": "ru-r-add-d0bad0b8d180d0bfd0b8d187",
+    "lemma": "кирпич",
+    "weight": 58.3
+  },
+  {
+    "id": "candidate-lex-3350d9afd0a95b1d5b999744",
+    "lemma": "успешно",
+    "weight": 58.26
+  },
+  {
+    "id": "candidate-lex-c9fa598eaad9f5c4cb6cd607",
+    "lemma": "азбука",
+    "weight": 58.26
+  },
+  {
+    "id": "lex-v2-d0b3d183d181d0b5d0bdd0b8d186d0b0",
+    "lemma": "гусеница",
+    "weight": 58.24
+  },
+  {
+    "id": "ru-home-20261105-c2aed056",
+    "lemma": "дача",
+    "weight": 58.22
+  },
+  {
+    "id": "ru-sem-20261105-45f4b504",
+    "lemma": "чистить",
+    "weight": 58.21
+  },
+  {
+    "id": "candidate-lex-18dffa2d6625ab0931869ce7",
+    "lemma": "перестать",
+    "weight": 58.2
+  },
+  {
+    "id": "candidate-lex-6d9a287e85619aa6feb38686",
+    "lemma": "радостно",
+    "weight": 58.2
+  },
+  {
+    "id": "candidate-lex-98aaf9f93a62e0d0d2d92f55",
+    "lemma": "жидкий",
+    "weight": 58.2
+  },
+  {
+    "id": "candidate-lex-f0c8fe3bb1845a86f647f17d",
+    "lemma": "непросто",
+    "weight": 58.2
+  },
+  {
+    "id": "core-lex-0f8de68d100ead2c8c40f5ca",
+    "lemma": "согласно",
+    "weight": 58.2
+  },
+  {
+    "id": "ru-attr-20261109-028",
+    "lemma": "крупный",
+    "weight": 58.2
+  },
+  {
+    "id": "ru-r-add-d0b4d180d0b0d0bad0b0",
+    "lemma": "драка",
+    "weight": 58.2
+  },
+  {
+    "id": "ru-sem-20261105-6fb63dd2",
+    "lemma": "грязный",
+    "weight": 58.2
+  },
+  {
+    "id": "ru-plant-20261104-d18fd0b3d0bed0b4d0b0",
+    "lemma": "ягода",
+    "weight": 58.19
+  },
+  {
+    "id": "ru-sem-20261105-8e48d4c",
+    "lemma": "резать",
+    "weight": 58.18
+  },
+  {
+    "id": "candidate-lex-8832d6912dc1eb25c6060717",
+    "lemma": "задавать",
+    "weight": 58.17
+  },
+  {
+    "id": "ru-attr-20261109-025",
+    "lemma": "узкий",
+    "weight": 58.16
+  },
+  {
+    "id": "candidate-lex-765bd5b1866c37fed880613d",
+    "lemma": "замечательно",
+    "weight": 58.13
+  },
+  {
+    "id": "candidate-lex-115b00c987e6a4046d054abe",
+    "lemma": "футбольный",
+    "weight": 58.1
   }
 ]

@@ -1,155 +1,5 @@
 [
   {
-    "id": "candidate-lex-1c801fabed621db20876faf6",
-    "lemma": "плакат",
-    "weight": 50.14
-  },
-  {
-    "id": "ru-home-20261105-f150bd5b",
-    "lemma": "щётка",
-    "weight": 50.11
-  },
-  {
-    "id": "candidate-lex-0bb8cfb61fb8fdf57eb6d4c8",
-    "lemma": "печальный",
-    "weight": 50.1
-  },
-  {
-    "id": "candidate-lex-33b5d45fc9cdc4f6e13be28e",
-    "lemma": "залезть",
-    "weight": 50.1
-  },
-  {
-    "id": "candidate-lex-4b94b676c6d97fb57707f0be",
-    "lemma": "длительный",
-    "weight": 50.1
-  },
-  {
-    "id": "candidate-lex-bc2eef60be95d6dce603043a",
-    "lemma": "набить",
-    "weight": 50.1
-  },
-  {
-    "id": "candidate-lex-c85e6e74e16f39ad3bc6bf15",
-    "lemma": "увеличивать",
-    "weight": 50.1
-  },
-  {
-    "id": "candidate-lex-6fcc8c22d98ab3a5b27169b5",
-    "lemma": "пищевой",
-    "weight": 50.09
-  },
-  {
-    "id": "candidate-lex-0eebba9f9becfb5675e38525",
-    "lemma": "воровство",
-    "weight": 50.06
-  },
-  {
-    "id": "candidate-lex-42919098687a8012e382647e",
-    "lemma": "превратиться",
-    "weight": 50.04
-  },
-  {
-    "id": "candidate-lex-7e4cd13339cc824209a49a2b",
-    "lemma": "хулиган",
-    "weight": 50.02
-  },
-  {
-    "id": "candidate-lex-213f73fcde65304bc06ff2a5",
-    "lemma": "бородатый",
-    "weight": 50.01
-  },
-  {
-    "id": "candidate-lex-2e4233e34f4869c36a666cbb",
-    "lemma": "сосчитать",
-    "weight": 50
-  },
-  {
-    "id": "candidate-lex-70435869a8f2fde7a2258738",
-    "lemma": "гибкий",
-    "weight": 50
-  },
-  {
-    "id": "candidate-lex-9876c42b926207e239eeb7c2",
-    "lemma": "копейка",
-    "weight": 50
-  },
-  {
-    "id": "candidate-lex-bbf6747a38d392d026d23294",
-    "lemma": "уступить",
-    "weight": 50
-  },
-  {
-    "id": "candidate-lex-c13fe092ce6290d1e590e001",
-    "lemma": "лень",
-    "weight": 50
-  },
-  {
-    "id": "candidate-lex-ecf6ac9d1b65a7646b527147",
-    "lemma": "остальной",
-    "weight": 50
-  },
-  {
-    "id": "candidate-lex-ee18cebf0a6544d04f82ff8e",
-    "lemma": "понятный",
-    "weight": 50
-  },
-  {
-    "id": "core-lex-0135cff0b2f7d01b744217d7",
-    "lemma": "двенадцать",
-    "weight": 50
-  },
-  {
-    "id": "core-lex-06d23237633b30c213c61504",
-    "lemma": "сто",
-    "weight": 50
-  },
-  {
-    "id": "core-lex-0ba4dbed4012362de615aeb8",
-    "lemma": "не",
-    "weight": 50
-  },
-  {
-    "id": "core-lex-0c3522ea420b1106c1e09708",
-    "lemma": "то есть",
-    "weight": 50
-  },
-  {
-    "id": "core-lex-0cd9a6256db101fdc5d145aa",
-    "lemma": "несмотря на",
-    "weight": 50
-  },
-  {
-    "id": "core-lex-0d34183c85f8117741fe84d4",
-    "lemma": "несмотря на то что",
-    "weight": 50
-  },
-  {
-    "id": "core-lex-1d5e4fba8c85b4ed628b201e",
-    "lemma": "со",
-    "weight": 50
-  },
-  {
-    "id": "core-lex-20b91c7aa8bb35fbd8c6b8e7",
-    "lemma": "пятнадцать",
-    "weight": 50
-  },
-  {
-    "id": "core-lex-22ae23ecf0e5ce762d09b4f0",
-    "lemma": "девятнадцать",
-    "weight": 50
-  },
-  {
-    "id": "core-lex-32a4c4759d4fcb564fd936fd",
-    "lemma": "семьдесят",
-    "weight": 50
-  },
-  {
-    "id": "core-lex-34da0d03f988811026189c76",
-    "lemma": "обо",
-    "weight": 50
-  },
-  {
     "id": "core-lex-3712f89fdb4a8b6fa7ff08f8",
     "lemma": "шестнадцать",
     "weight": 50
@@ -198,5 +48,155 @@
     "id": "core-lex-73eaa53b833294f48f340ad7",
     "lemma": "так что",
     "weight": 50
+  },
+  {
+    "id": "core-lex-8dfd841c5837820acb3ca9df",
+    "lemma": "об",
+    "weight": 50
+  },
+  {
+    "id": "core-lex-8e13d168ae53a9cde117ee57",
+    "lemma": "ко",
+    "weight": 50
+  },
+  {
+    "id": "core-lex-8ef092445997ec6039a97e01",
+    "lemma": "ни",
+    "weight": 50
+  },
+  {
+    "id": "core-lex-9a7870bc257167e4222f2b16",
+    "lemma": "изо",
+    "weight": 50
+  },
+  {
+    "id": "core-lex-9c6f737020443529c127c5b0",
+    "lemma": "восемьдесят",
+    "weight": 50
+  },
+  {
+    "id": "core-lex-9f4b8785921b158da0f79164",
+    "lemma": "четырнадцать",
+    "weight": 50
+  },
+  {
+    "id": "core-lex-a1adf6942abce5c5249affbc",
+    "lemma": "подо",
+    "weight": 50
+  },
+  {
+    "id": "core-lex-a43170f5643c7d21d32dd441",
+    "lemma": "пускай",
+    "weight": 50
+  },
+  {
+    "id": "core-lex-ae616be7186c4314730503f8",
+    "lemma": "одиннадцать",
+    "weight": 50
+  },
+  {
+    "id": "core-lex-b50e73610c5b91bc4eb554dc",
+    "lemma": "перед",
+    "weight": 50
+  },
+  {
+    "id": "core-lex-b65ec95394fce9919bc1cad9",
+    "lemma": "ж",
+    "weight": 50
+  },
+  {
+    "id": "core-lex-b67c4dabecc85cb2c71dfcfb",
+    "lemma": "потому что",
+    "weight": 50
+  },
+  {
+    "id": "core-lex-b963dabd0ca9abdce0163c22",
+    "lemma": "восемнадцать",
+    "weight": 50
+  },
+  {
+    "id": "core-lex-b9843c2063eebd46d6ca8ade",
+    "lemma": "шестьдесят",
+    "weight": 50
+  },
+  {
+    "id": "core-lex-bbed4202dc39a2e428e176a1",
+    "lemma": "себя",
+    "weight": 50
+  },
+  {
+    "id": "core-lex-bd156f23d2322fffffcd7cb8",
+    "lemma": "насчёт",
+    "weight": 50
+  },
+  {
+    "id": "core-lex-be84d3c27f723b1c64c7d34c",
+    "lemma": "влево",
+    "weight": 50
+  },
+  {
+    "id": "core-lex-c088b9005be779ed84b1a202",
+    "lemma": "семнадцать",
+    "weight": 50
+  },
+  {
+    "id": "core-lex-cbe3d26907ba0979073b951d",
+    "lemma": "девяносто",
+    "weight": 50
+  },
+  {
+    "id": "core-lex-cedafe59a17236e41a95f3cd",
+    "lemma": "б",
+    "weight": 50
+  },
+  {
+    "id": "core-lex-e68980403078e795041c86f7",
+    "lemma": "как будто",
+    "weight": 50
+  },
+  {
+    "id": "core-lex-ef9ac44adc839ff52d9bd443",
+    "lemma": "вправо",
+    "weight": 50
+  },
+  {
+    "id": "core-lex-f47776ceb727bc98bf994240",
+    "lemma": "сорок",
+    "weight": 50
+  },
+  {
+    "id": "core-lex-feeda671e8b0a88821a54e0b",
+    "lemma": "тридцать",
+    "weight": 50
+  },
+  {
+    "id": "ru-home-20261105-14f98f50",
+    "lemma": "губка",
+    "weight": 50
+  },
+  {
+    "id": "candidate-lex-1e429e4b2cd0d1a10c493e47",
+    "lemma": "читатель",
+    "weight": 49.99
+  },
+  {
+    "id": "candidate-lex-6687d3f9130bc13bb0eebc6f",
+    "lemma": "шнур",
+    "weight": 49.97
+  },
+  {
+    "id": "candidate-lex-d5aff8642c1d88ca67e075f0",
+    "lemma": "сельский",
+    "weight": 49.96
+  },
+  {
+    "id": "ru-noun-20261109-0026",
+    "lemma": "кошелёк",
+    "weight": 49.96
+  },
+  {
+    "id": "candidate-lex-b3e0fd0731706c2f00b53827",
+    "lemma": "разжечь",
+    "weight": 49.93
   }
 ]

@@ -1,5 +1,20 @@
 [
   {
+    "id": "candidate-lex-4c47fd24896e147ac351939a",
+    "lemma": "побить",
+    "weight": 54.15
+  },
+  {
+    "id": "candidate-lex-09e5859198a8e91b2a7e4696",
+    "lemma": "сидение",
+    "weight": 54.14
+  },
+  {
+    "id": "candidate-lex-61ee49f809e5e9b54c488feb",
+    "lemma": "трижды",
+    "weight": 54.13
+  },
+  {
     "id": "candidate-lex-a76ceb98629f625f65e8e7ab",
     "lemma": "погладить",
     "weight": 54.13
@@ -183,20 +198,5 @@
     "id": "candidate-lex-c593f92d0ec4c0f5b2234c7b",
     "lemma": "спортивный",
     "weight": 53.8
-  },
-  {
-    "id": "candidate-lex-eadc44a583fb54af8043d800",
-    "lemma": "вырастить",
-    "weight": 53.8
-  },
-  {
-    "id": "core-lex-95b25b08c5ef589698854e46",
-    "lemma": "ничто",
-    "weight": 53.8
-  },
-  {
-    "id": "candidate-lex-999ed8ebdfe00a39b71c2e17",
-    "lemma": "завязать",
-    "weight": 53.77
   }
 ]

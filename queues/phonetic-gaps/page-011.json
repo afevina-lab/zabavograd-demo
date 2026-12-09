@@ -1,5 +1,15 @@
 [
   {
+    "id": "lex-v2-d0b1d0b5d0bbd18bd0b920d0bcd0b5d0b4d0b2d0b5d0b4d18c",
+    "lemma": "белый медведь",
+    "weight": 66.76
+  },
+  {
+    "id": "candidate-lex-27635527530bb1cba58ac406",
+    "lemma": "вход",
+    "weight": 66.72
+  },
+  {
     "id": "candidate-lex-6927d67cf4fcc797194c4fd5",
     "lemma": "выиграть",
     "weight": 66.7
@@ -188,15 +198,5 @@
     "id": "candidate-lex-79275d707a4b982b6e248520",
     "lemma": "погулять",
     "weight": 65.9
-  },
-  {
-    "id": "candidate-lex-8b8d91c9bbc660573a4bea41",
-    "lemma": "парень",
-    "weight": 65.9
-  },
-  {
-    "id": "candidate-lex-bbb0c979c535d2915e263aa4",
-    "lemma": "встретить",
-    "weight": 65.89
   }
 ]

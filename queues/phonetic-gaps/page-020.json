@@ -1,5 +1,20 @@
 [
   {
+    "id": "candidate-lex-94c5de809a1bc37789587c4e",
+    "lemma": "похоже",
+    "weight": 60.6
+  },
+  {
+    "id": "candidate-lex-be0384b7d0d37c76cc7465b3",
+    "lemma": "столб",
+    "weight": 60.6
+  },
+  {
+    "id": "candidate-lex-f939b9f0dcf23c03932b34af",
+    "lemma": "идея",
+    "weight": 60.6
+  },
+  {
     "id": "modular-noun-dc6151a5473cd6c20366a9d0",
     "lemma": "остров",
     "weight": 60.57
@@ -183,20 +198,5 @@
     "id": "candidate-lex-5fdc1a5928509c84be9139ad",
     "lemma": "попасть",
     "weight": 60.13
-  },
-  {
-    "id": "candidate-lex-a2ac2a60bfa98e5397302494",
-    "lemma": "верхний",
-    "weight": 60.1
-  },
-  {
-    "id": "candidate-lex-bc497a1e205793d638aeded6",
-    "lemma": "текст",
-    "weight": 60.1
-  },
-  {
-    "id": "candidate-lex-be65c49557c5d42f970690ee",
-    "lemma": "молча",
-    "weight": 60.1
   }
 ]

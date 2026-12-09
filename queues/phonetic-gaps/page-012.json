@@ -1,5 +1,15 @@
 [
   {
+    "id": "candidate-lex-8b8d91c9bbc660573a4bea41",
+    "lemma": "парень",
+    "weight": 65.9
+  },
+  {
+    "id": "candidate-lex-bbb0c979c535d2915e263aa4",
+    "lemma": "встретить",
+    "weight": 65.89
+  },
+  {
     "id": "candidate-lex-3e8c338612f32ca663dc5042",
     "lemma": "количество",
     "weight": 65.84
@@ -188,15 +198,5 @@
     "id": "candidate-lex-2a0eea1183c4f3cc62bc05be",
     "lemma": "недолго",
     "weight": 65
-  },
-  {
-    "id": "candidate-lex-8874f62b15275d245ffcd547",
-    "lemma": "глоток",
-    "weight": 64.99
-  },
-  {
-    "id": "candidate-lex-42f0d20bb617c3e5c0b6a5a4",
-    "lemma": "иметь",
-    "weight": 64.92
   }
 ]

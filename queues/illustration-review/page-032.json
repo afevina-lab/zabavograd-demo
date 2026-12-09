@@ -1,100 +1,5 @@
 [
   {
-    "id": "ru-sem-20261105-d5613d0a",
-    "lemma": "варить",
-    "weight": 59.81
-  },
-  {
-    "id": "candidate-lex-72333e6fdc4185ced974bda3",
-    "lemma": "переодеться",
-    "weight": 59.8
-  },
-  {
-    "id": "candidate-lex-831fc67f1e00b553943ee86d",
-    "lemma": "вина",
-    "weight": 59.8
-  },
-  {
-    "id": "candidate-lex-918b3ed1007e159c88be761b",
-    "lemma": "покормить",
-    "weight": 59.8
-  },
-  {
-    "id": "candidate-lex-b950f0094ac161926ddfb5d4",
-    "lemma": "звонить",
-    "weight": 59.8
-  },
-  {
-    "id": "candidate-lex-de912fd46d9d886a8949003e",
-    "lemma": "участок",
-    "weight": 59.8
-  },
-  {
-    "id": "candidate-lex-ef683058bba751def6822d60",
-    "lemma": "лента",
-    "weight": 59.8
-  },
-  {
-    "id": "ru-attr-20261109-175",
-    "lemma": "слабо",
-    "weight": 59.8
-  },
-  {
-    "id": "ru-sem-20261105-dc3979a9",
-    "lemma": "печь",
-    "weight": 59.79
-  },
-  {
-    "id": "candidate-lex-883f28ec9be0f125fb8f065e",
-    "lemma": "прекрасный",
-    "weight": 59.77
-  },
-  {
-    "id": "candidate-lex-7ffe81a80c351b0e076a6d14",
-    "lemma": "стихотворение",
-    "weight": 59.75
-  },
-  {
-    "id": "candidate-lex-9e24f10573d42545c0d72340",
-    "lemma": "пение",
-    "weight": 59.74
-  },
-  {
-    "id": "candidate-lex-ff5bda814d9366533dfcaf7a",
-    "lemma": "собственный",
-    "weight": 59.73
-  },
-  {
-    "id": "candidate-lex-e60d3b2669993379338e0bc6",
-    "lemma": "увеличение",
-    "weight": 59.71
-  },
-  {
-    "id": "candidate-lex-35e088195bb9b753fb76b3e2",
-    "lemma": "солнечно",
-    "weight": 59.7
-  },
-  {
-    "id": "candidate-lex-492f7caf7c65a13dc1be8bbf",
-    "lemma": "будущий",
-    "weight": 59.7
-  },
-  {
-    "id": "candidate-lex-63cde7aa8877a3c17f6d6d0c",
-    "lemma": "чувство",
-    "weight": 59.7
-  },
-  {
-    "id": "candidate-lex-8578eb30b7d4fa19a795413b",
-    "lemma": "богатый",
-    "weight": 59.7
-  },
-  {
-    "id": "candidate-lex-f0170579d0a144da72650ca4",
-    "lemma": "рождение",
-    "weight": 59.7
-  },
-  {
     "id": "candidate-lex-f2e9bc72d6a3337ee4dfa849",
     "lemma": "прятки",
     "weight": 59.68
@@ -198,5 +103,100 @@
     "id": "core-lex-9ab4438d0343a0a74b7c47da",
     "lemma": "благодаря",
     "weight": 59.5
+  },
+  {
+    "id": "lex-v2-d0b2d0bed0bbd188d0b5d0b1d0bdd0b8d186d0b0",
+    "lemma": "волшебница",
+    "weight": 59.5
+  },
+  {
+    "id": "ru-home-20261105-3bc32fc",
+    "lemma": "средство для мытья посуды",
+    "weight": 59.48
+  },
+  {
+    "id": "ru-home-20261105-a0e6fb39",
+    "lemma": "гладильная доска",
+    "weight": 59.48
+  },
+  {
+    "id": "ru-home-20261105-d44bce60",
+    "lemma": "сушилка для белья",
+    "weight": 59.48
+  },
+  {
+    "id": "ru-home-20261105-f5cb09d3",
+    "lemma": "стиральный порошок",
+    "weight": 59.48
+  },
+  {
+    "id": "candidate-lex-2f4977de3ea5feddf820594e",
+    "lemma": "ежедневно",
+    "weight": 59.47
+  },
+  {
+    "id": "modular-noun-5855ad0b18913f89d3cbf54c",
+    "lemma": "покупка",
+    "weight": 59.46
+  },
+  {
+    "id": "candidate-lex-041d943d6421cd945d2aadb3",
+    "lemma": "отличие",
+    "weight": 59.45
+  },
+  {
+    "id": "ru-editorial-gap-20261123-2d7a9783377d7d54",
+    "lemma": "шерсть",
+    "weight": 59.45
+  },
+  {
+    "id": "candidate-lex-ffaf6589951716000b3d83ef",
+    "lemma": "вдох",
+    "weight": 59.44
+  },
+  {
+    "id": "candidate-lex-21c76166fe768d5de88a8899",
+    "lemma": "всякий",
+    "weight": 59.4
+  },
+  {
+    "id": "candidate-lex-21cd63badb44d1e74b35bbd3",
+    "lemma": "вовремя",
+    "weight": 59.4
+  },
+  {
+    "id": "candidate-lex-244c71338f3e3c5cce1abdc8",
+    "lemma": "село",
+    "weight": 59.4
+  },
+  {
+    "id": "candidate-lex-271b3579f046850f9ff65d25",
+    "lemma": "кругом",
+    "weight": 59.4
+  },
+  {
+    "id": "candidate-lex-5a4570f84422ac0825f4c556",
+    "lemma": "молочный",
+    "weight": 59.4
+  },
+  {
+    "id": "candidate-lex-675036f34bd71ffbb041575b",
+    "lemma": "отдохнуть",
+    "weight": 59.4
+  },
+  {
+    "id": "candidate-lex-6835c3c656f8069efe6994db",
+    "lemma": "восток",
+    "weight": 59.4
+  },
+  {
+    "id": "candidate-lex-72034a726d25972324a7b661",
+    "lemma": "техника",
+    "weight": 59.4
+  },
+  {
+    "id": "ru-action-20261109-0023",
+    "lemma": "глотать",
+    "weight": 59.4
   }
 ]

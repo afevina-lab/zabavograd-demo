@@ -1,5 +1,20 @@
 [
   {
+    "id": "candidate-lex-e8563941fc25e2210c46ea77",
+    "lemma": "трудиться",
+    "weight": 50.99
+  },
+  {
+    "id": "candidate-lex-e78a1e8ba4b948a16dfa26b9",
+    "lemma": "поздравлять",
+    "weight": 50.98
+  },
+  {
+    "id": "candidate-lex-142892f6dd29e1db6be24455",
+    "lemma": "рогатый",
+    "weight": 50.96
+  },
+  {
     "id": "candidate-lex-88861ed0c9fab4095d9ca244",
     "lemma": "закрытие",
     "weight": 50.95
@@ -182,21 +197,6 @@
   {
     "id": "candidate-lex-46b3dc2fd654204de7f8afb1",
     "lemma": "толстяк",
-    "weight": 50.7
-  },
-  {
-    "id": "candidate-lex-65b49fcbe5820d96697898c6",
-    "lemma": "дружный",
-    "weight": 50.7
-  },
-  {
-    "id": "candidate-lex-6d43dae8c08abf1398307748",
-    "lemma": "взлететь",
-    "weight": 50.7
-  },
-  {
-    "id": "candidate-lex-79fc5385c0db86cc09e32e42",
-    "lemma": "заря",
     "weight": 50.7
   }
 ]

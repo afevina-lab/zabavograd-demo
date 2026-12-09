@@ -1,25 +1,5 @@
 [
   {
-    "id": "core-lex-6358a2fc135ac643df7778cc",
-    "lemma": "что-нибудь",
-    "weight": 68.32
-  },
-  {
-    "id": "candidate-lex-e57463419d0090902c3ff0f7",
-    "lemma": "возраст",
-    "weight": 68.3
-  },
-  {
-    "id": "candidate-lex-5d6df0f79b04e5a1d9a731a9",
-    "lemma": "ребята",
-    "weight": 68.2
-  },
-  {
-    "id": "candidate-lex-f680543211dc38cea1ec3c8f",
-    "lemma": "фото",
-    "weight": 68.2
-  },
-  {
     "id": "core-lex-79a5900daed260d6b0628e06",
     "lemma": "пусть",
     "weight": 68.2
@@ -165,11 +145,6 @@
     "weight": 67.7
   },
   {
-    "id": "ru-home-20261105-444ca938",
-    "lemma": "чайник",
-    "weight": 67.7
-  },
-  {
     "id": "useful-20261113-d0b7d0b0d0bb",
     "lemma": "зал",
     "weight": 67.7
@@ -198,5 +173,30 @@
     "id": "candidate-lex-72be70d90bb760e7394ad0da",
     "lemma": "заснуть",
     "weight": 67.6
+  },
+  {
+    "id": "candidate-lex-b09f761b315b28850319310a",
+    "lemma": "постель",
+    "weight": 67.6
+  },
+  {
+    "id": "candidate-lex-f095dc6826447dedffc448df",
+    "lemma": "подумать",
+    "weight": 67.6
+  },
+  {
+    "id": "modular-noun-e9693d582998baffb250aed3",
+    "lemma": "Снегурочка",
+    "weight": 67.6
+  },
+  {
+    "id": "candidate-lex-fda52e82756a83a357b17e30",
+    "lemma": "газета",
+    "weight": 67.57
+  },
+  {
+    "id": "candidate-lex-74f25f2ae0d9870787a0c2e2",
+    "lemma": "поймать",
+    "weight": 67.56
   }
 ]

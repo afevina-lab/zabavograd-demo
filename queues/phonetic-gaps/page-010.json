@@ -1,5 +1,15 @@
 [
   {
+    "id": "candidate-lex-72be70d90bb760e7394ad0da",
+    "lemma": "заснуть",
+    "weight": 67.6
+  },
+  {
+    "id": "candidate-lex-b09f761b315b28850319310a",
+    "lemma": "постель",
+    "weight": 67.6
+  },
+  {
     "id": "candidate-lex-f095dc6826447dedffc448df",
     "lemma": "подумать",
     "weight": 67.6
@@ -188,15 +198,5 @@
     "id": "candidate-lex-977663ecc157d0f501ad1a7f",
     "lemma": "одеть",
     "weight": 66.77
-  },
-  {
-    "id": "lex-v2-d0b1d0b5d0bbd18bd0b920d0bcd0b5d0b4d0b2d0b5d0b4d18c",
-    "lemma": "белый медведь",
-    "weight": 66.76
-  },
-  {
-    "id": "candidate-lex-27635527530bb1cba58ac406",
-    "lemma": "вход",
-    "weight": 66.72
   }
 ]

@@ -1,5 +1,15 @@
 [
   {
+    "id": "candidate-lex-bdddb5676284da8771eb3c91",
+    "lemma": "память",
+    "weight": 63.5
+  },
+  {
+    "id": "candidate-lex-be332131520a5246a4f182b1",
+    "lemma": "остановиться",
+    "weight": 63.5
+  },
+  {
     "id": "candidate-lex-79f9f8ff8e54d55544384407",
     "lemma": "победитель",
     "weight": 63.4
@@ -187,16 +197,6 @@
   {
     "id": "candidate-lex-648d447a14f707a1fc9a0e60",
     "lemma": "сезон",
-    "weight": 62.71
-  },
-  {
-    "id": "candidate-lex-7800d0c36480cb9fdd04d31f",
-    "lemma": "точка",
-    "weight": 62.71
-  },
-  {
-    "id": "candidate-lex-e79e7258a7b19e9cb359c4c1",
-    "lemma": "пример",
     "weight": 62.71
   }
 ]

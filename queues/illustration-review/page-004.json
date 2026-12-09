@@ -75,11 +75,6 @@
     "weight": 79.14
   },
   {
-    "id": "lex-v2-d181d0b5d0bcd18cd18f",
-    "lemma": "семья",
-    "weight": 79
-  },
-  {
     "id": "ru-action-20261109-0201",
     "lemma": "смотреть",
     "weight": 78.9
@@ -197,6 +192,11 @@
   {
     "id": "core-lex-563a720e2cf548efec5b287d",
     "lemma": "только",
+    "weight": 77.8
+  },
+  {
+    "id": "core-lex-bd50ecf5f8aab01e600ae4a5",
+    "lemma": "если",
     "weight": 77.8
   }
 ]

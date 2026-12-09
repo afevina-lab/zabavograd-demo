@@ -1,5 +1,20 @@
 [
   {
+    "id": "candidate-lex-31f827cc70640d3eaa0f9856",
+    "lemma": "праздничный",
+    "weight": 54.5
+  },
+  {
+    "id": "candidate-lex-33912c731d53f3982da4f0fe",
+    "lemma": "салют",
+    "weight": 54.5
+  },
+  {
+    "id": "candidate-lex-bf99a8afe6ef49a620bf8eb0",
+    "lemma": "книжный",
+    "weight": 54.5
+  },
+  {
     "id": "candidate-lex-d52ccda15f117a9c51777e19",
     "lemma": "выгнать",
     "weight": 54.5
@@ -183,20 +198,5 @@
     "id": "candidate-lex-3aebab921fa7dabd1ab5cc9d",
     "lemma": "выигрывать",
     "weight": 54.15
-  },
-  {
-    "id": "candidate-lex-4c47fd24896e147ac351939a",
-    "lemma": "побить",
-    "weight": 54.15
-  },
-  {
-    "id": "candidate-lex-09e5859198a8e91b2a7e4696",
-    "lemma": "сидение",
-    "weight": 54.14
-  },
-  {
-    "id": "candidate-lex-61ee49f809e5e9b54c488feb",
-    "lemma": "трижды",
-    "weight": 54.13
   }
 ]

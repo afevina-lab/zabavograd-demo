@@ -1,25 +1,5 @@
 [
   {
-    "id": "candidate-lex-6e9df6b20d8988025ae831dc",
-    "lemma": "бить",
-    "weight": 70.38
-  },
-  {
-    "id": "ru-attr-20261109-156",
-    "lemma": "раньше",
-    "weight": 70.32
-  },
-  {
-    "id": "candidate-lex-03a7d4afe8f1205a7a751d65",
-    "lemma": "уехать",
-    "weight": 70.3
-  },
-  {
-    "id": "candidate-lex-22fc5dcfb878280b43cb2e8b",
-    "lemma": "ясно",
-    "weight": 70.3
-  },
-  {
     "id": "candidate-lex-4b742b296081bf4c0ef9ce0c",
     "lemma": "рассказать",
     "weight": 70.3
@@ -198,5 +178,25 @@
     "id": "core-lex-1d5ef0395dfc52d997ed128b",
     "lemma": "мимо",
     "weight": 69.7
+  },
+  {
+    "id": "ru-action-20261109-0012",
+    "lemma": "вставать",
+    "weight": 69.7
+  },
+  {
+    "id": "ru-attr-20261109-139",
+    "lemma": "справа",
+    "weight": 69.7
+  },
+  {
+    "id": "candidate-lex-ebb24bc123731620e21cd988",
+    "lemma": "обратно",
+    "weight": 69.63
+  },
+  {
+    "id": "candidate-lex-be6731ccd51fc6b19c8936b3",
+    "lemma": "пешком",
+    "weight": 69.61
   }
 ]
