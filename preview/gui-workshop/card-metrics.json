@@ -1,5 +1,5 @@
 {
-  "target": 2.064246989383505,
+  "target": 1.8038057804297223,
   "motifs": {
     "eucalyptus": {
       "width": 1998,
@@ -11,9 +11,9 @@
         1962
       ],
       "root": "bl",
-      "maximum": 4.954846714682585,
-      "size": 38.837,
-      "coverage": 2.0717
+      "maximum": 4.314801136237479,
+      "size": 36.22,
+      "coverage": 1.7978
     },
     "oak": {
       "width": 2000,
@@ -25,9 +25,9 @@
         1962
       ],
       "root": "tl",
-      "maximum": 7.039738213411135,
-      "size": 32.501,
-      "coverage": 2.0698
+      "maximum": 6.089942758854466,
+      "size": 30.833,
+      "coverage": 1.7676
     },
     "sparkle": {
       "width": 1877,
@@ -39,9 +39,9 @@
         1962
       ],
       "root": "tl",
-      "maximum": 2.064246989383505,
-      "size": 59.835,
-      "coverage": 2.0642
+      "maximum": 1.8038057804297223,
+      "size": 55.833,
+      "coverage": 1.7917
     },
     "scroll": {
       "width": 2000,
@@ -53,9 +53,9 @@
         1962
       ],
       "root": "tl",
-      "maximum": 4.979073421394863,
-      "size": 38.5,
-      "coverage": 2.0691
+      "maximum": 4.33683707761773,
+      "size": 36.166,
+      "coverage": 1.7927
     },
     "confetti": {
       "width": 2000,
@@ -67,9 +67,9 @@
         1941
       ],
       "root": "tl",
-      "maximum": 3.9158088225014627,
-      "size": 43.502,
-      "coverage": 2.0743
+      "maximum": 3.37682791982391,
+      "size": 40.944,
+      "coverage": 1.7987
     },
     "snow": {
       "width": 2000,
@@ -81,9 +81,9 @@
         1962
       ],
       "root": "tl",
-      "maximum": 5.047819374358868,
-      "size": 38.17,
-      "coverage": 2.0647
+      "maximum": 4.401560048598149,
+      "size": 36.5,
+      "coverage": 1.8089
     },
     "folk": {
       "width": 2000,
@@ -95,9 +95,9 @@
         1962
       ],
       "root": "tl",
-      "maximum": 6.150669063350782,
-      "size": 34.83,
-      "coverage": 2.0479
+      "maximum": 5.322648582655421,
+      "size": 33.5,
+      "coverage": 1.785
     },
     "rose": {
       "width": 2000,
@@ -109,9 +109,9 @@
         1962
       ],
       "root": "tl",
-      "maximum": 4.3375015439796965,
-      "size": 41.503,
-      "coverage": 2.0812
+      "maximum": 3.758218453842696,
+      "size": 39.167,
+      "coverage": 1.8056
     },
     "wild": {
       "width": 2000,
@@ -123,9 +123,9 @@
         1926
       ],
       "root": "bl",
-      "maximum": 5.006138912613957,
-      "size": 38.558,
-      "coverage": 2.0714
+      "maximum": 4.35129086570921,
+      "size": 36.166,
+      "coverage": 1.7941
     },
     "engraving": {
       "width": 2000,
@@ -137,12 +137,222 @@
         1962
       ],
       "root": "tl",
-      "maximum": 5.578928653253327,
+      "maximum": 4.856854373479766,
+      "size": 34.169,
+      "coverage": 1.8223
+    },
+    "acanthus": {
+      "width": 2000,
+      "height": 2000,
+      "bbox": [
+        38,
+        38,
+        1962,
+        1962
+      ],
+      "root": "tl",
+      "maximum": 5.630187956810344,
+      "size": 32.501,
+      "coverage": 1.8258
+    },
+    "deco": {
+      "width": 2000,
+      "height": 2000,
+      "bbox": [
+        38,
+        38,
+        1962,
+        1962
+      ],
+      "root": "tl",
+      "maximum": 4.36767884301275,
+      "size": 37.164,
+      "coverage": 1.8005
+    },
+    "nouveau": {
+      "width": 2000,
+      "height": 2000,
+      "bbox": [
+        38,
+        38,
+        1962,
+        1962
+      ],
+      "root": "tl",
+      "maximum": 5.899181703096364,
+      "size": 31.832,
+      "coverage": 1.7655
+    },
+    "ornrose": {
+      "width": 2000,
+      "height": 2000,
+      "bbox": [
+        38,
+        38,
+        1962,
+        1962
+      ],
+      "root": "tl",
+      "maximum": 5.513491874349411,
+      "size": 32.836,
+      "coverage": 1.8284
+    },
+    "celtic": {
+      "width": 2000,
+      "height": 2000,
+      "bbox": [
+        38,
+        38,
+        1962,
+        1962
+      ],
+      "root": "tl",
+      "maximum": 4.815127859610757,
+      "size": 34.833,
+      "coverage": 1.7789
+    },
+    "greek": {
+      "width": 2000,
+      "height": 2000,
+      "bbox": [
+        38,
+        38,
+        1962,
+        1962
+      ],
+      "root": "tl",
+      "maximum": 4.7662106355078,
+      "size": 35.502,
+      "coverage": 1.839
+    },
+    "baroque": {
+      "width": 2000,
+      "height": 2000,
+      "bbox": [
+        38,
+        38,
+        1962,
+        1962
+      ],
+      "root": "tl",
+      "maximum": 5.175936383595773,
+      "size": 33.165,
+      "coverage": 1.7819
+    },
+    "gothic": {
+      "width": 2000,
+      "height": 2000,
+      "bbox": [
+        38,
+        38,
+        1962,
+        1962
+      ],
+      "root": "tl",
+      "maximum": 5.589497615733511,
+      "size": 32.836,
+      "coverage": 1.8129
+    },
+    "lace": {
+      "width": 2000,
+      "height": 2000,
+      "bbox": [
+        38,
+        38,
+        1962,
+        1962
+      ],
+      "root": "tl",
+      "maximum": 8.633207495904239,
+      "size": 26.5,
+      "coverage": 1.825
+    },
+    "western": {
+      "width": 2000,
+      "height": 2000,
+      "bbox": [
+        38,
+        38,
+        1962,
+        1962
+      ],
+      "root": "tl",
+      "maximum": 3.5219217156653047,
+      "size": 40.5,
+      "coverage": 1.8108
+    },
+    "holly": {
+      "width": 2000,
+      "height": 2000,
+      "bbox": [
+        38,
+        38,
+        1962,
+        1962
+      ],
+      "root": "tl",
+      "maximum": 7.884288117219761,
+      "size": 27.498,
+      "coverage": 1.7844
+    },
+    "quilt": {
+      "width": 2000,
+      "height": 2000,
+      "bbox": [
+        38,
+        38,
+        1962,
+        1962
+      ],
+      "root": "tl",
+      "maximum": 5.834550836364138,
+      "size": 32.167,
+      "coverage": 1.8251
+    },
+    "music": {
+      "width": 2000,
+      "height": 1842,
+      "bbox": [
+        38,
+        38,
+        1962,
+        1805
+      ],
+      "root": "tl",
+      "maximum": 4.16846722248291,
       "size": 36.5,
-      "coverage": 2.0737
+      "coverage": 1.8183
+    },
+    "shell": {
+      "width": 2000,
+      "height": 2000,
+      "bbox": [
+        38,
+        38,
+        1962,
+        1962
+      ],
+      "root": "tl",
+      "maximum": 5.271409015723018,
+      "size": 33.5,
+      "coverage": 1.7744
+    },
+    "farmhouse": {
+      "width": 2000,
+      "height": 2000,
+      "bbox": [
+        38,
+        38,
+        1962,
+        1962
+      ],
+      "root": "tl",
+      "maximum": 7.158174408275435,
+      "size": 29.5,
+      "coverage": 1.7996
     }
   },
   "complete": true,
-  "measured": 10,
-  "total": 10
+  "measured": 25,
+  "total": 25
 }
