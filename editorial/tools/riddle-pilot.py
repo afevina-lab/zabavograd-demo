@@ -15,7 +15,7 @@ SOURCE = {
     "title": "В. И. Даль. Пословицы русского народа. Загадки",
     "collector": "Владимир Иванович Даль",
     "original_publication": "1862; 1879",
-    "url": "https://ru.wikisource.org/w/index.php?oldid=2242965",
+    "url": "https://ru.wikisource.org/w/index.php?oldid=2242965&title=Пословицы_русского_народа_(Даль)/Загадки",
     "attribution": "В. И. Даль; участники русской Викитеки (история редакций по ссылке)",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -23,8 +23,8 @@ SOURCE = {
     "changes": "Extracted text and explicit answer; trimmed outer whitespace; added metadata and library links.",
 }
 CATALOGS = [
-    {"url":"https://zagadki-otveti.ru/","priority":1,"mode":"discovery_only","rights":"unconfirmed"},
-    {"url":"https://riddle.su/","priority":2,"mode":"discovery_only","rights":"unconfirmed"},
+    {"url":"https://zagadki-otveti.ru/","priority":2,"mode":"discovery_only","rights":"unconfirmed"},
+    {"url":"https://riddle.su/","priority":1,"mode":"discovery_only","rights":"unconfirmed"},
     {"url":"https://elib.shpl.ru/ru/nodes/96638-sadovnikov-d-n-zagadki-russkogo-naroda-locale-nil-spb-1876","mode":"future_adapter","rights":"historical_original; digital edition to verify"},
 ]
 def norm(s):
@@ -35,7 +35,7 @@ def extract(html):
     soup=BeautifulSoup(html,"html.parser")
     for el in soup.select("sup, .mw-editsection, .reference, .reflist, .navbox, table, style, script"):
         el.decompose()
-    blocks=soup.select("pre, p, li, div.poem")
+    blocks=soup.select("pre, dd, p, li, div.poem")
     last=None
     rows=[]
     seen=set()
@@ -74,10 +74,28 @@ def extract(html):
         # Unresolved fragments are not carried to the next paragraph.
     return rows
 
+def extract_wikitext(raw):
+    # In this specific historical chapter each riddle occupies a line with
+    # a parenthesized answer. MediaWiki indentation may render as dd, not pre.
+    lines=[]
+    for line in raw.splitlines():
+        line=line.strip()
+        if not line or line.startswith(("{{","}}","[[","==","<!--","<ref","<poem","</poem")):
+            continue
+        line=re.sub(r"^\s*[:*#;]+\s*", "", line)
+        line=re.sub(r"<ref\b[^>]*>.*?</ref>|<ref\b[^>]*/>", "", line)
+        line=re.sub(r"\[\[(?:[^|\]]+\|)?([^\]]+)\]\]",r"\1",line)
+        line=line.replace("'''","").replace("''","")
+        if re.fullmatch(r".+?\s*\([^()]+\)\s*[.!?]?",line) and not any(x in line for x in ("{{","}}","<",">")):
+            lines.append(line)
+    from html import escape
+    return extract("<pre>"+escape("\n".join(lines))+"</pre>")
+
 def selftest():
     rows=extract("<p>Два конца, два кольца<br>А в середке гвоздик (ножницы).</p><p>Маленькая загадка (то же).</p><p>Без ответа.</p>")
     assert rows==[("Два конца, два кольца\nА в середке гвоздик","ножницы"),("Маленькая загадка","ножницы")], rows
     assert extract("<pre>Два конца, два кольца (ножницы).\nМаленькая загадка (то же).</pre>")==[("Два конца, два кольца","ножницы"),("Маленькая загадка","ножницы")]
+    assert extract_wikitext("== Загадки ==\n: Два конца, два кольца (ножницы).\n: Маленькая загадка (то же).")==[("Два конца, два кольца","ножницы"),("Маленькая загадка","ножницы")]
     assert textkey("Ёж!")==textkey("еж")
     assert extract("<p>Незнакомый ответ (то же).</p>")==[]
 def read_words():
@@ -105,13 +123,25 @@ def main():
     if "--test" in sys.argv:
         return
     words=read_words()
-    params=urllib.parse.urlencode({"action":"parse","oldid":"2242965","prop":"text|revid","format":"json","formatversion":"2"})
+    params=urllib.parse.urlencode({"action":"parse","oldid":"2242965","prop":"text|wikitext|revid","format":"json","formatversion":"2"})
     req=urllib.request.Request("https://ru.wikisource.org/w/api.php?"+params,headers={"User-Agent":"ZabavogradRiddlesPilot/1.0 (https://github.com/afevina-lab/zabavograd-demo)"})
     with urllib.request.urlopen(req,timeout=45) as response:
         data=json.load(response)["parse"]
     assert data["revid"]==2242965
-    rows=extract(data["text"])
-    assert len(rows)>=25, f"Unexpected source format: {len(rows)} extracted"
+    assert "Даль" in data["title"] and "Загадки" in data["title"], data["title"]
+    rows=extract_wikitext(data["wikitext"])
+    if len(rows)<25:
+        rows=extract(data["text"])
+    if len(rows)<25:
+        # Historical page contains line-per-riddle text, including possible
+        # definition-list or blockquote rendering; recover only explicit answers.
+        soup=BeautifulSoup(data["text"],"html.parser")
+        for el in soup.select("sup, .mw-editsection, .reference, .reflist, .navbox, table, style, script"):
+            el.decompose()
+        for br in soup.find_all("br"):br.replace_with("\n")
+        from html import escape
+        rows=extract("<pre>"+escape(soup.get_text("\n"))+"</pre>")
+    assert len(rows)>=25, f"Unexpected source format: {len(rows)} extracted; title={data['title']}"
     counts=collections.Counter()
     rejects=collections.Counter()
     candidates=[]
