@@ -578,6 +578,66 @@
     "text_sha256": "14044eb6030a1ee40393dab9143ed36a9eb8e404e9f65d05773afab7ee13eeeb"
   },
   {
+    "id": "riddle-a17e102746dd737900bc5371",
+    "word_id": "ru-r-add-d0b2d0b5d182d0b5d180",
+    "lemma": "ветер",
+    "answer": "ветер",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_veter.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 16,
+      "characters": 94,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "16d222477fa6938e793fc6e299ac45a33b4f50af72f1e4f7baab6a6a3a8c3c19"
+  },
+  {
+    "id": "riddle-a7ca623880531687f4a861ac",
+    "word_id": "ru-r-add-d0b2d0b5d182d0b5d180",
+    "lemma": "ветер",
+    "answer": "ветер",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_veter.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 16,
+      "characters": 96,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "deb757c014bae86dc7737593d97bf15659cdee16eb74879eddc14015493e3cf1"
+  },
+  {
     "id": "riddle-349a2731d5f005fa98ea8a56",
     "word_id": "ru-noun-20261109-0055",
     "lemma": "вода",
@@ -610,6 +670,36 @@
       "original_word_id": "ru-noun-20261109-0055"
     },
     "text_sha256": "d5cfc5651c897a68b126c8f8aa7cc6d00c13501f2d79a992a0846d9b9f8acf2a"
+  },
+  {
+    "id": "riddle-58691ef05a10acc0413ffc4e",
+    "word_id": "ru-noun-20261109-0055",
+    "lemma": "вода",
+    "answer": "вода",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_vodu.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "unclassified",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 6,
+      "characters": 35,
+      "lines": 1
+    },
+    "short_clue_candidate": true,
+    "text_sha256": "89421795e9b50dbe44f351fb19193fc58f95121e4a6ff683ccba929d2684959d"
   },
   {
     "id": "riddle-1703a97a432c69f8eb7adb5d",
@@ -1042,6 +1132,36 @@
     "text_sha256": "a0bb1a645239937f3581cda6e27611d1940e9ce15f9e8f18ca2c51daa1d6a16b"
   },
   {
+    "id": "riddle-c3cc4199d6416b792776c447",
+    "word_id": "ru-home-20261105-f31fd446",
+    "lemma": "дверь",
+    "answer": "дверь",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_dver.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "unclassified",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 4,
+      "characters": 19,
+      "lines": 1
+    },
+    "short_clue_candidate": true,
+    "text_sha256": "879a080aaa94ab7b7df22acaa5259f582b07af80e58b151ab62824ef5831007b"
+  },
+  {
     "id": "riddle-1e0cffe3228340f6e0ad0898",
     "word_id": "ru-noun-extra-20261109-030",
     "lemma": "дождь",
@@ -1074,6 +1194,126 @@
       "original_word_id": "ru-noun-extra-20261109-030"
     },
     "text_sha256": "15c3b90f61815123900c35485e12f15e9a789107891e0ea9d5ce47ef95449409"
+  },
+  {
+    "id": "riddle-76330d8605191a19c447dd71",
+    "word_id": "ru-noun-extra-20261109-030",
+    "lemma": "дождь",
+    "answer": "дождь",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_dozhd.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 16,
+      "characters": 90,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "3c1d8920e023eea7b6c4497277447c5f0ea7dde52e29015379547b84b5820790"
+  },
+  {
+    "id": "riddle-14e6fb8133c0dbf3b8265a67",
+    "word_id": "ru-noun-extra-20261109-030",
+    "lemma": "дождь",
+    "answer": "дождь",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_dozhd.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 17,
+      "characters": 95,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "70cd4e797887f8aab664270d6cacc586c18fce50ef6a49404ecd92ce40051238"
+  },
+  {
+    "id": "riddle-a9ec1805d394e5d1eae888a8",
+    "word_id": "ru-noun-extra-20261109-030",
+    "lemma": "дождь",
+    "answer": "дождь",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_dozhd.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 19,
+      "characters": 97,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "610d46afb88c8a9ff1b7146d0429fadca1d20d2822b526c5af019795d93649f5"
+  },
+  {
+    "id": "riddle-142603a539f3d47689a10f68",
+    "word_id": "ru-noun-extra-20261109-030",
+    "lemma": "дождь",
+    "answer": "дождь",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_dozhd.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 20,
+      "characters": 80,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "8f11903b3c6acd62e9d91d68c3e1d5c961eb9092608e9b604c44ddc01d5b287d"
   },
   {
     "id": "riddle-4158e01a3110eeae606f3ff0",
@@ -1914,6 +2154,36 @@
     "text_sha256": "b7c6a8d972dfb7d20bf93255d33dd2e5611f93e384d9f922cb34cc2673247263"
   },
   {
+    "id": "riddle-629d752d6f968bd354647af4",
+    "word_id": "ru-noun-extra-20261109-040",
+    "lemma": "книга",
+    "answer": "книга",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_knigu.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 19,
+      "characters": 96,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "8c1ec1d82aa2c3b29f0d13091c1bdf14aa2dbdec58b3b4a4c3a4bc9018295d0f"
+  },
+  {
     "id": "riddle-03af8e09ec31de16372ec169",
     "word_id": "ru-r-030",
     "lemma": "комар",
@@ -2210,6 +2480,66 @@
       "original_word_id": "lex-v2-d0bad0bed182"
     },
     "text_sha256": "ac56c495488d17a7262462faf1e20cfd82389f984c5ac35399371283ff55f85c"
+  },
+  {
+    "id": "riddle-2313e2d7fcc7cde5ce9d2346",
+    "word_id": "lex-v2-d0bad0bed182",
+    "lemma": "кот",
+    "answer": "кот",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_kota.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 19,
+      "characters": 100,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "c623c1579971ac0ca3eef8d5f4526f5bf9b541c53a68f41b624a29fa310a1166"
+  },
+  {
+    "id": "riddle-6d2d1997fa85fe621a03dd29",
+    "word_id": "lex-v2-d0bad0bed182",
+    "lemma": "кот",
+    "answer": "кот",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_kota.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 6,
+      "characters": 39,
+      "lines": 2
+    },
+    "short_clue_candidate": true,
+    "text_sha256": "6a3ecaf48ae3382c7ae8dd3d148de68bb5d5b33dc10ae8fce6cbb1425846190e"
   },
   {
     "id": "riddle-8713e0134bb9490df3d27ba4",
@@ -2586,6 +2916,36 @@
     "text_sha256": "3ff7853bd67e0ace5ea0fb7166c2f571010b4a1583804ece997a7d99e45b73bc"
   },
   {
+    "id": "riddle-a685cd73a078c519d89a9391",
+    "word_id": "ru-new-20261102-0016",
+    "lemma": "крокодил",
+    "answer": "крокодил",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/glyante-ka-plyvet-brevno-nu-i-strashnoe-ono/",
+    "source_record_id": "3856",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 18,
+      "characters": 104,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "07c64ecf188626b89f0387e93a425d8a320fc8a714e9ea085ba312dbbc13dc82"
+  },
+  {
     "id": "riddle-e37edf0ed6ac0e8eead003dd",
     "word_id": "ru-r-041",
     "lemma": "кролик",
@@ -2852,6 +3212,66 @@
       "original_word_id": "ru-r-extra-003"
     },
     "text_sha256": "c4a4ada7740b3aad59205f6bcc8c2348822501ebddba1cf6fe5d335b06a8a9b0"
+  },
+  {
+    "id": "riddle-f49e89442b759196a2b87d75",
+    "word_id": "ru-r-extra-003",
+    "lemma": "крот",
+    "answer": "крот",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/kto-s-rozhdeniya-slepoj-a-zhivyot-pod/",
+    "source_record_id": "3876",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 16,
+      "characters": 86,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "df3a9ed80e6e63c6367def9fc2f04245927c9640145aa36cf7a59c640903d017"
+  },
+  {
+    "id": "riddle-0cc4cbb05e90f23d01eb66b7",
+    "word_id": "ru-r-extra-003",
+    "lemma": "крот",
+    "answer": "крот",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/kto-bez-pluga-i-lopat-pereryl-vishnyovyj/",
+    "source_record_id": "3873",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 17,
+      "characters": 87,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "6367a2fdc0320c4c5c27c7ed2720c7562f64fd47de5d66bc04e927ffeda37f11"
   },
   {
     "id": "riddle-d42473830b4945a427940ea3",
@@ -3396,6 +3816,126 @@
     "text_sha256": "83b0ff29ad41d1016f6e0c99e53abe9173465d37f9c2fbf83df000dc10246741"
   },
   {
+    "id": "riddle-fcaa86e8cc8dc4eabb5be693",
+    "word_id": "lex-v2-d0bbd18fd0b3d183d188d0bad0b0",
+    "lemma": "лягушка",
+    "answer": "лягушка",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/pereponki-mezhdu-paltsev-v-vode-zhivyot-no/",
+    "source_record_id": "3928",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 20,
+      "characters": 103,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "5e34fa32a7f494f1c1500f07bde6408537fe0cea74694882f8b34fcf66fc5cff"
+  },
+  {
+    "id": "riddle-7d0b689bab5fb5060a50edf3",
+    "word_id": "lex-v2-d0bbd18fd0b3d183d188d0bad0b0",
+    "lemma": "лягушка",
+    "answer": "лягушка",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/obitayu-ya-vezde-i-na-sushe/",
+    "source_record_id": "4486",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 33,
+      "characters": 159,
+      "lines": 8
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "9c9d7f5c22a128c393920ca8ff069d58be62263149d8e0471acf6486f01c2f1c"
+  },
+  {
+    "id": "riddle-825184e2dd9ee8d6dc946c49",
+    "word_id": "lex-v2-d0bbd18fd0b3d183d188d0bad0b0",
+    "lemma": "лягушка",
+    "answer": "лягушка",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/pryg-da-pryg-speshu-dorozhkoj-neuklyuzha/",
+    "source_record_id": "4490",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 33,
+      "characters": 173,
+      "lines": 8
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "0325bc17be79487d664b82384b59aa7339c6e9fec76acf4517a31c9c35449027"
+  },
+  {
+    "id": "riddle-c7d2b99e7b98e82a7193f37d",
+    "word_id": "lex-v2-d0bbd18fd0b3d183d188d0bad0b0",
+    "lemma": "лягушка",
+    "answer": "лягушка",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/v-bolotah-ona-vsegda-prozhivaet-i-kazhdyj/",
+    "source_record_id": "4488",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 33,
+      "characters": 206,
+      "lines": 8
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "533856b33e8450f7bf0c94481e903b8b34c7a1c48a39c45e119fc4bc6b7240ea"
+  },
+  {
     "id": "riddle-218cca7729fd6c93ecf7fbca",
     "word_id": "lex-v2-d0bcd0b5d0b4d0b2d0b5d0b4d18c",
     "lemma": "медведь",
@@ -3818,6 +4358,66 @@
     "text_sha256": "d38ed3016f03ee19cbc7eaaea29c2e40a7e2306f74d365d2fbaa3abdac5400cf"
   },
   {
+    "id": "riddle-71a6850b53f0d6133580fe96",
+    "word_id": "lex-v2-d0bcd183d185d0b0",
+    "lemma": "муха",
+    "answer": "муха",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/kto-vsyo-utro-tut-letal-mne-moj/",
+    "source_record_id": "15005",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 18,
+      "characters": 97,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "0b584cb7f224517310bd764ca845bc3ad89a869928316ce8ed7e8424039b98aa"
+  },
+  {
+    "id": "riddle-518221c0d8dbb99138efd733",
+    "word_id": "lex-v2-d0bcd183d185d0b0",
+    "lemma": "муха",
+    "answer": "муха",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/malenkij-filipp-k-potolku-prilip/",
+    "source_record_id": "14946",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "unclassified",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 5,
+      "characters": 34,
+      "lines": 1
+    },
+    "short_clue_candidate": true,
+    "text_sha256": "f0515dfcf6d62fb2ce0d3e25d5b79a7b150298daa2432f1f7e35597dcd12249e"
+  },
+  {
     "id": "riddle-65ea4fc10a07b44116108eb6",
     "word_id": "ru-home-20261105-383c63b3",
     "lemma": "мыло",
@@ -3918,6 +4518,96 @@
       "original_word_id": "ru-noun-20261109-0031"
     },
     "text_sha256": "657b3aead39db29e6ebc49a5160df8fb4efedd4300edc2d0f92c3d2b2304f1c7"
+  },
+  {
+    "id": "riddle-29d9a7104ca4f19908502f43",
+    "word_id": "ru-noun-20261109-0031",
+    "lemma": "мяч",
+    "answer": "мяч",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_myach.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 20,
+      "characters": 91,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "0478aad1f9d90bff05510f3b2b79300e77a6b77477c8e27dc350fdcaffa81fa7"
+  },
+  {
+    "id": "riddle-138fcaeac63b8560686ad042",
+    "word_id": "ru-noun-20261109-0031",
+    "lemma": "мяч",
+    "answer": "мяч",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_myach.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 20,
+      "characters": 102,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "5a502a20332a71a619de601fa0fbc31df0d5dcb88b153086f52be3e102708482"
+  },
+  {
+    "id": "riddle-9173e98fbabc6d02b0e68080",
+    "word_id": "ru-noun-20261109-0031",
+    "lemma": "мяч",
+    "answer": "мяч",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_myach.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 7,
+      "characters": 39,
+      "lines": 2
+    },
+    "short_clue_candidate": true,
+    "text_sha256": "340f29a0a6c181c6d164ffe0d6d8100216e16b42d355249c69b2c465e34360e3"
   },
   {
     "id": "riddle-3a4be3bc6da4cad7eeb37f5d",
@@ -4124,6 +4814,36 @@
     "text_sha256": "e64980991965e6c20641483dba2646b7f6e5a4aa5772acffaea6a53c696c4b51"
   },
   {
+    "id": "riddle-2f8f960d2f2a771e00e3c05b",
+    "word_id": "ru-r-049",
+    "lemma": "носорог",
+    "answer": "носорог",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/ne-byvaet-tak-chtob-nos-ros-ne/",
+    "source_record_id": "3971",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 21,
+      "characters": 94,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "fd7d633fb6d8c7f4d04c8f67717932947c526ec3336d1f6cbaf29577be3c7f52"
+  },
+  {
     "id": "riddle-525afeb1615d6103256b46ed",
     "word_id": "lex-v2-d0bed0b1d0b5d0b7d18cd18fd0bdd0b0",
     "lemma": "обезьяна",
@@ -4224,6 +4944,36 @@
       "original_word_id": "lex-v2-d0bed0b1d0b5d0b7d18cd18fd0bdd0b0"
     },
     "text_sha256": "6b4c575f6a8c766288fe99fae4e0800fa9be232b1c59b1ab6f8489c2a9d8bc79"
+  },
+  {
+    "id": "riddle-5247a5fdc67c69447e27037c",
+    "word_id": "lex-v2-d0bed0b1d0b5d0b7d18cd18fd0bdd0b0",
+    "lemma": "обезьяна",
+    "answer": "обезьяна",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/prozhivaet-v-teplyh-stranah-obozhaet-est-banany/",
+    "source_record_id": "4541",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 32,
+      "characters": 183,
+      "lines": 8
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "8a0e471f269b9be501dd5623183958f0e5a11444889e0b2fcffdd34e2204b3a6"
   },
   {
     "id": "riddle-0d3bdb4f030bcf370fb90e56",
@@ -4334,6 +5084,66 @@
       "original_word_id": "lex-v2-d0bed0bbd0b5d0bdd18c"
     },
     "text_sha256": "a9763295dffcfb425b148b8677ad1ded5e48bcb7c4ee22aaef6e086b5cc0012a"
+  },
+  {
+    "id": "riddle-d63e425ccfbd1c184795d4eb",
+    "word_id": "lex-v2-d0bed0bbd0b5d0bdd18c",
+    "lemma": "олень",
+    "answer": "олень",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/on-drugih-ne-obizhaet-est-travu-v/",
+    "source_record_id": "3513",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 16,
+      "characters": 96,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "e93d15cbf19f87b619d07635a63179ca76a1a6bec23a90785d35026791ac3732"
+  },
+  {
+    "id": "riddle-79c1643b6f8f4f4f131176ff",
+    "word_id": "lex-v2-d0bed0bbd0b5d0bdd18c",
+    "lemma": "олень",
+    "answer": "олень",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/hot-ver-hot-ne-ver-probegal-po/",
+    "source_record_id": "3510",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 17,
+      "characters": 95,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "2f3285a55e89cbe04bf01e604b1a6b109626087079d5689e045eb9712a08a2df"
   },
   {
     "id": "riddle-7a312cc8309a649acba38c5d",
@@ -4473,6 +5283,96 @@
       "original_word_id": "lex-v2-d0bfd0b0d183d0ba"
     },
     "text_sha256": "4c5ff63ea490d0ea499ae07e2bd55dfc827f6eaad73d78d09cc91763d718078e"
+  },
+  {
+    "id": "riddle-41465652fa037272ac89cc26",
+    "word_id": "lex-v2-d0bfd0b0d183d0ba",
+    "lemma": "паук",
+    "answer": "паук",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/mnogo-glaz-i-lapok-on-iskusnik-znatnyj/",
+    "source_record_id": "15272",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 16,
+      "characters": 90,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "bb1ed197e7aa850e3d58c6e8d39c5e78a729a26f43e354348de42a0376e03252"
+  },
+  {
+    "id": "riddle-9492a7f0f8eee8b1ed1c4751",
+    "word_id": "lex-v2-d0bfd0b0d183d0ba",
+    "lemma": "паук",
+    "answer": "паук",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/s-utra-do-vechera-v-rabote-pletyot-on/",
+    "source_record_id": "15276",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 18,
+      "characters": 99,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "ec0bda6b3379d56fc073e76d462eeb9d237c6490ff8f8e5019e1bf5f5d3a8a68"
+  },
+  {
+    "id": "riddle-be7f046ca138936393b6f4b0",
+    "word_id": "lex-v2-d0bfd0b0d183d0ba",
+    "lemma": "паук",
+    "answer": "паук",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/kruzhevnaya-set-visit-i-hozyain-v-tsentre/",
+    "source_record_id": "15273",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 19,
+      "characters": 96,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "ee50999e77a9b3fcabd71494abdb14bc8511965269d499c3929167d2add541b5"
   },
   {
     "id": "riddle-fcfc4d234cd27935e4ae8e2c",
@@ -4645,6 +5545,96 @@
     "text_sha256": "f39ce94877114b9f0651f5b8a9ab4bbc77da1ddc5ec8d96bb95c6e64474387e2"
   },
   {
+    "id": "riddle-7a1bb10675358de4b5813e53",
+    "word_id": "ru-r-066",
+    "lemma": "роза",
+    "answer": "роза",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/kak-on-prekrasen-holoden-i-chist/",
+    "source_record_id": "22459",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 24,
+      "characters": 148,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "d1175ec617a56fd5b51dca7061482c3095d00d5482462a0f2f98e9d8776f595a"
+  },
+  {
+    "id": "riddle-669f671e30a249f624b22478",
+    "word_id": "ru-r-066",
+    "lemma": "роза",
+    "answer": "роза",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/ee-kazhdyj-lepestok-nezhen-i-nevesom-tsvetnik/",
+    "source_record_id": "22482",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 28,
+      "characters": 156,
+      "lines": 5
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "77da7e348d9e584fb2bac5baa205b715b01fc320d354d22bef1e0e785c2cbf0f"
+  },
+  {
+    "id": "riddle-99782c9693d09aaef3176560",
+    "word_id": "ru-r-066",
+    "lemma": "роза",
+    "answer": "роза",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/lepestkov-spletenie-glaz-ne-otorvat/",
+    "source_record_id": "22508",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 23,
+      "characters": 134,
+      "lines": 6
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "aeeb51aba325c64eab9fb0ffa65011f13a8ccf6830deefe64f61d42e55f7b01b"
+  },
+  {
     "id": "riddle-499f0304385243fa54fa8512",
     "word_id": "ru-r-add-d180d0bed0bcd0b0d188d0bad0b0",
     "lemma": "ромашка",
@@ -4677,6 +5667,126 @@
       "original_word_id": "ru-r-add-d180d0bed0bcd0b0d188d0bad0b0"
     },
     "text_sha256": "10c803c5299a302e8b165d7a70df021b8c8a8a067befecbb82a9fbf64450a184"
+  },
+  {
+    "id": "riddle-a6836c9af734de206ed575ec",
+    "word_id": "ru-r-add-d180d0bed0bcd0b0d188d0bad0b0",
+    "lemma": "ромашка",
+    "answer": "ромашка",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/shyol-ya-polem-po-tropinke-glyanul/",
+    "source_record_id": "22405",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 17,
+      "characters": 94,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "9d756abea655db035ca83fa12da9dca4b6034d86b8f2399baf11eaad11378e99"
+  },
+  {
+    "id": "riddle-bff4fed419bd80e7a99a0457",
+    "word_id": "ru-r-add-d180d0bed0bcd0b0d188d0bad0b0",
+    "lemma": "ромашка",
+    "answer": "ромашка",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/s-zheltoj-seredinkoj-my-domoj-tsvetok-vozmem/",
+    "source_record_id": "22479",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 17,
+      "characters": 107,
+      "lines": 5
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "373f67b12c7f3abb2704a2207cff761cfa55abbd95618ea480d9e4b3dc25f25e"
+  },
+  {
+    "id": "riddle-2dea31f3f423910274bb43ae",
+    "word_id": "ru-r-add-d180d0bed0bcd0b0d188d0bad0b0",
+    "lemma": "ромашка",
+    "answer": "ромашка",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/belaya-rubashka-posredine-pyatachok-budto/",
+    "source_record_id": "2055",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 7,
+      "characters": 57,
+      "lines": 3
+    },
+    "short_clue_candidate": true,
+    "text_sha256": "09039b0540a2f14f68e2303a63076e5bbfd4800dd923e5fe4e21134e0ef9cc72"
+  },
+  {
+    "id": "riddle-f81e5c7567ca15924703c46d",
+    "word_id": "ru-r-add-d180d0bed0bcd0b0d188d0bad0b0",
+    "lemma": "ромашка",
+    "answer": "ромашка",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/zhyoltoe-solnyshko-v-belyh-lepestkah-zhyoltoe-solnyshko/",
+    "source_record_id": "22415",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 22,
+      "characters": 142,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "a21f29977fad54421416b6cb2e334d0c5ce6e9c060137ff73052ebb19384f803"
   },
   {
     "id": "riddle-2770e58eb1666508962fd163",
@@ -4971,6 +6081,96 @@
       "original_word_id": "ru-noun-extra-20261109-029"
     },
     "text_sha256": "0e214b66f5222c1ad2d1af3cd3d5dbfc28c45dcf2974bfe6e8b1ea40b4f2324d"
+  },
+  {
+    "id": "riddle-e01c87c5e883ae5d83a93df4",
+    "word_id": "ru-noun-extra-20261109-029",
+    "lemma": "снег",
+    "answer": "снег",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_sneg.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 14,
+      "characters": 70,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "7fd91d4a3fed5bbf94f59668c80556cc539496439e9d20af8d99d14ffa2d176d"
+  },
+  {
+    "id": "riddle-da5b9db5d97775c47491b3eb",
+    "word_id": "ru-noun-extra-20261109-029",
+    "lemma": "снег",
+    "answer": "снег",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_sneg.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 14,
+      "characters": 87,
+      "lines": 5
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "26a21405668f0483a4a3f1ef468ea7ab49d8fb3095fcbdfcd5a0dc9330907556"
+  },
+  {
+    "id": "riddle-f9b9d71191dfcd95c064bc3b",
+    "word_id": "ru-noun-extra-20261109-029",
+    "lemma": "снег",
+    "answer": "снег",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_sneg.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 16,
+      "characters": 85,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "5084a5e187802ebe5a67de8909bed322ccd4910fb72bb82a3603c6760337c5cb"
   },
   {
     "id": "riddle-dbc09b3bc194df4791e88159",
@@ -5527,6 +6727,66 @@
     "text_sha256": "acb3a210502292bf753643702781411c43cb18aa7561b62bc227bc458e7115c7"
   },
   {
+    "id": "riddle-7690eec47bb436a275d04a13",
+    "word_id": "lex-v2-d187d0b5d180d0b5d0bfd0b0d185d0b0",
+    "lemma": "черепаха",
+    "answer": "черепаха",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/ochen-medlenny-dvizhenya-i-pohodka-kak/",
+    "source_record_id": "3465",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 17,
+      "characters": 103,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "5095e2f4e98f75515b0873958594621cba35ce427277d968ab7a08487d64cac4"
+  },
+  {
+    "id": "riddle-746ba19c33d6c5fce2feb45c",
+    "word_id": "lex-v2-d187d0b5d180d0b5d0bfd0b0d185d0b0",
+    "lemma": "черепаха",
+    "answer": "черепаха",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/nosit-domik-na-sebe-i-na-sushe/",
+    "source_record_id": "3470",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 18,
+      "characters": 93,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "83a3446060ad9f4157ce4e08f0964c0e9c1c80d82cd1c3de4d4629bcffb1ca84"
+  },
+  {
     "id": "riddle-4b42c6cc2b0ed1d1db8a6909",
     "word_id": "lex-v2-d188d0bcd0b5d0bbd18c",
     "lemma": "шмель",
@@ -5697,6 +6957,66 @@
     "text_sha256": "f48487add378053924851947cdab9879e0bfa2a289b67e0fe94e5ddea467355c"
   },
   {
+    "id": "riddle-1387a9ab33d3707d17202aec",
+    "word_id": "lex-v2-d18fd0b7d18bd0ba",
+    "lemma": "язык",
+    "answer": "язык",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_yazyk.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 18,
+      "characters": 99,
+      "lines": 5
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "48080675a964986bbebcbec60e9a6fd90387421e39254c147bc7a32dd6ad2344"
+  },
+  {
+    "id": "riddle-c51d2be76f93b23e29fcefeb",
+    "word_id": "lex-v2-d18fd0b7d18bd0ba",
+    "lemma": "язык",
+    "answer": "язык",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_yazyk.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 6,
+      "characters": 31,
+      "lines": 2
+    },
+    "short_clue_candidate": true,
+    "text_sha256": "15fa15da30fc2ed671cc07ba0260460af6cc602fe8cd22a4d873264ad7b6eb33"
+  },
+  {
     "id": "riddle-4e810ea1948ff69910239561",
     "word_id": "ru-r-048",
     "lemma": "муравей",
@@ -5731,6 +7051,126 @@
     "text_sha256": "0b7c3844695c26d02519232fc6f888323f28fa58b77703175a499496170b11c3"
   },
   {
+    "id": "riddle-2dce599bb547c2cceb98dc3d",
+    "word_id": "ru-r-048",
+    "lemma": "муравей",
+    "answer": "муравей",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/kostyor-pod-elyu-ne-gorit-kotyol-ne/",
+    "source_record_id": "15112",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 18,
+      "characters": 106,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "a7ddbc9025ab542367445c3adcee3a3e83841efe65ba38060a2124777a8f8439"
+  },
+  {
+    "id": "riddle-fbe3a1cecd9d6a3c83affe0d",
+    "word_id": "ru-r-048",
+    "lemma": "муравей",
+    "answer": "муравей",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/eto-chto-za-otryad-tak-shagaet-druzhno/",
+    "source_record_id": "15256",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 18,
+      "characters": 91,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "2801497b78084ca1ef032f6fd369fd8e7aa8fa1713d2dc0560ac8ddea3958985"
+  },
+  {
+    "id": "riddle-121fc66792c4235c9c1eee28",
+    "word_id": "ru-r-048",
+    "lemma": "муравей",
+    "answer": "муравей",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/poglyadi-na-molodtsov-vesely-i-bojki-volokut/",
+    "source_record_id": "15436",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 37,
+      "characters": 210,
+      "lines": 10
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "211501afcbe41aeca5911ea43a5b60e591c41dda1b1c9ef384e882d85e3bf40d"
+  },
+  {
+    "id": "riddle-d7f41d67c6e09231c03b34cc",
+    "word_id": "ru-r-048",
+    "lemma": "муравей",
+    "answer": "муравей",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/stroyat-malenkie-gnomy-novyj-domik-iz-solomy/",
+    "source_record_id": "15332",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 23,
+      "characters": 125,
+      "lines": 6
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "bbddcf29f850edd54fb15cdd7219b6552c94d7ef7509aae7025f11241ea79690"
+  },
+  {
     "id": "riddle-067c907d063335c5264fecba",
     "word_id": "lex-v2-d0bfd187d0b5d0bbd0b0",
     "lemma": "пчела",
@@ -5763,6 +7203,126 @@
       "original_word_id": "lex-v2-d0bfd187d0b5d0bbd0b0"
     },
     "text_sha256": "b29611f6130cf1b269bfc90c6be0f741e139d7b63c8b754a85aa70b6b6f32f7f"
+  },
+  {
+    "id": "riddle-ceeac49b3a12b3d55a97fafb",
+    "word_id": "lex-v2-d0bfd187d0b5d0bbd0b0",
+    "lemma": "пчела",
+    "answer": "пчела",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/rano-utrom-prosypayus-na-rabotu-sobirayus-mne/",
+    "source_record_id": "15141",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 16,
+      "characters": 97,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "ea3c84e2b174d8725de650ddaf0df596e4a20a9926dd7d929ff52fd583807fae"
+  },
+  {
+    "id": "riddle-2869a8e768d58722fbece3a2",
+    "word_id": "lex-v2-d0bfd187d0b5d0bbd0b0",
+    "lemma": "пчела",
+    "answer": "пчела",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/polosatyj-samolyot-otpravlyaetsya-v-polyot-nad-tsvetami/",
+    "source_record_id": "15415",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 23,
+      "characters": 161,
+      "lines": 8
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "aa0275230ea0349ff6573e8f43da8d219af801ca5707d9d5c5d9c477cf684a2a"
+  },
+  {
+    "id": "riddle-f5fa37b5abc9f193f81a4b87",
+    "word_id": "lex-v2-d0bfd187d0b5d0bbd0b0",
+    "lemma": "пчела",
+    "answer": "пчела",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/vot-speshit-s-nektarom-pchelka-v-etot/",
+    "source_record_id": "15357",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 25,
+      "characters": 138,
+      "lines": 6
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "431e9ae9f695d81d72d8d368e4f9e37163108c1305cdb4ab00328307468508bd"
+  },
+  {
+    "id": "riddle-e0996bce91612620c01a5223",
+    "word_id": "lex-v2-d0bfd187d0b5d0bbd0b0",
+    "lemma": "пчела",
+    "answer": "пчела",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/letit-gudit-syadet-molchit-tselyj/",
+    "source_record_id": "15416",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 33,
+      "characters": 146,
+      "lines": 8
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "b627c8cc601bfe2c998f11a6cce89e501ba81e190e8b63bd2eb343f513f77ecf"
   },
   {
     "id": "riddle-cd1f4deb6a73fdcb5b4e7108",
@@ -6203,6 +7763,66 @@
     "text_sha256": "fc8948f510109d9e4d9596ce96d91b04da119229ad1a17db5db68c83e49b9d86"
   },
   {
+    "id": "riddle-c0a1dc225b96ae42eb7f2876",
+    "word_id": "ru-r-079",
+    "lemma": "сыр",
+    "answer": "сыр",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/chto-polozhat-v-myshelovku-chtob-pojmat-odnu/",
+    "source_record_id": "2656",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 17,
+      "characters": 96,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "37d6e8d9527e546842151e0afcb5058484d0c32ab7eff1cf3544f792a32ee3ea"
+  },
+  {
+    "id": "riddle-3fb89492c8911f84588245fd",
+    "word_id": "ru-r-079",
+    "lemma": "сыр",
+    "answer": "сыр",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/tem-vkusnej-on-budet-brattsy-chem-v/",
+    "source_record_id": "2659",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 19,
+      "characters": 106,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "86e2c6b471a270034f62504aa28b95dfad9356009c08c71175e5b1d0084d10d9"
+  },
+  {
     "id": "riddle-346b39933066db3e00fb309c",
     "word_id": "ru-r-083",
     "lemma": "торт",
@@ -6597,6 +8217,66 @@
       "original_word_id": "ru-noun-extra-20261109-015"
     },
     "text_sha256": "0c0236bd1105fc05170db37c81e3b4fa5b7978cb274e70e2b1bd8112e2843dac"
+  },
+  {
+    "id": "riddle-af8f1c8a3e1c9455fe3bfdbe",
+    "word_id": "ru-noun-extra-20261109-015",
+    "lemma": "шоколад",
+    "answer": "шоколад",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/ona-rastaet-na-rukah-i-sled-ostavit/",
+    "source_record_id": "2872",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 18,
+      "characters": 87,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "049448deb3e744270c22d3553053d226613357464356d89632ba92768f44c9aa"
+  },
+  {
+    "id": "riddle-64a10eefefd3517f8993fb42",
+    "word_id": "ru-noun-extra-20261109-015",
+    "lemma": "шоколад",
+    "answer": "шоколад",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/eto-plitka-no-ne-v-vannoj-ne/",
+    "source_record_id": "2890",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 18,
+      "characters": 91,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "0729ffa488c47121a8023e3f4932057e0b3c2ce3b6b4fac55a7f2f4edb915988"
   },
   {
     "id": "riddle-6675785c861644fc61e2457d",
@@ -13199,5 +14879,3485 @@
     },
     "short_clue_candidate": false,
     "text_sha256": "f5b7b42c4f6f395d3d21593c346ea8a4f1834674c016aee8073f14c92cd43758"
+  },
+  {
+    "id": "riddle-58d74cab90108560054dc0d4",
+    "word_id": "ru-plant-20261104-d0bed0b4d183d0b2d0b0d0bdd187d0b8d0ba",
+    "lemma": "одуванчик",
+    "answer": "одуванчик",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_oduvanchik.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 15,
+      "characters": 91,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "24ccf2b8f6c344e2bc7b83a603d3b26abdbe34205ca0a6273e3859bd484a381c"
+  },
+  {
+    "id": "riddle-6dc1f9ffce3344427c84ffab",
+    "word_id": "lex-v2-d189d183d0bad0b0",
+    "lemma": "щука",
+    "answer": "щука",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_shhuku.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 14,
+      "characters": 89,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "5d69c83e5efb969bdf592ff278a36b6600deddec5d77708f9b36d1ba83d41e8a"
+  },
+  {
+    "id": "riddle-4f6275bf94ce3068a388b6df",
+    "word_id": "ru-r-067",
+    "lemma": "рубашка",
+    "answer": "рубашка",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_rubashku.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 14,
+      "characters": 79,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "27abf519880a79858ec96c8f0797d76c7a070a077c4dda75b475287c6ca10666"
+  },
+  {
+    "id": "riddle-145200feb44670cba1f12744",
+    "word_id": "ru-plant-20261104-d0b0d0b1d180d0b8d0bad0bed181",
+    "lemma": "абрикос",
+    "answer": "абрикос",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_abrikos.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 13,
+      "characters": 90,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "770b349de17d212e830ec1f339249c077459214bf7fa07dcf70d38a4dd8f89be"
+  },
+  {
+    "id": "riddle-f960b362b19edc1841d43400",
+    "word_id": "lex-v2-d0b0d0b8d181d182",
+    "lemma": "аист",
+    "answer": "аист",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_aista.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 15,
+      "characters": 101,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "2f6decd25c813835c328e90a24375c45fa3c352572905fee381161191ebbb87b"
+  },
+  {
+    "id": "riddle-867c590e4053a1063b995549",
+    "word_id": "lex-v2-d0b0d0b8d181d182",
+    "lemma": "аист",
+    "answer": "аист",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_aista.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 22,
+      "characters": 141,
+      "lines": 6
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "e9b828bd6745e2b350ba00814c7f80462d78da7860eabd01076f5f17b81be24e"
+  },
+  {
+    "id": "riddle-f97731d8584cba7d9dcf7d70",
+    "word_id": "ru-home-20261105-91ca6828",
+    "lemma": "балкон",
+    "answer": "балкон",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_balkon.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 14,
+      "characters": 69,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "68c8bdb9df5e94cda158c6ba9393831dd880be6a733f0e8aeb4a4c093343ddf0"
+  },
+  {
+    "id": "riddle-51975604eb1be2e591cf3bcc",
+    "word_id": "ru-home-20261105-91ca6828",
+    "lemma": "балкон",
+    "answer": "балкон",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_balkon.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 16,
+      "characters": 75,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "788d866ee885cbb78df318d108d569c714e05536ab7c8da1605872e8089b3cd6"
+  },
+  {
+    "id": "riddle-ddf31e951750958c2e08a701",
+    "word_id": "ru-home-20261105-91ca6828",
+    "lemma": "балкон",
+    "answer": "балкон",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_balkon.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 17,
+      "characters": 91,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "9200a998317ddb6fe3f88f4430279b761d1ecf074b813dc052c17f665229f222"
+  },
+  {
+    "id": "riddle-e2912f08aa56d4f4cf51d98f",
+    "word_id": "ru-home-20261105-91ca6828",
+    "lemma": "балкон",
+    "answer": "балкон",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_balkon.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 10,
+      "characters": 45,
+      "lines": 2
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "22e95fb3b2bb0f6fd06392f3278ffb345eef248c6e5a62d56ad2f91e28d241f7"
+  },
+  {
+    "id": "riddle-803362d815dd2067003ff2c2",
+    "word_id": "image-pack-20261114-489bdafad7ab",
+    "lemma": "бант",
+    "answer": "бант",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_bant.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 14,
+      "characters": 81,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "5489c6b97bebd081545e8e9ea131ce93509144cd165c561c16591f1c1cddb923"
+  },
+  {
+    "id": "riddle-e8a69e2c8c6e317bf18ba9b1",
+    "word_id": "ru-r-003",
+    "lemma": "барабан",
+    "answer": "барабан",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_baraban.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 12,
+      "characters": 69,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "62301b88ed3c1f250c33474b2dbe1ec145be0d50595e826c1e28fdf53a50af59"
+  },
+  {
+    "id": "riddle-81938f11a261e75e7437d6b9",
+    "word_id": "ru-r-003",
+    "lemma": "барабан",
+    "answer": "барабан",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_baraban.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 9,
+      "characters": 66,
+      "lines": 5
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "2257a446f0e187a3fe6f45ecc3794a63aceedbfc99cb3c4b1bef89b48b33c6e4"
+  },
+  {
+    "id": "riddle-88885fb37c5c94ce1e85412a",
+    "word_id": "ru-r-003",
+    "lemma": "барабан",
+    "answer": "барабан",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_baraban.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 8,
+      "characters": 57,
+      "lines": 4
+    },
+    "short_clue_candidate": true,
+    "text_sha256": "16621d3813f57c53e4e601e5fda41835b0a34cbb14956a684301416e30715661"
+  },
+  {
+    "id": "riddle-19003660fab1549add9a41bf",
+    "word_id": "ru-r-003",
+    "lemma": "барабан",
+    "answer": "барабан",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_baraban.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 4,
+      "characters": 40,
+      "lines": 3
+    },
+    "short_clue_candidate": true,
+    "text_sha256": "5900c6f639e992778d86a97e8f0942a08b0f4ddd971add9dd33ed907e90fab0d"
+  },
+  {
+    "id": "riddle-d2eacd2b9c76a8dc2b4a77a9",
+    "word_id": "ru-r-003",
+    "lemma": "барабан",
+    "answer": "барабан",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_baraban.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 7,
+      "characters": 42,
+      "lines": 2
+    },
+    "short_clue_candidate": true,
+    "text_sha256": "3a6574c4a99909b8ff0940e037e966113c76fb3c590f5e9448ca0a748f6ca394"
+  },
+  {
+    "id": "riddle-01e5cceea9c8bb622fa2d02e",
+    "word_id": "lex-v2-d0b1d0b5d0b3d0b5d0bcd0bed182",
+    "lemma": "бегемот",
+    "answer": "бегемот",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_begemota.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 13,
+      "characters": 102,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "451b6ddbda2246df8431600aa3f6523403cafe2777033f7b73f80a6265c0426a"
+  },
+  {
+    "id": "riddle-778eb600feda403962e85891",
+    "word_id": "ru-noun-20261109-0099",
+    "lemma": "болото",
+    "answer": "болото",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_boloto.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 14,
+      "characters": 87,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "654cb4673cb77e682eebfde69d6df542e2a118d0000dbd7a3ffeb6765da09e43"
+  },
+  {
+    "id": "riddle-0e8a985089621ecfcbd5ea7d",
+    "word_id": "image-pack-20261114-128a960b0fb1",
+    "lemma": "бочка",
+    "answer": "бочка",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_bochku.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 7,
+      "characters": 51,
+      "lines": 3
+    },
+    "short_clue_candidate": true,
+    "text_sha256": "3550160b5cbf0d789d12f73ca4c28e198d8bcc00c5dfbaaa45d22585274e4961"
+  },
+  {
+    "id": "riddle-2baef6e3e0966b731dc6fa7b",
+    "word_id": "ru-home-20261105-57e70cf5",
+    "lemma": "будильник",
+    "answer": "будильник",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_budilnik.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 7,
+      "characters": 41,
+      "lines": 2
+    },
+    "short_clue_candidate": true,
+    "text_sha256": "be0058532f5a535beb92ee613843d7d89e9e4eb174bc2eab1d17a56f868a8bb4"
+  },
+  {
+    "id": "riddle-f901e0bd9498cd371ce60cff",
+    "word_id": "ru-home-20261105-1166080b",
+    "lemma": "веник",
+    "answer": "веник",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_venik.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 12,
+      "characters": 76,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "89303a219246be53472fa32e907d533f4e71a0be65119e84b0e48b2dbc81dbbd"
+  },
+  {
+    "id": "riddle-32ae7951bda17839bff2db8a",
+    "word_id": "ru-noun-20261109-0098",
+    "lemma": "водопад",
+    "answer": "водопад",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_vodopad.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 13,
+      "characters": 80,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "a0833153637b3656d08a78e15263cf348e54b41e6512034e6732d1a21b495fcd"
+  },
+  {
+    "id": "riddle-80663c979ed961978ffdab86",
+    "word_id": "ru-home-20261105-5a54a27c",
+    "lemma": "выключатель",
+    "answer": "выключатель",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_vykluchatel.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 10,
+      "characters": 49,
+      "lines": 3
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "d6dc2e0eba21c14751dcb02667253fb7a0e245c95cd7ef42339acaf710c32a13"
+  },
+  {
+    "id": "riddle-2f65ea730e2386c39c7d4fbe",
+    "word_id": "ru-r-015",
+    "lemma": "горох",
+    "answer": "горох",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_goroh.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 18,
+      "characters": 86,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "df8adb36446db686578f6281f5852788f0473cde712006c4e682022a08d2c57d"
+  },
+  {
+    "id": "riddle-b04965dc56e1943228400599",
+    "word_id": "ru-r-add-d0b3d180d0b0d0b4",
+    "lemma": "град",
+    "answer": "град",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_grad.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 15,
+      "characters": 89,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "1182a4247ee6aa7e2de7797bdec14c56354478cdd57cbfa6b64bfbd094a3965e"
+  },
+  {
+    "id": "riddle-e3642a64c3ba922d796e9441",
+    "word_id": "ru-plant-20261104-d0b4d18bd0bdd18f",
+    "lemma": "дыня",
+    "answer": "дыня",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_dinuy.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 11,
+      "characters": 68,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "9518972b937946c275cdb72f2c562c42412d55820ca0d4be86c5ca192ac26423"
+  },
+  {
+    "id": "riddle-e65aa50932f60caa397ac7e1",
+    "word_id": "lex-v2-d0b4d18fd182d0b5d0bb",
+    "lemma": "дятел",
+    "answer": "дятел",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_dyatla.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 17,
+      "characters": 108,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "2c94f66716c4c82e75b41fef58593361bcc78d6b370329336da432fad0bfd309"
+  },
+  {
+    "id": "riddle-c315820989ebae19ddf43ebf",
+    "word_id": "lex-v2-d191d0b6",
+    "lemma": "ёж",
+    "answer": "ёж",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_ezha.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 15,
+      "characters": 81,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "d7797cb02c0adbcd4f168348c3dd75f64be65bee9106ac022cea19eede73697a"
+  },
+  {
+    "id": "riddle-e024863a125272bfc13aeb44",
+    "word_id": "lex-v2-d191d0b6",
+    "lemma": "ёж",
+    "answer": "ёж",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_ezha.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 14,
+      "characters": 82,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "4863d162b10b4dbecb175dbf0a710cbd0ceadf7e23be1c170f637c97806e61e4"
+  },
+  {
+    "id": "riddle-01762df9bf5bb7f5564dc2a9",
+    "word_id": "lex-v2-d191d0b6",
+    "lemma": "ёж",
+    "answer": "ёж",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_ezha.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 14,
+      "characters": 83,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "e1940b57cbaca253d051c7384016ce2c61339acf235483cefebb1ae3ed9e46d0"
+  },
+  {
+    "id": "riddle-1a2681a06a65d813b1a2fca5",
+    "word_id": "lex-v2-d191d0b6",
+    "lemma": "ёж",
+    "answer": "ёж",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_ezha.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 14,
+      "characters": 80,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "44531f96399f13c696f8c773418f2b63ccd35e5e156700400c09dc9f60d2c5a0"
+  },
+  {
+    "id": "riddle-b82515a08f7a9b9d59599754",
+    "word_id": "lex-v2-d191d0b6",
+    "lemma": "ёж",
+    "answer": "ёж",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_ezha.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 13,
+      "characters": 78,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "8364543f70e87de8824c9cbf7b637dade41f1b403328546c6a8065a1e55c712d"
+  },
+  {
+    "id": "riddle-8b929442255de880a9d38a78",
+    "word_id": "ru-plant-20261104-d0b7d0b5d0bcd0bbd18fd0bdd0b8d0bad0b0",
+    "lemma": "земляника",
+    "answer": "земляника",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_zemlyaniku.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 15,
+      "characters": 78,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "85d8aa5e8267e4d6633c4885a408145130f7bb52a408283050d0da8c047d00d9"
+  },
+  {
+    "id": "riddle-a6023eccf0c0bb36c571d916",
+    "word_id": "ru-home-20261105-316192a1",
+    "lemma": "зонт",
+    "answer": "зонт",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_zont.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 14,
+      "characters": 88,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "e5949751ee9d0801e1113198f582163c14967ac8c1059e11794f4d6c907634fa"
+  },
+  {
+    "id": "riddle-c15566b1962e43117dfe92a9",
+    "word_id": "ru-r-025",
+    "lemma": "карандаш",
+    "answer": "карандаш",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_karandash.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 15,
+      "characters": 116,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "27ebf6ad09cdacdb30a0f949883253f7fb11f525e85ffa065cebe87fbe2b3161"
+  },
+  {
+    "id": "riddle-70e2cf117dac05c7b8e86cfd",
+    "word_id": "ru-r-025",
+    "lemma": "карандаш",
+    "answer": "карандаш",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_karandash.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 16,
+      "characters": 90,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "f1f3fd017a7810e2825ef3726e092c26aab6edc4c361f0a8c6418ead32318070"
+  },
+  {
+    "id": "riddle-f36f3fda25f381935729d389",
+    "word_id": "ru-r-025",
+    "lemma": "карандаш",
+    "answer": "карандаш",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_karandash.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 15,
+      "characters": 84,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "3463406c09b76d0924c9ab74eac38c7eee0e43f1e6556df96b6b6bde8ecab4a4"
+  },
+  {
+    "id": "riddle-96a84b91b64f2e96a96dc16e",
+    "word_id": "ru-r-025",
+    "lemma": "карандаш",
+    "answer": "карандаш",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_karandash.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 16,
+      "characters": 89,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "f7fc4dc9fdb1fef03348a908712686616cbea6702882ed5da618457ab830f134"
+  },
+  {
+    "id": "riddle-c7b3ce9ea75548f06e38b267",
+    "word_id": "ru-r-025",
+    "lemma": "карандаш",
+    "answer": "карандаш",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_karandash.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 11,
+      "characters": 75,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "a98823715ba91345feb04838b8991e1f2b9b9a397d93a7bb0940843ce5cb1466"
+  },
+  {
+    "id": "riddle-8453c255c90a4207e9970694",
+    "word_id": "ru-new-20261108-63afd2043f",
+    "lemma": "колготки",
+    "answer": "колготки",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_kolgotki.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 19,
+      "characters": 103,
+      "lines": 6
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "f9ab75de3d25aef32ac9adc516052af8c79cfb5a772871ed5b2e9b3893088cf0"
+  },
+  {
+    "id": "riddle-fa7f09d01c855845d941202d",
+    "word_id": "ru-r-031",
+    "lemma": "компьютер",
+    "answer": "компьютер",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_komputer.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 14,
+      "characters": 91,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "33172e3981abddcf625d52aabb8629cd9aa120cba87a28357ad394515df63a97"
+  },
+  {
+    "id": "riddle-f30c9f71b173394f4b4d5778",
+    "word_id": "ru-r-031",
+    "lemma": "компьютер",
+    "answer": "компьютер",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_komputer.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 15,
+      "characters": 103,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "fa7a02b4a99431985739c2a0a21152d2a69240c5540e6a7e0bd0875db8256e6b"
+  },
+  {
+    "id": "riddle-a1d9531ab7ba6e46c5a5fb1f",
+    "word_id": "ru-r-031",
+    "lemma": "компьютер",
+    "answer": "компьютер",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_komputer.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 28,
+      "characters": 183,
+      "lines": 8
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "d5b2803b0539c9a8619258661d9bd4cffd51c2fb6b8a0cace157a491c01f26bf"
+  },
+  {
+    "id": "riddle-44318217e43b39231e6e3130",
+    "word_id": "ru-r-031",
+    "lemma": "компьютер",
+    "answer": "компьютер",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_komputer.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 42,
+      "characters": 240,
+      "lines": 10
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "332483cc01be1705f436aff80c0674f9d3fc4825f654e30ecb9d0ecf9c8b8f43"
+  },
+  {
+    "id": "riddle-effb1788133ee2acceb1abaa",
+    "word_id": "ru-r-031",
+    "lemma": "компьютер",
+    "answer": "компьютер",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_komputer.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 51,
+      "characters": 278,
+      "lines": 12
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "761a80befdf8ff8c5fa2a7d7ac9ff74dde043573fddb299a1094b6eb78079389"
+  },
+  {
+    "id": "riddle-0a3e43f027509b9ec8bb0c09",
+    "word_id": "lex-v2-d0bad0bed181d0bcd0bed0bdd0b0d0b2d182",
+    "lemma": "космонавт",
+    "answer": "космонавт",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_kosmonavta.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 16,
+      "characters": 87,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "06663c899fa22d572ccc6fc3ddd77c663122d427697a108129898a789291a281"
+  },
+  {
+    "id": "riddle-4fc9fdd562274460ac464517",
+    "word_id": "ru-r-037",
+    "lemma": "костёр",
+    "answer": "костёр",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_koster.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 10,
+      "characters": 55,
+      "lines": 3
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "a15d9c9a098f3e29510cb2ac2e7badacf10c7ad568ea6b7b833eda58946c415f"
+  },
+  {
+    "id": "riddle-c0da6e8d8b9262233e5d8cfe",
+    "word_id": "ru-r-044",
+    "lemma": "кукуруза",
+    "answer": "кукуруза",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_kukuruzu.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 7,
+      "characters": 48,
+      "lines": 2
+    },
+    "short_clue_candidate": true,
+    "text_sha256": "c6b762473962f341975b98f673eac09838a85c6113b093118a57acd5edeb5d41"
+  },
+  {
+    "id": "riddle-6f346ae30b8cae46846dc3e2",
+    "word_id": "lex-v2-d0bad183d0bad183d188d0bad0b0",
+    "lemma": "кукушка",
+    "answer": "кукушка",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_kukushku.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 14,
+      "characters": 81,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "ab67d088f055420af9cce31bbc936b59ed217cb09a67d9612d041ee225a46a42"
+  },
+  {
+    "id": "riddle-a18170285b731ef37789fb92",
+    "word_id": "ru-images-20261105-156_lama",
+    "lemma": "лама",
+    "answer": "лама",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_lamu.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 21,
+      "characters": 115,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "48bd9cf3cf8c151e3b329bc79b58240b761954db0e249d2e0cb1d378cb85cfc4"
+  },
+  {
+    "id": "riddle-9bd2bbab7dcd6c2631bbec21",
+    "word_id": "lex-v2-d0bbd0b0d181d182d0bed187d0bad0b0",
+    "lemma": "ласточка",
+    "answer": "ласточка",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_lastochku.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 15,
+      "characters": 97,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "d217757c31c8c841396201f38d56912f75e8aab7932cd1c63e228760934a0713"
+  },
+  {
+    "id": "riddle-8de1af2bf4b7bd83b2a7049e",
+    "word_id": "lex-v2-d0bbd0b0d181d182d0bed187d0bad0b0",
+    "lemma": "ласточка",
+    "answer": "ласточка",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_lastochku.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 16,
+      "characters": 88,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "6f4acc054dee8d31ba197774fcec4f1aaedb3e9d67d8dea4eff57d37ee274100"
+  },
+  {
+    "id": "riddle-9a0bd8aa62849c9bd69ca02d",
+    "word_id": "lex-v2-d0bbd0b0d181d182d0bed187d0bad0b0",
+    "lemma": "ласточка",
+    "answer": "ласточка",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_lastochku.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 17,
+      "characters": 103,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "e60059f1b6ca211c523835307fcaa10f460f0ff1c744b532013aad0d213369dd"
+  },
+  {
+    "id": "riddle-e488476fa3dfef2648e27bf0",
+    "word_id": "lex-v2-d0bbd0b0d181d182d0bed187d0bad0b0",
+    "lemma": "ласточка",
+    "answer": "ласточка",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_lastochku.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 9,
+      "characters": 54,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "69ea0f36b4956b840ce19125ed7bf7f7e165341e491971d2eb3902cc32499e1d"
+  },
+  {
+    "id": "riddle-fae1b4bc37b8851bd7485387",
+    "word_id": "lex-v2-d0bbd0b0d181d182d0bed187d0bad0b0",
+    "lemma": "ласточка",
+    "answer": "ласточка",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_lastochku.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 8,
+      "characters": 55,
+      "lines": 3
+    },
+    "short_clue_candidate": true,
+    "text_sha256": "e414356b9d20f18caaf297cda29ac541861b8f2f2a0fd82b9719231cb8b7e0a5"
+  },
+  {
+    "id": "riddle-a6b5aaa8ec57dd0e573b0df6",
+    "word_id": "ru-noun-extra-20261109-021",
+    "lemma": "лыжи",
+    "answer": "лыжи",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_lizhy.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 13,
+      "characters": 69,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "dd9a9da4adfbf5dfd96c8098d7f32c61842ad3a20cc87b432e18005c6214cb64"
+  },
+  {
+    "id": "riddle-42ca065b74546132da8deff3",
+    "word_id": "ru-plant-20261104-d0bcd0b0d0bbd0b8d0bdd0b0",
+    "lemma": "малина",
+    "answer": "малина",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_malinu.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 16,
+      "characters": 88,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "4d832a85941eb65d52241808f33b0512144c4e8763d9e41c18e68722ea163199"
+  },
+  {
+    "id": "riddle-9b77d5b2b82e5e0b461024e1",
+    "word_id": "ru-noun-extra-20261109-033",
+    "lemma": "метель",
+    "answer": "метель",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_metel.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 16,
+      "characters": 103,
+      "lines": 5
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "46ffb5f7feb184ff4f0e5416b46e510d48b8853756c7718873bc239b4bd62d26"
+  },
+  {
+    "id": "riddle-1862d1612fa735ac849e3e47",
+    "word_id": "ru-noun-extra-20261109-033",
+    "lemma": "метель",
+    "answer": "метель",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_metel.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 17,
+      "characters": 103,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "03c352f7578a44d2dabf41030bafefa48657f4b1201221e46ba8eccea6aca7bc"
+  },
+  {
+    "id": "riddle-d05ffcf49b3947598449c9f5",
+    "word_id": "ru-noun-extra-20261109-033",
+    "lemma": "метель",
+    "answer": "метель",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_metel.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 23,
+      "characters": 130,
+      "lines": 6
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "05ace3aec4d8ed21ba1b0186027a4dad9c728e3525fcecdfedaf4a0a188d0ef0"
+  },
+  {
+    "id": "riddle-4cfa0c3c15aa1e1a5254d5e1",
+    "word_id": "ru-r-add-d0bcd0b5d182d180d0be",
+    "lemma": "метро",
+    "answer": "метро",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_metro.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 18,
+      "characters": 88,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "42469ece977f21e3d0c0bae3090f1ee4a38cd9cb417239d5b5f1fe1e3f12effc"
+  },
+  {
+    "id": "riddle-896a436d21cb579c4cafb4e6",
+    "word_id": "ru-r-add-d0bcd0b5d182d180d0be",
+    "lemma": "метро",
+    "answer": "метро",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_metro.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 19,
+      "characters": 99,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "2ac9400dc8724d49d453057260189a6afd08d729a3e4ab839a6bc5a0e73e2194"
+  },
+  {
+    "id": "riddle-417c8d7e1cb2ab09ee9462cf",
+    "word_id": "ru-r-add-d0bcd0b5d182d180d0be",
+    "lemma": "метро",
+    "answer": "метро",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_metro.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 6,
+      "characters": 44,
+      "lines": 3
+    },
+    "short_clue_candidate": true,
+    "text_sha256": "28cf9768ad0d888b263829599b9b66c5b492cca369a29ef0c9cf03040dec70b6"
+  },
+  {
+    "id": "riddle-3ad783924daac28ae66887e4",
+    "word_id": "ru-home-20261105-21314a78",
+    "lemma": "молоток",
+    "answer": "молоток",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_molotok.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 10,
+      "characters": 50,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "b083b6e3e742fa2a48bf13f219c838f0dc9b9daecb9cf826c2c3b743aac9a99f"
+  },
+  {
+    "id": "riddle-f9aa9922794fa2a51c9ff5f5",
+    "word_id": "ru-r-add-d0bcd0bed180d0bed0b7",
+    "lemma": "мороз",
+    "answer": "мороз",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_moroz.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 22,
+      "characters": 99,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "5f6d858cb50dbbacf1bcb73d5605740aac1d3a34875bc14fa4ad364e7835e0ab"
+  },
+  {
+    "id": "riddle-099a5dc7a35b32252f390c14",
+    "word_id": "ru-r-add-d0bcd0bed180d0bed0b7",
+    "lemma": "мороз",
+    "answer": "мороз",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_moroz.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 7,
+      "characters": 35,
+      "lines": 2
+    },
+    "short_clue_candidate": true,
+    "text_sha256": "61b6473343a6a10637a5d373f464c71739b18eaf803675477a3d096c4eb38aad"
+  },
+  {
+    "id": "riddle-4321c5cdbe8868efec7f85ec",
+    "word_id": "ru-r-add-d0bcd0bed180d0bed0b7",
+    "lemma": "мороз",
+    "answer": "мороз",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_moroz.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 6,
+      "characters": 33,
+      "lines": 2
+    },
+    "short_clue_candidate": true,
+    "text_sha256": "28eb2caf2b2bb230326da119a7837839c2b7cde1c4e67ff9bb50d9dd87ecbb4c"
+  },
+  {
+    "id": "riddle-73effc861d1311a84ff2a8bf",
+    "word_id": "ru-r-add-d0bcd0bed180d0bed0b7",
+    "lemma": "мороз",
+    "answer": "мороз",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_moroz.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 25,
+      "characters": 148,
+      "lines": 8
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "ba8c5be297ff386c7b93ac344614b179b8c2006cdd2233c2b0f0d729735edd47"
+  },
+  {
+    "id": "riddle-546b41eba81350d6b3e15d0c",
+    "word_id": "ru-r-add-d0bcd0bed180d0bed0b7",
+    "lemma": "мороз",
+    "answer": "мороз",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_moroz.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 27,
+      "characters": 166,
+      "lines": 8
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "b74fdeb34f525d8c639b34898a2c61499a59f8a60533e8330fb25ff56ba92e8e"
+  },
+  {
+    "id": "riddle-ef32ad2e67da4d5fa8e0bd76",
+    "word_id": "lex-v2-d0bcd0bed180d18fd0ba",
+    "lemma": "моряк",
+    "answer": "моряк",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_moryaka.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 4,
+      "characters": 28,
+      "lines": 3
+    },
+    "short_clue_candidate": true,
+    "text_sha256": "31966c6f0b6b5dc2b75e584bdd60321980d55e11b09f54b460eace73321bc713"
+  },
+  {
+    "id": "riddle-9cb8f76ad678f45e5e7264a2",
+    "word_id": "lex-v2-d0bcd0bed180d18fd0ba",
+    "lemma": "моряк",
+    "answer": "моряк",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_moryaka.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "unclassified",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 8,
+      "characters": 38,
+      "lines": 1
+    },
+    "short_clue_candidate": true,
+    "text_sha256": "3426d3b5410dfc890978afb1d3fc666e6fbc150e6519a3dcce358f88564d9780"
+  },
+  {
+    "id": "riddle-6c834c7f44e23b1a3d97258d",
+    "word_id": "lex-v2-d0bed181d191d0bb",
+    "lemma": "осёл",
+    "answer": "осёл",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_osla.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 14,
+      "characters": 77,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "e8b27a7441f1d5ec967ed58951f0ecf76d476e3767549da132d8f292cc1fdb18"
+  },
+  {
+    "id": "riddle-f5171dfd7f6ef53b0a45b3f7",
+    "word_id": "lex-v2-d0bed181d191d0bb",
+    "lemma": "осёл",
+    "answer": "осёл",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_osla.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 13,
+      "characters": 64,
+      "lines": 3
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "afe2b8bec29017b5dce22151a756428ce9549b1a890a3f84bae1a2325231361d"
+  },
+  {
+    "id": "riddle-55c8db7dab334cf4f0910ec6",
+    "word_id": "lex-v2-d0bed181d191d0bb",
+    "lemma": "осёл",
+    "answer": "осёл",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_osla.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 16,
+      "characters": 84,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "d4d4783fd035d88c6b8d20a4ef7bdeb64689416fdf09e58071acf3477d90faf2"
+  },
+  {
+    "id": "riddle-3194493bd26af92f800dcfa2",
+    "word_id": "ru-r-extra-011",
+    "lemma": "паровоз",
+    "answer": "паровоз",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_parovoz.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 18,
+      "characters": 88,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "29d3029c58fe9d985412c8544fd21d8d57455e531b93ee127542116e88006d5a"
+  },
+  {
+    "id": "riddle-f666cee61405a35b63340e97",
+    "word_id": "lex-v2-d0bfd0b8d0bdd0b3d0b2d0b8d0bd",
+    "lemma": "пингвин",
+    "answer": "пингвин",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_pingvina.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 14,
+      "characters": 75,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "59c2d9ce61b0d7f182f91e9cfcc9b98e721c8f2b2ef93f22529b02f750e706ab"
+  },
+  {
+    "id": "riddle-7e5a962e73fb1eac10667026",
+    "word_id": "ru-r-053",
+    "lemma": "повар",
+    "answer": "повар",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_povara.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 14,
+      "characters": 99,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "2186f932b5d76e28fd1da2adf84e46ad5f23947c93bf8bc9330c481c679cf42a"
+  },
+  {
+    "id": "riddle-e572ccfbf5ba12d08325208f",
+    "word_id": "lex-v2-d0bfd0bed0bdd0b8",
+    "lemma": "пони",
+    "answer": "пони",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_poni.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 18,
+      "characters": 95,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "bbee83f959922477eaa245906a69f5230bef055b31f25bf919603bad03805796"
+  },
+  {
+    "id": "riddle-6e4cc3ad0f3214b9ec154e15",
+    "word_id": "ru-r-add-d0bfd0bed180d0bed181d191d0bdd0bed0ba",
+    "lemma": "поросёнок",
+    "answer": "поросёнок",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_porosenka.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 13,
+      "characters": 90,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "515751032ad774c364147e22a06523631b84269fcf3679b3db7213590619b287"
+  },
+  {
+    "id": "riddle-6deed007e8f8c23365d63718",
+    "word_id": "ru-r-056",
+    "lemma": "портфель",
+    "answer": "портфель",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_portfel.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 15,
+      "characters": 84,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "2b67c9b81112d4431759e44fdd514fd7436005cf00d459cc07894db6a2ab3d4b"
+  },
+  {
+    "id": "riddle-cff767fb539425b740342f0c",
+    "word_id": "ru-r-056",
+    "lemma": "портфель",
+    "answer": "портфель",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_portfel.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 19,
+      "characters": 98,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "5e518b90249f3601a008f62959443ed5bba4b9021ac191c4ef6bb199513f0b66"
+  },
+  {
+    "id": "riddle-be78ec246a278e5c09101080",
+    "word_id": "ru-r-extra-020",
+    "lemma": "пруд",
+    "answer": "пруд",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_prud.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 8,
+      "characters": 57,
+      "lines": 2
+    },
+    "short_clue_candidate": true,
+    "text_sha256": "28d488b9535afca9d56379f39102b6611eee433865fc41d2275b66c4291fd4a3"
+  },
+  {
+    "id": "riddle-aaf9ec134c95a48361112c84",
+    "word_id": "ru-r-extra-020",
+    "lemma": "пруд",
+    "answer": "пруд",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_prud.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 33,
+      "characters": 204,
+      "lines": 11
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "c9f2eba9edb50529865ff43266375928cd182e4c477fd10a4f3ae20e83992a2b"
+  },
+  {
+    "id": "riddle-0b5f09357822fa3c51e88b1b",
+    "word_id": "ru-home-20261105-298f060d",
+    "lemma": "пылесос",
+    "answer": "пылесос",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_pylesos.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 17,
+      "characters": 94,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "972190b86a4b42250a2c16d7f8b295a874b8d8cf9bf30d941c8f8b692d8dff01"
+  },
+  {
+    "id": "riddle-1b077afa71cdf101f255ca8c",
+    "word_id": "ru-home-20261105-298f060d",
+    "lemma": "пылесос",
+    "answer": "пылесос",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_pylesos.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 18,
+      "characters": 96,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "0c86492c0e0814cbe77623a0b6466bd33e2ae82bf20f93a1a58e99a86e63b232"
+  },
+  {
+    "id": "riddle-fa5c6d1ba97490d5c77367a4",
+    "word_id": "ru-home-20261105-298f060d",
+    "lemma": "пылесос",
+    "answer": "пылесос",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_pylesos.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 19,
+      "characters": 105,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "24ba34016fbac951f2202c2ab046cb53c053421b889549817ef2ecf3707d270a"
+  },
+  {
+    "id": "riddle-92d91859d5c45a727ae27c5a",
+    "word_id": "ru-home-20261105-298f060d",
+    "lemma": "пылесос",
+    "answer": "пылесос",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_pylesos.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 19,
+      "characters": 95,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "d41b7aa58fb909933915952688263a3c8d62d61833e8553d3cf9e12aea11b946"
+  },
+  {
+    "id": "riddle-c8c51ca79e5feac98648923a",
+    "word_id": "ru-home-20261105-298f060d",
+    "lemma": "пылесос",
+    "answer": "пылесос",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_pylesos.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 8,
+      "characters": 43,
+      "lines": 2
+    },
+    "short_clue_candidate": true,
+    "text_sha256": "9770c07ac8cbaeb7111e4a7839cad4aacd162a69bcf0208e0af9200a815a3901"
+  },
+  {
+    "id": "riddle-c22d7e94bbce7cacaaffb73c",
+    "word_id": "ru-r-060",
+    "lemma": "ракета",
+    "answer": "ракета",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_rakeru.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 14,
+      "characters": 78,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "9b5b38ec77ebe17a8b49c1092a08e8f4ac73de5020712b3d60ee5d9622f7a7ce"
+  },
+  {
+    "id": "riddle-84347ed9aacfd971900db954",
+    "word_id": "ru-r-060",
+    "lemma": "ракета",
+    "answer": "ракета",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_rakeru.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 18,
+      "characters": 103,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "2f8bb0c56661b27333deb023458edf82c15bf24ded0762849e70812df6c2fa27"
+  },
+  {
+    "id": "riddle-99aa1efd819ed72c4b36c2d6",
+    "word_id": "ru-images-20261105-122_ryukzak",
+    "lemma": "рюкзак",
+    "answer": "рюкзак",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_rukzak.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 18,
+      "characters": 91,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "f277ab964caa7102e451de237cff9e0bd17be79340c4f9dd278eeaaf431bc8d9"
+  },
+  {
+    "id": "riddle-e2a5fe0427e0a621c06c8a3d",
+    "word_id": "ru-noun-extra-20261109-020",
+    "lemma": "санки",
+    "answer": "санки",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_sanki.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 10,
+      "characters": 64,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "bcfba5a5b4d18c4a78f5159ef88bc3c6906078a1741d68c944ae1b7e9ce800db"
+  },
+  {
+    "id": "riddle-13e5db8ffe670df9cb075942",
+    "word_id": "ru-noun-extra-20261109-020",
+    "lemma": "санки",
+    "answer": "санки",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_sanki.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 10,
+      "characters": 51,
+      "lines": 2
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "1bf82ac87f56b825d6401ee46b4d79d5730dacb28e7e6573a2c4fd1e50884297"
+  },
+  {
+    "id": "riddle-955bb3fee64daec2239d3f73",
+    "word_id": "ru-noun-extra-20261109-020",
+    "lemma": "санки",
+    "answer": "санки",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_sanki.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 12,
+      "characters": 54,
+      "lines": 2
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "6c9589f41691623c2964f5ac3353cfc307326d11b4b7cdfb4effb2eb0a911c3a"
+  },
+  {
+    "id": "riddle-9b2f78ce7e358a2d9d99537c",
+    "word_id": "ru-noun-extra-20261109-020",
+    "lemma": "санки",
+    "answer": "санки",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_sanki.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 21,
+      "characters": 124,
+      "lines": 6
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "c59d298496a6165a75eee6fae613894a4cf25b4369a6578709898be319a20368"
+  },
+  {
+    "id": "riddle-ea230917388468278ebb8498",
+    "word_id": "ru-noun-extra-20261109-020",
+    "lemma": "санки",
+    "answer": "санки",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_sanki.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 29,
+      "characters": 142,
+      "lines": 8
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "ec7f6b7060eaad1b9b229b314d78f5e49e05931122e31fa1dacb7b00cb86b455"
+  },
+  {
+    "id": "riddle-6aab646c07eb3b2b743b1e2b",
+    "word_id": "ru-plant-20261104-d181d0bbd0b8d0b2d0b0",
+    "lemma": "слива",
+    "answer": "слива",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_slivu.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 8,
+      "characters": 52,
+      "lines": 3
+    },
+    "short_clue_candidate": true,
+    "text_sha256": "70ed0b15875cfaf8b8428d59a082bf97850a8fd97007099cdbdd119951d75fab"
+  },
+  {
+    "id": "riddle-530c24b4fd272732c13f8df6",
+    "word_id": "ru-plant-20261104-d181d0bbd0b8d0b2d0b0",
+    "lemma": "слива",
+    "answer": "слива",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_slivu.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 7,
+      "characters": 50,
+      "lines": 3
+    },
+    "short_clue_candidate": true,
+    "text_sha256": "305d4f4908be6e72fc878f4b7c9260e71e562b2720138d44db1a28557da95bf7"
+  },
+  {
+    "id": "riddle-bb112f3e23cb5b94d031343d",
+    "word_id": "ru-plant-20261104-d181d0bcd0bed180d0bed0b4d0b8d0bdd0b0",
+    "lemma": "смородина",
+    "answer": "смородина",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_smorodinu.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 11,
+      "characters": 65,
+      "lines": 3
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "334c0f7c934f864646426336882c6bf02c0490d8af754d6d46fd7cb0dbfafb11"
+  },
+  {
+    "id": "riddle-4e88a9afa9b90e1f9ac03902",
+    "word_id": "ru-r-add-d182d0b5d182d180d0b0d0b4d18c",
+    "lemma": "тетрадь",
+    "answer": "тетрадь",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_tetrad.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 11,
+      "characters": 83,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "f3b80527fce9b57bd6de2f5dead466d5a3c6d391c8c82592ad7f468dc9499270"
+  },
+  {
+    "id": "riddle-a2fff7299d270cc573c675b5",
+    "word_id": "ru-r-add-d182d0b5d182d180d0b0d0b4d18c",
+    "lemma": "тетрадь",
+    "answer": "тетрадь",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_tetrad.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 18,
+      "characters": 92,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "d9c89afe71391c8495c0f5046ce4603299664510ae8eebfe965752a0c9a3835b"
+  },
+  {
+    "id": "riddle-dc92bea3ef428165be1dbe4b",
+    "word_id": "ru-r-add-d182d0b5d182d180d0b0d0b4d18c",
+    "lemma": "тетрадь",
+    "answer": "тетрадь",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_tetrad.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 18,
+      "characters": 93,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "ce0355f89a38e1e3b3416d9c25fe3e1c0ca1b5549ee46f9e2746c12ebd3aae11"
+  },
+  {
+    "id": "riddle-13fa3bca8676db8e5f34cff4",
+    "word_id": "ru-r-add-d182d0b5d182d180d0b0d0b4d18c",
+    "lemma": "тетрадь",
+    "answer": "тетрадь",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_tetrad.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 16,
+      "characters": 82,
+      "lines": 6
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "e5abc7b728e123108aa8a9d323916be0e05b488a87c3b6288c4accc4b30b9d2d"
+  },
+  {
+    "id": "riddle-284c5bf3e37418abf3a9621a",
+    "word_id": "ru-r-086",
+    "lemma": "трамвай",
+    "answer": "трамвай",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_tramvay.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 15,
+      "characters": 100,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "44abd9c0dbd087a299296c36e96079b814ded89705d6bf77b4da44759c35d600"
+  },
+  {
+    "id": "riddle-5103285649cfa970bc041aff",
+    "word_id": "ru-r-088",
+    "lemma": "тропинка",
+    "answer": "тропинка",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_tropinku.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 7,
+      "characters": 31,
+      "lines": 2
+    },
+    "short_clue_candidate": true,
+    "text_sha256": "648356faf5f2bf78590d17582f97184e78bb2c6192b5a1dbf4220b4b5217927c"
+  },
+  {
+    "id": "riddle-f824ac2d98d0bc0523f6e1c8",
+    "word_id": "ru-r-088",
+    "lemma": "тропинка",
+    "answer": "тропинка",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_tropinku.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 7,
+      "characters": 42,
+      "lines": 2
+    },
+    "short_clue_candidate": true,
+    "text_sha256": "857e9e231cfde87788b853b9395245f39b0beb5330a87249aff098b5e5f63f71"
+  },
+  {
+    "id": "riddle-6193413d40a4fdd0b910db02",
+    "word_id": "ru-r-088",
+    "lemma": "тропинка",
+    "answer": "тропинка",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_tropinku.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "unclassified",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 8,
+      "characters": 42,
+      "lines": 1
+    },
+    "short_clue_candidate": true,
+    "text_sha256": "55a0f7539ba35485a0132ad5ee025d0053df9eac7f2537be813e418df2e4ef48"
+  },
+  {
+    "id": "riddle-7cdd8726f88900af740f2c8b",
+    "word_id": "lex-v2-d183d0bbd0b8d182d0bad0b0",
+    "lemma": "улитка",
+    "answer": "улитка",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_ulitku.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 16,
+      "characters": 107,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "370e58c3f11f3b834c48d87ac9a236e84bbfa4117492942cdbe3bb39427bcaed"
+  },
+  {
+    "id": "riddle-f251913f0e34ed386c248d52",
+    "word_id": "ru-home-20261105-d616cb35",
+    "lemma": "утюг",
+    "answer": "утюг",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_utyug.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 16,
+      "characters": 106,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "4b2eb4c6297f531636f83cc7f38721d2507e35ec98622271864684c4dfd15b6b"
+  },
+  {
+    "id": "riddle-d8fd245ed9021d6bdd97437a",
+    "word_id": "lex-v2-d187d0b0d0b9d0bad0b0",
+    "lemma": "чайка",
+    "answer": "чайка",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_chaiku.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 11,
+      "characters": 71,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "5f2a1ef51bb3a22712caa3a8cf4419fd59899b7153cad4adaa1c8f0abd441566"
+  },
+  {
+    "id": "riddle-c4cf99deb89cf2ab324942fb",
+    "word_id": "lex-v2-d187d0b0d0b9d0bad0b0",
+    "lemma": "чайка",
+    "answer": "чайка",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_chaiku.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 14,
+      "characters": 86,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "7d1cdad208b27695a922f37319c48bf097cac91274ab607629a8c05c74f20e8c"
+  },
+  {
+    "id": "riddle-1399b848292a510c08b17870",
+    "word_id": "lex-v2-d187d0b0d0b9d0bad0b0",
+    "lemma": "чайка",
+    "answer": "чайка",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_chaiku.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 10,
+      "characters": 64,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "6b6d98e2a131d7781e43990f4d3e82761075b4f9ca5c0245ea9b2aa1a6c36523"
+  },
+  {
+    "id": "riddle-2c71c4d423a79d0da3ed60ea",
+    "word_id": "ru-r-092",
+    "lemma": "червяк",
+    "answer": "червяк",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_chervyaka.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 16,
+      "characters": 90,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "ce44e449701b416b7a282d2c1892d50d63d60bf864c984956d08ed4324ea8488"
+  },
+  {
+    "id": "riddle-135a94b3a28a67547036613e",
+    "word_id": "ru-plant-20261104-d187d0b5d181d0bdd0bed0ba",
+    "lemma": "чеснок",
+    "answer": "чеснок",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_chesnok.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 9,
+      "characters": 43,
+      "lines": 2
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "88cbf96de0d8b0318469d2359d17e5e07d000ed560e367602e394e44b24fd207"
+  },
+  {
+    "id": "riddle-a2239bf6ab8d9644480b5e92",
+    "word_id": "lex-v2-d189d0b5d0bad0b0",
+    "lemma": "щека",
+    "answer": "щека",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_scheku.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 11,
+      "characters": 79,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "38ff5b06039d5f02aa938788c1f019324c9babf47f9410bcfc7b5cf1d7fb2e4e"
+  },
+  {
+    "id": "riddle-a9f10875ab0533f8deef59be",
+    "word_id": "lex-v2-d18fd189d0b5d180d0b8d186d0b0",
+    "lemma": "ящерица",
+    "answer": "ящерица",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_yacsheritcu.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 13,
+      "characters": 82,
+      "lines": 5
+    },
+    "short_clue_candidate": false,
+    "text_sha256": "45f86e1e5784b71341921238f16c34c39cf1609195cb0523efe8241dc8fa04b8"
   }
 ]
