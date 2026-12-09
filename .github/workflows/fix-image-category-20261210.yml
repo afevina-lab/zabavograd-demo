@@ -1,0 +1,50 @@
+name: Correct illustrated word classification and publish
+on:
+  push:
+    branches: [afevina-lab-patch-1]
+    paths: ['.github/workflows/fix-image-category-20261210.yml']
+permissions:
+  contents: write
+  actions: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Classify the illustrated yarn ball in the canonical library
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = e8a291418b0acc582eb630611e54212c2ff51c7a
+          node <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const store=require('./scripts/library-store.cjs');
+          const dir=require('./scripts/library-source.cjs').resolveSource().path;
+          const {db}=store.load(dir);
+          const id='candidate-lex-1e17c4299d02feb6d74b1dd8';
+          const e=db.entries.find(e=>e.id===id);
+          assert(e&&e.lemma==='клубок'&&!e.categories.length);
+          const category='Игры, творчество и увлечения/Шитьё и рукоделие';
+          assert(db.categories.some(c=>c.path===category));
+          e.categories=[{path:category,default_selection:true}];
+          const next=dir+'-stage';
+          store.create(next,db);
+          fs.rmSync(dir,{recursive:true});
+          fs.renameSync(next,dir);
+          NODE
+          git add -A -- outputs/library-modules
+          git rm -- .github/workflows/fix-image-category-20261210.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Classify illustrated yarn ball in existing needlework category'
+          git push origin HEAD:afevina-lab-patch-1
+          git push origin HEAD:main
+      - name: Launch standard site publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run visual-publish.yml --ref main
