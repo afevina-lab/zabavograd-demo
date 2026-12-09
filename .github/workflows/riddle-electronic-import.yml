@@ -24,12 +24,14 @@ jobs:
       - run: python -m pip install beautifulsoup4==4.13.4
       - name: Test both source adapters
         run: python editorial/tools/riddle-electronic-import.py --test
+      - name: Snapshot previously retained texts
+        run: cp outputs/riddle-library/candidates.json "$RUNNER_TEMP/riddle-candidates-before.json"
       - name: Process both electronic resources
         run: python editorial/tools/riddle-electronic-import.py outputs/riddle-library
       - name: Verify retained candidates and source records
         run: |
           python - <<'PY'
-          import json,collections,hashlib
+          import json,collections,hashlib,os
           from pathlib import Path
           p=Path('outputs/riddle-library')
           rows=json.loads((p/'candidates.json').read_text())
@@ -39,6 +41,9 @@ jobs:
           assert all(not x['eligible_for_games'] for x in rows+pending)
           assert all(isinstance(x.get('text'),str) and x['text'].strip() and x.get('answer') and x.get('word_id') for x in rows)
           byid={x['id']:x for x in rows}
+          before=json.loads((Path(os.environ['RUNNER_TEMP'])/'riddle-candidates-before.json').read_text())
+          assert all(x['id'] in byid and byid[x['id']]['text']==x['text'] and byid[x['id']]['word_id']==x['word_id'] for x in before), 'Previously stored riddle lost or modified'
+          assert len(rows)>=len(before), 'Coverage regression'
           assert all(x['id'] in byid and hashlib.sha256(byid[x['id']]['text'].encode()).hexdigest()==x['text_sha256'] for x in pending)
           assert report['electronic_texts_saved_publicly']==len(pending)
           assert report['retained_candidates']==len(rows)
