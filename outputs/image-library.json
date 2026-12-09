@@ -12539,6 +12539,1154 @@
           }
         }
       ]
+    },
+    {
+      "id": "ru-noun-20261109-0068-image-pack-20261209-sense",
+      "word_id": "ru-noun-20261109-0068",
+      "label": "автобус",
+      "meaning": "автобус",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-avtobus-image",
+          "src": "/assets/words/avtobus-20261209.webp",
+          "label": "автобус",
+          "sha256": "bdc5495c24c13681c5243adabd88e7f829a77d7ccadb6d9a86251d251a19cc91",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Иллюстрация соответствует указанному значению.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "bdc5495c24c13681c5243adabd88e7f829a77d7ccadb6d9a86251d251a19cc91"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru-home-20261105-4f96162-image-pack-20261209-sense",
+      "word_id": "ru-home-20261105-4f96162",
+      "label": "блюдце",
+      "meaning": "блюдце",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-blyudtse-image",
+          "src": "/assets/words/blyudtse-20261209.webp",
+          "label": "блюдце",
+          "sha256": "bdf149f16890a94755dcfcb25591f5c051ae4e5120bf5bae6d08361a231ced1b",
+          "width": 960,
+          "height": 640,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Иллюстрация соответствует указанному значению.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "bdf149f16890a94755dcfcb25591f5c051ae4e5120bf5bae6d08361a231ced1b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0b1d18bd0ba-image-pack-20261209-sense",
+      "word_id": "lex-v2-d0b1d18bd0ba",
+      "label": "бык",
+      "meaning": "бык",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-byk-image",
+          "src": "/assets/words/byk-20261209.webp",
+          "label": "бык",
+          "sha256": "a9d13d7bb33f7ac6e336d154b44ad90ad47d26897f481a94299178452bf616fc",
+          "width": 960,
+          "height": 640,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Иллюстрация соответствует указанному значению.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "a9d13d7bb33f7ac6e336d154b44ad90ad47d26897f481a94299178452bf616fc"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d0b2d0b8d188d0bdd18f-image-pack-20261209-sense",
+      "word_id": "ru-plant-20261104-d0b2d0b8d188d0bdd18f",
+      "label": "вишня",
+      "meaning": "вишня",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-vishnya-image",
+          "src": "/assets/words/vishnya-20261209.webp",
+          "label": "вишня",
+          "sha256": "56471f9c176bc9a8725fb73184fa5d4302857463f6076a9c05cdb2484ae13e1b",
+          "width": 916,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Две вишни на общей плодоножке; не выдавать как один предмет.",
+          "quantity_observation": {
+            "status": "not_eligible_for_single_unit",
+            "review_note": "Группа объектов или вещество; не использовать как единичный объект для счёта.",
+            "asset_sha256": "56471f9c176bc9a8725fb73184fa5d4302857463f6076a9c05cdb2484ae13e1b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261209-form-3b751d1bbb42608fbe4c-image-pack-20261209-sense",
+      "word_id": "image-pack-20261209-form-3b751d1bbb42608fbe4c",
+      "label": "друзья",
+      "meaning": "человек, с которым связывают дружеские отношения",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-druzya-image",
+          "src": "/assets/words/druzya-20261209.webp",
+          "label": "друзья",
+          "sha256": "7237d430da2fa444acec8f8bb001cbbab1c83d9f2d874b70d223731b74d0fae4",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Только форма множественного числа; не изображение единственного числа.",
+          "quantity_observation": {
+            "status": "not_eligible_for_single_unit",
+            "review_note": "Группа объектов или вещество; не использовать как единичный объект для счёта.",
+            "asset_sha256": "7237d430da2fa444acec8f8bb001cbbab1c83d9f2d874b70d223731b74d0fae4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261209-form-356c0a4b3c300711b559-image-pack-20261209-sense",
+      "word_id": "image-pack-20261209-form-356c0a4b3c300711b559",
+      "label": "животные",
+      "meaning": "животные",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-zhivotnye-image",
+          "src": "/assets/words/zhivotnye-20261209.webp",
+          "label": "животные",
+          "sha256": "3a813f64dd9cfc07636f64150af64660e5caf378b1b73fd5abb5df731db077a4",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Обобщающая группа животных, не единичное животное.",
+          "quantity_observation": {
+            "status": "not_eligible_for_single_unit",
+            "review_note": "Группа объектов или вещество; не использовать как единичный объект для счёта.",
+            "asset_sha256": "3a813f64dd9cfc07636f64150af64660e5caf378b1b73fd5abb5df731db077a4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bad0b0d0b1d0b0d0bd-image-pack-20261209-sense",
+      "word_id": "lex-v2-d0bad0b0d0b1d0b0d0bd",
+      "label": "кабан",
+      "meaning": "кабан",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-kaban-image",
+          "src": "/assets/words/kaban-20261209.webp",
+          "label": "кабан",
+          "sha256": "19abf6d7540262bf1db444e37ec1db39113d26fe8070342aba763ca5d36e0f66",
+          "width": 960,
+          "height": 720,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Иллюстрация соответствует указанному значению.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "19abf6d7540262bf1db444e37ec1db39113d26fe8070342aba763ca5d36e0f66"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d0bad0b0d0bfd183d181d182d0b0-image-pack-20261209-sense",
+      "word_id": "ru-plant-20261104-d0bad0b0d0bfd183d181d182d0b0",
+      "label": "капуста",
+      "meaning": "капуста",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-kapusta-image",
+          "src": "/assets/words/kapusta-20261209.webp",
+          "label": "капуста",
+          "sha256": "93fd1da4b7dbdb592bb280af7f1e755b0704f7c2d34f0097ee9fa276684c2e27",
+          "width": 960,
+          "height": 877,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Иллюстрация соответствует указанному значению.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "93fd1da4b7dbdb592bb280af7f1e755b0704f7c2d34f0097ee9fa276684c2e27"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru-home-20261105-b67abdb6-image-pack-20261209-sense",
+      "word_id": "ru-home-20261105-b67abdb6",
+      "label": "катушка",
+      "meaning": "катушка",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-katushka-image",
+          "src": "/assets/words/katushka-20261209.webp",
+          "label": "катушка",
+          "sha256": "3d5f0abf0688cf2ed41e8d5dc5fd57cacd6a4637627d2eb3a467658e20c999cd",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Иллюстрация соответствует указанному значению.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "3d5f0abf0688cf2ed41e8d5dc5fd57cacd6a4637627d2eb3a467658e20c999cd"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d0bad0b5d184d0b8d180-image-pack-20261209-sense",
+      "word_id": "ru-r-add-d0bad0b5d184d0b8d180",
+      "label": "кефир",
+      "meaning": "кефир",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-kefir-image",
+          "src": "/assets/words/kefir-20261209.webp",
+          "label": "кефир",
+          "sha256": "49e35587604368b8f2cf4cc459a28e82ac34d8c76916473feccb8769352d5e3c",
+          "width": 640,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Продукт, изображён в упаковке.",
+          "quantity_observation": {
+            "status": "not_eligible_for_single_unit",
+            "review_note": "Группа объектов или вещество; не использовать как единичный объект для счёта.",
+            "asset_sha256": "49e35587604368b8f2cf4cc459a28e82ac34d8c76916473feccb8769352d5e3c"
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-1e17c4299d02feb6d74b1dd8-image-pack-20261209-sense",
+      "word_id": "candidate-lex-1e17c4299d02feb6d74b1dd8",
+      "label": "клубок",
+      "meaning": "клубок",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-klubok-image",
+          "src": "/assets/words/klubok-20261209.webp",
+          "label": "клубок",
+          "sha256": "373302ea166df8983249b22faa26c6b49cc86720b66b95cc0b01edbe99132b94",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Иллюстрация соответствует указанному значению.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "373302ea166df8983249b22faa26c6b49cc86720b66b95cc0b01edbe99132b94"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru-noun-20261109-0007-image-pack-20261209-sense",
+      "word_id": "ru-noun-20261109-0007",
+      "label": "кофта",
+      "meaning": "кофта",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-kofta-image",
+          "src": "/assets/words/kofta-20261209.webp",
+          "label": "кофта",
+          "sha256": "4298b4f6877e577d4b2b6c8dd48670719eb780f9db522b639049c21649b5a15c",
+          "width": 960,
+          "height": 640,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Иллюстрация соответствует указанному значению.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "4298b4f6877e577d4b2b6c8dd48670719eb780f9db522b639049c21649b5a15c"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bad0bed188d0bad0b0-image-pack-20261209-sense",
+      "word_id": "lex-v2-d0bad0bed188d0bad0b0",
+      "label": "кошка",
+      "meaning": "кошка",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-koshka-image",
+          "src": "/assets/words/koshka-20261209.webp",
+          "label": "кошка",
+          "sha256": "0739bc31caa62d7c8ec4f6a2d9c5770e2da37b0d8b89a9243dc6ebe1f751e82a",
+          "width": 960,
+          "height": 877,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Иллюстрация соответствует указанному значению.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "0739bc31caa62d7c8ec4f6a2d9c5770e2da37b0d8b89a9243dc6ebe1f751e82a"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bad180d18bd181d0b0-image-pack-20261209-sense",
+      "word_id": "lex-v2-d0bad180d18bd181d0b0",
+      "label": "крыса",
+      "meaning": "крыса",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-krysa-image",
+          "src": "/assets/words/krysa-20261209.webp",
+          "label": "крыса",
+          "sha256": "e29390a471faed6ee50f3e3cee2a6efa0edeb2444d8502df104a8d0499d1159b",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Иллюстрация соответствует указанному значению.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "e29390a471faed6ee50f3e3cee2a6efa0edeb2444d8502df104a8d0499d1159b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru-noun-20261109-0032-image-pack-20261209-sense",
+      "word_id": "ru-noun-20261109-0032",
+      "label": "кубик",
+      "meaning": "кубик",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-kubik-image",
+          "src": "/assets/words/kubik-20261209.webp",
+          "label": "кубик",
+          "sha256": "f57bbe357ac0c3301e71df703dda279e1f208636a8c6c26e66b71c8c680f1f56",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Иллюстрация соответствует указанному значению.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "f57bbe357ac0c3301e71df703dda279e1f208636a8c6c26e66b71c8c680f1f56"
+          }
+        }
+      ]
+    },
+    {
+      "id": "image-pack-20261209-form-a6b60bfa86709fc90c8e-image-pack-20261209-sense",
+      "word_id": "image-pack-20261209-form-a6b60bfa86709fc90c8e",
+      "label": "кубики",
+      "meaning": "кубики",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-kubiki-image",
+          "src": "/assets/words/kubiki-20261209.webp",
+          "label": "кубики",
+          "sha256": "da9ef84433ba273c184ff9073a6499e0dfb5ebb01caaa2f7e3de2d58cf168184",
+          "width": 960,
+          "height": 640,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Только форма множественного числа.",
+          "quantity_observation": {
+            "status": "not_eligible_for_single_unit",
+            "review_note": "Группа объектов или вещество; не использовать как единичный объект для счёта.",
+            "asset_sha256": "da9ef84433ba273c184ff9073a6499e0dfb5ebb01caaa2f7e3de2d58cf168184"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d0bbd0b8d0bcd0bed0bd-image-pack-20261209-sense",
+      "word_id": "ru-plant-20261104-d0bbd0b8d0bcd0bed0bd",
+      "label": "лимон",
+      "meaning": "лимон",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-limon-image",
+          "src": "/assets/words/limon-20261209.webp",
+          "label": "лимон",
+          "sha256": "823d93f30e1ec43ccbfcede4888cfea4f5acef0d5bfd2558a2123116f4c28d66",
+          "width": 960,
+          "height": 640,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Иллюстрация соответствует указанному значению.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "823d93f30e1ec43ccbfcede4888cfea4f5acef0d5bfd2558a2123116f4c28d66"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru-noun-extra-20261109-036-image-pack-20261209-sense",
+      "word_id": "ru-noun-extra-20261109-036",
+      "label": "молния",
+      "meaning": "молния",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-molniya-image",
+          "src": "/assets/words/molniya-20261209.webp",
+          "label": "молния",
+          "sha256": "950e3d0d68a080f42e7428e60e975d4a257e4e85ec28b7acd5d71e8892774bef",
+          "width": 796,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Атмосферное явление, не застёжка.",
+          "quantity_observation": {
+            "status": "not_eligible_for_single_unit",
+            "review_note": "Группа объектов или вещество; не использовать как единичный объект для счёта.",
+            "asset_sha256": "950e3d0d68a080f42e7428e60e975d4a257e4e85ec28b7acd5d71e8892774bef"
+          }
+        }
+      ]
+    },
+    {
+      "id": "modular-noun-0b190d37bf3b7636dc917b41-image-pack-20261209-sense",
+      "word_id": "modular-noun-0b190d37bf3b7636dc917b41",
+      "label": "мопед",
+      "meaning": "Лёгкое двухколёсное моторное транспортное средство.",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-moped-image",
+          "src": "/assets/words/moped-20261209.webp",
+          "label": "мопед",
+          "sha256": "7b47e400cc9cde3b3dd57bd54a42ef72454a8c7aa389d1e31ab4262d7ad2b82b",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Иллюстрация соответствует указанному значению.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "7b47e400cc9cde3b3dd57bd54a42ef72454a8c7aa389d1e31ab4262d7ad2b82b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru-noun-20261109-0072-image-pack-20261209-sense",
+      "word_id": "ru-noun-20261109-0072",
+      "label": "мотоцикл",
+      "meaning": "мотоцикл",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-mototsikl-image",
+          "src": "/assets/words/mototsikl-20261209.webp",
+          "label": "мотоцикл",
+          "sha256": "3d4e37139c673566205028bd1932c72aaedc819bfea746cd42aed9e685bda1f5",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Иллюстрация соответствует указанному значению.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "3d4e37139c673566205028bd1932c72aaedc819bfea746cd42aed9e685bda1f5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bed180d191d0bb-image-pack-20261209-sense",
+      "word_id": "lex-v2-d0bed180d191d0bb",
+      "label": "орёл",
+      "meaning": "орёл",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-orel-image",
+          "src": "/assets/words/orel-20261209.webp",
+          "label": "орёл",
+          "sha256": "0070ab3041485d198ff87d5d1903011375a3dab76ab79c0689438f938da4206e",
+          "width": 960,
+          "height": 877,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Иллюстрация соответствует указанному значению.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "0070ab3041485d198ff87d5d1903011375a3dab76ab79c0689438f938da4206e"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d0bfd0b5d180d0b5d1863ad181d0bbd0b0d0b4d0bad0b8d0b920d0bed0b2d0bed189d0bdd0bed0b920d0bfd0b5d180d0b5d186-image-pack-20261209-sense",
+      "word_id": "ru-plant-20261104-d0bfd0b5d180d0b5d1863ad181d0bbd0b0d0b4d0bad0b8d0b920d0bed0b2d0bed189d0bdd0bed0b920d0bfd0b5d180d0b5d186",
+      "label": "перец",
+      "meaning": "сладкий овощной перец",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-perets-image",
+          "src": "/assets/words/perets-20261209.webp",
+          "label": "перец",
+          "sha256": "498b0532e33f207414ff43ea44579e589ea846f8ca7576c2ca2306ba71a13aa9",
+          "width": 960,
+          "height": 924,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Иллюстрация соответствует указанному значению.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "498b0532e33f207414ff43ea44579e589ea846f8ca7576c2ca2306ba71a13aa9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru-noun-extra-20261109-044-image-pack-20261209-sense",
+      "word_id": "ru-noun-extra-20261109-044",
+      "label": "пластилин",
+      "meaning": "пластилин",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-plastilin-image",
+          "src": "/assets/words/plastilin-20261209.webp",
+          "label": "пластилин",
+          "sha256": "75e926102c072d4650836f240ca8a63a161691249fd7a20119b5110bdf1c002f",
+          "width": 960,
+          "height": 640,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Материал для лепки.",
+          "quantity_observation": {
+            "status": "not_eligible_for_single_unit",
+            "review_note": "Группа объектов или вещество; не использовать как единичный объект для счёта.",
+            "asset_sha256": "75e926102c072d4650836f240ca8a63a161691249fd7a20119b5110bdf1c002f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru-noun-20261109-0009-image-pack-20261209-sense",
+      "word_id": "ru-noun-20261109-0009",
+      "label": "плащ",
+      "meaning": "плащ",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-plashch-image",
+          "src": "/assets/words/plashch-20261209.webp",
+          "label": "плащ",
+          "sha256": "f999191deedfe89646237de7ea695f07b5f7aa3bcc03bfc41d883e57b42dbee6",
+          "width": 877,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Иллюстрация соответствует указанному значению.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "f999191deedfe89646237de7ea695f07b5f7aa3bcc03bfc41d883e57b42dbee6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru-noun-extra-20261109-048-image-pack-20261209-sense",
+      "word_id": "ru-noun-extra-20261109-048",
+      "label": "самолёт",
+      "meaning": "самолёт",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-samolet-image",
+          "src": "/assets/words/samolet-20261209.webp",
+          "label": "самолёт",
+          "sha256": "deb15622f619a7a2dfa12f0afeb9b9a50deca5634ea2d107563835f838e967eb",
+          "width": 960,
+          "height": 640,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Иллюстрация соответствует указанному значению.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "deb15622f619a7a2dfa12f0afeb9b9a50deca5634ea2d107563835f838e967eb"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d181d0b5d0bcd18cd18f-image-pack-20261209-sense",
+      "word_id": "lex-v2-d181d0b5d0bcd18cd18f",
+      "label": "семья",
+      "meaning": "семья",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-semya-image",
+          "src": "/assets/words/semya-20261209.webp",
+          "label": "семья",
+          "sha256": "93017669abf603987f4442fdc0f1226d62f1e6d2f4105ad04449343005911d55",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Одна семья, не число отдельных людей.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "93017669abf603987f4442fdc0f1226d62f1e6d2f4105ad04449343005911d55"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d181d0bad0b2d0bed180d0b5d186-image-pack-20261209-sense",
+      "word_id": "lex-v2-d181d0bad0b2d0bed180d0b5d186",
+      "label": "скворец",
+      "meaning": "скворец",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-skvorets-image",
+          "src": "/assets/words/skvorets-20261209.webp",
+          "label": "скворец",
+          "sha256": "71a9c2b00513f8ef340b850d81a80a4cdac02f4b87f701abf7dcac2c1325b27a",
+          "width": 960,
+          "height": 640,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Иллюстрация соответствует указанному значению.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "71a9c2b00513f8ef340b850d81a80a4cdac02f4b87f701abf7dcac2c1325b27a"
+          }
+        }
+      ]
+    },
+    {
+      "id": "modular-noun-b91626a52dbb2f02267b2b02-image-pack-20261209-sense",
+      "word_id": "modular-noun-b91626a52dbb2f02267b2b02",
+      "label": "сметана",
+      "meaning": "Густой кисломолочный продукт.",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-smetana-image",
+          "src": "/assets/words/smetana-20261209.webp",
+          "label": "сметана",
+          "sha256": "a2cd6b784ae9f18b72d4b4487cb65bc783bc431bff7ed59bab426728ee4b58bb",
+          "width": 960,
+          "height": 877,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Молочный продукт.",
+          "quantity_observation": {
+            "status": "not_eligible_for_single_unit",
+            "review_note": "Группа объектов или вещество; не использовать как единичный объект для счёта.",
+            "asset_sha256": "a2cd6b784ae9f18b72d4b4487cb65bc783bc431bff7ed59bab426728ee4b58bb"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d181d0bed0b2d0b0-image-pack-20261209-sense",
+      "word_id": "lex-v2-d181d0bed0b2d0b0",
+      "label": "сова",
+      "meaning": "сова",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-sova-image",
+          "src": "/assets/words/sova-20261209.webp",
+          "label": "сова",
+          "sha256": "a6b8f8d76f6ad84c3037ad64adc83885f10d163a511804faa8067bf4e0d1df41",
+          "width": 960,
+          "height": 877,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Иллюстрация соответствует указанному значению.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "a6b8f8d76f6ad84c3037ad64adc83885f10d163a511804faa8067bf4e0d1df41"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru-r-extra-007-image-pack-20261209-sense",
+      "word_id": "ru-r-extra-007",
+      "label": "сорока",
+      "meaning": "сорока",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-soroka-image",
+          "src": "/assets/words/soroka-20261209.webp",
+          "label": "сорока",
+          "sha256": "b32820ad32a8472ff20f06a46be585c286e46924cff5dcacb49a04873beb3696",
+          "width": 960,
+          "height": 640,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Иллюстрация соответствует указанному значению.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "b32820ad32a8472ff20f06a46be585c286e46924cff5dcacb49a04873beb3696"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru-home-20261105-1e2c3905-image-pack-20261209-sense",
+      "word_id": "ru-home-20261105-1e2c3905",
+      "label": "стакан",
+      "meaning": "стакан",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-stakan-image",
+          "src": "/assets/words/stakan-20261209.webp",
+          "label": "стакан",
+          "sha256": "c88bda84ae413ce2569d85bd645a096c122997206d8fffe838bfe0b7dd14c03d",
+          "width": 838,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Иллюстрация соответствует указанному значению.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "c88bda84ae413ce2569d85bd645a096c122997206d8fffe838bfe0b7dd14c03d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d181d182d180d0b5d0bad0bed0b7d0b0-image-pack-20261209-sense",
+      "word_id": "lex-v2-d181d182d180d0b5d0bad0bed0b7d0b0",
+      "label": "стрекоза",
+      "meaning": "стрекоза",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-strekoza-image",
+          "src": "/assets/words/strekoza-20261209.webp",
+          "label": "стрекоза",
+          "sha256": "9ff43e21da555aef793773992eab7022ffaff047e1fe7b0a840c4f584b6b2bd1",
+          "width": 960,
+          "height": 640,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Иллюстрация соответствует указанному значению.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "9ff43e21da555aef793773992eab7022ffaff047e1fe7b0a840c4f584b6b2bd1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru-new-20261102-0030-image-pack-20261209-sense",
+      "word_id": "ru-new-20261102-0030",
+      "label": "творог",
+      "meaning": "творог",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-tvorog-image",
+          "src": "/assets/words/tvorog-20261209.webp",
+          "label": "творог",
+          "sha256": "115b0dcd535c756edd88b7a31102e71b57e474a6f9bc2da3b5851eb6a34aabbb",
+          "width": 960,
+          "height": 877,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Молочный продукт.",
+          "quantity_observation": {
+            "status": "not_eligible_for_single_unit",
+            "review_note": "Группа объектов или вещество; не использовать как единичный объект для счёта.",
+            "asset_sha256": "115b0dcd535c756edd88b7a31102e71b57e474a6f9bc2da3b5851eb6a34aabbb"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru-new-20261102-0054-image-pack-20261209-sense",
+      "word_id": "ru-new-20261102-0054",
+      "label": "троллейбус",
+      "meaning": "троллейбус",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-trolleybus-image",
+          "src": "/assets/words/trolleybus-20261209.webp",
+          "label": "троллейбус",
+          "sha256": "80a47f41ff7706dd0f8287a4d4c3b91db98cd19c8a97b1772b0b79b85ccfd2bd",
+          "width": 960,
+          "height": 833,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Иллюстрация соответствует указанному значению.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "80a47f41ff7706dd0f8287a4d4c3b91db98cd19c8a97b1772b0b79b85ccfd2bd"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d184d0b0d181d0bed0bbd18c-image-pack-20261209-sense",
+      "word_id": "ru-plant-20261104-d184d0b0d181d0bed0bbd18c",
+      "label": "фасоль",
+      "meaning": "фасоль",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-fasol-image",
+          "src": "/assets/words/fasol-20261209.webp",
+          "label": "фасоль",
+          "sha256": "7c7dd87eb7983471838f76e70890831ce2bbd4ccdc6f177c4a12a2edc7ac3fc1",
+          "width": 877,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Стручки и зёрна; не единичный счётный предмет.",
+          "quantity_observation": {
+            "status": "not_eligible_for_single_unit",
+            "review_note": "Группа объектов или вещество; не использовать как единичный объект для счёта.",
+            "asset_sha256": "7c7dd87eb7983471838f76e70890831ce2bbd4ccdc6f177c4a12a2edc7ac3fc1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru-home-20261105-524ccbc8-image-pack-20261209-sense",
+      "word_id": "ru-home-20261105-524ccbc8",
+      "label": "чайник",
+      "meaning": "электрический чайник",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-chaynik-elektricheskiy-image",
+          "src": "/assets/words/chaynik-elektricheskiy-20261209.webp",
+          "label": "чайник",
+          "sha256": "adb17223482d6fb04fe8635983407a0e217447c8e3ca8c3164daeffd68898a3e",
+          "width": 960,
+          "height": 877,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Иллюстрация соответствует указанному значению.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "adb17223482d6fb04fe8635983407a0e217447c8e3ca8c3164daeffd68898a3e"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru-home-20261105-444ca938-image-pack-20261209-sense",
+      "word_id": "ru-home-20261105-444ca938",
+      "label": "чайник",
+      "meaning": "заварочный чайник",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-chaynik-image",
+          "src": "/assets/words/chaynik-20261209.webp",
+          "label": "чайник",
+          "sha256": "6701953a662436dffb3063807f9bc9a0d7e9efe686da02a667d6a026e6e26c47",
+          "width": 960,
+          "height": 745,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Иллюстрация соответствует указанному значению.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "6701953a662436dffb3063807f9bc9a0d7e9efe686da02a667d6a026e6e26c47"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru-home-20261105-6f1d7df8-image-pack-20261209-sense",
+      "word_id": "ru-home-20261105-6f1d7df8",
+      "label": "чашка",
+      "meaning": "чашка",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-chashka-image",
+          "src": "/assets/words/chashka-20261209.webp",
+          "label": "чашка",
+          "sha256": "633404bccb4b1ecd1e1e5636a647c86a8905dc1564125eaa0129832f39447055",
+          "width": 960,
+          "height": 640,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Иллюстрация соответствует указанному значению.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "633404bccb4b1ecd1e1e5636a647c86a8905dc1564125eaa0129832f39447055"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru-noun-20261109-0002-image-pack-20261209-sense",
+      "word_id": "ru-noun-20261109-0002",
+      "label": "юбка",
+      "meaning": "юбка",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-yubka-image",
+          "src": "/assets/words/yubka-20261209.webp",
+          "label": "юбка",
+          "sha256": "d578273a2033a43d6bb052e218661d77b6aa4b6aaf2d93038bd2c160c01f1ac6",
+          "width": 960,
+          "height": 640,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Иллюстрация соответствует указанному значению.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "d578273a2033a43d6bb052e218661d77b6aa4b6aaf2d93038bd2c160c01f1ac6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru-noun-20261109-0035-image-pack-20261209-sense",
+      "word_id": "ru-noun-20261109-0035",
+      "label": "юла",
+      "meaning": "юла",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-yula-image",
+          "src": "/assets/words/yula-20261209.webp",
+          "label": "юла",
+          "sha256": "981be8d5a1facee379bfd21ec4f010df3fa1c39f9a7456691b56737db8c6ba9f",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Иллюстрация соответствует указанному значению.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "981be8d5a1facee379bfd21ec4f010df3fa1c39f9a7456691b56737db8c6ba9f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru-plant-20261104-d18fd0b1d0bbd0bed0bad0be-image-pack-20261209-sense",
+      "word_id": "ru-plant-20261104-d18fd0b1d0bbd0bed0bad0be",
+      "label": "яблоко",
+      "meaning": "яблоко",
+      "topic": null,
+      "subcategory": null,
+      "variants": [
+        {
+          "id": "image-pack-20261209-yabloko-zheltoe-image",
+          "src": "/assets/words/yabloko-zheltoe-20261209.webp",
+          "label": "яблоко жёлтое",
+          "sha256": "64aff3ff8d98b4ba476cd47bc648978c36499a44b73dfb59b586a80ca57c652d",
+          "width": 912,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Жёлтое яблоко.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "64aff3ff8d98b4ba476cd47bc648978c36499a44b73dfb59b586a80ca57c652d"
+          }
+        },
+        {
+          "id": "image-pack-20261209-yabloko-zelenoe-image",
+          "src": "/assets/words/yabloko-zelenoe-20261209.webp",
+          "label": "яблоко зелёное",
+          "sha256": "008249696b0f98e14306522af679c2b7b6bfa7de6472dae35f13e8c991d79644",
+          "width": 900,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Зелёное яблоко.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "008249696b0f98e14306522af679c2b7b6bfa7de6472dae35f13e8c991d79644"
+          }
+        },
+        {
+          "id": "image-pack-20261209-yabloko-krasnoe-s-listikom-image",
+          "src": "/assets/words/yabloko-krasnoe-s-listikom-20261209.webp",
+          "label": "яблоко красное с листиком",
+          "sha256": "a260f923161f87f85ea9b5be2fb90da02309fe3743419b35ecdf9b457b29927a",
+          "width": 946,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Красное яблоко с листиком.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "a260f923161f87f85ea9b5be2fb90da02309fe3743419b35ecdf9b457b29927a"
+          }
+        },
+        {
+          "id": "image-pack-20261209-yabloko-image",
+          "src": "/assets/words/yabloko-20261209.webp",
+          "label": "яблоко",
+          "sha256": "dfc3190f53b0e65302d4461cde71a332e85caa46bf69970234046f51c3b36f9d",
+          "width": 912,
+          "height": 960,
+          "format": "webp",
+          "source": "image-pack-20261209",
+          "review_note": "Красное яблоко.",
+          "quantity_observation": {
+            "status": "verified",
+            "count": 1,
+            "review_method": "visual_single_object",
+            "asset_sha256": "dfc3190f53b0e65302d4461cde71a332e85caa46bf69970234046f51c3b36f9d"
+          }
+        }
+      ]
     }
   ]
 }

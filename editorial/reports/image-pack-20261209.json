@@ -1,0 +1,434 @@
+{
+  "version": 1,
+  "source_sha256": "5ec52e988f7b208331dd3be5881b2961af68bad7c0eab73520ccb6b1d0954a4d",
+  "archive": "library_media_request_20261209.zip",
+  "images": [
+    {
+      "label": "автобус",
+      "lemma": "автобус",
+      "word_id": "ru-noun-20261109-0068",
+      "src": "/assets/words/avtobus-20261209.webp",
+      "sha256": "bdc5495c24c13681c5243adabd88e7f829a77d7ccadb6d9a86251d251a19cc91",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "блюдце",
+      "lemma": "блюдце",
+      "word_id": "ru-home-20261105-4f96162",
+      "src": "/assets/words/blyudtse-20261209.webp",
+      "sha256": "bdf149f16890a94755dcfcb25591f5c051ae4e5120bf5bae6d08361a231ced1b",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "бык",
+      "lemma": "бык",
+      "word_id": "lex-v2-d0b1d18bd0ba",
+      "src": "/assets/words/byk-20261209.webp",
+      "sha256": "a9d13d7bb33f7ac6e336d154b44ad90ad47d26897f481a94299178452bf616fc",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "вишня",
+      "lemma": "вишня",
+      "word_id": "ru-plant-20261104-d0b2d0b8d188d0bdd18f",
+      "src": "/assets/words/vishnya-20261209.webp",
+      "sha256": "56471f9c176bc9a8725fb73184fa5d4302857463f6076a9c05cdb2484ae13e1b",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "друзья",
+      "lemma": "друг",
+      "word_id": "image-pack-20261209-form-3b751d1bbb42608fbe4c",
+      "src": "/assets/words/druzya-20261209.webp",
+      "sha256": "7237d430da2fa444acec8f8bb001cbbab1c83d9f2d874b70d223731b74d0fae4",
+      "status": "linked",
+      "form": "plural"
+    },
+    {
+      "label": "животные",
+      "lemma": "животное",
+      "word_id": "image-pack-20261209-form-356c0a4b3c300711b559",
+      "src": "/assets/words/zhivotnye-20261209.webp",
+      "sha256": "3a813f64dd9cfc07636f64150af64660e5caf378b1b73fd5abb5df731db077a4",
+      "status": "linked",
+      "form": "plural"
+    },
+    {
+      "label": "кабан",
+      "lemma": "кабан",
+      "word_id": "lex-v2-d0bad0b0d0b1d0b0d0bd",
+      "src": "/assets/words/kaban-20261209.webp",
+      "sha256": "19abf6d7540262bf1db444e37ec1db39113d26fe8070342aba763ca5d36e0f66",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "капуста",
+      "lemma": "капуста",
+      "word_id": "ru-plant-20261104-d0bad0b0d0bfd183d181d182d0b0",
+      "src": "/assets/words/kapusta-20261209.webp",
+      "sha256": "93fd1da4b7dbdb592bb280af7f1e755b0704f7c2d34f0097ee9fa276684c2e27",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "катушка",
+      "lemma": "катушка",
+      "word_id": "ru-home-20261105-b67abdb6",
+      "src": "/assets/words/katushka-20261209.webp",
+      "sha256": "3d5f0abf0688cf2ed41e8d5dc5fd57cacd6a4637627d2eb3a467658e20c999cd",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "кефир",
+      "lemma": "кефир",
+      "word_id": "ru-r-add-d0bad0b5d184d0b8d180",
+      "src": "/assets/words/kefir-20261209.webp",
+      "sha256": "49e35587604368b8f2cf4cc459a28e82ac34d8c76916473feccb8769352d5e3c",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "клубок",
+      "lemma": "клубок",
+      "word_id": "candidate-lex-1e17c4299d02feb6d74b1dd8",
+      "src": "/assets/words/klubok-20261209.webp",
+      "sha256": "373302ea166df8983249b22faa26c6b49cc86720b66b95cc0b01edbe99132b94",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "кофта",
+      "lemma": "кофта",
+      "word_id": "ru-noun-20261109-0007",
+      "src": "/assets/words/kofta-20261209.webp",
+      "sha256": "4298b4f6877e577d4b2b6c8dd48670719eb780f9db522b639049c21649b5a15c",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "кошка",
+      "lemma": "кошка",
+      "word_id": "lex-v2-d0bad0bed188d0bad0b0",
+      "src": "/assets/words/koshka-20261209.webp",
+      "sha256": "0739bc31caa62d7c8ec4f6a2d9c5770e2da37b0d8b89a9243dc6ebe1f751e82a",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "крыса",
+      "lemma": "крыса",
+      "word_id": "lex-v2-d0bad180d18bd181d0b0",
+      "src": "/assets/words/krysa-20261209.webp",
+      "sha256": "e29390a471faed6ee50f3e3cee2a6efa0edeb2444d8502df104a8d0499d1159b",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "кубик",
+      "lemma": "кубик",
+      "word_id": "ru-noun-20261109-0032",
+      "src": "/assets/words/kubik-20261209.webp",
+      "sha256": "f57bbe357ac0c3301e71df703dda279e1f208636a8c6c26e66b71c8c680f1f56",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "кубики",
+      "lemma": "кубик",
+      "word_id": "image-pack-20261209-form-a6b60bfa86709fc90c8e",
+      "src": "/assets/words/kubiki-20261209.webp",
+      "sha256": "da9ef84433ba273c184ff9073a6499e0dfb5ebb01caaa2f7e3de2d58cf168184",
+      "status": "linked",
+      "form": "plural"
+    },
+    {
+      "label": "лимон",
+      "lemma": "лимон",
+      "word_id": "ru-plant-20261104-d0bbd0b8d0bcd0bed0bd",
+      "src": "/assets/words/limon-20261209.webp",
+      "sha256": "823d93f30e1ec43ccbfcede4888cfea4f5acef0d5bfd2558a2123116f4c28d66",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "молния",
+      "lemma": "молния",
+      "word_id": "ru-noun-extra-20261109-036",
+      "src": "/assets/words/molniya-20261209.webp",
+      "sha256": "950e3d0d68a080f42e7428e60e975d4a257e4e85ec28b7acd5d71e8892774bef",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "мопед",
+      "lemma": "мопед",
+      "word_id": "modular-noun-0b190d37bf3b7636dc917b41",
+      "src": "/assets/words/moped-20261209.webp",
+      "sha256": "7b47e400cc9cde3b3dd57bd54a42ef72454a8c7aa389d1e31ab4262d7ad2b82b",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "мотоцикл",
+      "lemma": "мотоцикл",
+      "word_id": "ru-noun-20261109-0072",
+      "src": "/assets/words/mototsikl-20261209.webp",
+      "sha256": "3d4e37139c673566205028bd1932c72aaedc819bfea746cd42aed9e685bda1f5",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "орёл",
+      "lemma": "орёл",
+      "word_id": "lex-v2-d0bed180d191d0bb",
+      "src": "/assets/words/orel-20261209.webp",
+      "sha256": "0070ab3041485d198ff87d5d1903011375a3dab76ab79c0689438f938da4206e",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "перец",
+      "lemma": "перец",
+      "word_id": "ru-plant-20261104-d0bfd0b5d180d0b5d1863ad181d0bbd0b0d0b4d0bad0b8d0b920d0bed0b2d0bed189d0bdd0bed0b920d0bfd0b5d180d0b5d186",
+      "src": "/assets/words/perets-20261209.webp",
+      "sha256": "498b0532e33f207414ff43ea44579e589ea846f8ca7576c2ca2306ba71a13aa9",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "пластилин",
+      "lemma": "пластилин",
+      "word_id": "ru-noun-extra-20261109-044",
+      "src": "/assets/words/plastilin-20261209.webp",
+      "sha256": "75e926102c072d4650836f240ca8a63a161691249fd7a20119b5110bdf1c002f",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "плащ",
+      "lemma": "плащ",
+      "word_id": "ru-noun-20261109-0009",
+      "src": "/assets/words/plashch-20261209.webp",
+      "sha256": "f999191deedfe89646237de7ea695f07b5f7aa3bcc03bfc41d883e57b42dbee6",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "самолёт",
+      "lemma": "самолёт",
+      "word_id": "ru-noun-extra-20261109-048",
+      "src": "/assets/words/samolet-20261209.webp",
+      "sha256": "deb15622f619a7a2dfa12f0afeb9b9a50deca5634ea2d107563835f838e967eb",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "семья",
+      "lemma": "семья",
+      "word_id": "lex-v2-d181d0b5d0bcd18cd18f",
+      "src": "/assets/words/semya-20261209.webp",
+      "sha256": "93017669abf603987f4442fdc0f1226d62f1e6d2f4105ad04449343005911d55",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "скворец",
+      "lemma": "скворец",
+      "word_id": "lex-v2-d181d0bad0b2d0bed180d0b5d186",
+      "src": "/assets/words/skvorets-20261209.webp",
+      "sha256": "71a9c2b00513f8ef340b850d81a80a4cdac02f4b87f701abf7dcac2c1325b27a",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "сметана",
+      "lemma": "сметана",
+      "word_id": "modular-noun-b91626a52dbb2f02267b2b02",
+      "src": "/assets/words/smetana-20261209.webp",
+      "sha256": "a2cd6b784ae9f18b72d4b4487cb65bc783bc431bff7ed59bab426728ee4b58bb",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "сова",
+      "lemma": "сова",
+      "word_id": "lex-v2-d181d0bed0b2d0b0",
+      "src": "/assets/words/sova-20261209.webp",
+      "sha256": "a6b8f8d76f6ad84c3037ad64adc83885f10d163a511804faa8067bf4e0d1df41",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "сорока",
+      "lemma": "сорока",
+      "word_id": "ru-r-extra-007",
+      "src": "/assets/words/soroka-20261209.webp",
+      "sha256": "b32820ad32a8472ff20f06a46be585c286e46924cff5dcacb49a04873beb3696",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "стакан",
+      "lemma": "стакан",
+      "word_id": "ru-home-20261105-1e2c3905",
+      "src": "/assets/words/stakan-20261209.webp",
+      "sha256": "c88bda84ae413ce2569d85bd645a096c122997206d8fffe838bfe0b7dd14c03d",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "стрекоза",
+      "lemma": "стрекоза",
+      "word_id": "lex-v2-d181d182d180d0b5d0bad0bed0b7d0b0",
+      "src": "/assets/words/strekoza-20261209.webp",
+      "sha256": "9ff43e21da555aef793773992eab7022ffaff047e1fe7b0a840c4f584b6b2bd1",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "творог",
+      "lemma": "творог",
+      "word_id": "ru-new-20261102-0030",
+      "src": "/assets/words/tvorog-20261209.webp",
+      "sha256": "115b0dcd535c756edd88b7a31102e71b57e474a6f9bc2da3b5851eb6a34aabbb",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "троллейбус",
+      "lemma": "троллейбус",
+      "word_id": "ru-new-20261102-0054",
+      "src": "/assets/words/trolleybus-20261209.webp",
+      "sha256": "80a47f41ff7706dd0f8287a4d4c3b91db98cd19c8a97b1772b0b79b85ccfd2bd",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "фасоль",
+      "lemma": "фасоль",
+      "word_id": "ru-plant-20261104-d184d0b0d181d0bed0bbd18c",
+      "src": "/assets/words/fasol-20261209.webp",
+      "sha256": "7c7dd87eb7983471838f76e70890831ce2bbd4ccdc6f177c4a12a2edc7ac3fc1",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "чайник",
+      "lemma": "чайник",
+      "word_id": "ru-home-20261105-524ccbc8",
+      "src": "/assets/words/chaynik-elektricheskiy-20261209.webp",
+      "sha256": "adb17223482d6fb04fe8635983407a0e217447c8e3ca8c3164daeffd68898a3e",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "чайник",
+      "lemma": "чайник",
+      "word_id": "ru-home-20261105-444ca938",
+      "src": "/assets/words/chaynik-20261209.webp",
+      "sha256": "6701953a662436dffb3063807f9bc9a0d7e9efe686da02a667d6a026e6e26c47",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "чашка",
+      "lemma": "чашка",
+      "word_id": "ru-home-20261105-6f1d7df8",
+      "src": "/assets/words/chashka-20261209.webp",
+      "sha256": "633404bccb4b1ecd1e1e5636a647c86a8905dc1564125eaa0129832f39447055",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "юбка",
+      "lemma": "юбка",
+      "word_id": "ru-noun-20261109-0002",
+      "src": "/assets/words/yubka-20261209.webp",
+      "sha256": "d578273a2033a43d6bb052e218661d77b6aa4b6aaf2d93038bd2c160c01f1ac6",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "юла",
+      "lemma": "юла",
+      "word_id": "ru-noun-20261109-0035",
+      "src": "/assets/words/yula-20261209.webp",
+      "sha256": "981be8d5a1facee379bfd21ec4f010df3fa1c39f9a7456691b56737db8c6ba9f",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "яблоко жёлтое",
+      "lemma": "яблоко",
+      "word_id": "ru-plant-20261104-d18fd0b1d0bbd0bed0bad0be",
+      "src": "/assets/words/yabloko-zheltoe-20261209.webp",
+      "sha256": "64aff3ff8d98b4ba476cd47bc648978c36499a44b73dfb59b586a80ca57c652d",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "яблоко зелёное",
+      "lemma": "яблоко",
+      "word_id": "ru-plant-20261104-d18fd0b1d0bbd0bed0bad0be",
+      "src": "/assets/words/yabloko-zelenoe-20261209.webp",
+      "sha256": "008249696b0f98e14306522af679c2b7b6bfa7de6472dae35f13e8c991d79644",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "яблоко красное с листиком",
+      "lemma": "яблоко",
+      "word_id": "ru-plant-20261104-d18fd0b1d0bbd0bed0bad0be",
+      "src": "/assets/words/yabloko-krasnoe-s-listikom-20261209.webp",
+      "sha256": "a260f923161f87f85ea9b5be2fb90da02309fe3743419b35ecdf9b457b29927a",
+      "status": "linked",
+      "form": null
+    },
+    {
+      "label": "яблоко",
+      "lemma": "яблоко",
+      "word_id": "ru-plant-20261104-d18fd0b1d0bbd0bed0bad0be",
+      "src": "/assets/words/yabloko-20261209.webp",
+      "sha256": "dfc3190f53b0e65302d4461cde71a332e85caa46bf69970234046f51c3b36f9d",
+      "status": "linked",
+      "form": null
+    }
+  ],
+  "forms": [
+    {
+      "lemma": "друг",
+      "target_id": "ru-r-add-d0b4d180d183d0b7d18cd18f",
+      "label": "друзья",
+      "form_id": "image-pack-20261209-form-3b751d1bbb42608fbe4c",
+      "existing": false
+    },
+    {
+      "lemma": "животное",
+      "target_id": "ru-gen-20261104-animal",
+      "label": "животные",
+      "form_id": "image-pack-20261209-form-356c0a4b3c300711b559",
+      "existing": false
+    },
+    {
+      "lemma": "кубик",
+      "target_id": "ru-noun-20261109-0032",
+      "label": "кубики",
+      "form_id": "image-pack-20261209-form-a6b60bfa86709fc90c8e",
+      "existing": false
+    }
+  ],
+  "unresolved": [],
+  "result_source_sha256": "b48c10d441e1b791b32d2ab0bdf65fdb1baddb14cc60452179227cb02133fb83",
+  "summary": {
+    "total": 44,
+    "new_links": 44,
+    "already_linked": 0,
+    "form_records": 3
+  }
+}
