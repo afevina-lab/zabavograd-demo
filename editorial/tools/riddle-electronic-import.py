@@ -145,7 +145,11 @@ def main():
     review_path=out/"editorial-review-report.json"
     if review_path.exists():
         review=json.loads(review_path.read_text())
-        snapshot=json.loads(subprocess.check_output(["git","show","75e3012a00b4cad1735779ec4799e31794042aaa:outputs/riddle-library/candidates.json"]))
+        html=Path("editorial/review/riddles-review.html").read_text(encoding="utf-8")
+        snapshot_packet=json.loads(re.search(r'<script type="application/json" id="snapshot">(.*?)</script>',html,re.S).group(1))
+        assert snapshot_packet["blob_sha"]==review["source_blob_sha"]
+        snapshot=snapshot_packet["rows"]
+        assert len({r["id"] for r in snapshot}&rejected_ids)>=295
         rejected_texts=[key(r["text"]) for r in snapshot if r["id"] in rejected_ids]
     def rejected_match(k):
         if hashlib.sha256(k.encode()).hexdigest() in rejected_hashes:return "human_rejected_text"
