@@ -80,7 +80,15 @@ for(const e of db.entries){
   // Existing spelling is a valid separate action noun, but user explicitly meant ghost.
   // Keep old source provenance and do not reuse the old lemma's machine/age values.
   const ghost=db.entries.find(x=>x.id!==e.id&&x.language==='ru'&&x.lemma==='привидение');
-  if(ghost){unresolved.push({id:e.id,lemma:e.lemma,reason:'existing_ghost_entry_requires_reference_reconciliation',ghost_id:ghost.id});continue}
+  if(ghost){
+   // The requested ghost already exists. Do not turn a distinct, correctly spelled
+   // Russian action noun into a duplicate ghost, and do not expose it in topic games.
+   const path='Расширенный словарь/Абстрактные понятия/Изменения и процессы';
+   assert(cats.has(path));
+   e.categories=[{path,default_selection:false,typicality:'conditional',typicality_origin:{revision:'category-remainder-20261209',method:'editorial_lexical_group',review_required:false}}];
+   changes.push({id:e.id,lemma:e.lemma,categories:e.categories,excluded_from_topic_selection:true,requested_ghost_id:ghost.id,requested_ghost_categories:ghost.categories});
+   continue;
+  }
   const old=structuredClone(e);
   // Reject a rename if a relation still points at the old semantic identity.
   if(db.relations.some(r=>JSON.stringify(r).includes(e.id))){unresolved.push({id:e.id,lemma:e.lemma,reason:'old_label_has_semantic_relations'});continue;}
