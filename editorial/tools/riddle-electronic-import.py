@@ -1,5 +1,5 @@
 """Owner-approved candidate import. No automatic game publication.
-The owner's assertion of reuse permission is recorded, not a verified license.
+The project owner explicitly authorized copying and saving source texts. Record that assertion, not an independently verified license; never auto-publish to games.
 Fetch only public answer pages allowed by robots; no images or explanations.
 """
 import collections,hashlib,importlib.util,json,re,sys,time,urllib.parse,urllib.request,urllib.robotparser,urllib.error
@@ -126,6 +126,11 @@ def main():
         if norm(w["lemma"])=="мельница":return 1
         return 5 if w["id"] in high else 3 if (w["weight"] or 0)>=60 else 1
     old=json.loads((out/"candidates.json").read_text())
+    previous=json.loads((out/"electronic-import-report.json").read_text()) if (out/"electronic-import-report.json").exists() else {}
+    previous_index=json.loads((out/"electronic-candidates-index.json").read_text()) if (out/"electronic-candidates-index.json").exists() else []
+    saved_electronic=sum(r.get("rights_status")=="owner_asserted_permission_unverified" for r in old)
+    recovering=bool(previous_index) and not saved_electronic
+    batch_size=25
     groups=collections.defaultdict(list);seen=set();stat=collections.Counter()
     def put(row):
         w=byid.get(row["word_id"])
@@ -137,7 +142,7 @@ def main():
     for row in old:put(row)
     report={"sources":{},"candidate_rights_status":"owner_asserted_permission_unverified","published_to_games":0}
     for host in (R,Z):
-        info={"pages_checked":0,"pages_with_extracted_rows":0,"parsed":0,"candidate_words":[],"errors":[]}
+        info={"pages_checked":0,"pages_with_extracted_rows":0,"parsed":0,"candidate_words":[],"errors":[],"processed_word_ids":[],"recovery_pages":0}
         report["sources"][host]=info
         try:
             rp=policy(host)
@@ -149,13 +154,24 @@ def main():
                         w=words[label][0];index[w["id"]]=(next(iter(urls)),w)
             else:index=zag_index(raw,words)
             info["indexed_words"]=len(index)
-            selected=sorted((x for x in index.values() if cap(x[1])>len(groups[x[1]["id"]]) and not x[1]["meaning"]),key=lambda x:(len(groups[x[1]["id"]])==0,*rank(x[1])),reverse=True)[:25]
+            prior=previous.get("sources",{}).get(host,{})
+            prior_words=set(prior.get("candidate_words",[]))
+            visited=set(prior.get("processed_word_ids",[]))
+            candidates=sorted((x for x in index.values() if cap(x[1])>len(groups[x[1]["id"]]) and not x[1]["meaning"]),key=lambda x:(len(groups[x[1]["id"]])==0,*rank(x[1]),x[1]["id"]),reverse=True)
+            recover=[x for x in candidates if recovering and x[1]["lemma"] in prior_words]
+            additional=[x for x in candidates if x[1]["id"] not in visited and x[1]["lemma"] not in prior_words][:batch_size]
+            selected=recover+additional
+            info["recovery_pages"]=len(recover)
+            info["processed_word_ids"]=sorted(visited)
             for url,w in selected:
                 try:
                     data=fetch(url,host,rp);info["pages_checked"]+=1
+                    info["processed_word_ids"].append(w["id"])
                     rows=riddle_rows(data,w["lemma"]) if host==R else zag_rows(data,w["lemma"],url)
                     info["parsed"]+=len(rows)
                     if rows:info["pages_with_extracted_rows"]+=1;info["candidate_words"].append(w["lemma"])
+                    # Prefer multi-line verse candidates and concise texts before the quota.
+                    rows.sort(key=lambda x:("\n" not in x[0],abs(len(x[0].split())-12),key(x[0])))
                     for text,detail,sourceid in rows:
                         if len(groups[w["id"]])>=cap(w):break
                         put({"id":"riddle-"+hashlib.sha256((key(text)+"|"+w["id"]).encode()).hexdigest()[:24],"word_id":w["id"],"lemma":w["lemma"],"answer":w["lemma"],"text":text,"source_id":SOURCES[host]["id"],"source_url":detail or url,"source_record_id":sourceid,"license":None,"rights_status":"owner_asserted_permission_unverified","status":"candidate","eligible_for_games":False,"form":"verse_candidate" if "\n" in text else "unclassified","difficulty":None,"quality":{"score":None,"status":"unverified","flags":["methodical_quality_unverified","rights_not_independently_verified"]},"length":{"words":len(text.split()),"characters":len(text),"lines":text.count("\n")+1},"short_clue_candidate":len(text.split())<=8})
@@ -174,15 +190,27 @@ def main():
     assert len({r["id"] for r in result})==len(result)
     sourcecounts=collections.Counter(r["source_id"] for r in result)
     report.update({"previous_candidates":len(old),"retained_candidates":len(result),"covered_words":len(count),"top500_coverage":{str(n)+"_plus":sum(count[w]>=n for w in high) for n in (1,3,5)},"per_source":dict(sourcecounts),"filter_counts":dict(stat),"mill_count":sum(norm(r["lemma"])=="мельница" for r in result),"weapon_count":sum(norm(r["lemma"]) in BLOCK for r in result)})
-    # Full candidate texts from owner-confirmed sites are not automatically
-    # pushed into a public repository; only source IDs, counts and links.
-    # Authorized text can be persisted in a rights-controlled private store.
+    # Per the project owner's explicit confirmation of permission to copy
+    # and save full texts, retain them in the editorial candidate dataset.
+    # This is a public GitHub branch, not a production game export.
+    # Preserve the user-asserted rights basis; never mark a license verified.
     public_rows=[r for r in result if r.get("rights_status")!="owner_asserted_permission_unverified"]
     pending=[{k:v for k,v in r.items() if k!="text"}|{"text_sha256":hashlib.sha256(r["text"].encode()).hexdigest()} for r in result if r.get("rights_status")=="owner_asserted_permission_unverified"]
     report["electronic_text_candidates_detected"]=len(pending)
-    report["electronic_texts_saved_publicly"]=0
+    report["electronic_texts_saved_publicly"]=len(pending)
     report["historical_texts_retained"]=len(public_rows)
-    for name,value in [("candidates.json",public_rows),("electronic-candidates-index.json",pending),("electronic-import-report.json",report),("electronic-sources.json",SOURCES)]:
+    report["previous_electronic_texts_saved"]=saved_electronic
+    report["previous_index_count"]=len(previous_index)
+    report["recovered_prior_index_ids"]=len({r["id"] for r in result}&{r["id"] for r in previous_index})
+    report["game_eligible"]=0
+    report["storage_note"]="Full texts retained in editorial candidate dataset at owner's request. Underlying rights not independently verified; no game publication."
+    for r in result:
+        assert isinstance(r.get("text"),str) and r["text"].strip()
+        assert r.get("answer") and r.get("word_id")
+    assert all(not r["eligible_for_games"] for r in result)
+    assert len(result)==len(public_rows)+len(pending)
+    # Separate index remains for compatibility and lightweight source discovery.
+    for name,value in [("candidates.json",result),("electronic-candidates-index.json",pending),("electronic-import-report.json",report),("electronic-sources.json",SOURCES)]:
         (out/name).write_text(json.dumps(value,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(report,ensure_ascii=False,indent=2))
 if __name__=="__main__":main()
