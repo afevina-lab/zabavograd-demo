@@ -1,0 +1,59 @@
+name: Electronic riddle sources
+on:
+  push:
+    branches: ['library/riddles-pilot-20261209']
+    paths:
+      - '.github/workflows/riddle-electronic-import.yml'
+      - 'editorial/tools/riddle-electronic-import.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: riddle-library-pilot
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref_name == 'library/riddles-pilot-20261209'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install beautifulsoup4==4.13.4
+      - name: Test both source adapters
+        run: python editorial/tools/riddle-electronic-import.py --test
+      - name: Process both electronic resources
+        run: python editorial/tools/riddle-electronic-import.py outputs/riddle-library
+      - name: Verify retained candidates and source records
+        run: |
+          python - <<'PY'
+          import json,collections
+          from pathlib import Path
+          p=Path('outputs/riddle-library')
+          rows=json.loads((p/'candidates.json').read_text())
+          pending=json.loads((p/'electronic-candidates-index.json').read_text())
+          report=json.loads((p/'electronic-import-report.json').read_text())
+          assert all('text' not in x for x in pending)
+          assert all(not x['eligible_for_games'] for x in rows+pending)
+          assert report['weapon_count']==0 and report['mill_count']<=1
+          assert all(n<=5 for n in collections.Counter(x['word_id'] for x in rows+pending).values())
+          assert len({x['id'] for x in rows+pending})==len(rows+pending)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: electronic-riddle-report
+          path: outputs/riddle-library/
+      - name: Save verified source references and report
+        run: |
+          set -euo pipefail
+          git fetch origin library/riddles-pilot-20261209
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/library/riddles-pilot-20261209)"
+          git add -- outputs/riddle-library/
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Collect electronic riddle candidates and source provenance'
+          git push origin HEAD:library/riddles-pilot-20261209
