@@ -1,0 +1,4530 @@
+{
+  "commit": "7a1aeb3fd6f480f471bcf956058377d3147b17e7",
+  "source": "dal-wikisource-2242965",
+  "extracted": 93,
+  "candidates": 31,
+  "game_eligible": 0,
+  "rejection_reasons": {
+    "unknown_answer": 57,
+    "ambiguous_lemma": 5
+  },
+  "candidate_coverage_all": {
+    "total": 4361,
+    "1_plus": 12,
+    "3_plus": 3,
+    "5_plus": 2
+  },
+  "candidate_coverage_top500": {
+    "total": 500,
+    "1_plus": 0,
+    "3_plus": 0,
+    "5_plus": 0
+  },
+  "top500_gaps": [
+    {
+      "id": "ru-attr-20261109-150",
+      "lemma": "там",
+      "meaning": "в другом указанном месте",
+      "weight": 95.1,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "core-lex-6739a95e8a6cbbac3bd91a96",
+      "lemma": "один",
+      "meaning": null,
+      "weight": 93.5,
+      "age_bands": {},
+      "part_of_speech": "numeral",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d0bcd0b0d0bcd0b0",
+      "lemma": "мама",
+      "meaning": null,
+      "weight": 92.2,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "core-lex-bd20c8c178ba15f3595be5e7",
+      "lemma": "где",
+      "meaning": null,
+      "weight": 90.87,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "core-lex-2b79b554ea565930096f8f5c",
+      "lemma": "тут",
+      "meaning": null,
+      "weight": 90.41,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0041",
+      "lemma": "есть",
+      "meaning": "принимать пищу",
+      "weight": 90.4,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-172",
+      "lemma": "очень",
+      "meaning": null,
+      "weight": 89.5,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "core-lex-2441cace8de06da1bfa73831",
+      "lemma": "два",
+      "meaning": null,
+      "weight": 89.2,
+      "age_bands": {},
+      "part_of_speech": "numeral",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0194",
+      "lemma": "сказать",
+      "meaning": null,
+      "weight": 89.1,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-eaae08642881a3a6f335f342",
+      "lemma": "имя",
+      "meaning": null,
+      "weight": 88.53,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d0bfd0b0d0bfd0b0",
+      "lemma": "папа",
+      "meaning": null,
+      "weight": 88.4,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d187d0b5d0bbd0bed0b2d0b5d0ba",
+      "lemma": "человек",
+      "meaning": null,
+      "weight": 87.6,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-noun-20261109-0055",
+      "lemma": "вода",
+      "meaning": null,
+      "weight": 87.23,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-169",
+      "lemma": "ещё",
+      "meaning": null,
+      "weight": 86.9,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-154",
+      "lemma": "сейчас",
+      "meaning": null,
+      "weight": 86.8,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "core-lex-99b209f7d0eb82d5ca3eb43f",
+      "lemma": "три",
+      "meaning": null,
+      "weight": 86.6,
+      "age_bands": {},
+      "part_of_speech": "numeral",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-551e4186460c1810ba274351",
+      "lemma": "почему",
+      "meaning": null,
+      "weight": 86.5,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-158",
+      "lemma": "утром",
+      "meaning": null,
+      "weight": 86.5,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-159",
+      "lemma": "вечером",
+      "meaning": null,
+      "weight": 86.3,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-home-20261105-8bcb0907",
+      "lemma": "дом",
+      "meaning": null,
+      "weight": 86.1,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-8529bc444b6811ff4cdfcd9a",
+      "lemma": "много",
+      "meaning": null,
+      "weight": 86.07,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-160",
+      "lemma": "ночью",
+      "meaning": null,
+      "weight": 86,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-129",
+      "lemma": "плохо",
+      "meaning": null,
+      "weight": 85.9,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-new-20261102-0002",
+      "lemma": "день",
+      "meaning": null,
+      "weight": 85.8,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-016",
+      "lemma": "большой",
+      "meaning": null,
+      "weight": 85.75,
+      "age_bands": {},
+      "part_of_speech": "adjective",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-r-add-d0b8d0b3d180d0b0",
+      "lemma": "игра",
+      "meaning": null,
+      "weight": 85.62,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0024",
+      "lemma": "говорить",
+      "meaning": null,
+      "weight": 85.45,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0060",
+      "lemma": "играть",
+      "meaning": null,
+      "weight": 85.07,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-26548f8c3c70da316a435b89",
+      "lemma": "отец",
+      "meaning": null,
+      "weight": 85.04,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-9debd972f5f67e9912ae9dba",
+      "lemma": "мало",
+      "meaning": null,
+      "weight": 85,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "modular-noun-0933c980d18a1e578ec4cf10",
+      "lemma": "шар",
+      "meaning": "Надувная игрушка для игры и украшения праздника.",
+      "weight": 85,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "core-lex-702299449ff7cb5ac28607c1",
+      "lemma": "пять",
+      "meaning": null,
+      "weight": 84.8,
+      "age_bands": {},
+      "part_of_speech": "numeral",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d0b3d0bed0bbd0bed0b2d0b0",
+      "lemma": "голова",
+      "meaning": null,
+      "weight": 84.8,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d0bbd0b8d186d0be",
+      "lemma": "лицо",
+      "meaning": null,
+      "weight": 84.78,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-dabb32ad36b44f9e39c71e33",
+      "lemma": "больше",
+      "meaning": null,
+      "weight": 84.7,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0208",
+      "lemma": "спать",
+      "meaning": null,
+      "weight": 84.61,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d181d18bd0bd",
+      "lemma": "сын",
+      "meaning": null,
+      "weight": 84.5,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-ac50d4c9ac8cc5b86a69324d",
+      "lemma": "второй",
+      "meaning": null,
+      "weight": 84.3,
+      "age_bands": {},
+      "part_of_speech": "adjective",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0061",
+      "lemma": "идти",
+      "meaning": null,
+      "weight": 84.17,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-plant-20261104-d186d0b2d0b5d182d0bed0ba",
+      "lemma": "цветок",
+      "meaning": null,
+      "weight": 84.09,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-ede3fa28ee9400826ca0eb40",
+      "lemma": "потому",
+      "meaning": null,
+      "weight": 84,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-70cda900e8b428e45aa69069",
+      "lemma": "мать",
+      "meaning": null,
+      "weight": 83.9,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-47c476fde03fefb55d71d431",
+      "lemma": "просто",
+      "meaning": null,
+      "weight": 83.8,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-13b5d7c76b5b0e89442de8f7",
+      "lemma": "год",
+      "meaning": null,
+      "weight": 83.5,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-new-20261102-0005",
+      "lemma": "завтра",
+      "meaning": null,
+      "weight": 83.35,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d0b3d0bbd0b0d0b7",
+      "lemma": "глаз",
+      "meaning": null,
+      "weight": 83.34,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-149",
+      "lemma": "здесь",
+      "meaning": null,
+      "weight": 83.23,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-3491c7643f64420ab128c8ab",
+      "lemma": "привет",
+      "meaning": null,
+      "weight": 83.2,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0031",
+      "lemma": "делать",
+      "meaning": null,
+      "weight": 83.1,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-128",
+      "lemma": "хорошо",
+      "meaning": null,
+      "weight": 83,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d0b1d0b0d0b1d183d188d0bad0b0",
+      "lemma": "бабушка",
+      "meaning": null,
+      "weight": 82.95,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "core-lex-dbb4382ac6ed2ff389263e68",
+      "lemma": "куда",
+      "meaning": null,
+      "weight": 82.9,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-r-extra-025",
+      "lemma": "рот",
+      "meaning": null,
+      "weight": 82.9,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-91723f4a781196bd1eacef40",
+      "lemma": "место",
+      "meaning": null,
+      "weight": 82.7,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-017",
+      "lemma": "маленький",
+      "meaning": null,
+      "weight": 82.64,
+      "age_bands": {},
+      "part_of_speech": "adjective",
+      "candidate_count": 0
+    },
+    {
+      "id": "core-lex-6767b4e804f6262d77018560",
+      "lemma": "назад",
+      "meaning": null,
+      "weight": 82.51,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-aedb024dd5ffd61c34931f3b",
+      "lemma": "никогда",
+      "meaning": null,
+      "weight": 82.33,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0193",
+      "lemma": "сидеть",
+      "meaning": null,
+      "weight": 82.14,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-eb6ed5283784483f56ceab5e",
+      "lemma": "зачем",
+      "meaning": null,
+      "weight": 81.97,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-c03993d96f94e41138ea8250",
+      "lemma": "ничего",
+      "meaning": null,
+      "weight": 81.9,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-c77946c7c9e5d616e95c306c",
+      "lemma": "увидеть",
+      "meaning": null,
+      "weight": 81.9,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-147",
+      "lemma": "сюда",
+      "meaning": "в направлении говорящего",
+      "weight": 81.8,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-new-20261102-0004",
+      "lemma": "вчера",
+      "meaning": null,
+      "weight": 81.67,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-093",
+      "lemma": "первый",
+      "meaning": "порядковый признак: номер один",
+      "weight": 81.6,
+      "age_bands": {},
+      "part_of_speech": "adjective",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-0300b5f4d61a1c1eb40edd81",
+      "lemma": "где-то",
+      "meaning": null,
+      "weight": 81.4,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-38368f7a97110a6fbd068ea5",
+      "lemma": "так",
+      "meaning": null,
+      "weight": 81.4,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-new-20261102-0003",
+      "lemma": "ночь",
+      "meaning": null,
+      "weight": 81.3,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-124419917992caabcbf9e6da",
+      "lemma": "боль",
+      "meaning": null,
+      "weight": 81.2,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-130",
+      "lemma": "вместе",
+      "meaning": null,
+      "weight": 81.2,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d0bcd0b0d0bbd18cd187d0b8d0ba",
+      "lemma": "мальчик",
+      "meaning": null,
+      "weight": 80.98,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-7d93d6c6522c781854998e3d",
+      "lemma": "город",
+      "meaning": null,
+      "weight": 80.9,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-c7f521c02a6526d53dbe7816",
+      "lemma": "показать",
+      "meaning": null,
+      "weight": 80.84,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "modular-noun-9f93793ced4e91e368f5703e",
+      "lemma": "деньги",
+      "meaning": "Средство оплаты товаров и услуг.",
+      "weight": 80.7,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-r-add-d0bfd180d0bed0b4d183d0bad182d18b",
+      "lemma": "продукты",
+      "meaning": "обобщённая группа продуктов питания",
+      "weight": 80.7,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-gladit-stroke",
+      "lemma": "гладить",
+      "meaning": "поглаживать рукой человека или животное",
+      "weight": 80.65,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0240",
+      "lemma": "ходить",
+      "meaning": null,
+      "weight": 80.24,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "core-lex-c8193877f51b55a7fe978071",
+      "lemma": "семь",
+      "meaning": null,
+      "weight": 80.06,
+      "age_bands": {},
+      "part_of_speech": "numeral",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-0f58c828ca8e814eea1723fe",
+      "lemma": "куда-то",
+      "meaning": null,
+      "weight": 79.69,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-6eda747421b6476f282a9812",
+      "lemma": "песня",
+      "meaning": null,
+      "weight": 79.69,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d0bdd0bed181",
+      "lemma": "нос",
+      "meaning": null,
+      "weight": 79.67,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-88dd675897fa5167963c0022",
+      "lemma": "давно",
+      "meaning": null,
+      "weight": 79.65,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-home-20261105-f31fd446",
+      "lemma": "дверь",
+      "meaning": null,
+      "weight": 79.56,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-065",
+      "lemma": "добрый",
+      "meaning": null,
+      "weight": 79.5,
+      "age_bands": {},
+      "part_of_speech": "adjective",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-109",
+      "lemma": "хороший",
+      "meaning": null,
+      "weight": 79.5,
+      "age_bands": {},
+      "part_of_speech": "adjective",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-116",
+      "lemma": "тихо",
+      "meaning": null,
+      "weight": 79.5,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-148",
+      "lemma": "туда",
+      "meaning": "в направлении указанного места",
+      "weight": 79.4,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-home-20261105-9769581b",
+      "lemma": "стол",
+      "meaning": null,
+      "weight": 79.34,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-168",
+      "lemma": "уже",
+      "meaning": null,
+      "weight": 79.3,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "core-lex-de59775d4f5e55142b05d9f6",
+      "lemma": "четыре",
+      "meaning": null,
+      "weight": 79.2,
+      "age_bands": {},
+      "part_of_speech": "numeral",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-157",
+      "lemma": "позже",
+      "meaning": null,
+      "weight": 79.2,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-sem-20261105-4d408d13",
+      "lemma": "готовить",
+      "meaning": null,
+      "weight": 79.2,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-r-add-d0bad180d0b0d181d0bdd18bd0b9",
+      "lemma": "красный",
+      "meaning": null,
+      "weight": 79.18,
+      "age_bands": {},
+      "part_of_speech": "adjective",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-7a6134a90d78c3cad2e4baa7",
+      "lemma": "время",
+      "meaning": null,
+      "weight": 79.14,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d181d0b5d0bcd18cd18f",
+      "lemma": "семья",
+      "meaning": null,
+      "weight": 79,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d18fd0b7d18bd0ba",
+      "lemma": "язык",
+      "meaning": null,
+      "weight": 78.97,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0201",
+      "lemma": "смотреть",
+      "meaning": null,
+      "weight": 78.9,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-951cd2372c4f28f3ce725bac",
+      "lemma": "еда",
+      "meaning": null,
+      "weight": 78.89,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0009",
+      "lemma": "видеть",
+      "meaning": null,
+      "weight": 78.8,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-home-20261105-7f2d4b7",
+      "lemma": "пол",
+      "meaning": null,
+      "weight": 78.76,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d0b4d0bed187d18c",
+      "lemma": "дочь",
+      "meaning": null,
+      "weight": 78.6,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-noun-extra-20261109-049",
+      "lemma": "машина",
+      "meaning": "легковой автомобиль; не игрушечная машинка",
+      "weight": 78.6,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-162",
+      "lemma": "всегда",
+      "meaning": null,
+      "weight": 78.57,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-cc12a184946f9f4f6effbc4d",
+      "lemma": "получить",
+      "meaning": null,
+      "weight": 78.54,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d181d0bed0b1d0b0d0bad0b0",
+      "lemma": "собака",
+      "meaning": null,
+      "weight": 78.52,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0006",
+      "lemma": "брать",
+      "meaning": null,
+      "weight": 78.5,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-095",
+      "lemma": "другой",
+      "meaning": "не тот же самый",
+      "weight": 78.5,
+      "age_bands": {},
+      "part_of_speech": "adjective",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-noun-extra-20261109-026",
+      "lemma": "детский сад",
+      "meaning": null,
+      "weight": 78.48,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-r-add-d0bad180d0bed0b2d0b0d182d18c",
+      "lemma": "кровать",
+      "meaning": null,
+      "weight": 78.44,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-6770cc56d838a8d8dbd90831",
+      "lemma": "вообще",
+      "meaning": null,
+      "weight": 78.4,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-a6d1e469eb3022e551924387",
+      "lemma": "третий",
+      "meaning": null,
+      "weight": 78.3,
+      "age_bands": {},
+      "part_of_speech": "adjective",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-161",
+      "lemma": "днём",
+      "meaning": null,
+      "weight": 78.3,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-001",
+      "lemma": "белый",
+      "meaning": null,
+      "weight": 78.26,
+      "age_bands": {},
+      "part_of_speech": "adjective",
+      "candidate_count": 0
+    },
+    {
+      "id": "modular-noun-35a4a967463d32d5a5a78d34",
+      "lemma": "Дед Мороз",
+      "meaning": "Традиционный сказочный персонаж новогоднего праздника.",
+      "weight": 78.16,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-110",
+      "lemma": "плохой",
+      "meaning": null,
+      "weight": 78.1,
+      "age_bands": {},
+      "part_of_speech": "adjective",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-ec3a353b22a9a224787f2f97",
+      "lemma": "свет",
+      "meaning": null,
+      "weight": 78.01,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-0abd065efb62906060f4a5e0",
+      "lemma": "вопрос",
+      "meaning": null,
+      "weight": 78,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-a0bbf8bd470f540ac90dcedb",
+      "lemma": "как-то",
+      "meaning": null,
+      "weight": 78,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-noun-extra-20261109-040",
+      "lemma": "книга",
+      "meaning": null,
+      "weight": 77.93,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-new-20261102-0066",
+      "lemma": "доктор",
+      "meaning": null,
+      "weight": 77.9,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-171",
+      "lemma": "долго",
+      "meaning": null,
+      "weight": 77.81,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-r-add-d183d182d180d0be",
+      "lemma": "утро",
+      "meaning": null,
+      "weight": 77.8,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0214",
+      "lemma": "стоять",
+      "meaning": null,
+      "weight": 77.75,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-e2f476cc55874597b5f96f3b",
+      "lemma": "дед",
+      "meaning": null,
+      "weight": 77.7,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-81f475ac73b6261225f1fedb",
+      "lemma": "волос",
+      "meaning": null,
+      "weight": 77.6,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-r-add-d0b4d180d183d0b7d18cd18f",
+      "lemma": "друг",
+      "meaning": "человек, с которым связывают дружеские отношения",
+      "weight": 77.56,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-e9111699f66179399e611d6e",
+      "lemma": "правда",
+      "meaning": null,
+      "weight": 77.54,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-8bd25765958201e270dca631",
+      "lemma": "цвет",
+      "meaning": null,
+      "weight": 77.5,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-826c93f71c11af968c50fe15",
+      "lemma": "слово",
+      "meaning": null,
+      "weight": 77.43,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d0b4d0b5d0b2d0bed187d0bad0b0",
+      "lemma": "девочка",
+      "meaning": null,
+      "weight": 77.4,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-113",
+      "lemma": "быстро",
+      "meaning": null,
+      "weight": 77.4,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-r-add-d181d0b5d181d182d180d0b0",
+      "lemma": "сестра",
+      "meaning": null,
+      "weight": 77.4,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-924a35fa372466911e7e3b39",
+      "lemma": "помощь",
+      "meaning": null,
+      "weight": 77.3,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0008",
+      "lemma": "взять",
+      "meaning": null,
+      "weight": 77.3,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-new-20261102-0031",
+      "lemma": "игрушка",
+      "meaning": null,
+      "weight": 77.29,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d0bad0bed182",
+      "lemma": "кот",
+      "meaning": null,
+      "weight": 77.23,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-noun-20261109-0031",
+      "lemma": "мяч",
+      "meaning": null,
+      "weight": 77.22,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-3131e663dedf420843e08b52",
+      "lemma": "посмотреть",
+      "meaning": null,
+      "weight": 77.2,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-75b014cde6d261cbef78e668",
+      "lemma": "жизнь",
+      "meaning": null,
+      "weight": 77.2,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d0bdd0bed0b3d0b0",
+      "lemma": "нога",
+      "meaning": null,
+      "weight": 77.2,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-noun-extra-20261109-030",
+      "lemma": "дождь",
+      "meaning": null,
+      "weight": 77.2,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-be8c1aa697b70995318ffd89",
+      "lemma": "число",
+      "meaning": null,
+      "weight": 77.1,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-173",
+      "lemma": "немного",
+      "meaning": null,
+      "weight": 77.1,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-plant-20261104-d0b4d0b5d180d0b5d0b2d0be",
+      "lemma": "дерево",
+      "meaning": null,
+      "weight": 77.07,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-7af531aeb5a47d436873236f",
+      "lemma": "начать",
+      "meaning": null,
+      "weight": 77.04,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0129",
+      "lemma": "пить",
+      "meaning": null,
+      "weight": 77,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d0bfd0b0d0bbd0b5d186",
+      "lemma": "палец",
+      "meaning": null,
+      "weight": 76.96,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-ba660daf1c2dc7a8ebcd63aa",
+      "lemma": "поесть",
+      "meaning": null,
+      "weight": 76.95,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-d7835a11c91848edb1fef38d",
+      "lemma": "ладно",
+      "meaning": null,
+      "weight": 76.9,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-new-20261102-0320",
+      "lemma": "кран",
+      "meaning": "водопроводный кран",
+      "weight": 76.84,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-b9aaaf348e61f1f46ceb74a4",
+      "lemma": "прямо",
+      "meaning": null,
+      "weight": 76.8,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-0998ae10efecb991901d1242",
+      "lemma": "молодец",
+      "meaning": null,
+      "weight": 76.76,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-noun-20261109-0056",
+      "lemma": "молоко",
+      "meaning": null,
+      "weight": 76.76,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-143",
+      "lemma": "далеко",
+      "meaning": null,
+      "weight": 76.75,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-sem-20261105-c03ddb3d",
+      "lemma": "новый",
+      "meaning": null,
+      "weight": 76.74,
+      "age_bands": {},
+      "part_of_speech": "adjective",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-r-extra-018",
+      "lemma": "круг",
+      "meaning": null,
+      "weight": 76.7,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "core-lex-fd7c5af74bd0e6512fb44781",
+      "lemma": "десять",
+      "meaning": null,
+      "weight": 76.6,
+      "age_bands": {},
+      "part_of_speech": "numeral",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-142",
+      "lemma": "рядом",
+      "meaning": null,
+      "weight": 76.6,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-r-068",
+      "lemma": "рука",
+      "meaning": null,
+      "weight": 76.6,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-3cc96c1e4ede5c3cebb5fa92",
+      "lemma": "голос",
+      "meaning": null,
+      "weight": 76.5,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-fb7cc13bf1678f4f9ac2e40a",
+      "lemma": "теперь",
+      "meaning": null,
+      "weight": 76.5,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d0bbd0b5d0b2",
+      "lemma": "лев",
+      "meaning": null,
+      "weight": 76.43,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d0b4d0b5d0b4d183d188d0bad0b0",
+      "lemma": "дедушка",
+      "meaning": null,
+      "weight": 76.3,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-r-010",
+      "lemma": "врач",
+      "meaning": null,
+      "weight": 76.3,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-new-20261102-0060",
+      "lemma": "брат",
+      "meaning": null,
+      "weight": 76.29,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-noun-extra-20261109-008",
+      "lemma": "хлеб",
+      "meaning": null,
+      "weight": 76.17,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d0bcd183d0b6d187d0b8d0bdd0b0",
+      "lemma": "мужчина",
+      "meaning": null,
+      "weight": 76.1,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-2220aff5665df4774b4ec4d7",
+      "lemma": "больно",
+      "meaning": null,
+      "weight": 76.07,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-713b8436ec3dc36c16eea0ed",
+      "lemma": "выйти",
+      "meaning": null,
+      "weight": 76,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0028",
+      "lemma": "давать",
+      "meaning": null,
+      "weight": 76,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-94ffac730013d4f3084f2296",
+      "lemma": "жить",
+      "meaning": null,
+      "weight": 75.94,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-home-20261105-2de40894",
+      "lemma": "комната",
+      "meaning": null,
+      "weight": 75.8,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-002",
+      "lemma": "чёрный",
+      "meaning": null,
+      "weight": 75.78,
+      "age_bands": {},
+      "part_of_speech": "adjective",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-133",
+      "lemma": "трудно",
+      "meaning": null,
+      "weight": 75.73,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-ab60c615217d8fbdc838876a",
+      "lemma": "всего",
+      "meaning": null,
+      "weight": 75.7,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-406feccc2719164e56c1c05c",
+      "lemma": "уйти",
+      "meaning": null,
+      "weight": 75.6,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-6a72c6661e763e972315dc8d",
+      "lemma": "почему-то",
+      "meaning": null,
+      "weight": 75.6,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-cd706362dac5ae3068be21b0",
+      "lemma": "темно",
+      "meaning": null,
+      "weight": 75.6,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-new-20261102-0321",
+      "lemma": "мышь",
+      "meaning": "небольшое млекопитающее — мышь",
+      "weight": 75.6,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-d561fb962423e493a1ce16a5",
+      "lemma": "рост",
+      "meaning": null,
+      "weight": 75.59,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0088",
+      "lemma": "любить",
+      "meaning": null,
+      "weight": 75.5,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-r-add-d0b2d0b5d182d0b5d180",
+      "lemma": "ветер",
+      "meaning": null,
+      "weight": 75.5,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d0bbd0bed188d0b0d0b4d18c",
+      "lemma": "лошадь",
+      "meaning": null,
+      "weight": 75.47,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-noun-20261109-0001",
+      "lemma": "платье",
+      "meaning": null,
+      "weight": 75.44,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d183d185d0be",
+      "lemma": "ухо",
+      "meaning": null,
+      "weight": 75.4,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-3d56bf93e0dbc74a0e94cdb0",
+      "lemma": "месяц",
+      "meaning": null,
+      "weight": 75.37,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-112",
+      "lemma": "красивый",
+      "meaning": null,
+      "weight": 75.36,
+      "age_bands": {},
+      "part_of_speech": "adjective",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-121",
+      "lemma": "весело",
+      "meaning": null,
+      "weight": 75.32,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-637677456dda756cfbaa1b77",
+      "lemma": "интересно",
+      "meaning": null,
+      "weight": 75.3,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-dd91d683e0bdd3b102d48d26",
+      "lemma": "футбол",
+      "meaning": null,
+      "weight": 75.3,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-498af3b674972a20ff0f621d",
+      "lemma": "рано",
+      "meaning": null,
+      "weight": 75.27,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0197",
+      "lemma": "слушать",
+      "meaning": null,
+      "weight": 75.24,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0173",
+      "lemma": "разговаривать",
+      "meaning": null,
+      "weight": 75.2,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-094",
+      "lemma": "последний",
+      "meaning": null,
+      "weight": 75.2,
+      "age_bands": {},
+      "part_of_speech": "adjective",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-c1fd9856e45b2a7dc04b6161",
+      "lemma": "опять",
+      "meaning": null,
+      "weight": 75.17,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-noun-extra-20261109-029",
+      "lemma": "снег",
+      "meaning": null,
+      "weight": 75.13,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-gen-20261104-bird",
+      "lemma": "птица",
+      "meaning": null,
+      "weight": 75.11,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-4c6bf6d0875ddcf318fbbab7",
+      "lemma": "дышать",
+      "meaning": null,
+      "weight": 75.1,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-568bad40741f77f892f01a9a",
+      "lemma": "удар",
+      "meaning": null,
+      "weight": 75.1,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0092",
+      "lemma": "молчать",
+      "meaning": null,
+      "weight": 75.05,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-ebac53416d04018f374f587f",
+      "lemma": "вкусно",
+      "meaning": null,
+      "weight": 75,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d0b6d0b8d0b2d0bed182",
+      "lemma": "живот",
+      "meaning": null,
+      "weight": 75,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-r-054",
+      "lemma": "подарок",
+      "meaning": null,
+      "weight": 74.9,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-36840f3d98f071f1ed3200a7",
+      "lemma": "вещь",
+      "meaning": null,
+      "weight": 74.85,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-94872220960cefc6ee608cc2",
+      "lemma": "назвать",
+      "meaning": null,
+      "weight": 74.8,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "modular-noun-0d34257050e046e79bf5954c",
+      "lemma": "день рождения",
+      "meaning": "Праздник в день появления человека на свет.",
+      "weight": 74.8,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "modular-noun-3a60f197e41634cccf9776ec",
+      "lemma": "Новый год",
+      "meaning": "Праздник наступления следующего календарного года.",
+      "weight": 74.8,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "modular-noun-8a18dc72abd8141b06230674",
+      "lemma": "ёлочная игрушка",
+      "meaning": "Украшение, которое вешают на новогоднюю ёлку.",
+      "weight": 74.68,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-7ead49e8fb1b5e58727283c0",
+      "lemma": "рисунок",
+      "meaning": null,
+      "weight": 74.66,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0033",
+      "lemma": "держать",
+      "meaning": null,
+      "weight": 74.66,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-04a9e498bd3358dde2d051cc",
+      "lemma": "страшно",
+      "meaning": null,
+      "weight": 74.64,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-f754d3b3ba2dc01e00d2848a",
+      "lemma": "сон",
+      "meaning": null,
+      "weight": 74.61,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-noun-20261109-0061",
+      "lemma": "суп",
+      "meaning": null,
+      "weight": 74.61,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-0832e3d19a111938a0a60c53",
+      "lemma": "начало",
+      "meaning": null,
+      "weight": 74.6,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d0b6d0b5d0bdd189d0b8d0bdd0b0",
+      "lemma": "женщина",
+      "meaning": null,
+      "weight": 74.6,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-167",
+      "lemma": "скоро",
+      "meaning": null,
+      "weight": 74.6,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-r-017",
+      "lemma": "дорога",
+      "meaning": null,
+      "weight": 74.5,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0038",
+      "lemma": "думать",
+      "meaning": null,
+      "weight": 74.47,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "core-lex-8b2713c1434eeaca618c6c6b",
+      "lemma": "восемь",
+      "meaning": null,
+      "weight": 74.46,
+      "age_bands": {},
+      "part_of_speech": "numeral",
+      "candidate_count": 0
+    },
+    {
+      "id": "modular-noun-088178cdc9131aa81552a9ee",
+      "lemma": "огонь",
+      "meaning": "огонь",
+      "weight": 74.46,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-1e25653c2ea1c86c1c7d9dee",
+      "lemma": "купить",
+      "meaning": null,
+      "weight": 74.4,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-bbdf712553ca9c3ce823e536",
+      "lemma": "музыка",
+      "meaning": null,
+      "weight": 74.4,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-c811d25a6e79e67757496525",
+      "lemma": "сесть",
+      "meaning": null,
+      "weight": 74.4,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-174",
+      "lemma": "сильно",
+      "meaning": null,
+      "weight": 74.4,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-noun-20261109-0100",
+      "lemma": "камень",
+      "meaning": "отдельный кусок горной породы",
+      "weight": 74.4,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-dd13b5d35adc375b53441a30",
+      "lemma": "встать",
+      "meaning": null,
+      "weight": 74.36,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d0bad0bed188d0bad0b0",
+      "lemma": "кошка",
+      "meaning": null,
+      "weight": 74.34,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-1156fd34ea74c15b19516c4f",
+      "lemma": "сразу",
+      "meaning": null,
+      "weight": 74.2,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0179",
+      "lemma": "рассказывать",
+      "meaning": null,
+      "weight": 74.2,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-166",
+      "lemma": "сначала",
+      "meaning": null,
+      "weight": 74.2,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-176",
+      "lemma": "почти",
+      "meaning": null,
+      "weight": 74.15,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0001",
+      "lemma": "бегать",
+      "meaning": null,
+      "weight": 74.11,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-9598c07fd2faa6df24011e56",
+      "lemma": "чисто",
+      "meaning": null,
+      "weight": 74.1,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-179",
+      "lemma": "холодно",
+      "meaning": null,
+      "weight": 74.1,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-070536ff50d860525b16df28",
+      "lemma": "съесть",
+      "meaning": null,
+      "weight": 74.02,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-1ca316ae0e3db3cac692f0b6",
+      "lemma": "поэтому",
+      "meaning": null,
+      "weight": 74,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-89df2ee9432a721a3879a3c6",
+      "lemma": "нормально",
+      "meaning": null,
+      "weight": 74,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-home-20261105-83f6f264",
+      "lemma": "стул",
+      "meaning": null,
+      "weight": 74,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-123",
+      "lemma": "спокойно",
+      "meaning": null,
+      "weight": 73.9,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-home-20261105-6e538a00",
+      "lemma": "туалет",
+      "meaning": null,
+      "weight": 73.9,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-84a36b58a78b75dc1412569c",
+      "lemma": "важно",
+      "meaning": null,
+      "weight": 73.89,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0198",
+      "lemma": "слышать",
+      "meaning": null,
+      "weight": 73.85,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d0bad0bed181d182d18c",
+      "lemma": "кость",
+      "meaning": null,
+      "weight": 73.82,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-5b0be2dccc99557da9599b51",
+      "lemma": "конец",
+      "meaning": null,
+      "weight": 73.8,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d0b2d0bed0bbd0ba",
+      "lemma": "волк",
+      "meaning": null,
+      "weight": 73.8,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0122",
+      "lemma": "падать",
+      "meaning": null,
+      "weight": 73.8,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0132",
+      "lemma": "плакать",
+      "meaning": null,
+      "weight": 73.8,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-839cf1cd62c3f6c6903970ce",
+      "lemma": "фильм",
+      "meaning": null,
+      "weight": 73.79,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-9cdacd2ad996197d3e670944",
+      "lemma": "обед",
+      "meaning": null,
+      "weight": 73.75,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-f7ab487c96225fb6c4974058",
+      "lemma": "час",
+      "meaning": null,
+      "weight": 73.69,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-home-20261105-5db28abf",
+      "lemma": "банка",
+      "meaning": null,
+      "weight": 73.67,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-132",
+      "lemma": "легко",
+      "meaning": null,
+      "weight": 73.64,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-00669d8220206320ca2d993d",
+      "lemma": "ответ",
+      "meaning": null,
+      "weight": 73.6,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-126",
+      "lemma": "правильно",
+      "meaning": null,
+      "weight": 73.6,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-home-20261105-de0741f",
+      "lemma": "ключ",
+      "meaning": null,
+      "weight": 73.6,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-noun-20261109-0006",
+      "lemma": "майка",
+      "meaning": null,
+      "weight": 73.6,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "core-lex-fa1ba74265d280b275842a8a",
+      "lemma": "девять",
+      "meaning": null,
+      "weight": 73.5,
+      "age_bands": {},
+      "part_of_speech": "numeral",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-noun-20261109-0079",
+      "lemma": "улица",
+      "meaning": null,
+      "weight": 73.5,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-plant-20261104-d18fd0b1d0bbd0bed0bad0be",
+      "lemma": "яблоко",
+      "meaning": null,
+      "weight": 73.42,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-1f84ae53fadb9f932b3f630b",
+      "lemma": "мир",
+      "meaning": null,
+      "weight": 73.4,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-home-20261105-1e2c3905",
+      "lemma": "стакан",
+      "meaning": null,
+      "weight": 73.4,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-r-071",
+      "lemma": "рыба",
+      "meaning": null,
+      "weight": 73.36,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0117",
+      "lemma": "отдавать",
+      "meaning": null,
+      "weight": 73.32,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-8b128151a3481cee2b4f6c15",
+      "lemma": "пройти",
+      "meaning": null,
+      "weight": 73.3,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-c2cca8ed158d91f7545e994c",
+      "lemma": "тогда",
+      "meaning": null,
+      "weight": 73.3,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "core-lex-4c4dcaecad783b682cbe8d4a",
+      "lemma": "шесть",
+      "meaning": null,
+      "weight": 73.3,
+      "age_bands": {},
+      "part_of_speech": "numeral",
+      "candidate_count": 0
+    },
+    {
+      "id": "modular-noun-be1529175d30a3c3126c28e2",
+      "lemma": "мясо",
+      "meaning": "Пищевой продукт животного происхождения.",
+      "weight": 73.3,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-604882f897f63b1fb7501671",
+      "lemma": "снова",
+      "meaning": null,
+      "weight": 73.2,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-noun-20261109-0092",
+      "lemma": "поле",
+      "meaning": null,
+      "weight": 73.2,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0081",
+      "lemma": "лежать",
+      "meaning": null,
+      "weight": 73.19,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-noun-20261109-0062",
+      "lemma": "каша",
+      "meaning": null,
+      "weight": 73.17,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-48b29480a6acb79da283db1d",
+      "lemma": "вернуться",
+      "meaning": null,
+      "weight": 73.13,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-gen-20261104-clothes",
+      "lemma": "одежда",
+      "meaning": null,
+      "weight": 73.11,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-9cf46a66397524e3852c64b4",
+      "lemma": "обычно",
+      "meaning": null,
+      "weight": 73,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-003",
+      "lemma": "синий",
+      "meaning": null,
+      "weight": 72.9,
+      "age_bands": {},
+      "part_of_speech": "adjective",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0128",
+      "lemma": "писать",
+      "meaning": null,
+      "weight": 72.86,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-6cca682e329573e410efa1a3",
+      "lemma": "слишком",
+      "meaning": null,
+      "weight": 72.8,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-dacbfbf17b8674a7042e06d3",
+      "lemma": "мультфильм",
+      "meaning": null,
+      "weight": 72.8,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-155",
+      "lemma": "потом",
+      "meaning": null,
+      "weight": 72.8,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-45a2b79363749057531b0b42",
+      "lemma": "где-нибудь",
+      "meaning": null,
+      "weight": 72.77,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0079",
+      "lemma": "кушать",
+      "meaning": null,
+      "weight": 72.75,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-e6311bc90aa09e07e0b7221d",
+      "lemma": "внимание",
+      "meaning": null,
+      "weight": 72.71,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0002",
+      "lemma": "бежать",
+      "meaning": null,
+      "weight": 72.7,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-163",
+      "lemma": "иногда",
+      "meaning": null,
+      "weight": 72.7,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-sem-20261105-5f63bebb",
+      "lemma": "ставить",
+      "meaning": null,
+      "weight": 72.7,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-fb35d27526ef97d8818326ef",
+      "lemma": "тяжело",
+      "meaning": null,
+      "weight": 72.6,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-073",
+      "lemma": "тихий",
+      "meaning": null,
+      "weight": 72.6,
+      "age_bands": {},
+      "part_of_speech": "adjective",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-noun-extra-20261109-003",
+      "lemma": "блин",
+      "meaning": null,
+      "weight": 72.6,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0189",
+      "lemma": "садиться",
+      "meaning": null,
+      "weight": 72.52,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-a20e1c37bfd9fa8832310ce3",
+      "lemma": "сколько-то",
+      "meaning": null,
+      "weight": 72.5,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-138",
+      "lemma": "слева",
+      "meaning": null,
+      "weight": 72.5,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-plant-20261104-d0bbd0b8d181d1823ad0bbd0b8d181d18220d180d0b0d181d182d0b5d0bdd0b8d18f",
+      "lemma": "лист",
+      "meaning": "лист растения",
+      "weight": 72.5,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-d1da16c9709e9e43dfc8b66a",
+      "lemma": "бросить",
+      "meaning": null,
+      "weight": 72.45,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-10995595a6983815bd4dcf9e",
+      "lemma": "пойти",
+      "meaning": null,
+      "weight": 72.4,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-2000143c559ecee77022d292",
+      "lemma": "холод",
+      "meaning": null,
+      "weight": 72.4,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-88cc0919d47db0d8d1d86e9e",
+      "lemma": "смех",
+      "meaning": null,
+      "weight": 72.4,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-57804ed63a3530daa7c59d28",
+      "lemma": "шаг",
+      "meaning": null,
+      "weight": 72.3,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-aee58a047fb76e59c7fce3ea",
+      "lemma": "сказка",
+      "meaning": null,
+      "weight": 72.3,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-ed129a199d2d9147074c8b5f",
+      "lemma": "снять",
+      "meaning": null,
+      "weight": 72.3,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-noun-20261109-0091",
+      "lemma": "лес",
+      "meaning": null,
+      "weight": 72.3,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-r-080",
+      "lemma": "телевизор",
+      "meaning": null,
+      "weight": 72.3,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-new-20261108-9e891397bc",
+      "lemma": "кость",
+      "meaning": "кость для собаки",
+      "weight": 72.24,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d0b4d18fd0b4d18f",
+      "lemma": "дядя",
+      "meaning": null,
+      "weight": 72.2,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d180d0b0d0b4d0bed181d182d18c",
+      "lemma": "радость",
+      "meaning": null,
+      "weight": 72.2,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-009",
+      "lemma": "серый",
+      "meaning": null,
+      "weight": 72.2,
+      "age_bands": {},
+      "part_of_speech": "adjective",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-home-20261105-35ae72a6",
+      "lemma": "окно",
+      "meaning": null,
+      "weight": 72.2,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-9937a9ef6f4568d30a1bca09",
+      "lemma": "работа",
+      "meaning": null,
+      "weight": 72.16,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "core-lex-7ae425824d1114e7ace57781",
+      "lemma": "вверх",
+      "meaning": null,
+      "weight": 72.14,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-r-extra-027",
+      "lemma": "крыша",
+      "meaning": null,
+      "weight": 72.12,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-084",
+      "lemma": "летний",
+      "meaning": null,
+      "weight": 72.1,
+      "age_bands": {},
+      "part_of_speech": "adjective",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-122",
+      "lemma": "грустно",
+      "meaning": null,
+      "weight": 72.09,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d0bcd0b0d0bbd18bd188",
+      "lemma": "малыш",
+      "meaning": null,
+      "weight": 72.04,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "modular-noun-f6ca66210aaf6767a81894c6",
+      "lemma": "лето",
+      "meaning": "Время года между весной и осенью.",
+      "weight": 72,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0105",
+      "lemma": "начинать",
+      "meaning": null,
+      "weight": 72,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-038",
+      "lemma": "горячий",
+      "meaning": null,
+      "weight": 71.91,
+      "age_bands": {},
+      "part_of_speech": "adjective",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-3a2d8b1c6aed7edc1a203767",
+      "lemma": "выбрать",
+      "meaning": null,
+      "weight": 71.9,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-home-20261105-5423908",
+      "lemma": "ложка",
+      "meaning": null,
+      "weight": 71.81,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-df10246684a89357ff9d05e2",
+      "lemma": "горячо",
+      "meaning": null,
+      "weight": 71.8,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "core-lex-5bfb9ee51902cd9a4f8eef2f",
+      "lemma": "вниз",
+      "meaning": null,
+      "weight": 71.8,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d0bbd0bed0b1",
+      "lemma": "лоб",
+      "meaning": null,
+      "weight": 71.8,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0224",
+      "lemma": "трогать",
+      "meaning": null,
+      "weight": 71.8,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-noun-20261109-0030",
+      "lemma": "кукла",
+      "meaning": null,
+      "weight": 71.77,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-5f9630608f6df70db12e8e6b",
+      "lemma": "принести",
+      "meaning": null,
+      "weight": 71.73,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0027",
+      "lemma": "гулять",
+      "meaning": null,
+      "weight": 71.73,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-ff9e574b709eff8acb5af7d4",
+      "lemma": "никак",
+      "meaning": null,
+      "weight": 71.7,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-140",
+      "lemma": "впереди",
+      "meaning": null,
+      "weight": 71.7,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-f6cacc383524ce660479a9c0",
+      "lemma": "запах",
+      "meaning": null,
+      "weight": 71.65,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-ea3c282f0bab685ffce915a1",
+      "lemma": "номер",
+      "meaning": null,
+      "weight": 71.6,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-7a36a7ec7c14ceae28a8aed7",
+      "lemma": "когда-нибудь",
+      "meaning": null,
+      "weight": 71.56,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0059",
+      "lemma": "знать",
+      "meaning": null,
+      "weight": 71.56,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-178",
+      "lemma": "тепло",
+      "meaning": null,
+      "weight": 71.54,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-898185a9472a5c210aceeb00",
+      "lemma": "дело",
+      "meaning": null,
+      "weight": 71.5,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-8e789335d5bb0c4fcbbd3d04",
+      "lemma": "разговор",
+      "meaning": null,
+      "weight": 71.5,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-e7a2623abc8d5c649bd40a56",
+      "lemma": "открыто",
+      "meaning": null,
+      "weight": 71.5,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-f5510d16d3e456d0268f0c1e",
+      "lemma": "понятно",
+      "meaning": null,
+      "weight": 71.5,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-9dc0d247e47288ec1f2b3e6d",
+      "lemma": "поднять",
+      "meaning": null,
+      "weight": 71.49,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0187",
+      "lemma": "рисовать",
+      "meaning": null,
+      "weight": 71.46,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-00d94a6eb7a4c1cc5fec92c0",
+      "lemma": "выбор",
+      "meaning": null,
+      "weight": 71.45,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d0bcd0b5d0b4d0b2d0b5d0b4d18c",
+      "lemma": "медведь",
+      "meaning": null,
+      "weight": 71.45,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-4d07432fec0e8c493e0f48d9",
+      "lemma": "ниже",
+      "meaning": null,
+      "weight": 71.42,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-00431ff2bf4175629afa33a7",
+      "lemma": "звук",
+      "meaning": null,
+      "weight": 71.4,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-bbcd6945caa43c1c1c924fae",
+      "lemma": "более",
+      "meaning": null,
+      "weight": 71.4,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0237",
+      "lemma": "уходить",
+      "meaning": null,
+      "weight": 71.4,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-177",
+      "lemma": "совсем",
+      "meaning": null,
+      "weight": 71.4,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-pack77-20261125-pismo",
+      "lemma": "письмо",
+      "meaning": "письмо",
+      "weight": 71.4,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-e239eda9eee91ee8daf79e56",
+      "lemma": "хвост",
+      "meaning": null,
+      "weight": 71.36,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-18eb67badc4be1493aa927f3",
+      "lemma": "куда-нибудь",
+      "meaning": null,
+      "weight": 71.3,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-454822a4a46d05eafacd3b10",
+      "lemma": "ужин",
+      "meaning": null,
+      "weight": 71.3,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-gen-20261104-animal",
+      "lemma": "животное",
+      "meaning": null,
+      "weight": 71.3,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-r-add-d181d0b0d185d0b0d180",
+      "lemma": "сахар",
+      "meaning": null,
+      "weight": 71.3,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0098",
+      "lemma": "надевать",
+      "meaning": null,
+      "weight": 71.2,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-sem-20261105-5c588971",
+      "lemma": "открывать",
+      "meaning": null,
+      "weight": 71.2,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-new-20261102-0081",
+      "lemma": "прыгать",
+      "meaning": null,
+      "weight": 71.16,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d0b2d0bed0b4d0b8d182d0b5d0bbd18c",
+      "lemma": "водитель",
+      "meaning": null,
+      "weight": 71.15,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-bd07067e9c84836c1778f576",
+      "lemma": "трусы",
+      "meaning": null,
+      "weight": 71.12,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-e39eff66d610eae99697847f",
+      "lemma": "крик",
+      "meaning": null,
+      "weight": 71.1,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-089",
+      "lemma": "детский",
+      "meaning": null,
+      "weight": 71.1,
+      "age_bands": {},
+      "part_of_speech": "adjective",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-noun-20261109-0085",
+      "lemma": "магазин",
+      "meaning": null,
+      "weight": 71.06,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d0bfd180d0b8d0bdd186d0b5d181d181d0b0",
+      "lemma": "принцесса",
+      "meaning": null,
+      "weight": 71,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d180d0b5d0b1d191d0bdd0bed0ba",
+      "lemma": "ребёнок",
+      "meaning": null,
+      "weight": 71,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0086",
+      "lemma": "ложиться",
+      "meaning": null,
+      "weight": 71,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0246",
+      "lemma": "читать",
+      "meaning": null,
+      "weight": 71,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-030",
+      "lemma": "круглый",
+      "meaning": null,
+      "weight": 71,
+      "age_bands": {},
+      "part_of_speech": "adjective",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-home-20261105-c54e368a",
+      "lemma": "диван",
+      "meaning": null,
+      "weight": 71,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-new-20261102-0001",
+      "lemma": "вечер",
+      "meaning": null,
+      "weight": 71,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0160",
+      "lemma": "просить",
+      "meaning": null,
+      "weight": 70.93,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-77a2fb0afd7ec35cfb360775",
+      "lemma": "войти",
+      "meaning": null,
+      "weight": 70.9,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-b998f0901499c6ac6d445140",
+      "lemma": "случайно",
+      "meaning": null,
+      "weight": 70.9,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0145",
+      "lemma": "помогать",
+      "meaning": null,
+      "weight": 70.9,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-005",
+      "lemma": "зелёный",
+      "meaning": null,
+      "weight": 70.9,
+      "age_bands": {},
+      "part_of_speech": "adjective",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-8ddd2f2be9c161171870148f",
+      "lemma": "умный",
+      "meaning": null,
+      "weight": 70.89,
+      "age_bands": {},
+      "part_of_speech": "adjective",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-114",
+      "lemma": "медленно",
+      "meaning": null,
+      "weight": 70.89,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-noun-20261109-0096",
+      "lemma": "море",
+      "meaning": null,
+      "weight": 70.86,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-170",
+      "lemma": "недавно",
+      "meaning": null,
+      "weight": 70.8,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-new-20261102-0007",
+      "lemma": "праздник",
+      "meaning": null,
+      "weight": 70.78,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-fafb730d325fa028a26bca68",
+      "lemma": "мамин",
+      "meaning": null,
+      "weight": 70.76,
+      "age_bands": {},
+      "part_of_speech": "adjective",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-cc135cffda2a8d126509ba8d",
+      "lemma": "попросить",
+      "meaning": null,
+      "weight": 70.7,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0004",
+      "lemma": "болеть",
+      "meaning": null,
+      "weight": 70.7,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-3f542af68b9a39c97ee8c66e",
+      "lemma": "путь",
+      "meaning": null,
+      "weight": 70.6,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-9e6a87ca6dcee0e7ead2d6df",
+      "lemma": "закрыть",
+      "meaning": null,
+      "weight": 70.6,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-r-add-d0bad180d0bed0b2d18c",
+      "lemma": "кровь",
+      "meaning": null,
+      "weight": 70.6,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0199",
+      "lemma": "смеяться",
+      "meaning": null,
+      "weight": 70.59,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-145",
+      "lemma": "внутри",
+      "meaning": null,
+      "weight": 70.59,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0044",
+      "lemma": "ждать",
+      "meaning": null,
+      "weight": 70.58,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-525782ca459c1b098c28119a",
+      "lemma": "поговорить",
+      "meaning": null,
+      "weight": 70.55,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "modular-noun-ab646207248436f800da9248",
+      "lemma": "сливочное масло",
+      "meaning": "Молочный продукт, который намазывают на хлеб и используют при приготовлении еды.",
+      "weight": 70.54,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-new-20261102-0032",
+      "lemma": "зеркало",
+      "meaning": null,
+      "weight": 70.51,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-r-add-d0b6d183d180d0bdd0b0d0bb",
+      "lemma": "журнал",
+      "meaning": null,
+      "weight": 70.5,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "modular-noun-320aa54e9263352017278d7b",
+      "lemma": "весна",
+      "meaning": "Время года между зимой и летом.",
+      "weight": 70.45,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-4855ff1920b706047f109a07",
+      "lemma": "спорт",
+      "meaning": null,
+      "weight": 70.4,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-743179b735f3a4970ef36c44",
+      "lemma": "честно",
+      "meaning": null,
+      "weight": 70.4,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-home-20261105-769360c2",
+      "lemma": "детская",
+      "meaning": null,
+      "weight": 70.4,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-6e9df6b20d8988025ae831dc",
+      "lemma": "бить",
+      "meaning": null,
+      "weight": 70.38,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "modular-noun-ec48302832eb7549d3466dc2",
+      "lemma": "воздушный змей",
+      "meaning": "Лёгкая игрушка, которую запускают на ветру и удерживают за нить.",
+      "weight": 70.37,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-156",
+      "lemma": "раньше",
+      "meaning": null,
+      "weight": 70.32,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-03a7d4afe8f1205a7a751d65",
+      "lemma": "уехать",
+      "meaning": null,
+      "weight": 70.3,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-22fc5dcfb878280b43cb2e8b",
+      "lemma": "ясно",
+      "meaning": null,
+      "weight": 70.3,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-4b742b296081bf4c0ef9ce0c",
+      "lemma": "рассказать",
+      "meaning": null,
+      "weight": 70.3,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-9e8d8b4a9b5d07ecf254b7ee",
+      "lemma": "младший",
+      "meaning": null,
+      "weight": 70.3,
+      "age_bands": {},
+      "part_of_speech": "adjective",
+      "candidate_count": 0
+    },
+    {
+      "id": "core-lex-1d06737648ed8a0031c84f41",
+      "lemma": "вперёд",
+      "meaning": null,
+      "weight": 70.3,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0047",
+      "lemma": "забывать",
+      "meaning": null,
+      "weight": 70.3,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-new-20261102-0118",
+      "lemma": "понедельник",
+      "meaning": null,
+      "weight": 70.3,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-244c8a3ddfde1bc360df8447",
+      "lemma": "лечь",
+      "meaning": null,
+      "weight": 70.27,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-4d87d1e7c22274a46e5ff752",
+      "lemma": "сложно",
+      "meaning": null,
+      "weight": 70.26,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-c071ba30a52e031fca879190",
+      "lemma": "поиграть",
+      "meaning": null,
+      "weight": 70.2,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-new-20261102-0124",
+      "lemma": "воскресенье",
+      "meaning": null,
+      "weight": 70.2,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-f84391709a3bc2b22f43731c",
+      "lemma": "победа",
+      "meaning": null,
+      "weight": 70.19,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-8a76c6abef5dfafe069b4b09",
+      "lemma": "собрать",
+      "meaning": null,
+      "weight": 70.17,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-b1e8663fca7d98f597caa1cf",
+      "lemma": "половина",
+      "meaning": null,
+      "weight": 70.15,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-d5f4673770a8f0f654049691",
+      "lemma": "поведение",
+      "meaning": null,
+      "weight": 70.1,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-noun-20261109-0057",
+      "lemma": "сок",
+      "meaning": null,
+      "weight": 70.1,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d0b1d0b5d0bbd0bad0b0",
+      "lemma": "белка",
+      "meaning": null,
+      "weight": 70.04,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-e91eb7e00bfb68af6d54c6d9",
+      "lemma": "следующий",
+      "meaning": null,
+      "weight": 70,
+      "age_bands": {},
+      "part_of_speech": "adjective",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-home-20261105-4766e3b0",
+      "lemma": "ручка",
+      "meaning": "Деталь предмета, за которую его держат.",
+      "weight": 70,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-home-20261105-5a7d5589",
+      "lemma": "ключ",
+      "meaning": "Гаечный ключ — инструмент для гайки.",
+      "weight": 70,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-home-20261105-f93c9433",
+      "lemma": "кухня",
+      "meaning": null,
+      "weight": 70,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-noun-20261109-0084",
+      "lemma": "парк",
+      "meaning": "городской парк",
+      "weight": 70,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0146",
+      "lemma": "понимать",
+      "meaning": null,
+      "weight": 69.96,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-sem-20261105-62942200",
+      "lemma": "целый",
+      "meaning": null,
+      "weight": 69.93,
+      "age_bands": {},
+      "part_of_speech": "adjective",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-079aafdb2b90763d303919e0",
+      "lemma": "сыграть",
+      "meaning": null,
+      "weight": 69.9,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-66efc1985ba09c3104d4d31e",
+      "lemma": "приятно",
+      "meaning": null,
+      "weight": 69.9,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-e08696b842e6b801f5866270",
+      "lemma": "поехать",
+      "meaning": null,
+      "weight": 69.9,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0083",
+      "lemma": "летать",
+      "meaning": null,
+      "weight": 69.9,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-new-20261102-0082",
+      "lemma": "кормить",
+      "meaning": null,
+      "weight": 69.9,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-018",
+      "lemma": "огромный",
+      "meaning": null,
+      "weight": 69.89,
+      "age_bands": {},
+      "part_of_speech": "adjective",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0021",
+      "lemma": "выходить",
+      "meaning": null,
+      "weight": 69.86,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-73435a77fc9c0a45820efb68",
+      "lemma": "отсюда",
+      "meaning": null,
+      "weight": 69.83,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-b2a99fd1f33f02ea92bacab1",
+      "lemma": "глубоко",
+      "meaning": null,
+      "weight": 69.8,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-new-20261102-0071",
+      "lemma": "герой",
+      "meaning": null,
+      "weight": 69.8,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-noun-20261109-0067",
+      "lemma": "автомобиль",
+      "meaning": null,
+      "weight": 69.8,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-r-014",
+      "lemma": "горка",
+      "meaning": "детская горка на площадке",
+      "weight": 69.8,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-7db7f26beff75b5583b76fc1",
+      "lemma": "смерть",
+      "meaning": null,
+      "weight": 69.79,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-57a2a0052866038c347a0054",
+      "lemma": "команда",
+      "meaning": null,
+      "weight": 69.7,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-711d7bb26ebc46b522f97023",
+      "lemma": "узнать",
+      "meaning": null,
+      "weight": 69.7,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-8aca9585816b9d80e0c5a991",
+      "lemma": "постоянно",
+      "meaning": null,
+      "weight": 69.7,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "modular-noun-1c76dc1f7979ef34ee06294d",
+      "lemma": "зима",
+      "meaning": "Время года между осенью и весной.",
+      "weight": 69.7,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0012",
+      "lemma": "вставать",
+      "meaning": null,
+      "weight": 69.7,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-139",
+      "lemma": "справа",
+      "meaning": null,
+      "weight": 69.7,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-noun-20261109-0058",
+      "lemma": "чай",
+      "meaning": null,
+      "weight": 69.7,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-ebb24bc123731620e21cd988",
+      "lemma": "обратно",
+      "meaning": null,
+      "weight": 69.63,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-be6731ccd51fc6b19c8936b3",
+      "lemma": "пешком",
+      "meaning": null,
+      "weight": 69.61,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-144",
+      "lemma": "близко",
+      "meaning": null,
+      "weight": 69.61,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-53e3d6097bd162ea399b2130",
+      "lemma": "услышать",
+      "meaning": null,
+      "weight": 69.6,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-720680590861e1dd60787d3e",
+      "lemma": "мусор",
+      "meaning": null,
+      "weight": 69.6,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-a3f71254d638f34e8af55dfc",
+      "lemma": "угол",
+      "meaning": null,
+      "weight": 69.6,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-e70ecf750acf621da0bccf77",
+      "lemma": "главный",
+      "meaning": null,
+      "weight": 69.6,
+      "age_bands": {},
+      "part_of_speech": "adjective",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-127",
+      "lemma": "неправильно",
+      "meaning": null,
+      "weight": 69.6,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-f79dd02319c2ae2c6bf8de1d",
+      "lemma": "передать",
+      "meaning": null,
+      "weight": 69.59,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-266d100f6ad880c64fd934fa",
+      "lemma": "заниматься",
+      "meaning": null,
+      "weight": 69.51,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0127",
+      "lemma": "петь",
+      "meaning": null,
+      "weight": 69.51,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0216",
+      "lemma": "считать",
+      "meaning": null,
+      "weight": 69.5,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0217",
+      "lemma": "танцевать",
+      "meaning": null,
+      "weight": 69.5,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-noun-20261109-0069",
+      "lemma": "поезд",
+      "meaning": null,
+      "weight": 69.5,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-noun-extra-20261109-011",
+      "lemma": "печенье",
+      "meaning": null,
+      "weight": 69.5,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-r-add-d181d0b5d180d0b4d186d0b5",
+      "lemma": "сердце",
+      "meaning": null,
+      "weight": 69.5,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-0831c43b9641159b42ada0e2",
+      "lemma": "добавить",
+      "meaning": null,
+      "weight": 69.44,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-151",
+      "lemma": "вокруг",
+      "meaning": null,
+      "weight": 69.44,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-images-20261105-152_truba_vodoprovodnaya",
+      "lemma": "труба",
+      "meaning": "водопроводная труба",
+      "weight": 69.44,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-ae5ea3164c7d1c75339b2a16",
+      "lemma": "кусок",
+      "meaning": null,
+      "weight": 69.4,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-c08060ecc7321c0a7b2258bf",
+      "lemma": "принять",
+      "meaning": null,
+      "weight": 69.4,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-d0a6016ed68f0482f22aba84",
+      "lemma": "несколько",
+      "meaning": null,
+      "weight": 69.4,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d181d0b2d0b8d0bdd18cd18f",
+      "lemma": "свинья",
+      "meaning": null,
+      "weight": 69.39,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-r-add-d0bfd0bed0b6d0b0d180",
+      "lemma": "пожар",
+      "meaning": null,
+      "weight": 69.39,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-573cf1b9a721a8fd924ba2b2",
+      "lemma": "затем",
+      "meaning": null,
+      "weight": 69.37,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-home-20261105-99e06d53",
+      "lemma": "телефон",
+      "meaning": null,
+      "weight": 69.34,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-sem-20261105-50d9efe5",
+      "lemma": "старый",
+      "meaning": null,
+      "weight": 69.32,
+      "age_bands": {},
+      "part_of_speech": "adjective",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-61cb45913c002f28fea3bd28",
+      "lemma": "жалко",
+      "meaning": null,
+      "weight": 69.3,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "core-lex-86b7485b64af210e9db2f3cb",
+      "lemma": "откуда",
+      "meaning": null,
+      "weight": 69.3,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "modular-noun-f0dd6315c85b71c705f426c6",
+      "lemma": "колесо",
+      "meaning": "Круглая вращающаяся часть транспортного средства.",
+      "weight": 69.3,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-115",
+      "lemma": "громко",
+      "meaning": null,
+      "weight": 69.3,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-137",
+      "lemma": "внизу",
+      "meaning": null,
+      "weight": 69.27,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-attr-20261109-152",
+      "lemma": "высоко",
+      "meaning": null,
+      "weight": 69.25,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-3203f0abb18b2e3099876d34",
+      "lemma": "падение",
+      "meaning": null,
+      "weight": 69.2,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-6c72ce5a3a3eb1eaa6ba184f",
+      "lemma": "чуть",
+      "meaning": null,
+      "weight": 69.2,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "modular-noun-a0978dbda5cf699e1dcdf8e1",
+      "lemma": "растительное масло",
+      "meaning": "Пищевое масло, полученное из семян или плодов растений.",
+      "weight": 69.2,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-noun-extra-20261109-025",
+      "lemma": "школа",
+      "meaning": null,
+      "weight": 69.2,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-home-20261105-383c63b3",
+      "lemma": "мыло",
+      "meaning": null,
+      "weight": 69.19,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-home-20261105-e096449e",
+      "lemma": "часы",
+      "meaning": null,
+      "weight": 69.18,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-03fab265d37eb68b3b87ee99",
+      "lemma": "прийти",
+      "meaning": null,
+      "weight": 69.1,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-70df7085b658d355ef7144fa",
+      "lemma": "выход",
+      "meaning": null,
+      "weight": 69.1,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-bfdabfe0ebbdc6872f259db5",
+      "lemma": "отлично",
+      "meaning": null,
+      "weight": 69.1,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-eb214e4fc1ec80517312c345",
+      "lemma": "кино",
+      "meaning": null,
+      "weight": 69.1,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d0bbd18ed0b1d0bed0b2d18c",
+      "lemma": "любовь",
+      "meaning": null,
+      "weight": 69.1,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0074",
+      "lemma": "кричать",
+      "meaning": null,
+      "weight": 69.09,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-f498a6927c4c878ca6dfcf3d",
+      "lemma": "воздух",
+      "meaning": null,
+      "weight": 69.05,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-360b4382fffe819d49800d07",
+      "lemma": "сила",
+      "meaning": null,
+      "weight": 69.04,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "lex-v2-d181d0bed0bbd0b4d0b0d182",
+      "lemma": "солдат",
+      "meaning": null,
+      "weight": 69,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-883866e9d2e25d69836c277f",
+      "lemma": "выпить",
+      "meaning": null,
+      "weight": 68.93,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-77330cc41f2aa99a192ad922",
+      "lemma": "попить",
+      "meaning": null,
+      "weight": 68.9,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-9a9dc1e5d180a30f2c5d4a22",
+      "lemma": "какой-нибудь",
+      "meaning": null,
+      "weight": 68.9,
+      "age_bands": {},
+      "part_of_speech": "adjective",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-b35778077dc4c413a7ad0ce6",
+      "lemma": "отнести",
+      "meaning": null,
+      "weight": 68.9,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-new-20261108-53796f6d09",
+      "lemma": "штаны",
+      "meaning": null,
+      "weight": 68.9,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-205abcd6a605ced48ae11e18",
+      "lemma": "чужой",
+      "meaning": null,
+      "weight": 68.8,
+      "age_bands": {},
+      "part_of_speech": "adjective",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-ecc642649a3de181aef90847",
+      "lemma": "убрать",
+      "meaning": null,
+      "weight": 68.8,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "modular-noun-8e2b04dc36463383c8d11c2f",
+      "lemma": "осень",
+      "meaning": "Время года между летом и зимой.",
+      "weight": 68.8,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-242a70689ab44ac753f78e6a",
+      "lemma": "как-нибудь",
+      "meaning": null,
+      "weight": 68.74,
+      "age_bands": {},
+      "part_of_speech": "adverb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0030",
+      "lemma": "двигать",
+      "meaning": null,
+      "weight": 68.72,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "candidate-lex-666eb3d98cc894722865ba15",
+      "lemma": "шарик",
+      "meaning": null,
+      "weight": 68.7,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0077",
+      "lemma": "купаться",
+      "meaning": null,
+      "weight": 68.7,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-home-20261105-aad3efca",
+      "lemma": "одеяло",
+      "meaning": null,
+      "weight": 68.7,
+      "age_bands": {},
+      "part_of_speech": "noun",
+      "candidate_count": 0
+    },
+    {
+      "id": "ru-action-20261109-0107",
+      "lemma": "носить",
+      "meaning": null,
+      "weight": 68.69,
+      "age_bands": {},
+      "part_of_speech": "verb",
+      "candidate_count": 0
+    }
+  ],
+  "limitations": [
+    "Exact answer matching only; no guessing of senses or rewriting",
+    "No semantic/poetry evaluation yet; all entries remain candidates",
+    "Top 500 ranked by existing base_weight, pilot definition of frequent words"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "sources": [
+    {
+      "id": "dal-wikisource-2242965",
+      "title": "В. И. Даль. Пословицы русского народа. Загадки",
+      "collector": "Владимир Иванович Даль",
+      "original_publication": "1862; 1879",
+      "url": "https://ru.wikisource.org/w/index.php?oldid=2242965&title=Пословицы_русского_народа_(Даль)/Загадки",
+      "attribution": "В. И. Даль; участники русской Викитеки (история редакций по ссылке)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "rights_basis": "Historical original; Wikisource page license, retained for extracted digital dataset",
+      "changes": "Extracted text and explicit answer; trimmed outer whitespace; added metadata and library links."
+    }
+  ],
+  "discovery_catalogs": [
+    {
+      "url": "https://zagadki-otveti.ru/",
+      "priority": 2,
+      "mode": "discovery_only",
+      "rights": "unconfirmed"
+    },
+    {
+      "url": "https://riddle.su/",
+      "priority": 1,
+      "mode": "discovery_only",
+      "rights": "unconfirmed"
+    },
+    {
+      "url": "https://elib.shpl.ru/ru/nodes/96638-sadovnikov-d-n-zagadki-russkogo-naroda-locale-nil-spb-1876",
+      "mode": "future_adapter",
+      "rights": "historical_original; digital edition to verify"
+    }
+  ]
+}
