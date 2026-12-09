@@ -43,6 +43,13 @@ function resolve(lemma,meaning){
  if(meaning)c=c.filter(e=>norm(e.meaning)===norm(meaning));
  if(lemma==='молния'&&c.length>1)c=c.filter(e=>e.categories.some(x=>/Погодные явления/i.test(x.path))||/атмосфер|гроз|разряд/i.test(e.meaning||''));
  if(lemma==='мопед'&&c.length>1)c=c.filter(e=>e.categories.some(x=>/Транспорт/.test(x.path)));
+ if(lemma==='мопед'&&c.length===0&&entries(lemma).length===0){
+  const category='Общество и окружающая среда/Транспорт и специальная техника/Личный транспорт';
+  const created=importer.plan(db,[{type:'create_noun',lemma:'мопед',meaning:'Лёгкое двухколёсное моторное транспортное средство.',categories:[category],proposed_weight:50,reason:'Новая иллюстрация автора; отдельное значение, не мотоцикл.'}]).db;
+  const added=created.entries[created.entries.length-1];
+  db.entries.push(added);db.provenance=created.provenance;
+  c=[added];
+ }
  if(c.length!==1)throw Error('Expected exactly one active sense: '+lemma+' / '+(meaning||'')+'; candidates '+JSON.stringify(c.map(e=>[e.id,e.meaning])));
  return c[0];
 }
