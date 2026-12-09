@@ -1,0 +1,3523 @@
+{
+  "schema_version": 1,
+  "source_commit": "75e3012a00b4cad1735779ec4799e31794042aaa",
+  "source_blob_sha": "c48b5954510fa9b2f44aa97d41d83aab5e2ad5a5",
+  "counts": {
+    "total": 495,
+    "accepted": 200,
+    "rejected": 295,
+    "pending": 0
+  },
+  "decisions": [
+    {
+      "id": "riddle-00e743e220245ab7ad72ab50",
+      "word_id": "ru-plant-20261104-d0b4d183d0b1",
+      "lemma": "дуб",
+      "text_fingerprint": "fnv1a32:302d31e5",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-0104c1e2788e27bc0cb546b2",
+      "word_id": "ru-home-20261105-57fec3cd",
+      "lemma": "ванна",
+      "text_fingerprint": "fnv1a32:b0db757d",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-014d3f20ff990c1ebc729351",
+      "word_id": "ru-plant-20261104-d0bfd0bed0b4d181d0bdd0b5d0b6d0bdd0b8d0ba",
+      "lemma": "подснежник",
+      "text_fingerprint": "fnv1a32:eff4fd54",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-0233b7be6cb00a5560f9553e",
+      "word_id": "ru-r-081",
+      "lemma": "тигр",
+      "text_fingerprint": "fnv1a32:61959afa",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-0233d9d674e2e8b62e3a9f82",
+      "word_id": "lex-v2-d0bfd0b0d183d0ba",
+      "lemma": "паук",
+      "text_fingerprint": "fnv1a32:028566e0",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-0237c5ba11177d4a61a6d8df",
+      "word_id": "ru-new-20261102-0009",
+      "lemma": "гроза",
+      "text_fingerprint": "fnv1a32:15638f43",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-031bf39026839a624f90a6ed",
+      "word_id": "ru-noun-20261109-0031",
+      "lemma": "мяч",
+      "text_fingerprint": "fnv1a32:a02474bc",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-03af8e09ec31de16372ec169",
+      "word_id": "ru-r-030",
+      "lemma": "комар",
+      "text_fingerprint": "fnv1a32:1ce20010",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-0409e8c72cc8a4c2aeafd5e3",
+      "word_id": "ru-home-20261105-f31fd446",
+      "lemma": "дверь",
+      "text_fingerprint": "fnv1a32:2f652db8",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-042292455bbff02fc0841b35",
+      "word_id": "ru-noun-extra-20261109-008",
+      "lemma": "хлеб",
+      "text_fingerprint": "fnv1a32:7dbd03e8",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-057827ca7d40bcef03c9725e",
+      "word_id": "lex-v2-d0bad0bed188d0bad0b0",
+      "lemma": "кошка",
+      "text_fingerprint": "fnv1a32:fbf467c2",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-067c907d063335c5264fecba",
+      "word_id": "lex-v2-d0bfd187d0b5d0bbd0b0",
+      "lemma": "пчела",
+      "text_fingerprint": "fnv1a32:6041008d",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-0725e0bc860e67c0ff76164e",
+      "word_id": "ru-r-034",
+      "lemma": "корова",
+      "text_fingerprint": "fnv1a32:cd40f6af",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-072e895afb309006cd690ad5",
+      "word_id": "lex-v2-d0b7d0bcd0b5d18f",
+      "lemma": "змея",
+      "text_fingerprint": "fnv1a32:eae7a523",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-07464c1fe593052602103ab3",
+      "word_id": "lex-v2-d0b6d0b8d0b2d0bed182",
+      "lemma": "живот",
+      "text_fingerprint": "fnv1a32:c357db47",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-07603194c5f879f15b7b9298",
+      "word_id": "ru-r-add-d0b7d0b0d0b2d182d180d0b0d0ba",
+      "lemma": "завтрак",
+      "text_fingerprint": "fnv1a32:1f1dbc1f",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-07c6a41c6e27deb2a029e742",
+      "word_id": "ru-r-extra-003",
+      "lemma": "крот",
+      "text_fingerprint": "fnv1a32:2b7b4bf6",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-08410c36dca1b8ca0d24665d",
+      "word_id": "ru-home-20261105-f31fd446",
+      "lemma": "дверь",
+      "text_fingerprint": "fnv1a32:0023168f",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-094e406da0bd87090434730a",
+      "word_id": "lex-v2-d0bad0b0d0b1d0b0d0bd",
+      "lemma": "кабан",
+      "text_fingerprint": "fnv1a32:0ef229eb",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-0966255e892b68e9b9109f54",
+      "word_id": "ru-r-add-d0bcd0bed180d0bed0b7",
+      "lemma": "мороз",
+      "text_fingerprint": "fnv1a32:9a2aff6f",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-09b4dc46dad6586a0343f960",
+      "word_id": "ru-home-20261105-e096449e",
+      "lemma": "часы",
+      "text_fingerprint": "fnv1a32:09d042cb",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-0a4b98bdf048aa27d06b0696",
+      "word_id": "ru-noun-extra-20261109-040",
+      "lemma": "книга",
+      "text_fingerprint": "fnv1a32:6598aabc",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-0ac38e9554d47bcecda9f4a3",
+      "word_id": "ru-r-add-d0bcd0bed180d0bed0b7",
+      "lemma": "мороз",
+      "text_fingerprint": "fnv1a32:bafa41d8",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-0ad79f8f739fac33cc842b7b",
+      "word_id": "lex-v2-d0bdd0bed181",
+      "lemma": "нос",
+      "text_fingerprint": "fnv1a32:b58d974d",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-0af91665b7aefdb7575924c3",
+      "word_id": "lex-v2-d0bbd0b8d181d0b0",
+      "lemma": "лиса",
+      "text_fingerprint": "fnv1a32:26d358b5",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-0b6b96a33c4b854782e01c3a",
+      "word_id": "ru-r-047",
+      "lemma": "мороженое",
+      "text_fingerprint": "fnv1a32:18523c62",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-0c43b4b2f00d505564f56116",
+      "word_id": "ru-noun-20261109-0011",
+      "lemma": "шапка",
+      "text_fingerprint": "fnv1a32:876a8a54",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-0c494bb655d8f2aa3f81042b",
+      "word_id": "ru-r-034",
+      "lemma": "корова",
+      "text_fingerprint": "fnv1a32:6fb71de9",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-0c5da1a88e2e381a36b05fb0",
+      "word_id": "lex-v2-d0bcd183d185d0b0",
+      "lemma": "муха",
+      "text_fingerprint": "fnv1a32:178fb857",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-0c9227eb54748905d426fed1",
+      "word_id": "lex-v2-d0bad183d180d0b8d186d0b0",
+      "lemma": "курица",
+      "text_fingerprint": "fnv1a32:ae68f9ba",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-0cb051e3d1729b367cf5b597",
+      "word_id": "ru-r-057",
+      "lemma": "радио",
+      "text_fingerprint": "fnv1a32:4bc47b50",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-0d3bdb4f030bcf370fb90e56",
+      "word_id": "lex-v2-d0bed0bbd0b5d0bdd18c",
+      "lemma": "олень",
+      "text_fingerprint": "fnv1a32:01fe8228",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-0d8f1391d7d19b72b9a1db66",
+      "word_id": "ru-r-013",
+      "lemma": "гора",
+      "text_fingerprint": "fnv1a32:2dbf3e6f",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-102fd43c279cbab2ee344346",
+      "word_id": "ru-noun-20261109-0061",
+      "lemma": "суп",
+      "text_fingerprint": "fnv1a32:69730f83",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-116d0feb420e3c532067b964",
+      "word_id": "ru-noun-20261109-0096",
+      "lemma": "море",
+      "text_fingerprint": "fnv1a32:faeb0e4a",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-11d884ba0db2fa7594692767",
+      "word_id": "lex-v2-d0bbd0b8d181d0b0",
+      "lemma": "лиса",
+      "text_fingerprint": "fnv1a32:35cd5e15",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-12fa8670473f3e624e128073",
+      "word_id": "ru-noun-extra-20261109-003",
+      "lemma": "блин",
+      "text_fingerprint": "fnv1a32:72df31b6",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-135f3d81165606f7110ce4f4",
+      "word_id": "ru-home-20261105-f31fd446",
+      "lemma": "дверь",
+      "text_fingerprint": "fnv1a32:5f2ad55f",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-142e08c37a698ea62d1c5ca3",
+      "word_id": "ru-noun-20261109-0068",
+      "lemma": "автобус",
+      "text_fingerprint": "fnv1a32:82008c4f",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-146e08ebf65546068a60e49d",
+      "word_id": "ru-noun-20261109-0068",
+      "lemma": "автобус",
+      "text_fingerprint": "fnv1a32:724b05d0",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-1675f3430e433ffd452d523d",
+      "word_id": "ru-r-079",
+      "lemma": "сыр",
+      "text_fingerprint": "fnv1a32:fa1d5d92",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-16e7e7d5e26104a912151aeb",
+      "word_id": "ru-home-20261105-57fec3cd",
+      "lemma": "ванна",
+      "text_fingerprint": "fnv1a32:1c82734c",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-1703a97a432c69f8eb7adb5d",
+      "word_id": "lex-v2-d0b2d0bed0bbd0ba",
+      "lemma": "волк",
+      "text_fingerprint": "fnv1a32:b002519a",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-174fedab4064183e303c1bb2",
+      "word_id": "ru-home-20261105-3cc18977",
+      "lemma": "холодильник",
+      "text_fingerprint": "fnv1a32:fae1f3ae",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-1769e31322cc52664ac4bc68",
+      "word_id": "ru-r-080",
+      "lemma": "телевизор",
+      "text_fingerprint": "fnv1a32:2fc6353c",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-17d55a910d32484f6c35a2dd",
+      "word_id": "ru-home-20261105-35ae72a6",
+      "lemma": "окно",
+      "text_fingerprint": "fnv1a32:4e348a39",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-186a58348494236a1de09d25",
+      "word_id": "ru-noun-20261109-0067",
+      "lemma": "автомобиль",
+      "text_fingerprint": "fnv1a32:3a09b517",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-18b624ad18bebd3a13746f85",
+      "word_id": "ru-plant-20261104-d18fd0b1d0bbd0bed0bdd18f",
+      "lemma": "яблоня",
+      "text_fingerprint": "fnv1a32:129d2c6c",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-18e2408dd7f03c979a54a07e",
+      "word_id": "lex-v2-d0b2d0bed0bbd0ba",
+      "lemma": "волк",
+      "text_fingerprint": "fnv1a32:8f37bb37",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-19611afd9fd09948cd35c7f2",
+      "word_id": "ru-noun-extra-20261109-017",
+      "lemma": "варенье",
+      "text_fingerprint": "fnv1a32:0215b57c",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-19d8ad1890a2567051936aaa",
+      "word_id": "ru-r-extra-003",
+      "lemma": "крот",
+      "text_fingerprint": "fnv1a32:42592d3f",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-1a19b188e839f26e73d676a5",
+      "word_id": "lex-v2-d0b7d0b0d18fd186",
+      "lemma": "заяц",
+      "text_fingerprint": "fnv1a32:ed77dd02",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-1b0d59d73bf432a52459340d",
+      "word_id": "ru-noun-extra-20261109-008",
+      "lemma": "хлеб",
+      "text_fingerprint": "fnv1a32:80abd0ca",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-1b59570ba7199d377954c362",
+      "word_id": "ru-home-20261105-adca2d8a",
+      "lemma": "лампочка",
+      "text_fingerprint": "fnv1a32:8fc9cc71",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-1bc043241563b06de1e42e85",
+      "word_id": "ru-r-066",
+      "lemma": "роза",
+      "text_fingerprint": "fnv1a32:d63d461b",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-1bd0c5ee37b271b9abf73613",
+      "word_id": "ru-plant-20261104-d18fd0b1d0bbd0bed0bad0be",
+      "lemma": "яблоко",
+      "text_fingerprint": "fnv1a32:c2a73e0a",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-1be9cf1d7df72a9ec005a3cc",
+      "word_id": "lex-v2-d185d0bed0bcd18fd0ba",
+      "lemma": "хомяк",
+      "text_fingerprint": "fnv1a32:539d4bc7",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-1ca0981f284e2a4ec556e1a6",
+      "word_id": "ru-noun-20261109-0028",
+      "lemma": "очки",
+      "text_fingerprint": "fnv1a32:03c413a9",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-1d2a0c259ef7b8a1c2665301",
+      "word_id": "lex-v2-d0bad0bed182",
+      "lemma": "кот",
+      "text_fingerprint": "fnv1a32:43cbe50c",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-1d4483f9009f4a5526a2636a",
+      "word_id": "ru-noun-extra-20261109-048",
+      "lemma": "самолёт",
+      "text_fingerprint": "fnv1a32:c7695c80",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-1e0cffe3228340f6e0ad0898",
+      "word_id": "ru-noun-extra-20261109-030",
+      "lemma": "дождь",
+      "text_fingerprint": "fnv1a32:c418ba98",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-1f8ae669127e82680ce2ee78",
+      "word_id": "ru-home-20261105-7f2d4b7",
+      "lemma": "пол",
+      "text_fingerprint": "fnv1a32:0c4129cf",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-1f902a31417cdc2323b84c32",
+      "word_id": "lex-v2-d0b1d0b0d0b1d0bed187d0bad0b0",
+      "lemma": "бабочка",
+      "text_fingerprint": "fnv1a32:22788b16",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-1f9a8b4ae62cc68eea57bc05",
+      "word_id": "ru-plant-20261104-d0bbd0b8d0bbd0b8d18f",
+      "lemma": "лилия",
+      "text_fingerprint": "fnv1a32:01b9b4df",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-1fdf16116541180db972b919",
+      "word_id": "lex-v2-d0bcd183d185d0b0",
+      "lemma": "муха",
+      "text_fingerprint": "fnv1a32:e8885e12",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-204d63433e568c7e5d1c638d",
+      "word_id": "ru-home-20261105-adca2d8a",
+      "lemma": "лампочка",
+      "text_fingerprint": "fnv1a32:4d540b1e",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-215016b49a46aeae6dc031aa",
+      "word_id": "ru-r-082",
+      "lemma": "топор",
+      "text_fingerprint": "fnv1a32:13578649",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-218cca7729fd6c93ecf7fbca",
+      "word_id": "lex-v2-d0bcd0b5d0b4d0b2d0b5d0b4d18c",
+      "lemma": "медведь",
+      "text_fingerprint": "fnv1a32:5cb16951",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-22102963c8391f0698536800",
+      "word_id": "ru-home-20261105-9769581b",
+      "lemma": "стол",
+      "text_fingerprint": "fnv1a32:18b5404b",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-227f577a50e2644416f01e2a",
+      "word_id": "ru-noun-extra-20261109-048",
+      "lemma": "самолёт",
+      "text_fingerprint": "fnv1a32:d85d7cde",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-230d9dca51821a7949791d82",
+      "word_id": "ru-new-20261102-0032",
+      "lemma": "зеркало",
+      "text_fingerprint": "fnv1a32:b181c129",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-234e04049165f2932505acf5",
+      "word_id": "lex-v2-d0bbd18fd0b3d183d188d0bad0b0",
+      "lemma": "лягушка",
+      "text_fingerprint": "fnv1a32:ed57f659",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-236840d1980237f215335d85",
+      "word_id": "ru-r-add-d0b2d0b5d182d0b5d180",
+      "lemma": "ветер",
+      "text_fingerprint": "fnv1a32:f159f09f",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-239395ee6b34a599e0b2614b",
+      "word_id": "lex-v2-d0bfd0b0d183d0ba",
+      "lemma": "паук",
+      "text_fingerprint": "fnv1a32:f15fac59",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-240ed90f9fe704e395752367",
+      "word_id": "ru-noun-20261109-0056",
+      "lemma": "молоко",
+      "text_fingerprint": "fnv1a32:36f2f3e5",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-24d22a7fa086b888643d4560",
+      "word_id": "ru-home-20261105-adca2d8a",
+      "lemma": "лампочка",
+      "text_fingerprint": "fnv1a32:0dcf85ac",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-256b86f93bc1a40288c3d1a4",
+      "word_id": "lex-v2-d0b7d0b0d18fd186",
+      "lemma": "заяц",
+      "text_fingerprint": "fnv1a32:804996a2",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-256f66d11d92e79c613a8e33",
+      "word_id": "ru-noun-extra-20261109-030",
+      "lemma": "дождь",
+      "text_fingerprint": "fnv1a32:1a348892",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-257232f88e1f8e71293f53bd",
+      "word_id": "ru-noun-20261109-0096",
+      "lemma": "море",
+      "text_fingerprint": "fnv1a32:a33ea089",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-2610844af603030f3e7ba7d4",
+      "word_id": "ru-r-add-d0bad180d0bed0b2d0b0d182d18c",
+      "lemma": "кровать",
+      "text_fingerprint": "fnv1a32:468b317b",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-262713ff7fb96918688f9a47",
+      "word_id": "ru-noun-extra-20261109-040",
+      "lemma": "книга",
+      "text_fingerprint": "fnv1a32:df93c46a",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-273148c8d134b7be61680afa",
+      "word_id": "lex-v2-d185d183d0b4d0bed0b6d0bdd0b8d0ba",
+      "lemma": "художник",
+      "text_fingerprint": "fnv1a32:5c1eb0c7",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-2770e58eb1666508962fd163",
+      "word_id": "lex-v2-d181d0b2d0b8d0bdd18cd18f",
+      "lemma": "свинья",
+      "text_fingerprint": "fnv1a32:973c42d8",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-288fdb404d08efe189266b58",
+      "word_id": "lex-v2-d0bad183d180d0b8d186d0b0",
+      "lemma": "курица",
+      "text_fingerprint": "fnv1a32:e3a4c4e3",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-28cab2c6168a419dd6696570",
+      "word_id": "lex-v2-d0bdd0bed181",
+      "lemma": "нос",
+      "text_fingerprint": "fnv1a32:7ccc9cc2",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-29428e55178d335451c6ef8d",
+      "word_id": "ru-r-034",
+      "lemma": "корова",
+      "text_fingerprint": "fnv1a32:4469eb5f",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-29923d94fe71691d46ff0c61",
+      "word_id": "lex-v2-d0bfd187d0b5d0bbd0b0",
+      "lemma": "пчела",
+      "text_fingerprint": "fnv1a32:8bb95749",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-29ce58febbb21bb1cabb39c6",
+      "word_id": "ru-noun-20261109-0028",
+      "lemma": "очки",
+      "text_fingerprint": "fnv1a32:1a827298",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-29ebe247ef7e7dc617697dcf",
+      "word_id": "lex-v2-d0bfd0b0d183d0ba",
+      "lemma": "паук",
+      "text_fingerprint": "fnv1a32:48c2e069",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-2a6b0ec5fb6cba6017923add",
+      "word_id": "ru-r-083",
+      "lemma": "торт",
+      "text_fingerprint": "fnv1a32:1693f179",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-2cf2fd37f691dc610667793a",
+      "word_id": "ru-noun-extra-20261109-048",
+      "lemma": "самолёт",
+      "text_fingerprint": "fnv1a32:ab99d569",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-2ebc977eb0095beb98a44d31",
+      "word_id": "lex-v2-d0bbd18fd0b3d183d188d0bad0b0",
+      "lemma": "лягушка",
+      "text_fingerprint": "fnv1a32:86e1ac6c",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-2ff54401c812a5b3fe0d0490",
+      "word_id": "ru-noun-extra-20261109-015",
+      "lemma": "шоколад",
+      "text_fingerprint": "fnv1a32:fb81d48d",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-300ea844ac88cf0bc5ef7b8b",
+      "word_id": "ru-new-20261102-0032",
+      "lemma": "зеркало",
+      "text_fingerprint": "fnv1a32:5cb43140",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-31f06f6987010236481daa67",
+      "word_id": "ru-noun-extra-20261109-030",
+      "lemma": "дождь",
+      "text_fingerprint": "fnv1a32:d9e4487c",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-32e85c0f36380bf5229f8e90",
+      "word_id": "ru-r-013",
+      "lemma": "гора",
+      "text_fingerprint": "fnv1a32:0530681a",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-33accf215f0ae86ecde833ea",
+      "word_id": "lex-v2-d0bfd187d0b5d0bbd0b0",
+      "lemma": "пчела",
+      "text_fingerprint": "fnv1a32:3d85a715",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-346b39933066db3e00fb309c",
+      "word_id": "ru-r-083",
+      "lemma": "торт",
+      "text_fingerprint": "fnv1a32:623bb1e2",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-347ce425d1364d73a8c019f3",
+      "word_id": "ru-noun-20261109-0062",
+      "lemma": "каша",
+      "text_fingerprint": "fnv1a32:4b33d0ed",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-349a2731d5f005fa98ea8a56",
+      "word_id": "ru-noun-20261109-0055",
+      "lemma": "вода",
+      "text_fingerprint": "fnv1a32:1041e6ff",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-360cb08b47e5682989aa9c08",
+      "word_id": "ru-r-082",
+      "lemma": "топор",
+      "text_fingerprint": "fnv1a32:c88aeb93",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-36365671144c41e3bac03ebd",
+      "word_id": "ru-new-20261102-0032",
+      "lemma": "зеркало",
+      "text_fingerprint": "fnv1a32:d8a36137",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-36c8d760a89f023ea5a68d82",
+      "word_id": "ru-noun-20261109-0070",
+      "lemma": "велосипед",
+      "text_fingerprint": "fnv1a32:e877a362",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-3766b5d41bcaea47db4d5a18",
+      "word_id": "lex-v2-d0b1d0b5d0bbd0bad0b0",
+      "lemma": "белка",
+      "text_fingerprint": "fnv1a32:157ea0cd",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-37fd08e1de8f3b07c9116025",
+      "word_id": "ru-r-059",
+      "lemma": "рак",
+      "text_fingerprint": "fnv1a32:e225e243",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-3856be78e3f7e8bf623e9ac6",
+      "word_id": "ru-r-073",
+      "lemma": "рысь",
+      "text_fingerprint": "fnv1a32:1dcacb3c",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-3945ea6644176699e38deb4c",
+      "word_id": "ru-home-20261105-7074370",
+      "lemma": "кресло",
+      "text_fingerprint": "fnv1a32:f0a84739",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-397d0e0896b807621b26ac1c",
+      "word_id": "ru-noun-extra-20261109-040",
+      "lemma": "книга",
+      "text_fingerprint": "fnv1a32:42f908f0",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-398ba4e34513b322f8caad30",
+      "word_id": "ru-r-079",
+      "lemma": "сыр",
+      "text_fingerprint": "fnv1a32:4f53679a",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-39af8a8889cb46aa9cc9aee1",
+      "word_id": "lex-v2-d187d0b5d180d0b5d0bfd0b0d185d0b0",
+      "lemma": "черепаха",
+      "text_fingerprint": "fnv1a32:1f60a30d",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-3a4be3bc6da4cad7eeb37f5d",
+      "word_id": "ru-home-20261105-a7f282c0",
+      "lemma": "нож",
+      "text_fingerprint": "fnv1a32:cac94940",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-3af7fc2f7d56e90d5d454647",
+      "word_id": "ru-r-add-d181d0b0d185d0b0d180",
+      "lemma": "сахар",
+      "text_fingerprint": "fnv1a32:d822e175",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-3b1b0a7231b063478798a97c",
+      "word_id": "lex-v2-d0bbd18fd0b3d183d188d0bad0b0",
+      "lemma": "лягушка",
+      "text_fingerprint": "fnv1a32:4958e109",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-3b7942624eb9538c2f2980ce",
+      "word_id": "ru-r-079",
+      "lemma": "сыр",
+      "text_fingerprint": "fnv1a32:d7460019",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-3c0b88fbb60234cf89756c91",
+      "word_id": "ru-home-20261105-9769581b",
+      "lemma": "стол",
+      "text_fingerprint": "fnv1a32:facd8b5a",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-3c0ecec0b351208b2607166d",
+      "word_id": "ru-r-add-d0b2d0b5d182d0b5d180",
+      "lemma": "ветер",
+      "text_fingerprint": "fnv1a32:66d14aed",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-3c686fa179c1d2e5c3a8eecf",
+      "word_id": "ru-noun-20261109-0091",
+      "lemma": "лес",
+      "text_fingerprint": "fnv1a32:a6728a5f",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-3c9d8015d7dd3c8936e0f397",
+      "word_id": "ru-r-066",
+      "lemma": "роза",
+      "text_fingerprint": "fnv1a32:abcd7a9a",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-3cba4d517f1d697fbb22db1e",
+      "word_id": "lex-v2-d0bad183d180d0b8d186d0b0",
+      "lemma": "курица",
+      "text_fingerprint": "fnv1a32:8fdd91ef",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-3ce04f1fd890a0f07b0f0f2d",
+      "word_id": "ru-home-20261105-e096449e",
+      "lemma": "часы",
+      "text_fingerprint": "fnv1a32:1b25034c",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-3d0f13082f4efcd00aac1a30",
+      "word_id": "lex-v2-d0bbd0bed0b1",
+      "lemma": "лоб",
+      "text_fingerprint": "fnv1a32:d5d2e4c2",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-3de25d4d5162518a597946dd",
+      "word_id": "lex-v2-d0bcd0b5d0b4d0b2d0b5d0b4d18c",
+      "lemma": "медведь",
+      "text_fingerprint": "fnv1a32:8f1a07ac",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-3e3a76564da9f59d32e24de7",
+      "word_id": "ru-r-add-d0bad0b5d184d0b8d180",
+      "lemma": "кефир",
+      "text_fingerprint": "fnv1a32:682b7c17",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-3eb281aa7106183e6b76cd3d",
+      "word_id": "ru-r-048",
+      "lemma": "муравей",
+      "text_fingerprint": "fnv1a32:5fc9afd8",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-3f34b731f2591bda2fa882f5",
+      "word_id": "ru-r-084",
+      "lemma": "трава",
+      "text_fingerprint": "fnv1a32:f50423da",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-3fef801e66c7082437ee7015",
+      "word_id": "ru-noun-extra-20261109-008",
+      "lemma": "хлеб",
+      "text_fingerprint": "fnv1a32:00ba988f",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-404f4de7af364b8d1c3b305c",
+      "word_id": "ru-r-add-d0b1d0bed180d189",
+      "lemma": "борщ",
+      "text_fingerprint": "fnv1a32:98914829",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-410b2124488a1a883932021a",
+      "word_id": "ru-noun-20261109-0061",
+      "lemma": "суп",
+      "text_fingerprint": "fnv1a32:057cb7eb",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-4158e01a3110eeae606f3ff0",
+      "word_id": "ru-new-20261102-0066",
+      "lemma": "доктор",
+      "text_fingerprint": "fnv1a32:f2a0713c",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-41b97d67cd1f4d71b92cf0c7",
+      "word_id": "ru-home-20261105-5423908",
+      "lemma": "ложка",
+      "text_fingerprint": "fnv1a32:f7abf191",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-41ff082ca52e6121ec81e300",
+      "word_id": "ru-home-20261105-9769581b",
+      "lemma": "стол",
+      "text_fingerprint": "fnv1a32:8f04e2e9",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-423473bc0688ed3cd68e1c4f",
+      "word_id": "lex-v2-d0bbd0bed188d0b0d0b4d18c",
+      "lemma": "лошадь",
+      "text_fingerprint": "fnv1a32:e10b58aa",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-42cf3bd2bb50cced0fb071ca",
+      "word_id": "ru-new-20261102-0009",
+      "lemma": "гроза",
+      "text_fingerprint": "fnv1a32:03420ea8",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-42d91728d46921a109dd8752",
+      "word_id": "ru-r-046",
+      "lemma": "морковь",
+      "text_fingerprint": "fnv1a32:f9eb0baf",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-44b12c4dcfc3b5b76afd2216",
+      "word_id": "ru-noun-20261109-0067",
+      "lemma": "автомобиль",
+      "text_fingerprint": "fnv1a32:47a20d42",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-44eee3ef5620c2b29802765d",
+      "word_id": "lex-v2-d185d183d0b4d0bed0b6d0bdd0b8d0ba",
+      "lemma": "художник",
+      "text_fingerprint": "fnv1a32:3594292b",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-4518e12b214d62158a1dca95",
+      "word_id": "ru-r-057",
+      "lemma": "радио",
+      "text_fingerprint": "fnv1a32:e59fc0ba",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-451eb97dcd672226ca479e78",
+      "word_id": "lex-v2-d0bad0bed182",
+      "lemma": "кот",
+      "text_fingerprint": "fnv1a32:9f4feb20",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-452bacf65751c016193cdce4",
+      "word_id": "ru-noun-20261109-0091",
+      "lemma": "лес",
+      "text_fingerprint": "fnv1a32:380727cf",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-456d26f9ed8cb655b93ff70e",
+      "word_id": "lex-v2-d0b1d0b5d0bbd0bad0b0",
+      "lemma": "белка",
+      "text_fingerprint": "fnv1a32:6eb3c39d",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-457a2a57ffeaa3bae2ee594d",
+      "word_id": "ru-r-084",
+      "lemma": "трава",
+      "text_fingerprint": "fnv1a32:bccb348d",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-4585f4908aae495156838ed5",
+      "word_id": "lex-v2-d181d0b2d0b8d0bdd18cd18f",
+      "lemma": "свинья",
+      "text_fingerprint": "fnv1a32:c450ad30",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-45a3033b53cc57849b7b4d0f",
+      "word_id": "ru-home-20261105-99e06d53",
+      "lemma": "телефон",
+      "text_fingerprint": "fnv1a32:73aa3cd9",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-46b29f122d4c6239fa49ba81",
+      "word_id": "lex-v2-d0b7d0b0d18fd186",
+      "lemma": "заяц",
+      "text_fingerprint": "fnv1a32:5ae8051d",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-46c5ce8e73b14850e1186de0",
+      "word_id": "lex-v2-d0bbd18ed0b1d0bed0b2d18c",
+      "lemma": "любовь",
+      "text_fingerprint": "fnv1a32:d9a4b09e",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-47b962793ea78df28af633cc",
+      "word_id": "lex-v2-d18fd0b7d18bd0ba",
+      "lemma": "язык",
+      "text_fingerprint": "fnv1a32:e2bfd321",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-482503c23cd407cea33d3064",
+      "word_id": "lex-v2-d0bed0bbd0b5d0bdd18c",
+      "lemma": "олень",
+      "text_fingerprint": "fnv1a32:669bd94f",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-4878cd51b0584848c40cabe1",
+      "word_id": "ru-noun-20261109-0001",
+      "lemma": "платье",
+      "text_fingerprint": "fnv1a32:7e1e2426",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-487f11779b7b3662162718e3",
+      "word_id": "ru-noun-20261109-0092",
+      "lemma": "поле",
+      "text_fingerprint": "fnv1a32:351d0e26",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-499f0304385243fa54fa8512",
+      "word_id": "ru-r-add-d180d0bed0bcd0b0d188d0bad0b0",
+      "lemma": "ромашка",
+      "text_fingerprint": "fnv1a32:164124f4",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-4aa92717fd61ff54fbf98674",
+      "word_id": "lex-v2-d0bbd18ed0b1d0bed0b2d18c",
+      "lemma": "любовь",
+      "text_fingerprint": "fnv1a32:83b1526a",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-4b42c6cc2b0ed1d1db8a6909",
+      "word_id": "lex-v2-d188d0bcd0b5d0bbd18c",
+      "lemma": "шмель",
+      "text_fingerprint": "fnv1a32:f3052743",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-4bd40cd5c0ee9ef075dd1ba6",
+      "word_id": "lex-v2-d18fd0b7d18bd0ba",
+      "lemma": "язык",
+      "text_fingerprint": "fnv1a32:5543201c",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-4c4534e7a4f917f09a5bf0ec",
+      "word_id": "ru-home-20261105-383c63b3",
+      "lemma": "мыло",
+      "text_fingerprint": "fnv1a32:8e3256e3",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-4cfeadf85bb32bad6464195e",
+      "word_id": "ru-noun-extra-20261109-030",
+      "lemma": "дождь",
+      "text_fingerprint": "fnv1a32:568e6000",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-4d565a08add6328c5a8b81df",
+      "word_id": "ru-noun-extra-20261109-040",
+      "lemma": "книга",
+      "text_fingerprint": "fnv1a32:2f3b3f8b",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-4e810ea1948ff69910239561",
+      "word_id": "ru-r-048",
+      "lemma": "муравей",
+      "text_fingerprint": "fnv1a32:b8df31c0",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-4e95df5a247e1b10f8696c64",
+      "word_id": "lex-v2-d0bad183d180d0b8d186d0b0",
+      "lemma": "курица",
+      "text_fingerprint": "fnv1a32:b4eb1dab",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-4ec3ee2d68a46013aba3fd48",
+      "word_id": "lex-v2-d0b1d0b5d0bbd0bad0b0",
+      "lemma": "белка",
+      "text_fingerprint": "fnv1a32:f2a40f83",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-4f2b3db8c208b8241b9dc5dc",
+      "word_id": "lex-v2-d0bfd187d0b5d0bbd0b0",
+      "lemma": "пчела",
+      "text_fingerprint": "fnv1a32:eab85b18",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-4f603e87eb110d1f42221bef",
+      "word_id": "lex-v2-d0bbd0b8d181d0b0",
+      "lemma": "лиса",
+      "text_fingerprint": "fnv1a32:bdf3245d",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-4f88ff96e0f6e674c6eb092b",
+      "word_id": "candidate-lex-1e17c4299d02feb6d74b1dd8",
+      "lemma": "клубок",
+      "text_fingerprint": "fnv1a32:d313bcb5",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-4fd0811a33933148a7c83584",
+      "word_id": "lex-v2-d0b7d0bcd0b5d18f",
+      "lemma": "змея",
+      "text_fingerprint": "fnv1a32:8111afa2",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-5042123fb02c5c872cfa18be",
+      "word_id": "ru-r-add-d0b7d0b0d0b2d182d180d0b0d0ba",
+      "lemma": "завтрак",
+      "text_fingerprint": "fnv1a32:b350cd55",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-507d39f3d11915dbef17a490",
+      "word_id": "ru-plant-20261104-d18fd0b1d0bbd0bed0bad0be",
+      "lemma": "яблоко",
+      "text_fingerprint": "fnv1a32:05e0696b",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-5097433adc8b32cc31f74236",
+      "word_id": "ru-home-20261105-9769581b",
+      "lemma": "стол",
+      "text_fingerprint": "fnv1a32:91fe2521",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-50c24fc3990c1ae04a2df75a",
+      "word_id": "ru-plant-20261104-d0b4d183d0b1",
+      "lemma": "дуб",
+      "text_fingerprint": "fnv1a32:e07b85c5",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-51c0ceb6a2325729c23d6aac",
+      "word_id": "ru-r-046",
+      "lemma": "морковь",
+      "text_fingerprint": "fnv1a32:f29b6802",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-525afeb1615d6103256b46ed",
+      "word_id": "lex-v2-d0bed0b1d0b5d0b7d18cd18fd0bdd0b0",
+      "lemma": "обезьяна",
+      "text_fingerprint": "fnv1a32:4c3cb67a",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-526aaaf34aa0686101ee09b3",
+      "word_id": "ru-noun-extra-20261109-017",
+      "lemma": "варенье",
+      "text_fingerprint": "fnv1a32:839a7ac9",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-52fc4ee8c95c13dabc9d820d",
+      "word_id": "ru-plant-20261104-d182d18ed0bbd18cd0bfd0b0d0bd",
+      "lemma": "тюльпан",
+      "text_fingerprint": "fnv1a32:acf9c92f",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-53149cd2f5ce9b591037e0cd",
+      "word_id": "lex-v2-d0b2d0bed0bbd0ba",
+      "lemma": "волк",
+      "text_fingerprint": "fnv1a32:e352848f",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-53599a0a59b0ecae2f67c48b",
+      "word_id": "lex-v2-d0b1d0b0d0b1d0bed187d0bad0b0",
+      "lemma": "бабочка",
+      "text_fingerprint": "fnv1a32:0d289f86",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-541c3eaad0b663bcded84d2d",
+      "word_id": "ru-home-20261105-a7f282c0",
+      "lemma": "нож",
+      "text_fingerprint": "fnv1a32:5146b767",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-54ba15bbc0b49a913a750a6a",
+      "word_id": "ru-noun-extra-20261109-017",
+      "lemma": "варенье",
+      "text_fingerprint": "fnv1a32:0a10e94f",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-55dfe0840cb8b33a02ff570d",
+      "word_id": "lex-v2-d0b6d183d0ba",
+      "lemma": "жук",
+      "text_fingerprint": "fnv1a32:2b03fe16",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-5653c2b195aad11eae3ec4fb",
+      "word_id": "lex-v2-d0b1d0b5d0bbd0bad0b0",
+      "lemma": "белка",
+      "text_fingerprint": "fnv1a32:ef13ce78",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-568f2f5431b937b009ab240c",
+      "word_id": "lex-v2-d181d0b2d0b5d182d0bbd18fd187d0bed0ba",
+      "lemma": "светлячок",
+      "text_fingerprint": "fnv1a32:3d3a5c3e",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-56e5569457213c6d218e46c2",
+      "word_id": "ru-r-add-d0bad180d0bed0b2d0b0d182d18c",
+      "lemma": "кровать",
+      "text_fingerprint": "fnv1a32:eeb58873",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-5734124d6467a38040057661",
+      "word_id": "lex-v2-d0b7d0b0d18fd186",
+      "lemma": "заяц",
+      "text_fingerprint": "fnv1a32:b6aae3be",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-57dfdb2294a52cb8e430d1ca",
+      "word_id": "ru-r-add-d0b2d0b5d182d0b5d180",
+      "lemma": "ветер",
+      "text_fingerprint": "fnv1a32:7e4377fa",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-593b1c733988596cfb40a672",
+      "word_id": "ru-noun-extra-20261109-015",
+      "lemma": "шоколад",
+      "text_fingerprint": "fnv1a32:4d43d509",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-594a37081755d7b7a4214f86",
+      "word_id": "lex-v2-d0bbd0b5d0b2",
+      "lemma": "лев",
+      "text_fingerprint": "fnv1a32:a7b70953",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-59ef74d533c3739ed82f2941",
+      "word_id": "lex-v2-d0bed0bad183d0bdd18c",
+      "lemma": "окунь",
+      "text_fingerprint": "fnv1a32:91e561fd",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-5a1c0fa3d94f82871034467e",
+      "word_id": "lex-v2-d0bdd0bed181",
+      "lemma": "нос",
+      "text_fingerprint": "fnv1a32:dd1922a9",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-5a2ddfdec091a873772d4dba",
+      "word_id": "ru-noun-20261109-0061",
+      "lemma": "суп",
+      "text_fingerprint": "fnv1a32:b20c5142",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-5a4517df78253cfdf0024c93",
+      "word_id": "lex-v2-d0bad0bed182",
+      "lemma": "кот",
+      "text_fingerprint": "fnv1a32:55e5b760",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-5a47c765e2c2416b0f2f15a6",
+      "word_id": "ru-new-20261108-a88df7da50",
+      "lemma": "яйцо",
+      "text_fingerprint": "fnv1a32:d6e6d35e",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-5bf21aa5a653299f8f0f11a1",
+      "word_id": "lex-v2-d0bbd0bed181d18c",
+      "lemma": "лось",
+      "text_fingerprint": "fnv1a32:788f3362",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-5c00abf8c0198f281084c225",
+      "word_id": "lex-v2-d0b2d0bed0bbd0ba",
+      "lemma": "волк",
+      "text_fingerprint": "fnv1a32:a4aae939",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-5c16e93c6230e9476d707ecc",
+      "word_id": "lex-v2-d0b1d0b0d0b1d0bed187d0bad0b0",
+      "lemma": "бабочка",
+      "text_fingerprint": "fnv1a32:1606d3a0",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-5c44d2ec8574a99427a580a7",
+      "word_id": "ru-r-048",
+      "lemma": "муравей",
+      "text_fingerprint": "fnv1a32:163ec015",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-5cc1c719db55fe16c0300827",
+      "word_id": "ru-r-add-d0b3d180d0bed0bc",
+      "lemma": "гром",
+      "text_fingerprint": "fnv1a32:e747fc14",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-5cf55336990b595afef145e2",
+      "word_id": "ru-new-20261102-0027",
+      "lemma": "бутерброд",
+      "text_fingerprint": "fnv1a32:15d2c5f6",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-5cf792059650b4450c582ea3",
+      "word_id": "ru-home-20261105-383c63b3",
+      "lemma": "мыло",
+      "text_fingerprint": "fnv1a32:b5760520",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-5d74c2f03ebbf7feac910f93",
+      "word_id": "lex-v2-d0b2d0bed0bbd0ba",
+      "lemma": "волк",
+      "text_fingerprint": "fnv1a32:8c5c4bf5",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-5e24f2d60a0b4927790e1216",
+      "word_id": "ru-r-add-d0b1d0bed180d189",
+      "lemma": "борщ",
+      "text_fingerprint": "fnv1a32:ffafaa3c",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-5eca3c2d8eac67ef1147a4ee",
+      "word_id": "lex-v2-d0b6d183d0ba",
+      "lemma": "жук",
+      "text_fingerprint": "fnv1a32:d4356e7f",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-5ecbb1e823f3b18a8cb43017",
+      "word_id": "ru-new-20261108-a88df7da50",
+      "lemma": "яйцо",
+      "text_fingerprint": "fnv1a32:ea0f07d2",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-605021f43ebc5421fcad878b",
+      "word_id": "lex-v2-d0bed0b1d0b5d0b7d18cd18fd0bdd0b0",
+      "lemma": "обезьяна",
+      "text_fingerprint": "fnv1a32:f01e1e36",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-60747ef543eb2dc0b68f09f6",
+      "word_id": "ru-home-20261105-dfa4b2aa",
+      "lemma": "замок",
+      "text_fingerprint": "fnv1a32:779bc705",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-60bd6e3d24e0c39413413374",
+      "word_id": "ru-home-20261105-99b706d7",
+      "lemma": "пила",
+      "text_fingerprint": "fnv1a32:c4d012a8",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-61f660fda058d5c8d295da8b",
+      "word_id": "ru-r-059",
+      "lemma": "рак",
+      "text_fingerprint": "fnv1a32:18a5b566",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-629c194528a31d55d36b2801",
+      "word_id": "ru-home-20261105-f31fd446",
+      "lemma": "дверь",
+      "text_fingerprint": "fnv1a32:c4baad7c",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-635852c1566cb86c3ff6ad68",
+      "word_id": "ru-noun-20261109-0092",
+      "lemma": "поле",
+      "text_fingerprint": "fnv1a32:2310a9e2",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-641b95820eac41b58a40d972",
+      "word_id": "lex-v2-d0bed0bbd0b5d0bdd18c",
+      "lemma": "олень",
+      "text_fingerprint": "fnv1a32:2df9504c",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-64f6212231b5e7981993f06f",
+      "word_id": "ru-noun-20261109-0091",
+      "lemma": "лес",
+      "text_fingerprint": "fnv1a32:aeacc615",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-6504db35559b5346307b2e3b",
+      "word_id": "ru-noun-extra-20261109-015",
+      "lemma": "шоколад",
+      "text_fingerprint": "fnv1a32:689da129",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-65175e22fbb27f8b05faca3a",
+      "word_id": "lex-v2-d0bed0b1d0b5d0b7d18cd18fd0bdd0b0",
+      "lemma": "обезьяна",
+      "text_fingerprint": "fnv1a32:e3899e6e",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-6520219a1cc911bafc1fa3b1",
+      "word_id": "ru-noun-20261109-0055",
+      "lemma": "вода",
+      "text_fingerprint": "fnv1a32:4b72de42",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-655ee92b59be56a78161d8fc",
+      "word_id": "lex-v2-d0b1d0b0d0b1d0bed187d0bad0b0",
+      "lemma": "бабочка",
+      "text_fingerprint": "fnv1a32:072c8de0",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-65e7a2cc03c88227f96731be",
+      "word_id": "ru-noun-extra-20261109-008",
+      "lemma": "хлеб",
+      "text_fingerprint": "fnv1a32:518e766a",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-65ea4fc10a07b44116108eb6",
+      "word_id": "ru-home-20261105-383c63b3",
+      "lemma": "мыло",
+      "text_fingerprint": "fnv1a32:d385d54b",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-664e9594aed5ce011cd16e3e",
+      "word_id": "ru-r-047",
+      "lemma": "мороженое",
+      "text_fingerprint": "fnv1a32:f38004b1",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-666505a12e8f7d48772f1011",
+      "word_id": "ru-noun-20261109-0028",
+      "lemma": "очки",
+      "text_fingerprint": "fnv1a32:e7024ca8",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-6675785c861644fc61e2457d",
+      "word_id": "ru-noun-20261109-0068",
+      "lemma": "автобус",
+      "text_fingerprint": "fnv1a32:10684422",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-66af074aa6223a3b173adaee",
+      "word_id": "ru-r-add-d0b3d180d0bed0bc",
+      "lemma": "гром",
+      "text_fingerprint": "fnv1a32:16b2153b",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-66c255f061d5a5c93661bbf3",
+      "word_id": "ru-noun-extra-20261109-029",
+      "lemma": "снег",
+      "text_fingerprint": "fnv1a32:ed30ce18",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-6722f53664bd49d326973a62",
+      "word_id": "ru-noun-20261109-0055",
+      "lemma": "вода",
+      "text_fingerprint": "fnv1a32:dcd18870",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-6725ed10625020fab84b841b",
+      "word_id": "ru-r-057",
+      "lemma": "радио",
+      "text_fingerprint": "fnv1a32:6147f188",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-675838be866598569113c0f0",
+      "word_id": "ru-home-20261105-57fec3cd",
+      "lemma": "ванна",
+      "text_fingerprint": "fnv1a32:0af5e96e",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-683ef32acabc0b32f33c89d3",
+      "word_id": "lex-v2-d0bed0bbd0b5d0bdd18c",
+      "lemma": "олень",
+      "text_fingerprint": "fnv1a32:9449d990",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-68641f53551753532f251d9b",
+      "word_id": "ru-r-049",
+      "lemma": "носорог",
+      "text_fingerprint": "fnv1a32:f9f32e60",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-689885288bd66bb53b636c02",
+      "word_id": "candidate-lex-2d5116f17c1f109f85e7655a",
+      "lemma": "гудок",
+      "text_fingerprint": "fnv1a32:f108a25e",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-69068e2936c7303073fa2cd1",
+      "word_id": "ru-home-20261105-5423908",
+      "lemma": "ложка",
+      "text_fingerprint": "fnv1a32:bc6c1ece",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-69198fdddf85c498c01a5fb7",
+      "word_id": "lex-v2-d0bad0bed182",
+      "lemma": "кот",
+      "text_fingerprint": "fnv1a32:e39829e2",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-69b4e48ea52b206f8befe1b6",
+      "word_id": "ru-plant-20261104-d0bbd0b8d0bfd0b0",
+      "lemma": "липа",
+      "text_fingerprint": "fnv1a32:74cef459",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-6a174cfce4db6c1cc8859bc2",
+      "word_id": "ru-noun-20261109-0069",
+      "lemma": "поезд",
+      "text_fingerprint": "fnv1a32:bcf82481",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-6afebb54819254705670a4ef",
+      "word_id": "ru-home-20261105-e096449e",
+      "lemma": "часы",
+      "text_fingerprint": "fnv1a32:4a5b99ce",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-6b7d18e129b1af417ffc936d",
+      "word_id": "lex-v2-d0bed0b1d0b5d0b7d18cd18fd0bdd0b0",
+      "lemma": "обезьяна",
+      "text_fingerprint": "fnv1a32:bbf12777",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-6c2d7040203b2afe559acde7",
+      "word_id": "lex-v2-d0bad0bed188d0bad0b0",
+      "lemma": "кошка",
+      "text_fingerprint": "fnv1a32:134944bd",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-6c60343670a1480768402151",
+      "word_id": "ru-noun-extra-20261109-004",
+      "lemma": "макароны",
+      "text_fingerprint": "fnv1a32:c02669f2",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-6f8af1f013446a07237331de",
+      "word_id": "ru-r-021",
+      "lemma": "зебра",
+      "text_fingerprint": "fnv1a32:6075083f",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-703046789e2ebfdcdfcc85e2",
+      "word_id": "ru-r-019",
+      "lemma": "жираф",
+      "text_fingerprint": "fnv1a32:eb9a55f5",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-70a0e460bfd57825fc463315",
+      "word_id": "ru-noun-20261109-0001",
+      "lemma": "платье",
+      "text_fingerprint": "fnv1a32:75e06c8d",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-70c0f4b0c933828602d25ca5",
+      "word_id": "lex-v2-d181d0bbd0bed0bd",
+      "lemma": "слон",
+      "text_fingerprint": "fnv1a32:5e488fb9",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-70dcbef9189b08b6150b18b9",
+      "word_id": "lex-v2-d0bed0b1d0b5d0b7d18cd18fd0bdd0b0",
+      "lemma": "обезьяна",
+      "text_fingerprint": "fnv1a32:0d78a746",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-70f93135e846eefdd2a8f7a4",
+      "word_id": "lex-v2-d181d0b2d0b8d0bdd18cd18f",
+      "lemma": "свинья",
+      "text_fingerprint": "fnv1a32:d4b75dd1",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-712db3a4e45dd043ef6b2d40",
+      "word_id": "ru-home-20261105-a7f282c0",
+      "lemma": "нож",
+      "text_fingerprint": "fnv1a32:14491942",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-713f244776ba3cd8d434082d",
+      "word_id": "lex-v2-d0b3d183d181d0b5d0bdd0b8d186d0b0",
+      "lemma": "гусеница",
+      "text_fingerprint": "fnv1a32:dfd154d8",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-725430b4569d7a07e47cde84",
+      "word_id": "ru-noun-20261109-0011",
+      "lemma": "шапка",
+      "text_fingerprint": "fnv1a32:f9cab73e",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-728f9d9d29ac779c760f5b37",
+      "word_id": "lex-v2-d0bcd0b5d0b4d0b2d0b5d0b4d18c",
+      "lemma": "медведь",
+      "text_fingerprint": "fnv1a32:7b21c86e",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-72967d0f270de4647d0d165c",
+      "word_id": "lex-v2-d0b1d0bed0b1d180",
+      "lemma": "бобр",
+      "text_fingerprint": "fnv1a32:79bd262b",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-72fb0d8a6d34b9d1edf2c742",
+      "word_id": "ru-noun-20261109-0069",
+      "lemma": "поезд",
+      "text_fingerprint": "fnv1a32:512bcdf3",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-732406e28ac3ad2b40c563e6",
+      "word_id": "ru-noun-20261109-0028",
+      "lemma": "очки",
+      "text_fingerprint": "fnv1a32:ca019c8f",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-734bb665894a83b2e22200d1",
+      "word_id": "ru-r-034",
+      "lemma": "корова",
+      "text_fingerprint": "fnv1a32:69703e03",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-73b27d9dde260e8af1c989f4",
+      "word_id": "ru-r-extra-008",
+      "lemma": "воробей",
+      "text_fingerprint": "fnv1a32:cefa8b55",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-74f9faeb2463abe4544f1dd0",
+      "word_id": "ru-new-20261102-0066",
+      "lemma": "доктор",
+      "text_fingerprint": "fnv1a32:232891da",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-76b7b7a5d9b3a5236c4c9e41",
+      "word_id": "lex-v2-d0bcd183d185d0b0",
+      "lemma": "муха",
+      "text_fingerprint": "fnv1a32:4e3ba31e",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-77f29aac9d55e82362a72cb4",
+      "word_id": "ru-noun-20261109-0054",
+      "lemma": "балалайка",
+      "text_fingerprint": "fnv1a32:34887027",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-782c2d24e39e3fcbce480fd8",
+      "word_id": "lex-v2-d0b7d0bcd0b5d18f",
+      "lemma": "змея",
+      "text_fingerprint": "fnv1a32:5ac9dcc0",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-784ab5b5dee9cc9a966258f9",
+      "word_id": "ru-new-20261102-0032",
+      "lemma": "зеркало",
+      "text_fingerprint": "fnv1a32:6c890470",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-79a1df84e0fa0acef53e7579",
+      "word_id": "ru-home-20261105-8bcb0907",
+      "lemma": "дом",
+      "text_fingerprint": "fnv1a32:f52f97bf",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-79a23bf9ad85e3e34884738d",
+      "word_id": "ru-noun-extra-20261109-004",
+      "lemma": "макароны",
+      "text_fingerprint": "fnv1a32:6196fe8f",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-79a5e29238b7201786766f5b",
+      "word_id": "ru-r-066",
+      "lemma": "роза",
+      "text_fingerprint": "fnv1a32:599674a2",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-7a1270a0b40e3241d5b6463b",
+      "word_id": "ru-r-047",
+      "lemma": "мороженое",
+      "text_fingerprint": "fnv1a32:274ea05f",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-7a312cc8309a649acba38c5d",
+      "word_id": "lex-v2-d0bed181d0b0",
+      "lemma": "оса",
+      "text_fingerprint": "fnv1a32:0e482086",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-7a68cb82f09160b8f9fca588",
+      "word_id": "lex-v2-d189d183d0bad0b0",
+      "lemma": "щука",
+      "text_fingerprint": "fnv1a32:a28bea35",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-7a83dcad7c8bfa085e80f79a",
+      "word_id": "ru-r-extra-003",
+      "lemma": "крот",
+      "text_fingerprint": "fnv1a32:7528b44e",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-7b51335a0925c8c1336b1d90",
+      "word_id": "ru-noun-20261109-0070",
+      "lemma": "велосипед",
+      "text_fingerprint": "fnv1a32:72bea1d5",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-7b5267c9ec84be3ac4d4a55d",
+      "word_id": "ru-home-20261105-314a1d69",
+      "lemma": "ноутбук",
+      "text_fingerprint": "fnv1a32:11ae70d9",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-7e1b295d64bef10dfb6d9136",
+      "word_id": "ru-r-047",
+      "lemma": "мороженое",
+      "text_fingerprint": "fnv1a32:88b7359a",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-7e37fd158dc3cdc08c9e6316",
+      "word_id": "ru-new-20261102-0030",
+      "lemma": "творог",
+      "text_fingerprint": "fnv1a32:82057ddc",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-7e9dbeb65b97705cc11f7272",
+      "word_id": "lex-v2-d0bad0bed188d0bad0b0",
+      "lemma": "кошка",
+      "text_fingerprint": "fnv1a32:3cfee8a3",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-7ea78d4cebeb424f075199aa",
+      "word_id": "ru-r-047",
+      "lemma": "мороженое",
+      "text_fingerprint": "fnv1a32:64445fef",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-7f8b02d2f883b2e4c941456e",
+      "word_id": "ru-new-20261102-0027",
+      "lemma": "бутерброд",
+      "text_fingerprint": "fnv1a32:19cabe6e",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-8019cbba33a40b0651891310",
+      "word_id": "ru-r-049",
+      "lemma": "носорог",
+      "text_fingerprint": "fnv1a32:6c96ceaf",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-828a0c96c69c8299b5eb77c2",
+      "word_id": "ru-noun-20261109-0031",
+      "lemma": "мяч",
+      "text_fingerprint": "fnv1a32:d011f13d",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-82961c1cd37dd8ef098906d4",
+      "word_id": "ru-noun-extra-20261109-029",
+      "lemma": "снег",
+      "text_fingerprint": "fnv1a32:8df1ee77",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-83f6f1f19a5e27a5eb0c275a",
+      "word_id": "ru-r-extra-003",
+      "lemma": "крот",
+      "text_fingerprint": "fnv1a32:d150f82c",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-845780910de5f4a4c3d50a23",
+      "word_id": "ru-home-20261105-3cc18977",
+      "lemma": "холодильник",
+      "text_fingerprint": "fnv1a32:206247ad",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-84cea6add8b79119bded18f5",
+      "word_id": "ru-noun-20261109-0056",
+      "lemma": "молоко",
+      "text_fingerprint": "fnv1a32:f0b5d828",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-85d8af7f081ab36445495bce",
+      "word_id": "ru-noun-extra-20261109-017",
+      "lemma": "варенье",
+      "text_fingerprint": "fnv1a32:2d2203c8",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-864a3ed5f72dec57ce681013",
+      "word_id": "ru-home-20261105-adca2d8a",
+      "lemma": "лампочка",
+      "text_fingerprint": "fnv1a32:fbadd0d2",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-86afa19f1753ba8829cc1266",
+      "word_id": "ru-noun-20261109-0069",
+      "lemma": "поезд",
+      "text_fingerprint": "fnv1a32:07337422",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-86dede887c31f8744141244c",
+      "word_id": "ru-home-20261105-d3ee83c7",
+      "lemma": "лестница",
+      "text_fingerprint": "fnv1a32:7b8356a4",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-86f3ccdf2d4356ffa9cfe288",
+      "word_id": "ru-r-059",
+      "lemma": "рак",
+      "text_fingerprint": "fnv1a32:86dcca07",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-87062ce950ec8e938880b2a9",
+      "word_id": "ru-r-add-d180d0bed0bcd0b0d188d0bad0b0",
+      "lemma": "ромашка",
+      "text_fingerprint": "fnv1a32:05986586",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-8713e0134bb9490df3d27ba4",
+      "word_id": "lex-v2-d0bad0bed188d0bad0b0",
+      "lemma": "кошка",
+      "text_fingerprint": "fnv1a32:fa7ef5e1",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-873c44548e09001b03c1d204",
+      "word_id": "ru-r-add-d0b3d180d0bed0bc",
+      "lemma": "гром",
+      "text_fingerprint": "fnv1a32:35ec0a02",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-87eadd44a3e8ad1ff7bb6792",
+      "word_id": "lex-v2-d0bbd0b8d181d0b0",
+      "lemma": "лиса",
+      "text_fingerprint": "fnv1a32:2409935d",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-88e957a24784f13294f88503",
+      "word_id": "ru-r-041",
+      "lemma": "кролик",
+      "text_fingerprint": "fnv1a32:7301af14",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-89e7aada4261d2615d72773e",
+      "word_id": "ru-plant-20261104-d18fd0b1d0bbd0bed0bad0be",
+      "lemma": "яблоко",
+      "text_fingerprint": "fnv1a32:7270e4ee",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-8b7906ba750363fc7d6b72bd",
+      "word_id": "ru-r-066",
+      "lemma": "роза",
+      "text_fingerprint": "fnv1a32:21a3a073",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-8b9839139e722e772d5bf7c3",
+      "word_id": "ru-r-add-d182d0b0d180d0b0d0bad0b0d0bd",
+      "lemma": "таракан",
+      "text_fingerprint": "fnv1a32:15064f6d",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-8bafda57e7f6b9b7509c35fb",
+      "word_id": "ru-new-20261102-0016",
+      "lemma": "крокодил",
+      "text_fingerprint": "fnv1a32:0f0d2135",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-8bf2b58519697f78e77cbbf3",
+      "word_id": "ru-home-20261105-8bcb0907",
+      "lemma": "дом",
+      "text_fingerprint": "fnv1a32:6f7cbe4b",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-8d0f8caf85ff8c600cd91d3e",
+      "word_id": "lex-v2-d181d0b2d0b8d0bdd18cd18f",
+      "lemma": "свинья",
+      "text_fingerprint": "fnv1a32:fff14d9e",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-8e75b6153b5ba71715f2c756",
+      "word_id": "ru-r-046",
+      "lemma": "морковь",
+      "text_fingerprint": "fnv1a32:6ae0dbf4",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-8ea6813c3a14c7b66b6c6341",
+      "word_id": "ru-noun-20261109-0031",
+      "lemma": "мяч",
+      "text_fingerprint": "fnv1a32:4b62c3ba",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-8f15f79ad05f0d7c30b6b159",
+      "word_id": "ru-noun-extra-20261109-029",
+      "lemma": "снег",
+      "text_fingerprint": "fnv1a32:6582cb3a",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-8f5548501d30114aa9b1d41d",
+      "word_id": "lex-v2-d0bcd183d185d0b0",
+      "lemma": "муха",
+      "text_fingerprint": "fnv1a32:1d7bdf2a",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-8f870cf8bc8fff9c6c943e0d",
+      "word_id": "ru-noun-extra-20261109-008",
+      "lemma": "хлеб",
+      "text_fingerprint": "fnv1a32:42154189",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-8f88fd9b9d461074f324d0c9",
+      "word_id": "lex-v2-d0b7d0bcd0b5d18f",
+      "lemma": "змея",
+      "text_fingerprint": "fnv1a32:ba2697f9",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-914ce5258b048ed38b5b54db",
+      "word_id": "ru-noun-20261109-0061",
+      "lemma": "суп",
+      "text_fingerprint": "fnv1a32:1c48790b",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-91ed56f8f1ec4679488cd674",
+      "word_id": "ru-home-20261105-5423908",
+      "lemma": "ложка",
+      "text_fingerprint": "fnv1a32:5aad3723",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-9264f632b46aabfd71fc4db2",
+      "word_id": "ru-home-20261105-d3ee83c7",
+      "lemma": "лестница",
+      "text_fingerprint": "fnv1a32:15c00583",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-94b4000e0421204b108afb35",
+      "word_id": "ru-noun-20261109-0055",
+      "lemma": "вода",
+      "text_fingerprint": "fnv1a32:dc87471f",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-955527463def26ff733b0c1d",
+      "word_id": "ru-noun-extra-20261109-048",
+      "lemma": "самолёт",
+      "text_fingerprint": "fnv1a32:151d7ba3",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-95cae2c6d91b176ca46e801d",
+      "word_id": "ru-home-20261105-e096449e",
+      "lemma": "часы",
+      "text_fingerprint": "fnv1a32:bc7d6d4d",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-96b8771e5df4969571430e4c",
+      "word_id": "ru-plant-20261104-d18fd0b1d0bbd0bed0bad0be",
+      "lemma": "яблоко",
+      "text_fingerprint": "fnv1a32:fa70ce0e",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-98da1dd83470ef111b9a16c4",
+      "word_id": "ru-noun-extra-20261109-004",
+      "lemma": "макароны",
+      "text_fingerprint": "fnv1a32:51ba1de3",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-98f83f8223ac9eafc0788872",
+      "word_id": "lex-v2-d0bad0bed0b7d0b0",
+      "lemma": "коза",
+      "text_fingerprint": "fnv1a32:323daac4",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-994f2638dbbf90dbb648bf55",
+      "word_id": "ru-home-20261105-a7f282c0",
+      "lemma": "нож",
+      "text_fingerprint": "fnv1a32:79a105c9",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-995b4cbcb3116088af3e8d31",
+      "word_id": "ru-home-20261105-314a1d69",
+      "lemma": "ноутбук",
+      "text_fingerprint": "fnv1a32:49d38b1d",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-9966b872ba904b0edb0ed555",
+      "word_id": "ru-r-add-d0b3d180d0bed0bc",
+      "lemma": "гром",
+      "text_fingerprint": "fnv1a32:5a8c48bf",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-997848654e52edaa77d3d45f",
+      "word_id": "lex-v2-d0bad183d180d0b8d186d0b0",
+      "lemma": "курица",
+      "text_fingerprint": "fnv1a32:c600b779",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-99b293546929221c8eb26543",
+      "word_id": "ru-r-081",
+      "lemma": "тигр",
+      "text_fingerprint": "fnv1a32:beb29896",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-9a3193cb28bc3ea169db6197",
+      "word_id": "ru-r-034",
+      "lemma": "корова",
+      "text_fingerprint": "fnv1a32:a959ee9e",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-9aa4544059804bd9547a0339",
+      "word_id": "ru-plant-20261104-d0b8d0b2d0b0",
+      "lemma": "ива",
+      "text_fingerprint": "fnv1a32:d447e8e0",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-9ac6218e70a199254fec3eef",
+      "word_id": "ru-plant-20261104-d0bad0b0d0bad182d183d181",
+      "lemma": "кактус",
+      "text_fingerprint": "fnv1a32:7833d29b",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-9afa4da06901f38d4c5f6458",
+      "word_id": "lex-v2-d0b6d183d0ba",
+      "lemma": "жук",
+      "text_fingerprint": "fnv1a32:6d2843d9",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-9b3aeb5a50673fcf1e8780bc",
+      "word_id": "ru-noun-extra-20261109-029",
+      "lemma": "снег",
+      "text_fingerprint": "fnv1a32:b6216bee",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-9b4fd08813ebd7a9ffc708e8",
+      "word_id": "ru-home-20261105-9cb8ca12",
+      "lemma": "свеча",
+      "text_fingerprint": "fnv1a32:98ec4939",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-9b8da71e004336c7606c45eb",
+      "word_id": "ru-r-add-d180d0bed0bcd0b0d188d0bad0b0",
+      "lemma": "ромашка",
+      "text_fingerprint": "fnv1a32:720edf55",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-9bc44dd16e4b0b6749162bc8",
+      "word_id": "ru-home-20261105-35ae72a6",
+      "lemma": "окно",
+      "text_fingerprint": "fnv1a32:2b01e947",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-9caa9f2ade1580c5453df0e3",
+      "word_id": "lex-v2-d0b6d183d0ba",
+      "lemma": "жук",
+      "text_fingerprint": "fnv1a32:63d6debf",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-9d3717655358bcd84501bc6e",
+      "word_id": "ru-new-20261108-a88df7da50",
+      "lemma": "яйцо",
+      "text_fingerprint": "fnv1a32:ab890d56",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-9d7302361f4426c927bb005f",
+      "word_id": "lex-v2-d0bbd18ed0b1d0bed0b2d18c",
+      "lemma": "любовь",
+      "text_fingerprint": "fnv1a32:3ab2de9d",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-9d88aed9ff118081fc7478e2",
+      "word_id": "ru-noun-20261109-0077",
+      "lemma": "лодка",
+      "text_fingerprint": "fnv1a32:f88b3ad4",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-9dbcda088a3ab49a62b9855c",
+      "word_id": "ru-home-20261105-5423908",
+      "lemma": "ложка",
+      "text_fingerprint": "fnv1a32:75a12912",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-9ec5060c8df3c98cf9d78e8a",
+      "word_id": "ru-r-add-d181d0b0d185d0b0d180",
+      "lemma": "сахар",
+      "text_fingerprint": "fnv1a32:1119475f",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-9edf12f7aaa3075e574eec0b",
+      "word_id": "lex-v2-d0b5d0bdd0bed182",
+      "lemma": "енот",
+      "text_fingerprint": "fnv1a32:19ad4bbf",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-9f104423c2dbfb11eefc8ddc",
+      "word_id": "ru-r-extra-030",
+      "lemma": "горшок",
+      "text_fingerprint": "fnv1a32:e69130b6",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-9fa70581c8cb1089c5f9e65a",
+      "word_id": "ru-r-057",
+      "lemma": "радио",
+      "text_fingerprint": "fnv1a32:567e820f",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-a03093b92f24f117782cb26f",
+      "word_id": "ru-noun-20261109-0096",
+      "lemma": "море",
+      "text_fingerprint": "fnv1a32:cee656a2",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-a08917157256a43d5852efed",
+      "word_id": "lex-v2-d181d0b2d0b5d180d187d0bed0ba",
+      "lemma": "сверчок",
+      "text_fingerprint": "fnv1a32:47025b15",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-a152c0e46acec1d940909e9c",
+      "word_id": "lex-v2-d0b7d0b0d18fd186",
+      "lemma": "заяц",
+      "text_fingerprint": "fnv1a32:cf18a284",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-a18e43c665a26d9e9c0bef1e",
+      "word_id": "ru-r-extra-008",
+      "lemma": "воробей",
+      "text_fingerprint": "fnv1a32:51eb8dfa",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-a1c921084132e6dc9152fa14",
+      "word_id": "ru-noun-20261109-0001",
+      "lemma": "платье",
+      "text_fingerprint": "fnv1a32:ad419a7e",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-a1dcd4f77232073adfd5f8f3",
+      "word_id": "ru-noun-20261109-0077",
+      "lemma": "лодка",
+      "text_fingerprint": "fnv1a32:2ec547d6",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-a2771093f36c7d26d87944f2",
+      "word_id": "ru-new-20261102-0018",
+      "lemma": "леопард",
+      "text_fingerprint": "fnv1a32:72415b05",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-a2a9afc0b19bf416e50df434",
+      "word_id": "ru-r-080",
+      "lemma": "телевизор",
+      "text_fingerprint": "fnv1a32:53b66ad4",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-a2d4474e7ae657869704201d",
+      "word_id": "ru-noun-20261109-0011",
+      "lemma": "шапка",
+      "text_fingerprint": "fnv1a32:12536aa1",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-a38fa339c00ed0e0756468b4",
+      "word_id": "ru-home-20261105-dfa4b2aa",
+      "lemma": "замок",
+      "text_fingerprint": "fnv1a32:8c76b531",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-a41af5d3225ff3d399e53e10",
+      "word_id": "lex-v2-d187d0b5d180d0b5d0bfd0b0d185d0b0",
+      "lemma": "черепаха",
+      "text_fingerprint": "fnv1a32:836e5838",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-a432720752d7f8e09d673fc1",
+      "word_id": "lex-v2-d0bbd0b8d181d0b0",
+      "lemma": "лиса",
+      "text_fingerprint": "fnv1a32:1935a306",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-a505d20df2737751e1ea5a57",
+      "word_id": "ru-r-041",
+      "lemma": "кролик",
+      "text_fingerprint": "fnv1a32:48411cad",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-a6134b3c722bbbec813f77a0",
+      "word_id": "ru-r-add-d0bad180d0bed0b2d0b0d182d18c",
+      "lemma": "кровать",
+      "text_fingerprint": "fnv1a32:47ef7a7e",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-a651f3d715250c83f3fe7fbf",
+      "word_id": "ru-r-048",
+      "lemma": "муравей",
+      "text_fingerprint": "fnv1a32:5e21f9b2",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-a6e50f6d2fdc79e15afb9449",
+      "word_id": "ru-noun-20261109-0001",
+      "lemma": "платье",
+      "text_fingerprint": "fnv1a32:7fc966d3",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-a7ddffa66e7a758b6886cb31",
+      "word_id": "ru-r-041",
+      "lemma": "кролик",
+      "text_fingerprint": "fnv1a32:8424d308",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-a8cc9f308bbb0e207897b6c8",
+      "word_id": "lex-v2-d0bdd0bed181",
+      "lemma": "нос",
+      "text_fingerprint": "fnv1a32:cc201c32",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-a9780b1fd7fc82c842429cb9",
+      "word_id": "ru-r-add-d181d0b0d185d0b0d180",
+      "lemma": "сахар",
+      "text_fingerprint": "fnv1a32:09ad02d8",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-a9febadcd55d5109e92e1c41",
+      "word_id": "ru-r-083",
+      "lemma": "торт",
+      "text_fingerprint": "fnv1a32:f2eb6286",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-aa1d9ed588ca6abf38db9595",
+      "word_id": "ru-r-add-d0b2d0b5d182d0b5d180",
+      "lemma": "ветер",
+      "text_fingerprint": "fnv1a32:a57f4b87",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-aaccd5ac33d0e434c8bf746e",
+      "word_id": "ru-noun-extra-20261109-017",
+      "lemma": "варенье",
+      "text_fingerprint": "fnv1a32:c93a4d54",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-ab758109f599dd5c69a1c8b3",
+      "word_id": "lex-v2-d0bcd0b5d0b4d0b2d0b5d0b4d18c",
+      "lemma": "медведь",
+      "text_fingerprint": "fnv1a32:fa262b27",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-abd172240f96728a4e60a008",
+      "word_id": "ru-new-20261108-a88df7da50",
+      "lemma": "яйцо",
+      "text_fingerprint": "fnv1a32:94c61b2f",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-abe61dfa54db10acd705ce32",
+      "word_id": "ru-noun-20261109-0056",
+      "lemma": "молоко",
+      "text_fingerprint": "fnv1a32:1426ebe5",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-abf299e40bc1ad7f1722a258",
+      "word_id": "ru-r-add-d0bad180d0bed0b2d0b0d182d18c",
+      "lemma": "кровать",
+      "text_fingerprint": "fnv1a32:397d82de",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-ac959506037e1c45f11a2e6c",
+      "word_id": "ru-r-041",
+      "lemma": "кролик",
+      "text_fingerprint": "fnv1a32:166b0df8",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-acb468d9dc20bb8e7a3ac2e1",
+      "word_id": "ru-noun-20261109-0062",
+      "lemma": "каша",
+      "text_fingerprint": "fnv1a32:321072b7",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-accc9f3b7d65eeae5e32f463",
+      "word_id": "ru-r-049",
+      "lemma": "носорог",
+      "text_fingerprint": "fnv1a32:3341562f",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-ade733333497b252dfba13b2",
+      "word_id": "ru-noun-20261109-0068",
+      "lemma": "автобус",
+      "text_fingerprint": "fnv1a32:8526a7d1",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-af89a558db69eaa9c2a0b4b7",
+      "word_id": "ru-r-028",
+      "lemma": "кенгуру",
+      "text_fingerprint": "fnv1a32:1e22f7e5",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-afed0f207407626480f2ae52",
+      "word_id": "lex-v2-d0bad0bed0b7d0b0",
+      "lemma": "коза",
+      "text_fingerprint": "fnv1a32:2df26ebd",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-b045c21b52f74e11b60359a6",
+      "word_id": "ru-plant-20261104-d0bed0b4d183d0b2d0b0d0bdd187d0b8d0ba",
+      "lemma": "одуванчик",
+      "text_fingerprint": "fnv1a32:ab3449fa",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-b0578767d14fa45904726abd",
+      "word_id": "ru-new-20261102-0016",
+      "lemma": "крокодил",
+      "text_fingerprint": "fnv1a32:ecabe712",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-b0c39c1a91e1cebcab3bfcb9",
+      "word_id": "ru-r-067",
+      "lemma": "рубашка",
+      "text_fingerprint": "fnv1a32:c81e2003",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-b14c91e82eb63cffd3bbd219",
+      "word_id": "ru-r-049",
+      "lemma": "носорог",
+      "text_fingerprint": "fnv1a32:1e08c016",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-b1fac4a4633eef04bf429009",
+      "word_id": "ru-noun-extra-20261109-004",
+      "lemma": "макароны",
+      "text_fingerprint": "fnv1a32:cdd79ecc",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-b23ff885cc6d50abd096ef89",
+      "word_id": "lex-v2-d18fd0b7d18bd0ba",
+      "lemma": "язык",
+      "text_fingerprint": "fnv1a32:b16d4753",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-b360bf64bda0f9d932c6dd3f",
+      "word_id": "ru-home-20261105-8bcb0907",
+      "lemma": "дом",
+      "text_fingerprint": "fnv1a32:dc943538",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-b3d2931a70937496fc34486b",
+      "word_id": "lex-v2-d18fd0b7d18bd0ba",
+      "lemma": "язык",
+      "text_fingerprint": "fnv1a32:ef534152",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-b3fc0ce00a0830c881ba669e",
+      "word_id": "ru-noun-20261109-0061",
+      "lemma": "суп",
+      "text_fingerprint": "fnv1a32:0785eac2",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-b43cb6436e60117c39c8e8b2",
+      "word_id": "ru-r-082",
+      "lemma": "топор",
+      "text_fingerprint": "fnv1a32:3517938b",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-b4eb5e83d7bf0c7dbdd58ccf",
+      "word_id": "ru-noun-extra-20261109-015",
+      "lemma": "шоколад",
+      "text_fingerprint": "fnv1a32:a33b05bb",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-b5d3c1be0036eae2314bfcf5",
+      "word_id": "ru-r-083",
+      "lemma": "торт",
+      "text_fingerprint": "fnv1a32:574bdeca",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-b7276ab25896fe40f0353a59",
+      "word_id": "lex-v2-d181d0bbd0bed0bd",
+      "lemma": "слон",
+      "text_fingerprint": "fnv1a32:c6601c30",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-b7580f31479f63cc8c4e8167",
+      "word_id": "lex-v2-d181d0bed0b1d0b0d0bad0b0",
+      "lemma": "собака",
+      "text_fingerprint": "fnv1a32:e06ba1db",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-b7c473c29a75952b1a5454be",
+      "word_id": "ru-home-20261105-383c63b3",
+      "lemma": "мыло",
+      "text_fingerprint": "fnv1a32:a1da0a3a",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-b88abd6b55a569b745053b86",
+      "word_id": "ru-new-20261102-0032",
+      "lemma": "зеркало",
+      "text_fingerprint": "fnv1a32:1d910ba7",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-b967a8018206c34789325d97",
+      "word_id": "ru-r-081",
+      "lemma": "тигр",
+      "text_fingerprint": "fnv1a32:4bc0e50d",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-ba42e0e8170717925bcd7475",
+      "word_id": "lex-v2-d181d0b2d0b8d0bdd18cd18f",
+      "lemma": "свинья",
+      "text_fingerprint": "fnv1a32:efd376d9",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-ba587bad1d7fb45d47c07afb",
+      "word_id": "lex-v2-d0bed0bbd0b5d0bdd18c",
+      "lemma": "олень",
+      "text_fingerprint": "fnv1a32:179f7ad9",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-bca11963e2da778850eb636b",
+      "word_id": "ru-noun-20261109-0011",
+      "lemma": "шапка",
+      "text_fingerprint": "fnv1a32:048d43aa",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-bd0c5989050a8d8994dff5dd",
+      "word_id": "ru-r-add-d180d0bed0bcd0b0d188d0bad0b0",
+      "lemma": "ромашка",
+      "text_fingerprint": "fnv1a32:717de7a5",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-bd63c1ebb67cfd062f8db615",
+      "word_id": "ru-plant-20261104-d0b4d183d0b1",
+      "lemma": "дуб",
+      "text_fingerprint": "fnv1a32:ebfbb581",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-bda96e5438fb6d97fa2cccc2",
+      "word_id": "lex-v2-d0b3d183d181d0b5d0bdd0b8d186d0b0",
+      "lemma": "гусеница",
+      "text_fingerprint": "fnv1a32:0a654ecf",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-bdc797e754f2bef482507500",
+      "word_id": "ru-noun-extra-20261109-048",
+      "lemma": "самолёт",
+      "text_fingerprint": "fnv1a32:f4f33bb3",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-be7835e95065e8ba102d361b",
+      "word_id": "lex-v2-d0bbd18ed0b1d0bed0b2d18c",
+      "lemma": "любовь",
+      "text_fingerprint": "fnv1a32:43b57f26",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-bf070290a8161aeac474c31e",
+      "word_id": "ru-r-extra-003",
+      "lemma": "крот",
+      "text_fingerprint": "fnv1a32:9c7dce02",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-bfa5cd5ef3948913097bb7c8",
+      "word_id": "ru-noun-20261109-0070",
+      "lemma": "велосипед",
+      "text_fingerprint": "fnv1a32:d616ddc8",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-c0132b67068cf94dda2d6d4f",
+      "word_id": "lex-v2-d0bbd0b0d0b4d0bed0bdd18c",
+      "lemma": "ладонь",
+      "text_fingerprint": "fnv1a32:6104ff30",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-c01e4eb1e5ce724bdbc4151f",
+      "word_id": "ru-r-066",
+      "lemma": "роза",
+      "text_fingerprint": "fnv1a32:6b0ba342",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-c172b8e16addd8eb48d4db69",
+      "word_id": "ru-home-20261105-e096449e",
+      "lemma": "часы",
+      "text_fingerprint": "fnv1a32:adc0589f",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-c17ee125f2762c3b18391a31",
+      "word_id": "lex-v2-d0b3d183d181d0b5d0bdd0b8d186d0b0",
+      "lemma": "гусеница",
+      "text_fingerprint": "fnv1a32:26e5fe81",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-c264ba2a206d72acd960f428",
+      "word_id": "ru-r-079",
+      "lemma": "сыр",
+      "text_fingerprint": "fnv1a32:4b17cff0",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-c40f48906de6e6f4281a76bf",
+      "word_id": "ru-home-20261105-adca2d8a",
+      "lemma": "лампочка",
+      "text_fingerprint": "fnv1a32:5516d924",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-c4d179529b0071ed12335710",
+      "word_id": "lex-v2-d187d0b5d180d0b5d0bfd0b0d185d0b0",
+      "lemma": "черепаха",
+      "text_fingerprint": "fnv1a32:7dd291e6",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-c67f26bb4d0e6f120d08a9cd",
+      "word_id": "ru-r-add-d0b3d180d0bed0bc",
+      "lemma": "гром",
+      "text_fingerprint": "fnv1a32:bc826122",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-c919744c5f31e4e18c09dd6a",
+      "word_id": "lex-v2-d0bfd0b0d183d0ba",
+      "lemma": "паук",
+      "text_fingerprint": "fnv1a32:1b2b8935",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-c95fe21fdd94f44e2d0e0f98",
+      "word_id": "ru-r-add-d0bcd0bed180d0bed0b7",
+      "lemma": "мороз",
+      "text_fingerprint": "fnv1a32:3e6f1c4b",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-c99779b2222866c4e9cbcec2",
+      "word_id": "candidate-lex-d383e13fa3dc9702aee4ffd3",
+      "lemma": "мельница",
+      "text_fingerprint": "fnv1a32:58679b11",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-c9a0d9c21b911217698ee1ce",
+      "word_id": "lex-v2-d18fd0b7d18bd0ba",
+      "lemma": "язык",
+      "text_fingerprint": "fnv1a32:89842e30",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-cbd4376de10173674473ca5e",
+      "word_id": "ru-r-013",
+      "lemma": "гора",
+      "text_fingerprint": "fnv1a32:b06b021c",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-ccc13859261ea5c090904a10",
+      "word_id": "lex-v2-d181d0bed0b1d0b0d0bad0b0",
+      "lemma": "собака",
+      "text_fingerprint": "fnv1a32:7e59d134",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-cccb621e9e4768131c3d9470",
+      "word_id": "ru-r-add-d0bad180d0bed0b2d0b0d182d18c",
+      "lemma": "кровать",
+      "text_fingerprint": "fnv1a32:c6d384b5",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-cceed03c69e1d83233a9dd87",
+      "word_id": "ru-r-081",
+      "lemma": "тигр",
+      "text_fingerprint": "fnv1a32:9e3c7f76",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-ccf8374f2025b752979eec0b",
+      "word_id": "ru-r-extra-008",
+      "lemma": "воробей",
+      "text_fingerprint": "fnv1a32:1a28803d",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-cd1f4deb6a73fdcb5b4e7108",
+      "word_id": "ru-r-add-d0b1d0bed180d189",
+      "lemma": "борщ",
+      "text_fingerprint": "fnv1a32:12ba2106",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-ce4c9559919c97541ec5061a",
+      "word_id": "ru-home-20261105-9769581b",
+      "lemma": "стол",
+      "text_fingerprint": "fnv1a32:f585f135",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-ced8004e9cac9f579dae463c",
+      "word_id": "lex-v2-d187d0b5d180d0b5d0bfd0b0d185d0b0",
+      "lemma": "черепаха",
+      "text_fingerprint": "fnv1a32:9d675351",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-cf4a17fb54f3fea7875e0796",
+      "word_id": "lex-v2-d0b2d0b5d180d0b1d0bbd18ed0b4",
+      "lemma": "верблюд",
+      "text_fingerprint": "fnv1a32:84d7477e",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-cf7ed71bfec8ed38ed9b6b24",
+      "word_id": "ru-r-084",
+      "lemma": "трава",
+      "text_fingerprint": "fnv1a32:9fe0f791",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-cfaa4829fccc857f0dcaf0ac",
+      "word_id": "ru-r-079",
+      "lemma": "сыр",
+      "text_fingerprint": "fnv1a32:af381bd0",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-d04502d826dcaa9b88736050",
+      "word_id": "ru-noun-20261109-0028",
+      "lemma": "очки",
+      "text_fingerprint": "fnv1a32:139f60a2",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-d122d919a90d2d9738619a41",
+      "word_id": "lex-v2-d0bbd18fd0b3d183d188d0bad0b0",
+      "lemma": "лягушка",
+      "text_fingerprint": "fnv1a32:a69d9ef5",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-d2809ff9e62a632e2af92445",
+      "word_id": "lex-v2-d0bbd0bed188d0b0d0b4d18c",
+      "lemma": "лошадь",
+      "text_fingerprint": "fnv1a32:ce57c539",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-d2c1662eeeaba9d849a77b77",
+      "word_id": "ru-r-080",
+      "lemma": "телевизор",
+      "text_fingerprint": "fnv1a32:201fe1dd",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-d42473830b4945a427940ea3",
+      "word_id": "lex-v2-d0bbd0b5d0b2",
+      "lemma": "лев",
+      "text_fingerprint": "fnv1a32:f49f4c1c",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-d556add2909cab08535db74d",
+      "word_id": "lex-v2-d0b3d183d181d0b5d0bdd0b8d186d0b0",
+      "lemma": "гусеница",
+      "text_fingerprint": "fnv1a32:c8092181",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-d57d1c4a6906d1ae8aefb089",
+      "word_id": "ru-noun-20261109-0077",
+      "lemma": "лодка",
+      "text_fingerprint": "fnv1a32:56fc88c7",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-d59793efb79f6fb98e7db66b",
+      "word_id": "ru-home-20261105-f31fd446",
+      "lemma": "дверь",
+      "text_fingerprint": "fnv1a32:ae9fe83e",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-d60d5e58d626788c9aae8f44",
+      "word_id": "lex-v2-d0bbd0bed188d0b0d0b4d18c",
+      "lemma": "лошадь",
+      "text_fingerprint": "fnv1a32:90c11dc9",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-d64a325147965d139fcf8b29",
+      "word_id": "lex-v2-d0b3d183d181d0b5d0bdd0b8d186d0b0",
+      "lemma": "гусеница",
+      "text_fingerprint": "fnv1a32:a1370a97",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-d6b5576d37d0f63a21445555",
+      "word_id": "ru-noun-20261109-0070",
+      "lemma": "велосипед",
+      "text_fingerprint": "fnv1a32:4feadbfd",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-d8276bd31cfec78f00f4129e",
+      "word_id": "ru-r-059",
+      "lemma": "рак",
+      "text_fingerprint": "fnv1a32:5adb166d",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-d82ed945dd3fe1a0d3cc3568",
+      "word_id": "ru-r-059",
+      "lemma": "рак",
+      "text_fingerprint": "fnv1a32:825dd0c7",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-d885d486c73c91d2a8611e2b",
+      "word_id": "ru-noun-extra-20261109-015",
+      "lemma": "шоколад",
+      "text_fingerprint": "fnv1a32:506c4b92",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-d8e0d0305a418ed621f5e7bd",
+      "word_id": "ru-new-20261102-0066",
+      "lemma": "доктор",
+      "text_fingerprint": "fnv1a32:57b3e2c5",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-d93da0e1fbffd3eb79bfda6a",
+      "word_id": "ru-r-080",
+      "lemma": "телевизор",
+      "text_fingerprint": "fnv1a32:5c0e688c",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-da7e311aa3455a47d0d19077",
+      "word_id": "lex-v2-d0b1d0b0d0b1d0bed187d0bad0b0",
+      "lemma": "бабочка",
+      "text_fingerprint": "fnv1a32:ce79f04c",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-db770c26e574fd4784302b07",
+      "word_id": "ru-r-082",
+      "lemma": "топор",
+      "text_fingerprint": "fnv1a32:acd0dfed",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-dba190c24f684cce015cb117",
+      "word_id": "ru-noun-20261109-0070",
+      "lemma": "велосипед",
+      "text_fingerprint": "fnv1a32:12051938",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-dbc09b3bc194df4791e88159",
+      "word_id": "lex-v2-d181d0bed0b1d0b0d0bad0b0",
+      "lemma": "собака",
+      "text_fingerprint": "fnv1a32:4555c8f3",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-dd43322f999cf7915ff53c71",
+      "word_id": "ru-plant-20261104-d181d0bed181d0bdd0b0",
+      "lemma": "сосна",
+      "text_fingerprint": "fnv1a32:aec3d429",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-dd825e5791241a68849af475",
+      "word_id": "ru-r-add-d180d0bed0bcd0b0d188d0bad0b0",
+      "lemma": "ромашка",
+      "text_fingerprint": "fnv1a32:f7fdc301",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-dd91d60c10a47086bca6623f",
+      "word_id": "lex-v2-d0bad0bed182",
+      "lemma": "кот",
+      "text_fingerprint": "fnv1a32:7410c595",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-dde27beadcf16131d00e86c6",
+      "word_id": "ru-new-20261108-a88df7da50",
+      "lemma": "яйцо",
+      "text_fingerprint": "fnv1a32:6150e7b9",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-dde35be5c71e5462d2ae4898",
+      "word_id": "ru-r-046",
+      "lemma": "морковь",
+      "text_fingerprint": "fnv1a32:e5e9f620",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-de55c6cccc04305c886da01a",
+      "word_id": "ru-new-20261102-0016",
+      "lemma": "крокодил",
+      "text_fingerprint": "fnv1a32:b0cc0812",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-de5fc92f8f30c91038b32fe2",
+      "word_id": "ru-plant-20261104-d0b4d183d0b1",
+      "lemma": "дуб",
+      "text_fingerprint": "fnv1a32:ddff1d30",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-dec83dde53ff8bd916b42b2f",
+      "word_id": "ru-home-20261105-57fec3cd",
+      "lemma": "ванна",
+      "text_fingerprint": "fnv1a32:bb99a35b",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-e0d2beeeb2920de0c3ccbfb2",
+      "word_id": "lex-v2-d0bdd0bed181",
+      "lemma": "нос",
+      "text_fingerprint": "fnv1a32:bc8cae8f",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-e0f2aa8020a5d2b118433058",
+      "word_id": "ru-home-20261105-8bcb0907",
+      "lemma": "дом",
+      "text_fingerprint": "fnv1a32:7c0e4db0",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-e22752a7a3ce575e654ee8ec",
+      "word_id": "lex-v2-d181d0bed0b1d0b0d0bad0b0",
+      "lemma": "собака",
+      "text_fingerprint": "fnv1a32:0808320c",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-e24366bf287feb3d22576e63",
+      "word_id": "ru-r-add-d0b2d0b5d182d0b5d180",
+      "lemma": "ветер",
+      "text_fingerprint": "fnv1a32:ee77e665",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-e2b0245f16e95854293a4f9a",
+      "word_id": "ru-noun-extra-20261109-040",
+      "lemma": "книга",
+      "text_fingerprint": "fnv1a32:ae1886ea",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-e2d4e187519df066f9a226c2",
+      "word_id": "ru-new-20261102-0009",
+      "lemma": "гроза",
+      "text_fingerprint": "fnv1a32:a98c7637",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-e37edf0ed6ac0e8eead003dd",
+      "word_id": "ru-r-041",
+      "lemma": "кролик",
+      "text_fingerprint": "fnv1a32:b897970a",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-e458e441456bc7511363b9de",
+      "word_id": "ru-r-049",
+      "lemma": "носорог",
+      "text_fingerprint": "fnv1a32:31757aac",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-e4873be956472ab8bb071f53",
+      "word_id": "ru-noun-20261109-0068",
+      "lemma": "автобус",
+      "text_fingerprint": "fnv1a32:59467c61",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-e4b60a1571040d39357d3141",
+      "word_id": "ru-noun-20261109-0056",
+      "lemma": "молоко",
+      "text_fingerprint": "fnv1a32:0d40c479",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-e4edbe458eb629a1b3fe0657",
+      "word_id": "ru-home-20261105-314a1d69",
+      "lemma": "ноутбук",
+      "text_fingerprint": "fnv1a32:366b7c24",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-e5b3fe25314090b4f13d344f",
+      "word_id": "lex-v2-d187d0b5d180d0b5d0bfd0b0d185d0b0",
+      "lemma": "черепаха",
+      "text_fingerprint": "fnv1a32:a29f9df6",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-e5c351e0a7e036ebe55107e7",
+      "word_id": "lex-v2-d181d0bbd0bed0bd",
+      "lemma": "слон",
+      "text_fingerprint": "fnv1a32:a62e3bfc",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-e5e2e0bd6939d50427000461",
+      "word_id": "ru-noun-extra-20261109-011",
+      "lemma": "печенье",
+      "text_fingerprint": "fnv1a32:a13e46da",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-e5e336fdb1d14c8280f440d2",
+      "word_id": "ru-r-add-d0b7d0b0d0b2d182d180d0b0d0ba",
+      "lemma": "завтрак",
+      "text_fingerprint": "fnv1a32:01240d17",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-e69d5860e308463d4ee98dea",
+      "word_id": "lex-v2-d0b6d183d0ba",
+      "lemma": "жук",
+      "text_fingerprint": "fnv1a32:d77437f4",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-e6cc516ee7dcb9de71947a6d",
+      "word_id": "lex-v2-d0b1d0b5d0bbd0bad0b0",
+      "lemma": "белка",
+      "text_fingerprint": "fnv1a32:bf9fc374",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-e6da86046bbc1bc3ff6220b4",
+      "word_id": "ru-plant-20261104-d0b1d0b5d180d191d0b7d0b0",
+      "lemma": "берёза",
+      "text_fingerprint": "fnv1a32:e0d6e1c7",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-e8b868a5f68d66d11b940299",
+      "word_id": "lex-v2-d0bad0bed188d0bad0b0",
+      "lemma": "кошка",
+      "text_fingerprint": "fnv1a32:77403f48",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-e8c1ae6987e773601591a465",
+      "word_id": "ru-noun-20261109-0055",
+      "lemma": "вода",
+      "text_fingerprint": "fnv1a32:1d3012b4",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-e93667182a8d6e724ed04b78",
+      "word_id": "lex-v2-d0bad183d0b7d0bdd0b5d187d0b8d0ba",
+      "lemma": "кузнечик",
+      "text_fingerprint": "fnv1a32:2e2bb227",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-e965de82919f6ea67de51532",
+      "word_id": "ru-noun-20261109-0031",
+      "lemma": "мяч",
+      "text_fingerprint": "fnv1a32:7713fad1",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-eaa3eaa39c660681b67709e1",
+      "word_id": "ru-home-20261105-3cc18977",
+      "lemma": "холодильник",
+      "text_fingerprint": "fnv1a32:67b46164",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-eaa45d0e9d2ef215442201f1",
+      "word_id": "ru-plant-20261104-d0b4d183d0b1",
+      "lemma": "дуб",
+      "text_fingerprint": "fnv1a32:a50713fb",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-eabdc78cad18a673ad6191d9",
+      "word_id": "ru-noun-20261109-0067",
+      "lemma": "автомобиль",
+      "text_fingerprint": "fnv1a32:1099bb58",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-eb23af204c38ac59ab8ac299",
+      "word_id": "ru-noun-20261109-0069",
+      "lemma": "поезд",
+      "text_fingerprint": "fnv1a32:6e296de5",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-eb82518078da44df499d33fe",
+      "word_id": "ru-noun-20261109-0031",
+      "lemma": "мяч",
+      "text_fingerprint": "fnv1a32:d9231903",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-ec7c28c01b2c6c79ec87d4ff",
+      "word_id": "ru-noun-extra-20261109-029",
+      "lemma": "снег",
+      "text_fingerprint": "fnv1a32:fc00af50",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-ec7c3faaf246f69bd79835dd",
+      "word_id": "ru-r-083",
+      "lemma": "торт",
+      "text_fingerprint": "fnv1a32:74cc839c",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-eced0752e2e877abbbed7589",
+      "word_id": "ru-r-081",
+      "lemma": "тигр",
+      "text_fingerprint": "fnv1a32:7f7afa4b",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-edab70fba5d27fffb1e758c0",
+      "word_id": "lex-v2-d0bbd18ed0b1d0bed0b2d18c",
+      "lemma": "любовь",
+      "text_fingerprint": "fnv1a32:2cc73844",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-ee04b74222a577e44a728994",
+      "word_id": "ru-noun-extra-20261109-004",
+      "lemma": "макароны",
+      "text_fingerprint": "fnv1a32:b1603dd9",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-f01efd1302f7ad0e37fe29c2",
+      "word_id": "lex-v2-d181d0bbd0bed0bd",
+      "lemma": "слон",
+      "text_fingerprint": "fnv1a32:c81da8f0",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-f16b94bfebfd22ba1850b8c2",
+      "word_id": "lex-v2-d0bcd0b5d0b4d0b2d0b5d0b4d18c",
+      "lemma": "медведь",
+      "text_fingerprint": "fnv1a32:e12aa4bf",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-f292c78037590263e9388a7f",
+      "word_id": "ru-noun-20261109-0077",
+      "lemma": "лодка",
+      "text_fingerprint": "fnv1a32:3ebc54d3",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-f32795ca644e59ad88153040",
+      "word_id": "ru-noun-20261109-0077",
+      "lemma": "лодка",
+      "text_fingerprint": "fnv1a32:84087e69",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-f67dbf8fd0b1519f521280e4",
+      "word_id": "ru-noun-20261109-0091",
+      "lemma": "лес",
+      "text_fingerprint": "fnv1a32:a7f8dfc2",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-f6a2d2f8914865faf6d4e84e",
+      "word_id": "ru-home-20261105-62ced432",
+      "lemma": "ножницы",
+      "text_fingerprint": "fnv1a32:d14d7874",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-f6a61a70363b94c90d82e953",
+      "word_id": "lex-v2-d0bfd0b0d183d0ba",
+      "lemma": "паук",
+      "text_fingerprint": "fnv1a32:9662bb1a",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-f9520665578abea05875d9a5",
+      "word_id": "ru-r-extra-008",
+      "lemma": "воробей",
+      "text_fingerprint": "fnv1a32:36956882",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-f991a89088c3e8f75b81a57a",
+      "word_id": "ru-noun-20261109-0091",
+      "lemma": "лес",
+      "text_fingerprint": "fnv1a32:524b8e9a",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-f9b98827f243ba0346768ff5",
+      "word_id": "ru-noun-extra-20261109-030",
+      "lemma": "дождь",
+      "text_fingerprint": "fnv1a32:03c1875d",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-f9baef26850f6ed7b15aa667",
+      "word_id": "lex-v2-d0bfd187d0b5d0bbd0b0",
+      "lemma": "пчела",
+      "text_fingerprint": "fnv1a32:b0d1c172",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-fa417bc0ca585bc5d8a83be2",
+      "word_id": "lex-v2-d181d0bbd0bed0bd",
+      "lemma": "слон",
+      "text_fingerprint": "fnv1a32:caba8496",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-fa632cf45a48978f5aec8bb6",
+      "word_id": "ru-new-20261102-0016",
+      "lemma": "крокодил",
+      "text_fingerprint": "fnv1a32:64c14f7a",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-fab9c5d8996dfb283472fe80",
+      "word_id": "lex-v2-d0b7d0bcd0b5d18f",
+      "lemma": "змея",
+      "text_fingerprint": "fnv1a32:4b700ecf",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-fabe469b7f1b517ab84b46f4",
+      "word_id": "ru-r-048",
+      "lemma": "муравей",
+      "text_fingerprint": "fnv1a32:2208784a",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-faf324c1047ace6d3a49b245",
+      "word_id": "ru-home-20261105-5423908",
+      "lemma": "ложка",
+      "text_fingerprint": "fnv1a32:686a8b50",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-fc528ca8b2bc9cd7c5a70b7f",
+      "word_id": "lex-v2-d0bcd183d185d0b0",
+      "lemma": "муха",
+      "text_fingerprint": "fnv1a32:dc300d44",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-fcaf61c0ab9ac3137441052f",
+      "word_id": "ru-r-add-d0bcd0bed180d0bed0b7",
+      "lemma": "мороз",
+      "text_fingerprint": "fnv1a32:36fc3175",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-fcfc4d234cd27935e4ae8e2c",
+      "word_id": "ru-plant-20261104-d0bfd0bed0b4d181d0bed0bbd0bdd183d185",
+      "lemma": "подсолнух",
+      "text_fingerprint": "fnv1a32:0e5342f4",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-fd0af86474e49bf3862ffd89",
+      "word_id": "ru-r-046",
+      "lemma": "морковь",
+      "text_fingerprint": "fnv1a32:31fdbfe4",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-fd1fd845766b8baabc17ead6",
+      "word_id": "ru-new-20261102-0016",
+      "lemma": "крокодил",
+      "text_fingerprint": "fnv1a32:e1097652",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-fd319f3aa16974a6f79c93a1",
+      "word_id": "ru-noun-20261109-0067",
+      "lemma": "автомобиль",
+      "text_fingerprint": "fnv1a32:2c444e92",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-fe1d4bb1ff4a8031bf520a55",
+      "word_id": "lex-v2-d181d0bed0b1d0b0d0bad0b0",
+      "lemma": "собака",
+      "text_fingerprint": "fnv1a32:21fe2da5",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-fe65fe21aa4876795ec04fe7",
+      "word_id": "lex-v2-d0bbd18fd0b3d183d188d0bad0b0",
+      "lemma": "лягушка",
+      "text_fingerprint": "fnv1a32:183a826d",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-ff2d66eb4373040c0c67cb23",
+      "word_id": "lex-v2-d181d182d180d0b5d0bad0bed0b7d0b0",
+      "lemma": "стрекоза",
+      "text_fingerprint": "fnv1a32:9a151202",
+      "decision": "accepted"
+    },
+    {
+      "id": "riddle-ff9a28bac55d4c5142c7935e",
+      "word_id": "ru-plant-20261104-d18fd0b1d0bbd0bed0bad0be",
+      "lemma": "яблоко",
+      "text_fingerprint": "fnv1a32:411d92eb",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-ffd7335b46329212a190e3b2",
+      "word_id": "ru-noun-20261109-0058",
+      "lemma": "чай",
+      "text_fingerprint": "fnv1a32:15fdf88a",
+      "decision": "rejected"
+    },
+    {
+      "id": "riddle-ffe74bd0144bae330e9639ab",
+      "word_id": "ru-r-add-d0bcd0bed180d0bed0b7",
+      "lemma": "мороз",
+      "text_fingerprint": "fnv1a32:9f04b715",
+      "decision": "rejected"
+    }
+  ],
+  "corrections": [
+    {
+      "id": "riddle-0d3bdb4f030bcf370fb90e56",
+      "answer": "северный олень",
+      "require_specific_illustration": true
+    },
+    {
+      "id": "riddle-c919744c5f31e4e18c09dd6a",
+      "answer": "паучок",
+      "allow_diminutive_form": true
+    }
+  ],
+  "statistics": {
+    "accepted": {
+      "count": 200,
+      "mean_words": 13.8,
+      "mean_lines": 3.8,
+      "ends_ellipsis": 57,
+      "one_line": 1,
+      "source": {
+        "riddle-su-owner-authorized": 99,
+        "zagadki-otveti-owner-authorized": 101
+      },
+      "forms": {
+        "verse_candidate": 199,
+        "unclassified": 1
+      }
+    },
+    "rejected": {
+      "count": 295,
+      "mean_words": 11.7,
+      "mean_lines": 3.5,
+      "ends_ellipsis": 23,
+      "one_line": 19,
+      "source": {
+        "zagadki-otveti-owner-authorized": 97,
+        "riddle-su-owner-authorized": 187,
+        "dal-wikisource-2242965": 11
+      },
+      "forms": {
+        "verse_candidate": 276,
+        "unclassified": 19
+      }
+    }
+  }
+}
