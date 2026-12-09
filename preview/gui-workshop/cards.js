@@ -5,7 +5,7 @@ const lum=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255).map(v=>v<=.04045?v/
 const contrast=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
 const rr=(x,y,w,h,r,fill,stroke='none',sw=0,extra='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" ${extra}/>`;
 const grad=(id,colors,radial=false)=>{const stops=colors.map(([p,c])=>`<stop offset="${p}%" stop-color="${c}"/>`).join('');return radial?`<radialGradient id="${id}" cx="24%" cy="15%" r="100%">${stops}</radialGradient>`:`<linearGradient id="${id}" x1="10%" y1="0%" x2="85%" y2="100%">${stops}</linearGradient>`};
-let config,metrics,active='forest',compare=false,state={},selectedMotif='eucalyptus',loading;
+let config,metrics,active='forest',compare=false,state={},selectedMotif='oak',loading;
 const kinds=[['picture','Картинка'],['word','Слово'],['outline','Контур'],['silhouette','Силуэт'],['number','Число'],['shape','Фигура'],['color','Цвет'],['light','Светлый цвет']];
 function card(id,kind,p,motif){
  const [accent,base,themeCant,paper,ink,edge,secondary]=p,col=kind==='color'||kind==='light',front=['picture','word','outline','silhouette'].includes(kind),color=kind==='color'?'#c95140':kind==='light'?'#fff5dc':base;
@@ -22,8 +22,9 @@ function card(id,kind,p,motif){
  // Inner SVG crops transparent margins only; outer clip is the actual card silhouette.
  // Normalise source origin, then mirror the SAME corner to the other three positions.
  const src=host+slug+'.png',sx=root[1]==='r'?-1:1,sy=root[0]==='b'?-1:1;
- const art=`<svg x="24" y="24" width="${w}" height="${h}" viewBox="${bbox[0]} ${bbox[1]} ${bbox[2]-bbox[0]} ${bbox[3]-bbox[1]}" overflow="hidden"><image href="${src}" width="${W}" height="${H}" filter="url(#${id}tint)"/></svg>`;
- const canonical=`<g transform="translate(${sx<0?48+w:0} ${sy<0?48+h:0}) scale(${sx} ${sy})">${art}</g>`;
+ const inset=m.inset??24;
+ const art=`<svg x="${inset}" y="${inset}" width="${w}" height="${h}" viewBox="${bbox[0]} ${bbox[1]} ${bbox[2]-bbox[0]} ${bbox[3]-bbox[1]}" overflow="hidden"><image href="${src}" width="${W}" height="${H}" filter="url(#${id}tint)"/></svg>`;
+ const canonical=`<g transform="translate(${sx<0?2*inset+w:0} ${sy<0?2*inset+h:0}) scale(${sx} ${sy})">${art}</g>`;
  content+=`<g class="card-corner-layer" clip-path="url(#${id}inner)" opacity=".86">${[[0,0,1,1,0],[240,0,-1,1,90],[0,240,1,-1,270],[240,240,-1,-1,180]].map(([x,y,a,b,rot])=>`<g class="pc-corner" data-size="${size}" transform="${motif==='music'?`rotate(${rot} 120 120)`:`translate(${x} ${y}) scale(${a} ${b})`}">${canonical}</g>`).join('')}</g>`;
  }
  if(kind==='picture'||kind==='outline'||kind==='silhouette'){let path=kind==='outline'?'outline.webp':'../../assets/words/lisa-20261127.webp';content+=`<image class="card-artwork" href="${path}" x="31" y="30" width="178" height="${kind==='picture'?155:180}" preserveAspectRatio="xMidYMid meet" ${kind==='silhouette'?'style="filter:brightness(0)"':''}/>`;if(kind==='picture')content+=`<text x="120" y="207" font-size="24" font-weight="700" fill="${ink}" text-anchor="middle">лиса</text>`}

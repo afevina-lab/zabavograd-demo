@@ -1,10 +1,5 @@
 {
   "motifs": {
-    "eucalyptus": [
-      "Эвкалипт",
-      "eucalyptus/corner",
-      "auto"
-    ],
     "oak": [
       "Дубовые листья и жёлуди",
       "ornamental-corner/woodland",
@@ -14,11 +9,6 @@
       "Звёздная россыпь",
       "sparkle/corner",
       "tl"
-    ],
-    "scroll": [
-      "Книжные завитки",
-      "flourish/corner",
-      "auto"
     ],
     "confetti": [
       "Конфетти",
@@ -35,11 +25,6 @@
       "ornamental-corner/folk",
       "tl"
     ],
-    "rose": [
-      "Цветочный уголок",
-      "floral-border/corner",
-      "auto"
-    ],
     "wild": [
       "Дикие цветы",
       "wildflower/corner",
@@ -50,36 +35,6 @@
       "scroll-engraving/corner",
       "auto"
     ],
-    "acanthus": [
-      "Акант",
-      "ornamental-corner/acanthus",
-      "tl"
-    ],
-    "deco": [
-      "Веер ар-деко",
-      "ornamental-corner/deco",
-      "tl"
-    ],
-    "nouveau": [
-      "Ирис ар-нуво",
-      "ornamental-corner/nouveau",
-      "tl"
-    ],
-    "ornrose": [
-      "Розы",
-      "ornamental-corner/rose",
-      "tl"
-    ],
-    "celtic": [
-      "Кельтское плетение",
-      "ornamental-corner/celtic",
-      "tl"
-    ],
-    "greek": [
-      "Меандр",
-      "ornamental-corner/greek",
-      "tl"
-    ],
     "baroque": [
       "Барочный завиток",
       "ornamental-corner/baroque",
@@ -88,11 +43,6 @@
     "gothic": [
       "Готическая арка",
       "ornamental-corner/gothic",
-      "tl"
-    ],
-    "lace": [
-      "Кружево",
-      "ornamental-corner/lace",
       "tl"
     ],
     "western": [
@@ -105,24 +55,9 @@
       "ornamental-corner/holly",
       "tl"
     ],
-    "quilt": [
-      "Лоскутная звезда",
-      "ornamental-corner/quilt",
-      "tl"
-    ],
     "music": [
       "Музыкальный уголок",
       "ornamental-corner/music",
-      "tl"
-    ],
-    "shell": [
-      "Ракушки",
-      "ornamental-corner/shell",
-      "tl"
-    ],
-    "farmhouse": [
-      "Фигурный кронштейн",
-      "ornamental-corner/farmhouse",
       "tl"
     ]
   },
@@ -262,5 +197,5 @@
       "Доп. цвет"
     ]
   ],
-  "defaultMotif": "eucalyptus"
+  "defaultMotif": "oak"
 }
