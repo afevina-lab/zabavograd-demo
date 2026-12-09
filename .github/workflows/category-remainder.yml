@@ -1,0 +1,51 @@
+name: Finish missing lexical categories
+on:
+  push:
+    branches: ['library/category-fill-20261209']
+    paths:
+      - '.github/workflows/category-remainder.yml'
+      - 'editorial/tools/category-remainder.cjs'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fill-missing-categories
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Stage remaining categories
+        run: |
+          set -euo pipefail
+          node --check editorial/tools/category-remainder.cjs
+          node editorial/tools/category-remainder.cjs "$RUNNER_TEMP/category-candidate" "$RUNNER_TEMP/category-remainder.json"
+          if test -d "$RUNNER_TEMP/category-candidate"; then rm -rf outputs/library-modules; mv "$RUNNER_TEMP/category-candidate" outputs/library-modules; fi
+      - name: Validate canonical data and games
+        run: |
+          node scripts/sync-runtime.cjs
+          node scripts/check-library-v2.cjs
+          node --experimental-strip-types --test tests/profession-topic-navigation.test.ts tests/library-topic-review.test.ts tests/material-eligibility-regression.test.ts tests/settings-album.test.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: category-remainder
+          path: ${{ runner.temp }}/category-remainder.json
+          if-no-files-found: warn
+      - name: Commit validated changes
+        run: |
+          set -euo pipefail
+          git fetch origin library/category-fill-20261209
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/library/category-fill-20261209)"
+          cp "$RUNNER_TEMP/category-remainder.json" editorial/reports/category-remainder-20261209.json
+          git add -- outputs/library-modules editorial/reports/category-remainder-20261209.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Complete validated lexical category remainder'
+          git push origin HEAD:library/category-fill-20261209
