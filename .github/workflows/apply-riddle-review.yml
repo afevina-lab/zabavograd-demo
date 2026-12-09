@@ -1,0 +1,71 @@
+name: Apply completed riddle review
+on:
+  push:
+    branches: ['library/riddles-pilot-20261209']
+    paths:
+      - '.github/workflows/apply-riddle-review.yml'
+      - 'editorial/tools/apply-riddle-review.py'
+      - 'editorial/reviews/riddle-decisions-20261209.json'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: riddle-library-pilot
+  cancel-in-progress: false
+jobs:
+  apply:
+    if: github.ref_name == 'library/riddles-pilot-20261209'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Apply exact reviewed IDs and corrections
+        run: python editorial/tools/apply-riddle-review.py
+      - name: Prevent reimport of human-rejected texts
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json,hashlib,re
+          out=Path('outputs/riddle-library')
+          denied=out/'rejected-riddles.json'
+          deny=json.loads(denied.read_text())
+          for r in deny:
+              assert r['normalized_text_sha256']
+          p=Path('editorial/tools/riddle-electronic-import.py')
+          s=p.read_text()
+          if 'human_rejected_text' not in s:
+              marker='    groups=collections.defaultdict(list);seen=set();stat=collections.Counter()'
+              assert marker in s
+              s=s.replace(marker,marker+'\n    rejected_path=out/"rejected-riddles.json"\n    rejected_hashes={r["normalized_text_sha256"] for r in json.loads(rejected_path.read_text())} if rejected_path.exists() else set()')
+              marker='        k=key(row["text"])\n        if k in seen:'
+              assert marker in s
+              s=s.replace(marker,'        k=key(row["text"])\n        if hashlib.sha256(k.encode()).hexdigest() in rejected_hashes:stat["human_rejected_text"]+=1;return\n        if k in seen:')
+              # Filter rejected/duplicate results BEFORE applying a per-word quota.
+              # Existing accepted rows stay first; newly found candidates fill vacancies.
+              p.write_text(s,encoding='utf-8')
+          compile(s,str(p),'exec')
+          # Keep the last successful import report as historical, but expose current totals separately.
+          report=json.loads((out/'editorial-review-report.json').read_text())
+          rows=json.loads((out/'candidates.json').read_text())
+          assert len(rows)==report['retained_total']
+          assert sum(r.get('status')=='accepted' for r in rows)==200
+          assert len(deny)==295
+          assert not {r['id'] for r in deny}&{r['id'] for r in rows}
+          assert not any(r['eligible_for_games'] for r in rows)
+          PY
+      - name: Commit reviewed candidates and rejection guard
+        run: |
+          set -euo pipefail
+          git fetch origin library/riddles-pilot-20261209
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/library/riddles-pilot-20261209)"
+          git add -- outputs/riddle-library/ editorial/tools/riddle-electronic-import.py
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Apply human riddle review and guard rejected texts'
+          git push origin HEAD:library/riddles-pilot-20261209
