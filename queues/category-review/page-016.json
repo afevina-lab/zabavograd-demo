@@ -1,10 +1,5 @@
 [
   {
-    "id": "candidate-lex-a65439f3f50d2db2ae8fb8f5",
-    "lemma": "ранение",
-    "weight": 51.2
-  },
-  {
     "id": "candidate-lex-53cdbc0297e058e74c64b425",
     "lemma": "туловище",
     "weight": 51.17
@@ -198,5 +193,10 @@
     "id": "candidate-lex-d27b70cbd6d66f39f8b85783",
     "lemma": "отчество",
     "weight": 50.46
+  },
+  {
+    "id": "candidate-lex-6b8c97a9c9cafd82cb3b60c7",
+    "lemma": "поклон",
+    "weight": 50.4
   }
 ]

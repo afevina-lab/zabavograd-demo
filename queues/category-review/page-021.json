@@ -1,10 +1,5 @@
 [
   {
-    "id": "candidate-lex-ef4bf57ce24f718e51030817",
-    "lemma": "выпадение",
-    "weight": 46.04
-  },
-  {
     "id": "candidate-lex-89a20c7a0ccaa26e343f5ef3",
     "lemma": "майонез",
     "weight": 46
@@ -198,5 +193,10 @@
     "id": "candidate-lex-63ff96bc4ae110420d6a84f6",
     "lemma": "прикол",
     "weight": 44.95
+  },
+  {
+    "id": "candidate-lex-b5389f1d84c2c8ca6ae228ba",
+    "lemma": "тушение",
+    "weight": 44.9
   }
 ]

@@ -1,10 +1,5 @@
 [
   {
-    "id": "candidate-lex-ea62c1643160810fa11987cd",
-    "lemma": "тайна",
-    "weight": 52.1
-  },
-  {
     "id": "candidate-lex-ffb4931b0836445f42f85901",
     "lemma": "подвиг",
     "weight": 52.06
@@ -198,5 +193,10 @@
     "id": "candidate-lex-49a4272355e2323093de986a",
     "lemma": "скрип",
     "weight": 51.24
+  },
+  {
+    "id": "candidate-lex-a65439f3f50d2db2ae8fb8f5",
+    "lemma": "ранение",
+    "weight": 51.2
   }
 ]

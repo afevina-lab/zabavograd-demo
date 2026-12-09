@@ -1,10 +1,5 @@
 [
   {
-    "id": "candidate-lex-04fa7dee47e4d9a91938e916",
-    "lemma": "будни",
-    "weight": 47.2
-  },
-  {
     "id": "candidate-lex-ce1553d17423fd88bbbdad66",
     "lemma": "поговорка",
     "weight": 47.2
@@ -197,6 +192,11 @@
   {
     "id": "candidate-lex-d59b0aae00bed3c819b25e8a",
     "lemma": "шина",
+    "weight": 46.04
+  },
+  {
+    "id": "candidate-lex-ef4bf57ce24f718e51030817",
+    "lemma": "выпадение",
     "weight": 46.04
   }
 ]

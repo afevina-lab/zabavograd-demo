@@ -1,10 +1,5 @@
 [
   {
-    "id": "candidate-lex-4b77f63b60623319eba643d3",
-    "lemma": "побережье",
-    "weight": 53.2
-  },
-  {
     "id": "candidate-lex-1d24da39d19b2224d7663356",
     "lemma": "щи",
     "weight": 53.19
@@ -197,6 +192,11 @@
   {
     "id": "candidate-lex-a1f1caf3314a0f58804832ba",
     "lemma": "персонаж",
+    "weight": 52.1
+  },
+  {
+    "id": "candidate-lex-ea62c1643160810fa11987cd",
+    "lemma": "тайна",
     "weight": 52.1
   }
 ]

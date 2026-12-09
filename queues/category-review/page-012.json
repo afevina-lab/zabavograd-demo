@@ -1,10 +1,5 @@
 [
   {
-    "id": "candidate-lex-9e5235ce9ff99036a52ad94e",
-    "lemma": "польза",
-    "weight": 55
-  },
-  {
     "id": "candidate-lex-d6658942d88f37e4f6cc9a17",
     "lemma": "сцена",
     "weight": 55
@@ -198,5 +193,10 @@
     "id": "candidate-lex-8cf0f2f1912dd7574d75544b",
     "lemma": "батарея",
     "weight": 54.2
+  },
+  {
+    "id": "candidate-lex-09e5859198a8e91b2a7e4696",
+    "lemma": "сидение",
+    "weight": 54.14
   }
 ]

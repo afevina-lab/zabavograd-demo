@@ -1,10 +1,5 @@
 [
   {
-    "id": "candidate-lex-bb51498f1eb761fcae9c0eee",
-    "lemma": "колдун",
-    "weight": 49.44
-  },
-  {
     "id": "candidate-lex-0e85458f4282fc27563cb9d2",
     "lemma": "упаковка",
     "weight": 49.3
@@ -197,6 +192,11 @@
   {
     "id": "candidate-lex-2059d708107f0fad9b36c0bd",
     "lemma": "спортзал",
+    "weight": 48.4
+  },
+  {
+    "id": "candidate-lex-2ede9905f4329395d6bf959c",
+    "lemma": "строка",
     "weight": 48.4
   }
 ]

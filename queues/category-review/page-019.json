@@ -1,10 +1,5 @@
 [
   {
-    "id": "candidate-lex-2ede9905f4329395d6bf959c",
-    "lemma": "строка",
-    "weight": 48.4
-  },
-  {
     "id": "candidate-lex-4a6ee2b9b9bccb2636cc20ee",
     "lemma": "соблюдение",
     "weight": 48.4
@@ -198,5 +193,10 @@
     "id": "candidate-lex-f2847b7dd3d9342e53b9212a",
     "lemma": "приведение",
     "weight": 47.22
+  },
+  {
+    "id": "candidate-lex-04fa7dee47e4d9a91938e916",
+    "lemma": "будни",
+    "weight": 47.2
   }
 ]
