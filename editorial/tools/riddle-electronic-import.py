@@ -130,22 +130,50 @@ def main():
     previous_index=json.loads((out/"electronic-candidates-index.json").read_text()) if (out/"electronic-candidates-index.json").exists() else []
     saved_electronic=sum(r.get("rights_status")=="owner_asserted_permission_unverified" for r in old)
     recovering=bool(previous_index) and not saved_electronic
-    batch_size=25
+    batch_size=40
+    refill_size=15
     groups=collections.defaultdict(list);seen=set();stat=collections.Counter()
     rejected_path=out/"rejected-riddles.json"
-    rejected_hashes={r["normalized_text_sha256"] for r in json.loads(rejected_path.read_text())} if rejected_path.exists() else set()
+    rejected_records=json.loads(rejected_path.read_text()) if rejected_path.exists() else []
+    rejected_hashes={r["normalized_text_sha256"] for r in rejected_records}
+    rejected_ids={r["id"] for r in rejected_records}
+    if rejected_records:
+        assert len(rejected_ids)>=295, "Human exclusion list incomplete"
+    # Compare against the original reviewed snapshot for nearly identical rewrites.
+    import difflib,subprocess
+    rejected_texts=[]
+    review_path=out/"editorial-review-report.json"
+    if review_path.exists():
+        review=json.loads(review_path.read_text())
+        snapshot=json.loads(subprocess.check_output(["git","show","75e3012a00b4cad1735779ec4799e31794042aaa:outputs/riddle-library/candidates.json"]))
+        rejected_texts=[key(r["text"]) for r in snapshot if r["id"] in rejected_ids]
+    def rejected_match(k):
+        if hashlib.sha256(k.encode()).hexdigest() in rejected_hashes:return "human_rejected_text"
+        for oldkey in rejected_texts:
+            if min(len(k),len(oldkey))<25 or min(len(k),len(oldkey))/max(len(k),len(oldkey))<.90:continue
+            matcher=difflib.SequenceMatcher(None,k,oldkey,autojunk=False)
+            if matcher.quick_ratio()>=.94 and matcher.ratio()>=.94:return "near_human_rejected_text"
+        return None
+    # New material: four short lines and a meaningful final completion are
+    # preferences, not proof of rhyme or methodical suitability.
+    def preference(text):
+        n=len(text.split());lines=text.count("\n")+1
+        return (lines==1,not 3<=lines<=5,not bool(re.search(r"(?:…|\.{3})\s*$",text)),abs(n-14),abs(lines-4),key(text))
     def put(row):
         w=byid.get(row["word_id"])
         if not w or not cap(w) or BAD.search(row["text"]):stat["excluded"]+=1;return
         if row["source_id"].startswith("dal-") and norm(w["lemma"])=="морда":stat["excluded"]+=1;return
         k=key(row["text"])
-        if hashlib.sha256(k.encode()).hexdigest() in rejected_hashes:stat["human_rejected_text"]+=1;return
+        if row["id"] in rejected_ids:stat["human_rejected_id"]+=1;return
+        if row.get("status")!="accepted":
+            reason=rejected_match(k)
+            if reason:stat[reason]+=1;return
         if k in seen:stat["duplicate"]+=1;return
         seen.add(k);groups[w["id"]].append(row)
     for row in old:put(row)
     report={"sources":{},"candidate_rights_status":"owner_asserted_permission_unverified","published_to_games":0}
-    for host in (R,Z):
-        info={"pages_checked":0,"pages_with_extracted_rows":0,"parsed":0,"candidate_words":[],"errors":[],"processed_word_ids":[],"recovery_pages":0}
+    for host in (Z,R):
+        info={"pages_checked":0,"pages_with_extracted_rows":0,"parsed":0,"candidate_words":[],"errors":[],"processed_word_ids":[],"recovery_pages":0,"refilled_word_ids":[],"refill_pages":0}
         report["sources"][host]=info
         try:
             rp=policy(host)
@@ -162,19 +190,25 @@ def main():
             visited=set(prior.get("processed_word_ids",[]))
             candidates=sorted((x for x in index.values() if cap(x[1])>len(groups[x[1]["id"]]) and not x[1]["meaning"]),key=lambda x:(len(groups[x[1]["id"]])==0,*rank(x[1]),x[1]["id"]),reverse=True)
             recover=[x for x in candidates if recovering and x[1]["lemma"] in prior_words]
+            refill_done=set(prior.get("refilled_word_ids",[]))
             additional=[x for x in candidates if x[1]["id"] not in visited and x[1]["lemma"] not in prior_words][:batch_size]
-            selected=recover+additional
+            refill=[x for x in candidates if x[1]["id"] in visited and x[1]["id"] not in refill_done and x[1]["id"] in high][:refill_size]
+            selected=recover+additional+refill
+            refill_ids={w["id"] for _,w in refill}
             info["recovery_pages"]=len(recover)
+            info["refill_pages"]=len(refill)
+            info["refilled_word_ids"]=sorted(refill_done)
             info["processed_word_ids"]=sorted(visited)
             for url,w in selected:
                 try:
                     data=fetch(url,host,rp);info["pages_checked"]+=1
-                    info["processed_word_ids"].append(w["id"])
+                    if w["id"] not in info["processed_word_ids"]:info["processed_word_ids"].append(w["id"])
+                    if w["id"] in refill_ids:info["refilled_word_ids"].append(w["id"])
                     rows=riddle_rows(data,w["lemma"]) if host==R else zag_rows(data,w["lemma"],url)
                     info["parsed"]+=len(rows)
                     if rows:info["pages_with_extracted_rows"]+=1;info["candidate_words"].append(w["lemma"])
                     # Prefer multi-line verse candidates and concise texts before the quota.
-                    rows.sort(key=lambda x:("\n" not in x[0],abs(len(x[0].split())-12),key(x[0])))
+                    rows.sort(key=lambda x:preference(x[0]))
                     for text,detail,sourceid in rows:
                         if len(groups[w["id"]])>=cap(w):break
                         put({"id":"riddle-"+hashlib.sha256((key(text)+"|"+w["id"]).encode()).hexdigest()[:24],"word_id":w["id"],"lemma":w["lemma"],"answer":w["lemma"],"text":text,"source_id":SOURCES[host]["id"],"source_url":detail or url,"source_record_id":sourceid,"license":None,"rights_status":"owner_asserted_permission_unverified","status":"candidate","eligible_for_games":False,"form":"verse_candidate" if "\n" in text else "unclassified","difficulty":None,"quality":{"score":None,"status":"unverified","flags":["methodical_quality_unverified","rights_not_independently_verified"]},"length":{"words":len(text.split()),"characters":len(text),"lines":text.count("\n")+1},"short_clue_candidate":len(text.split())<=8})
@@ -185,13 +219,20 @@ def main():
         except (ValueError,OSError) as e:info["errors"].append({"reason":str(e)})
     result=[]
     for wid,rows in groups.items():
-        rows.sort(key=lambda r:(r.get("form") not in {"verse","verse_candidate"},abs(r["length"]["words"]-12),r["id"]))
+        rows.sort(key=lambda r:(r.get("status")!="accepted",r["id"] not in {x["id"] for x in old},preference(r["text"])))
         result.extend(rows[:cap(byid[wid])])
         stat["over_quota"]+=max(0,len(rows)-cap(byid[wid]))
     count=collections.Counter(r["word_id"] for r in result)
     assert all(count[wid]<=cap(byid[wid]) for wid in count)
     assert len({r["id"] for r in result})==len(result)
+    assert not ({r["id"] for r in result}&rejected_ids)
+    assert all(hashlib.sha256(key(r["text"]).encode()).hexdigest() not in rejected_hashes for r in result)
+    oldmap={r["id"]:r for r in old}
+    assert all(r in result for r in old if r.get("status")=="accepted"), "Accepted record changed or lost"
     sourcecounts=collections.Counter(r["source_id"] for r in result)
+    report["human_accepted_retained"]=sum(r.get("status")=="accepted" for r in result)
+    report["new_candidates"]=sum(r["id"] not in oldmap for r in result)
+    report["rejected_blocklist_size"]=len(rejected_ids)
     report.update({"previous_candidates":len(old),"retained_candidates":len(result),"covered_words":len(count),"top500_coverage":{str(n)+"_plus":sum(count[w]>=n for w in high) for n in (1,3,5)},"per_source":dict(sourcecounts),"filter_counts":dict(stat),"mill_count":sum(norm(r["lemma"])=="мельница" for r in result),"weapon_count":sum(norm(r["lemma"]) in BLOCK for r in result)})
     # Per the project owner's explicit confirmation of permission to copy
     # and save full texts, retain them in the editorial candidate dataset.
