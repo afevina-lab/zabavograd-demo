@@ -53,16 +53,17 @@ function joinedOutline(a,t,ar,tr){
  return `M ${l+ar} ${y} H ${tl} V ${ty+tr} Q ${tl} ${ty} ${tl+tr} ${ty} H ${rr-tr} Q ${rr} ${ty} ${rr} ${ty+tr} V ${y} H ${r-ar} Q ${r} ${y} ${r} ${y+ar} V ${b-ar} Q ${r} ${b} ${r-ar} ${b} H ${l+ar} Q ${l} ${b} ${l} ${b-ar} V ${y+ar} Q ${l} ${y} ${l+ar} ${y} Z`;
 }
 function openTabPath(l,y,r,b,rad){return `M ${l} ${b} V ${y+rad} Q ${l} ${y} ${l+rad} ${y} H ${r-rad} Q ${r} ${y} ${r} ${y+rad} V ${b}`}
+function roundedOutline(a,r){const [l,t,rr,b]=a;r=Math.max(0,Math.min(r,(rr-l)/2,(b-t)/2));return `M ${l+r} ${t} H ${rr-r} Q ${rr} ${t} ${rr} ${t+r} V ${b-r} Q ${rr} ${b} ${rr-r} ${b} H ${l+r} Q ${l} ${b} ${l} ${b-r} V ${t+r} Q ${l} ${t} ${l+r} ${t} Z`}
 function updateConnectedFrame(){
  const active=queryOne('.tabs button[aria-selected=true]');if(!active)return;
  const s=studio.getBoundingClientRect(),a=album.getBoundingClientRect(),t=active.getBoundingClientRect(),style=getComputedStyle(album),rim=parseFloat(style.getPropertyValue('--rim-size'))+2;
- if(!a.width||!t.width)return;
+ const standalone=active.dataset.tab==='setup';if(!a.width||(!standalone&&!t.width))return;
  const A=[a.left-s.left+1,a.top-s.top+1,a.right-s.left-1,a.bottom-s.top-1],T=[t.left-s.left+1,t.top-s.top+1,t.right-s.left-1],ar=parseFloat(style.borderTopLeftRadius),tr=parseFloat(getComputedStyle(active).borderTopLeftRadius);
  const innerA=[A[0]+rim-1,A[1]+rim-1,A[2]-rim+1,A[3]-rim+1],innerT=[T[0]+rim-1,T[1]+rim-1,T[2]-rim+1];
- const tabRadius=Math.min(tr,(A[1]-T[1])/2),innerRadius=Math.max(4,tabRadius-rim+1);
- const shell=joinedOutline(A,T,ar,tabRadius),inner=joinedOutline(innerA,innerT,Math.max(5,ar-rim),innerRadius);
- const inactive=queryAll('.tabs button').filter(b=>b!==active).map(b=>{const r=b.getBoundingClientRect(),l=r.left-s.left+1,y=r.top-s.top+1,rr=r.right-s.left-1,bt=A[1]+1;const d=openTabPath(l,y,rr,bt,tabRadius),inside=openTabPath(l+rim-1,y+rim-1,rr-rim+1,bt,innerRadius);return `<g class="inactive-tab" data-bookmark="${b.dataset.tab}" data-radius="${tabRadius}"><path d="${d}" class="tab-shell"/><path d="${d}" class="tab-wood"/><path d="${inside}" class="tab-paper"/><path d="${inside}" class="tab-paper-grain"/></g>`}).join('');
- const hi=joinedOutline([A[0]+2,A[1]+2,A[2]-2,A[3]-2],[T[0]+2,T[1]+2,T[2]-2],ar-2,tr-2);
+ const tabRadius=standalone?0:Math.min(tr,(A[1]-T[1])/2),innerRadius=Math.max(4,tabRadius-rim+1);
+ const shell=standalone?roundedOutline(A,ar):joinedOutline(A,T,ar,tabRadius),inner=standalone?roundedOutline(innerA,Math.max(5,ar-rim)):joinedOutline(innerA,innerT,Math.max(5,ar-rim),innerRadius);
+ const inactive=standalone?'':queryAll('.tabs button').filter(b=>b!==active).map(b=>{const r=b.getBoundingClientRect(),l=r.left-s.left+1,y=r.top-s.top+1,rr=r.right-s.left-1,bt=A[1]+1;const d=openTabPath(l,y,rr,bt,tabRadius),inside=openTabPath(l+rim-1,y+rim-1,rr-rim+1,bt,innerRadius);return `<g class="inactive-tab" data-bookmark="${b.dataset.tab}" data-radius="${tabRadius}"><path d="${d}" class="tab-shell"/><path d="${d}" class="tab-wood"/><path d="${inside}" class="tab-paper"/><path d="${inside}" class="tab-paper-grain"/></g>`}).join('');
+ const highlightA=[A[0]+2,A[1]+2,A[2]-2,A[3]-2];const hi=standalone?roundedOutline(highlightA,ar-2):joinedOutline(highlightA,[T[0]+2,T[1]+2,T[2]-2],ar-2,tr-2);
  skin.dataset.activeTab=active.dataset.tab;skin.dataset.tabRadius=String(tabRadius);
  skin.setAttribute('viewBox',`0 0 ${s.width} ${s.height}`);
  skin.innerHTML=`<defs>
@@ -136,7 +137,7 @@ function readDual(id){return queryAll('#'+id+' input').map(x=>Number(x.value))}
 function refreshMaterial(changePreview=false){
  const leaf=taskPath.at(-1),[lo,hi]=readDual('setup-length'),[sl,sh]=readDual('setup-syll'),pos=Number(queryOne('#setup-pos').value);
  queryOne('#setup-task-name').textContent=taskPath[0].name;queryOne('#setup-task-path').textContent=taskPath.slice(1).map(n=>n.name).join(' · ');
- queryOne('#setup-position').hidden=!leaf.sound;queryOne('#setup-word-filters').hidden=!!leaf.math;queryOne('#setup-math-filters').hidden=!leaf.math;queryOne('#setup-material-label').textContent=leaf.math?'Числа':'Речевой материал';
+ queryOne('#setup-position').hidden=!leaf.sound;queryOne('#setup-word-filters').hidden=!!leaf.math;queryOne('#setup-math-filters').hidden=!leaf.math;
  const auto=taskPool().filter(w=>{if(leaf.math)return true;const n=w.word.length,s=w.syllables.split('-').length;if(n<lo||n>hi||s<sl||s>sh)return false;if(leaf.tag&&w.tag!==leaf.tag)return false;if(leaf.short&&s>2)return false;if(leaf.sound){if(!w.word.includes(leaf.sound))return false;if(pos===1&&!w.word.startsWith(leaf.sound)||pos===2&&!w.word.slice(1,-1).includes(leaf.sound)||pos===3&&!w.word.endsWith(leaf.sound))return false}return true});
  const available=auto.filter(w=>!excluded.has(w.word));const target=Math.min(+queryOne('#setup-pairs').value,available.length);
  if(shuffled){for(let i=available.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[available[i],available[j]]=[available[j],available[i]]}shuffled=false;selectedWords=manual===null?available.slice(0,target):taskPool().filter(w=>manual.has(w.word))}
@@ -156,9 +157,12 @@ for(const [id,out,suffix] of [['setup-length','setup-length-out',' букв'],['
 for(const [id,out,format] of [['setup-game-level','setup-game-level-out',v=>levels[v-1]],['setup-material-level','setup-material-level-out',v=>['Очень простая','Простая','Средняя','Сложная','Без ограничений'][v-1]],['setup-pairs','setup-pairs-out',v=>v],['setup-rounds','setup-rounds-out',v=>v],['setup-pos','setup-pos-out',v=>['Любая','Начало','Середина','Конец'][v]]]){const el=queryOne('#'+id);const update=()=>{rangeFill(el);queryOne('#'+out).textContent=format(+el.value);if(id==='setup-pos'&&setupActive){resetMaterial();refreshMaterial()}if(id==='setup-pairs'){queryOne('#setup-game-level').setAttribute('aria-description','Количество пар '+el.value);if(setupActive)refreshMaterial()}};el.oninput=update;update()}
 queryOne('#setup-game-level').addEventListener('input',()=>{const p=queryOne('#setup-pairs');p.value=[3,4,6,8,10][+queryOne('#setup-game-level').value-1];p.dispatchEvent(new Event('input'))});
 document.addEventListener('workshop-tab',e=>{
- const active=e.detail==='setup';if(active){setupActive=true;navSlot.hidden=false;navSlot.append(...barLeft.children,...barRight.children);themeSlot.append(themePicker);queryOne('#setup-fan-slot').append(sharedFan);queryOne('#setup-syllable-slot').append(sharedSyll);queryOne('#setup-limits').append(sharedLimits);setupFooter.hidden=false;queryOne('.footer-copy').hidden=true;refreshMaterial(true)}
- else if(setupActive){setupActive=false;barLeft.append(queryOne('#save-demo').previousElementSibling,queryOne('#save-demo'));barRight.append(queryOne('#fullscreen'));topline.insertBefore(themePicker,navSlot);navSlot.hidden=true;closeDrawer();closeMaterial();motionSlot.prepend(sharedFan);motionCopy.insertBefore(sharedSyll,queryOne('#spark-motion'));sharedFooter.append(sharedLimits);setupFooter.hidden=true;queryOne('.footer-copy').hidden=false;for(const k of ['word','syllables','image'])delete sharedFan.dataset[k];updateText()}
+ const active=e.detail==='setup';if(active){setupActive=true;queryOne('.setup-header-title').hidden=false;bar.append(navSlot);navSlot.hidden=false;navSlot.append(...barLeft.children,...barRight.children);themeSlot.append(themePicker);queryOne('#setup-fan-slot').append(sharedFan);queryOne('#setup-syllable-slot').append(sharedSyll);queryOne('#setup-limits').append(sharedLimits);setupFooter.hidden=false;queryOne('.footer-copy').hidden=true;refreshMaterial(true)}
+ else if(setupActive){setupActive=false;queryOne('.setup-header-title').hidden=true;topline.append(navSlot);barLeft.append(queryOne('#save-demo').previousElementSibling,queryOne('#save-demo'));barRight.append(queryOne('#fullscreen'));topline.insertBefore(themePicker,navSlot);navSlot.hidden=true;closeDrawer();closeMaterial();motionSlot.prepend(sharedFan);motionCopy.insertBefore(sharedSyll,queryOne('#spark-motion'));sharedFooter.append(sharedLimits);setupFooter.hidden=true;queryOne('.footer-copy').hidden=false;for(const k of ['word','syllables','image'])delete sharedFan.dataset[k];updateText()}
 });
 document.addEventListener('pointerdown',e=>{if(!setupActive)return;if(!e.target.closest('.setup-task-wrap,.setup-drawer'))closeDrawer();if(!e.target.closest('.setup-material'))closeMaterial()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();closeMaterial()}});
 queryOne('#setup-play').onclick=()=>{closeDrawer();closeMaterial();closeAll();const count=Math.min(+queryOne('#setup-pairs').value,selectedWords.length);document.dispatchEvent(new CustomEvent('workshop-demo-round',{detail:{words:selectedWords.slice(0,count),requested:+queryOne('#setup-pairs').value,peek:queryOne('#setup-peek').checked?3:0,rounds:+queryOne('#setup-rounds').value,math:!!taskPath.at(-1).math,syllables:queryOne('#syllables').checked,pair:faceValues.pair,center:faceValues.center,back:faceValues.back,caption:caption.getAttribute('aria-pressed')==='true'}}))};
+
+// Direct link to the actual interactive game preview, without changing the other workshop tabs.
+if(new URLSearchParams(location.search).get('tab')==='setup')queryOne('.tabs button[data-tab=setup]').click();
