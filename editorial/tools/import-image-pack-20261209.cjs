@@ -98,7 +98,7 @@ for(const row of rows){
  }catch(e){report.unresolved.push({asset:row[0],lemma:row[1],reason:e.message});}
 }
 save();
-assert.equal(report.unresolved.length,0,'Unresolved mappings; see report, no files committed');
+assert.equal(report.unresolved.length,0,'Unresolved mappings: '+JSON.stringify(report.unresolved));
 assert.equal(report.images.length,44);
 assert.equal(variants(resolve('друг')).length,0,'Singular друг must remain without picture');
 assert.deepEqual(db.relations,current.db.relations,'Relations changed');
