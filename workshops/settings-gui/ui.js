@@ -33,12 +33,12 @@ function closeAll(){closeLimit();closeFaces();closePicker(themeTrigger,themeOpti
 for(const item of queryAll('.fan-item')){const face=queryOne('.face',item);item.addEventListener('pointerenter',e=>{if(e.pointerType==='touch')return;clearDelay();raiseDelay=setTimeout(()=>openFace(item),160)});item.addEventListener('pointerleave',e=>{if(e.pointerType==='touch')return;clearDelay();closeDelay=setTimeout(()=>{if(activeFace===item)closeFace(item)},160)});face.onclick=()=>{if(activeFace===item&&matchMedia('(hover:none)').matches)closeFace(item);else openFace(item)};for(const b of queryAll('[data-value]',item))b.onclick=()=>{faceValues[item.dataset.face]=b.dataset.value;updateFaces();closeFace(item)}}
 const captionOption=queryOne('.caption-option');
 function updateFaces(){for(const name of ['pair','center']){const item=queryOne('[data-face='+name+']'),v=faceValues[name],img=queryOne('img',item),word=queryOne('.sample-word',item);item.dataset.renderKind=v==='image'?'picture':v;img.hidden=v==='word';word.hidden=v!=='word';img.classList.toggle('silhouette',v==='silhouette');img.src=v==='outline'?'outline.webp':'../../assets/words/lisa-20261127.webp'}const mark=queryOne('.back-mark'),v=faceValues.back;queryOne('.back').dataset.renderKind=({numbers:'number',colors:'color',shapes:'shape'})[v];mark.className='back-mark'+(v==='colors'?' color':v==='shapes'?' shape':'');mark.textContent=v==='numbers'?'1':'';updateText()}
-function updateText(){const text=queryOne('#syllables').checked?'ли-са':'лиса';for(const w of words)w.textContent=text;caption.textContent=text;const on=caption.getAttribute('aria-pressed')==='true';caption.hidden=!on||faceValues.center!=='image';captionOption.hidden=faceValues.center!=='image';captionOption.setAttribute('aria-pressed',String(on));document.dispatchEvent(new Event('workshop-face-change'))}
+function updateText(){const fan=queryOne('.fan'),text=queryOne('#syllables').checked?(fan.dataset.syllables||'ли-са'):(fan.dataset.word||'лиса');for(const w of words)w.textContent=text;caption.textContent=text;const on=caption.getAttribute('aria-pressed')==='true';caption.hidden=!on||faceValues.center!=='image';captionOption.hidden=faceValues.center!=='image';captionOption.setAttribute('aria-pressed',String(on));queryOne('#syllable-setting').hidden=!(faceValues.pair==='word'||faceValues.center==='word'||on&&faceValues.center==='image');document.dispatchEvent(new Event('workshop-face-change'))}
 caption.onclick=()=>{closeAll();caption.setAttribute('aria-pressed','false');updateText()};
 captionOption.onclick=()=>{caption.setAttribute('aria-pressed',String(caption.getAttribute('aria-pressed')!=='true'));updateText();closeFaces()};
 queryOne('#syllables').onchange=updateText;
 document.addEventListener('pointerdown',e=>{if(e.target.closest('.theme-picker,.task-picker')){closeLimit();closeFaces();if(e.target.closest('.theme-picker'))closePicker(taskTrigger,taskOptions);else closePicker(themeTrigger,themeOptions)}else if(!e.target.closest('.limit-zone,.fan-item'))closeAll();else if(e.target.closest('.limit-zone'))closeFaces();else if(e.target.closest('.fan-item'))closeLimit()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
-for(const tab of queryAll('.tabs button[data-tab]'))tab.onclick=()=>{closeAll();for(const t of queryAll('.tabs button[data-tab]'))t.setAttribute('aria-selected',String(t===tab));for(const p of queryAll('.page'))p.hidden=p.id!==tab.dataset.tab;const p=queryOne('#'+tab.dataset.tab);p.classList.remove('turn');void p.offsetWidth;p.classList.add('turn');queryOne('#page-title').textContent=({'motion':'Анимации интерфейса','card-gallery':'Карточки и рубашки','components':'Элементы интерфейса'})[tab.dataset.tab];queryOne('#page-description').textContent=({'motion':'Мягкое движение · без пересчёта материала','card-gallery':'Plotcaster · четыре равных уголка · свободный центр','components':'Единая бумажная поверхность · программные компоненты'})[tab.dataset.tab];document.dispatchEvent(new CustomEvent('workshop-tab',{detail:tab.dataset.tab}))};
+for(const tab of queryAll('.tabs button[data-tab]'))tab.onclick=()=>{closeAll();for(const t of queryAll('.tabs button[data-tab]'))t.setAttribute('aria-selected',String(t===tab));for(const p of queryAll('.page'))p.hidden=p.id!==tab.dataset.tab;const p=queryOne('#'+tab.dataset.tab);p.classList.remove('turn');void p.offsetWidth;p.classList.add('turn');queryOne('#page-title').textContent=({'motion':'Анимации интерфейса','card-gallery':'Карточки и рубашки','components':'Элементы интерфейса','setup':'Настройка игры'})[tab.dataset.tab];queryOne('#page-description').textContent=({'motion':'Мягкое движение · без пересчёта материала','card-gallery':'Plotcaster · четыре равных уголка · свободный центр','components':'Единая бумажная поверхность · программные компоненты','setup':'Мемори · демонстрационный материал'})[tab.dataset.tab];document.dispatchEvent(new CustomEvent('workshop-tab',{detail:tab.dataset.tab}))};
 
 // A single outline for the active tab and album; no horizontal segment
 // exists across the open mouth. Preserve normal DOM layout and focus.
@@ -89,3 +89,65 @@ new ResizeObserver(scheduleSkin).observe(tabs);
 document.addEventListener('workshop-tab',scheduleSkin);
 document.fonts.ready.then(scheduleSkin);
 scheduleSkin();
+
+// A fully interactive layout prototype. Reuse the existing DOM fan and limit controls.
+const setup=queryOne('#setup'), setupMain=queryOne('#setup-main'), setupFooter=queryOne('#setup-footer'), sharedFan=queryOne('.fan'), sharedSyll=queryOne('#syllable-setting'), sharedLimits=queryOne('.limit-zone'), sharedFooter=queryOne('.album>footer'), motionSlot=queryOne('#motion-fan-slot'), motionCopy=queryOne('.motion-copy');
+const examples=[
+ ['лиса','ли-са','lisa-20261127.webp','wild'],['волк','волк','волк.webp','wild'],['заяц','за-яц','заяц.webp','wild'],['белка','бел-ка','белка.webp','wild'],['лось','лось','los.webp','wild'],['медведь','мед-ведь','медведь.webp','wild'],['барсук','бар-сук','barsuk-20261115.webp','wild'],['енот','е-нот','enot-20261115.webp','wild'],['кот','кот','kot.webp','home'],['собака','со-ба-ка','sobaka.webp','home'],['рак','рак','rak.webp','other'],['рыба','ры-ба','ryba.webp','other'],['роза','ро-за','roza.webp','other'],['ракета','ра-ке-та','raketa.webp','other'],['дом','дом','dom-20261204.webp','other'],['груша','гру-ша','grusha.webp','other'],['тигр','тигр','tigr.webp','wild'],['ворона','во-ро-на','vorona.webp','bird'],['воробей','во-ро-бей','vorobey.webp','bird']
+].map(([word,syllables,image,tag])=>({word,syllables,image,tag}));
+const setupTree=[
+ {name:'Лексические темы',children:[{name:'Животные',children:[{name:'Дикие животные',tag:'wild'},{name:'Домашние животные',tag:'home'},{name:'Птицы',tag:'bird'}]}]},
+ {name:'Автоматизация звуков',children:[{name:'Р',sound:'р'},{name:'Л',sound:'л'},{name:'С',sound:'с'},{name:'Ш',sound:'ш'}]},
+ {name:'Чтение',children:[{name:'Слова',reading:true,children:[{name:'Короткие слова',reading:true,short:true},{name:'Все слова',reading:true}]}]}
+];
+let taskPath=[setupTree[0],setupTree[0].children[0],setupTree[0].children[0].children[0]],drawerPath=[],manual=null,selectedWords=[],previewWord=examples[0],setupActive=false;
+const drawer=queryOne('#setup-drawer'),drawerList=queryOne('#setup-drawer-list'),drawerTrigger=queryOne('#setup-task-trigger'),taskSearch=queryOne('#setup-task-search');
+function renderDrawer(){
+ const current=drawerPath.at(-1),nodes=current?.children||setupTree;
+ queryOne('#setup-drawer-title').textContent=current?.name||'Учебная задача';
+ queryOne('#setup-drawer-back').disabled=!drawerPath.length;
+ const q=taskSearch.value.trim().toLocaleLowerCase('ru');
+ const flat=(arr,path=[])=>arr.flatMap(n=>n.children?flat(n.children,[...path,n]):[{node:n,path:[...path,n]}]);
+ const rows=q?flat(setupTree).filter(x=>x.path.some(n=>n.name.toLocaleLowerCase('ru').includes(q))):nodes.map(n=>({node:n,path:[...drawerPath,n]}));
+ drawerList.replaceChildren();
+ if(!rows.length){const p=document.createElement('p');p.className='hint';p.textContent='Нет примеров';drawerList.append(p)}
+ for(const {node,path} of rows){const b=document.createElement('button');b.type='button';b.className='drawer-choice';b.textContent=(q?path.map(n=>n.name).join(' · '):node.name)+(node.children?'  ›':'');b.setAttribute('aria-pressed',String(taskPath.includes(node)));b.onclick=()=>{if(node.children){drawerPath=path;renderDrawer()}else{taskPath=path;manual=null;taskSearch.value='';closeDrawer();if(node.reading){faceValues.pair='word';updateFaces()}refreshMaterial();}};drawerList.append(b)}
+ drawerList.animate([{opacity:.5,transform:'translateX(-7px)'},{opacity:1,transform:'translateX(0)'}],{duration:180,easing:'ease-out'});
+}
+function openDrawer(){if(!setupActive)return;closeAll();closeMaterial();if(!setupMain.classList.contains('drawer-open')){drawerPath=[];setupMain.classList.add('drawer-open');drawer.inert=false;drawer.setAttribute('aria-hidden','false');drawerTrigger.setAttribute('aria-expanded','true')}renderDrawer()}
+function closeDrawer(){setupMain.classList.remove('drawer-open');drawer.inert=true;drawer.setAttribute('aria-hidden','true');drawerTrigger.setAttribute('aria-expanded','false')}
+drawerTrigger.onclick=openDrawer;
+drawerTrigger.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')openDrawer()});
+taskSearch.onfocus=openDrawer;taskSearch.oninput=()=>{openDrawer();renderDrawer()};
+queryOne('#setup-drawer-back').onclick=()=>{drawerPath.pop();taskSearch.value='';renderDrawer()};
+queryOne('#setup-drawer-close').onclick=closeDrawer;
+const materialPop=queryOne('#setup-material-pop'),materialTrigger=queryOne('#setup-choose-material');
+function closeMaterial(){materialPop.hidden=true;materialTrigger.setAttribute('aria-expanded','false')}
+function setPreview(w){previewWord=w||examples[0];if(setupActive){sharedFan.dataset.word=previewWord.word;sharedFan.dataset.syllables=previewWord.syllables;sharedFan.dataset.image=previewWord.image;updateText()}}
+function readDual(id){return queryAll('#'+id+' input').map(x=>Number(x.value))}
+function refreshMaterial(){
+ const leaf=taskPath.at(-1),[lo,hi]=readDual('setup-length'),[sl,sh]=readDual('setup-syll'),pos=Number(queryOne('#setup-pos').value);
+ queryOne('#setup-task-name').textContent=taskPath[0].name;queryOne('#setup-task-path').textContent=taskPath.slice(1).map(n=>n.name).join(' · ');
+ queryOne('#setup-position').hidden=!leaf.sound;
+ const auto=examples.filter(w=>{const n=w.word.length,s=w.syllables.split('-').length;if(n<lo||n>hi||s<sl||s>sh)return false;if(leaf.tag&&w.tag!==leaf.tag)return false;if(leaf.short&&s>2)return false;if(leaf.sound){const p=w.word.indexOf(leaf.sound);if(p<0)return false;if(pos===1&&!w.word.startsWith(leaf.sound)||pos===2&&!(w.word.slice(1,-1).includes(leaf.sound))||pos===3&&!w.word.endsWith(leaf.sound))return false}return true});
+ selectedWords=manual===null?auto.slice(0,5):examples.filter(w=>manual.has(w.word));
+ queryOne('#setup-auto').hidden=manual===null;queryOne('#setup-material-count').textContent=selectedWords.length+' слов · пример';
+ const chips=queryOne('#setup-word-chips');chips.replaceChildren();for(const w of selectedWords){const b=document.createElement('button');b.type='button';b.className='chip setup-word';b.textContent=w.word;b.setAttribute('aria-pressed',String(w===previewWord));b.onclick=()=>{setPreview(w);for(const el of chips.children)el.setAttribute('aria-pressed',String(el===b))};chips.append(b)}
+ if(!selectedWords.length){const msg=document.createElement('span');msg.className='hint';msg.textContent='Нет подходящих примеров';chips.append(msg)}
+ queryOne('#setup-play').disabled=selectedWords.length<3;
+ if(!selectedWords.includes(previewWord))setPreview(selectedWords[0]);else setPreview(previewWord);
+ if(!materialPop.hidden)renderWordList();
+}
+function renderWordList(){const list=queryOne('#setup-word-list'),q=queryOne('#setup-word-search').value.trim().toLocaleLowerCase('ru');list.replaceChildren();for(const w of examples.filter(w=>w.word.includes(q)).sort((a,b)=>Number(selectedWords.includes(b))-Number(selectedWords.includes(a)))){const label=document.createElement('label');label.className='check';const check=document.createElement('input');check.type='checkbox';check.checked=selectedWords.includes(w);check.onchange=()=>{if(manual===null)manual=new Set(selectedWords.map(x=>x.word));check.checked?manual.add(w.word):manual.delete(w.word);refreshMaterial()};label.append(check,document.createTextNode(w.word));list.append(label)}}
+materialTrigger.onclick=()=>{if(!materialPop.hidden){closeMaterial();return}closeDrawer();closeAll();materialPop.hidden=false;materialTrigger.setAttribute('aria-expanded','true');queryOne('#setup-word-search').value='';renderWordList()};
+queryOne('#setup-material-done').onclick=closeMaterial;queryOne('#setup-word-search').oninput=renderWordList;queryOne('#setup-auto').onclick=()=>{manual=null;refreshMaterial()};
+for(const [id,out,suffix] of [['setup-length','setup-length-out',' букв'],['setup-syll','setup-syll-out','']]){const el=queryOne('#'+id),[low,high]=queryAll('input',el);const update=(target)=>{if(+low.value>+high.value){if(target===low)low.value=high.value;else high.value=low.value}const pct=v=>(v-low.min)/(low.max-low.min)*100+'%';el.style.setProperty('--lo',pct(+low.value));el.style.setProperty('--hi',pct(+high.value));queryOne('#'+out).textContent=low.value+'–'+high.value+suffix;if(setupActive){manual=null;refreshMaterial()}};low.oninput=()=>update(low);high.oninput=()=>update(high);update()}
+for(const [id,out,format] of [['setup-game-level','setup-game-level-out',v=>levels[v-1]],['setup-material-level','setup-material-level-out',v=>['Очень простая','Простая','Средняя','Сложная','Без ограничений'][v-1]],['setup-pairs','setup-pairs-out',v=>v],['setup-peek','setup-peek-out',v=>v?v+' сек.':'Без показа'],['setup-pos','setup-pos-out',v=>['Любая','Начало','Середина','Конец'][v]]]){const el=queryOne('#'+id);const update=()=>{rangeFill(el);queryOne('#'+out).textContent=format(+el.value);if(id==='setup-pos'&&setupActive){manual=null;refreshMaterial()}if(id==='setup-pairs')queryOne('#setup-game-level').setAttribute('aria-description','Количество пар '+el.value)};el.oninput=update;update()}
+queryOne('#setup-game-level').addEventListener('input',()=>{const p=queryOne('#setup-pairs');p.value=[3,4,6,8,10][+queryOne('#setup-game-level').value-1];p.dispatchEvent(new Event('input'))});
+document.addEventListener('workshop-tab',e=>{
+ const active=e.detail==='setup';if(active){setupActive=true;queryOne('#setup-fan-slot').append(sharedFan);queryOne('#setup-syllable-slot').append(sharedSyll);queryOne('#setup-limits').append(sharedLimits);setupFooter.hidden=false;queryOne('.footer-copy').hidden=true;refreshMaterial()}
+ else if(setupActive){setupActive=false;closeDrawer();closeMaterial();motionSlot.prepend(sharedFan);motionCopy.insertBefore(sharedSyll,queryOne('#spark-motion'));sharedFooter.append(sharedLimits);setupFooter.hidden=true;queryOne('.footer-copy').hidden=false;for(const k of ['word','syllables','image'])delete sharedFan.dataset[k];updateText()}
+});
+document.addEventListener('pointerdown',e=>{if(!setupActive)return;if(!e.target.closest('.setup-task-wrap,.setup-drawer'))closeDrawer();if(!e.target.closest('.setup-material'))closeMaterial()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();closeMaterial()}});
+queryOne('#setup-play').onclick=()=>{closeDrawer();closeMaterial();closeAll();const count=Math.min(+queryOne('#setup-pairs').value,selectedWords.length,5);document.dispatchEvent(new CustomEvent('workshop-demo-round',{detail:{words:selectedWords.slice(0,count),requested:+queryOne('#setup-pairs').value,peek:+queryOne('#setup-peek').value,syllables:queryOne('#syllables').checked,pair:faceValues.pair,center:faceValues.center,back:faceValues.back,caption:caption.getAttribute('aria-pressed')==='true'}}))};
