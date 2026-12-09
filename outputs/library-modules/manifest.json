@@ -13,7 +13,7 @@
     "entries/shared": 32,
     "relations": 32
   },
-  "source_sha256": "ef45ba8e09854ea3ff306763f1724b7bf984d83ab1e6af892469a61204fad080",
+  "source_sha256": "ca1a8a260a16eaeccfa57091d0b4fed6f47021de9861a187f46aec2871b114de",
   "top_keys": [
     "schema_version",
     "model",
@@ -27,7 +27,7 @@
     "speech_frame_candidates",
     "historical_machine_draft"
   ],
-  "entries": 4623,
+  "entries": 4622,
   "relations": 3155,
   "categories": 322,
   "files": {
@@ -40,8 +40,8 @@
       "bytes": 54409
     },
     "entry-order.json": {
-      "sha256": "7a34be4e7dee0ed2cd775da9e9bbadd4767d5f83a0509337b1c4f5567effe5cb",
-      "bytes": 1199590
+      "sha256": "20b175fb4ddd3effc5d76c9a0f23c150fe38b73e268adbefb7c993a0543a8a2e",
+      "bytes": 1199362
     },
     "relation-order.json": {
       "sha256": "9ec87f28423c1b9633feeaeeed570d667cb3de6bf59ef8be62f0a081f3854293",
@@ -240,8 +240,8 @@
       "bytes": 268981
     },
     "entries/core/10.json": {
-      "sha256": "1daaa02432b28538c5d0c7e53112b9360d205bef8983659aafff4428c87a0ecd",
-      "bytes": 310402
+      "sha256": "2699563cfa512872bd85f4e3a53bf5d23178bc05d66e95ad84b45e584d8135d0",
+      "bytes": 308553
     },
     "entries/core/11.json": {
       "sha256": "7225ee3c60049dd826603c9eab470c129d6bf8c5310034812eede697abf35686",
@@ -368,8 +368,8 @@
       "bytes": 26967
     },
     "entries/illustrations/10.json": {
-      "sha256": "c1cf6d0188d97143d9ff689dd506f8faf35846e577834ecc32ed97eade89ba1d",
-      "bytes": 36113
+      "sha256": "6f64ab7c889ad9531ab211092873205bc3de4013de6ae33694f075f285324585",
+      "bytes": 35942
     },
     "entries/illustrations/11.json": {
       "sha256": "606a2ecf5980d16914154842df86232b0977966cc54745bf81bb84361584633f",
@@ -752,8 +752,8 @@
       "bytes": 169613
     },
     "entries/morphology/10.json": {
-      "sha256": "cea203a2678406295d0d692c45e9677a01b43afd15851ac7b717b4db9458e119",
-      "bytes": 264229
+      "sha256": "372dc230161006bd014eeb15f08bf625f5704578b7d15fe6277c3553c74b4a41",
+      "bytes": 263354
     },
     "entries/morphology/11.json": {
       "sha256": "0507174e0ff03b215c297414dc4f19c1326261f846e872c918bf8b5a18852d5d",
@@ -880,8 +880,8 @@
       "bytes": 36610
     },
     "entries/phonetics/10.json": {
-      "sha256": "088e6cd81838eb0ecdf35ec21871e9ddd90a832958a821771e82eb441fb3a57a",
-      "bytes": 47445
+      "sha256": "06cb187f30be2d701b4d0631254583fc0c9301e2d148eb6e0e437b8c285480be",
+      "bytes": 47319
     },
     "entries/phonetics/11.json": {
       "sha256": "84f6fcc894d5b0d418c6ea474463817b08f8971d356aba252972c2b7a173bed5",
