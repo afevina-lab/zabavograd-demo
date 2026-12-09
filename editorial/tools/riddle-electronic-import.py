@@ -1,0 +1,188 @@
+"""Owner-approved candidate import. No automatic game publication.
+The owner's assertion of reuse permission is recorded, not a verified license.
+Fetch only public answer pages allowed by robots; no images or explanations.
+"""
+import collections,hashlib,importlib.util,json,re,sys,time,urllib.parse,urllib.request,urllib.robotparser,urllib.error
+from pathlib import Path
+from bs4 import BeautifulSoup,Tag,NavigableString
+def load(name,file):
+    s=importlib.util.spec_from_file_location(name,Path(__file__).with_name(file))
+    m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
+p=load("pilot","riddle-pilot.py")
+d=load("discovery","riddle-su-discovery.py")
+UA="ZabavogradRiddles/1.0 (+https://github.com/afevina-lab/zabavograd-demo)"
+R="riddle.su"; Z="zagadki-otveti.ru"
+BLOCK=set("ружье выстрел пуля винтовка пистолет бомба оружие патрон порох граната пушка автомат смерть гроб могила яд убийство".split())
+BAD=re.compile(r"\b(?:смерт[ьи]|убийств\w*|кров[ьи]|ружь\w*|пул[яиеюь]|винтовк\w*|пистолет\w*|бомб\w*|порох\w*|пьян\w*)\b",re.I)
+SOURCES={
+ R:{"id":"riddle-su-owner-authorized","url":"https://riddle.su/answers.html","rights_basis":"Project owner explicitly confirmed copying is permitted on 2026-12-09; underlying rights or license not independently verified","license":None,"status":"owner_asserted_permission_unverified"},
+ Z:{"id":"zagadki-otveti-owner-authorized","url":"https://zagadki-otveti.ru/","terms":"https://zagadki-otveti.ru/polzovatelskoe-soglashenie/","rights_basis":"Project owner explicitly confirmed copying is permitted on 2026-12-09; site describes materials as folklore in section 2.1, but also lists authored works. Individual rights and database rights not independently verified.","license":None,"status":"owner_asserted_permission_unverified"}
+}
+def norm(s):return p.norm(s)
+def clean(s):return re.sub(r"\s+"," ",s).strip()
+def key(s):return p.textkey(s)
+def body_text(el):
+    q=BeautifulSoup(str(el),"html.parser")
+    for x in q.select("script,style,button,input,img,svg,nav,footer,header"):x.decompose()
+    for br in q.find_all("br"):br.replace_with("\n")
+    return "\n".join(clean(l) for l in q.get_text("\n",strip=False).splitlines() if clean(l))
+def valid(body,answer):
+    n=len(body.split())
+    return 3<=n<=65 and bool(re.search("[а-яА-ЯёЁ]",body)) and not re.search(r"загадк[аиу] #|узнать отгадку|ответ на загадку|загадки про|поставили.*лайк|https?://|смысл загадки|пояснение|поделиться|напечатать|авторские загадки",body,re.I) and not re.search(r"(?<![а-я])"+re.escape(norm(answer))+r"(?![а-я])",norm(body)) and not BAD.search(body)
+def riddle_rows(html,answer):
+    soup=BeautifulSoup(html,"html.parser")
+    for el in soup.select("script,style,nav,header,footer,aside"):el.decompose()
+    found=[]
+    for s in soup.find_all(string=lambda x:isinstance(x,str) and norm(x)==norm(answer)):
+        el=s.parent
+        # Start from the answer label, climb only if necessary. Text preceding
+        # the label is the riddle; don't pull a whole page or navigation.
+        for a in [el,*list(el.parents)[:5]]:
+            if not isinstance(a,Tag) or a.name in ("body","html"):break
+            seq=body_text(a).splitlines()
+            if not seq or sum(norm(x)==norm(answer) for x in seq)!=1:continue
+            i=next(i for i,x in enumerate(seq) if norm(x)==norm(answer))
+            body="\n".join(seq[:i]).strip()
+            if valid(body,answer):
+                found.append((body,None,None));break
+            # Some pages separate the answer into an immediately following node.
+            prev=a.find_previous_sibling()
+            if prev and prev.name in ("p","div","blockquote"):
+                body=body_text(prev)
+                if valid(body,answer):found.append((body,None,None));break
+    return list(dict.fromkeys(found))
+def zag_index(html,words):
+    soup=BeautifulSoup(html,"html.parser"); out={}
+    for a in soup.select("a[href]"):
+        label=norm(a.get_text(" ",strip=True))
+        u=urllib.parse.urlsplit(urllib.parse.urljoin(SOURCES[Z]["url"],a["href"]))
+        if label not in words or len(words[label])!=1 or u.hostname!=Z or u.scheme!="https":continue
+        if not re.fullmatch(r"/[a-z0-9-]+/[a-z0-9-]+/",u.path) or "avtorsk" in u.path:continue
+        out[words[label][0]["id"]]=(urllib.parse.urlunsplit((u.scheme,u.netloc,u.path,"","")),words[label][0])
+    return out
+def zag_rows(html,answer,page):
+    soup=BeautifulSoup(html,"html.parser");out=[]
+    for a in soup.find_all("a",href=True):
+        m=re.fullmatch(r"Загадка\s*#\s*(\d+)",a.get_text(" ",strip=True),re.I)
+        if not m:continue
+        for el in list(a.parents)[:8]:
+            if el.name in ("body","html"):break
+            t=el.get_text(" ",strip=True)
+            if not re.search("Ответ на загадку",t,re.I):continue
+            ids=set(re.findall(r"Загадка\s*#\s*(\d+)",t,re.I))
+            if ids!={m.group(1)}:break
+            # Require an explicit answer or a category anchor identical to the
+            # answer on this exact answer page. Exclude named authors.
+            category=any(norm(x.get_text(" ",strip=True))==norm(answer) and urllib.parse.urljoin(page,x.get("href","")).rstrip("/")==page.rstrip("/") for x in el.select("a[href]"))
+            explicit=bool(re.search(r"Ответ на загадку:\s*"+re.escape(answer)+r"\b",t,re.I))
+            if not(category or explicit):continue
+            if re.search(r"\b(?:автор|авторские загадки)\s*:",t,re.I):break
+            lines=body_text(el).splitlines()
+            starts=[i for i,l in enumerate(lines) if re.fullmatch(r"Загадка\s*#\s*"+m.group(1),l,re.I)]
+            if len(starts)!=1:break
+            body=[]
+            for l in lines[starts[0]+1:]:
+                if re.search(r"Узнать отгадку|Ответ на загадку|Смысл загадки",l,re.I):break
+                body.append(l)
+            text="\n".join(body).strip()
+            u=urllib.parse.urljoin(page,a["href"])
+            if valid(text,answer) and urllib.parse.urlsplit(u).hostname==Z:out.append((text,u,m.group(1)))
+            break
+    return list(dict.fromkeys(out))
+def selftest():
+    assert riddle_rows("<main><div><p>Круглый рыжий предмет.<br>Лежит в корзине.</p><span>мандарин</span></div></main>","мандарин")==[("Круглый рыжий предмет.\nЛежит в корзине.",None,None)]
+    assert zag_rows('<article><a href="/eda/yabloko/">яблоко</a><a href="/riddle-test/">Загадка # 123</a><p>С ветки упал предмет.<br>Красный и круглый.</p><a href="/riddle-test/">Узнать отгадку</a><p>Ответ на загадку:</p></article>',"яблоко","https://zagadki-otveti.ru/eda/yabloko/")==[("С ветки упал предмет.\nКрасный и круглый.","https://zagadki-otveti.ru/riddle-test/","123")]
+def get(url,host):
+    assert urllib.parse.urlsplit(url).hostname==host
+    with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":UA}),timeout=25) as r:
+        if urllib.parse.urlsplit(r.geturl()).hostname!=host:raise ValueError("Unexpected redirect")
+        return r.read()
+def policy(host):
+    rp=urllib.robotparser.RobotFileParser()
+    try:rp.parse(get("https://"+host+"/robots.txt",host).decode("utf-8",errors="replace").splitlines())
+    except urllib.error.HTTPError as e:
+        if e.code!=404:raise
+        rp.parse([])
+    return rp
+def fetch(url,host,rp):
+    if not rp.can_fetch(UA,url):raise ValueError("Disallowed by robots")
+    return get(url,host)
+def main():
+    selftest()
+    if "--test" in sys.argv:return
+    out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True)
+    words=p.read_words(); byid={w["id"]:w for ws in words.values() for w in ws}
+    # Prefer concrete, familiar child nouns with ordinary lexical categories.
+    cats={}
+    for f in Path("outputs/library-modules/entries/core").glob("*.json"):
+        for row in json.loads(f.read_text()):
+            cats[row["id"]]=row["fields"].get("categories",[])
+    def rank(w):
+        concrete=w["part_of_speech"]=="noun" and any(c.get("default_selection") and c.get("path","").split("/")[0] in {"Животный мир","Растительный мир и грибы","Еда и напитки","Дом и быт","Человек","Игры, творчество и увлечения","Природа и окружающий мир","Общество и окружающая среда"} for c in cats.get(w["id"],[]))
+        return (int(concrete),w["weight"] or 0)
+    high={w["id"] for w in sorted(byid.values(),key=rank,reverse=True)[:500]}
+    def cap(w):
+        if norm(w["lemma"]) in BLOCK:return 0
+        if norm(w["lemma"])=="мельница":return 1
+        return 5 if w["id"] in high else 3 if (w["weight"] or 0)>=60 else 1
+    old=json.loads((out/"candidates.json").read_text())
+    groups=collections.defaultdict(list);seen=set();stat=collections.Counter()
+    def put(row):
+        w=byid.get(row["word_id"])
+        if not w or not cap(w) or BAD.search(row["text"]):stat["excluded"]+=1;return
+        if row["source_id"].startswith("dal-") and norm(w["lemma"])=="морда":stat["excluded"]+=1;return
+        k=key(row["text"])
+        if k in seen:stat["duplicate"]+=1;return
+        seen.add(k);groups[w["id"]].append(row)
+    for row in old:put(row)
+    report={"sources":{},"candidate_rights_status":"owner_asserted_permission_unverified","published_to_games":0}
+    for host in (R,Z):
+        info={"pages_checked":0,"pages_with_extracted_rows":0,"parsed":0,"candidate_words":[],"errors":[]}
+        report["sources"][host]=info
+        try:
+            rp=policy(host)
+            raw=fetch(SOURCES[host]["url"],host,rp)
+            if host==R:
+                index={}
+                for label,urls in d.links(raw).items():
+                    if len(urls)==1 and len(words.get(label,[]))==1:
+                        w=words[label][0];index[w["id"]]=(next(iter(urls)),w)
+            else:index=zag_index(raw,words)
+            info["indexed_words"]=len(index)
+            selected=sorted((x for x in index.values() if cap(x[1])>len(groups[x[1]["id"]]) and not x[1]["meaning"]),key=lambda x:(len(groups[x[1]["id"]])==0,*rank(x[1])),reverse=True)[:25]
+            for url,w in selected:
+                try:
+                    data=fetch(url,host,rp);info["pages_checked"]+=1
+                    rows=riddle_rows(data,w["lemma"]) if host==R else zag_rows(data,w["lemma"],url)
+                    info["parsed"]+=len(rows)
+                    if rows:info["pages_with_extracted_rows"]+=1;info["candidate_words"].append(w["lemma"])
+                    for text,detail,sourceid in rows:
+                        if len(groups[w["id"]])>=cap(w):break
+                        put({"id":"riddle-"+hashlib.sha256((key(text)+"|"+w["id"]).encode()).hexdigest()[:24],"word_id":w["id"],"lemma":w["lemma"],"answer":w["lemma"],"text":text,"source_id":SOURCES[host]["id"],"source_url":detail or url,"source_record_id":sourceid,"license":None,"rights_status":"owner_asserted_permission_unverified","status":"candidate","eligible_for_games":False,"form":"verse_candidate" if "\n" in text else "unclassified","difficulty":None,"quality":{"score":None,"status":"unverified","flags":["methodical_quality_unverified","rights_not_independently_verified"]},"length":{"words":len(text.split()),"characters":len(text),"lines":text.count("\n")+1},"short_clue_candidate":len(text.split())<=8})
+                except (ValueError,OSError) as e:
+                    info["errors"].append({"url":url,"reason":str(e)})
+                    if isinstance(e,urllib.error.HTTPError) and e.code in (403,429):break
+                time.sleep(max(2,rp.crawl_delay(UA) or rp.crawl_delay("*") or 0))
+        except (ValueError,OSError) as e:info["errors"].append({"reason":str(e)})
+    result=[]
+    for wid,rows in groups.items():
+        rows.sort(key=lambda r:(r.get("form") not in {"verse","verse_candidate"},abs(r["length"]["words"]-12),r["id"]))
+        result.extend(rows[:cap(byid[wid])])
+        stat["over_quota"]+=max(0,len(rows)-cap(byid[wid]))
+    count=collections.Counter(r["word_id"] for r in result)
+    assert all(count[wid]<=cap(byid[wid]) for wid in count)
+    assert len({r["id"] for r in result})==len(result)
+    sourcecounts=collections.Counter(r["source_id"] for r in result)
+    report.update({"previous_candidates":len(old),"retained_candidates":len(result),"covered_words":len(count),"top500_coverage":{str(n)+"_plus":sum(count[w]>=n for w in high) for n in (1,3,5)},"per_source":dict(sourcecounts),"filter_counts":dict(stat),"mill_count":sum(norm(r["lemma"])=="мельница" for r in result),"weapon_count":sum(norm(r["lemma"]) in BLOCK for r in result)})
+    # Full candidate texts from owner-confirmed sites are not automatically
+    # pushed into a public repository; only source IDs, counts and links.
+    # Authorized text can be persisted in a rights-controlled private store.
+    public_rows=[r for r in result if r.get("rights_status")!="owner_asserted_permission_unverified"]
+    pending=[{k:v for k,v in r.items() if k!="text"}|{"text_sha256":hashlib.sha256(r["text"].encode()).hexdigest()} for r in result if r.get("rights_status")=="owner_asserted_permission_unverified"]
+    report["electronic_text_candidates_detected"]=len(pending)
+    report["electronic_texts_saved_publicly"]=0
+    report["historical_texts_retained"]=len(public_rows)
+    for name,value in [("candidates.json",public_rows),("electronic-candidates-index.json",pending),("electronic-import-report.json",report),("electronic-sources.json",SOURCES)]:
+        (out/name).write_text(json.dumps(value,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print(json.dumps(report,ensure_ascii=False,indent=2))
+if __name__=="__main__":main()
