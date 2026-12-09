@@ -3462,6 +3462,36 @@
     }
   },
   {
+    "id": "riddle-7de502af1d86f39abb9ac7c6",
+    "word_id": "ru-noun-20261109-0091",
+    "lemma": "лес",
+    "answer": "лес",
+    "text": "На горе шумит, а под горой молчит.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_les.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "unclassified",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 7,
+      "characters": 34,
+      "lines": 1
+    },
+    "short_clue_candidate": true
+  },
+  {
     "id": "riddle-87eadd44a3e8ad1ff7bb6792",
     "word_id": "lex-v2-d0bbd0b8d181d0b0",
     "lemma": "лиса",
@@ -6625,6 +6655,96 @@
     }
   },
   {
+    "id": "riddle-9c49a2d9f560492c3a7fa3a5",
+    "word_id": "ru-home-20261105-e096449e",
+    "lemma": "часы",
+    "answer": "часы",
+    "text": "Ног нет, а хожу,\nРта нет, а скажу:\nКогда спать, когда вставать,\nКогда работу начинать.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_chasy.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 15,
+      "characters": 86,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-47bc25ce6737c887ab3a0f80",
+    "word_id": "ru-home-20261105-e096449e",
+    "lemma": "часы",
+    "answer": "часы",
+    "text": "Мы дни не спим,\nИ ночи мы не спим.\nИ дни, и ночи\nМы стучим, стучим, стучим.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_chasy.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 17,
+      "characters": 75,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-ac2180941e0aaf7a4df4cccb",
+    "word_id": "ru-home-20261105-e096449e",
+    "lemma": "часы",
+    "answer": "часы",
+    "text": "На руке, и на стене,\nИ на башке в вышине\nХодят, ходят ровным ходом\nОт восхода до восхода.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_chasy.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 18,
+      "characters": 89,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
     "id": "riddle-a41af5d3225ff3d399e53e10",
     "word_id": "lex-v2-d187d0b5d180d0b5d0bfd0b0d185d0b0",
     "lemma": "черепаха",
@@ -9229,6 +9349,66 @@
       "source_blob_sha": "c48b5954510fa9b2f44aa97d41d83aab5e2ad5a5",
       "original_word_id": "ru-noun-extra-20261109-048"
     }
+  },
+  {
+    "id": "riddle-9bd48cda0fd85ed4ad318558",
+    "word_id": "ru-noun-extra-20261109-048",
+    "lemma": "самолёт",
+    "answer": "самолёт",
+    "text": "Он гудит и чертит мелом,\nОн рисует белым-белым\nНа бумаге голубой\nНад моею головой.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_samolet.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 14,
+      "characters": 82,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-6b9c2c3d0bd728cc4992c019",
+    "word_id": "ru-noun-extra-20261109-048",
+    "lemma": "самолёт",
+    "answer": "самолёт",
+    "text": "Летит птица-небылица,\nА внутри народ сидит,\nМеж собою говорит.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_samolet.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 9,
+      "characters": 62,
+      "lines": 3
+    },
+    "short_clue_candidate": false
   },
   {
     "id": "riddle-568f2f5431b937b009ab240c",
@@ -18357,6 +18537,1506 @@
       "words": 13,
       "characters": 82,
       "lines": 5
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-7a6511360aba2c7158095e7c",
+    "word_id": "ru-plant-20261104-d0b1d0b5d180d191d0b7d0b0",
+    "lemma": "берёза",
+    "answer": "берёза",
+    "text": "В белом сарафане\nВстала на поляне,\nЛетели синицы,\nСели на косицы.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_berezu.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 11,
+      "characters": 65,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-e7bb23c8bb028fd1cf77127b",
+    "word_id": "ru-plant-20261104-d0bbd0b8d0bfd0b0",
+    "lemma": "липа",
+    "answer": "липа",
+    "text": "С моего цветка берёт\nПчёлка самый вкусный мёд.\nА меня все ж обижают:\nШкуру тонкую сдирают.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_lipu.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 16,
+      "characters": 90,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-6ba7603ddb031875b80c43e6",
+    "word_id": "ru-plant-20261104-d181d0bed181d0bdd0b0",
+    "lemma": "сосна",
+    "answer": "сосна",
+    "text": "Все знают, что у елки\nНе листья, а иголки,\nИ так же, как она\nС иголками...",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_sosnu.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 16,
+      "characters": 74,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-4ac929abe14105f08fd59dc1",
+    "word_id": "lex-v2-d0b5d0bdd0bed182",
+    "lemma": "енот",
+    "answer": "енот",
+    "text": "Симпатичен, сер, усат,\nХвост — шлагбаум полосат.\nПищу грязной не грызёт —\nМоет всё в воде...",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_enota.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 16,
+      "characters": 92,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-270dbf9880b6c32c5439bd4a",
+    "word_id": "lex-v2-d0bbd0bed181d18c",
+    "lemma": "лось",
+    "answer": "лось",
+    "text": "Кто по зарослям идет,\nНа ходу листву жует?\nЛучше с ним гулять поврозь.\nЭтот зверь — рогатый...",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_losya.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 17,
+      "characters": 94,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-2ac0e2dda6eb27814e279c31",
+    "word_id": "ru-r-add-d182d0b0d180d0b0d0bad0b0d0bd",
+    "lemma": "таракан",
+    "answer": "таракан",
+    "text": "Где немытая посуда,\nТам усач живет не худо.\nИ в кастрюли, и в стакан\nВлезет рыжий...",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_tarakana.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 16,
+      "characters": 84,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-f180f372045964400b72e96f",
+    "word_id": "ru-plant-20261104-d0bbd0b8d0bbd0b8d18f",
+    "lemma": "лилия",
+    "answer": "лилия",
+    "text": "Загадки\nРастительный мир\nЦветы",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_liliyu.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 4,
+      "characters": 30,
+      "lines": 3
+    },
+    "short_clue_candidate": true
+  },
+  {
+    "id": "riddle-35e97cbb2f7568c36140c701",
+    "word_id": "ru-plant-20261104-d182d18ed0bbd18cd0bfd0b0d0bd",
+    "lemma": "тюльпан",
+    "answer": "тюльпан",
+    "text": "Из луковки вырос,\nНо в пищу негож.\nНа яркий стаканчик\nЦветок тот похож.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_tulpan.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 13,
+      "characters": 71,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-584afc0d0c055d707ae51454",
+    "word_id": "lex-v2-d0b0d0bad183d0bbd0b0",
+    "lemma": "акула",
+    "answer": "акула",
+    "text": "Море синее прекрасно,\nТолько плавать в нем опасно!\nКак бы вас не «хватанула»\nКровожадная...",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_akulu.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 14,
+      "characters": 91,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-baaaec9e0cc06463d2283a67",
+    "word_id": "ru-plant-20261104-d0b0d0bdd0b0d0bdd0b0d181",
+    "lemma": "ананас",
+    "answer": "ананас",
+    "text": "Далеко на юге где-то\nОн растет зимой и летом.\nУдивит собою нас\nТолстокожий...",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_ananas.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 13,
+      "characters": 77,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-cdfc50d20a94c57641e1fecf",
+    "word_id": "image-pack-20261120-d2c46b77a8b0",
+    "lemma": "бублик",
+    "answer": "бублик",
+    "text": "Кольцо не простое,\nКольцо золотое,\nБлестящее, хрустящее,\nВсем на загляденье…\nНу и объеденье!",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_bublik.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 13,
+      "characters": 92,
+      "lines": 5
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-4516d36b737186b001d93a49",
+    "word_id": "ru-r-add-d0b2d0b0d0bcd0bfd0b8d180",
+    "lemma": "вампир",
+    "answer": "вампир",
+    "text": "Ночью ходит,\nДнём спит.\nКак вечер подходит,\nЗа всеми следит.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_vampira.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 10,
+      "characters": 60,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-7c0456bff039ac81b354f37d",
+    "word_id": "ru-home-20261105-703041d7",
+    "lemma": "верёвка",
+    "answer": "верёвка",
+    "text": "Скорчится — с кошку,\nА растянется — с дорожку.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_verevku.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 9,
+      "characters": 46,
+      "lines": 2
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-2b60e4a4a0711aa70887960c",
+    "word_id": "ru-home-20261105-442b0155",
+    "lemma": "вешалка",
+    "answer": "вешалка",
+    "text": "Длинный парень у стены,\nКости с рёбрами видны,\nРуки тонкие, как палки,\nСмотрится смешно и жалко,\nВсе его одеть хотят,\nИ пальто, плащи и куртки\nПопадают ему в руки.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_veshalku.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 29,
+      "characters": 163,
+      "lines": 7
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-f7442f00382c5e47e9c0ef11",
+    "word_id": "ru-r-add-d0b2d180d0b0d182d0b0d180d18c",
+    "lemma": "вратарь",
+    "answer": "вратарь",
+    "text": "Ворот не открывает,\nВорот не закрывает,\nСамоотверженно он сам\nВорота охраняет.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_vratarya.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 11,
+      "characters": 78,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-214b70a1fd31a8869fb6fcd0",
+    "word_id": "ru-noun-20261109-0027",
+    "lemma": "галстук",
+    "answer": "галстук",
+    "text": "Яркая, короткая\nТканая бородка,\nПо рубашке бежит,\nНа груди лежит.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_galstuk.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 10,
+      "characters": 65,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-c7a393e66dd8fb2ba719ae28",
+    "word_id": "ru-home-20261105-e3e0c479",
+    "lemma": "гвоздь",
+    "answer": "гвоздь",
+    "text": "Бьют Ермилку\nЧто есть сил по затылку,\nА он не плачет,\nТолько ножку прячет.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_gvozdi.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 14,
+      "characters": 74,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-03304286d97e2b3f8824ce24",
+    "word_id": "ru-r-add-d0b3d180d0b0d0b1d0bbd0b8",
+    "lemma": "грабли",
+    "answer": "грабли",
+    "text": "Стоят в один ряд\nОстрые пальчики —\nЦап-царапки:\nПодбирай охапки.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_grabli.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 10,
+      "characters": 64,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-1240758ad821cc48d602a312",
+    "word_id": "ru-r-extra-026",
+    "lemma": "гранат",
+    "answer": "гранат",
+    "text": "Что за плод — шкатулочка с секретом!\nСемена — стекляшки на вид,\nВсе прозрачные, все розового цвета,\nПотрясешь, как странно, не звенит.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_granat.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 22,
+      "characters": 134,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-9461d69ac8798c2353ab14e3",
+    "word_id": "lex-v2-d0b3d180d183d0b4d18c",
+    "lemma": "грудь",
+    "answer": "грудь",
+    "text": "Белый лебедь,\nНа блюде не был,\nНожом не рушен,\nА всяк его кушал.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_grud.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 13,
+      "characters": 64,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-5626f63eef116da6ae5e3763",
+    "word_id": "ru-home-20261105-fc4de587",
+    "lemma": "духовка",
+    "answer": "духовка",
+    "text": "Попало наше тесто\nВ горячее место.\nПопало —\nНе пропало,\nРумяной булкой стало.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_duhovku.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 13,
+      "characters": 77,
+      "lines": 5
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-66a663ee09aee6e78e94509d",
+    "word_id": "ru-r-add-d0b6d183d180d0b0d0b2d0bbd18c",
+    "lemma": "журавль",
+    "answer": "журавль",
+    "text": "Длинноногий, длинношеий,\nДлинноклювый, телом серый,\nА затылок голый, красный,\nБродит по болотам грязным,\nЛовит в них лягушек,\nБестолковых попрыгушек.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_zhuravlya.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 19,
+      "characters": 149,
+      "lines": 6
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-3826b38ff4b1b305cd61dfd2",
+    "word_id": "ru-plant-20261104-d0bad0b0d0b1d0b0d187d0bed0ba",
+    "lemma": "кабачок",
+    "answer": "кабачок",
+    "text": "Лоснятся бока, ну, а хвостик — крючок.\nЯ знаю, что это созрел...",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_kabachok.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 12,
+      "characters": 64,
+      "lines": 2
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-d8406cc998eebbb8827b807c",
+    "word_id": "ru-new-20261102-0052",
+    "lemma": "катер",
+    "answer": "катер",
+    "text": "На море, в реках и озёрах\nЯ плаваю, проворный, скорый.\nСреди военных кораблей\nИзвестен лёгкостью своей.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_kater.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 16,
+      "characters": 103,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-f71ad948ee8f14226dd34ce1",
+    "word_id": "ru-home-20261105-1e54fdb5",
+    "lemma": "ковш",
+    "answer": "ковш",
+    "text": "Сам с вершок,\nГолова с горшок.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_kovsh.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 6,
+      "characters": 30,
+      "lines": 2
+    },
+    "short_clue_candidate": true
+  },
+  {
+    "id": "riddle-745f3456e60f3aceb6d73c2f",
+    "word_id": "ru-home-20261105-993dbbb3",
+    "lemma": "линейка",
+    "answer": "линейка",
+    "text": "На листы меня кладут,\nРовно линию ведут.\nБез меня черта, как змейка.\nКто же я, ответь?",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_lineyku.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 16,
+      "characters": 86,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-3f509c77bd0aa2603280ea2b",
+    "word_id": "ru-plant-20261104-d0bcd0b0d0ba",
+    "lemma": "мак",
+    "answer": "мак",
+    "text": "В платье зелёном\nИ шапочке красной\nСтепь украшаю\nНарядом атласным.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_mak.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 10,
+      "characters": 66,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-468805a02fea1c877402d61a",
+    "word_id": "ru-home-20261105-6329bf55",
+    "lemma": "метла",
+    "answer": "метла",
+    "text": "Много дружных ребят\nНа одном столбе сидят.\nКак начнут они резвиться —\nТолько пыль вокруг клубится.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_metlu.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 16,
+      "characters": 98,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-7e6b88ec48fb939871cc9478",
+    "word_id": "ru-r-064",
+    "lemma": "расчёска",
+    "answer": "расчёска",
+    "text": "Зубастая пила\nВ лес густой пошла.\nВесь лес обходила,\nНичего не спилила.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_raschesku.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 12,
+      "characters": 71,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-0fac6150234ca96a702feb6f",
+    "word_id": "ru-plant-20261104-d180d0b5d0b4d18cd0bad0b0",
+    "lemma": "редька",
+    "answer": "редька",
+    "text": "Стоит урода\nПосреди огорода,\nНа всех зла,\nА всем мила.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_redku.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 10,
+      "characters": 54,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-62a22c35094445a164408aca",
+    "word_id": "ru-plant-20261104-d180d0b5d0bfd0b0",
+    "lemma": "репа",
+    "answer": "репа",
+    "text": "В землю бросишь крошку,\nПолежит она немножко,\nИ гляди — уже растёт\nСамоварчик-корнеплод.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_repu.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 13,
+      "characters": 88,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-ab2026ffc914a7a3d6a3104b",
+    "word_id": "ru-new-20261102-0015",
+    "lemma": "родник",
+    "answer": "родник",
+    "text": "Он без рук, он без ног\nИз земли пробиться смог,\nНас он летом, в самый зной,\nЛедяной поит водой.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_rodnik.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 19,
+      "characters": 95,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-ceae264daabe0d738ab4c555",
+    "word_id": "ru-r-add-d180d0bed181d0b0",
+    "lemma": "роса",
+    "answer": "роса",
+    "text": "Утром бусы засверкали,\nВсю страну собой заткали,\nА пошли искать их днём,\nИщем, ищем — не найдём.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_rosu.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 17,
+      "characters": 96,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-84d1c24e9d92dc3dfeea0a9b",
+    "word_id": "ru-plant-20261104-d181d0b2d191d0bad0bbd0b0",
+    "lemma": "свёкла",
+    "answer": "свёкла",
+    "text": "Красный сапог в земле горит.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_sveklu.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "unclassified",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 5,
+      "characters": 28,
+      "lines": 1
+    },
+    "short_clue_candidate": true
+  },
+  {
+    "id": "riddle-dd33e1929d893224b12268ef",
+    "word_id": "ru-r-075",
+    "lemma": "светофор",
+    "answer": "светофор",
+    "text": "Зорко смотрит постовой\nЗа широкой мостовой.\nКак посмотрит глазом красным —\nОстановятся все сразу.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_svetofor.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 14,
+      "characters": 97,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-dd70dbfe5655947d7bfdc18e",
+    "word_id": "lex-v2-d181d0b8d0bdd0b8d186d0b0",
+    "lemma": "синица",
+    "answer": "синица",
+    "text": "Спинкою зеленовата,\nЖивотиком желтовата,\nЧёрненькая шапочка\nИ полоска шарфика.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_sinicu.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 9,
+      "characters": 78,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-f6a2574fe8ad2cb9d8517afd",
+    "word_id": "ru-noun-20261109-0042",
+    "lemma": "скакалка",
+    "answer": "скакалка",
+    "text": "Воздух режет ловко-ловко,\nПалка справа, слева палка,\nНу а между них веревка.\nЭто длинная...",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_skakalku.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 14,
+      "characters": 91,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-3c3519dd8760cdff9127e81d",
+    "word_id": "ru-home-20261105-9c11b779",
+    "lemma": "скатерть",
+    "answer": "скатерть",
+    "text": "На срубленном да пиленом\nТканое положено,\nДа на всех помножено.\nЧто от земли родится —\nНа тканое годится.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_skatert.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 18,
+      "characters": 105,
+      "lines": 5
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-ae4a80426833c9ab50acbce3",
+    "word_id": "ru-r-077",
+    "lemma": "сковорода",
+    "answer": "сковорода",
+    "text": "Что всегда масляно?",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_skovorodu.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "unclassified",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 3,
+      "characters": 19,
+      "lines": 1
+    },
+    "short_clue_candidate": true
+  },
+  {
+    "id": "riddle-41b74614a967a30449639708",
+    "word_id": "ru-noun-extra-20261109-038",
+    "lemma": "снежинка",
+    "answer": "снежинка",
+    "text": "Дом ее на белой туче,\nНо ей страшен солнца лучик.\nСеребристая пушинка,\nШестигранная...",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_snezhinku.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 13,
+      "characters": 86,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-883e2e40d7eac034ac607e10",
+    "word_id": "lex-v2-d181d0bed0bbd0bed0b2d0b5d0b9",
+    "lemma": "соловей",
+    "answer": "соловей",
+    "text": "Кто без нот и без свирели\nЛучше всех выводит трели,\nГолосистее, нежней?\nКто же это?...",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_soloviya.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 15,
+      "characters": 86,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-911061d04547e8f91b5019dd",
+    "word_id": "ru-r-078",
+    "lemma": "страус",
+    "answer": "страус",
+    "text": "Эта птица не поет,\nЛишь в Австралии живет.\nПерья белые, как парус.\nБыстро бегать может...",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_strausa.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 15,
+      "characters": 89,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-3bc265ea4d2c1f0ae39b3611",
+    "word_id": "ru-plant-20261104-d182d0bed0bfd0bed0bbd18c",
+    "lemma": "тополь",
+    "answer": "тополь",
+    "text": "Из деревьев ранним летом\nВдруг снежинки запорхают,\nНо не радует нас это —\nМы от этого чихаем.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_topol.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 17,
+      "characters": 93,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-f6c20e143b266719c95c62e7",
+    "word_id": "ru-plant-20261104-d182d18bd0bad0b2d0b0",
+    "lemma": "тыква",
+    "answer": "тыква",
+    "text": "Золотая голова\nВелика, тяжела.\nЗолотая голова\nОтдохнуть прилегла.\nГолова велика,\nТолько шея тонка.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_tykvu.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 13,
+      "characters": 98,
+      "lines": 6
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-bbec9c93d6d8c1abe05e9f25",
+    "word_id": "lex-v2-d182d18ed0bbd0b5d0bdd18c",
+    "lemma": "тюлень",
+    "answer": "тюлень",
+    "text": "Кто живет в морях холодных,\nСреди айсбергов огромных?\nШевельнуться ему лень,\nСпит весь день на льду...",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_tyulenya.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 16,
+      "characters": 102,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-bcc031a07b51643e6ec5edb8",
+    "word_id": "ru-r-091",
+    "lemma": "узор",
+    "answer": "узор",
+    "text": "Дунул ветер, и мороз\nСнег нам с севера принёс.\nТолько вот с тех самых пор\nНа стекле моём...",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_uzor.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 18,
+      "characters": 91,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-2aee9f6f8644313ae44a6ef3",
+    "word_id": "ru-new-20261102-0044",
+    "lemma": "фломастер",
+    "answer": "фломастер",
+    "text": "Космонавтов на Луне\nИли кошку на окне\nРисовать поможет мастер.\nКак зовут его?...",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_flomaster.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 13,
+      "characters": 80,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-faea09dfc464bda22a299e0f",
+    "word_id": "ru-new-20261108-4f67adafc5",
+    "lemma": "шуба",
+    "answer": "шуба",
+    "text": "Пушистый сугроб,\nВ него залез —\nИ в нём тепло,\nТело облепил,\nОт мороза укрыл.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_shubu.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 15,
+      "characters": 77,
+      "lines": 5
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-88c55aa9ab42fb9d6249f2e3",
+    "word_id": "ru-home-20261105-f150bd5b",
+    "lemma": "щётка",
+    "answer": "щётка",
+    "text": "Вроде ёжика на вид,\nНо не просит пищи.\nПо одежде пробежит—\nИ одежда станет чище.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_schetku.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 15,
+      "characters": 80,
+      "lines": 4
+    },
+    "short_clue_candidate": false
+  },
+  {
+    "id": "riddle-59f8b98712d49687092c5ffb",
+    "word_id": "lex-v2-d18fd0b3d0bdd191d0bdd0bed0ba",
+    "lemma": "ягнёнок",
+    "answer": "ягнёнок",
+    "text": "У тигрицы есть тигрёнок,\nУ козы — козлёнок,\nУ кошки — котёнок,\nУ овечки?",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_yagnenka.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 14,
+      "characters": 72,
+      "lines": 4
     },
     "short_clue_candidate": false
   }
