@@ -160,12 +160,12 @@
 #connected-frame .tab-wood{fill:url(#window-wood-grain);opacity:var(--wood-opacity);stroke:none}
 #connected-frame .tab-paper{fill:var(--bookmark-color);stroke:var(--window-dark);stroke-width:1}
 #connected-frame .tab-paper-grain{fill:url(#window-paper-grain);opacity:.42;stroke:none}
-#connected-frame .inactive-tab[data-tab=components]{--bookmark-color:color-mix(in srgb,var(--paper) 68%,var(--tab))}
-#connected-frame .inactive-tab[data-tab=motion]{--bookmark-color:color-mix(in srgb,var(--paper) 64%,var(--frame-mid))}
-#connected-frame .inactive-tab[data-tab=card-gallery]{--bookmark-color:color-mix(in srgb,var(--paper) 78%,var(--accent))}
-:root[data-theme=forest] #connected-frame .inactive-tab[data-tab=components]{--bookmark-color:#f3dca8}
-:root[data-theme=forest] #connected-frame .inactive-tab[data-tab=motion]{--bookmark-color:#c5d9a1}
-:root[data-theme=forest] #connected-frame .inactive-tab[data-tab=card-gallery]{--bookmark-color:#e2be94}
+#connected-frame .inactive-tab[data-bookmark=components]{--bookmark-color:color-mix(in srgb,var(--paper) 68%,var(--tab))}
+#connected-frame .inactive-tab[data-bookmark=motion]{--bookmark-color:color-mix(in srgb,var(--paper) 64%,var(--frame-mid))}
+#connected-frame .inactive-tab[data-bookmark=card-gallery]{--bookmark-color:color-mix(in srgb,var(--paper) 78%,var(--accent))}
+:root[data-theme=forest] #connected-frame .inactive-tab[data-bookmark=components]{--bookmark-color:#f3dca8}
+:root[data-theme=forest] #connected-frame .inactive-tab[data-bookmark=motion]{--bookmark-color:#c5d9a1}
+:root[data-theme=forest] #connected-frame .inactive-tab[data-bookmark=card-gallery]{--bookmark-color:#e2be94}
 .face.shared-card-render{padding:0;border:0;background:none;box-shadow:none;isolation:isolate;overflow:visible}
 .face.shared-card-render::before,.face.shared-card-render::after{content:none}
 .fan-card-art{position:absolute;inset:0;display:block;pointer-events:none}

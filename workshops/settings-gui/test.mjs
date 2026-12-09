@@ -21,7 +21,7 @@ for(const [width,height] of [[1920,1080],[1366,768],[844,390],[390,844]]){
  await page.locator('#timer').click();assert(await page.locator('#limit-pop').isVisible());assert.equal(await page.locator('#timer').getAttribute('class'),'limit');
  await page.locator('#limit-value').focus();await page.keyboard.press('End');assert(await page.locator('#timer').evaluate(e=>e.classList.contains('active')));
  await page.locator('#lives').click();await page.locator('#limit-value').focus();await page.keyboard.press('Home');await page.keyboard.press('ArrowRight');assert.equal(await page.locator('#heart-count').textContent(),'3');
- await page.locator('[data-tab=motion]').click();assert(!(await page.locator('#limit-pop').isVisible()));
+ await page.locator('.tabs button[data-tab=motion]').click();assert(!(await page.locator('#limit-pop').isVisible()));
  await page.locator('.fan-card-art > svg').first().waitFor({state:'attached'});assert.equal(await page.locator('.fan-card-art > svg image[href="card-pencil.webp"]').count(),3);
  await page.locator('.pair .face').click();await page.locator('.pair [data-value=outline]').click();assert(await page.locator('.pair img').evaluate(e=>e.src.endsWith('outline.webp')));
  await page.locator('.center .caption-toggle').click();assert((await page.locator('.caption-toggle').textContent()).includes('лиса'));
@@ -34,7 +34,7 @@ for(const [width,height] of [[1920,1080],[1366,768],[844,390],[390,844]]){
 }
 assert(!failed.length,failed.join('\n'));assert(!errors.length,errors.join('\n'));assert(!requests.some(r=>/library\.json|semantic-graph\.json/.test(r)),'Unexpected library download');await page.setViewportSize({width:1366,height:768});
 await page.goto('http://127.0.0.1:8765/preview/gui-workshop/');
-await page.locator('[data-tab=card-gallery]').click();
+await page.locator('.tabs button[data-tab=card-gallery]').click();
 await page.locator('.workshop-card').first().waitFor();
 const metrics=await page.evaluate(()=>fetch('card-metrics.json').then(r=>r.json()));console.log('Coverage',JSON.stringify(metrics));assert(metrics.measured===12,'Not enough original Plotcaster corners measured');for(const m of Object.values(metrics.motifs).filter(m=>m.coverage!=null)){assert(m.size>0&&m.size<=56);assert(Math.abs(m.coverage-metrics.target)<.10)}
 assert.equal(await page.locator('.workshop-card').count(),8);
@@ -64,5 +64,5 @@ await page.screenshot({path:'screens/card-detail.png'});
 const before=await page.locator('.workshop-card > svg').first().getAttribute('data-corner-color');
 await page.locator('[data-role-index="2"]').evaluate(e=>{e.value='#c1ebcd';e.dispatchEvent(new Event('change',{bubbles:true}))});
 const after=await page.locator('.workshop-card > svg').first().getAttribute('data-corner-color');assert.notEqual(before,after);
-await page.locator('[data-tab=motion]').click();await page.locator('.fan-card-art > svg').first().waitFor({state:'attached'});assert.equal(await page.locator('.fan-card-art > svg').first().getAttribute('data-corner-color'),after);await page.screenshot({path:'screens/shared-card-motion.png'});
+await page.locator('.tabs button[data-tab=motion]').click();await page.locator('.fan-card-art > svg').first().waitFor({state:'attached'});assert.equal(await page.locator('.fan-card-art > svg').first().getAttribute('data-corner-color'),after);await page.screenshot({path:'screens/shared-card-motion.png'});
 assert(!failed.length,failed.join('\n'));assert(!errors.length,errors.join('\n'));await browser.close();
