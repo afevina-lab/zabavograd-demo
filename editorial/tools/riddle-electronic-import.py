@@ -132,11 +132,14 @@ def main():
     recovering=bool(previous_index) and not saved_electronic
     batch_size=25
     groups=collections.defaultdict(list);seen=set();stat=collections.Counter()
+    rejected_path=out/"rejected-riddles.json"
+    rejected_hashes={r["normalized_text_sha256"] for r in json.loads(rejected_path.read_text())} if rejected_path.exists() else set()
     def put(row):
         w=byid.get(row["word_id"])
         if not w or not cap(w) or BAD.search(row["text"]):stat["excluded"]+=1;return
         if row["source_id"].startswith("dal-") and norm(w["lemma"])=="морда":stat["excluded"]+=1;return
         k=key(row["text"])
+        if hashlib.sha256(k.encode()).hexdigest() in rejected_hashes:stat["human_rejected_text"]+=1;return
         if k in seen:stat["duplicate"]+=1;return
         seen.add(k);groups[w["id"]].append(row)
     for row in old:put(row)

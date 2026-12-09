@@ -1,0 +1,76 @@
+{
+  "source_blob_sha": "c48b5954510fa9b2f44aa97d41d83aab5e2ad5a5",
+  "reviewed": 495,
+  "accepted": 200,
+  "rejected_removed": 295,
+  "pending_reviewed_snapshot": 0,
+  "retained_total": 200,
+  "covered_word_ids": 101,
+  "reimport_blocklist_count": 295,
+  "corrections": [
+    {
+      "id": "riddle-0d3bdb4f030bcf370fb90e56",
+      "old_word_id": "lex-v2-d0bed0bbd0b5d0bdd18c",
+      "answer": "северный олень",
+      "exact_lemma_candidates": [],
+      "exact_illustration_candidates": [
+        {
+          "word_id": "lex-v2-d0bed0bbd0b5d0bdd18c",
+          "sense_id": "lex-v2-d0bed0bbd0b5d0bdd18c-sense",
+          "variant_id": "image-pack-20261204-severnyy-olen-image",
+          "src": "/assets/words/severnyy-olen-20261204.webp"
+        }
+      ],
+      "new_word_id": "lex-v2-d0bed0bbd0b5d0bdd18c",
+      "binding_status": "exact_specific_illustration",
+      "answer_illustration": {
+        "sense_id": "lex-v2-d0bed0bbd0b5d0bdd18c-sense",
+        "variant_id": "image-pack-20261204-severnyy-olen-image",
+        "src": "/assets/words/severnyy-olen-20261204.webp"
+      }
+    },
+    {
+      "id": "riddle-c919744c5f31e4e18c09dd6a",
+      "old_word_id": "lex-v2-d0bfd0b0d183d0ba",
+      "answer": "паучок",
+      "exact_lemma_candidates": [],
+      "new_word_id": "lex-v2-d0bfd0b0d183d0ba",
+      "binding_status": "exact_answer_saved_form_link_pending",
+      "answer_illustration": null
+    }
+  ],
+  "comparison": {
+    "accepted": {
+      "count": 200,
+      "mean_words": 13.8,
+      "mean_lines": 3.8,
+      "ends_ellipsis": 57,
+      "one_line": 1,
+      "source": {
+        "riddle-su-owner-authorized": 99,
+        "zagadki-otveti-owner-authorized": 101
+      },
+      "forms": {
+        "verse_candidate": 199,
+        "unclassified": 1
+      }
+    },
+    "rejected": {
+      "count": 295,
+      "mean_words": 11.7,
+      "mean_lines": 3.5,
+      "ends_ellipsis": 23,
+      "one_line": 19,
+      "source": {
+        "zagadki-otveti-owner-authorized": 97,
+        "riddle-su-owner-authorized": 187,
+        "dal-wikisource-2242965": 11
+      },
+      "forms": {
+        "verse_candidate": 276,
+        "unclassified": 19
+      }
+    }
+  },
+  "published_to_games": 0
+}
