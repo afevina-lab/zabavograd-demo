@@ -1,0 +1,55 @@
+name: Profession subgroups and hidden lexical topics
+on:
+  push:
+    branches: ['library/category-fill-20261209']
+    paths:
+      - '.github/workflows/profession-subgroups.yml'
+      - 'editorial/tools/profession-subgroups.cjs'
+      - 'src/settings/topic-navigation.ts'
+      - 'tests/profession-topic-navigation.test.ts'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fill-missing-categories
+  cancel-in-progress: false
+jobs:
+  validate:
+    if: github.ref_name == 'library/category-fill-20261209'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Stage profession taxonomy
+        run: |
+          set -euo pipefail
+          node --check editorial/tools/profession-subgroups.cjs
+          node editorial/tools/profession-subgroups.cjs "$RUNNER_TEMP/profession-candidate" "$RUNNER_TEMP/profession-report.json"
+          if test -d "$RUNNER_TEMP/profession-candidate"; then rm -rf outputs/library-modules; mv "$RUNNER_TEMP/profession-candidate" outputs/library-modules; fi
+      - name: Validate library and topic navigation
+        run: |
+          set -euo pipefail
+          node scripts/sync-runtime.cjs
+          node scripts/check-library-v2.cjs
+          node --experimental-strip-types --test tests/profession-topic-navigation.test.ts tests/settings-album.test.ts tests/material-eligibility-regression.test.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: profession-report
+          path: ${{ runner.temp }}/profession-report.json
+          if-no-files-found: warn
+      - name: Store validated taxonomy
+        run: |
+          set -euo pipefail
+          git fetch origin library/category-fill-20261209
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/library/category-fill-20261209)"
+          cp "$RUNNER_TEMP/profession-report.json" editorial/reports/profession-subgroups-20261209.json
+          git add -- outputs/library-modules editorial/reports/profession-subgroups-20261209.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Validate profession subgroups and internal sport taxonomy'
+          git push origin HEAD:library/category-fill-20261209
