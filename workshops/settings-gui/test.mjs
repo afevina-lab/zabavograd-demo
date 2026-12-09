@@ -31,7 +31,7 @@ assert(!failed.length,failed.join('\n'));assert(!errors.length,errors.join('\n')
 await page.goto('http://127.0.0.1:8765/preview/gui-workshop/');
 await page.locator('[data-tab=card-gallery]').click();
 await page.locator('.workshop-card').first().waitFor();
-const metrics=await page.evaluate(()=>fetch('card-metrics.json').then(r=>r.json()));console.log('Coverage',JSON.stringify(metrics));assert(metrics.measured>=10,'Not enough original Plotcaster corners measured');for(const m of Object.values(metrics.motifs).filter(m=>m.coverage!=null)){assert(m.size>0&&m.size<=56);assert(Math.abs(m.coverage-metrics.target)<.10)}
+const metrics=await page.evaluate(()=>fetch('card-metrics.json').then(r=>r.json()));console.log('Coverage',JSON.stringify(metrics));assert(metrics.measured===12,'Not enough original Plotcaster corners measured');for(const m of Object.values(metrics.motifs).filter(m=>m.coverage!=null)){assert(m.size>0&&m.size<=56);assert(Math.abs(m.coverage-metrics.target)<.10)}
 assert.equal(await page.locator('.workshop-card').count(),8);
 assert.equal(await page.locator('[data-role-index]').count(),7);
 const art=()=>page.locator('.workshop-card .card-artwork').first().evaluate(e=>['x','y','width','height'].map(k=>e.getAttribute(k)));
@@ -40,6 +40,10 @@ await page.locator('#card-motif').selectOption('oak');
 await page.locator('[data-card-theme=autumn]').click();assert.equal(await page.locator('#card-motif').inputValue(),'oak');
 assert(await page.locator('.workshop-card').evaluateAll(cards=>cards.every(c=>c.querySelectorAll('.pc-corner').length===4&&new Set([...c.querySelectorAll('.pc-corner')].map(e=>e.dataset.size)).size===1&&c.querySelector('.card-corner-layer').getAttribute('clip-path').endsWith('inner)'))));
 assert.deepEqual(await art(),original);
+assert.equal(await page.locator('#card-motif option').count(),13);
+assert.equal(metrics.motifs.snow.inset,30);
+await page.locator('#card-motif').selectOption('snow');
+assert(await page.locator('.pc-corner > g > svg').evaluateAll(nodes=>nodes.every(n=>n.getAttribute('x')==='30'&&n.getAttribute('y')==='30')));
 await page.locator('#card-motif').selectOption('none');assert.equal(await page.locator('.pc-corner').count(),0);assert.deepEqual(await art(),original);
 await page.locator('#card-motif').selectOption('oak');await page.locator('#card-compare').click();
 assert.equal(await page.locator('.motif-choice').count(),metrics.measured+1);

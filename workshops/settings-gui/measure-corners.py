@@ -37,13 +37,14 @@ def measure(item):
             root=('t' if cy<=48 else 'b')+('l' if cx<=48 else 'r')
         if root[1]=='r':cropped=ImageOps.mirror(cropped)
         if root[0]=='b':cropped=ImageOps.flip(cropped)
+        inset=30 if key=='snow' else 24
         def coverage(size):
             w,h=cropped.size; ratio=size*N/max(w,h)
             mask=Image.new('L',clip.size)
-            mask.paste(cropped.resize((max(1,round(w*ratio)),max(1,round(h*ratio))),Image.Resampling.LANCZOS),(24*N,24*N))
+            mask.paste(cropped.resize((max(1,round(w*ratio)),max(1,round(h*ratio))),Image.Resampling.LANCZOS),(inset*N,inset*N))
             a=ImageChops.multiply(mask,clip)
             return 400*sum(i*n for i,n in enumerate(a.histogram()))/255/area
-        return key,dict(width=im.width,height=im.height,bbox=list(box),root=root,maximum=coverage(56)),coverage
+        return key,dict(width=im.width,height=im.height,bbox=list(box),root=root,inset=inset,maximum=coverage(56)),coverage
     except Exception as e:
         print('UNMEASURED',key,str(e))
         return key,dict(error=str(e)[:200],root=root if root!='auto' else 'tl'),None
