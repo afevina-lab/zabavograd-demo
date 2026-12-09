@@ -1,0 +1,2678 @@
+{
+  "corrections": [],
+  "eligibilityChanges": [
+    "candidate-lex-1e17c4299d02feb6d74b1dd8",
+    "candidate-lex-60d0b69bf80f4468537efdc3",
+    "candidate-lex-3f99a35c662bf6779a1de948",
+    "candidate-lex-103ae79216db382dd4644e4e",
+    "candidate-lex-365da744cdcb30973c3ad516",
+    "candidate-lex-d6c295fb7367ff0757210bb2",
+    "candidate-lex-6eda747421b6476f282a9812",
+    "candidate-lex-bbdf712553ca9c3ce823e536",
+    "candidate-lex-9cdacd2ad996197d3e670944",
+    "candidate-lex-454822a4a46d05eafacd3b10",
+    "candidate-lex-bd07067e9c84836c1778f576",
+    "candidate-lex-5d6df0f79b04e5a1d9a731a9",
+    "candidate-lex-c85465b189324480227655fd",
+    "candidate-lex-1d831d07306db1735ace6325",
+    "candidate-lex-b09f761b315b28850319310a",
+    "candidate-lex-7515d0beb70ec60f3fef1102",
+    "candidate-lex-8b8d91c9bbc660573a4bea41",
+    "candidate-lex-6d3691bc299d87d368b31080",
+    "candidate-lex-7bde002b59d3702c31cc8e65",
+    "candidate-lex-65c1b130d1be04855216eb96",
+    "candidate-lex-46d87eba8f16424e2e3f5557",
+    "candidate-lex-7022c1586c0a4ee04d48d338",
+    "candidate-lex-3d148775c3216421c6653b92",
+    "candidate-lex-236d84c1c3b522f4169a9c62",
+    "candidate-lex-de8b1df519911598369f95fd",
+    "candidate-lex-e35489f879726ed5fbe9ff79",
+    "candidate-lex-b598e6782493547b5ac6eedc",
+    "candidate-lex-5492dfbabbb03d64921b7fa5",
+    "candidate-lex-a67922f5d6fb0cb3506121e1",
+    "candidate-lex-3c0891ba15a1987bf2cbb11d",
+    "candidate-lex-ba451ae28fd172d54a425f9a",
+    "candidate-lex-565afde07de720431ea2832d",
+    "candidate-lex-82cce4d855d63d7eebf34deb",
+    "candidate-lex-9e4dd17ada5353ba1c2be4cc",
+    "candidate-lex-d229d4f0032a5cc2945722e4",
+    "candidate-lex-5744d22c65530b01ead1128c",
+    "candidate-lex-32367bfd4a1fa92eddef92d7",
+    "candidate-lex-9e24f10573d42545c0d72340",
+    "candidate-lex-f2e9bc72d6a3337ee4dfa849",
+    "candidate-lex-25edcc05244caa22c15543c2",
+    "candidate-lex-7bb8846dd7dc34d9cb81266d",
+    "candidate-lex-28ce1a8daa6b8f9448cd3453",
+    "candidate-lex-70d0b9810a4791a46b0db4d2",
+    "candidate-lex-024cd0a60faf2a8805b2fcd3",
+    "candidate-lex-7f7b600fcf95eff083b8f749",
+    "candidate-lex-9b22d67326e5ee7b98bfa0b6",
+    "candidate-lex-509117364668129ffdfe5d76",
+    "candidate-lex-69482c9d2804aa1a825cad2f",
+    "candidate-lex-e2063964612f37f76bec0ca2",
+    "candidate-lex-4c9c5272a05aa0aa3cfd99f0",
+    "candidate-lex-49c61db99d213050e1c51b14",
+    "candidate-lex-490ee1c6d5e4e9857c5ec214",
+    "candidate-lex-59fc512222bf902e5785a519",
+    "candidate-lex-8365dc3cebbcda6698f2c5b5",
+    "candidate-lex-4b426485f1c4aa4e2ccc8918",
+    "candidate-lex-f1bc74d5cccff43f9d90e56a",
+    "candidate-lex-0b4c467d1682f7374ac2ecb4",
+    "candidate-lex-d377b62c063dfd10b9fc0c06",
+    "candidate-lex-d95a2651638c832fa043cac6",
+    "candidate-lex-fe80773d8ca2dd4c9848bff0",
+    "candidate-lex-412929986a84f813b66698d2",
+    "candidate-lex-823c84e815e2a2795bac144a",
+    "candidate-lex-81afbeae4dc3a8f88b2cae40",
+    "candidate-lex-a6045c52e3717a9533e4f120",
+    "candidate-lex-f03ffc0cd79122e3eeb9867e",
+    "candidate-lex-db52c7288d9cf3676c1cf0a0",
+    "candidate-lex-0be7a43a7b95d094794d8ac4",
+    "candidate-lex-917e15e135ed34f3f86080f4",
+    "candidate-lex-09bb7a108926055eec494eb1",
+    "candidate-lex-a40a8af49ea66c1fdc85dfd3",
+    "candidate-lex-b36f2208bf3482662c828896",
+    "candidate-lex-a7feee1ed4b69e3cc07ce5f9",
+    "candidate-lex-50da89374fe5aca4e57a950a",
+    "candidate-lex-c0fbb94eeb7c819275312bf4",
+    "candidate-lex-1a93f78afb7274f9ded03a8c",
+    "candidate-lex-16671f72226afe221caf457e",
+    "candidate-lex-1d24da39d19b2224d7663356",
+    "candidate-lex-6118b88716c8c7e3144e24cd",
+    "candidate-lex-83bb66acb299fe4ba2169961",
+    "candidate-lex-62a63ffa4130bf533a99cd83",
+    "candidate-lex-9c1e2f991e55d70fff2a5537",
+    "candidate-lex-1b7876ed4f26df33d1b5cd5d",
+    "candidate-lex-75a0f26921120adad3cc76b2",
+    "candidate-lex-43d61c82a1cb6c6174cdddb7",
+    "candidate-lex-2cc8ebda357e932cc1655049",
+    "candidate-lex-5f7e329d78bff07e7fd8a5ea",
+    "candidate-lex-e43205c99ee856525ea48e6e",
+    "candidate-lex-50fc0e221825ae90264c0140",
+    "candidate-lex-e6880fae4b55adb843212698",
+    "candidate-lex-5229c7f4c8cc3784df875cda",
+    "candidate-lex-354eacd2a030640250ed8276",
+    "candidate-lex-4838b45d68d6bf62ffc3882f",
+    "candidate-lex-53cdbc0297e058e74c64b425",
+    "candidate-lex-9727df6ff53fc9ac9d91937d",
+    "candidate-lex-bb55e10bcfdc84024eb4b53a",
+    "candidate-lex-e3d9042eede774f240b0978a",
+    "candidate-lex-b6e42f0b3eb3df9fbe84ab58",
+    "candidate-lex-0efcd378035fbc83943449cf",
+    "candidate-lex-81685b6e2cc822268473c027",
+    "candidate-lex-c4e567da08500f2cfb27204c",
+    "candidate-lex-dc979b06b51f554adbd9594e",
+    "candidate-lex-87d339ae543269dedc8a59ae",
+    "candidate-lex-6687d3f9130bc13bb0eebc6f",
+    "candidate-lex-d3c6d34e7c859c856ea3fbb2",
+    "candidate-lex-f2117d3f8f99128b790420db",
+    "candidate-lex-9e1f3f7978088ee85aa4f0e1",
+    "candidate-lex-1a16e4693e9a8d3715cd7fd2",
+    "candidate-lex-642a40bb0a134ae7404cb0bb",
+    "candidate-lex-e3181aec1e6af1223a1e0ae3",
+    "candidate-lex-9be3ffd863e83734cd1472d5",
+    "candidate-lex-d4594f8bc221635048abb24d",
+    "candidate-lex-bb51498f1eb761fcae9c0eee",
+    "candidate-lex-e2fe71c02f32ea1e2faf4806",
+    "candidate-lex-c2a056fe42e8503dfab51e89",
+    "candidate-lex-a272a44f3883389f9ece2d5a",
+    "candidate-lex-b7009d90a82934ae3b8942d5",
+    "candidate-lex-d383e13fa3dc9702aee4ffd3",
+    "candidate-lex-222f2b0f58513bbafb421c81",
+    "candidate-lex-169a6e937ec5654ca56c15f2",
+    "candidate-lex-1ba163323f93cb947a7ae8bd",
+    "candidate-lex-696263d56c1af5f84e6bfcd7",
+    "candidate-lex-7ed2f9c1b455bd234ff9e17e",
+    "candidate-lex-b4a69f30c11c5e64bd5d450b",
+    "candidate-lex-2059d708107f0fad9b36c0bd",
+    "candidate-lex-5b4a13193db0da1067f42eda",
+    "candidate-lex-0d3f86ec144f4bede959e0ad",
+    "candidate-lex-add4963d4274874e3488fd36",
+    "candidate-lex-8d84a536dbec55ddd544996c",
+    "candidate-lex-0c3828530e79609411d8f42f",
+    "candidate-lex-b035bb757e158613dab9cb91",
+    "candidate-lex-e48d4076379f32614bdb783d",
+    "candidate-lex-d9dab6fa59415d7fe27d0df0",
+    "candidate-lex-e3cd284deba04a89988da57f",
+    "candidate-lex-c40937226eff047c220d180f",
+    "candidate-lex-39765677b3397e839b941bf1",
+    "candidate-lex-30300ef3dc09e72b2d192705",
+    "candidate-lex-f9283792189a20245872b475",
+    "candidate-lex-a9dabaa50d6f059f15389c44",
+    "candidate-lex-1ca8247e9395c89754fb0c23",
+    "candidate-lex-2ad9731e5f6c701ed4f9497f",
+    "candidate-lex-917ce2a1bf550e3ede3a2560",
+    "candidate-lex-89a20c7a0ccaa26e343f5ef3",
+    "candidate-lex-bfd0b885130c49839de1d3d9",
+    "candidate-lex-1bcdea8800ba26b115229b82",
+    "candidate-lex-4a4d17c0f8c85d658bbbf4ff",
+    "candidate-lex-8e9484d87d7e3d9008d704c2",
+    "candidate-lex-937d15ca0285fe01b6eabbd7",
+    "candidate-lex-93186b3d686f03b2205c6c00",
+    "candidate-lex-bc5c10f38590a455c6d8d972",
+    "candidate-lex-efac45c58da8fd5ddb3c2df0",
+    "candidate-lex-c91e443a380db3aa2aaa20f1",
+    "candidate-lex-7e9f7b41867cef15e2a3e03f",
+    "candidate-lex-b072e55e8d9b10c3695d7c7d",
+    "candidate-lex-a4e73aec0311fff6cf5fefb0",
+    "candidate-lex-69aa11902e6c20c238717ff4",
+    "candidate-lex-4435355bf953c3b35e81026e",
+    "candidate-lex-60793d6d4a6581435b8d4d89",
+    "candidate-lex-47fdedf191dffff6258baf0f",
+    "candidate-lex-32c2508b21a709bca85cef0d",
+    "candidate-lex-5bfc6e09f826e96bc78ffe33",
+    "candidate-lex-961a978d7815894e494c31f9",
+    "candidate-lex-0b050eccce62f432fea0f463",
+    "candidate-lex-fabefb8a4ef6d2e0187e5266",
+    "candidate-lex-4f75f53f29b284ee5475e8c7",
+    "candidate-lex-ce541d54dd94b7fff85569ee",
+    "candidate-lex-c03e913cc51d57e047696ecf",
+    "candidate-lex-3d67ef01160e27f31a1831d7",
+    "candidate-lex-20527852e5a2b5ba97dfd733",
+    "candidate-lex-8b141338b57aa243998cfa83",
+    "candidate-lex-a461945b76e7640d88c4ea99",
+    "candidate-lex-4afe1c8d865317c1f7b9cd56",
+    "candidate-lex-f448d47ae004d5e42131f353",
+    "candidate-lex-af786f250ac114f4935c5cec",
+    "candidate-lex-aafe4e9bc38aaecb220903c3"
+  ],
+  "source_commit": "aa6a0191e9d1c0f61978179f9f7a95541bb44194",
+  "source_sha256": "c89e8f0e53ce1e5d8b1cb029ed5a41d4f5f6c47819ccc23b5d777b594473c2b6",
+  "before": 153,
+  "after": 1,
+  "changes": [
+    {
+      "id": "candidate-lex-ec3a353b22a9a224787f2f97",
+      "lemma": "свет",
+      "categories": [
+        {
+          "path": "Природа и окружающий мир/Явления",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-3cc96c1e4ede5c3cebb5fa92",
+      "lemma": "голос",
+      "categories": [
+        {
+          "path": "Природа и окружающий мир/Звуки",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-568bad40741f77f892f01a9a",
+      "lemma": "удар",
+      "categories": [
+        {
+          "path": "Расширенный словарь/Абстрактные понятия/Движения тела и действия",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-36840f3d98f071f1ed3200a7",
+      "lemma": "вещь",
+      "categories": [
+        {
+          "path": "Обобщающие понятия",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-1f84ae53fadb9f932b3f630b",
+      "lemma": "мир",
+      "categories": [
+        {
+          "path": "Природа и окружающий мир/География/Понятия и символика",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-ea3c282f0bab685ffce915a1",
+      "lemma": "номер",
+      "categories": [
+        {
+          "path": "Математические представления/Числа и счёт/Понятия",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-3f542af68b9a39c97ee8c66e",
+      "lemma": "путь",
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Транспорт и специальная техника/Дорожные понятия",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-57a2a0052866038c347a0054",
+      "lemma": "команда",
+      "categories": [
+        {
+          "path": "Человек/Общение и отношения",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-ae5ea3164c7d1c75339b2a16",
+      "lemma": "кусок",
+      "categories": [
+        {
+          "path": "Расширенный словарь/Абстрактные понятия/Количество и состав",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-70df7085b658d355ef7144fa",
+      "lemma": "выход",
+      "categories": [
+        {
+          "path": "Дом и быт/Жилище/Части дома",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-666eb3d98cc894722865ba15",
+      "lemma": "шарик",
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Игрушки",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-ee8761834c8036d499f5f58a",
+      "lemma": "история",
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Литература и кино",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-b966f7b49540307dc561d196",
+      "lemma": "вид",
+      "categories": [
+        {
+          "path": "Животный мир/Вспомогательные/Классы животных",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-27635527530bb1cba58ac406",
+      "lemma": "вход",
+      "categories": [
+        {
+          "path": "Дом и быт/Жилище/Части дома",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-7abcab22d47d47d7e2eb8b05",
+      "lemma": "волна",
+      "categories": [
+        {
+          "path": "Природа и окружающий мир/Явления",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-255c893e75dff7329924e787",
+      "lemma": "взгляд",
+      "categories": [
+        {
+          "path": "Человек/Эмоции и состояния",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-75c88b901bc50bc128fe3f15",
+      "lemma": "автор",
+      "categories": [
+        {
+          "path": "Человек/Люди/Общение и социальные роли",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-e07f76bc9040885673faf741",
+      "lemma": "предмет",
+      "categories": [
+        {
+          "path": "Обобщающие понятия",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-b0c31700206232cb786fcdbd",
+      "lemma": "пара",
+      "categories": [
+        {
+          "path": "Математические представления/Числа и счёт/Понятия",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-99eb49be8fa33a4f65fe4131",
+      "lemma": "куча",
+      "categories": [
+        {
+          "path": "Расширенный словарь/Абстрактные понятия/Количество и состав",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-9a75ddd0b44a418e0a8b7998",
+      "lemma": "штука",
+      "categories": [
+        {
+          "path": "Обобщающие понятия",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-80d418352d317e986308cd13",
+      "lemma": "течение",
+      "categories": [
+        {
+          "path": "Природа и окружающий мир/Явления",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-b624b2da765a4ff898c1abd9",
+      "lemma": "качели",
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Город и село/Улицы и общественные пространства",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-133e22d5ec42a5813f625554",
+      "lemma": "знак",
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Учёба и образование/Язык и речь",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-279e0de0e4980d01edd9a389",
+      "lemma": "настоящее",
+      "categories": [
+        {
+          "path": "Время и календарь/Временные представления",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-c6271a90c0d2c1edd7c61c8e",
+      "lemma": "запись",
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Информация и связь",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-f84741415e802e5fa75a48e6",
+      "lemma": "список",
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Информация и связь",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-7e2a2f464aaf04ed8d4c0ff8",
+      "lemma": "очередь",
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Торговля и покупки",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-21430ad0631149c83e1acafe",
+      "lemma": "ход",
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Игровые понятия",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-83f7e2f18f49e23a94ce00ea",
+      "lemma": "природа",
+      "categories": [
+        {
+          "path": "Природа и окружающий мир/Природные объекты",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-022632d9997e96e560dfaf7d",
+      "lemma": "душа",
+      "categories": [
+        {
+          "path": "Человек/Эмоции и состояния",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-f58779464af462c0228252b5",
+      "lemma": "бок",
+      "categories": [
+        {
+          "path": "Человек/Части тела/Тело и конечности",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-0691dc41b12ae0855a5ffde2",
+      "lemma": "конь",
+      "categories": [
+        {
+          "path": "Животный мир/Домашние животные/Сельскохозяйственные животные",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-df7f6ef3ede733f64d59bc1c",
+      "lemma": "луч",
+      "categories": [
+        {
+          "path": "Природа и окружающий мир/Явления",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-87d81ffb209073496fc3fd28",
+      "lemma": "враг",
+      "categories": [
+        {
+          "path": "Человек/Общение и отношения",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-a711abc52a8ae76fca9680b8",
+      "lemma": "форма",
+      "categories": [
+        {
+          "path": "Математические представления/Геометрические фигуры",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-f7c01545bed8390a991f0698",
+      "lemma": "глава",
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Литература и кино",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-888888d28be1f595ad098e6f",
+      "lemma": "ошибка",
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Учёба и образование/Школьная жизнь",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-44d946a9035588db8bc72ca9",
+      "lemma": "канал",
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Информация и связь",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-31b24196a2ebbe4ad284a7fb",
+      "lemma": "палка",
+      "categories": [
+        {
+          "path": "Дом и быт/Предметы домашнего обихода/Прочие бытовые предметы",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-573aee0aa27ebfc6b98489f6",
+      "lemma": "будущее",
+      "categories": [
+        {
+          "path": "Время и календарь/Временные представления",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-69ce9a5b7f7e5b573d146b08",
+      "lemma": "коляска",
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Транспорт и специальная техника/Личный транспорт",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-5a1c998ce5a33f25608c5999",
+      "lemma": "крест",
+      "categories": [
+        {
+          "path": "Расширенный словарь/Культура и религия",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-c3a572d0449c2c45c985aa9b",
+      "lemma": "предложение",
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Учёба и образование/Язык и речь",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-dbc820a517cd7428ca9b01cf",
+      "lemma": "царство",
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-be0384b7d0d37c76cc7465b3",
+      "lemma": "столб",
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Город и село/Улицы и общественные пространства",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-3e22f2e1e1bcf8ab54886bff",
+      "lemma": "ком",
+      "categories": [
+        {
+          "path": "Расширенный словарь/Абстрактные понятия/Количество и состав",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-ef683058bba751def6822d60",
+      "lemma": "лента",
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Шитьё и рукоделие",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-831fc67f1e00b553943ee86d",
+      "lemma": "вина",
+      "categories": [
+        {
+          "path": "Человек/Эмоции и состояния",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-de912fd46d9d886a8949003e",
+      "lemma": "участок",
+      "categories": [
+        {
+          "path": "Расширенный словарь/Абстрактные понятия/Пространство и положение",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-173be53d3a1322f52be8d0e1",
+      "lemma": "узел",
+      "categories": [
+        {
+          "path": "Дом и быт/Предметы домашнего обихода/Прочие бытовые предметы",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-72034a726d25972324a7b661",
+      "lemma": "техника",
+      "categories": [
+        {
+          "path": "Обобщающие понятия",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-6835c3c656f8069efe6994db",
+      "lemma": "восток",
+      "categories": [
+        {
+          "path": "Природа и окружающий мир/География/Понятия и символика",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-9f552b7a59fb4560392631db",
+      "lemma": "крошка",
+      "categories": [
+        {
+          "path": "Еда и напитки/Прочие продукты",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-78140a114a380eab77c80762",
+      "lemma": "звонок",
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Учёба и образование/Школьная жизнь",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-06f2ff0675ca5321d1d4ab48",
+      "lemma": "кнопка",
+      "categories": [
+        {
+          "path": "Дом и быт/Предметы домашнего обихода/Прочие бытовые предметы",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-f3d060ea5daddf225185eba8",
+      "lemma": "площадка",
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Город и село/Улицы и общественные пространства",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-e703abbde66993acacb72b45",
+      "lemma": "поход",
+      "categories": [
+        {
+          "path": "Расширенный словарь/Абстрактные понятия/Движения тела и действия",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-d5c4fd3b64d9c15391f20601",
+      "lemma": "перерыв",
+      "categories": [
+        {
+          "path": "Время и календарь/Временные представления",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-962b3381563e2385dff5638a",
+      "lemma": "смесь",
+      "categories": [
+        {
+          "path": "Природа и окружающий мир/Материалы и вещества",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-bf1a6b4ff6ebde8367da5cc1",
+      "lemma": "полоса",
+      "categories": [
+        {
+          "path": "Математические представления/Геометрические фигуры",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-e397815184f9ea776ca676d2",
+      "lemma": "кружок",
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Учёба и образование/Школьная жизнь",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-19e7ff4c396a66858ab9215b",
+      "lemma": "толпа",
+      "categories": [
+        {
+          "path": "Человек/Люди/Общение и социальные роли",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-cd93f413098ca4b31d488f9c",
+      "lemma": "бал",
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Музыка и выступления",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-5aa3dcbbd921a7600192d38d",
+      "lemma": "счёт",
+      "categories": [
+        {
+          "path": "Математические представления/Числа и счёт/Понятия",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-b10bb509cb8f110416ea04ee",
+      "lemma": "королевство",
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-4c3b81b9c8c76322114066dc",
+      "lemma": "стрелка",
+      "categories": [
+        {
+          "path": "Расширенный словарь/Абстрактные понятия/Пространство и положение",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-194813083ef95258a4267f4d",
+      "lemma": "пляж",
+      "categories": [
+        {
+          "path": "Природа и окружающий мир/Природные объекты",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-1194dcbc100924abac998d29",
+      "lemma": "фокус",
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Игровые понятия",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-ab92c0159d60ee15f2934d77",
+      "lemma": "добыча",
+      "categories": [
+        {
+          "path": "Расширенный словарь/Специальные предметы и занятия",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-d8bc86af910fc5e6a5ddc366",
+      "lemma": "блюдо",
+      "categories": [
+        {
+          "path": "Еда и напитки/Готовые блюда",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-d3fafc1a0197d929ad250593",
+      "lemma": "ступень",
+      "categories": [
+        {
+          "path": "Дом и быт/Жилище/Части дома",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-96fe3a2f7961a757c2946245",
+      "lemma": "спуск",
+      "categories": [
+        {
+          "path": "Расширенный словарь/Абстрактные понятия/Пространство и положение",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-0537ae5771109a0b4cd5bad5",
+      "lemma": "набор",
+      "categories": [
+        {
+          "path": "Расширенный словарь/Абстрактные понятия/Количество и состав",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-2787fcc64aa59b58c2482649",
+      "lemma": "свисток",
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Спортивный инвентарь",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-5903bdec6c17de2851d2cae7",
+      "lemma": "аттракцион",
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Город и село/Улицы и общественные пространства",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-77f834d1b96981ca358a6473",
+      "lemma": "клад",
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-053b1abf219c653b04c1f18e",
+      "lemma": "лагерь",
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Город и село/Здания и учреждения",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-c83454c059fc3c31c3c68e2c",
+      "lemma": "представление",
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Музыка и выступления",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-4e5e26b4efc0bd6d43a74d3b",
+      "lemma": "бум",
+      "categories": [
+        {
+          "path": "Природа и окружающий мир/Звуки",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-2dd5ad713a3086835fe1f977",
+      "lemma": "пятно",
+      "categories": [
+        {
+          "path": "Расширенный словарь/Абстрактные понятия/Состояния и свойства",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-ba15840ce47728d7c06f8470",
+      "lemma": "порог",
+      "categories": [
+        {
+          "path": "Дом и быт/Жилище/Части дома",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-11137903f241a223761d3954",
+      "lemma": "скандал",
+      "categories": [
+        {
+          "path": "Человек/Общение и отношения",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-1e17c4299d02feb6d74b1dd8",
+      "lemma": "клубок",
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Шитьё и рукоделие",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-d6658942d88f37e4f6cc9a17",
+      "lemma": "сцена",
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Музыка и выступления",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-8a9dab851274ba713028b141",
+      "lemma": "орган",
+      "categories": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-1e2977fb4a4aa45f14b38fd5",
+      "lemma": "слабость",
+      "categories": [
+        {
+          "path": "Человек/Эмоции и состояния",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-cbe07d7353f7815cf076db23",
+      "lemma": "камера",
+      "categories": [
+        {
+          "path": "Дом и быт/Бытовая техника и электроника/Электроника",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-1777e7198692bae1fa1c72ff",
+      "lemma": "люк",
+      "categories": [
+        {
+          "path": "Дом и быт/Жилище/Части дома",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-8046f2781416596134ae36fe",
+      "lemma": "гроб",
+      "categories": [
+        {
+          "path": "Расширенный словарь/Культура и религия",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-01cb1e8fac3895917c388b68",
+      "lemma": "карточка",
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Игровые понятия",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-8cf0f2f1912dd7574d75544b",
+      "lemma": "батарея",
+      "categories": [
+        {
+          "path": "Дом и быт/Бытовая техника и электроника/Электроника",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-6be811ff123a0462219d10bd",
+      "lemma": "мелочь",
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Торговля и покупки",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-09e5859198a8e91b2a7e4696",
+      "lemma": "сидение",
+      "categories": [
+        {
+          "path": "Расширенный словарь/Абстрактные понятия/Движения тела и действия",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-71ba807f231bd4cdd35bc662",
+      "lemma": "петушок",
+      "categories": [
+        {
+          "path": "Животный мир/Птицы/Домашние",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-0f46ce178ba8c5f343a671aa",
+      "lemma": "бревно",
+      "categories": [
+        {
+          "path": "Природа и окружающий мир/Материалы и вещества",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-75d06fd5f822dc2c02ca679e",
+      "lemma": "посещение",
+      "categories": [
+        {
+          "path": "Расширенный словарь/Абстрактные понятия/Изменения и процессы",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-7a7cff80382cc901ab7d3b2a",
+      "lemma": "норма",
+      "categories": [
+        {
+          "path": "Расширенный словарь/Абстрактные понятия/Состояния и свойства",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-710d9e5395ebebfa119c3672",
+      "lemma": "учение",
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Учёба и образование/Школьная жизнь",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-77d4694abbd67f4d3c906c5f",
+      "lemma": "трус",
+      "categories": [
+        {
+          "path": "Человек/Люди/Общение и социальные роли",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-60d0b69bf80f4468537efdc3",
+      "lemma": "царица",
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-20271543a16e630f51344fc4",
+      "lemma": "проход",
+      "categories": [
+        {
+          "path": "Дом и быт/Жилище/Части дома",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-5b9c0bed0f84dbca4c1ae205",
+      "lemma": "кипяток",
+      "categories": [
+        {
+          "path": "Еда и напитки/Напитки",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-21e71b310ea5adf988e603c5",
+      "lemma": "пучок",
+      "categories": [
+        {
+          "path": "Расширенный словарь/Абстрактные понятия/Количество и состав",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-9165a59ce09b77c528e04f4d",
+      "lemma": "семейство",
+      "categories": [
+        {
+          "path": "Человек/Люди/Семья",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-ea62c1643160810fa11987cd",
+      "lemma": "тайна",
+      "categories": [
+        {
+          "path": "Человек/Общение и отношения",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-57408e1528e87c8708cbcdca",
+      "lemma": "цепочка",
+      "categories": [
+        {
+          "path": "Расширенный словарь/Камни и украшения",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-78d57731ac88c1e7c3b542d2",
+      "lemma": "трубка",
+      "categories": [
+        {
+          "path": "Дом и быт/Предметы домашнего обихода/Прочие бытовые предметы",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-3f99a35c662bf6779a1de948",
+      "lemma": "шут",
+      "categories": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-103ae79216db382dd4644e4e",
+      "lemma": "джин",
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-888ad0c756bd8f79ca0fc53e",
+      "lemma": "почва",
+      "categories": [
+        {
+          "path": "Природа и окружающий мир/Природные объекты",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-9e1c6fffedb452eca6a19362",
+      "lemma": "бардак",
+      "categories": [
+        {
+          "path": "Дом и быт/Уборка и стирка",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-ff1cf3e544995a49460d129f",
+      "lemma": "уголь",
+      "categories": [
+        {
+          "path": "Природа и окружающий мир/Материалы и вещества",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-d70d5de53a98164f2eca32b2",
+      "lemma": "порода",
+      "categories": [
+        {
+          "path": "Животный мир/Вспомогательные/Классы животных",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-3edfa73fe9c65c9f350cde83",
+      "lemma": "лавка",
+      "categories": [
+        {
+          "path": "Дом и быт/Мебель",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-13132104d76c83d008301320",
+      "lemma": "чучело",
+      "categories": [
+        {
+          "path": "Расширенный словарь/Специальные предметы и занятия",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-0a081890fa07d82b1b616e72",
+      "lemma": "орудие",
+      "categories": [
+        {
+          "path": "Дом и быт/Инструменты/Ручные инструменты",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-6c608466fe4e486e5f1cb8f6",
+      "lemma": "пачка",
+      "categories": [
+        {
+          "path": "Дом и быт/Предметы домашнего обихода/Прочие бытовые предметы",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-55e6d48dcf4f677d30f8a807",
+      "lemma": "могила",
+      "categories": [
+        {
+          "path": "Расширенный словарь/Культура и религия",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-640b2bc6184bd566a10aac63",
+      "lemma": "ловушка",
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Безопасность",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-b53e2c745dbbef6c98940b6a",
+      "lemma": "пробка",
+      "categories": [
+        {
+          "path": "Дом и быт/Предметы домашнего обихода/Прочие бытовые предметы",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-085e0c97f15e767d1adb0e6e",
+      "lemma": "глазок",
+      "categories": [
+        {
+          "path": "Дом и быт/Части предметов/Части дверей и окон",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-5757d27696eeb5b6ddbad008",
+      "lemma": "подъём",
+      "categories": [
+        {
+          "path": "Расширенный словарь/Абстрактные понятия/Пространство и положение",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-d026e33d3de5cd14d794a464",
+      "lemma": "пуск",
+      "categories": [
+        {
+          "path": "Расширенный словарь/Абстрактные понятия/Изменения и процессы",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-64e9c1f65c862ddd1443ed62",
+      "lemma": "зарядка",
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Спортивные занятия",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-4499c575aa3c12d0b72aa5fe",
+      "lemma": "банда",
+      "categories": [
+        {
+          "path": "Человек/Люди/Общение и социальные роли",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-4c905ff2ad479ce1a8993988",
+      "lemma": "стража",
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Безопасность",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-39b24a040d2dd891359368c1",
+      "lemma": "паста",
+      "categories": [
+        {
+          "path": "Дом и быт/Ванная комната и гигиена/Предметы личной гигиены",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-08c4d90931382e632e763389",
+      "lemma": "экскурсия",
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Учёба и образование/Школьная жизнь",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-28944f9824b7948735e23d84",
+      "lemma": "лак",
+      "categories": [
+        {
+          "path": "Природа и окружающий мир/Материалы и вещества",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-365da744cdcb30973c3ad516",
+      "lemma": "гигант",
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-c41205e3e86fe8b02cda40e5",
+      "lemma": "пауза",
+      "categories": [
+        {
+          "path": "Время и календарь/Временные представления",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-8d55853102664dcb97a5a6ce",
+      "lemma": "обложка",
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Литература и кино",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-ca3f7fa9e8c0d3802db83a55",
+      "lemma": "сук",
+      "categories": [
+        {
+          "path": "Растительный мир и грибы/Вспомогательные/Части растений",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-48c34af36bc942dfbfbcdede",
+      "lemma": "добавка",
+      "categories": [
+        {
+          "path": "Еда и напитки/Ингредиенты",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-4b5ec2b14c63c4d0c8ad0370",
+      "lemma": "звучание",
+      "categories": [
+        {
+          "path": "Природа и окружающий мир/Звуки",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-b080913a52f23a1973c13e99",
+      "lemma": "брюхо",
+      "categories": [
+        {
+          "path": "Человек/Части тела/Тело и конечности",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-46f4b02bb56976ff4b7e1545",
+      "lemma": "напоминание",
+      "categories": [
+        {
+          "path": "Человек/Общение и отношения",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-d59b0aae00bed3c819b25e8a",
+      "lemma": "шина",
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Транспорт и специальная техника/Части транспорта",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-692924a49345410327f1d9a8",
+      "lemma": "сдача",
+      "categories": [
+        {
+          "path": "Общество и окружающая среда/Торговля и покупки",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-533b90387cdcb27c8bd3f862",
+      "lemma": "спаситель",
+      "categories": [
+        {
+          "path": "Человек/Люди/Общение и социальные роли",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-d6c295fb7367ff0757210bb2",
+      "lemma": "инопланетянин",
+      "categories": [
+        {
+          "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-695132aa01d3696dcb557151",
+      "lemma": "бродяга",
+      "categories": [
+        {
+          "path": "Человек/Люди/Общение и социальные роли",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-e030b053c93608c6dc30c8e6",
+      "lemma": "крюк",
+      "categories": [
+        {
+          "path": "Дом и быт/Предметы домашнего обихода/Прочие бытовые предметы",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-07835bdf3078d420b1609c49",
+      "lemma": "верхушка",
+      "categories": [
+        {
+          "path": "Растительный мир и грибы/Вспомогательные/Части растений",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-ed3111cccf8d4e8ad524f292",
+      "lemma": "башка",
+      "categories": [
+        {
+          "path": "Человек/Части тела",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-52da149e89adc4c2639c406b",
+      "lemma": "тайник",
+      "categories": [
+        {
+          "path": "Дом и быт/Предметы домашнего обихода/Хранение вещей",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-2b95a46d2496ec503604a227",
+      "lemma": "шутник",
+      "categories": [
+        {
+          "path": "Человек/Люди/Общение и социальные роли",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-080854235a2a62e57db0d6c9",
+      "lemma": "комок",
+      "categories": [
+        {
+          "path": "Расширенный словарь/Абстрактные понятия/Количество и состав",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-82e3796ff8192946a7f94bca",
+      "lemma": "ругань",
+      "categories": [
+        {
+          "path": "Человек/Общение и отношения",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-40f8e6cf17f672d92c3cf591",
+      "lemma": "разлив",
+      "categories": [
+        {
+          "path": "Расширенный словарь/Абстрактные понятия/Изменения и процессы",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-d0b20a0b86dbbf4d1ebdc807",
+      "lemma": "плитка",
+      "categories": [
+        {
+          "path": "Дом и быт/Предметы домашнего обихода/Прочие бытовые предметы",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-remainder-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": true
+          }
+        }
+      ]
+    }
+  ],
+  "added": [
+    "Расширенный словарь/Абстрактные понятия/Количество и состав"
+  ],
+  "unresolved": [
+    {
+      "id": "candidate-lex-f2847b7dd3d9342e53b9212a",
+      "lemma": "приведение",
+      "reason": "existing_ghost_entry_requires_reference_reconciliation",
+      "ghost_id": "image-pack-20261204-prividenie"
+    }
+  ],
+  "notes": [
+    "Contextual memberships do not become default subject exercises; lexical sense confirmation can promote them.",
+    "Ghost spelling corrected if no existing ghost or stale relation; derived data reset and provisional weight marked."
+  ],
+  "stage": {
+    "changed": 327,
+    "category_changes": 152,
+    "status": "validated_candidate_not_approved",
+    "source_sha256": "c89e8f0e53ce1e5d8b1cb029ed5a41d4f5f6c47819ccc23b5d777b594473c2b6",
+    "result_source_sha256": "456da3f90c007ec07f68b5e673f12d49c5f85ae8a7f7046fe158076bc83b2909",
+    "delta": {
+      "added": [],
+      "removed": [],
+      "modified": [
+        "categories.json",
+        "entries/core/00.json",
+        "entries/core/01.json",
+        "entries/core/02.json",
+        "entries/core/03.json",
+        "entries/core/04.json",
+        "entries/core/05.json",
+        "entries/core/06.json",
+        "entries/core/07.json",
+        "entries/core/08.json",
+        "entries/core/09.json",
+        "entries/core/0a.json",
+        "entries/core/0b.json",
+        "entries/core/0c.json",
+        "entries/core/0d.json",
+        "entries/core/0e.json",
+        "entries/core/0f.json",
+        "entries/core/10.json",
+        "entries/core/11.json",
+        "entries/core/12.json",
+        "entries/core/13.json",
+        "entries/core/14.json",
+        "entries/core/15.json",
+        "entries/core/16.json",
+        "entries/core/17.json",
+        "entries/core/18.json",
+        "entries/core/19.json",
+        "entries/core/1a.json",
+        "entries/core/1b.json",
+        "entries/core/1c.json",
+        "entries/core/1d.json",
+        "entries/core/1e.json",
+        "entries/core/1f.json"
+      ]
+    }
+  }
+}
