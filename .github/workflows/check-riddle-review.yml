@@ -1,0 +1,91 @@
+name: Check temporary riddle review
+on:
+  push:
+    branches: ['library/riddles-pilot-20261209']
+    paths:
+      - '.github/workflows/check-riddle-review.yml'
+      - 'editorial/review/riddles-review.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate embedded snapshot
+        run: |
+          node <<'JS'
+          const fs=require('node:fs'),assert=require('node:assert/strict'),cp=require('node:child_process');
+          const html=fs.readFileSync('editorial/review/riddles-review.html','utf8');
+          const snapshot=JSON.parse(html.match(/<script type="application\/json" id="snapshot">([\s\S]*?)<\/script>/)[1]);
+          const path='outputs/riddle-library/candidates.json';
+          const orig=JSON.parse(cp.execFileSync('git',['show',snapshot.commit+':'+path],{encoding:'utf8'}));
+          assert.equal(cp.execFileSync('git',['rev-parse',snapshot.commit+':'+path],{encoding:'utf8'}).trim(),snapshot.blob_sha);
+          assert.equal(snapshot.rows.length,495);
+          assert.equal(new Set(snapshot.rows.map(r=>r.word_id)).size,153);
+          assert.equal(new Set(snapshot.rows.map(r=>r.id)).size,495);
+          const byId=new Map(orig.map(r=>[r.id,r]));
+          for(const row of snapshot.rows)for(const k of ['id','word_id','lemma','answer','text','source_id','form'])assert.equal(row[k],byId.get(row.id)[k]);
+          new Function(html.match(/<script>\n([\s\S]*?)<\/script>/)[1]);
+          console.log('495 exact texts and 153 words confirmed');
+          JS
+      - name: Install browser test runner
+        run: npm install --prefix "$RUNNER_TEMP/review-test" --no-audit --no-fund playwright@1.51.1
+      - name: Exercise review controls in Chrome
+        run: |
+          node <<'JS'
+          const {chromium}=require(process.env.RUNNER_TEMP+'/review-test/node_modules/playwright');
+          const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+          const {pathToFileURL}=require('node:url');
+          (async()=>{
+            const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+            try{
+              const ctx=await browser.newContext({acceptDownloads:true});
+              const page=await ctx.newPage(),errors=[];
+              page.on('pageerror',e=>errors.push(e.message));
+              await page.goto(pathToFileURL(path.resolve('editorial/review/riddles-review.html')).href);
+              assert.equal(await page.locator('#total').textContent(),'495');
+              assert.equal(await page.locator('#wordlist button').count(),153);
+              await page.locator('.riddle .accept').first().click();
+              assert.equal(await page.locator('#accepted').textContent(),'1');
+              await page.locator('.riddle .reject').first().click();
+              assert.equal(await page.locator('#accepted').textContent(),'0');
+              assert.equal(await page.locator('#rejected').textContent(),'1');
+              await page.locator('.riddle .note').first().fill('Проверочный комментарий');
+              await page.reload();
+              assert.equal(await page.locator('#rejected').textContent(),'1');
+              await page.locator('#filter').selectOption('rejected');
+              assert.equal(await page.locator('.riddle').count(),1);
+              assert.equal(await page.locator('.riddle .note').first().inputValue(),'Проверочный комментарий');
+              const event=page.waitForEvent('download');await page.locator('#export').click();
+              const download=await event;
+              const file=await download.path();const packet=JSON.parse(fs.readFileSync(file,'utf8'));
+              assert.equal(packet.counts.rejected,1);assert.equal(packet.counts.pending,494);
+              assert.equal(packet.decisions.length,1);assert.equal(packet.decisions[0].decision,'rejected');
+              assert.match(packet.decisions[0].text_fingerprint,/^fnv1a32:[0-9a-f]{8}$/);
+              assert.equal(packet.decisions[0].note,'Проверочный комментарий');
+              await page.locator('.riddle .reset').first().click();
+              assert.equal(await page.locator('#rejected').textContent(),'0');
+              await page.locator('#import').setInputFiles(file);
+              await page.waitForFunction(()=>document.getElementById('rejected').textContent==='1');
+              await page.locator('#filter').selectOption('all');
+              await page.locator('#query').fill('белка');
+              assert.ok(await page.locator('#wordlist button').count()>0);
+              assert.deepEqual(errors,[]);
+              console.log('Accept, reject, undo, local persistence, JSON export/import and search passed');
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - name: Package the offline review
+        uses: actions/upload-artifact@v4
+        with:
+          name: zabavograd-riddles-review
+          path: editorial/review/riddles-review.html
+          retention-days: 7
