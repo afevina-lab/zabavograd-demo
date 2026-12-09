@@ -130,8 +130,9 @@ def main():
     previous_index=json.loads((out/"electronic-candidates-index.json").read_text()) if (out/"electronic-candidates-index.json").exists() else []
     saved_electronic=sum(r.get("rights_status")=="owner_asserted_permission_unverified" for r in old)
     recovering=bool(previous_index) and not saved_electronic
-    batch_size=40
-    refill_size=15
+    # Continue with wider coverage while retaining all previously reviewed and pending records.
+    batch_size=65
+    refill_size=25
     groups=collections.defaultdict(list);seen=set();stat=collections.Counter()
     rejected_path=out/"rejected-riddles.json"
     rejected_records=json.loads(rejected_path.read_text()) if rejected_path.exists() else []
