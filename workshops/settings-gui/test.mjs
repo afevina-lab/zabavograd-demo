@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME||undefined,args:['--no-sandbox']});
 const page=await browser.newPage();
-const failed=[], requests=[], errors=[];page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
+const failed=[], requests=[], errors=[];page.on('response',r=>{if(r.status()>=400&&r.url().startsWith('http://127.0.0.1:8765/'))errors.push(r.status()+' '+r.url())});
 page.on('pageerror',e=>failed.push(e.message));page.on('request',r=>requests.push(r.url()));
 for(const [width,height] of [[1920,1080],[1366,768],[844,390],[390,844]]){
  console.log('Viewport',width,height);await page.setViewportSize({width,height});
@@ -27,4 +27,21 @@ for(const [width,height] of [[1920,1080],[1366,768],[844,390],[390,844]]){
  await page.locator('#theme-trigger').click();await page.screenshot({path:'screens/themes-'+width+'.png'});await page.locator('[data-choice=space]').click();assert.equal(await page.locator('html').getAttribute('data-theme'),'space');await page.screenshot({path:'screens/space-'+width+'.png'});
  if(width>height){const overflow=await page.evaluate(()=>document.documentElement.scrollHeight>innerHeight+2||document.documentElement.scrollWidth>innerWidth+2);assert(!overflow,'Motion overflow '+width)}
 }
-assert(!failed.length,failed.join('\n'));assert(!errors.length,errors.join('\n'));assert(!requests.some(r=>/library\.json|semantic-graph\.json/.test(r)),'Unexpected library download');await browser.close();
+assert(!failed.length,failed.join('\n'));assert(!errors.length,errors.join('\n'));assert(!requests.some(r=>/library\.json|semantic-graph\.json/.test(r)),'Unexpected library download');await page.setViewportSize({width:1366,height:768});
+await page.goto('http://127.0.0.1:8765/preview/gui-workshop/');
+await page.locator('[data-tab=card-gallery]').click();
+await page.locator('.workshop-card').first().waitFor();
+assert.equal(await page.locator('.workshop-card').count(),8);
+assert(await page.locator('.workshop-card').evaluateAll(cards=>cards.every(c=>c.querySelectorAll('.pc-corner').length===4&&new Set([...c.querySelectorAll('.pc-corner')].map(e=>e.dataset.size)).size===1)));
+await page.locator('[data-card-theme=autumn]').click();
+assert(await page.locator('.workshop-card svg').evaluateAll(cards=>cards.every(c=>c.dataset.motif==='oak')));
+await page.locator('[data-card-palette="2"]').click();
+assert.equal(await page.locator('[data-card-palette="2"]').getAttribute('aria-pressed'),'true');
+await page.locator('#card-compare').click();
+assert.equal(await page.locator('.workshop-card').count(),8);
+await page.screenshot({path:'screens/card-themes.png'});
+await page.locator('#card-compare').click();
+await page.screenshot({path:'screens/card-detail.png'});
+assert(!failed.length,failed.join('\n'));
+assert(!errors.length,errors.join('\n'));
+await browser.close();

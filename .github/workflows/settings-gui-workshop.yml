@@ -20,17 +20,19 @@ jobs:
       - name: Prepare lightweight assets
         run: |
           node --check workshops/settings-gui/ui.js
+          node --check workshops/settings-gui/cards.js
           python -m pip install pillow
           python workshops/settings-gui/prepare.py
+          python workshops/settings-gui/measure-corners.py
           mkdir -p site/preview/gui-workshop screens
-          cp workshops/settings-gui/{index.html,ui.css,ui.js,outline.webp,paper-grain.webp} site/preview/gui-workshop/
+          cp workshops/settings-gui/{index.html,ui.css,ui.js,cards.js,card-themes.json,card-metrics.json,card-grain.webp,outline.webp,paper-grain.webp} site/preview/gui-workshop/
           # Version asset URLs so cached older styles/scripts cannot be paired with new HTML.
           python - <<'PY'
           import os
           from pathlib import Path
           p=Path("site/preview/gui-workshop/index.html")
           rev=os.environ["GITHUB_SHA"][:12]
-          p.write_text(p.read_text().replace('href="ui.css"',f'href="ui.css?v={rev}"').replace('src="ui.js"',f'src="ui.js?v={rev}"'))
+          p.write_text(p.read_text().replace('href="ui.css"',f'href="ui.css?v={rev}"').replace('src="ui.js"',f'src="ui.js?v={rev}"').replace('src="cards.js"',f'src="cards.js?v={rev}"'))
           PY
           ln -s "$PWD/public/assets" site/assets
           echo "$GITHUB_SHA" > site/preview/gui-workshop/revision.txt
