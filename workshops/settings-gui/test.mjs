@@ -16,7 +16,8 @@ for(const [width,height] of [[1920,1080],[1366,768],[844,390],[390,844]]){
  await page.locator('#task-trigger').click();assert(await page.locator('#task-options').isVisible());await page.locator('[data-task="Чтение"]').click();assert.equal(await page.locator('#task-value').textContent(),'Чтение');assert(!(await page.locator('#task-options').isVisible()));
  await page.locator('.search input').click();assert.equal(await page.locator('.search input').evaluate(e=>getComputedStyle(e).outlineStyle),'none');
  assert(await page.locator('#connected-frame').evaluate(e=>{const a=[...e.querySelectorAll('.inactive-tab')];return a.length===2&&a.every(t=>t.dataset.radius===e.dataset.tabRadius&&!t.querySelector('.tab-shell').getAttribute('d').endsWith('Z')&&!t.querySelector('.tab-paper').getAttribute('d').endsWith('Z'))}));
- const tabLayout=await page.evaluate(()=>{const a=document.querySelector('.album').getBoundingClientRect(),t=[...document.querySelectorAll('.tabs button')].map(e=>e.getBoundingClientRect());return {left:t[0].left-a.left,right:a.right-t[2].right,widths:t.map(x=>x.width)}});assert(tabLayout.left<=19&&tabLayout.right<=19&&Math.max(...tabLayout.widths)-Math.min(...tabLayout.widths)<1,'Tab width '+JSON.stringify(tabLayout));
+ const tabLayout=await page.evaluate(()=>{const a=document.querySelector('.album').getBoundingClientRect(),t=[...document.querySelectorAll('.tabs button')].map(e=>e.getBoundingClientRect());return {left:t[0].left-a.left,right:a.right-t[2].right,widths:t.map(x=>x.width),tops:t.map(x=>x.top),heights:t.map(x=>x.height)}});assert(tabLayout.left<=19&&tabLayout.right<=19&&Math.max(...tabLayout.widths)-Math.min(...tabLayout.widths)<1&&Math.max(...tabLayout.tops)-Math.min(...tabLayout.tops)<1&&Math.max(...tabLayout.heights)-Math.min(...tabLayout.heights)<1,'Tab width '+JSON.stringify(tabLayout));
+ assert(await page.evaluate(()=>{const a=document.querySelector('.album').getBoundingClientRect(),l=document.querySelector('footer .limit-zone').getBoundingClientRect();return a.right-l.right<40&&a.bottom-l.bottom<40}),'Limits outside lower right corner');
  await page.screenshot({path:'screens/components-'+width+'.png'});
  if(width>height){const d=await page.evaluate(()=>({document:[document.documentElement.scrollWidth,document.documentElement.scrollHeight],viewport:[innerWidth,innerHeight],samples:[...document.querySelectorAll('.sample')].map(e=>[e.clientHeight,e.scrollHeight]),album:document.querySelector('.album').getBoundingClientRect().toJSON()}));assert(d.document[0]<=width+2&&d.document[1]<=height+2&&d.samples.every(([c,s])=>s<=c+3),'Components overflow '+width+' '+JSON.stringify(d))}
  await page.locator('#timer').click();assert(await page.locator('#limit-pop').isVisible());assert.equal(await page.locator('#timer').getAttribute('class'),'limit');
@@ -25,8 +26,12 @@ for(const [width,height] of [[1920,1080],[1366,768],[844,390],[390,844]]){
  await page.locator('.tabs button[data-tab=motion]').click();assert(!(await page.locator('#limit-pop').isVisible()));
  await page.locator('.fan-card-art > svg').first().waitFor({state:'attached'});assert.equal(await page.locator('.fan-card-art > svg image[href="card-pencil.webp"]').count(),6);
  await page.locator('.pair .face').click();await page.locator('.pair [data-value=outline]').click();assert(await page.locator('.pair img').evaluate(e=>e.src.endsWith('outline.webp')));
- await page.locator('.center .caption-toggle').click();assert((await page.locator('.caption-toggle').textContent()).includes('лиса'));
- await page.locator('#syllables').check();assert((await page.locator('.caption-toggle').textContent()).includes('ли-са'));assert(await page.locator('.caption-remove').isVisible());await page.locator('.caption-remove').click();assert.equal(await page.locator('.caption-toggle').textContent(),'Без подписей');await page.locator('.center .caption-toggle').click();
+ assert(!(await page.locator('.center .caption-toggle').isVisible()));assert.equal(await page.locator('.fan-item .face small').count(),0);
+ await page.locator('.center .face').click();await page.locator('.center .caption-option').click();assert.equal(await page.locator('.caption-toggle').textContent(),'лиса');
+ await page.locator('#syllables').check();assert.equal(await page.locator('.caption-toggle').textContent(),'ли-са');
+ assert(await page.locator('.caption-toggle').evaluate(e=>getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)'&&getComputedStyle(e).borderTopWidth==='0px'));assert.equal(await page.locator('.caption-remove').count(),0);
+ await page.locator('.center .caption-toggle').click();assert(!(await page.locator('.caption-toggle').isVisible()));assert.equal(await page.locator('.center .card-artwork').getAttribute('height'),'176');
+ await page.locator('.center .face').click();await page.locator('.center .caption-option').click();
  await page.locator('.back .face').click();assert(await page.locator('.back .face-pop').isVisible());await page.locator('.back [data-value=shapes]').click();assert(await page.locator('.back-mark').evaluate(e=>e.classList.contains('shape')));
  await page.waitForTimeout(300);
  await page.screenshot({path:'screens/motion-'+width+'.png'});
@@ -38,12 +43,13 @@ await page.goto('http://127.0.0.1:8765/preview/gui-workshop/');
 await page.locator('.tabs button[data-tab=card-gallery]').click();
 await page.locator('.workshop-card').first().waitFor();
 const metrics=await page.evaluate(()=>fetch('card-metrics.json').then(r=>r.json()));console.log('Coverage',JSON.stringify(metrics));assert(metrics.measured===12,'Not enough original Plotcaster corners measured');for(const m of Object.values(metrics.motifs).filter(m=>m.coverage!=null)){assert(m.size>0&&m.size<=62);assert(Math.abs(m.coverage-metrics.target)<.10)}
-assert.equal(await page.locator('.workshop-card').count(),8);
+assert.equal(await page.locator('.workshop-card').count(),8);assert.equal(await page.locator('#card-gallery .back-wash').count(),4);assert.equal(await page.locator('#card-gallery .back-wash rect').count(),20);
 assert.equal(await page.locator('[data-role-index]').count(),7);
 const art=()=>page.locator('.workshop-card .card-artwork').first().evaluate(e=>['x','y','width','height'].map(k=>e.getAttribute(k)));
 const original=await art();
 const contentBounds=()=>page.locator('#card-gallery .card-content').evaluateAll(nodes=>nodes.every(g=>{if(!g.children.length)return true;const b=g.getBBox();return b.x>=31.5&&b.y>=31.5&&b.x+b.width<=208.5&&b.y+b.height<=208.5}));
 assert(await contentBounds(),'Card content crosses inner safe zone');
+ assert(await page.locator('#card-gallery .card-content').evaluateAll(nodes=>nodes.every(g=>{if(!g.children.length)return true;const b=g.getBBox();return Math.abs(b.y+b.height/2-120)<15})), 'Content not vertically centered');
 assert(await page.locator('#card-gallery .card-artwork[data-variant=picture]').evaluate(e=>{const s=getComputedStyle(e);return s.opacity==='1'&&s.mixBlendMode==='normal'&&s.filter==='none'}));
 assert(await page.locator('#card-gallery .card-artwork[data-variant=outline]').evaluate(e=>getComputedStyle(e).filter==='none'));
 await page.screenshot({path:'screens/card-paper-colors.png'});
