@@ -66,3 +66,32 @@ for d,r in zip(detail.getdata(),relief.getdata()):
 fibres.putdata(pixels)
 fibres.save('workshops/settings-gui/paper-relief.webp','WEBP',lossless=True)
 print('PAPER_RELIEF_ALPHA',fibres.getchannel('A').getextrema())
+
+# A separate signed pencil/paper microtexture for cards, at the scale of a card.
+# Light and dark marks have transparent alpha: the selected pigment is retained.
+import random, math
+from PIL import ImageDraw
+rng=random.Random(238)
+S=512
+grain=Image.new('L',(S,S))
+grain.putdata([max(0,min(255,round(rng.gauss(128,25)))) for _ in range(S*S)])
+coarse=Image.new('L',(128,128))
+coarse.putdata([max(0,min(255,round(rng.gauss(128,30)))) for _ in range(128*128)])
+grain=Image.blend(grain,coarse.resize((S,S),Image.Resampling.BICUBIC),.47)
+strokes=Image.new('L',(S,S),128)
+draw=ImageDraw.Draw(strokes)
+for _ in range(9000):
+    x,y=rng.randrange(S),rng.randrange(S)
+    length=rng.randint(3,11)
+    tone=rng.choice([90,101,111,145,154,164])
+    draw.line((x,y,x+length,y+round(length*.55)),fill=tone,width=1)
+grain=Image.blend(grain,strokes,.48)
+material=Image.new('RGBA',(S,S))
+material.putdata([(255 if v>=128 else 0,)*3+(min(88,round(abs(v-128)*3.1)),) for v in grain.getdata()])
+material.save('workshops/settings-gui/card-pencil.webp','WEBP',lossless=True)
+# Fine horizontal grain for wooden window frames only, repeatable in both axes.
+wood=Image.new('RGBA',(640,160))
+phases=[rng.random()*math.tau for _ in range(3)]
+wood.putdata([(255 if v>=0 else 0,)*3+(min(63,round(abs(v)*2.2)),) for y in range(160) for x in range(640) for v in [10*math.sin(math.tau*y/160*15+1.1*math.sin(math.tau*x/640+phases[0]))+6*math.sin(math.tau*y/160*39+.5*math.sin(math.tau*x/640*2+phases[1]))+3*math.sin(math.tau*y/160*61+phases[2])]])
+wood.save('workshops/settings-gui/window-wood.webp','WEBP',lossless=True)
+print('CARD_PENCIL_ALPHA',material.getchannel('A').getextrema(),'WOOD_ALPHA',wood.getchannel('A').getextrema())

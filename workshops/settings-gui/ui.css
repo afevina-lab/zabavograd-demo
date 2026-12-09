@@ -142,3 +142,37 @@
 .tabs button:not([aria-selected=true])::before{background:radial-gradient(ellipse at 25% 0%,#fff5,transparent 60%),url('paper-relief.webp'),color-mix(in srgb,var(--paper) 88%,var(--tab));background-size:100% 100%,cover,auto;background-repeat:no-repeat;background-blend-mode:normal,normal,normal}
 .corner-b{top:auto;bottom:3px;left:3px;width:calc(var(--rim-size)*2.1);height:calc(var(--rim-size)*2.1);transform:rotate(65deg)}
 .card-artwork[data-variant=picture],.sample-image:not(.silhouette){filter:none;opacity:1;mix-blend-mode:normal}
+
+/* Window materials are independent from the card palette. */
+:root{--window-light:var(--frame-light);--window-mid:var(--frame-mid);--window-dark:var(--frame-dark);--wood-opacity:0}
+:root[data-theme=forest]{--window-light:#c79a5d;--window-mid:#9b6a38;--window-dark:#604021;--wood-opacity:.78}
+#connected-frame .frame-stop-light{stop-color:var(--window-light)}
+#connected-frame .frame-stop-mid{stop-color:var(--window-mid)}
+#connected-frame .frame-stop-dark{stop-color:var(--window-dark)}
+#connected-frame .shell,#connected-frame .paper-base{stroke:var(--window-dark)}
+#connected-frame .depth{fill:var(--window-dark)}
+#connected-frame .wood-surface{fill:url(#window-wood-grain);opacity:var(--wood-opacity);stroke:none}
+#connected-frame .menu-paper-grain{fill:url(#window-paper-grain);opacity:.42;stroke:none}
+.studio[data-connected-frame] .tabs button{background:none;border-color:transparent;box-shadow:none;min-height:46px;padding:15px 20px 9px;border-radius:18px 18px 0 0;transform:none}
+.studio[data-connected-frame] .tabs button::before,.studio[data-connected-frame] .tabs button::after{content:none}
+.studio[data-connected-frame] .tabs button[aria-selected=true]{padding:15px 20px 9px}
+#connected-frame .tab-shell{fill:url(#workshop-frame-gradient);stroke:var(--window-dark);stroke-width:2;stroke-linejoin:round}
+#connected-frame .tab-wood{fill:url(#window-wood-grain);opacity:var(--wood-opacity);stroke:none}
+#connected-frame .tab-paper{fill:var(--bookmark-color);stroke:var(--window-dark);stroke-width:1}
+#connected-frame .tab-paper-grain{fill:url(#window-paper-grain);opacity:.42;stroke:none}
+#connected-frame .inactive-tab[data-tab=components]{--bookmark-color:color-mix(in srgb,var(--paper) 68%,var(--tab))}
+#connected-frame .inactive-tab[data-tab=motion]{--bookmark-color:color-mix(in srgb,var(--paper) 64%,var(--frame-mid))}
+#connected-frame .inactive-tab[data-tab=card-gallery]{--bookmark-color:color-mix(in srgb,var(--paper) 78%,var(--accent))}
+:root[data-theme=forest] #connected-frame .inactive-tab[data-tab=components]{--bookmark-color:#f3dca8}
+:root[data-theme=forest] #connected-frame .inactive-tab[data-tab=motion]{--bookmark-color:#c5d9a1}
+:root[data-theme=forest] #connected-frame .inactive-tab[data-tab=card-gallery]{--bookmark-color:#e2be94}
+.face.shared-card-render{padding:0;border:0;background:none;box-shadow:none;isolation:isolate;overflow:visible}
+.face.shared-card-render::before,.face.shared-card-render::after{content:none}
+.fan-card-art{position:absolute;inset:0;display:block;pointer-events:none}
+.fan-card-art>svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 4px 4px #34251840)}
+.face.shared-card-render .sample-image,.face.shared-card-render .sample-word,.face.shared-card-render .back-mark{visibility:hidden}
+.face.shared-card-render small{position:absolute;bottom:7%;left:0;right:0;z-index:2;color:var(--ink);font-weight:700;text-shadow:none;pointer-events:none}
+.back .face.shared-card-render small{color:var(--paper);text-shadow:0 1px 2px #36291e}
+.face.shared-card-render .fan-card-art .card-artwork{visibility:visible}
+@media(max-height:550px) and (orientation:landscape){.studio[data-connected-frame] .tabs button,.studio[data-connected-frame] .tabs button[aria-selected=true]{min-height:32px;padding:8px 12px 4px;border-radius:12px 12px 0 0}}
+@media(max-width:600px) and (orientation:portrait){.studio[data-connected-frame] .tabs button,.studio[data-connected-frame] .tabs button[aria-selected=true]{min-height:37px;padding:9px 5px 5px;border-radius:12px 12px 0 0}}

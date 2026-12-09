@@ -15,12 +15,14 @@ for(const [width,height] of [[1920,1080],[1366,768],[844,390],[390,844]]){
  assert(await page.locator('.heart-art img').evaluate(e=>e.complete&&e.naturalWidth>0));
  await page.locator('#task-trigger').click();assert(await page.locator('#task-options').isVisible());await page.locator('[data-task="Чтение"]').click();assert.equal(await page.locator('#task-value').textContent(),'Чтение');assert(!(await page.locator('#task-options').isVisible()));
  await page.locator('.search input').click();assert.equal(await page.locator('.search input').evaluate(e=>getComputedStyle(e).outlineStyle),'none');
+ assert(await page.locator('#connected-frame').evaluate(e=>{const a=[...e.querySelectorAll('.inactive-tab')];return a.length===2&&a.every(t=>t.dataset.radius===e.dataset.tabRadius&&!t.querySelector('.tab-shell').getAttribute('d').endsWith('Z')&&!t.querySelector('.tab-paper').getAttribute('d').endsWith('Z'))}));
  await page.screenshot({path:'screens/components-'+width+'.png'});
  if(width>height){const d=await page.evaluate(()=>({document:[document.documentElement.scrollWidth,document.documentElement.scrollHeight],viewport:[innerWidth,innerHeight],samples:[...document.querySelectorAll('.sample')].map(e=>[e.clientHeight,e.scrollHeight]),album:document.querySelector('.album').getBoundingClientRect().toJSON()}));assert(d.document[0]<=width+2&&d.document[1]<=height+2&&d.samples.every(([c,s])=>s<=c+3),'Components overflow '+width+' '+JSON.stringify(d))}
  await page.locator('#timer').click();assert(await page.locator('#limit-pop').isVisible());assert.equal(await page.locator('#timer').getAttribute('class'),'limit');
  await page.locator('#limit-value').focus();await page.keyboard.press('End');assert(await page.locator('#timer').evaluate(e=>e.classList.contains('active')));
  await page.locator('#lives').click();await page.locator('#limit-value').focus();await page.keyboard.press('Home');await page.keyboard.press('ArrowRight');assert.equal(await page.locator('#heart-count').textContent(),'3');
  await page.locator('[data-tab=motion]').click();assert(!(await page.locator('#limit-pop').isVisible()));
+ await page.locator('.fan-card-art > svg').first().waitFor({state:'attached'});assert.equal(await page.locator('.fan-card-art > svg image[href="card-pencil.webp"]').count(),3);
  await page.locator('.pair .face').click();await page.locator('.pair [data-value=outline]').click();assert(await page.locator('.pair img').evaluate(e=>e.src.endsWith('outline.webp')));
  await page.locator('.center .caption-toggle').click();assert((await page.locator('.caption-toggle').textContent()).includes('лиса'));
  await page.locator('#syllables').check();assert((await page.locator('.caption-toggle').textContent()).includes('ли-са'));assert(await page.locator('.caption-remove').isVisible());await page.locator('.caption-remove').click();assert.equal(await page.locator('.caption-toggle').textContent(),'Без подписей');await page.locator('.center .caption-toggle').click();
@@ -44,7 +46,7 @@ assert(await page.locator('.card-artwork[data-variant=outline]').evaluate(e=>get
 await page.screenshot({path:'screens/card-paper-colors.png'});
 await page.locator('[data-card-theme=room]').click();
 await page.locator('.workshop-card > svg').first().screenshot({path:'screens/orange-card.png'});
-assert(await page.locator('.workshop-card > svg').first().evaluate(e=>{const stops=e.querySelectorAll('linearGradient[id$=rim] stop');const img=e.querySelector('image[href="paper-relief.webp"]');return [...stops].some(s=>s.getAttribute('stop-color')==='#df852f')&&img.getAttribute('opacity')==='.48'&&!img.style.mixBlendMode}));
+assert(await page.locator('.workshop-card > svg').first().evaluate(e=>{const stops=e.querySelectorAll('linearGradient[id$=rim] stop');const img=e.querySelector('image[href="card-pencil.webp"]');return [...stops].some(s=>s.getAttribute('stop-color')==='#df852f')&&img.getAttribute('opacity')==='.90'&&!img.style.mixBlendMode}));
 await page.locator('#card-motif').selectOption('oak');
 await page.locator('[data-card-theme=autumn]').click();assert.equal(await page.locator('#card-motif').inputValue(),'oak');
 assert(await page.locator('.workshop-card').evaluateAll(cards=>cards.every(c=>c.querySelectorAll('.pc-corner').length===4&&new Set([...c.querySelectorAll('.pc-corner')].map(e=>e.dataset.size)).size===1&&c.querySelector('.card-corner-layer').getAttribute('clip-path').endsWith('inner)'))));
@@ -59,4 +61,8 @@ assert.equal(await page.locator('.motif-choice').count(),metrics.measured+1);
 await page.screenshot({path:'screens/card-ornaments.png'});
 await page.locator('[data-motif-choice=sparkle]').click();assert.equal(await page.locator('#card-motif').inputValue(),'sparkle');assert.deepEqual(await art(),original);
 await page.screenshot({path:'screens/card-detail.png'});
+const before=await page.locator('.workshop-card > svg').first().getAttribute('data-corner-color');
+await page.locator('[data-role-index="2"]').evaluate(e=>{e.value='#c1ebcd';e.dispatchEvent(new Event('change',{bubbles:true}))});
+const after=await page.locator('.workshop-card > svg').first().getAttribute('data-corner-color');assert.notEqual(before,after);
+await page.locator('[data-tab=motion]').click();await page.locator('.fan-card-art > svg').first().waitFor({state:'attached'});assert.equal(await page.locator('.fan-card-art > svg').first().getAttribute('data-corner-color'),after);await page.screenshot({path:'screens/shared-card-motion.png'});
 assert(!failed.length,failed.join('\n'));assert(!errors.length,errors.join('\n'));await browser.close();

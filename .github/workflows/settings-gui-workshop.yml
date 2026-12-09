@@ -25,7 +25,7 @@ jobs:
           python workshops/settings-gui/prepare.py
           python workshops/settings-gui/measure-corners.py
           mkdir -p site/preview/gui-workshop screens
-          cp workshops/settings-gui/{index.html,ui.css,ui.js,cards.js,card-themes.json,card-metrics.json,card-grain.webp,outline.webp,paper-grain.webp,paper-relief.webp} site/preview/gui-workshop/
+          cp workshops/settings-gui/{index.html,ui.css,ui.js,cards.js,card-themes.json,card-metrics.json,card-grain.webp,outline.webp,paper-grain.webp,paper-relief.webp,card-pencil.webp,window-wood.webp} site/preview/gui-workshop/
           # Version asset URLs so cached older styles/scripts cannot be paired with new HTML.
           python - <<'PY'
           import os
