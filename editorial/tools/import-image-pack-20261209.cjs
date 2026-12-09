@@ -95,7 +95,8 @@ for(const row of rows){
   const sense=owner.illustrations.senses[0]||{id:owner.id+'-'+pack+'-sense',word_id:owner.id,label:owner.lemma,meaning:owner.meaning??owner.lemma,topic:null,subcategory:null,variants:[]};
   assert.equal(sense.word_id,owner.id);
   const v={id:pack+'-'+slug+'-image',src,label:customLabel||plural||lemma,sha256:asset.sha256,width:asset.width,height:asset.height,format:'webp',source:pack,review_note:note||'Иллюстрация соответствует указанному значению.'};
-  if(count!==null)v.quantity_observation={status:'verified',count,review_method:count===1?'visual_single_object':'visual_multiple_objects',asset_sha256:asset.sha256};
+  if(count===1)v.quantity_observation={status:'verified',count:1,review_method:'visual_single_object',asset_sha256:asset.sha256};
+  else v.quantity_observation={status:'not_eligible_for_single_unit',review_note:'Группа объектов или вещество; не использовать как единичный объект для счёта.',asset_sha256:asset.sha256};
   sense.variants.push(v);owner.illustrations.senses=[sense];owner.illustrations.art_status='assigned';owner.illustrations.planned_variants=Math.max(sense.variants.length,owner.illustrations.planned_variants||0);
   const rs=registry.senses.find(s=>s.id===sense.id);
   if(rs){assert.equal(rs.word_id,owner.id,'Registry owner mismatch');assert(!rs.variants.some(x=>x.src===src||x.sha256===asset.sha256));rs.variants.push(structuredClone(v));}
