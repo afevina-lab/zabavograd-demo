@@ -4,43 +4,57 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 spec=importlib.util.spec_from_file_location("pilot",Path(__file__).with_name("riddle-pilot.py"))
 p=importlib.util.module_from_spec(spec);spec.loader.exec_module(p)
-Z={"id":"zilov-zagadki-skladki-1927-1928","title":"Загадки-складки","author":"Лев Николаевич Зилов (1883–1937)","original_publication":"1927–1928","url":"https://antrio.ru/zagadki-skladki/","bibliographic_evidence":["https://fantlab.ru/edition144702","https://ru.wikisource.org/wiki/Автор:Лев_Николаевич_Зилов"],"rights_basis":"Original author died 1937; edition published 1927–1928. Original verse is public domain in Russia and US; modern page layout, illustrations and editorial text excluded.","license":"public_domain_original","changes":"Remove printed numbering and answer from body; retain verse line breaks and original wording; link explicit answer to library."}
+Z={"id":"naukino-folklore-19c","title":"Наукино — народные загадки с отгадками","url":"https://naukino.ru/zagadki/","rights_basis":"Site explicitly identifies its riddle texts as nineteenth-century folk riddles from Dal (1862) and Sadovnikov (1876), not twentieth-century authored works. Only original folk text and answer used, never site-authored explanations, teaching materials or page design. Historical-source attribution retained; individual origin and suitability remain candidate review items.","license":"public_domain_folklore_original","changes":"Extract original text and explicit answer only; normalize outer whitespace, preserve verse lines. Select by Zabavograd vocabulary coverage, not source ordering."}
 UA="ZabavogradRiddles/1.0 (+https://github.com/afevina-lab/zabavograd-demo)"
+import urllib.parse,time
 def get(url):
-    with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":UA},),timeout=45) as r:return r.read()
-def extract_zilov(html):
+    with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":UA}),timeout=45) as r:
+        if urllib.parse.urlsplit(r.geturl()).hostname!="naukino.ru":raise ValueError("Unexpected source host")
+        return r.read()
+def clean(s):
+    return re.sub(r"\s+"," ",s).strip()
+def extract_electronic(html):
     soup=BeautifulSoup(html,"html.parser")
-    region=soup.select_one(".entry-content") or soup.select_one("article") or soup.select_one("main")
-    if region is None:return []
-    for tag in region.select("script,style,nav,header,footer,aside,.ez-toc-container,#ez-toc-container,.toc, .sharedaddy"):tag.decompose()
-    for br in region.find_all("br"):br.replace_with("\n")
-    # Use block separators so adjacent p elements and headings cannot concatenate.
-    lines=[]
-    for el in region.find_all(["p","h2","h3","h4","div"]):
-        if el.find(["p","h2","h3","h4","div"]):continue
-        lines.extend(el.get_text("",strip=False).splitlines())
-    if not lines:lines=region.get_text("\n").splitlines()
-    result=[];pending=None
-    for line in lines:
-        line=line.strip()
-        if re.match(r"^[IVX]+\.\s",line):pending=None;continue
-        m=re.match(r"^\s*(\d{1,2})[.)]\s*(.+)$",line)
-        if m:
-            pending=[m.group(2)];continue
-        if pending is None or not line:continue
-        a=re.fullmatch(r"\(([^()]+)\)\s*[.!]?",line)
-        if a:
-            body="\n".join(pending).strip()
-            if 3<=len(body.split())<=60 and re.fullmatch(r"[А-Яа-яЁё -]+",a.group(1)):
-                result.append((body,a.group(1).strip()))
-            pending=None;continue
-        if len(pending)>18 or line.startswith(("Опубликовано","Метки:","Рубрики:")):pending=None;continue
-        pending.append(line)
-    return result
+    for node in soup.select("script,style,nav,header,footer,aside"):node.decompose()
+    rows=[]
+    for el in soup.find_all(["li","article","section","div"]):
+        # Find the smallest card with its own answer and input, never a whole list.
+        if not el.find("input"):continue
+        if not re.search(r"Отгадка\s*:",el.get_text(" ",strip=True)):continue
+        if any(child.find("input") and re.search(r"Отгадка\s*:",child.get_text(" ",strip=True)) for child in el.find_all(["li","article","section","div"],recursive=False)):continue
+        answers=re.findall(r"Отгадка\s*:\s*([А-Яа-яЁё-]+(?: [А-Яа-яЁё-]+){0,2})(?=\s*(?:\n|$))",el.get_text("\n",strip=True))
+        if len(answers)!=1:
+            # Often answer label and answer link are separate DOM nodes.
+            a=el.find(string=re.compile(r"^\s*Отгадка\s*:"))
+            if not a:continue
+            for parent in [a.parent,a.parent.parent]:
+                answer=re.fullmatch(r"Отгадка\s*:\s*([А-Яа-яЁё-]+(?: [А-Яа-яЁё-]+){0,2})",clean(parent.get_text(" ",strip=True)))
+                if answer:answers=[answer.group(1)];break
+        if len(answers)!=1:continue
+        before=[]
+        for n in el.descendants:
+            if getattr(n,"name",None) in ("input","button","details"):break
+            if getattr(n,"name",None)=="br":before.append("\n")
+            elif isinstance(n,str) and n.strip():before.append(n.strip())
+        body="\n".join(x for x in before if x!="\n").strip()
+        body=re.sub(r"^\s*\d{1,3}[.)]?\s*","",body).strip()
+        if 3<=len(body.split())<=55 and not re.search(r"Показать отгадку|Отгадка:|Проверь себя|Впиши отгадку",body,re.I):
+            rows.append((body,answers[0]))
+    return list(dict.fromkeys(rows))
+def electronic_pages(index_html):
+    soup=BeautifulSoup(index_html,"html.parser")
+    paths={}
+    for a in soup.select("a[href]"):
+        label=clean(a.get_text(" ",strip=True))
+        url=urllib.parse.urljoin(Z["url"],a["href"])
+        u=urllib.parse.urlsplit(url)
+        if u.scheme=="https" and u.hostname=="naukino.ru" and re.fullmatch(r"/zagadki/[a-z0-9-]+/",u.path) and re.match(r"Загадки про ",label,re.I) and re.search(r"\d+\s+загад",label):
+            paths[url]=label
+    return sorted(paths)[:7]
 BLOCK={"ружье","выстрел","пуля","винтовка","пистолет","бомба","оружие","патрон","порох","граната","пушка","автомат","смерть","гроб","могила","яд","убийство"}
 BAD=re.compile(r"\b(?:смерт[ьи]|убь[её]т|убит[ьо]|убийств\w*|кров[ьи]|ружь\w*|пул[яиеюь]|винтовк\w*|пистолет\w*|бомб\w*|порох\w*|пьян\w*)\b",re.I)
 def selftest():
-    assert extract_zilov("<article><div class='entry-content'><h3>I. Тема</h3><p>1. Маленький,<br>беленький.<br>(Заяц)</p><p>2. Серый,<br>быстрый.<br>(Волк)</p></div></article>")==[("Маленький,\nбеленький.","Заяц"),("Серый,\nбыстрый.","Волк")]
+    assert extract_electronic('<li><span>1.</span><p>Маленький белый зверёк.</p><input><button>Проверить</button><details><p>Отгадка: <a>заяц</a></p></details></li>')==[("Маленький белый зверёк.","заяц")]
     assert BAD.search("Кто его убьет")
 def words():
     data={}
@@ -68,15 +82,33 @@ def main():
     existing=json.loads((out/"candidates.json").read_text())
     sources=json.loads((out/"sources.json").read_text())
     policy=urllib.robotparser.RobotFileParser()
-    try:policy.parse(get("https://antrio.ru/robots.txt").decode("utf-8",errors="replace").splitlines())
+    try:policy.parse(get("https://naukino.ru/robots.txt").decode("utf-8",errors="replace").splitlines())
     except urllib.error.HTTPError as e:
         if e.code!=404:raise
         policy.parse([])
-    assert policy.can_fetch(UA,Z["url"]),"Source robots disallows retrieval"
-    rows=extract_zilov(get(Z["url"]))
-    assert len(rows)>=40,f"Unexpected Zilov structure: {len(rows)} extracted"
+    assert policy.can_fetch(UA,Z["url"]),"Index disallowed by robots"
+    index_html=get(Z["url"])
+    index_text=BeautifulSoup(index_html,"html.parser").get_text(" ",strip=True)
+    assert "Садовникова" in index_text and "1862" in index_text and "1876" in index_text,"Missing historical attribution"
+    pages=electronic_pages(index_html)
+    assert pages,"No thematic pages"
+    rows=[];page_stats=[]
+    for url in pages:
+        if not policy.can_fetch(UA,url):continue
+        try:
+            raw=get(url)
+            text=BeautifulSoup(raw,"html.parser").get_text(" ",strip=True)
+            if not ("Садовникова" in text and "1862" in text and "1876" in text):continue
+            extracted=extract_electronic(raw)
+            page_stats.append({"url":url,"extracted":len(extracted)})
+            rows.extend((body,answer,url) for body,answer in extracted)
+        except (OSError,ValueError) as e:
+            page_stats.append({"url":url,"error":str(e)})
+            if isinstance(e,urllib.error.HTTPError) and e.code in (403,429):break
+        time.sleep(max(2,policy.crawl_delay(UA) or policy.crawl_delay("*") or 0))
+    assert len(rows)>=5,f"Unexpected electronic structure: {len(rows)} extracted; {page_stats}"
     rejects=collections.Counter();groups=collections.defaultdict(list);seen=set()
-    for body,answer in rows:
+    for body,answer,url in rows:
         key=p.norm(answer)
         # Explicit plural aliases and two contextual answers grounded in named source sections.
         aliases={"пчелы":"пчела","муравьи":"муравей","огурцы":"огурец"}
@@ -85,8 +117,9 @@ def main():
             rejects["unknown_or_ambiguous_answer"]+=1;continue
         w=matches[0];textkey=p.textkey(body)
         if not textkey:continue
-        existing.append({"id":"riddle-"+hashlib.sha256((textkey+"|"+w["id"]).encode()).hexdigest()[:24],"word_id":w["id"],"lemma":w["lemma"],"answer":answer,"text":body,"source_id":Z["id"],"license":Z["license"],"form":"verse","difficulty":None,"status":"candidate","eligible_for_games":False,"quality":{"score":None,"status":"unverified","flags":["methodical_quality_unverified"]},"length":{"words":len(body.split()),"characters":len(body),"lines":body.count("\n")+1},"short_clue_candidate":len(body.split())<=8})
+        existing.append({"id":"riddle-"+hashlib.sha256((textkey+"|"+w["id"]).encode()).hexdigest()[:24],"word_id":w["id"],"lemma":w["lemma"],"answer":answer,"text":body,"source_id":Z["id"],"source_url":url,"license":Z["license"],"form":"verse" if body.count("\n")>=1 else "unclassified","difficulty":None,"status":"candidate","eligible_for_games":False,"quality":{"score":None,"status":"unverified","flags":["methodical_quality_unverified"]},"length":{"words":len(body.split()),"characters":len(body),"lines":body.count("\n")+1},"short_clue_candidate":len(body.split())<=8})
     for r in existing:
+        if r["source_id"].startswith("zilov-"):continue
         w=data.get(r["word_id"])
         if not w:rejects["missing_id"]+=1;continue
         if p.norm(w["lemma"]) in BLOCK or BAD.search(r["text"]):rejects["content_excluded"]+=1;continue
@@ -109,12 +142,12 @@ def main():
     result.sort(key=lambda r:(r["word_id"] not in high,-data[r["word_id"]]["weight"],r["id"]))
     count=collections.Counter(r["word_id"] for r in result)
     coverage=lambda ids:{str(n)+"_plus":sum(count[x]>=n for x in ids) for n in (1,3,5)}
-    assert result and any(r["source_id"]==Z["id"] for r in result),"No new Zilov candidates"
+    assert result and any(r["source_id"]==Z["id"] for r in result),"No new electronic candidates"
     assert all(count[x]<=5 for x in count)
     sources["sources"]=[s for s in sources["sources"] if s["id"]!=Z["id"]]+[Z]
-    report={"zilov_extracted":len(rows),"retained_candidates":len(result),"covered_words":len(count),"verse_candidates":sum(r["form"]=="verse" for r in result),"priority500_coverage":coverage(high),"all_coverage":coverage(data),"per_source":dict(collections.Counter(r["source_id"] for r in result)),"rejections":dict(rejects),"limits":limits,"mill_limit":1,"game_eligible":0,"priority_definition":"Concrete noun categories, verified age bands and existing base weight; 500 targets. No new age scores.","limitations":["No methodical evaluation yet; candidates only","No modern Riddle.su texts copied","Historical collection may use archaic language or unverified facts"]}
+    report={"electronic_extracted":len(rows),"pages":page_stats,"retained_candidates":len(result),"covered_words":len(count),"verse_candidates":sum(r["form"]=="verse" for r in result),"priority500_coverage":coverage(high),"all_coverage":coverage(data),"per_source":dict(collections.Counter(r["source_id"] for r in result)),"rejections":dict(rejects),"limits":limits,"mill_limit":1,"game_eligible":0,"priority_definition":"Concrete noun categories, verified age bands and existing base weight; 500 targets. No new age scores.","limitations":["No methodical evaluation yet; candidates only","No modern Riddle.su texts copied","Historical collection may use archaic language or unverified facts"]}
     for name,value in [("candidates.json",result),("sources.json",sources),("coverage-priority-report.json",report),("priority-gaps.json",[{"word_id":w["id"],"lemma":w["lemma"],"weight":w["weight"],"candidate_count":count[w["id"]]} for w in sorted((data[x] for x in high),key=child_rank,reverse=True) if count[w["id"]]<3])]:
         (out/name).write_text(json.dumps(value,ensure_ascii=False,indent=2)+"\n")
-    with (out/"LICENSE-AND-ATTRIBUTION.md").open("a",encoding="utf-8") as f:f.write("\n\nЛ. Н. Зилов, Загадки-складки (1927–1928). Original text: public domain; transcription source "+Z["url"]+". No modern layout or illustrations reused.\n")
+    with (out/"LICENSE-AND-ATTRIBUTION.md").open("a",encoding="utf-8") as f:f.write("\n\nNineteenth-century folklore (Dal 1862 / Sadovnikov 1876), electronic transcription: "+Z["url"]+". Only original text and explicit answer; no modern explanations or design reused.\n")
     print(json.dumps(report,ensure_ascii=False,indent=2))
 if __name__=="__main__":main()
