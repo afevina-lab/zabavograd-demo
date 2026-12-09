@@ -1,0 +1,750 @@
+{
+  "source_sha256": "cb863ebb55dd5c7a3b9f01523c55e64d5d06be72242db2a6136c8c99e223b2ce",
+  "changes": [
+    {
+      "id": "ru-r-add-d0b4d0b8d180d0b8d0b6d191d180",
+      "lemma": "дирижёр",
+      "before": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": true,
+          "typicality": "atypical",
+          "typicality_origin": {
+            "revision": "pedagogical-20261204-v2",
+            "method": "editorial_category_inventory"
+          }
+        }
+      ],
+      "after": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": true,
+          "typicality": "atypical",
+          "typicality_origin": {
+            "revision": "pedagogical-20261204-v2",
+            "method": "editorial_category_inventory"
+          }
+        },
+        {
+          "path": "Человек/Профессии/Музыканты",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "profession-subgroups-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru-r-add-d182d180d183d0b1d0b0d187",
+      "lemma": "трубач",
+      "before": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": true,
+          "typicality": "atypical",
+          "typicality_origin": {
+            "revision": "pedagogical-20261204-v2",
+            "method": "editorial_category_inventory"
+          }
+        }
+      ],
+      "after": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": true,
+          "typicality": "atypical",
+          "typicality_origin": {
+            "revision": "pedagogical-20261204-v2",
+            "method": "editorial_category_inventory"
+          }
+        },
+        {
+          "path": "Человек/Профессии/Музыканты",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "profession-subgroups-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bcd183d0b7d18bd0bad0b0d0bdd182",
+      "lemma": "музыкант",
+      "before": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "pedagogical-20261204-v2",
+            "method": "editorial_category_inventory"
+          }
+        }
+      ],
+      "after": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "pedagogical-20261204-v2",
+            "method": "editorial_category_inventory"
+          }
+        },
+        {
+          "path": "Человек/Профессии/Музыканты",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "profession-subgroups-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d0bfd0b5d0b2d0b5d186",
+      "lemma": "певец",
+      "before": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "pedagogical-20261204-v2",
+            "method": "editorial_category_inventory"
+          }
+        }
+      ],
+      "after": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "pedagogical-20261204-v2",
+            "method": "editorial_category_inventory"
+          }
+        },
+        {
+          "path": "Человек/Профессии/Музыканты",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "profession-subgroups-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d181d0bfd0bed180d182d181d0bcd0b5d0bd",
+      "lemma": "спортсмен",
+      "before": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "pedagogical-20261204-v2",
+            "method": "editorial_category_inventory"
+          }
+        }
+      ],
+      "after": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "pedagogical-20261204-v2",
+            "method": "editorial_category_inventory"
+          }
+        },
+        {
+          "path": "Человек/Профессии/Спортсмены",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "profession-subgroups-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "lex-v2-d184d183d182d0b1d0bed0bbd0b8d181d182",
+      "lemma": "футболист",
+      "before": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "pedagogical-20261204-v2",
+            "method": "editorial_category_inventory"
+          }
+        }
+      ],
+      "after": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "pedagogical-20261204-v2",
+            "method": "editorial_category_inventory"
+          }
+        },
+        {
+          "path": "Человек/Профессии/Спортсмены",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "profession-subgroups-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "modular-noun-ff24ba8e29e73cec17ae6339",
+      "lemma": "боксёр",
+      "before": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "pedagogical-20261204-v2",
+            "method": "editorial_category_inventory"
+          }
+        }
+      ],
+      "after": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "pedagogical-20261204-v2",
+            "method": "editorial_category_inventory"
+          }
+        },
+        {
+          "path": "Человек/Профессии/Спортсмены",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "profession-subgroups-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-bf256bfcaf2470d71fdc2160",
+      "lemma": "бегун",
+      "before": [
+        {
+          "path": "Игры, творчество и увлечения/Спортивные занятия/Спортсмены",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-fill-20261209",
+            "method": "lexical_group_review",
+            "review_required": false
+          }
+        }
+      ],
+      "after": [
+        {
+          "path": "Игры, творчество и увлечения/Спортивные занятия/Спортсмены",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-fill-20261209",
+            "method": "lexical_group_review",
+            "review_required": false
+          }
+        },
+        {
+          "path": "Человек/Профессии/Спортсмены",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "profession-subgroups-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-18a994590bc8e6d33456c887",
+      "lemma": "хоккеист",
+      "before": [
+        {
+          "path": "Игры, творчество и увлечения/Спортивные занятия/Спортсмены",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-fill-20261209",
+            "method": "lexical_group_review",
+            "review_required": false
+          }
+        }
+      ],
+      "after": [
+        {
+          "path": "Игры, творчество и увлечения/Спортивные занятия/Спортсмены",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-fill-20261209",
+            "method": "lexical_group_review",
+            "review_required": false
+          }
+        },
+        {
+          "path": "Человек/Профессии/Спортсмены",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "profession-subgroups-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-d45ecc83dafe44055665b25a",
+      "lemma": "баскетболист",
+      "before": [
+        {
+          "path": "Игры, творчество и увлечения/Спортивные занятия/Спортсмены",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-fill-20261209",
+            "method": "lexical_group_review",
+            "review_required": false
+          }
+        }
+      ],
+      "after": [
+        {
+          "path": "Игры, творчество и увлечения/Спортивные занятия/Спортсмены",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-fill-20261209",
+            "method": "lexical_group_review",
+            "review_required": false
+          }
+        },
+        {
+          "path": "Человек/Профессии/Спортсмены",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "profession-subgroups-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-e48d4076379f32614bdb783d",
+      "lemma": "гитарист",
+      "before": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "category-fill-20261209",
+            "method": "lexical_group_review",
+            "review_required": false
+          }
+        }
+      ],
+      "after": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "category-fill-20261209",
+            "method": "lexical_group_review",
+            "review_required": false
+          }
+        },
+        {
+          "path": "Человек/Профессии/Музыканты",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "profession-subgroups-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-27ab5b06d77fbed11c8a7fd5",
+      "lemma": "велосипедист",
+      "before": [
+        {
+          "path": "Игры, творчество и увлечения/Спортивные занятия/Спортсмены",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-fill-20261209",
+            "method": "lexical_group_review",
+            "review_required": false
+          }
+        }
+      ],
+      "after": [
+        {
+          "path": "Игры, творчество и увлечения/Спортивные занятия/Спортсмены",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-fill-20261209",
+            "method": "lexical_group_review",
+            "review_required": false
+          }
+        },
+        {
+          "path": "Человек/Профессии/Спортсмены",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "profession-subgroups-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-8a0e5122fa1fbcc8a8dfa86a",
+      "lemma": "лыжник",
+      "before": [
+        {
+          "path": "Игры, творчество и увлечения/Спортивные занятия/Спортсмены",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-fill-20261209",
+            "method": "lexical_group_review",
+            "review_required": false
+          }
+        }
+      ],
+      "after": [
+        {
+          "path": "Игры, творчество и увлечения/Спортивные занятия/Спортсмены",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-fill-20261209",
+            "method": "lexical_group_review",
+            "review_required": false
+          }
+        },
+        {
+          "path": "Человек/Профессии/Спортсмены",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "profession-subgroups-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-1ca8247e9395c89754fb0c23",
+      "lemma": "пианист",
+      "before": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "category-fill-20261209",
+            "method": "lexical_group_review",
+            "review_required": false
+          }
+        }
+      ],
+      "after": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "category-fill-20261209",
+            "method": "lexical_group_review",
+            "review_required": false
+          }
+        },
+        {
+          "path": "Человек/Профессии/Музыканты",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "profession-subgroups-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-189f0df146edc82c2aaa7e62",
+      "lemma": "гимнаст",
+      "before": [
+        {
+          "path": "Игры, творчество и увлечения/Спортивные занятия/Спортсмены",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-fill-20261209",
+            "method": "lexical_group_review",
+            "review_required": false
+          }
+        }
+      ],
+      "after": [
+        {
+          "path": "Игры, творчество и увлечения/Спортивные занятия/Спортсмены",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-fill-20261209",
+            "method": "lexical_group_review",
+            "review_required": false
+          }
+        },
+        {
+          "path": "Человек/Профессии/Спортсмены",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "profession-subgroups-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-b072e55e8d9b10c3695d7c7d",
+      "lemma": "барабанщик",
+      "before": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "category-fill-20261209",
+            "method": "lexical_group_review",
+            "review_required": false
+          }
+        }
+      ],
+      "after": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "category-fill-20261209",
+            "method": "lexical_group_review",
+            "review_required": false
+          }
+        },
+        {
+          "path": "Человек/Профессии/Музыканты",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "profession-subgroups-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-60793d6d4a6581435b8d4d89",
+      "lemma": "скрипач",
+      "before": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "category-fill-20261209",
+            "method": "lexical_group_review",
+            "review_required": false
+          }
+        }
+      ],
+      "after": [
+        {
+          "path": "Человек/Профессии",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "category-fill-20261209",
+            "method": "lexical_group_review",
+            "review_required": false
+          }
+        },
+        {
+          "path": "Человек/Профессии/Музыканты",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "profession-subgroups-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-fb8f30defd5e9d24ad6211b3",
+      "lemma": "фигурист",
+      "before": [
+        {
+          "path": "Игры, творчество и увлечения/Спортивные занятия/Спортсмены",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-fill-20261209",
+            "method": "lexical_group_review",
+            "review_required": false
+          }
+        }
+      ],
+      "after": [
+        {
+          "path": "Игры, творчество и увлечения/Спортивные занятия/Спортсмены",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-fill-20261209",
+            "method": "lexical_group_review",
+            "review_required": false
+          }
+        },
+        {
+          "path": "Человек/Профессии/Спортсмены",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "profession-subgroups-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-lex-e6e10ad8d26ae82c8b6831db",
+      "lemma": "пловец",
+      "before": [
+        {
+          "path": "Игры, творчество и увлечения/Спортивные занятия/Спортсмены",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-fill-20261209",
+            "method": "lexical_group_review",
+            "review_required": false
+          }
+        }
+      ],
+      "after": [
+        {
+          "path": "Игры, творчество и увлечения/Спортивные занятия/Спортсмены",
+          "default_selection": false,
+          "typicality": "conditional",
+          "typicality_origin": {
+            "revision": "category-fill-20261209",
+            "method": "lexical_group_review",
+            "review_required": false
+          }
+        },
+        {
+          "path": "Человек/Профессии/Спортсмены",
+          "default_selection": true,
+          "typicality": "typical",
+          "typicality_origin": {
+            "revision": "profession-subgroups-20261209",
+            "method": "editorial_lexical_group",
+            "review_required": false
+          }
+        }
+      ]
+    }
+  ],
+  "added": [
+    "Человек/Профессии/Спортсмены",
+    "Человек/Профессии/Музыканты"
+  ],
+  "counts": {
+    "athletes": 11,
+    "musicians": 8,
+    "missing": 153
+  },
+  "stage": {
+    "changed": 21,
+    "category_changes": 19,
+    "status": "validated_candidate_not_approved",
+    "source_sha256": "cb863ebb55dd5c7a3b9f01523c55e64d5d06be72242db2a6136c8c99e223b2ce",
+    "result_source_sha256": "c89e8f0e53ce1e5d8b1cb029ed5a41d4f5f6c47819ccc23b5d777b594473c2b6",
+    "delta": {
+      "added": [],
+      "removed": [],
+      "modified": [
+        "categories.json",
+        "entries/core/00.json",
+        "entries/core/02.json",
+        "entries/core/07.json",
+        "entries/core/08.json",
+        "entries/core/0a.json",
+        "entries/core/0c.json",
+        "entries/core/0e.json",
+        "entries/core/14.json",
+        "entries/core/15.json",
+        "entries/core/16.json",
+        "entries/core/17.json",
+        "entries/core/18.json",
+        "entries/core/1b.json",
+        "entries/core/1f.json"
+      ]
+    }
+  }
+}
