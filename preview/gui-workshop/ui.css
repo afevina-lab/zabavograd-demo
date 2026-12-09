@@ -191,3 +191,34 @@
 .fan-item:has(.shared-card-render) .caption-remove{top:auto;bottom:15%;right:14%;width:10%;height:10%;padding:3px;box-shadow:none}
 @media(max-height:550px) and (orientation:landscape){.studio[data-connected-frame] .tabs{padding-inline:10px;gap:4px}}
 @media(max-width:600px) and (orientation:portrait){.studio[data-connected-frame] .tabs{padding-inline:10px;gap:4px}}
+
+/* Equal-height bookmarks: identical box, text baseline and radius in every state. */
+.studio[data-connected-frame] .tabs{align-items:stretch}
+.studio[data-connected-frame] .tabs button,.studio[data-connected-frame] .tabs button[aria-selected=true]{display:flex;align-items:center;justify-content:center;height:48px;min-height:48px;padding:8px 12px 4px;line-height:1.15;box-sizing:border-box;font-weight:750;transform:none}
+/* Controls have one shared location on every preview tab. */
+.album>footer{position:relative;z-index:25;justify-content:space-between;align-items:flex-end;gap:12px}
+.footer-copy{display:flex;gap:7px;flex-wrap:wrap;align-items:center;min-width:0}
+.album>footer .limit-zone{margin:0;flex:none}
+.album>footer .limits{justify-content:flex-end;gap:12px}
+.album>footer .limit{min-width:58px;font-size:10px;gap:1px;padding:0 2px;box-shadow:none;background:none;border:0}
+.album>footer .limit svg,.album>footer .heart-art{width:34px}
+.album>footer .heart-art b{font-size:15px}
+.album>footer .limit-pop{left:auto;right:0;width:min(250px,75vw);margin-bottom:6px}
+.album{padding:calc(var(--rim-size) + 17px)}
+.component-page{gap:clamp(22px,5vw,70px)}
+.search,.field-trigger{padding-inline:14px}
+.card-samples{padding:9px}
+.face.shared-card-render small{display:none}
+.fan-item:has(.shared-card-render) .caption-toggle,.fan-item:has(.shared-card-render) .caption-toggle[aria-pressed=true]{bottom:15%;left:17%;width:66%;height:13%;border:0;background:transparent;box-shadow:none;border-radius:0;color:var(--ink);font-weight:750;font-size:clamp(9px,1.1vw,17px);line-height:1;cursor:pointer;padding:0;display:grid;place-items:center}
+.fan-item:has(.shared-card-render) .caption-toggle[hidden]{display:none!important}
+.face-pop{padding:12px 14px}
+@media(min-height:551px){.album{gap:12px}}
+@media(max-height:550px) and (orientation:landscape){.studio[data-connected-frame] .tabs button,.studio[data-connected-frame] .tabs button[aria-selected=true]{height:32px;min-height:32px;padding:4px 8px 2px}.album{padding:12px 18px;gap:6px}.album>footer .limit svg,.album>footer .heart-art{width:25px}.album>footer .limit{min-width:53px;font-size:9px}.album>footer .limits{gap:8px}.album>footer .heart-art b{font-size:11px}.face-pop{padding:8px 10px}.search,.field-trigger{padding-inline:10px}}
+@media(max-width:600px) and (orientation:portrait){.studio[data-connected-frame] .tabs button,.studio[data-connected-frame] .tabs button[aria-selected=true]{height:38px;min-height:38px;padding:4px 4px 2px}.album{padding:20px}.footer-copy{font-size:10px}.album>footer .limits{gap:6px}.album>footer .limit{min-width:52px;font-size:9px}}
+
+/* An opened card editor is above the footer, including its limit controls. */
+.album>footer{z-index:5}
+.album>footer:has(.limit-pop:not([hidden])){z-index:30}
+.motion-page:has(.fan-item.raised),.motion-page:has(.fan-item.returning){z-index:20}
+/* Keep the editor fully available at intermediate viewport heights. */
+@media (max-height:850px) and (orientation:landscape){.face-pop{top:auto;bottom:100%;margin-bottom:4px}}
