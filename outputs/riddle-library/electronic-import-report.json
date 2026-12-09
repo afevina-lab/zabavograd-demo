@@ -1,0 +1,97 @@
+{
+  "sources": {
+    "riddle.su": {
+      "pages_checked": 25,
+      "pages_with_extracted_rows": 25,
+      "parsed": 195,
+      "candidate_words": [
+        "вода",
+        "дом",
+        "нос",
+        "дверь",
+        "стол",
+        "язык",
+        "пол",
+        "собака",
+        "кровать",
+        "книга",
+        "доктор",
+        "кот",
+        "мяч",
+        "дождь",
+        "молоко",
+        "лев",
+        "ветер",
+        "лошадь",
+        "снег",
+        "живот",
+        "кошка",
+        "волк",
+        "яблоко",
+        "поле",
+        "каша"
+      ],
+      "errors": [],
+      "indexed_words": 480
+    },
+    "zagadki-otveti.ru": {
+      "pages_checked": 25,
+      "pages_with_extracted_rows": 25,
+      "parsed": 202,
+      "candidate_words": [
+        "хлеб",
+        "платье",
+        "суп",
+        "медведь",
+        "белка",
+        "печенье",
+        "торт",
+        "жук",
+        "яйцо",
+        "завтрак",
+        "корова",
+        "змея",
+        "лиса",
+        "бабочка",
+        "заяц",
+        "тигр",
+        "кролик",
+        "мороженое",
+        "слон",
+        "роза",
+        "шоколад",
+        "паук",
+        "олень",
+        "сыр",
+        "муха"
+      ],
+      "errors": [],
+      "indexed_words": 111
+    }
+  },
+  "candidate_rights_status": "owner_asserted_permission_unverified",
+  "published_to_games": 0,
+  "previous_candidates": 31,
+  "retained_candidates": 230,
+  "covered_words": 58,
+  "top500_coverage": {
+    "1_plus": 52,
+    "3_plus": 44,
+    "5_plus": 38
+  },
+  "per_source": {
+    "dal-wikisource-2242965": 11,
+    "zagadki-otveti-owner-authorized": 118,
+    "riddle-su-owner-authorized": 101
+  },
+  "filter_counts": {
+    "excluded": 9,
+    "duplicate": 9,
+    "over_quota": 11
+  },
+  "mill_count": 1,
+  "weapon_count": 0,
+  "electronic_text_candidates_detected": 219,
+  "electronic_texts_saved_publicly": 0,
+  "historical_texts_retained": 11
+}
