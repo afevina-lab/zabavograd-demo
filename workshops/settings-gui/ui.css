@@ -215,3 +215,10 @@
 @media(min-height:551px){.album{gap:12px}}
 @media(max-height:550px) and (orientation:landscape){.studio[data-connected-frame] .tabs button,.studio[data-connected-frame] .tabs button[aria-selected=true]{height:32px;min-height:32px;padding:4px 8px 2px}.album{padding:12px 18px;gap:6px}.album>footer .limit svg,.album>footer .heart-art{width:25px}.album>footer .limit{min-width:53px;font-size:9px}.album>footer .limits{gap:8px}.album>footer .heart-art b{font-size:11px}.face-pop{padding:8px 10px}.search,.field-trigger{padding-inline:10px}}
 @media(max-width:600px) and (orientation:portrait){.studio[data-connected-frame] .tabs button,.studio[data-connected-frame] .tabs button[aria-selected=true]{height:38px;min-height:38px;padding:4px 4px 2px}.album{padding:20px}.footer-copy{font-size:10px}.album>footer .limits{gap:6px}.album>footer .limit{min-width:52px;font-size:9px}}
+
+/* An opened card editor is above the footer, including its limit controls. */
+.album>footer{z-index:5}
+.album>footer:has(.limit-pop:not([hidden])){z-index:30}
+.motion-page:has(.fan-item.raised),.motion-page:has(.fan-item.returning){z-index:20}
+/* Keep the editor fully available at intermediate viewport heights. */
+@media (max-height:850px) and (orientation:landscape){.face-pop{top:auto;bottom:100%;margin-bottom:4px}}
