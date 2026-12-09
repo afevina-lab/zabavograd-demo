@@ -1,0 +1,148 @@
+{
+  "target": 2.064246989383505,
+  "motifs": {
+    "eucalyptus": {
+      "width": 1998,
+      "height": 2000,
+      "bbox": [
+        38,
+        38,
+        1959,
+        1962
+      ],
+      "root": "bl",
+      "maximum": 4.954846714682585,
+      "size": 38.837,
+      "coverage": 2.0717
+    },
+    "oak": {
+      "width": 2000,
+      "height": 2000,
+      "bbox": [
+        38,
+        38,
+        1962,
+        1962
+      ],
+      "root": "tl",
+      "maximum": 7.039738213411135,
+      "size": 32.501,
+      "coverage": 2.0698
+    },
+    "sparkle": {
+      "width": 1877,
+      "height": 2000,
+      "bbox": [
+        38,
+        38,
+        1839,
+        1962
+      ],
+      "root": "tl",
+      "maximum": 2.064246989383505,
+      "size": 59.835,
+      "coverage": 2.0642
+    },
+    "scroll": {
+      "width": 2000,
+      "height": 2000,
+      "bbox": [
+        38,
+        38,
+        1962,
+        1962
+      ],
+      "root": "tl",
+      "maximum": 4.979073421394863,
+      "size": 38.5,
+      "coverage": 2.0691
+    },
+    "confetti": {
+      "width": 2000,
+      "height": 1979,
+      "bbox": [
+        38,
+        38,
+        1962,
+        1941
+      ],
+      "root": "tl",
+      "maximum": 3.9158088225014627,
+      "size": 43.502,
+      "coverage": 2.0743
+    },
+    "snow": {
+      "width": 2000,
+      "height": 2000,
+      "bbox": [
+        38,
+        38,
+        1962,
+        1962
+      ],
+      "root": "tl",
+      "maximum": 5.047819374358868,
+      "size": 38.17,
+      "coverage": 2.0647
+    },
+    "folk": {
+      "width": 2000,
+      "height": 2000,
+      "bbox": [
+        38,
+        38,
+        1962,
+        1962
+      ],
+      "root": "tl",
+      "maximum": 6.150669063350782,
+      "size": 34.83,
+      "coverage": 2.0479
+    },
+    "rose": {
+      "width": 2000,
+      "height": 2000,
+      "bbox": [
+        38,
+        38,
+        1962,
+        1962
+      ],
+      "root": "tl",
+      "maximum": 4.3375015439796965,
+      "size": 41.503,
+      "coverage": 2.0812
+    },
+    "wild": {
+      "width": 2000,
+      "height": 1965,
+      "bbox": [
+        38,
+        38,
+        1962,
+        1926
+      ],
+      "root": "bl",
+      "maximum": 5.006138912613957,
+      "size": 38.558,
+      "coverage": 2.0714
+    },
+    "engraving": {
+      "width": 2000,
+      "height": 2000,
+      "bbox": [
+        38,
+        38,
+        1962,
+        1962
+      ],
+      "root": "tl",
+      "maximum": 5.578928653253327,
+      "size": 36.5,
+      "coverage": 2.0737
+    }
+  },
+  "complete": true,
+  "measured": 10,
+  "total": 10
+}
