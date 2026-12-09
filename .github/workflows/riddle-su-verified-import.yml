@@ -1,0 +1,51 @@
+name: Verified Riddle.su import
+on:
+  push:
+    branches: ['library/riddles-pilot-20261209']
+    paths:
+      - '.github/workflows/riddle-su-verified-import.yml'
+      - 'editorial/tools/riddle-su-verify.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: riddle-library-pilot
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref_name == 'library/riddles-pilot-20261209'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: library/riddles-pilot-20261209
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install beautifulsoup4==4.13.4
+      - name: Test historical parser and matching
+        run: |
+          set -euo pipefail
+          python editorial/tools/riddle-pilot.py --test
+          python editorial/tools/riddle-su-verify.py --test
+      - name: Import independently licensed historical texts
+        run: python editorial/tools/riddle-pilot.py outputs/riddle-library
+      - name: Match Riddle.su against historical records
+        run: python editorial/tools/riddle-su-verify.py outputs/riddle-library
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verified-riddle-import
+          path: outputs/riddle-library/
+      - name: Save permitted candidates and verification report
+        run: |
+          set -euo pipefail
+          git fetch origin library/riddles-pilot-20261209
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/library/riddles-pilot-20261209)"
+          git add -- outputs/riddle-library/
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Store licensed historical riddles and Riddle.su verification report'
+          git push origin HEAD:library/riddles-pilot-20261209
