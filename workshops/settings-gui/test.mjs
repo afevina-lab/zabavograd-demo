@@ -8,7 +8,7 @@ for(const [width,height] of [[1920,1080],[1366,768],[844,390],[390,844]]){
  console.log('Viewport',width,height);await page.setViewportSize({width,height});
  await page.goto('http://127.0.0.1:8765/preview/gui-workshop/');
  assert(!failed.length,'Initial script error: '+failed.join('\n'));
- assert(await page.locator('link[rel=stylesheet]').getAttribute('href').then(v=>v.includes('?v=')),'Unversioned stylesheet');assert(await page.locator('script[type=module]').getAttribute('src').then(v=>v.includes('?v=')),'Unversioned script');const trigger=await page.locator('#theme-trigger').boundingBox(),thumb=await page.locator('#theme-trigger img').boundingBox();assert(trigger.width<=145&&trigger.height<=43&&thumb.width<=145&&thumb.height<=43,'Theme thumbnail escaped: '+JSON.stringify({trigger,thumb}));
+ assert(await page.locator('link[rel=stylesheet]').getAttribute('href').then(v=>v.includes('?v=')),'Unversioned stylesheet');assert(await page.locator('script[src^="ui.js"]').getAttribute('src').then(v=>v.includes('?v=')),'Unversioned script');const trigger=await page.locator('#theme-trigger').boundingBox(),thumb=await page.locator('#theme-trigger img').boundingBox();assert(trigger.width<=145&&trigger.height<=43&&thumb.width<=145&&thumb.height<=43,'Theme thumbnail escaped: '+JSON.stringify({trigger,thumb}));
  assert(!(await page.locator('#theme-options').isVisible()));await page.locator('#theme-trigger').click();await page.locator('#theme-options').waitFor({state:'visible'});await page.waitForTimeout(200);const gallery=await page.locator('#theme-options').boundingBox();assert(gallery.x>=-1&&gallery.x+gallery.width<=width+1,'Theme gallery exceeds viewport: '+JSON.stringify(gallery));await page.locator('[data-choice=forest]').click();assert(!(await page.locator('#theme-options').isVisible()));assert.equal(await page.locator('[data-choice=forest]').getAttribute('aria-pressed'),'true');await page.evaluate(()=>document.fonts.ready);assert(await page.evaluate(()=>[...document.fonts].some(f=>f.family==='Akt'&&f.status==='loaded')),'Akt font not loaded');assert(await page.locator('.album').evaluate(e=>getComputedStyle(e,'::before').backgroundImage.includes('paper-grain.webp')));assert(await page.locator('.heart-art img').evaluate(e=>e.complete&&e.naturalWidth>0));
  await page.locator('#task-trigger').click();assert(await page.locator('#task-options').isVisible());await page.locator('[data-task="Чтение"]').click();assert.equal(await page.locator('#task-value').textContent(),'Чтение');assert(!(await page.locator('#task-options').isVisible()));
  await page.locator('.search input').click();assert.equal(await page.locator('.search input').evaluate(e=>getComputedStyle(e).outlineStyle),'none');
@@ -31,14 +31,16 @@ assert(!failed.length,failed.join('\n'));assert(!errors.length,errors.join('\n')
 await page.goto('http://127.0.0.1:8765/preview/gui-workshop/');
 await page.locator('[data-tab=card-gallery]').click();
 await page.locator('.workshop-card').first().waitFor();
+const metrics=await page.evaluate(()=>fetch('card-metrics.json').then(r=>r.json()));console.log('Coverage',JSON.stringify(metrics));assert(metrics.complete,'Could not measure all original Plotcaster corners');for(const m of Object.values(metrics.motifs)){assert(m.size>0&&m.size<=60);assert(Math.abs(m.coverage-metrics.target)<.10)}
 assert.equal(await page.locator('.workshop-card').count(),8);
 assert(await page.locator('.workshop-card').evaluateAll(cards=>cards.every(c=>c.querySelectorAll('.pc-corner').length===4&&new Set([...c.querySelectorAll('.pc-corner')].map(e=>e.dataset.size)).size===1)));
 await page.locator('[data-card-theme=autumn]').click();
-assert(await page.locator('.workshop-card svg').evaluateAll(cards=>cards.every(c=>c.dataset.motif==='oak')));
+assert(await page.locator('.workshop-card > svg').evaluateAll(cards=>cards.every(c=>c.dataset.motif==='oak')));
 await page.locator('[data-card-palette="2"]').click();
 assert.equal(await page.locator('[data-card-palette="2"]').getAttribute('aria-pressed'),'true');
 await page.locator('#card-compare').click();
-assert.equal(await page.locator('.workshop-card').count(),8);
+assert.equal(await page.locator('.workshop-card').count(),8);assert(await page.locator('.workshop-card').evaluateAll(cards=>cards.every(c=>c.querySelectorAll('.pc-corner').length===4&&new Set([...c.querySelectorAll('.pc-corner')].map(e=>e.dataset.size)).size===1)));assert(await page.locator('.workshop-card > svg').evaluateAll((cards,target)=>cards.every(c=>Math.abs(Number(c.dataset.measured)-target)<.10),metrics.target));
+const loaded=await page.evaluate(async()=>{const urls=[...new Set([...document.querySelectorAll('.pc-corner image')].map(i=>i.getAttribute('href')))];return Promise.all(urls.map(async url=>{const img=new Image();img.src=url;try{await img.decode();return [url,img.naturalWidth]}catch{return [url,0]}}))});console.log('Original images browser decode',JSON.stringify(loaded));assert(loaded.every(x=>x[1]>0),'Plotcaster images did not load in browser');
 await page.screenshot({path:'screens/card-themes.png'});
 await page.locator('#card-compare').click();
 await page.screenshot({path:'screens/card-detail.png'});
