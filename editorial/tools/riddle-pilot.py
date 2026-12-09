@@ -35,7 +35,7 @@ def extract(html):
     soup=BeautifulSoup(html,"html.parser")
     for el in soup.select("sup, .mw-editsection, .reference, .reflist, .navbox, table, style, script"):
         el.decompose()
-    blocks=soup.select("p, li, div.poem")
+    blocks=soup.select("pre, p, li, div.poem")
     last=None
     rows=[]
     seen=set()
@@ -77,6 +77,7 @@ def extract(html):
 def selftest():
     rows=extract("<p>Два конца, два кольца<br>А в середке гвоздик (ножницы).</p><p>Маленькая загадка (то же).</p><p>Без ответа.</p>")
     assert rows==[("Два конца, два кольца\nА в середке гвоздик","ножницы"),("Маленькая загадка","ножницы")], rows
+    assert extract("<pre>Два конца, два кольца (ножницы).\nМаленькая загадка (то же).</pre>")==[("Два конца, два кольца","ножницы"),("Маленькая загадка","ножницы")]
     assert textkey("Ёж!")==textkey("еж")
     assert extract("<p>Незнакомый ответ (то же).</p>")==[]
 def read_words():
