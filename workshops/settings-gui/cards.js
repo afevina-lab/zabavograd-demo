@@ -7,15 +7,25 @@ const rr=(x,y,w,h,r,fill,stroke='none',sw=0,extra='')=>`<rect x="${x}" y="${y}" 
 const grad=(id,colors,radial=false)=>{const stops=colors.map(([p,c])=>`<stop offset="${p}%" stop-color="${c}"/>`).join('');return radial?`<radialGradient id="${id}" cx="24%" cy="15%" r="100%">${stops}</radialGradient>`:`<linearGradient id="${id}" color-interpolation="sRGB" x1="10%" y1="0%" x2="85%" y2="100%">${stops}</linearGradient>`};
 let config,metrics,active='forest',compare=false,state={},selectedMotif='oak',loading;
 const kinds=[['picture','Картинка'],['word','Слово'],['outline','Контур'],['silhouette','Силуэт'],['number','Число'],['shape','Фигура'],['color','Цвет'],['light','Светлый цвет']];
+// All semantic content uses a fixed inset within the rounded inner contour.
+// Decoration never changes these dimensions. Measure text and shrink only if necessary.
+const safe={x:32,y:32,w:176,h:176,footerY:198};
+const textCanvas=document.createElement('canvas').getContext('2d');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function fittedText(value,y,maxSize,fill,weight=700,maxWidth=166,extra=''){
+ const label=String(value);textCanvas.font=weight+' '+maxSize+'px Akt, sans-serif';
+ const size=Math.min(maxSize,Math.floor(maxSize*maxWidth/Math.max(1,textCanvas.measureText(label).width)));
+ return `<text class="card-content-text" x="120" y="${y}" font-family="Akt, sans-serif" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="middle" ${extra}>${esc(label)}</text>`;
+}
 function card(id,kind,p,motif,options={}){
  const [accent,base,themeCant,paper,ink,edge,secondary]=p,col=kind==='color'||kind==='light',front=['picture','word','outline','silhouette'].includes(kind),color=kind==='color'?'#c95140':kind==='light'?'#fff5dc':base;
  const deep=mix(color,edge,.32),bright=mix(color,'#fff1c8',.17),cant=col?(lum(color)<.55?themeCant:mix(color,edge,.48)):themeCant,cantShadow=mix(cant,'#302319',.39),cantLight=mix(cant,'#fff9e5',.25);
  const cornerColor=front?mix(cant,edge,.57):(contrast(cant,color)>=2?cant:mix(cant,edge,.55));
  const fill='url(#'+id+(front?'paper':'fill')+')',rim='url(#'+id+'rim)',symbol=contrast('#fff1c8',color)>=contrast('#33261a',color)?'#fff1c8':'#33261a';
- const defs=grad(id+'rim',[[0,bright],[17,mix(color,'#fff1c8',.07)],[46,color],[76,color],[100,deep]])+grad(id+'fill',[[0,mix(color,'#fff4d4',.13)],[38,color],[78,color],[100,mix(color,edge,.18)]],true)+grad(id+'paper',[[0,mix(paper,'#fffdf3',.19)],[60,paper],[100,mix(paper,edge,.045)]],true)+grad(id+'bead',[[0,cantLight],[32,cant],[72,cantShadow],[100,cant]])+`<clipPath id="${id}clip">${rr(8,8,224,224,28,'white')}</clipPath><clipPath id="${id}outer">${rr(4,4,232,232,31,'white')}</clipPath><clipPath id="${id}inner">${rr(22,22,196,196,19,'white')}</clipPath><filter id="${id}tint" x="-10%" y="-10%" width="120%" height="120%"><feFlood flood-color="${cornerColor}" result="t"/><feComposite in="t" in2="SourceAlpha" operator="in"/></filter>`;
+ const defs=grad(id+'rim',[[0,bright],[17,mix(color,'#fff1c8',.07)],[46,color],[76,color],[100,deep]])+grad(id+'fill',[[0,mix(color,'#fff4d4',.13)],[38,color],[78,color],[100,mix(color,edge,.18)]],true)+grad(id+'paper',[[0,mix(paper,'#fffdf3',.19)],[60,paper],[100,mix(paper,edge,.045)]],true)+grad(id+'bead',[[0,cantLight],[32,cant],[72,cantShadow],[100,cant]])+`<clipPath id="${id}clip">${rr(8,8,224,224,28,'white')}</clipPath><clipPath id="${id}outer">${rr(4,4,232,232,31,'white')}</clipPath><clipPath id="${id}inner">${rr(22,22,196,196,19,'white')}</clipPath><clipPath id="${id}safe">${rr(safe.x,safe.y,safe.w,safe.h,4,'white')}</clipPath><mask id="${id}rimMask">${rr(8,8,224,224,28,'white')}${rr(22,22,196,196,19,'black')}</mask><filter id="${id}tint" x="-10%" y="-10%" width="120%" height="120%"><feFlood flood-color="${cornerColor}" result="t"/><feComposite in="t" in2="SourceAlpha" operator="in"/></filter>`;
  let content=rr(4,8,232,232,31,edge,edge,1)+rr(4,4,232,232,31,edge,edge,1.7)+rr(8,8,224,224,28,col?fill:rim)+rr(11,11,218,218,25,'none',bright,1.2,'opacity=".8"');
  if(!col)content+=rr(18,18,204,204,22,fill,deep,1.5);
- content+=`<g clip-path="url(#${id}clip)"><image href="card-pencil.webp" x="8" y="8" width="224" height="224" opacity=".90"/></g>`;
+ content+=`<g clip-path="url(#${id}clip)"><image href="card-pencil.webp" x="8" y="8" width="224" height="224" opacity=".34"/><image href="card-pencil.webp" x="8" y="8" width="224" height="224" opacity=".19" mask="url(#${id}rimMask)"/></g>`;
  content+=rr(19,20,202,202,22,'none',cantShadow,5)+rr(19,19,202,202,22,'none','url(#'+id+'bead)',3.2)+`<path d="M19 97V42Q19 19 42 19H169Q194 19 208 27" fill="none" stroke="${cantLight}" stroke-width="1.1"/><path d="M9 85V36Q9 9 36 9H165" fill="none" stroke="#fff9da" stroke-width="1.8" opacity=".65"/><path d="M231 147V201Q231 231 201 231H65" fill="none" stroke="${deep}" stroke-width="1.6" opacity=".7"/>`;
  if(motif!=='none'){
  const [name,slug,origin]=config.motifs[motif],m=metrics.motifs[motif]||{},size=m.size||48,root=m.root||(origin==='auto'?'tl':origin);
@@ -28,10 +38,18 @@ function card(id,kind,p,motif,options={}){
  const canonical=`<g transform="translate(${sx<0?2*inset+w:0} ${sy<0?2*inset+h:0}) scale(${sx} ${sy})">${art}</g>`;
  content+=`<g class="card-corner-layer" clip-path="url(#${id}inner)" opacity=".98">${[[0,0,1,1,0],[240,0,-1,1,90],[0,240,1,-1,270],[240,240,-1,-1,180]].map(([x,y,a,b,rot])=>`<g class="pc-corner" data-size="${size}" transform="${motif==='music'?`rotate(${rot} 120 120)`:`translate(${x} ${y}) scale(${a} ${b})`}">${canonical}</g>`).join('')}</g>`;
  }
- if(kind==='picture'||kind==='outline'||kind==='silhouette'){let path=kind==='outline'?'outline.webp':'../../assets/words/lisa-20261127.webp';content+=`<image class="card-artwork" data-variant="${kind}" href="${path}" x="31" y="30" width="178" height="${kind==='picture'&&options.caption!==false?155:180}" preserveAspectRatio="xMidYMid meet" ${kind==='silhouette'?'style="filter:brightness(0)"':''}/>`;if(kind==='picture'&&options.caption!==false)content+=`<text x="120" y="207" font-size="24" font-weight="700" fill="${ink}" text-anchor="middle">лиса</text>`}
- if(kind==='word')content+=`<text x="120" y="132" font-size="34" font-weight="700" fill="${ink}" text-anchor="middle">${options.word||'ли-са'}</text>`;
- if(kind==='number')content+=`<text x="120" y="164" font-size="114" font-weight="800" text-anchor="middle" fill="${symbol}" stroke="${deep}" stroke-width=".8" paint-order="stroke">${options.number||3}</text>`;
- if(kind==='shape')content+=`<path d="M120 71L170 163Q172 169 166 169H74Q68 169 70 163Z" fill="${symbol}" stroke="${deep}" stroke-width="2"/><path d="M120 78L77 162" fill="none" stroke="#fff9de" stroke-width="1.7" opacity=".7"/>`;
+ // The footer is reserved when a caption or editor control is present.
+ const footer=options.footer===true||(kind==='picture'&&options.caption!==false);
+ content+=`<g class="card-content" clip-path="url(#${id}safe)">`;
+ if(kind==='picture'||kind==='outline'||kind==='silhouette'){
+  const path=kind==='outline'?'outline.webp':'../../assets/words/lisa-20261127.webp';
+  content+=`<image class="card-artwork" data-variant="${kind}" href="${path}" x="${safe.x}" y="${safe.y}" width="${safe.w}" height="${footer?142:safe.h}" preserveAspectRatio="xMidYMid meet" ${kind==='silhouette'?'style="filter:brightness(0)"':''}/>`;
+  if(kind==='picture'&&options.caption!==false)content+=fittedText(options.word||'лиса',safe.footerY,23,ink);
+ }
+ if(kind==='word')content+=fittedText(options.word||'ли-са',footer?119:132,34,ink);
+ if(kind==='number')content+=fittedText(options.number||3,footer?151:164,footer?100:114,symbol,800,166,`stroke="${deep}" stroke-width=".8" paint-order="stroke"`);
+ if(kind==='shape')content+=`<g transform="${footer?'translate(6 0) scale(.95)':''}"><path d="M120 71L170 163Q172 169 166 169H74Q68 169 70 163Z" fill="${symbol}" stroke="${deep}" stroke-width="2"/><path d="M120 78L77 162" fill="none" stroke="#fff9de" stroke-width="1.7" opacity=".7"/></g>`;
+ content+='</g>';
  return `<svg class="shared-card-svg" data-cant="${cant}" data-corner-color="${cornerColor}" viewBox="0 0 240 244" role="img" aria-label="${kind}" data-motif="${motif}" data-measured="${metrics.motifs[motif]?.coverage??''}"><defs>${defs}</defs>${content}</svg>`;
 }
 function renderFan(){
@@ -41,7 +59,7 @@ function renderFan(){
   const face=item.querySelector('.face'),name=item.dataset.face,kind=item.dataset.renderKind||(name==='back'?'number':'picture');
   const old=face.querySelector('.fan-card-art');if(old)old.remove();
   const layer=document.createElement('span');layer.className='fan-card-art';layer.setAttribute('aria-hidden','true');
-  layer.innerHTML=card('fan-'+name,kind,pal,selectedMotif,{caption:false,word:document.querySelector('#syllables').checked?'ли-са':'лиса',number:1});
+  layer.innerHTML=card('fan-'+name,kind,pal,selectedMotif,{caption:false,footer:kind!=='word'||name!=='center',word:document.querySelector('#syllables').checked?'ли-са':'лиса',number:1});
   face.prepend(layer);face.classList.add('shared-card-render');
  }
 }

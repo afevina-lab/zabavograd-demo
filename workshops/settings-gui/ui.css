@@ -176,3 +176,18 @@
 .face.shared-card-render .fan-card-art .card-artwork{visibility:visible}
 @media(max-height:550px) and (orientation:landscape){.studio[data-connected-frame] .tabs button,.studio[data-connected-frame] .tabs button[aria-selected=true]{min-height:32px;padding:8px 12px 4px;border-radius:12px 12px 0 0}}
 @media(max-width:600px) and (orientation:portrait){.studio[data-connected-frame] .tabs button,.studio[data-connected-frame] .tabs button[aria-selected=true]{min-height:37px;padding:9px 5px 5px;border-radius:12px 12px 0 0}}
+
+/* Equal-width notebook tabs span the panel, leaving only its rounded shoulders. */
+.studio[data-connected-frame] .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-inline:18px;width:100%}
+.studio[data-connected-frame] .tabs button{width:100%;min-width:0;justify-content:center}
+/* Keep the warm wooden colour, remove the artificial grain. */
+:root[data-theme=forest]{--window-light:#c9a477;--window-mid:#a77949;--window-dark:#654426;--wood-opacity:0}
+#connected-frame .wood-surface,#connected-frame .tab-wood{display:none}
+#connected-frame .menu-paper-grain,#connected-frame .tab-paper-grain{opacity:.68}
+/* Content/edit controls are inside the rounded inner card field, not on the bevel. */
+.face.shared-card-render small{bottom:15%;left:16%;right:16%;height:10%;display:flex;align-items:center;justify-content:center;font-size:clamp(9px,1vw,14px);line-height:1;gap:3px;white-space:nowrap;overflow:hidden}
+.fan-item:has(.shared-card-render) .caption-toggle{bottom:15%;left:16%;width:68%;height:10%;padding:0 3px;line-height:1;font-size:clamp(8px,1vw,14px);overflow:hidden;text-overflow:ellipsis}
+.fan-item:has(.shared-card-render) .caption-toggle[aria-pressed=true]{left:14%;width:58%}
+.fan-item:has(.shared-card-render) .caption-remove{top:auto;bottom:15%;right:14%;width:10%;height:10%;padding:3px;box-shadow:none}
+@media(max-height:550px) and (orientation:landscape){.studio[data-connected-frame] .tabs{padding-inline:10px;gap:4px}}
+@media(max-width:600px) and (orientation:portrait){.studio[data-connected-frame] .tabs{padding-inline:10px;gap:4px}}

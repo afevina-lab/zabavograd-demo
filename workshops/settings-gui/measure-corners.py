@@ -44,7 +44,7 @@ def measure(item):
             mask.paste(cropped.resize((max(1,round(w*ratio)),max(1,round(h*ratio))),Image.Resampling.LANCZOS),(inset*N,inset*N))
             a=ImageChops.multiply(mask,clip)
             return 400*sum(i*n for i,n in enumerate(a.histogram()))/255/area
-        return key,dict(width=im.width,height=im.height,bbox=list(box),root=root,inset=inset,maximum=coverage(56)),coverage
+        return key,dict(width=im.width,height=im.height,bbox=list(box),root=root,inset=inset,maximum=coverage(62)),coverage
     except Exception as e:
         print('UNMEASURED',key,str(e))
         return key,dict(error=str(e)[:200],root=root if root!='auto' else 'tl'),None
@@ -52,12 +52,12 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
     results=list(pool.map(measure,config['motifs'].items()))
 measured=[m['maximum'] for _,m,f in results if f]
 # The ornament is inside the inner rounded contour, not the outer frame.
-# 24+56=80; central 80..160 square and central cross are clear.
-target=min([2.07]+measured) if measured else None
+# 24+62=86; the centre remains clear; equal alpha coverage is recalculated.
+target=min([2.24]+measured) if measured else None
 out={}
 for key,m,f in results:
     if f:
-        lo,hi=0,56
+        lo,hi=0,62
         for _ in range(13):
             mid=(lo+hi)/2
             if f(mid)<target:lo=mid
