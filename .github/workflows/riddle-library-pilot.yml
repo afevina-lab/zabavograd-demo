@@ -1,0 +1,44 @@
+name: Riddle library pilot
+on:
+  push:
+    branches: ['library/riddles-pilot-20261209']
+    paths:
+      - '.github/workflows/riddle-library-pilot.yml'
+      - 'editorial/tools/riddle-pilot.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: riddle-library-pilot
+  cancel-in-progress: false
+jobs:
+  pilot:
+    if: github.ref_name == 'library/riddles-pilot-20261209'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install beautifulsoup4==4.13.4
+      - name: Test extraction
+        run: python editorial/tools/riddle-pilot.py --test
+      - name: Import historical candidates and report coverage
+        run: python editorial/tools/riddle-pilot.py outputs/riddle-library
+      - uses: actions/upload-artifact@v4
+        with:
+          name: riddle-library-pilot
+          path: outputs/riddle-library/
+          if-no-files-found: error
+      - name: Store candidate dataset in isolated branch
+        run: |
+          set -euo pipefail
+          git fetch origin library/riddles-pilot-20261209
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/library/riddles-pilot-20261209)"
+          git add -- outputs/riddle-library/
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Store historical riddle candidates and coverage report'
+          git push origin HEAD:library/riddles-pilot-20261209
