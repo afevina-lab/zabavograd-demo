@@ -1,0 +1,88 @@
+name: Prepare 44 dictionary images in canonical storage
+on:
+  push:
+    branches: [afevina-lab-patch-1]
+    paths:
+      - '.github/workflows/import-images-20261209.yml'
+      - 'editorial/tools/import-image-pack-20261209.cjs'
+permissions:
+  contents: write
+concurrency:
+  group: prepare-images-20261209
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.ref_name == 'afevina-lab-patch-1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify source branch and archive
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git merge-base --is-ancestor origin/main HEAD
+          test "$(git hash-object library_media_request_20261209.zip)" = 393626bfd7a61b340561bc3b22886b94218030f7
+          git rev-parse origin/main > "$RUNNER_TEMP/base-main"
+      - name: Extract and verify precisely 44 WebP files
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check pillow
+          python3 - <<'PY'
+          import os, zipfile, json, hashlib, io
+          from pathlib import Path
+          from PIL import Image
+          dest=Path(os.environ['RUNNER_TEMP'])/'verified-media'
+          dest.mkdir()
+          with zipfile.ZipFile('library_media_request_20261209.zip') as z:
+              names=[n for n in z.namelist() if n.endswith('.webp')]
+              assert len(names)==44 and len(set(names))==44
+              report={}
+              for n in names:
+                  p=Path(n)
+                  assert n.startswith('library_media_request_20261209/editorial/requests/media/') and len(p.parts)==5
+                  data=z.read(n)
+                  assert len(data)<2*1024*1024
+                  im=Image.open(io.BytesIO(data))
+                  assert im.format=='WEBP' and getattr(im,'n_frames',1)==1
+                  im.load()
+                  assert 0<im.width<=2048 and 0<im.height<=2048
+                  assert im.convert('RGBA').getchannel('A').getextrema()[0]==0
+                  assert p.name not in report
+                  (dest/p.name).write_bytes(data)
+                  report[p.name]={'sha256':hashlib.sha256(data).hexdigest(),'width':im.width,'height':im.height}
+              assert len(set(r['sha256'] for r in report.values()))==44
+              (dest/'verified-assets.json').write_text(json.dumps(report),encoding='utf-8')
+          PY
+      - name: Bind assets to canonical lexical entries and forms
+        run: |
+          node editorial/tools/import-image-pack-20261209.cjs "$RUNNER_TEMP/verified-media" "$RUNNER_TEMP/image-import-report.json"
+      - name: Verify canonical library and generate runtime
+        run: |
+          node scripts/check-library-v2.cjs
+          node scripts/sync-runtime.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: image-import-report
+          path: ${{ runner.temp }}/image-import-report.json
+          if-no-files-found: warn
+      - name: Commit validated assets and canonical data without publication
+        run: |
+          set -euo pipefail
+          git fetch origin main afevina-lab-patch-1
+          test "$(git rev-parse origin/main)" = "$(cat "$RUNNER_TEMP/base-main")"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/afevina-lab-patch-1)"
+          mkdir -p editorial/reports
+          cp "$RUNNER_TEMP/image-import-report.json" editorial/reports/image-pack-20261209.json
+          git add -A -- public/assets/words outputs/image-library.json outputs/library-modules editorial/reports/image-pack-20261209.json
+          git rm -- library_media_request_20261209.zip editorial/tools/import-image-pack-20261209.cjs .github/workflows/import-images-20261209.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Prepare 44 dictionary illustrations in canonical library; no publication'
+          git push origin HEAD:afevina-lab-patch-1
