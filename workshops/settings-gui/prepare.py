@@ -15,11 +15,42 @@ edge=ImageChops.subtract(outer,inner)
 out=Image.new('RGBA',im.size,(56,49,39,0));out.putalpha(edge)
 out.save('workshops/settings-gui/outline.webp','WEBP',lossless=True)
 
-# Extract achromatic paper relief, not the original background colour.
-# Retain a light texture multiplier so all visible paper colour comes from theme tokens.
-from PIL import ImageOps, ImageStat
-paper=Image.open('public/assets/neutral/approved-paper-4k.webp').convert('L')
-paper.thumbnail((1024,1024),Image.Resampling.LANCZOS)
-mean=ImageStat.Stat(paper).mean[0]
-paper=paper.point(lambda x: max(220,min(255,249+(x-mean)*1.5)))
-paper.save('workshops/settings-gui/paper-grain.webp','WEBP',quality=92)
+# Paper001 by ambientCG (CC0): actual material maps, not the old game background.
+# Neutral micro-relief, with the theme tint and large-scale illumination applied in CSS.
+import io, zipfile, urllib.request, time
+from PIL import ImageOps, ImageStat, ImageChops, ImageEnhance
+url='https://ambientcg.com/get?file=Paper001_1K-JPG.zip'
+for attempt in range(3):
+    try:
+        req=urllib.request.Request(url,headers={'User-Agent':'Zabavograd material preparation/1.0'})
+        with urllib.request.urlopen(req,timeout=45) as response:
+            data=response.read(25_000_001)
+        if len(data)>25_000_000:raise ValueError('Paper001 archive too large')
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            def load_map(suffix):
+                name=next(n for n in z.namelist() if n.lower().endswith(suffix.lower()+'.jpg'))
+                return Image.open(io.BytesIO(z.read(name))).convert('RGB')
+            diffuse=load_map('_Color')
+            normal=load_map('_NormalGL')
+        break
+    except Exception:
+        if attempt==2:raise
+        time.sleep(3)
+diffuse=diffuse.convert('L')
+diffuse.thumbnail((1536,1536),Image.Resampling.LANCZOS)
+normal=normal.resize(diffuse.size,Image.Resampling.LANCZOS)
+# Remove large-scale colour/shadows from the diffuse map; retain fibres and use
+# the normal map for a subtle upper-left raking-light response.
+detail=ImageChops.subtract(diffuse,diffuse.filter(ImageFilter.GaussianBlur(12)),scale=1,offset=128)
+nx,ny,nz=normal.split()
+relief=ImageChops.add(ImageChops.invert(nx),ny,scale=2)
+detail_mean=ImageStat.Stat(detail).mean[0]
+relief_mean=ImageStat.Stat(relief).mean[0]
+paper=Image.new('L',diffuse.size)
+paper.putdata([max(170,min(255,round(243+1.65*(d-detail_mean)+.48*(r-relief_mean)))) for d,r in zip(detail.getdata(),relief.getdata())])
+paper.save('workshops/settings-gui/paper-grain.webp','WEBP',quality=94)
+print('PAPER_SOURCE ambientCG Paper001 CC0',paper.size,'range',paper.getextrema(),'stddev',round(ImageStat.Stat(paper).stddev[0],3))
+# Source colours remain unchanged. Report alpha and chroma for the preview illustration.
+opaque=im.getchannel('A').point(lambda v:255 if v>=245 else 0)
+hsv=im.convert('RGB').convert('HSV')
+print('ILLUSTRATION_SOURCE',src,'alpha extrema',im.getchannel('A').getextrema(),'opaque pixels',opaque.histogram()[255],'mean opaque saturation',round(ImageStat.Stat(hsv.getchannel('S'),opaque).mean[0],2))
