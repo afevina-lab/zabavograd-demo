@@ -1,0 +1,56 @@
+name: Coverage-first riddle import
+on:
+  push:
+    branches: ['library/riddles-pilot-20261209']
+    paths:
+      - '.github/workflows/riddle-coverage-priority.yml'
+      - 'editorial/tools/riddle-coverage-priority.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: riddle-library-pilot
+  cancel-in-progress: false
+jobs:
+  prioritize:
+    if: github.ref_name == 'library/riddles-pilot-20261209'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install beautifulsoup4==4.13.4
+      - run: python editorial/tools/riddle-coverage-priority.py --test
+      - name: Filter and expand historical candidates
+        run: python editorial/tools/riddle-coverage-priority.py outputs/riddle-library
+      - name: Validate selected coverage
+        run: |
+          python - <<'PY'
+          import json,collections
+          from pathlib import Path
+          d=Path('outputs/riddle-library')
+          rows=json.loads((d/'candidates.json').read_text())
+          counts=collections.Counter(r['lemma'] for r in rows)
+          assert counts['мельница']<=1 and counts['ружьё']==0 and counts['ружье']==0
+          assert all(not r['eligible_for_games'] for r in rows)
+          assert len(rows)==len({r['id'] for r in rows})
+          assert all(n<=5 for n in collections.Counter(r['word_id'] for r in rows).values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: priority-riddle-coverage
+          path: outputs/riddle-library/
+      - name: Commit validated candidates
+        run: |
+          set -euo pipefail
+          git fetch origin library/riddles-pilot-20261209
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/library/riddles-pilot-20261209)"
+          git add -- outputs/riddle-library/
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Prioritize child vocabulary and add historical verse riddles'
+          git push origin HEAD:library/riddles-pilot-20261209
