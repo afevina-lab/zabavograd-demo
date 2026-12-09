@@ -36,3 +36,46 @@ function updateText(){const text=queryOne('#syllables').checked?'ли-са':'л�
 caption.onclick=()=>{closeAll();caption.setAttribute('aria-pressed','true');updateText()};queryOne('.caption-remove').onclick=()=>{closeAll();caption.setAttribute('aria-pressed','false');updateText()};queryOne('#syllables').onchange=updateText;
 document.addEventListener('pointerdown',e=>{if(e.target.closest('.theme-picker,.task-picker')){closeLimit();closeFaces();if(e.target.closest('.theme-picker'))closePicker(taskTrigger,taskOptions);else closePicker(themeTrigger,themeOptions)}else if(!e.target.closest('.limit-zone,.fan-item'))closeAll();else if(e.target.closest('.limit-zone'))closeFaces();else if(e.target.closest('.fan-item'))closeLimit()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 for(const tab of queryAll('[data-tab]'))tab.onclick=()=>{closeAll();for(const t of queryAll('[data-tab]'))t.setAttribute('aria-selected',String(t===tab));for(const p of queryAll('.page'))p.hidden=p.id!==tab.dataset.tab;const p=queryOne('#'+tab.dataset.tab);p.classList.remove('turn');void p.offsetWidth;p.classList.add('turn');queryOne('#page-title').textContent=({'motion':'Анимации интерфейса','card-gallery':'Карточки и рубашки','components':'Элементы интерфейса'})[tab.dataset.tab];queryOne('#page-description').textContent=({'motion':'Мягкое движение · без пересчёта материала','card-gallery':'Plotcaster · четыре равных уголка · свободный центр','components':'Единая бумажная поверхность · программные компоненты'})[tab.dataset.tab];document.dispatchEvent(new CustomEvent('workshop-tab',{detail:tab.dataset.tab}))};
+
+// A single outline for the active tab and album; no horizontal segment
+// exists across the open mouth. Preserve normal DOM layout and focus.
+const studio=queryOne('.studio'), album=queryOne('.album'), tabs=queryOne('.tabs');
+const skin=document.createElementNS('http://www.w3.org/2000/svg','svg');
+skin.id='connected-frame';skin.setAttribute('aria-hidden','true');
+studio.prepend(skin);
+function joinedOutline(a,t,ar,tr){
+ const [l,y,r,b]=a,[tl,ty,rr]=t;
+ ar=Math.max(2,Math.min(ar,tl-l,r-rr,(b-y)/2));
+ tr=Math.max(2,Math.min(tr,(rr-tl)/2,(y-ty)/2));
+ return `M ${l+ar} ${y} H ${tl} V ${ty+tr} Q ${tl} ${ty} ${tl+tr} ${ty} H ${rr-tr} Q ${rr} ${ty} ${rr} ${ty+tr} V ${y} H ${r-ar} Q ${r} ${y} ${r} ${y+ar} V ${b-ar} Q ${r} ${b} ${r-ar} ${b} H ${l+ar} Q ${l} ${b} ${l} ${b-ar} V ${y+ar} Q ${l} ${y} ${l+ar} ${y} Z`;
+}
+function updateConnectedFrame(){
+ const active=queryOne('.tabs button[aria-selected=true]');if(!active)return;
+ const s=studio.getBoundingClientRect(),a=album.getBoundingClientRect(),t=active.getBoundingClientRect(),style=getComputedStyle(album),rim=parseFloat(style.getPropertyValue('--rim-size'))+2;
+ if(!a.width||!t.width)return;
+ const A=[a.left-s.left+1,a.top-s.top+1,a.right-s.left-1,a.bottom-s.top-1],T=[t.left-s.left+1,t.top-s.top+1,t.right-s.left-1],ar=parseFloat(style.borderTopLeftRadius),tr=parseFloat(getComputedStyle(active).borderTopLeftRadius);
+ const innerA=[A[0]+rim-1,A[1]+rim-1,A[2]-rim+1,A[3]-rim+1],innerT=[T[0]+rim-1,T[1]+rim-1,T[2]-rim+1];
+ const shell=joinedOutline(A,T,ar,tr),inner=joinedOutline(innerA,innerT,Math.max(5,ar-rim),Math.max(4,tr-rim));
+ const hi=joinedOutline([A[0]+2,A[1]+2,A[2]-2,A[3]-2],[T[0]+2,T[1]+2,T[2]-2],ar-2,tr-2);
+ skin.setAttribute('viewBox',`0 0 ${s.width} ${s.height}`);
+ skin.innerHTML=`<defs>
+ <linearGradient id="workshop-frame-gradient" x1="0%" y1="0%" x2="70%" y2="100%"><stop class="frame-stop-light" offset="0%"/><stop class="frame-stop-mid" offset="38%"/><stop class="frame-stop-light" offset="68%"/><stop class="frame-stop-mid" offset="100%"/></linearGradient>
+ <radialGradient id="workshop-paper-light" cx="18%" cy="8%" r="75%"><stop offset="0%" stop-color="#fff" stop-opacity=".27"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="workshop-paper-shadow" x1="0%" y1="0%" x2="90%" y2="100%"><stop offset="35%" stop-color="#4d3316" stop-opacity="0"/><stop offset="100%" stop-color="#4d3316" stop-opacity=".08"/></linearGradient>
+ <clipPath id="workshop-paper-clip"><path d="${inner}"/></clipPath>
+ <filter id="workshop-shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#292015" flood-opacity=".22"/></filter></defs>
+ <path class="depth" d="${shell}" transform="translate(0 4)" filter="url(#workshop-shadow)"/>
+ <path class="shell" d="${shell}"/><path class="rim-highlight" d="${hi}"/>
+ <path class="paper-base" d="${inner}"/>
+ <g clip-path="url(#workshop-paper-clip)"><path class="paper-light" d="${inner}"/><path class="paper-shadow" d="${inner}"/>
+ <image href="paper-relief.webp" x="${innerA[0]}" y="${innerT[1]}" width="${innerA[2]-innerA[0]}" height="${innerA[3]-innerT[1]}" preserveAspectRatio="xMidYMid slice" opacity=".9"/>
+ </g></svg>`;
+ studio.dataset.connectedFrame='';
+}
+const scheduleSkin=()=>requestAnimationFrame(updateConnectedFrame);
+new ResizeObserver(scheduleSkin).observe(studio);
+new ResizeObserver(scheduleSkin).observe(album);
+new ResizeObserver(scheduleSkin).observe(tabs);
+document.addEventListener('workshop-tab',scheduleSkin);
+document.fonts.ready.then(scheduleSkin);
+scheduleSkin();
