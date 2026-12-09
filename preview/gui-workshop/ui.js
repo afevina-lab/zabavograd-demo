@@ -68,7 +68,7 @@ function updateConnectedFrame(){
  <linearGradient id="workshop-paper-shadow" x1="0%" y1="0%" x2="90%" y2="100%"><stop offset="35%" stop-color="#4d3316" stop-opacity="0"/><stop offset="100%" stop-color="#4d3316" stop-opacity=".08"/></linearGradient>
  <clipPath id="workshop-paper-clip"><path d="${inner}"/></clipPath>
  <clipPath id="workshop-shell-clip"><path d="${shell}"/></clipPath>
- <pattern id="window-paper-grain" patternUnits="userSpaceOnUse" width="340" height="340"><image href="paper-relief.webp" width="340" height="340"/></pattern>
+ <pattern id="window-paper-grain" patternUnits="userSpaceOnUse" width="390" height="390"><image href="paper-relief.webp" width="390" height="390"/></pattern>
  <pattern id="window-wood-grain" patternUnits="userSpaceOnUse" width="640" height="160"><image href="window-wood.webp" width="640" height="160"/></pattern>
  <filter id="workshop-shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#292015" flood-opacity=".22"/></filter></defs>
  <path class="depth" d="${shell}" transform="translate(0 4)" filter="url(#workshop-shadow)"/>
