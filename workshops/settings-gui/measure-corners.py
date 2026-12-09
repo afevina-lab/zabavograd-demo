@@ -37,7 +37,7 @@ def measure(item):
             root=('t' if cy<=48 else 'b')+('l' if cx<=48 else 'r')
         if root[1]=='r':cropped=ImageOps.mirror(cropped)
         if root[0]=='b':cropped=ImageOps.flip(cropped)
-        inset=30 if key=='snow' else 24
+        inset=28 if key=='snow' else 24
         def coverage(size):
             w,h=cropped.size; ratio=size*N/max(w,h)
             mask=Image.new('L',clip.size)

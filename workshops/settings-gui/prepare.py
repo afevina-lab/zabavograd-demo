@@ -54,3 +54,15 @@ print('PAPER_SOURCE ambientCG Paper001 CC0',paper.size,'range',paper.getextrema(
 opaque=im.getchannel('A').point(lambda v:255 if v>=245 else 0)
 hsv=im.convert('RGB').convert('HSV')
 print('ILLUSTRATION_SOURCE',src,'alpha extrema',im.getchannel('A').getextrema(),'opaque pixels',opaque.histogram()[255],'mean opaque saturation',round(ImageStat.Stat(hsv.getchannel('S'),opaque).mean[0],2))
+
+# Transparent fibre relief: pixels only darken/lighten locally; no grey sheet
+# is composited over a saturated card colour. Use the same material on tabs.
+fibres=Image.new('RGBA',detail.size)
+pixels=[]
+for d,r in zip(detail.getdata(),relief.getdata()):
+    v=1.5*(d-detail_mean)+.5*(r-relief_mean)
+    c=255 if v>=0 else 0
+    pixels.append((c,c,c,min(52,round(abs(v)*1.5))))
+fibres.putdata(pixels)
+fibres.save('workshops/settings-gui/paper-relief.webp','WEBP',lossless=True)
+print('PAPER_RELIEF_ALPHA',fibres.getchannel('A').getextrema())
