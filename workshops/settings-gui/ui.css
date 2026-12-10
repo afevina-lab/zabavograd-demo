@@ -498,3 +498,63 @@ body:has(#setup:not([hidden])){background:linear-gradient(0deg,color-mix(in srgb
  .setup-fan-slot .fan{height:210px}
  .setup-material{flex-wrap:wrap}.setup-word-chips{min-width:180px}.setup-footer{gap:8px}
 }
+
+/* Single work surface: the task explorer replaces only the two right columns. */
+.studio:has(#setup:not([hidden])) #connected-frame .paper-base{fill:color-mix(in srgb,var(--paper) 78%,var(--tab))}
+.studio:has(#setup:not([hidden])) #connected-frame .menu-paper-grain{opacity:.82}
+.studio:has(#setup:not([hidden])) #connected-frame .paper-light{opacity:.4}
+.setup-header-title{transform:translateY(12px)}
+.album:has(#setup:not([hidden])){padding-top:23px}
+.setup-main,.setup-main.drawer-open{grid-template-columns:minmax(210px,1fr) minmax(0,1.75fr) minmax(205px,1fr);grid-template-rows:minmax(0,1fr);gap:14px}
+.setup-left{grid-row:1;align-self:start}
+.setup-center,.setup-right{grid-row:1}
+.setup-drawer{grid-column:2/4;grid-row:1;inset:0;width:auto;height:auto;max-height:none;z-index:40}
+.drawer-open .setup-center,.drawer-open .setup-right{visibility:hidden;pointer-events:none}
+.drawer-open .setup-drawer{visibility:visible}
+.setup-drawer-inner{background:linear-gradient(135deg,#fff1,transparent 65%),url('paper-relief.webp') center/390px,color-mix(in srgb,var(--paper) 75%,var(--tab));background-blend-mode:normal,multiply,normal;padding:clamp(10px,1.2vw,20px)}
+.drawer-head{font-size:clamp(15px,1.3vw,20px)}
+.drawer-list{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto;align-items:stretch;padding:6px}
+.drawer-level{flex:none;min-width:0;display:grid;gap:6px}
+.drawer-level+.drawer-level{border-top:1px solid var(--edge);padding-top:10px;animation:pop-in 180ms ease-out}
+.drawer-level-title{font-size:13px;font-weight:800;color:var(--deep)}
+.drawer-level-grid{display:grid;grid-template-columns:repeat(var(--choices),minmax(0,1fr));gap:clamp(8px,1vw,15px)}
+.drawer-choice{min-height:clamp(112px,17vh,180px);gap:7px;padding:12px 8px;min-width:0;background:linear-gradient(150deg,#fff3,transparent),url('paper-relief.webp') center/230px,color-mix(in srgb,var(--paper) 86%,var(--tab));background-blend-mode:normal,multiply,normal}
+.drawer-choice:hover,.drawer-choice[aria-pressed=true]{background:linear-gradient(150deg,#fff4,transparent),url('paper-relief.webp') center/230px,var(--tab);background-blend-mode:normal,multiply,normal}
+.drawer-art{height:clamp(50px,9vh,95px)}.drawer-art img{max-height:100%}.drawer-symbol{font-size:clamp(30px,3vw,55px)}.drawer-label{font-size:clamp(12px,1.05vw,16px)}
+.setup-right{gap:12px}.setup-right-bottom{margin-top:auto}
+.setup-left,.setup-rules-panel,.setup-right-bottom{background:linear-gradient(145deg,#fff2,transparent),url('paper-relief.webp') center/390px,color-mix(in srgb,var(--paper) 72%,var(--tab));background-blend-mode:normal,multiply,normal}
+.setup-center{justify-content:center;gap:10px}
+.setup-difficulties{margin-top:0;gap:12px}
+.setup-fan-slot{flex:0 1 auto}.setup-fan-slot .fan{height:clamp(145px,42vh,390px)}
+/* Six native steps; ticks use the same inset as the 20px handle. */
+.setup-difficulties input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(var(--deep),var(--deep)) 9px center/3px 12px no-repeat,linear-gradient(var(--deep),var(--deep)) calc(20% + 5.4px) center/3px 12px no-repeat,linear-gradient(var(--deep),var(--deep)) calc(40% + 1.8px) center/3px 12px no-repeat,linear-gradient(var(--deep),var(--deep)) calc(60% - 1.8px) center/3px 12px no-repeat,linear-gradient(var(--deep),var(--deep)) calc(80% - 5.4px) center/3px 12px no-repeat,linear-gradient(var(--deep),var(--deep)) calc(100% - 9px) center/3px 12px no-repeat,linear-gradient(180deg,#fff5,transparent 40%,#0002),linear-gradient(to right,var(--accent) 0%,var(--frame-mid) var(--fill),var(--tab) var(--fill),var(--tab) 100%)}
+.material-icon .material-glyph{display:block;width:100%;height:100%;flex:none;z-index:1}
+.setup-material-head .material-icon{display:grid;place-items:center}
+.setup-play{min-width:clamp(155px,15vw,220px)}
+@media(max-height:550px) and (orientation:landscape) and (min-width:700px){
+ .setup-main,.setup-main.drawer-open{grid-template-columns:minmax(145px,1fr) minmax(0,1.75fr) minmax(145px,1fr);gap:7px}
+ .setup-header-title{transform:translateY(5px)}.album:has(#setup:not([hidden])){padding-top:13px}
+ .setup-difficulties{gap:4px}.setup-fan-slot .fan{height:clamp(90px,34vh,155px)}
+ .setup-right{gap:6px}.setup-right-bottom{margin-top:auto}.drawer-list{gap:6px;padding:4px}.drawer-level+.drawer-level{padding-top:5px}.drawer-choice{min-height:72px;padding:4px;gap:3px}.drawer-art{height:32px}.drawer-symbol{font-size:24px}.drawer-label,.drawer-level-title{font-size:10px}.drawer-level-grid{gap:6px}
+}
+@media(max-width:699px){
+ .studio:has(#setup:not([hidden])){height:auto;min-height:100dvh;padding:8px;--setup-head-height:70px}
+ .studio:has(#setup:not([hidden]))>.bar{grid-template-columns:1fr;grid-template-rows:30px 40px;justify-items:center}
+ .setup-header-title{grid-column:1;grid-row:2;transform:translateY(6px)}
+ .studio:has(#setup:not([hidden])) #setup-nav-slot{top:0;transform:none;gap:4px}
+ .studio[data-connected-frame]:has(#setup:not([hidden]))>.tabs{top:8px;right:8px;transform:none;gap:4px}
+ .album:has(#setup:not([hidden])){padding:24px 14px 14px}
+ .setup-main,.setup-main.drawer-open{display:flex;flex-direction:column;gap:12px}
+ .setup-left{align-self:stretch}
+ .setup-center{order:2}.setup-right{order:3}
+ .setup-drawer{position:relative;inset:auto;display:none;order:1;overflow:visible}
+ .drawer-open .setup-drawer{display:block;min-height:280px}
+ .drawer-open .setup-center,.drawer-open .setup-right{display:none}
+ .setup-drawer-inner{height:auto;min-height:280px}.drawer-list{overflow:visible}
+ .drawer-level-grid{grid-template-columns:repeat(auto-fit,minmax(min(115px,100%),1fr))}
+ .drawer-choice{min-height:105px}
+ .setup-fan-slot .fan{height:clamp(190px,65vw,310px)}
+ .setup-fan-slot .fan-item{width:min(36%,85cqh)}
+ .setup-difficulties{gap:12px}
+ .setup-material{flex-wrap:wrap}.setup-footer{flex-wrap:wrap}.setup-play{margin-left:auto}
+}
