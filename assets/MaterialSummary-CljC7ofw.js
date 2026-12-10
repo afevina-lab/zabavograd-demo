@@ -1,0 +1,1 @@
+import{Nt as e}from"./difficulty-DZQOk0Px.js";var t=e();function n({items:e,empty:n=`Выберите тему или измените условия подбора.`}){return(0,t.jsx)(`p`,{className:e.length?`setup-material-summary`:`setup-preview-message`,children:e.length?e.map(e=>e.label).join(` · `):n})}export{n as t};
