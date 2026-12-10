@@ -3,9 +3,9 @@
   "source": {
     "master": {
       "path": "generated V2 from modules",
-      "sha256": "62fcc2993e7c1e81f7f7c7567d47efdc45611ceb89549453267cc86ef0596617",
-      "git_blob": "af3074900cb942a4fb63097bf0b8c85c0a58c444",
-      "bytes": 66884898,
+      "sha256": "69380b063eba9c771e3792fa047ada617a65ac3bf855ceb84aecc4a812ee40d3",
+      "git_blob": "250426539cd8b318a98afa828194023474449c44",
+      "bytes": 67693679,
       "mode": "modules"
     },
     "syllables": {
@@ -15637,6 +15637,10 @@
     "translations": {
       "entries": 3378,
       "value_bytes": 11265626
+    },
+    "riddles": {
+      "entries": 253,
+      "value_bytes": 531063
     },
     "external_linguistic_proposals": {
       "entries": 449,
