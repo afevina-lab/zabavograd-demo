@@ -112,6 +112,7 @@ def fetch(url,host,rp):
     return get(url,host)
 def main():
     selftest()
+    mera=load("mera_riddles","riddle-mera-public.py");mera.selftest()
     if "--test" in sys.argv:return
     out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True)
     words=p.read_words(); byid={w["id"]:w for ws in words.values() for w in ws}
@@ -142,15 +143,15 @@ def main():
     def cap(w):
         if norm(w["lemma"]) in BLOCK:return 0
         if norm(w["lemma"])=="мельница":return 1
-        return 10 if w["id"] in illustrated or w["id"] in high else 3 if (w["weight"] or 0)>=60 else 1
+        return 10 if w["id"] in illustrated or w["id"] in high else 5 if gap_priority(w)>0 or (w["weight"] or 0)>=60 else 2
     old=json.loads((out/"candidates.json").read_text())
     previous=json.loads((out/"electronic-import-report.json").read_text()) if (out/"electronic-import-report.json").exists() else {}
     previous_index=json.loads((out/"electronic-candidates-index.json").read_text()) if (out/"electronic-candidates-index.json").exists() else []
     saved_electronic=sum(r.get("rights_status")=="owner_asserted_permission_unverified" for r in old)
     recovering=bool(previous_index) and not saved_electronic
     # Continue with wider coverage while retaining all previously reviewed and pending records.
-    batch_size=85
-    refill_size=30
+    batch_size=180
+    refill_size=140
     groups=collections.defaultdict(list);seen=set();stat=collections.Counter()
     seen_texts=collections.defaultdict(list)
     lemma_counts=collections.Counter()
@@ -204,12 +205,11 @@ def main():
         if lemma_counts[label]>=10:stat["lemma_hard_cap"]+=1;return
         seen.add(k);seen_texts[label].append(k);groups[w["id"]].append(row);lemma_counts[label]+=1
     for row in old:
-        if row.get("status")=="accepted":
-            k=key(row["text"]); assert row["id"] not in rejected_ids
-            seen.add(k);seen_texts[norm(row["lemma"])].append(k);groups[row["word_id"]].append(row);lemma_counts[norm(row["lemma"])]+=1
-        else:put(row)
+        # Preserve the previously exported 33 pending riddles as well as approved ones.
+        k=key(row["text"]); assert row["id"] not in rejected_ids
+        seen.add(k);seen_texts[norm(row["lemma"])].append(k);groups[row["word_id"]].append(row);lemma_counts[norm(row["lemma"])]+=1
     report={"sources":{},"candidate_rights_status":"owner_asserted_permission_unverified","published_to_games":0}
-    for host in (Z,R):
+    for host in (R,Z):
         info={"pages_checked":0,"pages_with_extracted_rows":0,"parsed":0,"candidate_words":[],"errors":[],"processed_word_ids":[],"recovery_pages":0,"refilled_word_ids":[],"refill_pages":0}
         report["sources"][host]=info
         try:
@@ -225,28 +225,31 @@ def main():
             prior=previous.get("sources",{}).get(host,{})
             prior_words=set(prior.get("candidate_words",[]))
             visited=set(prior.get("processed_word_ids",[]))
-            candidates=sorted((x for x in index.values() if x[1]["id"] in active_ids and cap(x[1])>len(groups[x[1]["id"]]) and len(groups[x[1]["id"]])<3 and x[1]["part_of_speech"]=="noun" and gap_priority(x[1])>0),key=lambda x:(int(x[1]["id"] in illustrated),len(groups[x[1]["id"]])==0,gap_priority(x[1]),x[1]["weight"] or 0,-len(groups[x[1]["id"]]),x[1]["id"]),reverse=True)
+            candidates=sorted((x for x in index.values() if x[1]["id"] in active_ids and cap(x[1])>len(groups[x[1]["id"]]) and len(groups[x[1]["id"]])<5 and x[1]["part_of_speech"] in ("noun","adjective","verb","numeral")),key=lambda x:(int(x[1]["id"] in illustrated),len(groups[x[1]["id"]])==0,len(groups[x[1]["id"]])<3,gap_priority(x[1]),x[1]["weight"] or 0,-len(groups[x[1]["id"]]),x[1]["id"]),reverse=True)
             recover=[x for x in candidates if recovering and x[1]["lemma"] in prior_words]
-            refill_done=set(prior.get("refilled_word_ids",[]))
+            refill_done=set(prior.get("expanded_refilled_word_ids",[]))
             additional=[x for x in candidates if x[1]["id"] not in visited and x[1]["lemma"] not in prior_words][:batch_size]
-            refill=[x for x in candidates if x[1]["id"] in visited and x[1]["id"] not in refill_done and x[1]["id"] in illustrated][:refill_size]
+            refill=[x for x in candidates if x[1]["id"] in visited and x[1]["id"] not in refill_done][:refill_size]
             selected=recover+additional+refill
             refill_ids={w["id"] for _,w in refill}
             info["recovery_pages"]=len(recover)
             info["refill_pages"]=len(refill)
-            info["refilled_word_ids"]=sorted(refill_done)
+            info["refilled_word_ids"]=sorted(set(prior.get("refilled_word_ids",[])))
+            info["expanded_refilled_word_ids"]=sorted(refill_done)
             info["processed_word_ids"]=sorted(visited)
             for url,w in selected:
                 try:
                     data=fetch(url,host,rp);info["pages_checked"]+=1
                     if w["id"] not in info["processed_word_ids"]:info["processed_word_ids"].append(w["id"])
-                    if w["id"] in refill_ids:info["refilled_word_ids"].append(w["id"])
+                    if w["id"] in refill_ids:
+                        if w["id"] not in info["refilled_word_ids"]:info["refilled_word_ids"].append(w["id"])
+                        info["expanded_refilled_word_ids"].append(w["id"])
                     rows=riddle_rows(data,w["lemma"]) if host==R else zag_rows(data,w["lemma"],url)
                     info["parsed"]+=len(rows)
                     if rows:info["pages_with_extracted_rows"]+=1;info["candidate_words"].append(w["lemma"])
                     # Prefer multi-line verse candidates and concise texts before the quota.
                     rows.sort(key=lambda x:preference(x[0]))
-                    target=min(cap(w),3)
+                    target=min(cap(w),5)
                     for text,detail,sourceid in rows:
                         if len(groups[w["id"]])>=target or lemma_counts[norm(w["lemma"])]>=10:break
                         put({"id":"riddle-"+hashlib.sha256((key(text)+"|"+w["id"]).encode()).hexdigest()[:24],"word_id":w["id"],"lemma":w["lemma"],"answer":w["lemma"],"text":text,"source_id":SOURCES[host]["id"],"source_url":detail or url,"source_record_id":sourceid,"license":None,"rights_status":"owner_asserted_permission_unverified","status":"candidate","eligible_for_games":False,"form":"verse_candidate" if "\n" in text else "unclassified","difficulty":None,"quality":{"score":None,"status":"unverified","flags":["methodical_quality_unverified","rights_not_independently_verified"]},"length":{"words":len(text.split()),"characters":len(text),"lines":text.count("\n")+1},"short_clue_candidate":len(text.split())<=8})
@@ -255,11 +258,68 @@ def main():
                     if isinstance(e,urllib.error.HTTPError) and e.code in (403,429):break
                 time.sleep(max(2,rp.crawl_delay(UA) or rp.crawl_delay("*") or 0))
         except (ValueError,OSError) as e:info["errors"].append({"reason":str(e)})
+    # Independently licensed public dataset; record publisher's license claim
+    # and keep underlying text rights unverified. Only exact, unique answers
+    # or unambiguous dictionary forms are linked, never guessing a homonym.
+    info={"pages_checked":0,"parsed":0,"matched":0,"retained":0,"errors":[]}
+    report["sources"]["mera-public"]=info
+    try:
+        form_index=collections.defaultdict(list)
+        for f in Path("outputs/library-modules/entries/morphology").glob("*.json"):
+            for mr in json.loads(f.read_text()):
+                wid=mr["id"];w=byid.get(wid)
+                if wid not in active_ids or not w:continue
+                m=mr["fields"].get("morphology",{}).get("data",{})
+                lex=m.get("lexical_consensus",{})
+                if lex.get("status")!="machine_checked":continue
+                for role,value in lex.get("forms",{}).items():
+                    if not isinstance(value,str) or not re.fullmatch(r"(nomn|gent|datv|accs|ablt|loct)_(sing|plur)",role):continue
+                    case,number=role.split("_")
+                    label=lex.get("forms",{}).get("nomn_"+number)
+                    if label:
+                        form_index[norm(value)].append((wid,label,"plural" if number=="plur" and norm(label)!=norm(w["lemma"]) else "base",case,number))
+                dim=m.get("external_diminutive",{})
+                for label in [m.get("diminutive"),dim.get("value"),*(dim.get("alternatives") or [])]:
+                    if isinstance(label,str):form_index[norm(label)].append((wid,label,"diminutive","nomn","sing"))
+        incoming=[]
+        for item in mera.fetch_rows():
+            info["parsed"]+=1
+            text=item["text"]
+            options=[x.strip() for x in re.split(r";",item["answer"]) if x.strip()]
+            matches=[]
+            for answer in options:
+                exact=[w for w in words.get(norm(answer),[]) if w["id"] in active_ids]
+                if len(exact)==1:
+                    w=exact[0];matches.append((w,answer,w["lemma"],"base","nomn",None))
+                    continue
+                if exact:continue
+                possible=list(dict.fromkeys(form_index.get(norm(answer),[])))
+                distinct={(x[0],x[1],x[2],x[4]) for x in possible}
+                if len(distinct)==1:
+                    wid,label,role,case,number=possible[0]
+                    if len({x[3] for x in possible})>1:case=None
+                    matches.append((byid[wid],answer,label,role,case,number))
+            if not matches:continue
+            if len({m[0]["id"] for m in matches})>1:continue
+            w,answer,label,role,case,number=matches[0]
+            if not cap(w) or not valid(text,answer):continue
+            info["matched"]+=1
+            incoming.append((w,answer,label,role,case,number,item,text))
+        incoming.sort(key=lambda x:(-int(x[0]["id"] in illustrated),len(groups[x[0]["id"]]),-gap_priority(x[0]),preference(x[-1])))
+        for w,answer,label,role,case,number,item,text in incoming:
+            if len(groups[w["id"]])>=min(cap(w),5):continue
+            before=len(groups[w["id"]])
+            row={"id":"riddle-"+hashlib.sha256((key(text)+"|"+w["id"]).encode()).hexdigest()[:24],"word_id":w["id"],"lemma":w["lemma"],"answer":answer,"source_answer":item["answer"],"answer_form":answer,"text":text,"source_id":mera.SOURCE["id"],"source_url":mera.SOURCE["url"],"source_record_id":item["config"]+"/"+item["split"]+"/"+item["id"],"license":"MIT","rights_status":mera.SOURCE["rights_status"],"status":"candidate","eligible_for_games":False,"form":"verse_candidate" if "\n" in text else "unclassified","difficulty":None,"quality":{"score":None,"status":"unverified","flags":["methodical_quality_unverified","underlying_text_rights_unverified"]},"length":{"words":len(text.split()),"characters":len(text),"lines":text.count("\n")+1},"short_clue_candidate":len(text.split())<=8,"answer_card":{"word_id":w["id"],"label":label,"form":role,"number":number,"case":case,"material_key":label if role!="base" else None,"binding_status":"base_word_linked" if role=="base" else "requires_form_card_verification"},"answer_form_review":{"status":"context_review_pending","note":"Отгадка источника; проверьте падеж, число, смысл и рифму."}}
+            put(row)
+            info["retained"]+=len(groups[w["id"]])-before
+    except (ValueError,OSError,KeyError,TypeError) as e:
+        info["errors"].append({"reason":str(e)})
+    report["sources"]["mera-public"]=info
     result=[]
     for wid,rows in groups.items():
         if not rows:continue
         rows.sort(key=lambda r:(r.get("status")!="accepted",r["id"] not in {x["id"] for x in old},preference(r["text"])))
-        limit=max(sum(r.get("status")=="accepted" for r in rows),cap(byid[wid]) if wid in byid else 0)
+        limit=max(sum(r["id"] in {x["id"] for x in old} for r in rows),cap(byid[wid]) if wid in byid else 0)
         result.extend(rows[:limit])
         stat["over_quota"]+=max(0,len(rows)-limit)
     count=collections.Counter(r["word_id"] for r in result)
@@ -284,8 +344,9 @@ def main():
     # and save full texts, retain them in the editorial candidate dataset.
     # This is a public GitHub branch, not a production game export.
     # Preserve the user-asserted rights basis; never mark a license verified.
-    public_rows=[r for r in result if r.get("rights_status")!="owner_asserted_permission_unverified"]
-    pending=[{k:v for k,v in r.items() if k!="text"}|{"text_sha256":hashlib.sha256(r["text"].encode()).hexdigest()} for r in result if r.get("rights_status")=="owner_asserted_permission_unverified"]
+    electronic_rights={"owner_asserted_permission_unverified",mera.SOURCE["rights_status"]}
+    public_rows=[r for r in result if r.get("rights_status") not in electronic_rights]
+    pending=[{k:v for k,v in r.items() if k!="text"}|{"text_sha256":hashlib.sha256(r["text"].encode()).hexdigest()} for r in result if r.get("rights_status") in electronic_rights]
     report["electronic_text_candidates_detected"]=len(pending)
     report["electronic_texts_saved_publicly"]=len(pending)
     report["historical_texts_retained"]=len(public_rows)
@@ -300,7 +361,7 @@ def main():
     assert all(not r["eligible_for_games"] for r in result)
     assert len(result)==len(public_rows)+len(pending)
     # Separate index remains for compatibility and lightweight source discovery.
-    for name,value in [("candidates.json",result),("electronic-candidates-index.json",pending),("electronic-import-report.json",report),("electronic-sources.json",SOURCES)]:
+    for name,value in [("candidates.json",result),("electronic-candidates-index.json",pending),("electronic-import-report.json",report),("electronic-sources.json",{**SOURCES,"mera-public":mera.SOURCE})]:
         (out/name).write_text(json.dumps(value,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(report,ensure_ascii=False,indent=2))
 if __name__=="__main__":main()

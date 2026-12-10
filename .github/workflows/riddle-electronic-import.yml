@@ -15,7 +15,7 @@ jobs:
   collect:
     if: github.ref_name == 'library/riddles-pilot-20261209'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,11 +24,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install beautifulsoup4==4.13.4
-      - name: Test both source adapters
+      - name: Test source adapters
         run: python editorial/tools/riddle-electronic-import.py --test
       - name: Snapshot previously retained texts
         run: cp outputs/riddle-library/candidates.json "$RUNNER_TEMP/riddle-candidates-before.json"
-      - name: Process both electronic resources
+      - name: Process expanded electronic and public dataset sources
         run: python editorial/tools/riddle-electronic-import.py outputs/riddle-library
       - name: Verify retained candidates and source records
         run: |
@@ -76,12 +76,12 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Collect full electronic riddle texts and source provenance'
           python editorial/tools/render-riddle-review-next.py
-          cp editorial/review/riddles-review-next.html editorial/review/riddles-review-pack-05.html
-          git add -- editorial/review/riddles-review-next.html editorial/review/riddles-review-pack-05.html
+          cp editorial/review/riddles-review-next.html editorial/review/riddles-review-pack-05-expanded.html
+          git add -- editorial/review/riddles-review-next.html editorial/review/riddles-review-pack-05-expanded.html
           git commit -m 'Prepare next offline riddle review from new candidates'
           git push origin HEAD:library/riddles-pilot-20261209
       - uses: actions/upload-artifact@v4
         with:
           name: zabavograd-riddles-next-review
-          path: editorial/review/riddles-review-pack-05.html
+          path: editorial/review/riddles-review-pack-05-expanded.html
           retention-days: 30
