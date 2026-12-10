@@ -7,8 +7,8 @@
     "pos": "noun",
     "categories": [],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -18,7 +18,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -37,10 +39,12 @@
     "weight": 62.7,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Время и календарь/Временные представления"
+    ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -50,7 +54,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -73,8 +79,8 @@
       "Действия"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -84,7 +90,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -103,10 +111,12 @@
     "weight": 62.7,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Расширенный словарь/Абстрактные понятия"
+    ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -116,7 +126,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -139,8 +151,8 @@
       "Наречия"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -150,7 +162,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -173,8 +187,8 @@
       "Действия"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -184,7 +198,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -207,8 +223,8 @@
       "Действия"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -218,7 +234,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,

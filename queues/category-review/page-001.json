@@ -10,21 +10,6 @@
     "weight": 86.57
   },
   {
-    "id": "candidate-lex-26548f8c3c70da316a435b89",
-    "lemma": "отец",
-    "weight": 85.04
-  },
-  {
-    "id": "candidate-lex-70cda900e8b428e45aa69069",
-    "lemma": "мать",
-    "weight": 83.9
-  },
-  {
-    "id": "candidate-lex-13b5d7c76b5b0e89442de8f7",
-    "lemma": "год",
-    "weight": 83.5
-  },
-  {
     "id": "candidate-lex-3491c7643f64420ab128c8ab",
     "lemma": "привет",
     "weight": 83.2
@@ -35,24 +20,9 @@
     "weight": 82.7
   },
   {
-    "id": "candidate-lex-124419917992caabcbf9e6da",
-    "lemma": "боль",
-    "weight": 81.2
-  },
-  {
     "id": "candidate-lex-7d93d6c6522c781854998e3d",
     "lemma": "город",
     "weight": 80.9
-  },
-  {
-    "id": "candidate-lex-6eda747421b6476f282a9812",
-    "lemma": "песня",
-    "weight": 79.69
-  },
-  {
-    "id": "candidate-lex-7a6134a90d78c3cad2e4baa7",
-    "lemma": "время",
-    "weight": 79.14
   },
   {
     "id": "candidate-lex-951cd2372c4f28f3ce725bac",
@@ -70,16 +40,6 @@
     "weight": 78
   },
   {
-    "id": "candidate-lex-e2f476cc55874597b5f96f3b",
-    "lemma": "дед",
-    "weight": 77.7
-  },
-  {
-    "id": "candidate-lex-e9111699f66179399e611d6e",
-    "lemma": "правда",
-    "weight": 77.54
-  },
-  {
     "id": "candidate-lex-8bd25765958201e270dca631",
     "lemma": "цвет",
     "weight": 77.5
@@ -88,21 +48,6 @@
     "id": "candidate-lex-826c93f71c11af968c50fe15",
     "lemma": "слово",
     "weight": 77.43
-  },
-  {
-    "id": "candidate-lex-924a35fa372466911e7e3b39",
-    "lemma": "помощь",
-    "weight": 77.3
-  },
-  {
-    "id": "candidate-lex-75b014cde6d261cbef78e668",
-    "lemma": "жизнь",
-    "weight": 77.2
-  },
-  {
-    "id": "candidate-lex-be8c1aa697b70995318ffd89",
-    "lemma": "число",
-    "weight": 77.1
   },
   {
     "id": "candidate-lex-0998ae10efecb991901d1242",
@@ -118,16 +63,6 @@
     "id": "candidate-lex-d561fb962423e493a1ce16a5",
     "lemma": "рост",
     "weight": 75.59
-  },
-  {
-    "id": "candidate-lex-3d56bf93e0dbc74a0e94cdb0",
-    "lemma": "месяц",
-    "weight": 75.37
-  },
-  {
-    "id": "candidate-lex-dd91d683e0bdd3b102d48d26",
-    "lemma": "футбол",
-    "weight": 75.3
   },
   {
     "id": "candidate-lex-568bad40741f77f892f01a9a",
@@ -150,34 +85,9 @@
     "weight": 74.61
   },
   {
-    "id": "candidate-lex-0832e3d19a111938a0a60c53",
-    "lemma": "начало",
-    "weight": 74.6
-  },
-  {
-    "id": "candidate-lex-bbdf712553ca9c3ce823e536",
-    "lemma": "музыка",
-    "weight": 74.4
-  },
-  {
-    "id": "candidate-lex-5b0be2dccc99557da9599b51",
-    "lemma": "конец",
-    "weight": 73.8
-  },
-  {
     "id": "candidate-lex-839cf1cd62c3f6c6903970ce",
     "lemma": "фильм",
     "weight": 73.79
-  },
-  {
-    "id": "candidate-lex-9cdacd2ad996197d3e670944",
-    "lemma": "обед",
-    "weight": 73.75
-  },
-  {
-    "id": "candidate-lex-f7ab487c96225fb6c4974058",
-    "lemma": "час",
-    "weight": 73.69
   },
   {
     "id": "candidate-lex-00669d8220206320ca2d993d",
@@ -195,8 +105,98 @@
     "weight": 72.8
   },
   {
-    "id": "candidate-lex-e6311bc90aa09e07e0b7221d",
-    "lemma": "внимание",
-    "weight": 72.71
+    "id": "candidate-lex-2000143c559ecee77022d292",
+    "lemma": "холод",
+    "weight": 72.4
+  },
+  {
+    "id": "candidate-lex-57804ed63a3530daa7c59d28",
+    "lemma": "шаг",
+    "weight": 72.3
+  },
+  {
+    "id": "candidate-lex-aee58a047fb76e59c7fce3ea",
+    "lemma": "сказка",
+    "weight": 72.3
+  },
+  {
+    "id": "candidate-lex-9937a9ef6f4568d30a1bca09",
+    "lemma": "работа",
+    "weight": 72.16
+  },
+  {
+    "id": "candidate-lex-f6cacc383524ce660479a9c0",
+    "lemma": "запах",
+    "weight": 71.65
+  },
+  {
+    "id": "candidate-lex-ea3c282f0bab685ffce915a1",
+    "lemma": "номер",
+    "weight": 71.6
+  },
+  {
+    "id": "candidate-lex-898185a9472a5c210aceeb00",
+    "lemma": "дело",
+    "weight": 71.5
+  },
+  {
+    "id": "candidate-lex-e39eff66d610eae99697847f",
+    "lemma": "крик",
+    "weight": 71.1
+  },
+  {
+    "id": "candidate-lex-3f542af68b9a39c97ee8c66e",
+    "lemma": "путь",
+    "weight": 70.6
+  },
+  {
+    "id": "candidate-lex-7db7f26beff75b5583b76fc1",
+    "lemma": "смерть",
+    "weight": 69.79
+  },
+  {
+    "id": "candidate-lex-57a2a0052866038c347a0054",
+    "lemma": "команда",
+    "weight": 69.7
+  },
+  {
+    "id": "candidate-lex-ae5ea3164c7d1c75339b2a16",
+    "lemma": "кусок",
+    "weight": 69.4
+  },
+  {
+    "id": "candidate-lex-3203f0abb18b2e3099876d34",
+    "lemma": "падение",
+    "weight": 69.2
+  },
+  {
+    "id": "candidate-lex-70df7085b658d355ef7144fa",
+    "lemma": "выход",
+    "weight": 69.1
+  },
+  {
+    "id": "candidate-lex-eb214e4fc1ec80517312c345",
+    "lemma": "кино",
+    "weight": 69.1
+  },
+  {
+    "id": "candidate-lex-666eb3d98cc894722865ba15",
+    "lemma": "шарик",
+    "weight": 68.7
+  },
+  {
+    "id": "candidate-lex-062fc831bfa8f32730438abb",
+    "lemma": "фамилия",
+    "weight": 68.6
+  },
+  {
+    "id": "candidate-lex-1f97985312eb27226aded841",
+    "lemma": "адрес",
+    "weight": 68.53
+  },
+  {
+    "id": "candidate-lex-ee8761834c8036d499f5f58a",
+    "lemma": "история",
+    "weight": 68.41
   }
 ]

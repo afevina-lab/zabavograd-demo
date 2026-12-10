@@ -1,8 +1,53 @@
 [
   {
+    "id": "core-lex-1f477b69cb7e24406cf20e09",
+    "lemma": "да",
+    "weight": 99.43
+  },
+  {
+    "id": "core-lex-543e823dfc3cf4ea278340b2",
+    "lemma": "да",
+    "weight": 99.43
+  },
+  {
+    "id": "core-lex-22bdc637c09aa173484e8646",
+    "lemma": "нет",
+    "weight": 98.64
+  },
+  {
+    "id": "core-lex-55ed4ff117e4b571c8331c06",
+    "lemma": "ты",
+    "weight": 96.29
+  },
+  {
+    "id": "core-lex-14236504bdebf1c3927e21fd",
+    "lemma": "мы",
+    "weight": 95.6
+  },
+  {
     "id": "ru-attr-20261109-150",
     "lemma": "там",
     "weight": 95.1
+  },
+  {
+    "id": "core-lex-158a5a0b300169c816545345",
+    "lemma": "я",
+    "weight": 94.29
+  },
+  {
+    "id": "core-lex-6739a95e8a6cbbac3bd91a96",
+    "lemma": "один",
+    "weight": 93.5
+  },
+  {
+    "id": "core-lex-313135987baa9a18e8f0315f",
+    "lemma": "мой",
+    "weight": 93.2
+  },
+  {
+    "id": "core-lex-3ef720d23aafe563f534e471",
+    "lemma": "кто",
+    "weight": 93.14
   },
   {
     "id": "lex-v2-d0bcd0b0d0bcd0b0",
@@ -10,9 +55,44 @@
     "weight": 92.2
   },
   {
+    "id": "core-lex-bd20c8c178ba15f3595be5e7",
+    "lemma": "где",
+    "weight": 90.87
+  },
+  {
+    "id": "core-lex-44efec16b3a931f7b2675499",
+    "lemma": "он",
+    "weight": 90.75
+  },
+  {
+    "id": "core-lex-2b79b554ea565930096f8f5c",
+    "lemma": "тут",
+    "weight": 90.41
+  },
+  {
     "id": "ru-action-20261109-0041",
     "lemma": "есть",
     "weight": 90.4
+  },
+  {
+    "id": "core-lex-149f2a4fe2e919b2fd17a1a3",
+    "lemma": "она",
+    "weight": 90.1
+  },
+  {
+    "id": "core-lex-db06f4eef11806ee1e919242",
+    "lemma": "вот",
+    "weight": 90.1
+  },
+  {
+    "id": "core-lex-dc801b971563090f2913f94a",
+    "lemma": "его",
+    "weight": 89.8
+  },
+  {
+    "id": "core-lex-d4c6b134917d4e99fbfaa616",
+    "lemma": "раз",
+    "weight": 89.5
   },
   {
     "id": "ru-attr-20261109-172",
@@ -20,9 +100,29 @@
     "weight": 89.5
   },
   {
+    "id": "core-lex-2441cace8de06da1bfa73831",
+    "lemma": "два",
+    "weight": 89.2
+  },
+  {
+    "id": "core-lex-818bd97021dbc40bffe86c7c",
+    "lemma": "какой",
+    "weight": 89.18
+  },
+  {
     "id": "ru-action-20261109-0194",
     "lemma": "сказать",
     "weight": 89.1
+  },
+  {
+    "id": "core-lex-5fa406126655c32882cd6cf8",
+    "lemma": "вы",
+    "weight": 88.9
+  },
+  {
+    "id": "candidate-lex-eaae08642881a3a6f335f342",
+    "lemma": "имя",
+    "weight": 88.53
   },
   {
     "id": "ru-new-20261102-0006",
@@ -35,9 +135,39 @@
     "weight": 88.4
   },
   {
+    "id": "core-lex-45d8c0a17707844a924922b4",
+    "lemma": "что",
+    "weight": 87.7
+  },
+  {
+    "id": "core-lex-a165e47a40f4eb51d9782f64",
+    "lemma": "что",
+    "weight": 87.7
+  },
+  {
     "id": "lex-v2-d187d0b5d0bbd0bed0b2d0b5d0ba",
     "lemma": "человек",
     "weight": 87.6
+  },
+  {
+    "id": "core-lex-941bef716c6bd1d669b1fe10",
+    "lemma": "сам",
+    "weight": 87.5
+  },
+  {
+    "id": "ru-noun-20261109-0055",
+    "lemma": "вода",
+    "weight": 87.23
+  },
+  {
+    "id": "core-lex-946c29c9ad0bfd3018672bb1",
+    "lemma": "пока",
+    "weight": 86.9
+  },
+  {
+    "id": "core-lex-b3fd8a51adf5c5afc61cadbb",
+    "lemma": "ещё",
+    "weight": 86.9
   },
   {
     "id": "ru-attr-20261109-169",
@@ -50,153 +180,23 @@
     "weight": 86.8
   },
   {
-    "id": "ru-attr-20261109-158",
-    "lemma": "утром",
+    "id": "core-lex-99b209f7d0eb82d5ca3eb43f",
+    "lemma": "три",
+    "weight": 86.6
+  },
+  {
+    "id": "candidate-lex-e6fe3fd6d909444b68d58d0b",
+    "lemma": "спасибо",
+    "weight": 86.57
+  },
+  {
+    "id": "core-lex-3fecc134e5cb313a164bf1f2",
+    "lemma": "их",
+    "weight": 86.56
+  },
+  {
+    "id": "candidate-lex-551e4186460c1810ba274351",
+    "lemma": "почему",
     "weight": 86.5
-  },
-  {
-    "id": "ru-attr-20261109-159",
-    "lemma": "вечером",
-    "weight": 86.3
-  },
-  {
-    "id": "ru-home-20261105-8bcb0907",
-    "lemma": "дом",
-    "weight": 86.1
-  },
-  {
-    "id": "ru-attr-20261109-160",
-    "lemma": "ночью",
-    "weight": 86
-  },
-  {
-    "id": "ru-attr-20261109-129",
-    "lemma": "плохо",
-    "weight": 85.9
-  },
-  {
-    "id": "ru-new-20261102-0002",
-    "lemma": "день",
-    "weight": 85.8
-  },
-  {
-    "id": "ru-attr-20261109-016",
-    "lemma": "большой",
-    "weight": 85.75
-  },
-  {
-    "id": "ru-r-add-d0b8d0b3d180d0b0",
-    "lemma": "игра",
-    "weight": 85.62
-  },
-  {
-    "id": "ru-action-20261109-0024",
-    "lemma": "говорить",
-    "weight": 85.45
-  },
-  {
-    "id": "ru-action-20261109-0060",
-    "lemma": "играть",
-    "weight": 85.07
-  },
-  {
-    "id": "modular-noun-0933c980d18a1e578ec4cf10",
-    "lemma": "шар",
-    "weight": 85
-  },
-  {
-    "id": "lex-v2-d0b3d0bed0bbd0bed0b2d0b0",
-    "lemma": "голова",
-    "weight": 84.8
-  },
-  {
-    "id": "lex-v2-d0bbd0b8d186d0be",
-    "lemma": "лицо",
-    "weight": 84.78
-  },
-  {
-    "id": "ru-action-20261109-0208",
-    "lemma": "спать",
-    "weight": 84.61
-  },
-  {
-    "id": "lex-v2-d181d18bd0bd",
-    "lemma": "сын",
-    "weight": 84.5
-  },
-  {
-    "id": "ru-new-20261102-0062",
-    "lemma": "родители",
-    "weight": 84.2
-  },
-  {
-    "id": "ru-action-20261109-0061",
-    "lemma": "идти",
-    "weight": 84.17
-  },
-  {
-    "id": "ru-plant-20261104-d186d0b2d0b5d182d0bed0ba",
-    "lemma": "цветок",
-    "weight": 84.09
-  },
-  {
-    "id": "ru-new-20261102-0005",
-    "lemma": "завтра",
-    "weight": 83.35
-  },
-  {
-    "id": "lex-v2-d0b3d0bbd0b0d0b7",
-    "lemma": "глаз",
-    "weight": 83.34
-  },
-  {
-    "id": "ru-attr-20261109-149",
-    "lemma": "здесь",
-    "weight": 83.23
-  },
-  {
-    "id": "ru-action-20261109-0031",
-    "lemma": "делать",
-    "weight": 83.1
-  },
-  {
-    "id": "ru-attr-20261109-128",
-    "lemma": "хорошо",
-    "weight": 83
-  },
-  {
-    "id": "lex-v2-d0b1d0b0d0b1d183d188d0bad0b0",
-    "lemma": "бабушка",
-    "weight": 82.95
-  },
-  {
-    "id": "ru-r-extra-025",
-    "lemma": "рот",
-    "weight": 82.9
-  },
-  {
-    "id": "ru-attr-20261109-017",
-    "lemma": "маленький",
-    "weight": 82.64
-  },
-  {
-    "id": "ru-action-20261109-0193",
-    "lemma": "сидеть",
-    "weight": 82.14
-  },
-  {
-    "id": "ru-attr-20261109-147",
-    "lemma": "сюда",
-    "weight": 81.8
-  },
-  {
-    "id": "ru-new-20261102-0004",
-    "lemma": "вчера",
-    "weight": 81.67
-  },
-  {
-    "id": "ru-attr-20261109-093",
-    "lemma": "первый",
-    "weight": 81.6
   }
 ]
