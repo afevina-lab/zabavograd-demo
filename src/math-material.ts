@@ -143,7 +143,8 @@ export function mathMaterial(options:Partial<MathSettings>={},level?:MaterialDif
  return distinct.map(({label,answer,band})=>({id:'math:'+label,label,answer:String(answer),topic:null,subcategory:null,position:'',type:null,opposition:[],weight:50,images:0,mathBand:band}));
 }
 
-export function effectiveExerciseLimit(o:{task:string;limit?:number;limitManual?:boolean;quantityPictures?:boolean},level:MaterialDifficulty=6):number|undefined{
+export function effectiveExerciseLimit(o:{task:string;game?:string;limit?:number;limitManual?:boolean;quantityPictures?:boolean},level:MaterialDifficulty=6):number|undefined{
+ if(o.task==='number-quantity'&&o.game==='matching')return Math.max(1,Math.min(10,o.limit!==undefined&&o.limitManual!==false?o.limit:[3,5,7,10,10][Math.min(5,level)-1]));
  if(o.limit!==undefined&&o.limitManual!==false)return o.limit;
  const i=Math.min(5,level)-1;
  if(o.task==='composition')return compCaps[i];
@@ -151,7 +152,7 @@ export function effectiveExerciseLimit(o:{task:string;limit?:number;limitManual?
  if(['neighbors','comparison','parity'].includes(o.task))return caps[i];
  return o.limit;
 }
-export function exerciseGenerationLimit(o:{task:string;limit?:number;limitManual?:boolean;quantityPictures?:boolean},level:MaterialDifficulty=6):number|undefined{
+export function exerciseGenerationLimit(o:{task:string;game?:string;limit?:number;limitManual?:boolean;quantityPictures?:boolean},level:MaterialDifficulty=6):number|undefined{
  if(o.limit!==undefined&&o.limitManual!==false||o.task==='composition')return effectiveExerciseLimit(o,level);
  return effectiveExerciseLimit(o,6);
 }

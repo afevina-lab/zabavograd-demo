@@ -2,11 +2,13 @@ import {useEffect,useState} from 'react';
 import type {Word} from './material-types.ts';
 import {loadLibrary,loadFamilies} from './library-loader.ts';
 
+let cachedWords:Word[]|undefined,libraryRequest:Promise<Word[]>|undefined;
+function sharedLibrary(){if(cachedWords)return Promise.resolve(cachedWords);return libraryRequest??=(loadLibrary(import.meta.env.BASE_URL+'library.json').then(data=>{cachedWords=data;return data}).finally(()=>{libraryRequest=undefined}));}
 export function useLibrary(){
- const [words,setWords]=useState<Word[]>([]),[error,setError]=useState('');
+ const [words,setWords]=useState<Word[]>(()=>cachedWords??[]),[error,setError]=useState('');
  useEffect(()=>{
   const controller=new AbortController();
-  loadLibrary(import.meta.env.BASE_URL+'library.json',controller.signal)
+  sharedLibrary()
    .then(data=>{if(!controller.signal.aborted)setWords(data)})
    .catch(()=>{if(!controller.signal.aborted)setError('Не удалось загрузить библиотеку. Обновите страницу.')});
   return()=>controller.abort();
