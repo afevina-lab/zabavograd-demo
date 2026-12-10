@@ -12,7 +12,7 @@ export function materialFallbackKey(words:readonly Word[],level:number,manual=fa
 /** Use actual sample size, not the mere availability of reserve words. */
 export function preferredMaterialOrder(words:Word[],count:number,rng=Math.random):Word[]{
  const pool=words.filter(selectable),profile=pool.find(w=>w.selectionProfile)?.selectionProfile;
- if(!profile)return [...pool].map(w=>({w,r:rng()})).sort((a,b)=>a.r-b.r).map(x=>x.w);
+ if(!profile&&!pool.some(w=>(w.selectionPriority??1)>1))return [...pool].map(w=>({w,r:rng()})).sort((a,b)=>a.r-b.r).map(x=>x.w);
  const first=pickWords(pool,Math.min(count,pool.length),rng),ids=new Set(first.map(w=>w.id));
  const rest=pool.filter(w=>!ids.has(w.id)).map(w=>({w,r:rng()})).sort((a,b)=>materialSelectionExcess(a.w)-materialSelectionExcess(b.w)||a.r-b.r).map(x=>x.w);
  return [...first,...rest];
@@ -30,7 +30,7 @@ export function pickWords(words:Word[],count:number,rng=Math.random):Word[]{
    if(groups.length){let draw=rng()*groups.reduce((sum,g)=>sum+g.share,0);let g=groups.at(-1)!;for(const x of groups){draw-=x.share;if(draw<0){g=x;break;}}eligible=g.rows;}
    else {const below=pool.filter(w=>(w.selectionProfile?.band??5)<=profile.level);const band=below.length?Math.max(...below.map(w=>w.selectionProfile?.band??5)):Math.min(...pool.map(w=>w.selectionProfile?.band??5));eligible=pool.filter(w=>(w.selectionProfile?.band??5)===band);}
   }
-  const weight=(w:Word)=>Math.max(w.selectionManual?1:0,w.weight)**2;
+  const weight=(w:Word)=>Math.max(w.selectionManual?1:0,w.weight)**2*(w.selectionPriority??1);
   let n=rng()*eligible.reduce((sum,w)=>sum+weight(w),0);let chosen=eligible.at(-1)!;for(const w of eligible){n-=weight(w);if(n<0){chosen=w;break;}}
   result.push(pool.splice(pool.findIndex(w=>w.id===chosen.id),1)[0]);
  }return result;

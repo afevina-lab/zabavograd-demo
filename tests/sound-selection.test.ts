@@ -131,3 +131,29 @@ test('real published library classifies расчёска as containing eligible 
  assert(matchesSound(brush,'р',selected),'R at the beginning qualifies');
  assert(learningPool([brush],defaultFilters,selected).some(word=>word.id===brush.id));
 });
+
+
+test('Sound-letter options independently extend therapy selection without changing search or exclusions',()=>{
+ const melon=example('арбуз',['а','р','б','у','с']);
+ melon.phonemes=['а','р','б','у','с'];
+ const l:Learning={...initialLearning,mode:'automation',sounds:['с'],rules:{с:{positions:['конец'],clusters:null}}};
+ assert(!matchesSound(melon,'с',l));
+ assert(matchesSound(melon,'с',{...l,rules:{с:{...l.rules.с,allowLetterMismatch:true}}}));
+ const written:Learning={...initialLearning,mode:'automation',sounds:['з'],rules:{з:{positions:['конец'],clusters:null,allowWrittenTarget:true}}};
+ assert(matchesSound(melon,'з',written));
+ assert(!matchesSound(melon,'з',{...written,mode:'search'}));
+ assert(matchesSound(melon,'с',{...l,mode:'search'}));
+ assert.equal(learningPool([melon],defaultFilters,{...written,excludedSounds:['с'],exclusionsEdited:true}).length,0);
+ const ambiguous={...melon,sounds:{...melon.sounds,с:melon.sounds!.с.map(o=>({...o,alignment:'ambiguous'}))}};
+ assert(!matchesSound(ambiguous,'з',written));
+});
+test('Repeat and cluster priorities are soft preferences; explicit exclusions stay strict',()=>{
+ const repeated=example('трактор',['т','р','а','к','т','о','р']);repeated.phonemes=['т','р','а','к','т','о','р'];
+ const solo=example('рама',['р','а','м','а']);solo.phonemes=['р','а','м','а'];
+ const l:Learning={...initialLearning,mode:'automation',sounds:['р'],rules:{р:{positions:['начало','середина','конец','стечения'],clusters:null,repeatPreference:'prefer'}}};
+ assert(matchesSound(solo,'р',l));assert(matchesSound(repeated,'р',l));
+ const pool=learningPool([solo,repeated],defaultFilters,l);assert.equal(pool.length,2);assert((pool.find(w=>w.id==='трактор')?.selectionPriority??1)>1);
+ assert(!matchesSound(repeated,'р',{...l,rules:{р:{...l.rules.р,repeatPreference:'exclude'}}}));
+ assert(!matchesSound(repeated,'р',{...l,rules:{р:{...l.rules.р,clusterPreference:'exclude'}}}));
+ assert(matchesSound(solo,'р',{...l,rules:{р:{...l.rules.р,clusterPreference:'prefer'}}}));
+});

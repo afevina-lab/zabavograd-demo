@@ -12,8 +12,9 @@ import {hasROpposition,canSelectAutomatically,isCanonicalMaterial,materialWeight
 export const groups:Record<string,string[]>={'Ранний онтогенез':['м',"м'",'н',"н'",'п',"п'",'б',"б'",'т',"т'",'д',"д'",'к',"к'",'г',"г'",'х',"х'",'в',"в'",'ф',"ф'"],'Гласные':['а','о','у','ы','э','и'],'Свистящие':['с',"с'",'з',"з'",'ц'],'Шипящие':['ш','ж',"ч'","щ'"],'Соноры':["й'",'р',"р'",'л',"л'"]};
 export const positions=['начало','середина','конец','после согласного','перед согласным','несколько вхождений'];
 export type SoundOccurrence=MaterialSoundOccurrence;
-export type SoundRule={allowAssimilation?:boolean;positions:string[];clusters:string[]|null;clusterDirections?:('before'|'after')[];atLeastTwo?:boolean;excludeMultiple?:boolean;searchClusters?:'any'|'only'|'without'};
-export type Learning={distractorMode?:'similar'|'varied';gameDifficulty?:1|2|3|4|5;materialDifficulty?:MaterialDifficulty;math?:Partial<MathSettings>;targetSlots?:Partial<Record<Pattern,number[]>>;reading?:Partial<ReadingOptions>;contentKinds?:ContentKind[];syllablePatterns?:Pattern[];categoryPaths?:string[];categoryPathsExact?:boolean;exercise?:ExerciseOptions;mode:'exercise'|'any'|'lexical'|'automation'|'differentiation'|'structure'|'search'|'reading'|'math';searchTarget?:'sound'|'letter';sounds:string[];rules:Record<string,SoundRule>;preferShared:boolean;excludedSounds?:string[];exclusionsEdited?:boolean;topics?:string[];subtopics?:Record<string,string[]>;additional?:{learning:Learning;filters:Filters}[];exclusions?:{learning:Learning;filters:Filters}[];selectionMode?:'automatic'|'approved';approvedWordIds?:string[]};
+export type SoundPreference='exclude'|'neutral'|'prefer';
+export type SoundRule={allowAssimilation?:boolean;allowLetterMismatch?:boolean;allowWrittenTarget?:boolean;repeatPreference?:SoundPreference;clusterPreference?:SoundPreference;positions:string[];clusters:string[]|null;clusterDirections?:('before'|'after')[];atLeastTwo?:boolean;excludeMultiple?:boolean;searchClusters?:'any'|'only'|'without'};
+export type Learning={distractorMode?:'similar'|'varied';gameDifficulty?:1|2|3|4|5;materialDifficulty?:MaterialDifficulty;math?:Partial<MathSettings>;targetSlots?:Partial<Record<Pattern,number[]>>;reading?:Partial<ReadingOptions>;contentKinds?:ContentKind[];syllablePatterns?:Pattern[];categoryPaths?:string[];categoryPathsExact?:boolean;exercise?:ExerciseOptions;mode:'exercise'|'any'|'lexical'|'automation'|'differentiation'|'structure'|'search'|'reading'|'math';searchTarget?:'sound'|'letter';sounds:string[];rules:Record<string,SoundRule>;preferShared:boolean;sharedSoundPreference?:SoundPreference;excludedSounds?:string[];exclusionsEdited?:boolean;topics?:string[];subtopics?:Record<string,string[]>;additional?:{learning:Learning;filters:Filters}[];exclusions?:{learning:Learning;filters:Filters}[];selectionMode?:'automatic'|'approved';approvedWordIds?:string[]};
 export const initialLearning:Learning={materialDifficulty:6,mode:'any',sounds:[],rules:{},preferShared:false,excludedSounds:[]};
 export const defaultSoundRule=(mode:Learning['mode']):SoundRule=>({
   positions:mode==='search'?['начало','середина','конец']:['начало','середина','конец','после согласного','перед согласным'],
@@ -29,6 +30,47 @@ function matchesCluster(o:SoundOccurrence,sound:string,rule:SoundRule):boolean {
   if(applicable.length===0)return false;
   return rule.clusters===null||applicable.some(x=>rule.clusters!.includes(x));
 }
+const pairedVoicing:Record<string,string>={б:'п',п:'б',в:'ф',ф:'в',г:'к',к:'г',д:'т',т:'д',ж:'ш',ш:'ж',з:'с',с:'з'};
+const baseSound=(s:string)=>s.replace(/'/g,'');
+const pairedSound=(s:string)=>{const other=pairedVoicing[baseSound(s)];return other?other+(s.endsWith("'")?"'":''):null;};
+const softnessPair=(s:string)=>'бвгдзклмнпрстфх'.includes(baseSound(s))?(s.endsWith("'")?baseSound(s):s+"'"):null;
+const alignedMismatch=(o:SoundOccurrence)=>o.eligibility==='letter_sound_mismatch'&&o.alignment==='aligned'&&!!o.letter;
+type TargetOccurrence={sound:string;occurrence:SoundOccurrence;alternative?:'assimilation'|'heard'|'written'};
+/** Only selection is extended by the two opt-ins. The actual transcription is never rewritten. */
+export function soundTargetOccurrences(w:Word,s:string,rule:SoundRule):TargetOccurrence[]{
+ const rows:TargetOccurrence[]=[];
+ for(const o of w.sounds?.[s]||[]){
+  if(validForAutomation(o))rows.push({sound:s,occurrence:o});
+  else if(rule.allowAssimilation&&o.eligibility==='before_soft_consonant')rows.push({sound:s,occurrence:o,alternative:'assimilation'});
+  else if(rule.allowLetterMismatch&&alignedMismatch(o))rows.push({sound:s,occurrence:o,alternative:'heard'});
+ }
+ const soft=softnessPair(s);
+ if(rule.allowAssimilation&&soft)for(const o of w.sounds?.[soft]||[])if(o.eligibility==='before_soft_consonant'&&o.alignment==='aligned'&&o.letter===baseSound(s))rows.push({sound:soft,occurrence:o,alternative:'assimilation'});
+ const other=pairedSound(s);
+ if(rule.allowWrittenTarget&&other)for(const o of w.sounds?.[other]||[])if(alignedMismatch(o)&&o.letter===baseSound(s))rows.push({sound:other,occurrence:o,alternative:'written'});
+ return rows;
+}
+export function soundAlternativeExamples(words:Word[],s:string){
+ const groups={assimilation:{examples:new Set<string>(),sounds:new Set<string>(),letters:new Set<string>(),count:0},heard:{examples:new Set<string>(),sounds:new Set<string>(),letters:new Set<string>(),count:0},written:{examples:new Set<string>(),sounds:new Set<string>(),letters:new Set<string>(),count:0}};
+ const rule={...defaultSoundRule('automation'),allowAssimilation:true,allowLetterMismatch:true,allowWrittenTarget:true};
+ for(const w of words){if(w.dataDisputed||w.aliasOf)continue;const found=new Set<keyof typeof groups>();for(const row of soundTargetOccurrences(w,s,rule)){if(!row.alternative)continue;const group=groups[row.alternative];if(group.examples.size<3)group.examples.add(w.label);group.sounds.add(row.sound);if(row.occurrence.letter)group.letters.add(row.occurrence.letter);found.add(row.alternative);}for(const kind of found)groups[kind].count++;}
+ return groups;
+}
+const isSpeechSelection=(l:Learning)=>['automation','differentiation','reading'].includes(l.mode)&&l.sounds.length>0;
+const presentTargetCount=(w:Word,s:string,rule:SoundRule)=>Math.max(w.sounds?.[s]?.length||0,soundTargetOccurrences(w,s,rule).length);
+function soundRestriction(w:Word,s:string,rule:SoundRule):boolean{
+ if(rule.repeatPreference==='exclude'&&presentTargetCount(w,s,rule)>1)return false;
+ if(rule.clusterPreference==='exclude'&&[...(w.sounds?.[s]||[]),...soundTargetOccurrences(w,s,rule).map(r=>r.occurrence)].some(hasCluster))return false;
+ return true;
+}
+function sharedTargets(w:Word,l:Learning){return l.sounds.filter(s=>presentTargetCount(w,s,l.rules[s]||defaultSoundRule(l.mode))>0).length;}
+function soundSelectionPriority(w:Word,l:Learning):number{
+ if(!isSpeechSelection(l))return 1;
+ let score=0;
+ for(const s of l.sounds){const r=l.rules[s]||defaultSoundRule(l.mode),rows=soundTargetOccurrences(w,s,r);if(r.repeatPreference==='prefer'&&rows.length>1)score++;if(r.clusterPreference==='prefer'&&rows.some(x=>matchesCluster(x.occurrence,x.sound,r)))score++;}
+ if(l.sharedSoundPreference==='prefer'&&sharedTargets(w,l)>1)score++;
+ return 1+Math.min(3,score);
+}
 export function matchesSound(w:Word,s:string,learning:Learning):boolean{
   const searching=learning.mode==='search';
   const rule=learning.rules[s]||defaultSoundRule(learning.mode);
@@ -38,12 +80,13 @@ export function matchesSound(w:Word,s:string,learning:Learning):boolean{
     return letters.some(o=>rule.positions.includes(o.position||''));
   }
   const all=w.sounds?.[s]||[];
-  const occurrences=searching?all:all.filter(o=>validForAutomation(o)||(rule.allowAssimilation&&o.eligibility==='before_soft_consonant'));
-  if(rule.atLeastTwo&&occurrences.length<2)return false;
- if(rule.excludeMultiple&&all.length>=2)return false;
+  const occurrences=searching?all.map(occurrence=>({sound:s,occurrence})):soundTargetOccurrences(w,s,rule);
+  if(rule.repeatPreference===undefined&&rule.atLeastTwo&&occurrences.length<2)return false;
+  if(rule.repeatPreference===undefined&&rule.excludeMultiple&&all.length>=2)return false;
+  if(!searching&&!soundRestriction(w,s,rule))return false;
   if(searching){
     // Position is independent of consonant clusters for pure sound search.
-    return occurrences.some(o=>{
+    return occurrences.some(({occurrence:o})=>{
       if(!rule.positions.includes(o.position))return false;
       if(rule.searchClusters==='only'&&!hasCluster(o))return false;
       if(rule.searchClusters==='without'&&hasCluster(o))return false;
@@ -51,7 +94,7 @@ export function matchesSound(w:Word,s:string,learning:Learning):boolean{
       return true;
     });
   }
-  return occurrences.some(o=>{
+  return occurrences.some(({sound,occurrence:o})=>{
     const cluster=hasCluster(o);
     // Automation: ordinary beginning/middle/end only for isolated sounds.
     // Any cluster (including at word boundaries) belongs ONLY to "стечения".
@@ -59,7 +102,7 @@ export function matchesSound(w:Word,s:string,learning:Learning):boolean{
     const selected=rule.positions.includes('стечения')||
       (rule.positions.includes('после согласного')&&Boolean(o.before))||
       (rule.positions.includes('перед согласным')&&Boolean(o.after));
-    return selected&&matchesCluster(o,s,rule);
+    return selected&&matchesCluster(o,sound,rule);
   });
 }
 export function containsExcludedSound(w:Word,sound:string):boolean{
@@ -74,7 +117,8 @@ export function matchesMaterial(w:Word,f:Filters,l:Learning,applyDifficulty=true
  const contentAllowed=['reading','automation','differentiation'].includes(l.mode)?contentKinds(l).includes(w.materialKind||'words')&&(w.materialKind!=='syllables'||effectivePatterns(l).includes(w.syllablePattern as Pattern)):!w.materialKind;
  const base=contentAllowed&&(l.mode==='reading'?matchesReading(w,l)&&(!!w.materialKind||structure)&&(!!w.materialKind||!l.sounds.length||l.sounds.some(s=>matchesSound(w,s,l))):l.mode==='any'?true:l.mode==='lexical'?lexical:l.mode==='structure'?structure:(w.materialKind==='syllables'||structure)&&l.sounds.some(s=>matchesSound(w,s,l)));
  const forbidden=(l.exclusionsEdited===false?[]:l.excludedSounds||[]).filter(s=>!l.sounds.includes(s));
- const soundAllowed=l.mode==='reading'&&!l.sounds.length||!forbidden.length||(!!w.phonemes&&!forbidden.some(s=>containsExcludedSound(w,s)));
+ const exclusionsAllowed=l.mode==='reading'&&!l.sounds.length||!forbidden.length||(!!w.phonemes&&!forbidden.some(s=>containsExcludedSound(w,s)));
+ const soundAllowed=exclusionsAllowed&&(!isSpeechSelection(l)||(l.sounds.every(s=>soundRestriction(w,s,l.rules[s]||defaultSoundRule(l.mode)))&&(l.sharedSoundPreference!=='exclude'||sharedTargets(w,l)<2)));
  const allowed=base&&(!f.noOpposition||l.mode!=='automation'||l.sounds[0]!=='р'||!hasROpposition(w));
  const speech=(mode:Learning['mode'])=>mode==='automation'||mode==='differentiation';
  const cross=(r:Learning)=>l.mode==='lexical'&&speech(r.mode)||speech(l.mode)&&r.mode==='lexical';
@@ -112,7 +156,7 @@ export function learningPool(words:Word[],f:Filters,l:Learning,automatic=true){
  for(const w of candidates){const key=w.formOf??w.id,previous=grouped.get(key);
   if(!previous||(!previous.variants?.length&&w.variants?.length)||Boolean(previous.variants?.length)===Boolean(w.variants?.length)&&w.weight>previous.weight)grouped.set(key,w);
  }
- return [...grouped.values()];
+ return [...grouped.values()].map(w=>{const priority=soundSelectionPriority(w,l);return priority>1?{...w,selectionPriority:priority}:w});
 }
 /** Keep words and generated syllables near 50:50 whenever both kinds are enabled.
  * Reallocate only when one eligible kind is genuinely too small; do not repeat IDs.
@@ -143,7 +187,7 @@ function balancedWithin(pool:Word[],count:number,l:Learning,rng:()=>number):Word
  }
  return soundBalancedPick(pool,count,l,rng);
 }
-function soundBalancedPick(pool:Word[],count:number,l:Learning,rng=Math.random){if(!['automation','differentiation'].includes(l.mode)||l.sounds.length<2)return pickWords(pool,count,rng);const left=(l.selectionMode==='approved'?pool:pool.filter(canSelectAutomatically)).slice();if(left.length<count)throw Error('Недостаточно слов');const credits=Object.fromEntries(l.sounds.map(s=>[s,0]));const result:Word[]=[];while(result.length<count){const available=l.sounds.filter(s=>left.some(w=>matchesSound(w,s,l)));const min=Math.min(...available.map(s=>credits[s]));const targets=available.filter(s=>credits[s]===min);let candidates=left.filter(w=>targets.some(s=>matchesSound(w,s,l)));if(l.preferShared){const shared=candidates.filter(w=>l.sounds.filter(s=>matchesSound(w,s,l)).length>1);if(shared.length)candidates=shared;}const word=pickWords(candidates,1,rng)[0];result.push(word);left.splice(left.findIndex(w=>w.id===word.id),1);const covered=l.sounds.filter(s=>matchesSound(word,s,l));for(const s of covered)credits[s]+=1/covered.length;}return result;}
+function soundBalancedPick(pool:Word[],count:number,l:Learning,rng=Math.random){if(!['automation','differentiation'].includes(l.mode)||l.sounds.length<2)return pickWords(pool,count,rng);const left=(l.selectionMode==='approved'?pool:pool.filter(canSelectAutomatically)).slice();if(left.length<count)throw Error('Недостаточно слов');const credits=Object.fromEntries(l.sounds.map(s=>[s,0]));const result:Word[]=[];while(result.length<count){const available=l.sounds.filter(s=>left.some(w=>matchesSound(w,s,l)));const min=Math.min(...available.map(s=>credits[s]));const targets=available.filter(s=>credits[s]===min);let candidates=left.filter(w=>targets.some(s=>matchesSound(w,s,l)));if(l.sharedSoundPreference===undefined&&l.preferShared){const shared=candidates.filter(w=>l.sounds.filter(s=>matchesSound(w,s,l)).length>1);if(shared.length)candidates=shared;}const word=pickWords(candidates,1,rng)[0];result.push(word);left.splice(left.findIndex(w=>w.id===word.id),1);const covered=l.sounds.filter(s=>matchesSound(word,s,l));for(const s of covered)credits[s]+=1/covered.length;}return result;}
 export function layoutRows(count:number,columns:number){const rows=Array(Math.ceil(count/columns)).fill(columns);let missing=rows.length*columns-count;for(let i=0;missing;i++,missing--)rows[i%2===0?rows.length-1-Math.floor(i/2):Math.floor(i/2)]--;return rows;}
 
 /** Typical *possible* phonemic confusions, not a diagnosis for a particular child.
