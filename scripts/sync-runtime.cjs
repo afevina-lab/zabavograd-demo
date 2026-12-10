@@ -7,4 +7,5 @@ cp.execFileSync(process.execPath,[path.join(root,'scripts/export-library.cjs')],
 fs.copyFileSync(path.join(root,'public/library.json'),path.join(root,'library.json'));
 fs.copyFileSync(path.join(root,'public/semantic-graph.json'),path.join(root,'semantic-graph.json'));
 cp.execFileSync(process.execPath,['--experimental-strip-types',path.join(root,'scripts/build-task-catalogs.mts')],{cwd:root,stdio:'inherit'});
+cp.execFileSync(process.execPath,[path.join(root,'scripts/pack-runtime.cjs')],{cwd:root,stdio:'inherit'});
 console.log('Runtime is sourced exclusively from afevina-lab/zabavograd-demo');

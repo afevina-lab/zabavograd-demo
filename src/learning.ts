@@ -135,6 +135,9 @@ export function matchesMaterial(w:Word,f:Filters,l:Learning,applyDifficulty=true
 export function learningPool(words:Word[],f:Filters,l:Learning,automatic=true){
  const manual=!automatic||l.selectionMode==='approved';
  const profileLearning=manual?{...l,selectionMode:'approved' as const}:l;
+ // Pure arithmetic does not inspect the dictionary at all.
+ if(l.mode==='math')return mathMaterial(l.math,manual?6:materialLevel(l)).map(w=>attachMaterialProfile(w,profileLearning)).filter(withinMaterialLevel);
+ if(l.mode==='exercise'&&l.exercise&&(['composition','neighbors','parity'].includes(l.exercise.task)||l.exercise.task==='comparison'&&!l.exercise.quantityPictures))return generateExerciseWords([],{...l.exercise,limit:exerciseGenerationLimit(l.exercise,manual?6:materialLevel(l))},manual||materialLevel(l)===6?undefined:materialLevel(l) as 1|2|3|4|5,[],profileLearning).filter(withinMaterialLevel);
  const aliases=new Map(words.filter(w=>w.aliasOf).map(w=>[w.id,w.aliasOf!]));
  const approved=l.selectionMode==='approved'?new Set((l.approvedWordIds||[]).map(id=>aliases.get(id)??id)):null;
  const profile=(w:Word)=>attachMaterialProfile(w,profileLearning);
@@ -145,7 +148,6 @@ export function learningPool(words:Word[],f:Filters,l:Learning,automatic=true){
   const material=words.filter(w=>selected(w)&&inCategory(w)).map(profile).filter(withinMaterialLevel);
   return generateExerciseWords(material,{...l.exercise,limit:exerciseGenerationLimit(l.exercise,manual?6:materialLevel(l))},manual||materialLevel(l)===6?undefined:materialLevel(l) as 1|2|3|4|5,words,profileLearning).filter(withinMaterialLevel);
  }
- if(l.mode==='math')return mathMaterial(l.math,manual?6:materialLevel(l)).map(profile).filter(withinMaterialLevel);
  const speechModes=['reading','automation','differentiation','structure','search'];
  const speech=speechModes.includes(l.mode)||l.additional?.some(r=>speechModes.includes(r.learning.mode));
  const canonicalById=new Map(words.filter(w=>!w.aliasOf).map(w=>[w.id,w]));

@@ -15,8 +15,9 @@ import { useTheme } from "../design-system/useTheme.ts";
 
 export function useMatchingController(){
 const roundPlan=useRoundPlan<MatchGroup>('matching');
-const {words,error}=useLibrary(),{families,error:familyError}=useFamilies();
+const {words,error}=useLibrary(true);
 const [learning,setLearning]=useState({...initialLearning,mode:'lexical' as typeof initialLearning.mode}),[filters,setFilters]=useState(defaultFilters);
+const {families,error:familyError}=useFamilies(learning.mode==='lexical'&&!!learning.categoryPaths?.length);
 const [theme,setTheme]=useTheme(),[mode,setMode]=useState('family'),[size,setSize]=useState(2),[count,setCount]=useState(4);
 const [manual,setManual]=useState<string[][]>([Array(2).fill('')]),[session,setSession]=useState<MatchGroup[]>([]),[bank,setBank]=useState<MatchElement[]>([]);
 const [placements,setPlacements]=useState<Record<string,string[]>>({}),[selected,setSelected]=useState<string|null>(null),[message,setMessage]=useState(''),[paused,setPaused]=useState(false);

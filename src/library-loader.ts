@@ -15,9 +15,27 @@ export async function loadLibrary(url:string,signal?:AbortSignal):Promise<Word[]
  return validateRuntimeLibrary(await response.json());
 }
 export async function loadFamilies(url:string,signal?:AbortSignal){
- const response=await fetch(url,{signal,cache:'no-store'});
- if(!response.ok)throw Error('Не удалось загрузить связи.');
- const data=await response.json();
+ const data=await loadPackedJson(url,signal) as {families?:unknown};
  if(!Array.isArray(data.families))throw Error('Некорректные связи.');
  return data.families as import('./matching.ts').Family[];
+}
+
+/** Static Pages can serve precompressed files without special HTTP headers.
+ * If a host/browser cannot decode them, the exact canonical JSON is available. */
+export async function loadPackedJson(url:string,signal?:AbortSignal):Promise<unknown>{
+ if(typeof DecompressionStream!=='undefined'){
+  try{
+   const response=await fetch(url+'.gz',{signal,cache:'no-cache'});
+   if(response.ok&&response.body){
+    const reader=new Response(response.body.pipeThrough(new DecompressionStream('gzip')));
+    return await reader.json();
+   }
+  }catch(e){if(signal?.aborted)throw e;}
+ }
+ const response=await fetch(url,{signal,cache:'no-cache'});
+ if(!response.ok)throw Error('Не удалось загрузить данные: '+response.status);
+ return response.json();
+}
+export async function loadRuntimeLibrary(url:string,signal?:AbortSignal):Promise<Word[]>{
+ return validateRuntimeLibrary(await loadPackedJson(url,signal));
 }

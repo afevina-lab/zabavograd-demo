@@ -141,7 +141,7 @@ jobs:
         run: |
           case "${{ needs.plan.outputs.kind }}" in
             ui) node node_modules/vite/bin/vite.js build --base /zabavograd-demo/ ;;
-            data) mkdir dist; rsync -a --exclude=.git _published/ dist/; for f in library.json semantic-graph.json grammar-frames.json; do cp "public/$f" "dist/$f"; done; mkdir -p dist/task-catalogs; rsync -a public/task-catalogs/ dist/task-catalogs/ ;;
+            data) mkdir dist; rsync -a --exclude=.git _published/ dist/; for f in library.json semantic-graph.json grammar-frames.json library.json.gz semantic-graph.json.gz grammar-frames.json.gz; do cp "public/$f" "dist/$f"; done; mkdir -p dist/task-catalogs; rsync -a public/task-catalogs/ dist/task-catalogs/ ;;
             static) mkdir dist; rsync -a --exclude=.git _published/ dist/; rsync -a public/ dist/ ;;
           esac
           if [ "${{ needs.plan.outputs.kind }}" != data ]; then python scripts/prepare-card-skins.py dist; fi
