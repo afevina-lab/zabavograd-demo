@@ -5428,5 +5428,1105 @@
     "text_fingerprint": "fnv1a32:ea866a0f",
     "decision": "rejected",
     "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-6eb08716d326659773d556d2",
+    "word_id": "lex-v2-d0b2d0b5d180d0b1d0bbd18ed0b4",
+    "lemma": "верблюд",
+    "text_sha256": "c362fdb98a2945e496a5876305077b0359fe8ccc0ac05a41330c08c8495f712f",
+    "normalized_text_sha256": "f9b79a60a806057c40bceb08b0ae3cc64d915fbbe29f3972f39f8b8b96d2d288",
+    "text_fingerprint": "fnv1a32:d76bc474",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-7646c5280668b5d3f0012431",
+    "word_id": "ru-r-019",
+    "lemma": "жираф",
+    "text_sha256": "86699e44ac93221e8f502b8d0bfcce93e77d236c9350e9cadddd69f779f02ef7",
+    "normalized_text_sha256": "cf24014fc2564a132106c959fc8fcd91ba144ae73f999c3d91d0c2f9ab42bcb1",
+    "text_fingerprint": "fnv1a32:f80389c9",
+    "decision": "rejected",
+    "source_id": "zagadki-otveti-owner-authorized"
+  },
+  {
+    "id": "riddle-5533b58c4187e4d8e5a0397d",
+    "word_id": "lex-v2-d0b7d0b0d18fd186",
+    "lemma": "заяц",
+    "text_sha256": "6133444375f140f885e2bf793d5d79d46a517883ddbc43d74b93e4fa664c6f0d",
+    "normalized_text_sha256": "7b95df569adfcb88e54b9c4666420cdaf9a4c510f1710040cf0913853c1c7792",
+    "text_fingerprint": "fnv1a32:4eb2a088",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-7b12da693a794fd75f07ac38",
+    "word_id": "lex-v2-d0b7d0bcd0b5d18f",
+    "lemma": "змея",
+    "text_sha256": "56902451897e725fc4e69e8169c4e3920b5493630c53480c0f18a9bea7981dd1",
+    "normalized_text_sha256": "b70a061efd312ba4bf9645bab90e656e5c59b754400b4d4c78fea0f93607cf94",
+    "text_fingerprint": "fnv1a32:7bc25fd8",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-d8191b72811b2c10093e8989",
+    "word_id": "lex-v2-d0b7d0bcd0b5d18f",
+    "lemma": "змея",
+    "text_sha256": "9da11a537e90b9a28dd133e78ac2ba05129e450c48fcc46beab2a11a7943b4ea",
+    "normalized_text_sha256": "505b97702ab1fccc30146f839d3186a3565fba26fdd9e0a43135c1226e244e33",
+    "text_fingerprint": "fnv1a32:b61a3f2c",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-6b9f2777dbd6603d189f3d52",
+    "word_id": "ru-r-028",
+    "lemma": "кенгуру",
+    "text_sha256": "f1ee2e4ef31140efb0734c79f2918c29dafa66c4fa3c65787fb99df2458c557b",
+    "normalized_text_sha256": "b5deb0614d8d8ca02874985572f2694382405a94910fdcee048b71e2ab692752",
+    "text_fingerprint": "fnv1a32:f82d0ece",
+    "decision": "rejected",
+    "source_id": "zagadki-otveti-owner-authorized"
+  },
+  {
+    "id": "riddle-b650ad1723e6003d3e73f0fc",
+    "word_id": "ru-r-028",
+    "lemma": "кенгуру",
+    "text_sha256": "383b0971087be796252705b9a3e042ed41c5ffa21ff25710258553c9f824f98d",
+    "normalized_text_sha256": "fbb9b5a633c34a11e3cd4d8b89694c192d59f84d47cb5b7df3366c592a57eb29",
+    "text_fingerprint": "fnv1a32:9bbfd05d",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-a018592a5dd9f7f840af587c",
+    "word_id": "ru-r-030",
+    "lemma": "комар",
+    "text_sha256": "41cf7898536402e387a5c0c33bfbef6b7ef96e77c974252fc4a9ea4b0bc9d960",
+    "normalized_text_sha256": "ded84eb5dbf72903d9753b90eb9046e3cd7cbf03bc85a05f9d58aede91d7f179",
+    "text_fingerprint": "fnv1a32:39c83326",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-cf3d71984db7e09f2bda3ecc",
+    "word_id": "ru-r-041",
+    "lemma": "кролик",
+    "text_sha256": "ca1f959e8a73e83ce69556fe17f8081d71b0497cede0482d95d68b1d3080b382",
+    "normalized_text_sha256": "a88e07a27319af4f21bc5af03a2679c15362c5ea532fd37a886c3a36d68815fb",
+    "text_fingerprint": "fnv1a32:544e9c10",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-2f0bdfe4c93870fc064c12ac",
+    "word_id": "ru-r-041",
+    "lemma": "кролик",
+    "text_sha256": "957c1ed814b5ec51840d0fe1dfa18624728e403f908315084060cf59090a1dd3",
+    "normalized_text_sha256": "973e51803e3a92cb2d1463ca9753f9ce9419f49a53ee014e78c3ccea9731d455",
+    "text_fingerprint": "fnv1a32:46bb8b1c",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-db88f7f99ad138802a109316",
+    "word_id": "lex-v2-d0bbd0b8d181d0b0",
+    "lemma": "лиса",
+    "text_sha256": "2b1442b3156a00a7cacb4887a4e910381715eb7be9d7a627813a3d0848ece413",
+    "normalized_text_sha256": "8d623953a9e561826adafa36b1d9c120a25cf3f80970570020a1996fb07d9e45",
+    "text_fingerprint": "fnv1a32:0ed501e4",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-5a5c468f3fc7e6d2a5d25b55",
+    "word_id": "lex-v2-d0bbd0b8d181d0b0",
+    "lemma": "лиса",
+    "text_sha256": "ff2544aa1158f3da8e5a35970cd25e034da4f7b5b088f36f73a4561cc45e50c7",
+    "normalized_text_sha256": "7f139571fa7ca1861d105a1f527c2784eca87840124491d4bd975afeb781bdf8",
+    "text_fingerprint": "fnv1a32:f5c4107b",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-04b452172d5bcd2f32e1c3e8",
+    "word_id": "lex-v2-d0bbd18fd0b3d183d188d0bad0b0",
+    "lemma": "лягушка",
+    "text_sha256": "ae9ead302b326b52362017fbf9473f5cc7685ce84707f4b9ddbf8deaf247aa45",
+    "normalized_text_sha256": "df6cee22fbc1e1742181063a6828d36d582540b19c922c0b564459a69e6cf7c0",
+    "text_fingerprint": "fnv1a32:495e8df7",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-fad4be2bd388de103485fa9c",
+    "word_id": "lex-v2-d0bbd18fd0b3d183d188d0bad0b0",
+    "lemma": "лягушка",
+    "text_sha256": "3e2db8fe2cf765fc0ce575cb1b86f3dad37d14c9c01d21e7c1ce0b3e4aca8637",
+    "normalized_text_sha256": "ca8f4b8ecce778d5e5dcc903cf84d6c05f6482ae10c262537ce4c97f0328c1de",
+    "text_fingerprint": "fnv1a32:bab3f81e",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-00264a5b21e9d1077deba340",
+    "word_id": "ru-r-047",
+    "lemma": "мороженое",
+    "text_sha256": "ec432e6463f58c57b1d3e174cf38191108eae3a3e5f92d163125dac2f9675840",
+    "normalized_text_sha256": "38369c00154e966731595403a07ff65d50bde95808fd4ac73c9dc0483b794567",
+    "text_fingerprint": "fnv1a32:8875764e",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-2dc902aa552707b687c9c4ae",
+    "word_id": "ru-r-049",
+    "lemma": "носорог",
+    "text_sha256": "b125881cfdc9a0426fc39b07164f79cfc19018181cc1970e5c6d1690b421bc17",
+    "normalized_text_sha256": "b94721b59ecb9ca814283332442e0c7d65b5b55897c6ed762b60e797d7abf7c3",
+    "text_fingerprint": "fnv1a32:de26f094",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-6377eb4ce54e4b4e6dcb799e",
+    "word_id": "ru-plant-20261104-d0bfd0bed0b4d181d0bed0bbd0bdd183d185",
+    "lemma": "подсолнух",
+    "text_sha256": "ff74febfac793c78549a64d172b6475d17e3b19484cc48821770d23185b58873",
+    "normalized_text_sha256": "e361e30a75cf228570f0c40939e3fc1981f75803a920006c2c95aedb3e161ece",
+    "text_fingerprint": "fnv1a32:cecdc1ef",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-20869b571852326edc6af4d8",
+    "word_id": "ru-plant-20261104-d0bfd0bed0b4d181d0bed0bbd0bdd183d185",
+    "lemma": "подсолнух",
+    "text_sha256": "94ccf4488487fcdccb840bc85b3f890f4738936b7e7f17626219ff8746de5f33",
+    "normalized_text_sha256": "af9982c8c942d56e8ea892e8b28899f504015de32d265196ddff63433f3a24a8",
+    "text_fingerprint": "fnv1a32:c4fbc00d",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-4f2662000e6d81439ac4f451",
+    "word_id": "ru-plant-20261104-d0bfd0bed0b4d181d0bed0bbd0bdd183d185",
+    "lemma": "подсолнух",
+    "text_sha256": "93cc1463945eb0742025c1cec8e8a5e6f74ba4053e1a7b028fd3975d254edf69",
+    "normalized_text_sha256": "f114d593340d5027465cb03b2fab22f063a533deb6335cf064c0e3947b6bd235",
+    "text_fingerprint": "fnv1a32:15e53591",
+    "decision": "rejected",
+    "source_id": "zagadki-otveti-owner-authorized"
+  },
+  {
+    "id": "riddle-09344c46673a3de8b27a01d7",
+    "word_id": "ru-r-add-d180d0bed0bcd0b0d188d0bad0b0",
+    "lemma": "ромашка",
+    "text_sha256": "3ce0b998ceb35bcda11479e3c031191c4e61e4356c0c8832e72b44a891b6803a",
+    "normalized_text_sha256": "1cbb85a6ff72e8e1c57eb5059811053059aab80aa59f9b7c36cee1e2f70d31d1",
+    "text_fingerprint": "fnv1a32:37f9e7f2",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-cb9b37e954839de31733fd31",
+    "word_id": "ru-r-add-d180d0bed0bcd0b0d188d0bad0b0",
+    "lemma": "ромашка",
+    "text_sha256": "1e8daf8d34239eee4f8b4f485ccd1e866a9d619070ddd4808502f61e751f20f7",
+    "normalized_text_sha256": "38af5488cb83f096758b67e69e96abe2dbaaa82c8259383283d9188cc791dc32",
+    "text_fingerprint": "fnv1a32:7f6961ec",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-78d9841f4752f9b7f83e6c8a",
+    "word_id": "lex-v2-d181d0bbd0bed0bd",
+    "lemma": "слон",
+    "text_sha256": "b60ff1d228f670be891eaacc74196de351b46c01338a0511bb9ea6005068e302",
+    "normalized_text_sha256": "8304e74fd8a2d6c62805bb51590c92e6ec78012b5775c200e58d3b55a59838fb",
+    "text_fingerprint": "fnv1a32:94347c94",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-87498d23bf6a4d651edc7bd1",
+    "word_id": "lex-v2-d181d0bed0b1d0b0d0bad0b0",
+    "lemma": "собака",
+    "text_sha256": "91f1db496ad5d4cc63300a76c29e5251bb27ade82b3b1acd39fa61ca06407d32",
+    "normalized_text_sha256": "63d0b94c2b71346d17f45c4a1f8af7e3b68043d85584ec3f9a0760a852fa64e9",
+    "text_fingerprint": "fnv1a32:5f38b75b",
+    "decision": "rejected",
+    "source_id": "zagadki-otveti-owner-authorized"
+  },
+  {
+    "id": "riddle-8b27e2e8b65cb7ff98c6b41c",
+    "word_id": "ru-r-021",
+    "lemma": "зебра",
+    "text_sha256": "93063545fcb68c71025fd6f0dd13b4c48c79ebeea198ecbe67d16ef91dad54cf",
+    "normalized_text_sha256": "7c4c862cf619c0995d91345d59cb849c04fc740e25991702bc02e4feafe42514",
+    "text_fingerprint": "fnv1a32:df3a7dfb",
+    "decision": "rejected",
+    "source_id": "zagadki-otveti-owner-authorized"
+  },
+  {
+    "id": "riddle-f39a8e9f31fba39d9aa19e21",
+    "word_id": "ru-plant-20261104-d0b8d0b2d0b0",
+    "lemma": "ива",
+    "text_sha256": "a9e7d3af5c34205730138704ad476071050425a73592f9e442ddc93ad87db39e",
+    "normalized_text_sha256": "ef0f93c10b0163ea6bac6cca3a793dffaab118cc34b90abd2af2eb61d5a13fb8",
+    "text_fingerprint": "fnv1a32:163865a0",
+    "decision": "rejected",
+    "source_id": "zagadki-otveti-owner-authorized"
+  },
+  {
+    "id": "riddle-5cf0dab59fcd31f95a85b8cd",
+    "word_id": "lex-v2-d0bad183d0b7d0bdd0b5d187d0b8d0ba",
+    "lemma": "кузнечик",
+    "text_sha256": "d5ab66f22e5ea9e5e48e1b1612d083e4bb0fdf0a2b9125a256fd364e4eb3a468",
+    "normalized_text_sha256": "250b02b1397c7224557ef26b799ae4bccf28e4ebe037827146fb3155047da480",
+    "text_fingerprint": "fnv1a32:3916bd07",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-dbd6776bbf6e42bb520bf57c",
+    "word_id": "ru-r-073",
+    "lemma": "рысь",
+    "text_sha256": "d33cda5f74763d2ce44cb0e2f33e6f8392ca816304876244d7aafb60d848087f",
+    "normalized_text_sha256": "7be67b72536d94c0a9541e41334e027a9edd403b49ed5b532e3d893b6b3e23ba",
+    "text_fingerprint": "fnv1a32:152f05aa",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-661962f07ec66427d50d0067",
+    "word_id": "lex-v2-d185d0bed0bcd18fd0ba",
+    "lemma": "хомяк",
+    "text_sha256": "c8d2a9154aee83f2b83773fe0a1dcd40b993a56a3532e698bc41cebbe321ecf1",
+    "normalized_text_sha256": "e9b4265ffa0609f5818c440d96a83b785a57407846f5519517ee4e176c80c08c",
+    "text_fingerprint": "fnv1a32:8fd5a8e9",
+    "decision": "rejected",
+    "source_id": "zagadki-otveti-owner-authorized"
+  },
+  {
+    "id": "riddle-48103abd68faf53d2dd2d6a7",
+    "word_id": "lex-v2-d0b1d0bed0b1d180",
+    "lemma": "бобр",
+    "text_sha256": "6c8d9a1e1b2623bafeeb56969eccf9d9fe147caf7a42ef257077f118794bfe5b",
+    "normalized_text_sha256": "a4d0b5119923144d6bf6e345c9f6b534a5a9e0a353126f1287495de798173c68",
+    "text_fingerprint": "fnv1a32:176e078c",
+    "decision": "rejected",
+    "source_id": "zagadki-otveti-owner-authorized"
+  },
+  {
+    "id": "riddle-b282ac7e974b4c8cc18b469d",
+    "word_id": "ru-plant-20261104-d0b4d183d0b1",
+    "lemma": "дуб",
+    "text_sha256": "fd40de0ef42b9f8eb7cbf48f7b0730d388b6ba7c2359fdc4ea11e9ce012b9372",
+    "normalized_text_sha256": "73875fa63046061c992713cd1b26b527acdb66aeea7a677a2f989c9fa7031505",
+    "text_fingerprint": "fnv1a32:2e24644b",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-97aaf9c66a7b44e4ad0e67cd",
+    "word_id": "lex-v2-d0bad0bed0b0d0bbd0b0",
+    "lemma": "коала",
+    "text_sha256": "a97045d764938966815c2a981847663de0e6bdbfc46742f0359eec599aa2a0b8",
+    "normalized_text_sha256": "f439d0986b645df856c8a163325ed3be5b225553fde82004ad0d897a8a6d1839",
+    "text_fingerprint": "fnv1a32:9538bbfc",
+    "decision": "rejected",
+    "source_id": "zagadki-otveti-owner-authorized"
+  },
+  {
+    "id": "riddle-f2f09b1be991059eacd8fcba",
+    "word_id": "lex-v2-d0bad0bed0b0d0bbd0b0",
+    "lemma": "коала",
+    "text_sha256": "4e151a1b8d367144f5f6aa7ef63bc69648f9c79cd335386a764238a837958b47",
+    "normalized_text_sha256": "101a8f01b6992d0d396c48a1cadee9cd4120c113f2646b9efde24dd1b861e9c1",
+    "text_fingerprint": "fnv1a32:93f8e1d2",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-88f88a157e453420a7b1a1a4",
+    "word_id": "ru-noun-20261109-0056",
+    "lemma": "молоко",
+    "text_sha256": "73d08306225aa93e967b9ba1405a804b0841c1015de7feeffc73fb94fbfd7a9e",
+    "normalized_text_sha256": "9527372afcee2762d5cfcd09539af63eeb02d7ac27c873c70b68d9bc2058e5a5",
+    "text_fingerprint": "fnv1a32:31def130",
+    "decision": "rejected",
+    "source_id": "zagadki-otveti-owner-authorized"
+  },
+  {
+    "id": "riddle-a29acfa762fad53af39b3282",
+    "word_id": "ru-noun-20261109-0056",
+    "lemma": "молоко",
+    "text_sha256": "edcc976d1b697c2f3d73ddc2e2c65bc0fd847aa8ed30c8ad1f5d600fa8ad461d",
+    "normalized_text_sha256": "dda5da3baa4cf12ecff0191432f3c9abd67d8a0e71d3bd88167c0523c5517ea7",
+    "text_fingerprint": "fnv1a32:b879d3c1",
+    "decision": "rejected",
+    "source_id": "zagadki-otveti-owner-authorized"
+  },
+  {
+    "id": "riddle-9b981debe68d62c8754d1fac",
+    "word_id": "ru-new-20261108-a88df7da50",
+    "lemma": "яйцо",
+    "text_sha256": "71fdfa05729c916d615cb256939f6727e7f5f289783fb673524c06fecba4b96d",
+    "normalized_text_sha256": "eeebde326e6620e1965a8f8d653c862c5ffce938b071f689ba117dabe2a47d9c",
+    "text_fingerprint": "fnv1a32:01cba9a5",
+    "decision": "rejected",
+    "source_id": "zagadki-otveti-owner-authorized"
+  },
+  {
+    "id": "riddle-c2f24689527762d6edc5cefa",
+    "word_id": "ru-new-20261108-a88df7da50",
+    "lemma": "яйцо",
+    "text_sha256": "ca1709179a1fcccf08a1256e167da9f0c4e9f8ee899c40cd3b39d0622805d1e0",
+    "normalized_text_sha256": "07f0b831d3595a9737a3fb2be630d8d8599f64be3f34f8946a0e71fa306cb2db",
+    "text_fingerprint": "fnv1a32:f027f723",
+    "decision": "rejected",
+    "source_id": "zagadki-otveti-owner-authorized"
+  },
+  {
+    "id": "riddle-bae6f6cf3ef48c44a94aa48b",
+    "word_id": "ru-plant-20261104-d0bed0b4d183d0b2d0b0d0bdd187d0b8d0ba",
+    "lemma": "одуванчик",
+    "text_sha256": "a831672ed315a8c00e0128b649b5c833df86aaf7071f3b94b955985dcd2ed6bd",
+    "normalized_text_sha256": "dfb20d0684101858fa08c3b2115a10f291f641dc51171ee24413888161cfd68f",
+    "text_fingerprint": "fnv1a32:0e908de4",
+    "decision": "rejected",
+    "source_id": "zagadki-otveti-owner-authorized"
+  },
+  {
+    "id": "riddle-0cd3557a825c07c3c515348c",
+    "word_id": "lex-v2-d189d183d0bad0b0",
+    "lemma": "щука",
+    "text_sha256": "9e313256af5bdd71c21295d4d007a72a007a5c71d88de2936a9bac5b372fa196",
+    "normalized_text_sha256": "bf37a376ec26c50a9e0a4396306ab09c2bd8f853fc97a102b64244cd7e76bc5f",
+    "text_fingerprint": "fnv1a32:a3b366d8",
+    "decision": "rejected",
+    "source_id": "zagadki-otveti-owner-authorized"
+  },
+  {
+    "id": "riddle-d72d1b0a7624edad44c36f97",
+    "word_id": "lex-v2-d189d183d0bad0b0",
+    "lemma": "щука",
+    "text_sha256": "45a512086c33d07e53034ac47c965cb8005134ed0baba89bddd6703d6c57448a",
+    "normalized_text_sha256": "5e81119e47a517b12f3fe5d835868acadc63349c8eb30b48e329ae955c268719",
+    "text_fingerprint": "fnv1a32:0c0d7d7b",
+    "decision": "rejected",
+    "source_id": "zagadki-otveti-owner-authorized"
+  },
+  {
+    "id": "riddle-8de9b5f566d30d246e35e725",
+    "word_id": "ru-plant-20261104-d0b1d0b5d180d191d0b7d0b0",
+    "lemma": "берёза",
+    "text_sha256": "4db7c552d647564d2cb196128324ca83590641147cb20dc3011c6210d501f743",
+    "normalized_text_sha256": "c4916844fb9037853c205d96893ec2fb44d83439d8b456ef4e562e5c15872856",
+    "text_fingerprint": "fnv1a32:1f5809ff",
+    "decision": "rejected",
+    "source_id": "zagadki-otveti-owner-authorized"
+  },
+  {
+    "id": "riddle-af6e102a67828abcd9947caf",
+    "word_id": "lex-v2-d0b5d0bdd0bed182",
+    "lemma": "енот",
+    "text_sha256": "5ef22aa19957528ca9f2f9df23d884c35396b5669b017f002be95d928bdb23ed",
+    "normalized_text_sha256": "8642083477173b718e9ea87d5aee1dc5c681a70353de2a69fc4c89f58dc7b61e",
+    "text_fingerprint": "fnv1a32:14ff0a03",
+    "decision": "rejected",
+    "source_id": "zagadki-otveti-owner-authorized"
+  },
+  {
+    "id": "riddle-dfb60f112e92d12936a85067",
+    "word_id": "lex-v2-d0bbd0bed181d18c",
+    "lemma": "лось",
+    "text_sha256": "a4229f4102bd36e09d6819cd4a57466b26c1197014bb017ee61284a3e2ce2f5c",
+    "normalized_text_sha256": "548f42e3ac9b1716c4ed1a0e72916256122a3134fab554a5fc8bc407d4c47e3b",
+    "text_fingerprint": "fnv1a32:8c8306e3",
+    "decision": "rejected",
+    "source_id": "zagadki-otveti-owner-authorized"
+  },
+  {
+    "id": "riddle-8ce672e8548ff98dbc794271",
+    "word_id": "ru-plant-20261104-d0bbd0b0d0bdd0b4d18bd188",
+    "lemma": "ландыш",
+    "text_sha256": "41c834154cc5ce8ea6080367403c252473a5e686183747e42935400115500225",
+    "normalized_text_sha256": "b21d84dc83d26bb59250588a1d7533476127e8dedd61981559952770d0c15a13",
+    "text_fingerprint": "fnv1a32:61efd8a5",
+    "decision": "rejected",
+    "source_id": "zagadki-otveti-owner-authorized"
+  },
+  {
+    "id": "riddle-946c1de97b8d1bb5aa16a6f0",
+    "word_id": "ru-plant-20261104-d0bbd0b0d0bdd0b4d18bd188",
+    "lemma": "ландыш",
+    "text_sha256": "cfa38eb7166b7ebfe80cbb4857dfe2afec173721d23b3cb6e9a1762d475df616",
+    "normalized_text_sha256": "6dda8ea4e4476b3dffaddbd781341ccabe62ba56455c7888c9fa83599e815916",
+    "text_fingerprint": "fnv1a32:89bbc858",
+    "decision": "rejected",
+    "source_id": "zagadki-otveti-owner-authorized"
+  },
+  {
+    "id": "riddle-1f677f9b5a00c3b56b778af5",
+    "word_id": "ru-plant-20261104-d0bbd0b0d0bdd0b4d18bd188",
+    "lemma": "ландыш",
+    "text_sha256": "2469591e985b94bbe75fb7fd6565384e9a64c8b45195ce928b62f59eabcc4a5a",
+    "normalized_text_sha256": "f12fc619ac8fb8c5a240e914807be28f7d570774cc75a88cf4ab5abf7d423b56",
+    "text_fingerprint": "fnv1a32:7f250a8b",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-c7bc00eff942e341fec9fafa",
+    "word_id": "ru-plant-20261104-d0bbd0b8d0bbd0b8d18f",
+    "lemma": "лилия",
+    "text_sha256": "e997a22f95ae7fbcdda0aa7a5193efe731acce01d68f175ded012217b4b12409",
+    "normalized_text_sha256": "7c0a87f92867e165a0fffd70d155974dcc2d225ea42fd9cb939c93c839c8b31c",
+    "text_fingerprint": "fnv1a32:0a30d6c8",
+    "decision": "rejected",
+    "source_id": "zagadki-otveti-owner-authorized"
+  },
+  {
+    "id": "riddle-b1ad4773d2faaf9bc77af67c",
+    "word_id": "ru-plant-20261104-d0bbd0b8d0bbd0b8d18f",
+    "lemma": "лилия",
+    "text_sha256": "934efedbb7bdcaed253b90c05d9532a843bba4bb81a7a89932f865b4ce5ee95c",
+    "normalized_text_sha256": "1365171458a5b882dc42ef16a4cf05846c6eae16d49c16955ff4e46bed1373b4",
+    "text_fingerprint": "fnv1a32:60a19d1c",
+    "decision": "rejected",
+    "source_id": "zagadki-otveti-owner-authorized"
+  },
+  {
+    "id": "riddle-f9fd817578583f45db2adc12",
+    "word_id": "lex-v2-d181d0bed0bc",
+    "lemma": "сом",
+    "text_sha256": "53902406d49ca4e4c391f0154c9ce60fc2d7ab3f988e6dfeedecbf988c0ad05e",
+    "normalized_text_sha256": "e2fff5ea1ae3f93a1a22ec9c72c4dcb72f5d136fe9fb24e03eebf28828b1c046",
+    "text_fingerprint": "fnv1a32:90cf20bd",
+    "decision": "rejected",
+    "source_id": "zagadki-otveti-owner-authorized"
+  },
+  {
+    "id": "riddle-cacb48a0abec18b7a256cadc",
+    "word_id": "lex-v2-d181d0bed0bc",
+    "lemma": "сом",
+    "text_sha256": "70496cf49e7e1e29fc881c5aff244f26f3b2e737126d05960e482a68d07c1fec",
+    "normalized_text_sha256": "32c1085b341980ebec93e63570dbd639bce74a91be93555147dd62f2d5f42b4e",
+    "text_fingerprint": "fnv1a32:ec4ac833",
+    "decision": "rejected",
+    "source_id": "zagadki-otveti-owner-authorized"
+  },
+  {
+    "id": "riddle-ddaf760f5d9172150d836e23",
+    "word_id": "lex-v2-d181d0bed0bc",
+    "lemma": "сом",
+    "text_sha256": "1eeab790215ebefa03268e71b64711d7605fadd76e690873d6a57662950d97b9",
+    "normalized_text_sha256": "df3b789f8b5bebac22ae486acb55aa2ab67d446ff88b2fc17c056fed86143dbd",
+    "text_fingerprint": "fnv1a32:fe0b0b4e",
+    "decision": "rejected",
+    "source_id": "zagadki-otveti-owner-authorized"
+  },
+  {
+    "id": "riddle-315266c5b0eb00394901a5a4",
+    "word_id": "ru-r-067",
+    "lemma": "рубашка",
+    "text_sha256": "be4729ffff9c7e70e53ef034ee0e7cfbe4ba586e5dfc5488282a1dce0bbdcb28",
+    "normalized_text_sha256": "158137db064b7c69fc6ac532be7c4f9963d2382f66d01cf490e74cb61287cc48",
+    "text_fingerprint": "fnv1a32:ae190420",
+    "decision": "rejected",
+    "source_id": "zagadki-otveti-owner-authorized"
+  },
+  {
+    "id": "riddle-8049494a8db8f95dbe9adf15",
+    "word_id": "ru-r-067",
+    "lemma": "рубашка",
+    "text_sha256": "cc2a9a5ec0bf0cf7430a2ca7637af20014cfe7b6f0b9365487bc8e7ab9652c0d",
+    "normalized_text_sha256": "ce97898247a29dca31cd3ca4cbda85475fda931c9e1d73828344bce22c9964ef",
+    "text_fingerprint": "fnv1a32:6beb6990",
+    "decision": "rejected",
+    "source_id": "zagadki-otveti-owner-authorized"
+  },
+  {
+    "id": "riddle-d2746176726c9d8e1eae6c68",
+    "word_id": "ru-home-20261105-124dae33",
+    "lemma": "вилы",
+    "text_sha256": "5c28ff47b797a01ccee4d337fb26504d57a475b9a43ce31fb5e08b0c1247e486",
+    "normalized_text_sha256": "5c233db0232908935cfae2f5811244ff7a97d3bbc03857f614e396f7d63e4822",
+    "text_fingerprint": "fnv1a32:825055f2",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-a4dd0dbdd90682c0bb823d40",
+    "word_id": "image-pack-20261114-d7b1de1ecf68",
+    "lemma": "гиря",
+    "text_sha256": "3b9a46d70c67cc9e4a3e0f9812edfa0eec588438815f92fa48691c9290fde832",
+    "normalized_text_sha256": "4abcff72a5cc769929be9bfa334fa2781c8a6435c5d11c9ef8203b4d59fb77c5",
+    "text_fingerprint": "fnv1a32:d8397f2c",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-efab7b900e3568e7dec1edba",
+    "word_id": "image-pack-20261114-d7b1de1ecf68",
+    "lemma": "гиря",
+    "text_sha256": "59e65b16a6171c7bd8a70d0a4700f63501f5722e4e55ba22b4537e3e75911b5a",
+    "normalized_text_sha256": "8f1f9c577bbda7613f8fef89d08d641979936da14b6fa7c059c5cd8a6b30dd16",
+    "text_fingerprint": "fnv1a32:b3f447f3",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-f44efa4d919ba2ce2446d0f7",
+    "word_id": "ru-r-015",
+    "lemma": "горох",
+    "text_sha256": "4a477477d893f2d1a91588c3cd3a106f78eba13591d40406ed0a7c2f39d35684",
+    "normalized_text_sha256": "6c6322c409e881021931646a0c6414cf431fc62140e5c220386fb6886877c243",
+    "text_fingerprint": "fnv1a32:e8c3f327",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-b26b9596944d5999dd14b0b6",
+    "word_id": "ru-r-015",
+    "lemma": "горох",
+    "text_sha256": "9d68c8ce59ae5886fed5f3f863bcad165e0f3ec8f947e0540bcd9f2dd62f2729",
+    "normalized_text_sha256": "5ec14377f96f2cc8b378edc58bf1303bba1dd64b309afbeb68cc216a5a656faf",
+    "text_fingerprint": "fnv1a32:63adbdd6",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-68ead733ceb2725f38bdf4a3",
+    "word_id": "ru-r-extra-026",
+    "lemma": "гранат",
+    "text_sha256": "f4203ba6596d291cf59020d774052943346adea82cdd2e9daf49de8d4a7e880e",
+    "normalized_text_sha256": "14794c0842d52636b35b96974227f60327ce2c3b5bd6279293355c9df1b93547",
+    "text_fingerprint": "fnv1a32:c0153f60",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-ebf28aa03a3da42b95bf1f60",
+    "word_id": "ru-r-add-d0b3d180d0b0d187",
+    "lemma": "грач",
+    "text_sha256": "3babe8c9ad5f6cc66af5bc0ce6ca82fb3d04b9c62c6db9966ee730eed1a53ac8",
+    "normalized_text_sha256": "8bf153dafa655570dafe954c3fd689bbdd4c6132f887bc7d903a904829619e3c",
+    "text_fingerprint": "fnv1a32:1f60eedc",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-912ecb2a0221af7ede3d43ed",
+    "word_id": "ru-r-add-d0b3d180d0b0d187",
+    "lemma": "грач",
+    "text_sha256": "84495b583faf9d4ffe345943997ed61cbeeb70c68b6f92ecab10aa200b7dae18",
+    "normalized_text_sha256": "9c7eb773fe7fd84b0be40d4c1f5ca5b209eedc733e63afa53310e97ca99bcf3f",
+    "text_fingerprint": "fnv1a32:f3655266",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-7ae8ad8332a177d842dd6f42",
+    "word_id": "ru-new-20261102-0002",
+    "lemma": "день",
+    "text_sha256": "83dfbd7b69f93ac9cfa3322c04a4a83b05a7003fe0082330c5fa2ae1b0682016",
+    "normalized_text_sha256": "a31b1243bb176e3e33f8636f1082d1743d70c26b4617608c4bc51d955d5a77e3",
+    "text_fingerprint": "fnv1a32:168c8b60",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-22b3cbe51d32da47066878d5",
+    "word_id": "ru-new-20261102-0002",
+    "lemma": "день",
+    "text_sha256": "dc6dba56c9dd60020bd394203d8a3b3af8fcdc41b38743021f431f9a9e3c09a1",
+    "normalized_text_sha256": "095a3ee150245d615499bdb4b6098a8de19bb7105004f3be00d998044860e7c9",
+    "text_fingerprint": "fnv1a32:488eab8b",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-e1dd8c308baf6662ca8da28c",
+    "word_id": "ru-plant-20261104-d0b4d0b5d180d0b5d0b2d0be",
+    "lemma": "дерево",
+    "text_sha256": "165ed8093924e6bf443a929694d76a229b17a662e9bb05e2c080b459040606bb",
+    "normalized_text_sha256": "9007588ab27b05068b97d17acbf9e1e62ede5bb1ee1436519e02ce92dd79863d",
+    "text_fingerprint": "fnv1a32:19f09c1d",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-d4c196e0c4e2bb4d24131cc3",
+    "word_id": "ru-plant-20261104-d0b4d0b5d180d0b5d0b2d0be",
+    "lemma": "дерево",
+    "text_sha256": "d1327333fc029d334078c8c24dfbca25db0ff80266fa873326c72ed5fbf209f7",
+    "normalized_text_sha256": "ff039e864c8e713ba5d185a72f8d198a9b983fcf6cac50669fbe43b3d58a3fc8",
+    "text_fingerprint": "fnv1a32:94160c8a",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-de837f7aca02408ba3145f9a",
+    "word_id": "ru-plant-20261104-d0b4d0b5d180d0b5d0b2d0be",
+    "lemma": "дерево",
+    "text_sha256": "5b27dcdcb936470abe08340abf96199f0dc88f0c7970e6b525eabaebd8da50b0",
+    "normalized_text_sha256": "401829ac7e35645a06846fc21e3e660781613cd522ac0c4ef5329ede5ce9981a",
+    "text_fingerprint": "fnv1a32:6ce83bad",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-e8c6c8bfc93acc3c568895f3",
+    "word_id": "lex-v2-d0b8d0bdd0b4d18ed0ba",
+    "lemma": "индюк",
+    "text_sha256": "fe3e011479ade2c4507eb74938a808d5c7c451ef985ad4479b1f31872ee8624e",
+    "normalized_text_sha256": "6e2fb61e4aeafcd54e9aab892fb84e47452f6aa668c24b7bdf4029a4c1b301a6",
+    "text_fingerprint": "fnv1a32:a8a0638a",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-dfec0f3096b8f4df759bcc24",
+    "word_id": "lex-v2-d0b8d0bdd0b4d18ed0ba",
+    "lemma": "индюк",
+    "text_sha256": "d1e1214dae953325c139016a99dc1030da228f6275c515ce1dcb4df6a8a35844",
+    "normalized_text_sha256": "2c64fdc4aeb7ff9245499aa1316476307afdaf6030bad9c72a629b04bee2f28b",
+    "text_fingerprint": "fnv1a32:0880ba66",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-dadee0fe8ae7c526174032a3",
+    "word_id": "ru-home-20261105-8224c0b5",
+    "lemma": "клавиатура",
+    "text_sha256": "8240de2621851407c0b41a84093102edd6cbdda1fd9d25312249e41090b797c7",
+    "normalized_text_sha256": "a0e7cf2a37efd2f3a609675285a71c1c1978b9becef63492ebce8502d2c4cccf",
+    "text_fingerprint": "fnv1a32:9cd53e10",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-bf77548d392bbf3e0b4406fc",
+    "word_id": "lex-v2-d0bad0bed181d0b0d182d0bad0b0",
+    "lemma": "косатка",
+    "text_sha256": "e39277ce14b87435e6cb94a1b35244ddb672ee6b993b01b736e8faa5e60a8a66",
+    "normalized_text_sha256": "79c0564c4eacc2640b7db5bc708d946d8ebd2d878f23e5a9c7871b6a74630a46",
+    "text_fingerprint": "fnv1a32:fedfc9b1",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-186c1c5b9bb3e1aa8a1f042b",
+    "word_id": "lex-v2-d0bad0bed181d0b0d182d0bad0b0",
+    "lemma": "косатка",
+    "text_sha256": "53d7fe9e8d75d1c1492c6213f69430d23b0e1173eeec0b0080fef6b01e032b8e",
+    "normalized_text_sha256": "f7f5442ba5780cae27c73a0b1881f3ef80b666c3e57dbfcd442a09b50d1cf52f",
+    "text_fingerprint": "fnv1a32:4612b2a8",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-f194b92a0d32ec2593b4ec79",
+    "word_id": "ru-r-044",
+    "lemma": "кукуруза",
+    "text_sha256": "cc8dc01f2a5f5a5a74ea52e83532e8a357de1a758bf0eae3ede819b3b9d126d1",
+    "normalized_text_sha256": "34aa95c150e2708d3026787829a8b812c9befcbdcb134ba647f570ab7aeb0160",
+    "text_fingerprint": "fnv1a32:f1a93c84",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-8d778bf5d5fb96d0470bdd50",
+    "word_id": "ru-home-20261105-2de93e3e",
+    "lemma": "лейка",
+    "text_sha256": "cd5d3a5facccab9a65ec52e04a6d2c28bcd0f6f885e9debdc931f9fee38fe4da",
+    "normalized_text_sha256": "c32f54c67b08157c829889185b682e0c77d16d1197f48954d987196a66620e69",
+    "text_fingerprint": "fnv1a32:420310e9",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-187a28fd1659a7fed6aa0228",
+    "word_id": "ru-home-20261105-2de93e3e",
+    "lemma": "лейка",
+    "text_sha256": "28833e528ec6b7c9bd011fcfaedb889c98f09dfbfad9a1034dcb9d040d6237a6",
+    "normalized_text_sha256": "cee8b22347f016b5f0d4419f1d76ea5badec4eb66b828e2784abcaea03963527",
+    "text_fingerprint": "fnv1a32:2442c8d2",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-95cbaf043f19b6731c2929c9",
+    "word_id": "ru-plant-20261104-d0bcd0b0d0ba",
+    "lemma": "мак",
+    "text_sha256": "54ddaea078c1a27beda0fe56a96c9b2bd13bcb2fd8c6f480e74c5249c6ed9a7e",
+    "normalized_text_sha256": "a694abc0abe0e0a5b677c55180312dbdd1be5aca540b6c712bc146306ba4bbab",
+    "text_fingerprint": "fnv1a32:abbdad45",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-ce97c71269376cecc77fe02d",
+    "word_id": "ru-plant-20261104-d0bcd0b0d0ba",
+    "lemma": "мак",
+    "text_sha256": "2bcbc2781fc233f179ac001698fecac392587f818e00456a1fae6b50effc16ef",
+    "normalized_text_sha256": "9ae5fdd2666a8a364a956bd92ac85918a700aef092b16e915eb632ef81b990d7",
+    "text_fingerprint": "fnv1a32:4e88004e",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-245f7545a975c47d8ec84164",
+    "word_id": "ru-plant-20261104-d0bcd0b0d0ba",
+    "lemma": "мак",
+    "text_sha256": "71c37d54685805694d992f38c5b892944d19ee2ca09f212c4c6f2ec2e8e5212c",
+    "normalized_text_sha256": "2212cbd2c632e5c37ab4f95690fa40109c99ce665eb7ab1255bb9b97eae0c7da",
+    "text_fingerprint": "fnv1a32:841f4012",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-7b424f42a160379aa8662303",
+    "word_id": "ru-home-20261105-6329bf55",
+    "lemma": "метла",
+    "text_sha256": "71c7fa7f3cf45a4c1684a2294efdfc5eae0b23f7ab4eb67c5b7fb012eea93c15",
+    "normalized_text_sha256": "1cf722dba45b329ce3b37dd6fff7a894cb94b20481ff5e146967d54422d6855f",
+    "text_fingerprint": "fnv1a32:78269745",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-fc0951fc132a5bf0b2908ece",
+    "word_id": "ru-home-20261105-6329bf55",
+    "lemma": "метла",
+    "text_sha256": "7040d72a25080c40511152a1983be36f9bc1239639bcdaff75104cac13a8fd85",
+    "normalized_text_sha256": "26f8138928cc117d7d9cc9ed967bd92612cc82d05260182373983eae5fd45eac",
+    "text_fingerprint": "fnv1a32:ce0c3351",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-adfc83c37ccb4f6302da6d2f",
+    "word_id": "ru-home-20261105-b1462dee",
+    "lemma": "монитор",
+    "text_sha256": "db5672e5bf6820ea6542f9be3c5ce3d7fc90e80c4ca390ca3880f79f15bb59af",
+    "normalized_text_sha256": "a2ab95ca76454dcfb339ef38f5ea4e2c796fc42a92484526672bdfc8e38597bb",
+    "text_fingerprint": "fnv1a32:8259c4c0",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-a45d8306e3083c9399589163",
+    "word_id": "ru-new-20261102-0003",
+    "lemma": "ночь",
+    "text_sha256": "71b0661cfdf0858f3eb58aa941510e6f126ffb5965cb8c2faaf3a5c513c29760",
+    "normalized_text_sha256": "7e026acfcc069cdefba9fb79267b6bcdf786a1a31dfc8453e097e96aac69c7c5",
+    "text_fingerprint": "fnv1a32:2e03102f",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-beadbbcc5c64470062fc6fc2",
+    "word_id": "ru-new-20261102-0003",
+    "lemma": "ночь",
+    "text_sha256": "814f454dd3c7b7720828ecbf99baf6cfd9e0c77fe0489ba585f13532a711381b",
+    "normalized_text_sha256": "da166d257ff19730dc731775bce09773ce1df8ef3c66d725f0cfc50d7f75d883",
+    "text_fingerprint": "fnv1a32:d06b874d",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-ac917cee6b96382777e60589",
+    "word_id": "lex-v2-d0bed181d18cd0bcd0b8d0bdd0bed0b3",
+    "lemma": "осьминог",
+    "text_sha256": "e43f9fde66f960ab98701a94a9bd6fd5abe34d4f8ba2166d2d855c4679a88e4f",
+    "normalized_text_sha256": "28320f65dc0a197f0108583cce1730888d363212bc40d38e7586ccc021985d4f",
+    "text_fingerprint": "fnv1a32:301f1180",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-eaab1d7181ebed99ac219d1e",
+    "word_id": "ru-new-20261102-0042",
+    "lemma": "парта",
+    "text_sha256": "63fa8f73ae047055b349d337fe7742b52ed4a8b04c410692fe9005dd868be5a2",
+    "normalized_text_sha256": "873a828956754e82a400d53618c895a8d48a986b8207d3b1b1c61e513c121c26",
+    "text_fingerprint": "fnv1a32:14761868",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-5aaae230e3c069ae1fdfc7bd",
+    "word_id": "ru-noun-extra-20261109-041",
+    "lemma": "пенал",
+    "text_sha256": "516bad58e904f3288309f2312cd6df16764b48befd3f5a231cbb70a9da179497",
+    "normalized_text_sha256": "0069b6824b6b50603dc12a1b737301224645c1aa9346cc80b5c4bb90bd1dd58f",
+    "text_fingerprint": "fnv1a32:2a2bff9a",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-b6547f34186520aaa9171fea",
+    "word_id": "ru-r-053",
+    "lemma": "повар",
+    "text_sha256": "a3eaf63757fdbb1272ba1782119f1d4d4db086f27e9cbb63803c01284dcb8dca",
+    "normalized_text_sha256": "a499c86a48eabacfdacf0a772aa9a3acf9dc32403c775323d375649283e6c4be",
+    "text_fingerprint": "fnv1a32:f048e370",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-805f40c635055fb0ee2a5f20",
+    "word_id": "ru-r-053",
+    "lemma": "повар",
+    "text_sha256": "a1be085886234e8c442127770c64ca507dac9dcb96aa238ae61959049028252b",
+    "normalized_text_sha256": "75448bb9478c409063a4f3a64e7962abb6322478b3725af5b393e492deec2e00",
+    "text_fingerprint": "fnv1a32:dd231766",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-4a969a1db50e3eecae72e54e",
+    "word_id": "ru-r-053",
+    "lemma": "повар",
+    "text_sha256": "21f2ce7692c67c9cdedc788b4bf7f120d736090be435138b7d3e5b6c38b4b1c5",
+    "normalized_text_sha256": "588c5b8882051788e008c668d025dfc3023f360351703e3229bd6ad577affbe2",
+    "text_fingerprint": "fnv1a32:27fa928c",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-c07198e3d6de9d00c9a33b8b",
+    "word_id": "ru-plant-20261104-d0bfd0bed0b4d0b1d0b5d180d191d0b7d0bed0b2d0b8d0ba",
+    "lemma": "подберёзовик",
+    "text_sha256": "957fa2831e84ac8947a90c5bde363e68b01bc72276b5478172ee92ccc4b21056",
+    "normalized_text_sha256": "4834824be86a1cd5e4e69c86e59f00a72bb911d696fd0457b6e89c85e769971d",
+    "text_fingerprint": "fnv1a32:68961567",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-e0aa48af5bc55f63fc2a69cc",
+    "word_id": "ru-plant-20261104-d0bfd0bed0b4d0bed181d0b8d0bdd0bed0b2d0b8d0ba",
+    "lemma": "подосиновик",
+    "text_sha256": "7943227d99efc5c96c250a7a84a23e4aa4f24b1d32868226cbfcc55421e1e772",
+    "normalized_text_sha256": "eb9aa7806609e0de0b38cd8436895560702396a281af1eeeebb8ec7c6374965c",
+    "text_fingerprint": "fnv1a32:73fea244",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-8df8c0e7d82cbb4e05ef9400",
+    "word_id": "ru-r-add-d0bfd180d0bed180d183d0b1d18c",
+    "lemma": "прорубь",
+    "text_sha256": "bead44fa9a832cff0f6064f9114d13fde7b2df74e6ca044bffc4cbe22df83346",
+    "normalized_text_sha256": "841be5c1491a044282614f6c98e6f881b17430a6c40f655dc96d04f6c6831704",
+    "text_fingerprint": "fnv1a32:495ceebf",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-8aa02144f89b2a626e9e85f8",
+    "word_id": "ru-r-add-d0bfd180d0bed180d183d0b1d18c",
+    "lemma": "прорубь",
+    "text_sha256": "df04f06cfe1e25d0852175dc24e95fd32b76102604a75f2f70122da09b17178e",
+    "normalized_text_sha256": "7eb5c50215e06ca1ce7330bafa3f29265f812974ab2648ddc593eff9e079e06c",
+    "text_fingerprint": "fnv1a32:92218e2a",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-e0466287d1f4a80a2024cf7b",
+    "word_id": "ru-r-064",
+    "lemma": "расчёска",
+    "text_sha256": "a699d495213e1fda60545225c7099b1e65f3e1b08b9254a4dfa14f0df9b1d710",
+    "normalized_text_sha256": "95cd747cc65d09fe7a89ae63c34aca38a33edb589b70bf0cd003884c8d382382",
+    "text_fingerprint": "fnv1a32:54d36bb3",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-493fa7e1880bb9a330ac7fc0",
+    "word_id": "ru-r-064",
+    "lemma": "расчёска",
+    "text_sha256": "9a047352bb4a31e11620eb3518ddcc20ee90d84f722d8243ac9554a42f86a188",
+    "normalized_text_sha256": "7e1aba6debdb242887f0d6f112f95fa6c4345e369ce2d71769a4c3cc3ec24ac0",
+    "text_fingerprint": "fnv1a32:c2f7df6e",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-3f78452bef0f2ec494ee2f34",
+    "word_id": "ru-r-add-d180d0bed18fd0bbd18c",
+    "lemma": "рояль",
+    "text_sha256": "3a72c7785c3483dfde63845710581cb20772ef225de362e4be3690327922325a",
+    "normalized_text_sha256": "400ab71062c73edee7bce8ebbe079f5081e88f9d1088284702a0d46ae102d340",
+    "text_fingerprint": "fnv1a32:11456593",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-ffdc676dcd00e1d49819d0a9",
+    "word_id": "ru-r-071",
+    "lemma": "рыба",
+    "text_sha256": "cbebddedaca167a0a795b90ab4e4158d2c3335c72da1e5a8caa15f749753dfcb",
+    "normalized_text_sha256": "0a52172ff596a32be0afda8fbb6b7f8a5d5521acd9d90f8cebae8e114e7a8f05",
+    "text_fingerprint": "fnv1a32:46b361ae",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-c41b94c37e698cbe974b7eb8",
+    "word_id": "ru-r-071",
+    "lemma": "рыба",
+    "text_sha256": "b2fccb8bdea7f7eb8ed0be31b63830b289cd0052b0b2edd3646c5eeb0e3d4f20",
+    "normalized_text_sha256": "c90c93de5907ac7a22c34ad00ecfd40866d59f910dd6adb01dcc8f4049554a75",
+    "text_fingerprint": "fnv1a32:b64fe6b0",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-baec735320c4caf2bebe86c3",
+    "word_id": "ru-r-add-d181d0b5d180d0b4d186d0b5",
+    "lemma": "сердце",
+    "text_sha256": "8538309b50b0f93532df46fffd286ce5b09ff07b808ab2c675e5814ec0847288",
+    "normalized_text_sha256": "227f44ad15c9d3b6d66bfa49e3f74d67a66050a2ecc3be916f0b6b0caae105c2",
+    "text_fingerprint": "fnv1a32:e816f67b",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-e7770523ed6ce2710c379dc4",
+    "word_id": "ru-home-20261105-e43736d0",
+    "lemma": "сито",
+    "text_sha256": "f3e786ff1c78a0cbd3efc2a38b9cdd17d0c0e02001765542cd6a35d1aba193db",
+    "normalized_text_sha256": "aa86bbe3713cb2f471fe8ee5338b254fcf210d3b3239e6478cd52d3819c5fde5",
+    "text_fingerprint": "fnv1a32:4248dc51",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-e4c237cc40cc2bea8c97aac4",
+    "word_id": "lex-v2-d181d0bdd0b5d0b3d0b8d180d18c",
+    "lemma": "снегирь",
+    "text_sha256": "549d7312eeaec859d24087eb9ebdd9e9869e75e6aadf97b8f0ae8a802e6aea79",
+    "normalized_text_sha256": "0a86541fd788f5c2fbbeb6c1b848284ab7c85f4907d302eeeb2e6e1d75f6ad2f",
+    "text_fingerprint": "fnv1a32:e101b4e0",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-de456d2dbeeb9487c69faf60",
+    "word_id": "ru-r-add-d182d191d180d0bad0b0",
+    "lemma": "тёрка",
+    "text_sha256": "e6e6a6da8836a72f86f74164589658900c60775febbaca075b1e1bd6dbdad0b2",
+    "normalized_text_sha256": "25a6fb84777525e88c485a338c00aad6af478d67a0b2b1297c9b9d4dfb9a96a1",
+    "text_fingerprint": "fnv1a32:618e9d96",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-9b59ac6f682c4c1c6eef2268",
+    "word_id": "ru-plant-20261104-d182d0bed0bfd0bed0bbd18c",
+    "lemma": "тополь",
+    "text_sha256": "b7ad22bb185183f4ab3181a4ec04f780eda522420cd576f2fd3ca1d252699b4c",
+    "normalized_text_sha256": "e28f29d3f6ff54851ecc069b3091d862a393fbfb29c311b47daf361f2a7dffac",
+    "text_fingerprint": "fnv1a32:245c1955",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-38134e7b29af02d8cf36a858",
+    "word_id": "ru-plant-20261104-d182d18bd0bad0b2d0b0",
+    "lemma": "тыква",
+    "text_sha256": "33ffa203ecd39424dcf443e3f97885915dade71ff8ec6d9f0966580c2b5b401f",
+    "normalized_text_sha256": "0e602e0488f313827656309201db5364da432a63eec0c77c115b988ff8fc6bcf",
+    "text_fingerprint": "fnv1a32:ccf7499b",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-f8d5403c4a68d099cebcd7f3",
+    "word_id": "ru-plant-20261104-d182d18bd0bad0b2d0b0",
+    "lemma": "тыква",
+    "text_sha256": "c1e08ebeaa7de7730ec150825d9daf5377d98a9af5711326767f99b4814a17ff",
+    "normalized_text_sha256": "9985d1b83fc676f5400803b7da1319d6d57c2faa9848187844cd657148592970",
+    "text_fingerprint": "fnv1a32:fecf93d0",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-bf5f9f09552218529eb6ebc9",
+    "word_id": "ru-plant-20261104-d184d0b8d0b0d0bbd0bad0b0",
+    "lemma": "фиалка",
+    "text_sha256": "51244d382303cb9919bba224c0fb09492114d19eff728b695d5509eb63bb1bea",
+    "normalized_text_sha256": "44f2e17bb38a99b9528ca92f407729c23b44215aea01d155f462026399e05b01",
+    "text_fingerprint": "fnv1a32:3c1c3788",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-ef8c2d3e2cea89a78695da0f",
+    "word_id": "lex-v2-d186d18bd0bfd0bbd191d0bdd0bed0ba",
+    "lemma": "цыплёнок",
+    "text_sha256": "e626fc4b581098a7d054c626b21243a05119da059a8b51b0e801e08e53ad4655",
+    "normalized_text_sha256": "66d4799b640737b0dd0fa7ac6265e296a81cc0217835d11a7ec76c6e1e15093f",
+    "text_fingerprint": "fnv1a32:cdb4c27d",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-2938349d515bd653cd855e6f",
+    "word_id": "ru-plant-20261104-d187d0b5d181d0bdd0bed0ba",
+    "lemma": "чеснок",
+    "text_sha256": "1c916c09bc9e0eb94ac8801397f09f3a5d1140722b59e08eb6932b6769439a71",
+    "normalized_text_sha256": "ae34ad9e2339b64b5a687d34705151feebabad628a4f0d057c63af271460348d",
+    "text_fingerprint": "fnv1a32:2e23398d",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-c425ef8eb32c386dd51ef0a4",
+    "word_id": "ru-new-20261108-4f67adafc5",
+    "lemma": "шуба",
+    "text_sha256": "3daa87096966b9f27ce51be880e435dd13b7ddaf6bf0a06aeacb7d1e3b523569",
+    "normalized_text_sha256": "125ba5fd5e96d90e38add6cb7e132bbe5d104ab83d59af8511ea77df034691b1",
+    "text_fingerprint": "fnv1a32:8874e6ea",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-1ec9e1b86346d2bc9e8bf99e",
+    "word_id": "ru-new-20261108-4f67adafc5",
+    "lemma": "шуба",
+    "text_sha256": "8ab47f497888e907975fa81c1bfc95c7cda0ee8360d096dc8e01c71587567613",
+    "normalized_text_sha256": "5fe3d390034d7cbb440ae206de516e7ba7f86555d5bb556739056d3c29fb70d0",
+    "text_fingerprint": "fnv1a32:2ed57451",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-17c32ace93190a15910067ca",
+    "word_id": "ru-new-20261108-4f67adafc5",
+    "lemma": "шуба",
+    "text_sha256": "b175e7330e38f130a57d6f6f29d7e012f55c5d2174172987de06447dce45391a",
+    "normalized_text_sha256": "4851d509cff215455c0944f64c603e0217e6cdde591d47bae2f7f4c7babd1599",
+    "text_fingerprint": "fnv1a32:e497cb93",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
+  },
+  {
+    "id": "riddle-920d05e14d5a9e4b7fe8a5c9",
+    "word_id": "ru-r-add-d18dd0bad181d0bad0b0d0b2d0b0d182d0bed180",
+    "lemma": "экскаватор",
+    "text_sha256": "d96495c561950ca8de21f6d35e869ec5f779d6fbfd6a9cae6f318af385d8a3b6",
+    "normalized_text_sha256": "8edec8577c96a459059648d32e8e1124846fb1f78cc04fc2c118e9fb73aed215",
+    "text_fingerprint": "fnv1a32:3bf70452",
+    "decision": "rejected",
+    "source_id": "riddle-su-owner-authorized"
   }
 ]

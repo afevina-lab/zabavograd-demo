@@ -1,12 +1,12 @@
 {
-  "source_blob_sha": "73efa6f47ff3960b5c788c0dfcb0e19490631338",
-  "reviewed": 441,
-  "accepted": 193,
-  "rejected_removed": 248,
+  "source_blob_sha": "6c62dab161a8806c8d113780dec3a8fe6980b46b",
+  "reviewed": 184,
+  "accepted": 74,
+  "rejected_removed": 110,
   "pending_reviewed_snapshot": 0,
-  "retained_total": 393,
-  "covered_word_ids": 194,
-  "reimport_blocklist_count": 543,
+  "retained_total": 467,
+  "covered_word_ids": 220,
+  "reimport_blocklist_count": 653,
   "corrections": [
     {
       "id": "riddle-0d3bdb4f030bcf370fb90e56",
@@ -40,15 +40,21 @@
     }
   ],
   "previous_review": {
-    "source_blob_sha": "c48b5954510fa9b2f44aa97d41d83aab5e2ad5a5",
-    "reviewed": 495,
-    "accepted": 200,
-    "rejected_removed": 295
+    "source_blob_sha": "73efa6f47ff3960b5c788c0dfcb0e19490631338",
+    "reviewed": 441,
+    "accepted": 193,
+    "rejected_removed": 248
   },
   "cumulative": {
-    "reviewed": 936,
-    "accepted": 393,
-    "rejected": 543
+    "reviewed": 1120,
+    "accepted": 467,
+    "rejected": 653
   },
+  "answer_forms": {
+    "base": 70,
+    "diminutive": 2,
+    "plural": 2
+  },
+  "non_nominative_answers": 3,
   "published_to_games": 0
 }
