@@ -6,6 +6,7 @@ import { automaticLives,memoryStars,memoryOpeningLimit,manualLives, type LifeMod
 import { usePreparedMaterial } from "../design-system/usePreparedMaterial.tsx";
 import { memoryLayout } from "../board-layout.ts";
 import { useLibrary } from "../useLibrary.ts";
+import {useLearningJob} from "../design-system/useMaterialJob.ts";
 import { hasMaterial, distinctCaptions } from "../material-policy.ts";
 import { compatibleMemoryMode } from "../reading.ts";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -51,9 +52,10 @@ usePairCamera(cameraRef,stageRef,round);
 const undo=useRef<{lives:number;manualPenalties:number}|null>(null);
 const pausedRef=useRef(paused);
 pausedRef.current=paused;
-const rawPool=useMemo(()=>(mode==='image-image'?learningPool(words,filters,learning):distinctCaptions(learningPool(words,filters,learning))).filter(w=>hasMaterial(w,mode!=='word-word')),[words,filters,learning,mode]);
-const rawManualPool=useMemo(()=>(mode==='image-image'?learningPool(words,filters,learning,false):distinctCaptions(learningPool(words,filters,learning,false))).filter(w=>hasMaterial(w,mode!=='word-word')),[words,filters,learning,mode]);
-useEffect(()=>{if(learning.mode==='exercise')setPairs(p=>Math.max(3,Math.min(p,Math.floor(rawPool.length/rounds))))},[learning.mode,learning.exercise?.task,rawPool.length,rounds]);
+const {automatic,manual:manualResults,poolBusy,poolError}=useLearningJob(words,{kind:'learning',filters,learning},'memory');
+const rawPool=useMemo(()=>(mode==='image-image'?automatic:distinctCaptions(automatic)).filter(w=>hasMaterial(w,mode!=='word-word')),[automatic,mode]);
+const rawManualPool=useMemo(()=>(mode==='image-image'?manualResults:distinctCaptions(manualResults)).filter(w=>hasMaterial(w,mode!=='word-word')),[manualResults,mode]);
+useEffect(()=>{if(!poolBusy&&learning.mode==='exercise')setPairs(p=>Math.max(3,Math.min(p,Math.floor(rawPool.length/rounds))))},[learning.mode,learning.exercise?.task,rawPool.length,rounds,poolBusy]);
 const prepared=usePreparedMaterial(rawManualPool,derivedKind,pairs*rounds,rawPool);
 const manualPool=derivedKind?rawManualPool:prepared.words;
 const pool=useMemo(()=>derivedKind?prepared.words.filter(w=>prepared.manual||rawPool.some(x=>x.id===w.id)):rawPool,[prepared.words,prepared.manual,rawPool,derivedKind]);
@@ -75,6 +77,6 @@ function start(chosenWords:Word[]=selection){const permittedIds=new Set((manual?
 function shuffle(){if(derivedKind){prepared.shuffle();return;}if(pool.length<pairs*rounds)return;setSelectionOverride({pool,pairs,rounds,words:balancedPick(pool,pairs*rounds,learning),manual:false});}
 function openPicker(){setChosen(selection.map(w=>w.id));setSearch('');setShowPicker(true);}
 useGameViewport(!!round&&!settingsOpen);
-return {readPrefs,prefs,formatTime,lifeCount,setLifeCount,lifeMode,setLifeMode,stageRef,cameraRef,board,setBoard,requestedMode,setMode,captions,setCaptions,learning,setLearning,settingsOpen,setSettingsOpen,mode,derivedKind,gameRoot,deal,setDeal,soundOn,setSoundOn,roundPlan,rounds,setRounds,sessionStats,playSound,nextRound,words,loadError,filters,setFilters,pairs,setPairs,theme,setTheme,preview,setPreview,timed,setTimed,seconds,setSeconds,withLives,setWithLives,selectionOverride,setSelectionOverride,round,setRound,paused,setPaused,previewLeft,setPreviewLeft,showPicker,setShowPicker,chosen,setChosen,search,setSearch,message,setMessage,pairAnimating,setPairAnimating,matchedKey,undo,pausedRef,rawPool,rawManualPool,prepared,manualPool,pool,automaticSelection,overrideCurrent,selection,manual,cardCount,best,active,setFilter,launchMemory,start,shuffle,openPicker};
+return {poolBusy,poolError,readPrefs,prefs,formatTime,lifeCount,setLifeCount,lifeMode,setLifeMode,stageRef,cameraRef,board,setBoard,requestedMode,setMode,captions,setCaptions,learning,setLearning,settingsOpen,setSettingsOpen,mode,derivedKind,gameRoot,deal,setDeal,soundOn,setSoundOn,roundPlan,rounds,setRounds,sessionStats,playSound,nextRound,words,loadError,filters,setFilters,pairs,setPairs,theme,setTheme,preview,setPreview,timed,setTimed,seconds,setSeconds,withLives,setWithLives,selectionOverride,setSelectionOverride,round,setRound,paused,setPaused,previewLeft,setPreviewLeft,showPicker,setShowPicker,chosen,setChosen,search,setSearch,message,setMessage,pairAnimating,setPairAnimating,matchedKey,undo,pausedRef,rawPool,rawManualPool,prepared,manualPool,pool,automaticSelection,overrideCurrent,selection,manual,cardCount,best,active,setFilter,launchMemory,start,shuffle,openPicker};
 }
 

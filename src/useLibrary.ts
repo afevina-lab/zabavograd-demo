@@ -2,19 +2,27 @@ import {useEffect,useState} from 'react';
 import type {Word} from './material-types.ts';
 import {loadFamilies} from './library-loader.ts';
 import {fetchRuntimeWords} from './design-system/runtime-worker-client.ts';
+import {FULL} from './library-sections.ts';
 
-let cachedWords:Word[]|undefined,libraryRequest:Promise<Word[]>|undefined;
-function sharedLibrary(){if(cachedWords)return Promise.resolve(cachedWords);return libraryRequest??=(fetchRuntimeWords().then(data=>{cachedWords=data;return data}).finally(()=>{libraryRequest=undefined}));}
-let requested=false;
-const listeners=new Set<()=>void>();
-/** The catalog has its own data. Do not fetch dictionary details until an actual task needs them. */
-export function requestLibrary(){if(requested)return;requested=true;for(const listener of listeners)listener();}
+let cachedWords:Word[]|undefined,cachedMask:number|null=null,requestedMask:number|null=null;
+const requests=new Map<number,Promise<Word[]>>();
+const listeners=new Set<(mask:number)=>void>();
+function sharedLibrary(mask:number){
+ if(cachedWords&&cachedMask!==null&&(cachedMask&mask)===mask)return Promise.resolve(cachedWords);
+ let p=requests.get(mask);if(!p){p=fetchRuntimeWords(mask).then(data=>{if(requestedMask===mask){cachedWords=data;cachedMask=mask}return data}).finally(()=>requests.delete(mask));requests.set(mask,p)}return p;
+}
+/** Upgrade the view only when a selected task requires additional fields.
+ * Previously fetched sections stay cached for the rest of this page. */
+export function requestLibrary(mask=FULL){
+ const next=(requestedMask??0)|mask;
+ if(requestedMask===next)return;requestedMask=next;for(const listener of listeners)listener(next);
+}
 export function useLibrary(deferred=false){
  const [words,setWords]=useState<Word[]>(()=>cachedWords??[]),[error,setError]=useState('');
  useEffect(()=>{
-  let active=true,started=false;
-  const load=()=>{if(started)return;started=true;sharedLibrary().then(data=>{if(active)setWords(data)}).catch(()=>{if(active)setError('Не удалось загрузить библиотеку. Обновите страницу.')});};
-  listeners.add(load);if(!deferred||requested)load();
+  let active=true,serial=0;
+  const load=(mask:number)=>{const id=++serial;sharedLibrary(mask).then(data=>{if(active&&serial===id){setWords(data);setError('')}}).catch(()=>{if(active&&serial===id)setError('Не удалось загрузить библиотеку. Обновите страницу.')});};
+  listeners.add(load);if(!deferred)requestLibrary(FULL);if(requestedMask!==null)load(requestedMask);
   return()=>{active=false;listeners.delete(load)};
  },[deferred]);
  return {words,error};

@@ -11,7 +11,8 @@ import {useTaskCatalog} from '../../design-system/useTaskCatalog.ts';
 import {loadTaskCatalog} from '../../design-system/catalog-client.ts';
 import {useScopedTopicPresets} from '../../design-system/useScopedTopicPresets.ts';
 import {requestLibrary} from '../../useLibrary.ts';
-import {libraryNeededForLearning} from '../../library-requirements.ts';
+import {libraryNeededForLearning,libraryMaskForLearning} from '../../library-requirements.ts';
+import {runtimeHasMask} from '../../design-system/runtime-worker-client.ts';
 import type {Mechanic} from '../../exercise-types.ts';
 import {buildTaskCatalog,combineTaskPresets,sharedTaskTitle,presetPath,type CatalogNode} from '../../settings/task-catalog.ts';
 import {worldTopic,isDefaultOffTopic} from '../../settings/topic-navigation.ts';
@@ -50,13 +51,13 @@ export function SettingsLayout({title,taskSearch,headerActions,headerLeading,lea
  const singleChoice=!multipleTopics||available.filter(n=>n.topic).length===1;
  const toggle=(node:CatalogNode)=>{if(singleChoice||!node.topic){advanceCatalog([node]);return;}setStep({...current,selected:current.selected.includes(node.id)?current.selected.filter(id=>id!==node.id):[...current.selected,node.id]})};
  const learning=album?.learning,hasTask=Boolean(chosen||learning&&(learning.selectionMode==='approved'&&learning.approvedWordIds?.length||learning.mode==='lexical'&&learning.categoryPaths?.length||['automation','differentiation','search'].includes(learning.mode)&&learning.sounds.length||['math','reading','exercise','structure'].includes(learning.mode)));
- const requiresLibrary=game==='sorting'||libraryNeededForLearning(learning),waitingLibrary=hasTask&&requiresLibrary&&!words.length;
- useEffect(()=>{if(hasTask&&requiresLibrary)requestLibrary()},[hasTask,requiresLibrary]);
- const manualWords=album?.manualSelection||learning?.selectionMode==='approved'&&!!learning.approvedWordIds?.length;const ready=hasTask&&!waitingLibrary&&(!album||(manualWords||album.material!==null||!!learning?.materialDifficulty)&&(album.game==='maze'||album.play!==null||!!learning?.gameDifficulty));
+ const requiresLibrary=game==='sorting'||libraryNeededForLearning(learning),requiredMask=libraryMaskForLearning(learning,game),waitingLibrary=hasTask&&requiresLibrary&&!runtimeHasMask(words,requiredMask);
+ useEffect(()=>{if(hasTask&&requiresLibrary)requestLibrary(requiredMask)},[hasTask,requiresLibrary,requiredMask]);
+ const manualWords=album?.manualSelection||learning?.selectionMode==='approved'&&!!learning.approvedWordIds?.length;const ready=hasTask&&!waitingLibrary&&!album?.materialBusy&&!album?.materialError&&(!album||(manualWords||album.material!==null||!!learning?.materialDifficulty)&&(album.game==='maze'||album.play!==null||!!learning?.gameDifficulty));
  useEffect(()=>{if(album&&chosenId)taskMetadata.set(album.game,{id:chosenId,title:chosen,labels:selectedLabels,topic:topicContext})},[album?.game,chosenId,chosen,selectedLabels,topicContext]);
  const materialSections=material??body??primary,taskSections=task??secondary,ruleSections=rules;
  const openEditor=(next:'main'|'additional'|'exclusions'='main')=>{setTab('material');setCatalog(false);setEditor(next)};
- const choose=(p:TaskPreset)=>{if(game==='sorting'||libraryNeededForLearning(p.learning))requestLibrary();setTopicContext(p.kind==='topic'&&p.learning.mode==='lexical'&&worldTopic(p.id.slice('category:'.length))?p:undefined);search?.props.onPick(structuredClone(p));album?.taskSelected();setChosen(p.title);setChosenId(p.id);setSelectedLabels([]);setNote('');setCatalog(false);setEditor('main');setTab('material')};
+ const choose=(p:TaskPreset)=>{if(game==='sorting'||libraryNeededForLearning(p.learning))requestLibrary(libraryMaskForLearning(p.learning,game));setTopicContext(p.kind==='topic'&&p.learning.mode==='lexical'&&worldTopic(p.id.slice('category:'.length))?p:undefined);search?.props.onPick(structuredClone(p));album?.taskSelected();setChosen(p.title);setChosenId(p.id);setSelectedLabels([]);setNote('');setCatalog(false);setEditor('main');setTab('material')};
 
  const topicActions=useScopedTopicPresets(topicContext,presets,words,!catalog&&editor==='main');
  const activeTopicAction=topicContext&&topicActions.find(p=>p.learning.exercise?.task===learning?.exercise?.task);
@@ -125,8 +126,8 @@ export function SettingsLayout({title,taskSearch,headerActions,headerLeading,lea
        {tab==='appearance'&&appearance}
       </div>
      </Content>
-     <footer className="v-settings-footer" onClickCapture={e=>{const label=(e.target as HTMLElement).closest("button")?.getAttribute("aria-label");if(label?.includes("вручную")||label?.includes("Выбрать слова"))requestLibrary()}}>{lockLaunch(footer,!ready)}{(catalog||!ready)&&<Button tone="primary" size="launch" className="v-album-next" disabled={catalog&&!current.selected.length} onClick={()=>catalog?advanceCatalog():finishMissing()}>Далее</Button>}</footer>
-     <div className="v-album-notice" role="status">{waitingLibrary?"Загружаем материал выбранной задачи…":note}</div>
+     <footer className="v-settings-footer" onClickCapture={e=>{const label=(e.target as HTMLElement).closest("button")?.getAttribute("aria-label");if(label?.includes("вручную")||label?.includes("Выбрать слова"))requestLibrary(requiredMask)}}>{lockLaunch(footer,!ready)}{(catalog||!ready)&&<Button tone="primary" size="launch" className="v-album-next" disabled={catalog&&!current.selected.length} onClick={()=>catalog?advanceCatalog():finishMissing()}>Далее</Button>}</footer>
+     <div className="v-album-notice" role="status">{waitingLibrary?"Загружаем материал выбранной задачи…":album?.materialError||(hasTask&&album?.materialBusy?"Подбираем материал…":note)}</div>
      </div>
     </div>
     {appearance&&!compact&&<aside className="v-settings-appearance v-surface--panel" aria-label="Оформление игры"><div className="v-appearance-scroll">{appearance}</div></aside>}

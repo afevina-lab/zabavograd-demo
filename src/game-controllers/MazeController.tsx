@@ -1,5 +1,6 @@
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {useLibrary} from '../useLibrary.ts';
+import {useMaterialJob} from '../design-system/useMaterialJob.ts';
 import {useTheme} from '../design-system/useTheme.ts';
 import {useGameLimits} from '../design-system/GameLimits.tsx';
 import {useRoundPlan} from '../design-system/useRoundPlan.tsx';
@@ -26,11 +27,12 @@ export function useMazeController(){
  const dimensions=useMemo(()=>fixedMazeDimensions(grid),[grid]),level=dimensions.columns*dimensions.rows<=12?1:dimensions.columns*dimensions.rows<=23?2:dimensions.columns*dimensions.rows<=32?3:dimensions.columns*dimensions.rows<=41?4:5;
  const touch=typeof window!=='undefined'&&(window.matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0);
  const effectiveMode=learning.mode==='structure'?'arrows':mode;
+ const {result:materialResult,busy:poolBusy,error:poolError}=useMaterialJob(words,{kind:'maze',filters,learning,material,mode:effectiveMode},'maze',learning.mode!=='math');
  const pools=useMemo<{yes:ConveyorCard[];no:ConveyorCard[];error?:string}>(()=>{try{
   if(learning.mode==='math'){const m=effectiveMathSettings(learning.math,learning.materialDifficulty??6);const cards=arithmeticDeck(200,m.target,true,Math.random,m,learning);return {yes:cards.filter(c=>c.expected),no:cards.filter(c=>!c.expected)}}
-  return mazeWordPools(words,filters,learning,material,effectiveMode);
+  if(materialResult?.kind==='maze')return {yes:materialResult.yes,no:materialResult.no};return {yes:[],no:[],error:poolError||'Подбираем материал…'};
  }catch(e){return {yes:[],no:[],error:e instanceof Error?e.message:'Не удалось подобрать материал.'}}
- },[words,filters,learning,material,effectiveMode]);
+ },[learning,materialResult,poolError]);
  const targets=useMemo(()=>effectiveMode==='rule'&&learning.mode==='differentiation'&&learning.sounds.length>1?learning.sounds.filter(s=>{const p=partitionDifferentiation(pools.yes.flatMap(c=>c.word?[c.word]:[]),learning,s);return p.yes.length&&p.no.length}):[],[pools,learning,effectiveMode]);
  const makeRound=(previous:number[],roundTarget?:string,used=new Set<string>()):Round=>{
   if(pools.error)throw Error(pools.error);
@@ -65,5 +67,5 @@ export function useMazeController(){
  useEffect(()=>{const hide=()=>{if(document.hidden)setPaused(true)};document.addEventListener('visibilitychange',hide);return()=>document.removeEventListener('visibilitychange',hide)},[]);
  useGameViewport(!!board);
  const settings=()=>{setLaunchError('');setShuffleKey(n=>n+1);setBoard(null);setResult(false);setFeedback(null);locked.current=false;setPaused(false);setProgress(initialMaze())};
- return {words,error,theme,setTheme,learning,setLearning,filters,setFilters,mode:effectiveMode,setMode,grid,setGrid,arrowPresentation,setArrowPresentation,directionDisplay,setDirectionDisplay,trackRoute,setTrackRoute,dimensions,touch,launchError,result,material,setMaterial,setMaterialOverride,sound,setSound,shuffleKey,setShuffleKey,board,target,progress,paused,setPaused,feedback,limits,roundPlan,pools,materialPreview,preparation,start,choose,settings};
+ return {poolBusy,poolError,words,error,theme,setTheme,learning,setLearning,filters,setFilters,mode:effectiveMode,setMode,grid,setGrid,arrowPresentation,setArrowPresentation,directionDisplay,setDirectionDisplay,trackRoute,setTrackRoute,dimensions,touch,launchError,result,material,setMaterial,setMaterialOverride,sound,setSound,shuffleKey,setShuffleKey,board,target,progress,paused,setPaused,feedback,limits,roundPlan,pools,materialPreview,preparation,start,choose,settings};
 }

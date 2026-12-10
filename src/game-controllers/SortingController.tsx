@@ -8,6 +8,7 @@ import { recordErrors,automaticLives, manualLives, spendLives, type LifeMode } f
 import { useCardDrag } from "../design-system/useCardDrag.tsx";
 import { sortingLayout } from "../board-layout.ts";
 import { useLibrary } from "../useLibrary.ts";
+import {useMaterialJob} from "../design-system/useMaterialJob.ts";
 import { useCardMotion } from "../design-system/useCardMotion.ts";
 import { useTheme } from "../design-system/useTheme.ts";
 import { MOTION } from "../design-system/motion.ts";
@@ -16,6 +17,7 @@ import { defaultFilters } from "../model.ts";
 import { type Learning } from "../learning.ts";
 import { starsForScore, newGroup, sortingPools, makeSorting, type SortItem } from "../sorting.ts";
 type Exclusion={learning:Learning;filters:typeof defaultFilters};
+const emptyPools:import('../material-types.ts').Word[][]=[];
 export function useSortingController(){
 const roundPlan=useRoundPlan<SortItem>('sorting');
 const {words,error:loadError}=useLibrary(true);
@@ -49,9 +51,10 @@ useEffect(()=>{if(!running||paused||result||checking||!timed)return;const t=setI
 useEffect(()=>{if(running&&!result&&((timed&&remaining===0)||(withLives&&lives===0))){if(checkTimer.current)clearTimeout(checkTimer.current);setChecking(false);setStars(starsForScore(items.filter(i=>i.accepted.includes(placements[i.word.id])&&!errorIds.current.has(i.word.id)).length,items.length));setResult(timed&&remaining===0?'Время закончилось':'Жизни закончились')}},[remaining,lives,running,result,timed,withLives]);
 useEffect(()=>{const handler=(e:KeyboardEvent)=>{if(!running||checking||paused||!withLives||e.repeat||(e.target as HTMLElement).closest('input,textarea,select,[contenteditable=true]'))return;if(e.key==='F8'&&manualLives(lifeMode)&&!result){e.preventDefault();undo.current=lives;setLives(Math.max(0,lives-.5));}if(e.key==='F9'&&undo.current!==null&&result!=='Все карточки на своих местах!'&&!(timed&&remaining===0)){e.preventDefault();setLives(undo.current);undo.current=null;setResult('');}};window.addEventListener('keydown',handler);return()=>window.removeEventListener('keydown',handler)},[running,checking,paused,withLives,lives,result,timed,remaining,lifeMode]);
 const seenErrors=useRef(new Set<string>()),errorIds=useRef(new Set<string>());
-const pools=useMemo(()=>sortingPools(words,groups,exclusions,pictures),[words,groups,exclusions,pictures]);
-const manualPools=useMemo(()=>sortingPools(words,groups,exclusions,pictures,false),[words,groups,exclusions,pictures]);
-const preparation=useMemo(()=>{try{return {items:makeSorting(pools,groups.map(g=>g.count)),error:''}}catch(e){return {items:[],error:(e as Error).message}}},[pools,groups]);
+const {result:materialResult,busy:poolBusy,error:poolError}=useMaterialJob(words,{kind:'sorting',groups,exclusions,pictures},'sorting');
+const pools=materialResult?.kind==='sorting'?materialResult.automatic:emptyPools;
+const manualPools=materialResult?.kind==='sorting'?materialResult.manual:emptyPools;
+const preparation=useMemo(()=>{if(poolBusy||poolError)return {items:[],error:poolError||'Подбираем материал…'};try{return {items:makeSorting(pools,groups.map(g=>g.count)),error:''}}catch(e){return {items:[],error:(e as Error).message}}},[pools,groups,poolBusy,poolError]);
 const previewItems=previewOverride?.source===preparation?previewOverride.items:preparation.items;
 const selectionError=previewOverride?.source===preparation?'':preparation.error;
 const candidates=useMemo(()=>[...new Map(manualPools.flat().map(w=>[w.id,w])).values()],[manualPools]);
@@ -82,6 +85,6 @@ const rowCapacity=Math.max(1,Math.floor((fieldSize.width-24+8)/(geometry.card+8)
 const visible=display==='all'?remainingItems:remainingItems.slice(0,display==='row'?rowCapacity:+display);
 const bankLayout=fittedGrid(visible.length,fieldSize.width-40,fieldSize.height*(fieldSize.height<400?.28:.45)-24);
 useGameViewport(running);
-return {roundPlan,words,loadError,actionError,setError,error,groups,setGroups,exclusions,setExclusions,theme,setTheme,categoryStep,setCategoryStep,pictures,setPictures,checkingMode,setCheckingMode,display,setDisplay,lifeCount,setLifeCount,timed,setTimed,seconds,setSeconds,withLives,setWithLives,remaining,setRemaining,lives,setLives,items,setItems,placements,setPlacements,selected,setSelected,wrong,setWrong,running,setRunning,paused,setPaused,result,setResult,sound,setSound,lifeMode,setLifeMode,instant,field,fieldSize,setFieldSize,captions,setCaptions,hoverGroup,setHoverGroup,previewOverride,setPreviewOverride,picker,setPicker,chosen,setChosen,search,setSearch,editName,setEditName,checking,setChecking,verdict,setVerdict,stars,setStars,score,setScore,drag,checkTimer,root,tray,undo,clock,pools,preparation,selectionError,previewItems,candidates,applyManual,audio,loadRound,start,place,check,remainingItems,geometry,rowCapacity,visible,bankLayout};
+return {poolBusy,poolError,roundPlan,words,loadError,actionError,setError,error,groups,setGroups,exclusions,setExclusions,theme,setTheme,categoryStep,setCategoryStep,pictures,setPictures,checkingMode,setCheckingMode,display,setDisplay,lifeCount,setLifeCount,timed,setTimed,seconds,setSeconds,withLives,setWithLives,remaining,setRemaining,lives,setLives,items,setItems,placements,setPlacements,selected,setSelected,wrong,setWrong,running,setRunning,paused,setPaused,result,setResult,sound,setSound,lifeMode,setLifeMode,instant,field,fieldSize,setFieldSize,captions,setCaptions,hoverGroup,setHoverGroup,previewOverride,setPreviewOverride,picker,setPicker,chosen,setChosen,search,setSearch,editName,setEditName,checking,setChecking,verdict,setVerdict,stars,setStars,score,setScore,drag,checkTimer,root,tray,undo,clock,pools,preparation,selectionError,previewItems,candidates,applyManual,audio,loadRound,start,place,check,remainingItems,geometry,rowCapacity,visible,bankLayout};
 }
 
