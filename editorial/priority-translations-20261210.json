@@ -1,0 +1,2687 @@
+{
+  "version": 1,
+  "source": "independent basic vocabulary, exact illustrated sense IDs, not copied from an external dictionary",
+  "rows": [
+    {
+      "id": "lex-v2-d0bcd0b0d0bcd0b0",
+      "lemma": "мама",
+      "categories": [
+        "Человек/Люди/Семья"
+      ],
+      "values": {
+        "en": {
+          "text": "mom",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "maman",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "une"
+        },
+        "es": {
+          "text": "mamá",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "una"
+        },
+        "de": {
+          "text": "Mama",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "eine"
+        }
+      }
+    },
+    {
+      "id": "lex-v2-d0bfd0b0d0bfd0b0",
+      "lemma": "папа",
+      "categories": [
+        "Человек/Люди/Семья"
+      ],
+      "values": {
+        "en": {
+          "text": "dad",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "papa",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "es": {
+          "text": "papá",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "de": {
+          "text": "Papa",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "ru-noun-20261109-0055",
+      "lemma": "вода",
+      "categories": [
+        "Еда и напитки/Напитки"
+      ],
+      "values": {
+        "en": {
+          "text": "water",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular"
+        },
+        "fr": {
+          "text": "eau",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular",
+          "gender": "feminine"
+        },
+        "es": {
+          "text": "agua",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular",
+          "gender": "feminine"
+        },
+        "de": {
+          "text": "Wasser",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular",
+          "gender": "neuter"
+        }
+      }
+    },
+    {
+      "id": "ru-home-20261105-8bcb0907",
+      "lemma": "дом",
+      "categories": [
+        "Дом и быт/Жилище/Виды жилища"
+      ],
+      "values": {
+        "en": {
+          "text": "house",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "maison",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "une"
+        },
+        "es": {
+          "text": "casa",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "una"
+        },
+        "de": {
+          "text": "Haus",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "neuter",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "lex-v2-d0b3d0bed0bbd0bed0b2d0b0",
+      "lemma": "голова",
+      "categories": [
+        "Человек/Части тела/Тело и конечности"
+      ],
+      "values": {
+        "en": {
+          "text": "head",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "tête",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "une"
+        },
+        "es": {
+          "text": "cabeza",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "una"
+        },
+        "de": {
+          "text": "Kopf",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "lex-v2-d181d18bd0bd",
+      "lemma": "сын",
+      "categories": [
+        "Человек/Люди/Семья"
+      ],
+      "values": {
+        "en": {
+          "text": "son",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "fils",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "es": {
+          "text": "hijo",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "de": {
+          "text": "Sohn",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "lex-v2-d0b1d0b0d0b1d183d188d0bad0b0",
+      "lemma": "бабушка",
+      "categories": [
+        "Человек/Люди/Семья"
+      ],
+      "values": {
+        "en": {
+          "text": "grandmother",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "grand-mère",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "une"
+        },
+        "es": {
+          "text": "abuela",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "una"
+        },
+        "de": {
+          "text": "Großmutter",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "eine"
+        }
+      }
+    },
+    {
+      "id": "ru-home-20261105-f31fd446",
+      "lemma": "дверь",
+      "categories": [
+        "Дом и быт/Жилище/Части дома"
+      ],
+      "values": {
+        "en": {
+          "text": "door",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "porte",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "une"
+        },
+        "es": {
+          "text": "puerta",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "una"
+        },
+        "de": {
+          "text": "Tür",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "eine"
+        }
+      }
+    },
+    {
+      "id": "ru-home-20261105-9769581b",
+      "lemma": "стол",
+      "categories": [
+        "Дом и быт/Мебель"
+      ],
+      "values": {
+        "en": {
+          "text": "table",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "table",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "une"
+        },
+        "es": {
+          "text": "mesa",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "una"
+        },
+        "de": {
+          "text": "Tisch",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "lex-v2-d181d0bed0b1d0b0d0bad0b0",
+      "lemma": "собака",
+      "categories": [
+        "Животный мир/Домашние животные/Домашние питомцы"
+      ],
+      "values": {
+        "en": {
+          "text": "dog",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "chien",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "es": {
+          "text": "perro",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "de": {
+          "text": "Hund",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "lex-v2-d0bad0bed182",
+      "lemma": "кот",
+      "categories": [
+        "Животный мир/Домашние животные/Домашние питомцы"
+      ],
+      "values": {
+        "en": {
+          "text": "cat",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "chat",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "es": {
+          "text": "gato",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "de": {
+          "text": "Kater",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "ru-noun-extra-20261109-030",
+      "lemma": "дождь",
+      "categories": [
+        "Природа и окружающий мир/Погодные явления"
+      ],
+      "values": {
+        "en": {
+          "text": "rain",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular"
+        },
+        "fr": {
+          "text": "pluie",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular",
+          "gender": "feminine"
+        },
+        "es": {
+          "text": "lluvia",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular",
+          "gender": "feminine"
+        },
+        "de": {
+          "text": "Regen",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular",
+          "gender": "masculine"
+        }
+      }
+    },
+    {
+      "id": "ru-noun-20261109-0056",
+      "lemma": "молоко",
+      "categories": [
+        "Еда и напитки/Напитки",
+        "Еда и напитки/Молочные продукты"
+      ],
+      "values": {
+        "en": {
+          "text": "milk",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular"
+        },
+        "fr": {
+          "text": "lait",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular",
+          "gender": "masculine"
+        },
+        "es": {
+          "text": "leche",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular",
+          "gender": "feminine"
+        },
+        "de": {
+          "text": "Milch",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular",
+          "gender": "feminine"
+        }
+      }
+    },
+    {
+      "id": "lex-v2-d0bbd0b5d0b2",
+      "lemma": "лев",
+      "categories": [
+        "Животный мир/Дикие животные/Жарких стран и других регионов"
+      ],
+      "values": {
+        "en": {
+          "text": "lion",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "lion",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "es": {
+          "text": "león",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "de": {
+          "text": "Löwe",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "ru-r-010",
+      "lemma": "врач",
+      "categories": [
+        "Человек/Профессии"
+      ],
+      "values": {
+        "en": {
+          "text": "doctor",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "médecin",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "es": {
+          "text": "médico",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "de": {
+          "text": "Arzt",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "ru-noun-extra-20261109-008",
+      "lemma": "хлеб",
+      "categories": [
+        "Еда и напитки/Выпечка"
+      ],
+      "values": {
+        "en": {
+          "text": "bread",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular"
+        },
+        "fr": {
+          "text": "pain",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular",
+          "gender": "masculine"
+        },
+        "es": {
+          "text": "pan",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular",
+          "gender": "masculine"
+        },
+        "de": {
+          "text": "Brot",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular",
+          "gender": "neuter"
+        }
+      }
+    },
+    {
+      "id": "ru-new-20261102-0321",
+      "lemma": "мышь",
+      "categories": [
+        "Животный мир/Дикие животные/Лесные"
+      ],
+      "values": {
+        "en": {
+          "text": "mouse",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "souris",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "une"
+        },
+        "es": {
+          "text": "ratón",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "de": {
+          "text": "Maus",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "eine"
+        }
+      }
+    },
+    {
+      "id": "ru-noun-20261109-0001",
+      "lemma": "платье",
+      "categories": [
+        "Человек/Одежда, обувь и аксессуары/Одежда"
+      ],
+      "values": {
+        "en": {
+          "text": "dress",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "robe",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "une"
+        },
+        "es": {
+          "text": "vestido",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "de": {
+          "text": "Kleid",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "neuter",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "ru-gen-20261104-bird",
+      "lemma": "птица",
+      "categories": [],
+      "values": {
+        "en": {
+          "text": "bird",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "oiseau",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "es": {
+          "text": "pájaro",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "de": {
+          "text": "Vogel",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "lex-v2-d0b6d0b8d0b2d0bed182",
+      "lemma": "живот",
+      "categories": [
+        "Человек/Части тела/Тело и конечности"
+      ],
+      "values": {
+        "en": {
+          "text": "belly",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "ventre",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "es": {
+          "text": "barriga",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "una"
+        },
+        "de": {
+          "text": "Bauch",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "ru-r-017",
+      "lemma": "дорога",
+      "categories": [
+        "Общество и окружающая среда/Транспорт и специальная техника/Дорожные понятия"
+      ],
+      "values": {
+        "en": {
+          "text": "road",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "route",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "une"
+        },
+        "es": {
+          "text": "carretera",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "una"
+        },
+        "de": {
+          "text": "Straße",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "eine"
+        }
+      }
+    },
+    {
+      "id": "modular-noun-088178cdc9131aa81552a9ee",
+      "lemma": "огонь",
+      "categories": [
+        "Природа и окружающий мир/Явления"
+      ],
+      "values": {
+        "en": {
+          "text": "fire",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular"
+        },
+        "fr": {
+          "text": "feu",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular",
+          "gender": "masculine"
+        },
+        "es": {
+          "text": "fuego",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular",
+          "gender": "masculine"
+        },
+        "de": {
+          "text": "Feuer",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular",
+          "gender": "neuter"
+        }
+      }
+    },
+    {
+      "id": "ru-home-20261105-83f6f264",
+      "lemma": "стул",
+      "categories": [
+        "Дом и быт/Мебель"
+      ],
+      "values": {
+        "en": {
+          "text": "chair",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "chaise",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "une"
+        },
+        "es": {
+          "text": "silla",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "una"
+        },
+        "de": {
+          "text": "Stuhl",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "ru-plant-20261104-d18fd0b1d0bbd0bed0bad0be",
+      "lemma": "яблоко",
+      "categories": [
+        "Растительный мир и грибы/Фрукты",
+        "Еда и напитки/Фрукты"
+      ],
+      "values": {
+        "en": {
+          "text": "apple",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "an"
+        },
+        "fr": {
+          "text": "pomme",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "une"
+        },
+        "es": {
+          "text": "manzana",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "una"
+        },
+        "de": {
+          "text": "Apfel",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "ru-home-20261105-35ae72a6",
+      "lemma": "окно",
+      "categories": [
+        "Дом и быт/Жилище/Части дома"
+      ],
+      "values": {
+        "en": {
+          "text": "window",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "fenêtre",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "une"
+        },
+        "es": {
+          "text": "ventana",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "una"
+        },
+        "de": {
+          "text": "Fenster",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "neuter",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "modular-noun-f6ca66210aaf6767a81894c6",
+      "lemma": "лето",
+      "categories": [
+        "Время и календарь/Времена года"
+      ],
+      "values": {
+        "en": {
+          "text": "summer",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular"
+        },
+        "fr": {
+          "text": "été",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular",
+          "gender": "masculine"
+        },
+        "es": {
+          "text": "verano",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular",
+          "gender": "masculine"
+        },
+        "de": {
+          "text": "Sommer",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular",
+          "gender": "masculine"
+        }
+      }
+    },
+    {
+      "id": "ru-noun-20261109-0030",
+      "lemma": "кукла",
+      "categories": [
+        "Игры, творчество и увлечения/Игрушки"
+      ],
+      "values": {
+        "en": {
+          "text": "doll",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "poupée",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "une"
+        },
+        "es": {
+          "text": "muñeca",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "una"
+        },
+        "de": {
+          "text": "Puppe",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "eine"
+        }
+      }
+    },
+    {
+      "id": "lex-v2-d0bcd0b5d0b4d0b2d0b5d0b4d18c",
+      "lemma": "медведь",
+      "categories": [
+        "Животный мир/Дикие животные/Лесные"
+      ],
+      "values": {
+        "en": {
+          "text": "bear",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "ours",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "es": {
+          "text": "oso",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "de": {
+          "text": "Bär",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "lex-v2-d0b2d0bed0b4d0b8d182d0b5d0bbd18c",
+      "lemma": "водитель",
+      "categories": [
+        "Человек/Профессии"
+      ],
+      "values": {
+        "en": {
+          "text": "driver",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "conducteur",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "es": {
+          "text": "conductor",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "de": {
+          "text": "Fahrer",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "lex-v2-d0bfd180d0b8d0bdd186d0b5d181d181d0b0",
+      "lemma": "принцесса",
+      "categories": [
+        "Игры, творчество и увлечения/Сказочные персонажи и предметы"
+      ],
+      "values": {
+        "en": {
+          "text": "princess",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "princesse",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "une"
+        },
+        "es": {
+          "text": "princesa",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "una"
+        },
+        "de": {
+          "text": "Prinzessin",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "eine"
+        }
+      }
+    },
+    {
+      "id": "ru-noun-20261109-0057",
+      "lemma": "сок",
+      "categories": [
+        "Еда и напитки/Напитки"
+      ],
+      "values": {
+        "en": {
+          "text": "juice",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular"
+        },
+        "fr": {
+          "text": "jus",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular",
+          "gender": "masculine"
+        },
+        "es": {
+          "text": "zumo",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular",
+          "gender": "masculine"
+        },
+        "de": {
+          "text": "Saft",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular",
+          "gender": "masculine"
+        }
+      }
+    },
+    {
+      "id": "lex-v2-d0b1d0b5d0bbd0bad0b0",
+      "lemma": "белка",
+      "categories": [
+        "Животный мир/Дикие животные/Лесные"
+      ],
+      "values": {
+        "en": {
+          "text": "squirrel",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "écureuil",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "es": {
+          "text": "ardilla",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "una"
+        },
+        "de": {
+          "text": "Eichhörnchen",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "neuter",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "ru-home-20261105-f93c9433",
+      "lemma": "кухня",
+      "categories": [
+        "Дом и быт/Жилище/Помещения"
+      ],
+      "values": {
+        "en": {
+          "text": "kitchen",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "cuisine",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "une"
+        },
+        "es": {
+          "text": "cocina",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "una"
+        },
+        "de": {
+          "text": "Küche",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "eine"
+        }
+      }
+    },
+    {
+      "id": "ru-noun-20261109-0084",
+      "lemma": "парк",
+      "categories": [
+        "Общество и окружающая среда/Город и село/Улицы и общественные пространства"
+      ],
+      "values": {
+        "en": {
+          "text": "park",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "parc",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "es": {
+          "text": "parque",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "de": {
+          "text": "Park",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "modular-noun-1c76dc1f7979ef34ee06294d",
+      "lemma": "зима",
+      "categories": [
+        "Время и календарь/Времена года"
+      ],
+      "values": {
+        "en": {
+          "text": "winter",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular"
+        },
+        "fr": {
+          "text": "hiver",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular",
+          "gender": "masculine"
+        },
+        "es": {
+          "text": "invierno",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular",
+          "gender": "masculine"
+        },
+        "de": {
+          "text": "Winter",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular",
+          "gender": "masculine"
+        }
+      }
+    },
+    {
+      "id": "ru-noun-20261109-0069",
+      "lemma": "поезд",
+      "categories": [
+        "Общество и окружающая среда/Транспорт и специальная техника/Железнодорожный транспорт"
+      ],
+      "values": {
+        "en": {
+          "text": "train",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "train",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "es": {
+          "text": "tren",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "de": {
+          "text": "Zug",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "ru-r-add-d181d0b5d180d0b4d186d0b5",
+      "lemma": "сердце",
+      "categories": [
+        "Расширенный словарь/Строение тела"
+      ],
+      "values": {
+        "en": {
+          "text": "heart",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "cœur",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "es": {
+          "text": "corazón",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "de": {
+          "text": "Herz",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "neuter",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "lex-v2-d181d0b2d0b8d0bdd18cd18f",
+      "lemma": "свинья",
+      "categories": [
+        "Животный мир/Домашние животные/Сельскохозяйственные животные"
+      ],
+      "values": {
+        "en": {
+          "text": "pig",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "cochon",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "es": {
+          "text": "cerdo",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "de": {
+          "text": "Schwein",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "neuter",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "ru-home-20261105-99e06d53",
+      "lemma": "телефон",
+      "categories": [
+        "Дом и быт/Бытовая техника и электроника/Электроника"
+      ],
+      "values": {
+        "en": {
+          "text": "phone",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "téléphone",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "es": {
+          "text": "teléfono",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "de": {
+          "text": "Telefon",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "neuter",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "lex-v2-d0b6d183d0ba",
+      "lemma": "жук",
+      "categories": [
+        "Животный мир/Насекомые"
+      ],
+      "values": {
+        "en": {
+          "text": "beetle",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "coléoptère",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "es": {
+          "text": "escarabajo",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "de": {
+          "text": "Käfer",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "ru-r-013",
+      "lemma": "гора",
+      "categories": [
+        "Природа и окружающий мир/Природные объекты"
+      ],
+      "values": {
+        "en": {
+          "text": "mountain",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "montagne",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "une"
+        },
+        "es": {
+          "text": "montaña",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "una"
+        },
+        "de": {
+          "text": "Berg",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "image-pack-20261114-504adad504c0",
+      "lemma": "учительница",
+      "categories": [
+        "Человек/Профессии"
+      ],
+      "values": {
+        "en": {
+          "text": "teacher",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "enseignante",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "une"
+        },
+        "es": {
+          "text": "maestra",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "una"
+        },
+        "de": {
+          "text": "Lehrerin",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "eine"
+        }
+      }
+    },
+    {
+      "id": "ru-home-20261105-3cc18977",
+      "lemma": "холодильник",
+      "categories": [
+        "Дом и быт/Бытовая техника и электроника/Кухонная техника"
+      ],
+      "values": {
+        "en": {
+          "text": "refrigerator",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "réfrigérateur",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "es": {
+          "text": "refrigerador",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "de": {
+          "text": "Kühlschrank",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "ru-home-20261105-f2834e7d",
+      "lemma": "шкаф",
+      "categories": [
+        "Дом и быт/Мебель"
+      ],
+      "values": {
+        "en": {
+          "text": "cupboard",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "armoire",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "une"
+        },
+        "es": {
+          "text": "armario",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "de": {
+          "text": "Schrank",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "modular-noun-5b67906812f9ce35661e1b0d",
+      "lemma": "соль",
+      "categories": [
+        "Еда и напитки/Ингредиенты"
+      ],
+      "values": {
+        "en": {
+          "text": "salt",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular"
+        },
+        "fr": {
+          "text": "sel",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular",
+          "gender": "masculine"
+        },
+        "es": {
+          "text": "sal",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular",
+          "gender": "feminine"
+        },
+        "de": {
+          "text": "Salz",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular",
+          "gender": "neuter"
+        }
+      }
+    },
+    {
+      "id": "ru-home-20261105-7074370",
+      "lemma": "кресло",
+      "categories": [
+        "Дом и быт/Мебель"
+      ],
+      "values": {
+        "en": {
+          "text": "armchair",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "an"
+        },
+        "fr": {
+          "text": "fauteuil",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "es": {
+          "text": "sillón",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "de": {
+          "text": "Sessel",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "lex-v2-d0b1d0b0d0b1d0bed187d0bad0b0",
+      "lemma": "бабочка",
+      "categories": [
+        "Животный мир/Насекомые"
+      ],
+      "values": {
+        "en": {
+          "text": "butterfly",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "papillon",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "es": {
+          "text": "mariposa",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "una"
+        },
+        "de": {
+          "text": "Schmetterling",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "lex-v2-d0b7d0b0d18fd186",
+      "lemma": "заяц",
+      "categories": [
+        "Животный мир/Дикие животные/Лесные"
+      ],
+      "values": {
+        "en": {
+          "text": "hare",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "lièvre",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "es": {
+          "text": "liebre",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "una"
+        },
+        "de": {
+          "text": "Hase",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "lex-v2-d0b7d183d0b1",
+      "lemma": "зуб",
+      "categories": [
+        "Человек/Части тела/Лицо"
+      ],
+      "values": {
+        "en": {
+          "text": "tooth",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "dent",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "une"
+        },
+        "es": {
+          "text": "diente",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "de": {
+          "text": "Zahn",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "ru-home-20261105-259cc695",
+      "lemma": "тарелка",
+      "categories": [
+        "Дом и быт/Посуда и кухонные принадлежности/Столовая посуда"
+      ],
+      "values": {
+        "en": {
+          "text": "plate",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "assiette",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "une"
+        },
+        "es": {
+          "text": "plato",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "de": {
+          "text": "Teller",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "ru-noun-20261109-0077",
+      "lemma": "лодка",
+      "categories": [
+        "Общество и окружающая среда/Транспорт и специальная техника/Водный транспорт"
+      ],
+      "values": {
+        "en": {
+          "text": "boat",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "barque",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "une"
+        },
+        "es": {
+          "text": "barca",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "una"
+        },
+        "de": {
+          "text": "Boot",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "neuter",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "ru-home-20261105-515322e7",
+      "lemma": "коридор",
+      "categories": [
+        "Дом и быт/Жилище/Помещения"
+      ],
+      "values": {
+        "en": {
+          "text": "corridor",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "couloir",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "es": {
+          "text": "pasillo",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "de": {
+          "text": "Flur",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "ru-new-20261108-114d668efa",
+      "lemma": "куст",
+      "categories": [
+        "Растительный мир и грибы/Кустарники и заросли"
+      ],
+      "values": {
+        "en": {
+          "text": "bush",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "buisson",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "es": {
+          "text": "arbusto",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "de": {
+          "text": "Strauch",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "ru-home-20261105-57fec3cd",
+      "lemma": "ванна",
+      "categories": [
+        "Дом и быт/Ванная комната и гигиена/Сантехника"
+      ],
+      "values": {
+        "en": {
+          "text": "bathtub",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "baignoire",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "une"
+        },
+        "es": {
+          "text": "bañera",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "una"
+        },
+        "de": {
+          "text": "Badewanne",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "eine"
+        }
+      }
+    },
+    {
+      "id": "lex-v2-d0b1d18bd0ba",
+      "lemma": "бык",
+      "categories": [
+        "Животный мир/Домашние животные/Сельскохозяйственные животные"
+      ],
+      "values": {
+        "en": {
+          "text": "bull",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "taureau",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "es": {
+          "text": "toro",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "de": {
+          "text": "Stier",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "lex-v2-d0bad183d180d0b8d186d0b0",
+      "lemma": "курица",
+      "categories": [
+        "Животный мир/Птицы/Домашние",
+        "Животный мир/Домашние животные/Домашние птицы"
+      ],
+      "values": {
+        "en": {
+          "text": "hen",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "poule",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "une"
+        },
+        "es": {
+          "text": "gallina",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "una"
+        },
+        "de": {
+          "text": "Henne",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "eine"
+        }
+      }
+    },
+    {
+      "id": "ru-r-033",
+      "lemma": "коробка",
+      "categories": [
+        "Дом и быт/Предметы домашнего обихода/Хранение вещей"
+      ],
+      "values": {
+        "en": {
+          "text": "box",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "boîte",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "une"
+        },
+        "es": {
+          "text": "caja",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "una"
+        },
+        "de": {
+          "text": "Schachtel",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "eine"
+        }
+      }
+    },
+    {
+      "id": "ru-home-20261105-d3ee83c7",
+      "lemma": "лестница",
+      "categories": [
+        "Дом и быт/Жилище/Части дома"
+      ],
+      "values": {
+        "en": {
+          "text": "stairs",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "plural"
+        },
+        "fr": {
+          "text": "escalier",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "es": {
+          "text": "escalera",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "una"
+        },
+        "de": {
+          "text": "Treppe",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "eine"
+        }
+      }
+    },
+    {
+      "id": "ru-r-043",
+      "lemma": "кружка",
+      "categories": [
+        "Дом и быт/Посуда и кухонные принадлежности/Чайная посуда"
+      ],
+      "values": {
+        "en": {
+          "text": "mug",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "mug",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "es": {
+          "text": "taza",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "una"
+        },
+        "de": {
+          "text": "Becher",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "lex-v2-d181d0bbd0bed0bd",
+      "lemma": "слон",
+      "categories": [
+        "Животный мир/Дикие животные/Жарких стран и других регионов"
+      ],
+      "values": {
+        "en": {
+          "text": "elephant",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "an"
+        },
+        "fr": {
+          "text": "éléphant",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "es": {
+          "text": "elefante",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "de": {
+          "text": "Elefant",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "ru-r-066",
+      "lemma": "роза",
+      "categories": [
+        "Растительный мир и грибы/Цветы"
+      ],
+      "values": {
+        "en": {
+          "text": "rose",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "rose",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "une"
+        },
+        "es": {
+          "text": "rosa",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "una"
+        },
+        "de": {
+          "text": "Rose",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "eine"
+        }
+      }
+    },
+    {
+      "id": "ru-noun-20261109-0029",
+      "lemma": "носок",
+      "categories": [
+        "Человек/Одежда, обувь и аксессуары/Аксессуары",
+        "Человек/Одежда, обувь и аксессуары/Одежда"
+      ],
+      "values": {
+        "en": {
+          "text": "sock",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "chaussette",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "une"
+        },
+        "es": {
+          "text": "calcetín",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "de": {
+          "text": "Socke",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "eine"
+        }
+      }
+    },
+    {
+      "id": "ru-r-057",
+      "lemma": "радио",
+      "categories": [
+        "Дом и быт/Бытовая техника и электроника/Электроника"
+      ],
+      "values": {
+        "en": {
+          "text": "radio",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "radio",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "une"
+        },
+        "es": {
+          "text": "radio",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "una"
+        },
+        "de": {
+          "text": "Radio",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "neuter",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "ru-r-add-d0bad0bed180d0b0d0b1d0bbd18c",
+      "lemma": "корабль",
+      "categories": [
+        "Общество и окружающая среда/Транспорт и специальная техника/Водный транспорт"
+      ],
+      "values": {
+        "en": {
+          "text": "ship",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "navire",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "es": {
+          "text": "barco",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "de": {
+          "text": "Schiff",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "neuter",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "image-pack-20261114-08f02b56866a",
+      "lemma": "сладкая вата",
+      "categories": [
+        "Еда и напитки/Сладости"
+      ],
+      "values": {
+        "en": {
+          "text": "cotton candy",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular"
+        },
+        "fr": {
+          "text": "barbe à papa",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular",
+          "gender": "feminine"
+        },
+        "es": {
+          "text": "algodón de azúcar",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular",
+          "gender": "masculine"
+        },
+        "de": {
+          "text": "Zuckerwatte",
+          "part_of_speech": "noun",
+          "countable": false,
+          "number": "singular",
+          "gender": "feminine"
+        }
+      }
+    },
+    {
+      "id": "lex-v2-d0b1d0bed0b6d18cd18f20d0bad0bed180d0bed0b2d0bad0b0",
+      "lemma": "божья коровка",
+      "categories": [
+        "Животный мир/Насекомые"
+      ],
+      "values": {
+        "en": {
+          "text": "ladybug",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "coccinelle",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "une"
+        },
+        "es": {
+          "text": "mariquita",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "una"
+        },
+        "de": {
+          "text": "Marienkäfer",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "modular-noun-ec48302832eb7549d3466dc2",
+      "lemma": "воздушный змей",
+      "categories": [
+        "Игры, творчество и увлечения/Игрушки"
+      ],
+      "values": {
+        "en": {
+          "text": "kite",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "cerf-volant",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "es": {
+          "text": "cometa",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "feminine",
+          "article": "una"
+        },
+        "de": {
+          "text": "Drachen",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "ein"
+        }
+      }
+    },
+    {
+      "id": "lex-v2-d0b1d0b5d0bbd18bd0b920d0bcd0b5d0b4d0b2d0b5d0b4d18c",
+      "lemma": "белый медведь",
+      "categories": [
+        "Животный мир/Дикие животные/Севера"
+      ],
+      "values": {
+        "en": {
+          "text": "polar bear",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "article": "a"
+        },
+        "fr": {
+          "text": "ours polaire",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "es": {
+          "text": "oso polar",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "un"
+        },
+        "de": {
+          "text": "Eisbär",
+          "part_of_speech": "noun",
+          "countable": true,
+          "number": "singular",
+          "gender": "masculine",
+          "article": "ein"
+        }
+      }
+    }
+  ]
+}
