@@ -58,11 +58,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 27,
+      "total": 28,
       "by_type": {
-        "is_a": 27
+        "is_a": 27,
+        "eats": 1
       },
-      "verified": 0,
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

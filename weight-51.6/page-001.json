@@ -262,12 +262,13 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 2,
+      "total": 3,
       "by_type": {
         "is_a": 1,
-        "typically_does": 1
+        "typically_does": 1,
+        "needs_tool": 1
       },
-      "verified": 1,
+      "verified": 2,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -385,9 +386,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 1,
+      "by_type": {
+        "used_for": 1
+      },
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

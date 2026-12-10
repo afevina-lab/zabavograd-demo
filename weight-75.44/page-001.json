@@ -29,14 +29,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 6,
+      "total": 7,
       "by_type": {
         "part_of": 1,
         "made_of": 1,
-        "is_a": 1,
+        "is_a": 2,
         "possibly_has_property": 3
       },
-      "verified": 6,
+      "verified": 7,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

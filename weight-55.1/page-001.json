@@ -352,11 +352,13 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 1,
+      "total": 4,
       "by_type": {
-        "part_of": 1
+        "part_of": 1,
+        "eats": 2,
+        "made_from": 1
       },
-      "verified": 1,
+      "verified": 4,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

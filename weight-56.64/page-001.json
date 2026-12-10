@@ -32,11 +32,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 1,
+      "total": 2,
       "by_type": {
-        "made_from": 1
+        "made_from": 1,
+        "needs_tool": 1
       },
-      "verified": 1,
+      "verified": 2,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

@@ -21,9 +21,11 @@
     "metadata_status": null,
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 2,
+      "by_type": {
+        "eats": 2
+      },
+      "verified": 2,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

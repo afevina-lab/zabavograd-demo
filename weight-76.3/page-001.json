@@ -106,13 +106,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 3,
+      "total": 5,
       "by_type": {
         "is_a": 1,
         "synonym": 1,
-        "typically_contains": 1
+        "typically_contains": 1,
+        "needs_tool": 2
       },
-      "verified": 2,
+      "verified": 4,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

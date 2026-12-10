@@ -224,13 +224,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 8,
+      "total": 9,
       "by_type": {
         "is_a": 2,
         "typically_does": 1,
-        "possibly_does": 5
+        "possibly_does": 5,
+        "eats": 1
       },
-      "verified": 6,
+      "verified": 7,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

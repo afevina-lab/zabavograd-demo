@@ -26,13 +26,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 4,
+      "total": 7,
       "by_type": {
         "is_a": 2,
         "typically_does": 1,
-        "typically_has_property": 1
+        "typically_has_property": 1,
+        "eats": 3
       },
-      "verified": 2,
+      "verified": 5,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

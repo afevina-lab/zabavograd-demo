@@ -26,15 +26,16 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 12,
+      "total": 14,
       "by_type": {
         "animal_family": 1,
         "is_a": 1,
         "same_root": 2,
         "typically_has_property": 2,
-        "possibly_does": 6
+        "possibly_does": 6,
+        "eats": 2
       },
-      "verified": 10,
+      "verified": 12,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

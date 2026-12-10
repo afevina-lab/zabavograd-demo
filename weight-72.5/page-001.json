@@ -134,12 +134,13 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 5,
+      "total": 7,
       "by_type": {
         "part_of": 2,
-        "possibly_has_property": 3
+        "possibly_has_property": 3,
+        "eats": 2
       },
-      "verified": 5,
+      "verified": 7,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

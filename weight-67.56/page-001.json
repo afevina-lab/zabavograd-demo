@@ -66,7 +66,7 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 14,
+      "total": 16,
       "by_type": {
         "animal_family": 1,
         "is_a": 1,
@@ -75,9 +75,10 @@
         "dwells_in": 1,
         "possibly_does": 6,
         "typically_does": 2,
-        "typical_voice": 1
+        "typical_voice": 1,
+        "eats": 2
       },
-      "verified": 12,
+      "verified": 14,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

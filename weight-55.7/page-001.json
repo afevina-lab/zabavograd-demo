@@ -119,9 +119,11 @@
     "metadata_status": null,
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 3,
+      "by_type": {
+        "is_a": 3
+      },
+      "verified": 3,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -347,12 +349,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 9,
+      "total": 10,
       "by_type": {
-        "made_from": 8,
+        "made_from": 9,
         "typically_has_property": 1
       },
-      "verified": 9,
+      "verified": 10,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

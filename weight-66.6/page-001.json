@@ -176,12 +176,13 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 28,
+      "total": 29,
       "by_type": {
         "typically_has_property": 17,
-        "possibly_has_property": 11
+        "possibly_has_property": 11,
+        "antonym": 1
       },
-      "verified": 28,
+      "verified": 29,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

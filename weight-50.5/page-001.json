@@ -435,13 +435,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 9,
+      "total": 10,
       "by_type": {
         "is_a": 1,
         "possibly_does": 6,
-        "typically_has_property": 2
+        "typically_has_property": 2,
+        "eats": 1
       },
-      "verified": 8,
+      "verified": 9,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
