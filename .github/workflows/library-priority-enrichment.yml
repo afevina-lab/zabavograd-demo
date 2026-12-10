@@ -1,0 +1,65 @@
+name: Additional exact semantic facts and priority translations
+on:
+  push:
+    branches: ['library/semantic-translation-priority-20261210']
+    paths: ['scripts/fill-priority-translations.cjs','editorial/priority-translations-20261210.json','.github/workflows/library-priority-enrichment.yml','scripts/audit-library-potential.mts','scripts/fill-library-potential.cjs','editorial/priority-standard-relations.json','scripts/semantic-review.cjs','scripts/library-standard-relations.cjs']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: library-priority-enrichment-20261210
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.ref_name == 'library/semantic-translation-priority-20261210'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Measure actual game coverage before enrichment
+        run: |
+          node scripts/sync-runtime.cjs
+          node --experimental-strip-types scripts/audit-library-potential.mts "$RUNNER_TEMP/potential-before.json"
+      - name: Apply exact standard relations and independently authored grammar models
+        run: |
+          node scripts/fill-library-potential.cjs "$RUNNER_TEMP/potential-candidate" "$RUNNER_TEMP/potential-enrichment.json"
+          if test -d "$RUNNER_TEMP/potential-candidate"; then rm -rf outputs/library-modules; mv "$RUNNER_TEMP/potential-candidate" outputs/library-modules; fi
+      - name: Fill exact common-word translations without overwriting existing ones
+        run: |
+          node scripts/fill-priority-translations.cjs "$RUNNER_TEMP/priority-translation-candidate" "$RUNNER_TEMP/priority-translations.json"
+          if test -d "$RUNNER_TEMP/priority-translation-candidate"; then rm -rf outputs/library-modules; mv "$RUNNER_TEMP/priority-translation-candidate" outputs/library-modules; fi
+      - name: Verify integrity and measure improvement
+        run: |
+          node scripts/sync-runtime.cjs
+          node scripts/check-library-v2.cjs
+          node --experimental-strip-types --test tests/semantic-review.test.ts tests/grammar-review.test.ts tests/roadmap-exercises.test.ts tests/material-age-contract.test.ts tests/material-eligibility-regression.test.ts
+          node --experimental-strip-types scripts/audit-library-potential.mts "$RUNNER_TEMP/potential-after.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: library-potential-coverage
+          path: |
+            ${{ runner.temp }}/potential-*.json
+            ${{ runner.temp }}/priority-translations.json
+          if-no-files-found: warn
+      - name: Commit only validated candidate and coverage reports
+        run: |
+          set -euo pipefail
+          git fetch origin
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/library/semantic-translation-priority-20261210)"
+          mkdir -p editorial/reports
+          cp "$RUNNER_TEMP/potential-before.json" editorial/reports/library-priority-before-20261210.json
+          cp "$RUNNER_TEMP/potential-after.json" editorial/reports/library-priority-after-20261210.json
+          cp "$RUNNER_TEMP/potential-enrichment.json" editorial/reports/library-priority-enrichment-20261210.json
+          cp "$RUNNER_TEMP/priority-translations.json" editorial/reports/library-priority-translations-20261210.json
+          git add -A -- outputs/library-modules editorial/reports/library-priority-*.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Apply validated semantic and grammatical enrichment with coverage audit'
+          git push origin HEAD:library/semantic-translation-priority-20261210
