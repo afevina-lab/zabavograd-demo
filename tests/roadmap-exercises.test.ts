@@ -13,11 +13,12 @@ import type {Word} from '../src/material-types.ts';
 const word=(label:string,phonemes:string[]=[]):Word=>({id:label,label,phonemes,topic:null,subcategory:null,position:'',type:null,opposition:[],weight:70,images:0});
 test('reading filters are independent and do not reject iotated vowels or regular softness',()=>{
  const base={...initialLearning,mode:'reading' as const,reading:{available:[...'абвгдеёжзийклмнопрстуфхцчшщъыьэюя'],required:[],min:2,max:30,excludeClusters:false}};
- const reduction={...base,reading:{...base.reading,withoutVowelReduction:true}},changes={...base,reading:{...base.reading,withoutConsonantChanges:true}};
+ const reduction={...base,reading:{...base.reading,withoutVowelReduction:true}},changes={...base,materialDifficulty:2 as const,reading:{...base.reading,withoutConsonantChanges:true}};
  for(const w of [word('яма',["й'",'а','м','а']),word('ёлка',["й'",'о','л','к','а']),word('мяч',["м'",'а',"ч'"])]){assert(matchesReading(w,reduction));assert(matchesReading(w,changes));}
  const water=word('вода',['в','а','д','а']);assert(!matchesReading(water,reduction));assert(matchesReading(water,changes));
  const hedgehog=word('ёж',["й'",'о','ш']);assert(matchesReading(hedgehog,reduction));assert(!matchesReading(hedgehog,changes));
  assert(!matchesReading(word('солнце',['с','о','н','ц','э']),changes));
+ assert(matchesReading(hedgehog,{...changes,materialDifficulty:3}),'The special consonant-change filter is active only at the two simplest levels');
 });
 test('task compatibility follows approved mechanics and unfinished tasks remain hidden',()=>{
  assert.equal(new Set(exerciseTasks.map(t=>t.id)).size,exerciseTasks.length);
@@ -101,5 +102,5 @@ test('composition covers every missing part and bounded tasks keep every shown n
  const rows=generateExerciseWords([],{task:'composition',game:'matching',limit:7});assert.deepEqual(rows.map(w=>Number(w.answer)).sort((a,b)=>a-b),[1,2,3,4,5,6]);
  for(const row of generateExerciseWords([],{task:'comparison',game:'transformations',limit:5})){const d=row.exercise!.prompt;assert.equal(d.kind,'comparison');if(d.kind==='comparison')assert(d.left<=5&&d.right<=5);}
  for(const row of generateExerciseWords([],{task:'neighbors',game:'transformations',limit:5}))assert([...row.label.matchAll(/\d+/g)].every(m=>Number(m[0])<=5));
- const plain={...initialLearning,mode:'reading' as const,reading:{available:[...'абвгдеёжзийклмнопрстуфхцчшщъыьэюя'],required:[],min:2,max:30,excludeClusters:false,withoutConsonantChanges:true}};assert.equal(matchesReading(word('мягкий',["м'",'а','х',"к'",'и',"й'"]),plain),false);
+ const plain={...initialLearning,mode:'reading' as const,materialDifficulty:2 as const,reading:{available:[...'абвгдеёжзийклмнопрстуфхцчшщъыьэюя'],required:[],min:2,max:30,excludeClusters:false,withoutConsonantChanges:true}};assert.equal(matchesReading(word('мягкий',["м'",'а','х',"к'",'и',"й'"]),plain),false);
 });

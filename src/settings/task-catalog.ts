@@ -13,7 +13,8 @@ export function presetPath(p:TaskPreset):string[]{
  if(p.id==='setup:reading')return ['Грамота и чтение','Чтение','Слова','Без темы'];
  if(p.id==='setup:reading:syllables')return ['Грамота и чтение','Чтение','Слоги'];
  if(p.id==='setup:structure')return ['Развитие речи','Слоговая структура','Слова'];
- if(p.id==='setup:arithmetic')return ['Математика',p.title];
+ if(p.id==='setup:arithmetic')return ['Математика','Арифметические действия','Несколько действий'];
+ if(p.id.startsWith('setup:arithmetic:'))return ['Математика','Арифметические действия',p.title];
  if(p.id==='setup:lexical')return ['Развитие речи',lexicalSection,'Расширение словаря','Без темы'];
  if(p.id.startsWith('reading:'))return ['Грамота и чтение','Чтение','Слова',...p.id.slice('reading:'.length).split('/')];
  if(l.mode==='lexical'){const topic=p.id.slice('category:'.length),kind=vocabularyTopic(topic);if(kind==='actions'||kind==='attributes')return ['Развитие речи',lexicalSection,'Расширение словаря',kind==='actions'?'Словарь действий':'Словарь признаков',...(topic.includes('/')?topic.split('/').slice(1):['Без темы'])];return ['Окружающий мир',...topic.split('/')];}

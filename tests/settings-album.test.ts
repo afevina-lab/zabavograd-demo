@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {buildTaskPresets} from '../src/task-presets.ts';
 import {buildTaskCatalog,combineTaskPresets,sharedTaskTitle,additionalPresetPaths} from '../src/settings/task-catalog.ts';
-import {gameRecommendations,materialPreference,recommendedSeconds} from '../src/settings/difficulty.ts';
+import {gameRecommendations,materialPreference,recommendedSeconds,resolveGameDifficulty,DIFFICULTY_LABELS} from '../src/settings/difficulty.ts';
 import {learningPool,initialLearning} from '../src/learning.ts';
 import {defaultFilters} from '../src/model.ts';
 import type {Word} from '../src/material-types.ts';
@@ -30,7 +30,7 @@ test('Several topics merge into ordinary criteria and use the shared parent titl
 
 test('Multiple sorting topics never introduce an unselected peer category',()=>{const more=[...words,...words.slice(0,3).map((w,i)=>({...w,id:'dog'+i,categories:['Животные/Домашние/Собаки']}))];const p=buildTaskPresets(more,'sorting').filter(p=>['category:Животные/Домашние/Коровы','category:Животные/Домашние/Собаки'].includes(p.id));const merged=combineTaskPresets(p,'Домашние')!;assert.deepEqual(merged.sorting!.map(g=>g.name),['Коровы','Собаки']);assert.equal(sharedTaskTitle([{id:'Окружающий мир/Животный мир/Дикие животные',title:'Дикие животные',children:[]},{id:'Окружающий мир/Животный мир/Животные севера',title:'Животные севера',children:[]}]),'Животные')});
 
-test('Speech subskills are pedagogical goals, not content topics, and standard gateways retain their editors',()=>{const presets=buildTaskPresets(words),t=buildTaskCatalog(presets,words),speech=t.children.find(n=>n.title==='Развитие речи')!;assert(!speech.children.some(n=>['Животные','Признаки','Предметный мир'].includes(n.title)));assert.equal(presets.find(p=>p.id==='setup:automation')?.editor,'sounds');assert.equal(presets.find(p=>p.id==='setup:reading')?.editor,'letters');const arithmetic=t.children.find(n=>n.title==='Математика')!.children.find(n=>n.title==='Арифметические действия')!;assert.equal(arithmetic.children.length,0);assert(arithmetic.preset?.learning.math?.add&&arithmetic.preset.learning.math.subtract)});
+test('Speech subskills are pedagogical goals, not content topics, and standard gateways retain their editors',()=>{const presets=buildTaskPresets(words),t=buildTaskCatalog(presets,words),speech=t.children.find(n=>n.title==='Развитие речи')!;assert(!speech.children.some(n=>['Животные','Признаки','Предметный мир'].includes(n.title)));assert.equal(presets.find(p=>p.id==='setup:automation')?.editor,'sounds');assert.equal(presets.find(p=>p.id==='setup:reading')?.editor,'letters');const arithmetic=t.children.find(n=>n.title==='Математика')!.children.find(n=>n.title==='Арифметические действия')!;assert.equal(arithmetic.children.length,5);const mixed=arithmetic.children.find(n=>n.title==='Несколько действий')?.preset;assert(mixed?.learning.math?.add&&mixed.learning.math.subtract);assert(arithmetic.children.find(n=>n.title==='Умножение')?.preset?.learning.math?.multiply)});
 
  test('Revised directions and shared topic entrances retain canonical presets',()=>{const presets=buildTaskPresets(words),tree=buildTaskCatalog(presets,words);assert.deepEqual(tree.children.map(n=>n.title),['Раннее развитие','Окружающий мир','Развитие речи','Грамота и чтение','Математика','Познавательное развитие','Русский язык','Иностранные языки']);const find=(path:string[])=>path.reduce<ReturnType<typeof buildTaskCatalog>|undefined>((node,title)=>node?.children.find(n=>n.title===title),tree);const world=find(['Окружающий мир','Животные','Домашние','Кошки']);const speech=find(['Развитие речи','Лексический строй речи','Расширение словаря','Предметный словарь','Животные','Домашние','Кошки']);assert.equal(world?.preset?.id,'category:Животные/Домашние/Кошки');assert.equal(world?.preset?.id,speech?.preset?.id);assert.equal(find(['Развитие речи','Лексический строй речи','Расширение словаря','Без темы'])?.preset?.learning.mode,'any');assert.equal(find(['Раннее развитие','Первые слова'])?.preset?.learning.materialDifficulty,6);});
 
@@ -61,4 +61,13 @@ test('Existing supported sound and reading tasks have separate syllable and word
  assert.deepEqual(find(['Развитие речи','Звукопроизношение','Автоматизация','Слоги'])?.preset?.learning.contentKinds,['syllables']);
  assert.deepEqual(find(['Грамота и чтение','Чтение','Слоги'])?.preset?.learning.contentKinds,['syllables']);
  assert.deepEqual(find(['Грамота и чтение','Чтение','Слова','Без темы'])?.preset?.learning.contentKinds,['words']);
+});
+
+
+test('Both difficulty scales have six positions and random game difficulty resolves once to a real profile',()=>{
+ assert.equal(DIFFICULTY_LABELS.length,6);
+ assert.equal(DIFFICULTY_LABELS[5],'Любая');
+ assert.equal(resolveGameDifficulty(6,()=>0),1);assert.equal(resolveGameDifficulty(6,()=>.999),5);
+ const profile=gameRecommendations('memory',6,2);assert.equal(profile.level,6);assert.equal(profile.resolvedLevel,2);assert.equal(profile.quantity,gameRecommendations('memory',2).quantity);
+ assert(Number.isFinite(recommendedSeconds('memory',profile.quantity,6,profile.resolvedLevel)));
 });

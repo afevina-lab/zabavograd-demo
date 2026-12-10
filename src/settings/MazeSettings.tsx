@@ -1,3 +1,4 @@
+import {useSettingsAlbum} from './SettingsAlbumContext.tsx';
 import type {useMazeController} from '../game-controllers/MazeController.tsx';
 import {TaskSearch} from '../TaskSearch.tsx';
 import {MaterialSettings} from '../MaterialSettings.tsx';
@@ -13,13 +14,14 @@ import {defaultFilters} from '../model.ts';
 import {supportsDistractorChoice} from '../task-material-policy.ts';
 import {MAZE_GRIDS,fixedMazeDimensions,type MazeMode,type MazeArrowPresentation,type MazeDirectionDisplay} from '../maze.ts';
 export default function MazeSettings({context:c}:{context:ReturnType<typeof useMazeController>}){
+ const album=useSettingsAlbum();
  const chosen=c.learning.selectionMode==='approved'?(c.learning.approvedWordIds||[]):[];
  return <SettingsWindow game="Лабиринт" layout={{
   taskSearch:<TaskSearch game="maze" words={c.words} onPick={p=>{c.setLearning(p.learning);c.setFilters(p.filters||defaultFilters);c.setMaterialOverride(null)}}/>,
   material:<><MaterialSettings game="maze" words={c.words} f={c.filters} setF={p=>c.setFilters(f=>({...f,...p}))} l={c.learning} setL={l=>{c.setLearning(l);if(l.mode!==c.learning.mode)c.setMaterialOverride(null)}}/>{c.learning.mode!=='math'&&<p className="v-help-copy">Подходит материала: {c.pools.yes.length}{c.mode==='rule'&&c.learning.mode!=='differentiation'?' · Нецелевых вариантов: '+c.pools.no.length:''}</p>}</>,
   task:<section className="v-settings-section settings-block">
    <label>Режим<SelectControl aria-label="Режим лабиринта" value={c.mode} onChange={e=>c.setMode(e.target.value as MazeMode)}><option value="rule" disabled={c.learning.mode==='structure'}>По правилу</option><option value="arrows">По стрелкам</option></SelectControl></label>
-   <label>Размер поля<SelectControl aria-label="Размер поля" value={c.grid} onChange={e=>c.setGrid(e.target.value as typeof c.grid)}>{[...MAZE_GRIDS].sort((a,b)=>fixedMazeDimensions(a).count!-fixedMazeDimensions(b).count!).map(grid=>{const d=fixedMazeDimensions(grid);return <option key={grid} value={grid}>{d.columns} × {d.rows} ({d.count} клеток)</option>})}</SelectControl></label>
+   <label>Размер поля<SelectControl aria-label="Размер поля" value={c.grid} onChange={e=>{album?.markManualGame('quantity');c.setGrid(e.target.value as typeof c.grid)}}>{[...MAZE_GRIDS].sort((a,b)=>fixedMazeDimensions(a).count!-fixedMazeDimensions(b).count!).map(grid=>{const d=fixedMazeDimensions(grid);return <option key={grid} value={grid}>{d.columns} × {d.rows} ({d.count} клеток)</option>})}</SelectControl></label>
    {c.mode==='arrows'&&<>
     <ToggleGroup<MazeArrowPresentation> label="Показ направления" value={c.arrowPresentation} options={[{value:'sequential',label:'Поочерёдно'},{value:'counted',label:'С количеством ходов'},{value:'diagonal',label:'С диагональными ходами'}]} onChange={c.setArrowPresentation}/>
     <ToggleGroup<MazeDirectionDisplay> label="Обозначение направления" value={c.directionDisplay} options={[{value:'arrows',label:'Стрелки'},{value:'letters',label:'Буквы'}]} onChange={c.setDirectionDisplay}/>
