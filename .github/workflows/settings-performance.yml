@@ -23,8 +23,8 @@ jobs:
         run: |
           set -euo pipefail
           python -m pip install --disable-pip-version-check pillow
-          git worktree add --detach "$RUNNER_TEMP/zg-before" 5915076d6dbeecc0251c944b651a56e52660a3ad
-          git worktree add --detach "$RUNNER_TEMP/zg-after" bfca844d374ed67b40280225a2f8ed86f04e6d85
+          git worktree add --detach "$RUNNER_TEMP/zg-before" f97ede1d17eeed6e0eb205aac743eac5debaaefa
+          git worktree add --detach "$RUNNER_TEMP/zg-after" ec3dd83864ef0c4a55163cde178088b327d1badd
           for variant in before after; do
             (
               cd "$RUNNER_TEMP/zg-$variant"

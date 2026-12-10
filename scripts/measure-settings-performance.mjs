@@ -16,7 +16,7 @@ async function measure(api,action,predicate){
 }
 const tile=t=>`[...document.querySelectorAll('.v-task-tile')].find(e=>e.querySelector('strong')?.textContent===${JSON.stringify(t)})`;
 const rootReady="document.querySelectorAll('.v-task-tile').length===8";
-const previewReady="(()=>{const e=document.querySelector('.v-material-preview .v-fit-copy-text'),notice=document.querySelector('.v-album-notice')?.textContent||'';return !!e&&!!e.textContent.trim()&&!e.querySelector('[role=status],.setup-preview-message')&&!/Загружаем материал|Недостаточно|Нет полных групп|Выберите тему/i.test(e.textContent+' '+notice)})()";
+const previewReady="(()=>{const e=document.querySelector('.v-material-preview .v-fit-copy-text'),notice=document.querySelector('.v-album-notice')?.textContent||'';return !!e&&!!e.textContent.trim()&&!e.querySelector('[role=status],.setup-preview-message')&&!/Загружаем материал|Подбираем материал|Недостаточно|Нет полных групп|Выберите тему/i.test(e.textContent+' '+notice)})()";
 for(const [version,rootDirectory] of variants){
  assert(rootDirectory);
  await runBrowserProbe({rootDirectory,outputDirectory:output+'/'+version},async api=>{
@@ -35,6 +35,7 @@ for(const [version,rootDirectory] of variants){
     row.bootRuntimeWorkers=await evaluate("window.__runtimeWorkers||0");
     row.libraryFileBytes=statSync(join(rootDirectory,'library.json')).size;
     row.packedLibraryBytes=existsSync(join(rootDirectory,'library.json.gz'))?statSync(join(rootDirectory,'library.json.gz')).size:row.libraryFileBytes;
+    for(const [metric,file] of Object.entries({corePackedBytes:'library-index.json.gz',phoneticsPackedBytes:'library-sections/phonetics.json.gz',morphologyPackedBytes:'library-sections/morphology.json.gz',semanticsPackedBytes:'library-sections/semantics.json.gz',translationsPackedBytes:'library-sections/translations.json.gz'}))if(existsSync(join(rootDirectory,file)))row[metric]=statSync(join(rootDirectory,file)).size;
     const seen=await evaluate('window.__long||[]');row.coldLongTaskMaxMs=Math.max(0,...seen.map(x=>x.duration));row.coldLongTaskTotalMs=seen.reduce((n,x)=>n+x.duration,0);
     row.navigationMs=round(await measure(api,'()=>'+tile('Окружающий мир')+'.click()','!!'+tile('Растительный мир и грибы')));
     row.subtopicMs=round(await measure(api,'async()=>{'+tile('Растительный мир и грибы')+'.click(); await new Promise(r=>requestAnimationFrame(r)); if(!'+tile('Фрукты')+'){const b=document.querySelector(".v-album-next");if(b&&!b.disabled)b.click()}}','!!'+tile('Фрукты')));
@@ -70,7 +71,7 @@ for(const [version,rootDirectory] of variants){
   }
  });
 }
-const keys=['coldCatalogMs','navigationMs','subtopicMs','previewMs','warmPreviewMs','reopenTaskMenuMs','mathPreviewMs','coldLongTaskMaxMs','coldLongTaskTotalMs','catalogBytes','libraryBytes','bootRuntimeWorkers','packedLibraryBytes','mathLibraryBytes','mathRuntimeWorkers'];
+const keys=['coldCatalogMs','navigationMs','subtopicMs','previewMs','warmPreviewMs','reopenTaskMenuMs','mathPreviewMs','coldLongTaskMaxMs','coldLongTaskTotalMs','catalogBytes','libraryBytes','bootRuntimeWorkers','packedLibraryBytes','corePackedBytes','phoneticsPackedBytes','morphologyPackedBytes','semanticsPackedBytes','translationsPackedBytes','mathLibraryBytes','mathRuntimeWorkers'];
 const summary=games.map(game=>({game,metrics:Object.fromEntries(keys.map(key=>{const get=version=>median(results.filter(r=>r.version===version&&r.game===game&&Number.isFinite(r[key])).map(r=>r[key]));const before=get('before'),after=get('after');return [key,{before,after,changePct:before&&after!==null?round((after/before-1)*100):null}]}))}));
 writeFileSync(output+'/summary.json',JSON.stringify(summary,null,2));
 console.log('PERF SUMMARY '+JSON.stringify(summary));const errors=results.filter(r=>r.error);if(errors.length){console.error('Incomplete samples '+JSON.stringify(errors));process.exitCode=1}
