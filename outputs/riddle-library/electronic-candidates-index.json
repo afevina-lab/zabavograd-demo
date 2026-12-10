@@ -510,12 +510,13 @@
       "word_id": "lex-v2-d0b2d0b5d180d0b1d0bbd18ed0b4",
       "label": "верблюд",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -553,9 +554,10 @@
       "word_id": "lex-v2-d0b2d0b5d180d0b1d0bbd18ed0b4",
       "label": "верблюд",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
       "status": "context_requires_review",
@@ -599,7 +601,8 @@
       "form": "base",
       "number": "sing",
       "case": "gent",
-      "binding_status": "base_word_linked"
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
       "status": "context_checked"
@@ -640,12 +643,13 @@
       "word_id": "lex-v2-d0b2d0b5d180d0b1d0bbd18ed0b4",
       "label": "верблюд",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -1601,12 +1605,13 @@
       "word_id": "ru-r-019",
       "label": "жираф",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -1644,12 +1649,13 @@
       "word_id": "ru-r-019",
       "label": "жираф",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -1687,12 +1693,13 @@
       "word_id": "ru-r-019",
       "label": "жираф",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -1730,12 +1737,13 @@
       "word_id": "ru-r-019",
       "label": "жираф",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -2047,7 +2055,8 @@
       "form": "diminutive",
       "number": "sing",
       "case": "nomn",
-      "binding_status": "requires_form_card_verification"
+      "binding_status": "requires_form_card_verification",
+      "material_key": "зайчик"
     },
     "answer_form_review": {
       "status": "context_checked"
@@ -2088,12 +2097,13 @@
       "word_id": "lex-v2-d0b7d0b0d18fd186",
       "label": "заяц",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -2301,12 +2311,13 @@
       "word_id": "lex-v2-d0b7d0bcd0b5d18f",
       "label": "змея",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -2344,12 +2355,13 @@
       "word_id": "lex-v2-d0b7d0bcd0b5d18f",
       "label": "змея",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -2421,12 +2433,13 @@
       "word_id": "ru-r-028",
       "label": "кенгуру",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -2464,12 +2477,13 @@
       "word_id": "ru-r-028",
       "label": "кенгуру",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -2507,12 +2521,14 @@
       "word_id": "ru-r-028",
       "label": "кенгуру",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_requires_review",
+      "note": "В тексте описаны два детёныша; проверить, подразумеваются ли кенгуру вообще или кенгурята."
     }
   },
   {
@@ -2720,12 +2736,13 @@
       "word_id": "ru-r-030",
       "label": "комар",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -2763,12 +2780,13 @@
       "word_id": "ru-r-030",
       "label": "комар",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -2806,12 +2824,13 @@
       "word_id": "ru-r-030",
       "label": "комар",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -2849,12 +2868,13 @@
       "word_id": "ru-r-030",
       "label": "комар",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -3744,10 +3764,12 @@
       "form": "base",
       "number": "sing",
       "case": "gent",
-      "binding_status": "base_word_linked"
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_checked"
+      "status": "context_requires_review",
+      "note": "Допустима также полная форма ответа «кроличий пух»."
     }
   },
   {
@@ -3785,12 +3807,13 @@
       "word_id": "ru-r-041",
       "label": "кролик",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -4270,9 +4293,10 @@
       "word_id": "lex-v2-d0bbd0b8d181d0b0",
       "label": "лиса",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
       "status": "context_requires_review",
@@ -4314,12 +4338,13 @@
       "word_id": "lex-v2-d0bbd0b8d181d0b0",
       "label": "лиса",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -4527,12 +4552,13 @@
       "word_id": "lex-v2-d0bbd18fd0b3d183d188d0bad0b0",
       "label": "лягушка",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -4570,12 +4596,13 @@
       "word_id": "lex-v2-d0bbd18fd0b3d183d188d0bad0b0",
       "label": "лягушка",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -4851,12 +4878,13 @@
       "word_id": "ru-r-047",
       "label": "мороженое",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -4894,12 +4922,13 @@
       "word_id": "ru-r-047",
       "label": "мороженое",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -5379,12 +5408,13 @@
       "word_id": "ru-r-049",
       "label": "носорог",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -5422,12 +5452,13 @@
       "word_id": "ru-r-049",
       "label": "носорог",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -5601,12 +5632,13 @@
       "word_id": "lex-v2-d0bed0b1d0b5d0b7d18cd18fd0bdd0b0",
       "label": "обезьяна",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -5890,7 +5922,19 @@
     "answer_form": "паучок",
     "original_answer_word_id": "lex-v2-d0bfd0b0d183d0ba",
     "answer_binding_status": "exact_answer_saved_form_link_pending",
-    "text_sha256": "8fa313ff0bb31ed32c249b65904ff26d440fe6e4eeddc59e127befa4ddb7bd7b"
+    "text_sha256": "8fa313ff0bb31ed32c249b65904ff26d440fe6e4eeddc59e127befa4ddb7bd7b",
+    "answer_card": {
+      "word_id": "lex-v2-d0bfd0b0d183d0ba",
+      "label": "паучок",
+      "form": "diminutive",
+      "number": "sing",
+      "case": "nomn",
+      "material_key": "паучок",
+      "binding_status": "requires_form_card_verification"
+    },
+    "answer_form_review": {
+      "status": "human_corrected"
+    }
   },
   {
     "id": "riddle-41465652fa037272ac89cc26",
@@ -6065,7 +6109,8 @@
       "form": "diminutive",
       "number": "sing",
       "case": "ablt",
-      "binding_status": "requires_form_card_verification"
+      "binding_status": "requires_form_card_verification",
+      "material_key": "подсолнушек"
     },
     "answer_form_review": {
       "status": "context_checked"
@@ -6106,12 +6151,13 @@
       "word_id": "ru-plant-20261104-d0bfd0bed0b4d181d0bed0bbd0bdd183d185",
       "label": "подсолнух",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -6149,12 +6195,13 @@
       "word_id": "ru-plant-20261104-d0bfd0bed0b4d181d0bed0bbd0bdd183d185",
       "label": "подсолнух",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -6192,12 +6239,13 @@
       "word_id": "ru-plant-20261104-d0bfd0bed0b4d181d0bed0bbd0bdd183d185",
       "label": "подсолнух",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -6405,12 +6453,13 @@
       "word_id": "ru-r-066",
       "label": "роза",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -6550,12 +6599,13 @@
       "word_id": "ru-r-add-d180d0bed0bcd0b0d188d0bad0b0",
       "label": "ромашка",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -6593,12 +6643,13 @@
       "word_id": "ru-r-add-d180d0bed0bcd0b0d188d0bad0b0",
       "label": "ромашка",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -6806,12 +6857,13 @@
       "word_id": "lex-v2-d181d0bbd0bed0bd",
       "label": "слон",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -6849,12 +6901,13 @@
       "word_id": "lex-v2-d181d0bbd0bed0bd",
       "label": "слон",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -7062,12 +7115,13 @@
       "word_id": "lex-v2-d181d0bed0b1d0b0d0bad0b0",
       "label": "собака",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -7105,12 +7159,13 @@
       "word_id": "lex-v2-d181d0bed0b1d0b0d0bad0b0",
       "label": "собака",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -9188,12 +9243,13 @@
       "word_id": "ru-r-021",
       "label": "зебра",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -9231,12 +9287,13 @@
       "word_id": "ru-r-021",
       "label": "зебра",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -9274,19 +9331,21 @@
       "word_id": "ru-r-021",
       "label": "зебра",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_requires_review",
+      "note": "По смыслу это дорожная разметка, а не животное. Проверить соответствующее значение и карточку."
     }
   },
   {
     "id": "riddle-cbb372ae933d6f7a584375da",
     "word_id": "ru-r-021",
     "lemma": "зебра",
-    "answer": "зебра",
+    "answer": "зебры",
     "source_id": "riddle-su-owner-authorized",
     "source_url": "https://riddle.su/pro_zebru.html",
     "source_record_id": null,
@@ -9312,17 +9371,18 @@
     "short_clue_candidate": true,
     "text_sha256": "c21589f6e2ea60024b0ac8a74a356a2bc519b5d31025a43ea3ba4ab473e6c20f",
     "source_answer": "зебра",
-    "answer_form": "зебра",
+    "answer_form": "зебры",
     "answer_card": {
       "word_id": "ru-r-021",
-      "label": "зебра",
-      "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "label": "зебры",
+      "form": "plural",
+      "number": "plur",
+      "case": "nomn",
+      "binding_status": "requires_form_card_verification",
+      "material_key": "зебры"
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -9394,12 +9454,13 @@
       "word_id": "ru-plant-20261104-d0b8d0b2d0b0",
       "label": "ива",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -9437,12 +9498,13 @@
       "word_id": "ru-plant-20261104-d0b8d0b2d0b0",
       "label": "ива",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -9480,12 +9542,13 @@
       "word_id": "ru-plant-20261104-d0b8d0b2d0b0",
       "label": "ива",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -9523,12 +9586,13 @@
       "word_id": "ru-plant-20261104-d0b8d0b2d0b0",
       "label": "ива",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -9668,12 +9732,13 @@
       "word_id": "lex-v2-d0bad183d0b7d0bdd0b5d187d0b8d0ba",
       "label": "кузнечик",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -9711,12 +9776,13 @@
       "word_id": "lex-v2-d0bad183d0b7d0bdd0b5d187d0b8d0ba",
       "label": "кузнечик",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -9754,12 +9820,13 @@
       "word_id": "lex-v2-d0bad183d0b7d0bdd0b5d187d0b8d0ba",
       "label": "кузнечик",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -9797,12 +9864,13 @@
       "word_id": "lex-v2-d0bad183d0b7d0bdd0b5d187d0b8d0ba",
       "label": "кузнечик",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -10146,12 +10214,13 @@
       "word_id": "ru-r-073",
       "label": "рысь",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -10189,12 +10258,13 @@
       "word_id": "ru-r-073",
       "label": "рысь",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -10232,12 +10302,13 @@
       "word_id": "ru-r-073",
       "label": "рысь",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -10275,12 +10346,13 @@
       "word_id": "ru-r-073",
       "label": "рысь",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -10658,12 +10730,13 @@
       "word_id": "lex-v2-d185d0bed0bcd18fd0ba",
       "label": "хомяк",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -10703,7 +10776,8 @@
       "form": "plural",
       "number": "plur",
       "case": "ablt",
-      "binding_status": "requires_form_card_verification"
+      "binding_status": "requires_form_card_verification",
+      "material_key": "хомяки"
     },
     "answer_form_review": {
       "status": "context_checked"
@@ -10744,12 +10818,13 @@
       "word_id": "lex-v2-d185d0bed0bcd18fd0ba",
       "label": "хомяк",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -10787,9 +10862,10 @@
       "word_id": "lex-v2-d185d0bed0bcd18fd0ba",
       "label": "хомяк",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
       "status": "context_requires_review",
@@ -10967,12 +11043,13 @@
       "word_id": "lex-v2-d0b1d0bed0b1d180",
       "label": "бобр",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -11010,12 +11087,13 @@
       "word_id": "lex-v2-d0b1d0bed0b1d180",
       "label": "бобр",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -11121,12 +11199,13 @@
       "word_id": "ru-plant-20261104-d0b4d183d0b1",
       "label": "дуб",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -11300,12 +11379,13 @@
       "word_id": "lex-v2-d0bad0bed0b0d0bbd0b0",
       "label": "коала",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -11343,12 +11423,13 @@
       "word_id": "lex-v2-d0bad0bed0b0d0bbd0b0",
       "label": "коала",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -11386,12 +11467,13 @@
       "word_id": "lex-v2-d0bad0bed0b0d0bbd0b0",
       "label": "коала",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -11463,12 +11545,13 @@
       "word_id": "lex-v2-d0bfd0b5d181d0b5d186",
       "label": "песец",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -11506,12 +11589,13 @@
       "word_id": "lex-v2-d0bfd0b5d181d0b5d186",
       "label": "песец",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -11889,12 +11973,13 @@
       "word_id": "ru-noun-20261109-0056",
       "label": "молоко",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -11934,7 +12019,8 @@
       "form": "base",
       "number": "sing",
       "case": "gent",
-      "binding_status": "base_word_linked"
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
       "status": "context_checked"
@@ -12281,12 +12367,13 @@
       "word_id": "ru-new-20261108-a88df7da50",
       "label": "яйцо",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -12324,12 +12411,13 @@
       "word_id": "ru-new-20261108-a88df7da50",
       "label": "яйцо",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -14101,12 +14189,13 @@
       "word_id": "ru-plant-20261104-d0bed0b4d183d0b2d0b0d0bdd187d0b8d0ba",
       "label": "одуванчик",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -14144,12 +14233,13 @@
       "word_id": "ru-plant-20261104-d0bed0b4d183d0b2d0b0d0bdd187d0b8d0ba",
       "label": "одуванчик",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -14221,12 +14311,13 @@
       "word_id": "lex-v2-d189d183d0bad0b0",
       "label": "щука",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -14264,12 +14355,13 @@
       "word_id": "lex-v2-d189d183d0bad0b0",
       "label": "щука",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -16109,12 +16201,13 @@
       "word_id": "ru-plant-20261104-d0b1d0b5d180d191d0b7d0b0",
       "label": "берёза",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -16152,12 +16245,13 @@
       "word_id": "ru-plant-20261104-d0b1d0b5d180d191d0b7d0b0",
       "label": "берёза",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -16263,12 +16357,13 @@
       "word_id": "lex-v2-d0b5d0bdd0bed182",
       "label": "енот",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -16306,12 +16401,13 @@
       "word_id": "lex-v2-d0b5d0bdd0bed182",
       "label": "енот",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -16383,12 +16479,13 @@
       "word_id": "lex-v2-d0bbd0bed181d18c",
       "label": "лось",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -16426,12 +16523,13 @@
       "word_id": "lex-v2-d0bbd0bed181d18c",
       "label": "лось",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -16948,7 +17046,7 @@
     "id": "riddle-8ce672e8548ff98dbc794271",
     "word_id": "ru-plant-20261104-d0bbd0b0d0bdd0b4d18bd188",
     "lemma": "ландыш",
-    "answer": "ландыш",
+    "answer": "ландыши",
     "source_id": "zagadki-otveti-owner-authorized",
     "source_url": "https://zagadki-otveti.ru/v-gosti-k-nam-prishla-vesna/",
     "source_record_id": "22474",
@@ -16974,24 +17072,25 @@
     "short_clue_candidate": false,
     "text_sha256": "41c834154cc5ce8ea6080367403c252473a5e686183747e42935400115500225",
     "source_answer": "ландыш",
-    "answer_form": "ландыш",
+    "answer_form": "ландыши",
     "answer_card": {
       "word_id": "ru-plant-20261104-d0bbd0b0d0bdd0b4d18bd188",
-      "label": "ландыш",
-      "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "label": "ландыши",
+      "form": "plural",
+      "number": "plur",
+      "case": "nomn",
+      "binding_status": "requires_form_card_verification",
+      "material_key": "ландыши"
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
     "id": "riddle-946c1de97b8d1bb5aa16a6f0",
     "word_id": "ru-plant-20261104-d0bbd0b0d0bdd0b4d18bd188",
     "lemma": "ландыш",
-    "answer": "ландыш",
+    "answer": "ландыши",
     "source_id": "zagadki-otveti-owner-authorized",
     "source_url": "https://zagadki-otveti.ru/chto-tam-za-goroshiny-belye-v-sadochke/",
     "source_record_id": "14499",
@@ -17017,17 +17116,18 @@
     "short_clue_candidate": false,
     "text_sha256": "cfa38eb7166b7ebfe80cbb4857dfe2afec173721d23b3cb6e9a1762d475df616",
     "source_answer": "ландыш",
-    "answer_form": "ландыш",
+    "answer_form": "ландыши",
     "answer_card": {
       "word_id": "ru-plant-20261104-d0bbd0b0d0bdd0b4d18bd188",
-      "label": "ландыш",
-      "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "label": "ландыши",
+      "form": "plural",
+      "number": "plur",
+      "case": "nomn",
+      "binding_status": "requires_form_card_verification",
+      "material_key": "ландыши"
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -17065,12 +17165,13 @@
       "word_id": "ru-plant-20261104-d0bbd0b0d0bdd0b4d18bd188",
       "label": "ландыш",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -17108,12 +17209,13 @@
       "word_id": "ru-plant-20261104-d0bbd0b0d0bdd0b4d18bd188",
       "label": "ландыш",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -17151,12 +17253,13 @@
       "word_id": "ru-plant-20261104-d0bbd0b8d0bbd0b8d18f",
       "label": "лилия",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -17194,12 +17297,14 @@
       "word_id": "ru-plant-20261104-d0bbd0b8d0bbd0b8d18f",
       "label": "лилия",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_requires_review",
+      "note": "Водяная лилия — кувшинка. Нужна проверка значения и соответствующей карточки."
     }
   },
   {
@@ -17237,12 +17342,13 @@
       "word_id": "lex-v2-d181d0bed0bc",
       "label": "сом",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -17280,12 +17386,13 @@
       "word_id": "lex-v2-d181d0bed0bc",
       "label": "сом",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -17323,12 +17430,13 @@
       "word_id": "lex-v2-d181d0bed0bc",
       "label": "сом",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -17366,12 +17474,13 @@
       "word_id": "lex-v2-d181d0bed0bc",
       "label": "сом",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -17409,12 +17518,13 @@
       "word_id": "lex-v2-d181d0bed0bc",
       "label": "сом",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -17452,12 +17562,13 @@
       "word_id": "ru-r-067",
       "label": "рубашка",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -17495,12 +17606,13 @@
       "word_id": "ru-r-067",
       "label": "рубашка",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -17538,12 +17650,13 @@
       "word_id": "ru-r-067",
       "label": "рубашка",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -17581,12 +17694,13 @@
       "word_id": "ru-plant-20261104-d0b0d0b1d180d0b8d0bad0bed181",
       "label": "абрикос",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -17624,12 +17738,13 @@
       "word_id": "ru-plant-20261104-d0b2d0b0d181d0b8d0bbd191d0ba",
       "label": "василёк",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -17669,10 +17784,11 @@
       "form": "base",
       "number": "plur",
       "case": "nomn",
-      "binding_status": "base_word_linked"
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -17710,12 +17826,13 @@
       "word_id": "image-pack-20261114-d7b1de1ecf68",
       "label": "гиря",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -17755,7 +17872,8 @@
       "form": "plural",
       "number": "plur",
       "case": "accs",
-      "binding_status": "requires_form_card_verification"
+      "binding_status": "requires_form_card_verification",
+      "material_key": "гири"
     },
     "answer_form_review": {
       "status": "context_checked"
@@ -17796,12 +17914,13 @@
       "word_id": "image-pack-20261114-d7b1de1ecf68",
       "label": "гиря",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -17839,12 +17958,13 @@
       "word_id": "ru-r-015",
       "label": "горох",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -17882,12 +18002,14 @@
       "word_id": "ru-r-015",
       "label": "горох",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_requires_review",
+      "note": "Вместо загадки импортирован раздел сайта."
     }
   },
   {
@@ -17925,12 +18047,13 @@
       "word_id": "ru-r-015",
       "label": "горох",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -17968,12 +18091,13 @@
       "word_id": "ru-r-extra-026",
       "label": "гранат",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -18011,12 +18135,13 @@
       "word_id": "ru-r-extra-026",
       "label": "гранат",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -18054,12 +18179,13 @@
       "word_id": "ru-r-add-d0b3d180d0b0d187",
       "label": "грач",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -18097,12 +18223,13 @@
       "word_id": "ru-r-add-d0b3d180d0b0d187",
       "label": "грач",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -18140,12 +18267,13 @@
       "word_id": "ru-r-add-d0b3d180d0b0d187",
       "label": "грач",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -18183,12 +18311,13 @@
       "word_id": "ru-new-20261102-0002",
       "label": "день",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -18226,12 +18355,13 @@
       "word_id": "ru-new-20261102-0002",
       "label": "день",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -18269,12 +18399,14 @@
       "word_id": "ru-new-20261102-0002",
       "label": "день",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_requires_review",
+      "note": "Вместо загадки импортирован раздел сайта."
     }
   },
   {
@@ -18312,12 +18444,13 @@
       "word_id": "ru-plant-20261104-d0b4d0b5d180d0b5d0b2d0be",
       "label": "дерево",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -18355,12 +18488,13 @@
       "word_id": "ru-plant-20261104-d0b4d0b5d180d0b5d0b2d0be",
       "label": "дерево",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -18398,12 +18532,13 @@
       "word_id": "ru-plant-20261104-d0b4d0b5d180d0b5d0b2d0be",
       "label": "дерево",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -18441,12 +18576,13 @@
       "word_id": "ru-plant-20261104-d0b5d0b6d0b5d0b2d0b8d0bad0b0",
       "label": "ежевика",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -18484,12 +18620,13 @@
       "word_id": "ru-plant-20261104-d0b5d0b6d0b5d0b2d0b8d0bad0b0",
       "label": "ежевика",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -18527,12 +18664,13 @@
       "word_id": "lex-v2-d0b8d0bdd0b4d18ed0ba",
       "label": "индюк",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -18570,12 +18708,13 @@
       "word_id": "lex-v2-d0b8d0bdd0b4d18ed0ba",
       "label": "индюк",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -18613,12 +18752,13 @@
       "word_id": "ru-home-20261105-8224c0b5",
       "label": "клавиатура",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -18658,7 +18798,8 @@
       "form": "plural",
       "number": "plur",
       "case": "nomn",
-      "binding_status": "requires_form_card_verification"
+      "binding_status": "requires_form_card_verification",
+      "material_key": "косатки"
     },
     "answer_form_review": {
       "status": "context_checked"
@@ -18668,7 +18809,7 @@
     "id": "riddle-186c1c5b9bb3e1aa8a1f042b",
     "word_id": "lex-v2-d0bad0bed181d0b0d182d0bad0b0",
     "lemma": "косатка",
-    "answer": "косатка",
+    "answer": "косатки",
     "source_id": "riddle-su-owner-authorized",
     "source_url": "https://riddle.su/pro_kosatku.html",
     "source_record_id": null,
@@ -18694,17 +18835,18 @@
     "short_clue_candidate": false,
     "text_sha256": "53d7fe9e8d75d1c1492c6213f69430d23b0e1173eeec0b0080fef6b01e032b8e",
     "source_answer": "косатка",
-    "answer_form": "косатка",
+    "answer_form": "косатки",
     "answer_card": {
       "word_id": "lex-v2-d0bad0bed181d0b0d182d0bad0b0",
-      "label": "косатка",
-      "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "label": "косатки",
+      "form": "plural",
+      "number": "plur",
+      "case": "nomn",
+      "binding_status": "requires_form_card_verification",
+      "material_key": "косатки"
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -18742,12 +18884,13 @@
       "word_id": "ru-r-044",
       "label": "кукуруза",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -18785,12 +18928,13 @@
       "word_id": "ru-home-20261105-2de93e3e",
       "label": "лейка",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -18828,12 +18972,13 @@
       "word_id": "ru-home-20261105-2de93e3e",
       "label": "лейка",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -18871,12 +19016,13 @@
       "word_id": "ru-home-20261105-2de93e3e",
       "label": "лейка",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -18914,12 +19060,13 @@
       "word_id": "ru-plant-20261104-d0bcd0b0d0ba",
       "label": "мак",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -18957,12 +19104,13 @@
       "word_id": "ru-plant-20261104-d0bcd0b0d0ba",
       "label": "мак",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -19000,12 +19148,13 @@
       "word_id": "ru-plant-20261104-d0bcd0b0d0ba",
       "label": "мак",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -19043,12 +19192,13 @@
       "word_id": "ru-home-20261105-6329bf55",
       "label": "метла",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -19086,12 +19236,13 @@
       "word_id": "ru-home-20261105-6329bf55",
       "label": "метла",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -19129,12 +19280,13 @@
       "word_id": "ru-home-20261105-b1462dee",
       "label": "монитор",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -19172,12 +19324,13 @@
       "word_id": "ru-r-extra-001",
       "label": "мухомор",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -19215,12 +19368,13 @@
       "word_id": "ru-r-extra-001",
       "label": "мухомор",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -19258,12 +19412,13 @@
       "word_id": "ru-r-extra-001",
       "label": "мухомор",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -19301,12 +19456,13 @@
       "word_id": "ru-home-20261105-821917f1",
       "label": "мясорубка",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -19344,12 +19500,13 @@
       "word_id": "ru-new-20261102-0003",
       "label": "ночь",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -19387,12 +19544,13 @@
       "word_id": "ru-new-20261102-0003",
       "label": "ночь",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -19430,12 +19588,13 @@
       "word_id": "lex-v2-d0bed181d18cd0bcd0b8d0bdd0bed0b3",
       "label": "осьминог",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -19473,12 +19632,14 @@
       "word_id": "lex-v2-d0bed181d18cd0bcd0b8d0bdd0bed0b3",
       "label": "осьминог",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_requires_review",
+      "note": "Вместо загадки импортирован раздел сайта."
     }
   },
   {
@@ -19516,12 +19677,13 @@
       "word_id": "ru-new-20261102-0042",
       "label": "парта",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -19559,12 +19721,13 @@
       "word_id": "ru-noun-extra-20261109-041",
       "label": "пенал",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -19602,12 +19765,13 @@
       "word_id": "ru-noun-extra-20261109-041",
       "label": "пенал",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -19645,12 +19809,13 @@
       "word_id": "ru-noun-extra-20261109-041",
       "label": "пенал",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -19688,12 +19853,13 @@
       "word_id": "ru-home-20261105-c68a5d59",
       "label": "планшет",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -19731,12 +19897,13 @@
       "word_id": "ru-r-053",
       "label": "повар",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -19774,12 +19941,13 @@
       "word_id": "ru-r-053",
       "label": "повар",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -19817,12 +19985,13 @@
       "word_id": "ru-r-053",
       "label": "повар",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -19860,12 +20029,13 @@
       "word_id": "ru-plant-20261104-d0bfd0bed0b4d0b1d0b5d180d191d0b7d0bed0b2d0b8d0ba",
       "label": "подберёзовик",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -19903,12 +20073,13 @@
       "word_id": "ru-plant-20261104-d0bfd0bed0b4d0bed181d0b8d0bdd0bed0b2d0b8d0ba",
       "label": "подосиновик",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -19946,12 +20117,14 @@
       "word_id": "ru-plant-20261104-d0bfd0bed0b4d0bed181d0b8d0bdd0bed0b2d0b8d0ba",
       "label": "подосиновик",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_requires_review",
+      "note": "Вместо загадки импортирован раздел сайта."
     }
   },
   {
@@ -19989,12 +20162,13 @@
       "word_id": "ru-r-add-d0bfd180d0bed180d183d0b1d18c",
       "label": "прорубь",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -20032,12 +20206,13 @@
       "word_id": "ru-r-add-d0bfd180d0bed180d183d0b1d18c",
       "label": "прорубь",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -20075,12 +20250,13 @@
       "word_id": "ru-r-064",
       "label": "расчёска",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -20118,12 +20294,13 @@
       "word_id": "ru-r-064",
       "label": "расчёска",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -20161,12 +20338,13 @@
       "word_id": "ru-r-add-d180d0bed18fd0bbd18c",
       "label": "рояль",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -20204,12 +20382,13 @@
       "word_id": "ru-r-add-d180d0bed18fd0bbd18c",
       "label": "рояль",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -20247,12 +20426,13 @@
       "word_id": "ru-r-071",
       "label": "рыба",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -20290,12 +20470,13 @@
       "word_id": "ru-r-071",
       "label": "рыба",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -20333,12 +20514,13 @@
       "word_id": "ru-r-071",
       "label": "рыба",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -20376,12 +20558,13 @@
       "word_id": "ru-r-add-d181d0b5d180d0b4d186d0b5",
       "label": "сердце",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -20419,12 +20602,13 @@
       "word_id": "ru-home-20261105-e43736d0",
       "label": "сито",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -20462,12 +20646,13 @@
       "word_id": "lex-v2-d181d0bdd0b5d0b3d0b8d180d18c",
       "label": "снегирь",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -20505,12 +20690,13 @@
       "word_id": "lex-v2-d181d0bdd0b5d0b3d0b8d180d18c",
       "label": "снегирь",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -20548,12 +20734,13 @@
       "word_id": "lex-v2-d181d0bdd0b5d0b3d0b8d180d18c",
       "label": "снегирь",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -20591,12 +20778,13 @@
       "word_id": "ru-r-add-d182d191d180d0bad0b0",
       "label": "тёрка",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -20634,12 +20822,13 @@
       "word_id": "ru-r-add-d182d191d180d0bad0b0",
       "label": "тёрка",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -20677,12 +20866,13 @@
       "word_id": "ru-home-20261105-d5ba6493",
       "label": "термос",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -20720,12 +20910,13 @@
       "word_id": "ru-plant-20261104-d182d0bed0bfd0bed0bbd18c",
       "label": "тополь",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -20763,12 +20954,13 @@
       "word_id": "ru-plant-20261104-d182d18bd0bad0b2d0b0",
       "label": "тыква",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -20806,12 +20998,13 @@
       "word_id": "ru-plant-20261104-d182d18bd0bad0b2d0b0",
       "label": "тыква",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -20851,7 +21044,8 @@
       "form": "base",
       "number": "sing",
       "case": "ablt",
-      "binding_status": "base_word_linked"
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
       "status": "context_checked"
@@ -20892,9 +21086,10 @@
       "word_id": "lex-v2-d186d18bd0bfd0bbd191d0bdd0bed0ba",
       "label": "цыплёнок",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
       "status": "context_requires_review",
@@ -20936,12 +21131,13 @@
       "word_id": "lex-v2-d186d18bd0bfd0bbd191d0bdd0bed0ba",
       "label": "цыплёнок",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -20979,12 +21175,13 @@
       "word_id": "lex-v2-d186d18bd0bfd0bbd191d0bdd0bed0ba",
       "label": "цыплёнок",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -21022,12 +21219,13 @@
       "word_id": "ru-plant-20261104-d187d0b5d181d0bdd0bed0ba",
       "label": "чеснок",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -21065,12 +21263,13 @@
       "word_id": "ru-plant-20261104-d187d0b5d181d0bdd0bed0ba",
       "label": "чеснок",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -21108,12 +21307,13 @@
       "word_id": "ru-new-20261108-4f67adafc5",
       "label": "шуба",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -21151,12 +21351,13 @@
       "word_id": "ru-new-20261108-4f67adafc5",
       "label": "шуба",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -21194,12 +21395,13 @@
       "word_id": "ru-new-20261108-4f67adafc5",
       "label": "шуба",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -21237,12 +21439,13 @@
       "word_id": "ru-r-add-d18dd0bad181d0bad0b0d0b2d0b0d182d0bed180",
       "label": "экскаватор",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   },
   {
@@ -21280,12 +21483,13 @@
       "word_id": "ru-r-add-d18dd0bad181d0bad0b0d0b2d0b0d182d0bed180",
       "label": "экскаватор",
       "form": "base",
-      "number": null,
-      "case": null,
-      "binding_status": "base_word_linked"
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
     },
     "answer_form_review": {
-      "status": "context_review_pending"
+      "status": "context_checked"
     }
   }
 ]
