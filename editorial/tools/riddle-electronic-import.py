@@ -28,6 +28,8 @@ def body_text(el):
     return "\n".join(clean(l) for l in q.get_text("\n",strip=False).splitlines() if clean(l))
 def valid(body,answer):
     n=len(body.split())
+    if re.match(r"^\s*(?:загадки|разделы|категории|главная|содержание)(?:\s|$)",body,re.I):return False
+    if re.search(r"(?im)^\s*(?:\*|примечание\s*:|пояснение\s*:|автор\s*:)",body):return False
     return 3<=n<=65 and bool(re.search("[а-яА-ЯёЁ]",body)) and not re.search(r"загадк[аиу] #|узнать отгадку|ответ на загадку|загадки про|поставили.*лайк|https?://|смысл загадки|пояснение|поделиться|напечатать|авторские загадки",body,re.I) and not re.search(r"(?<![а-я])"+re.escape(norm(answer))+r"(?![а-я])",norm(body)) and not BAD.search(body)
 def riddle_rows(html,answer):
     soup=BeautifulSoup(html,"html.parser")
@@ -90,6 +92,7 @@ def zag_rows(html,answer,page):
             break
     return list(dict.fromkeys(out))
 def selftest():
+    assert not valid("Загадки\nРастительный мир\nГрибы","гриб")
     assert riddle_rows("<main><div><p>Круглый рыжий предмет.<br>Лежит в корзине.</p><span>мандарин</span></div></main>","мандарин")==[("Круглый рыжий предмет.\nЛежит в корзине.",None,None)]
     assert zag_rows('<article><a href="/eda/yabloko/">яблоко</a><a href="/riddle-test/">Загадка # 123</a><p>С ветки упал предмет.<br>Красный и круглый.</p><a href="/riddle-test/">Узнать отгадку</a><p>Ответ на загадку:</p></article>',"яблоко","https://zagadki-otveti.ru/eda/yabloko/")==[("С ветки упал предмет.\nКрасный и круглый.","https://zagadki-otveti.ru/riddle-test/","123")]
 def get(url,host):
@@ -114,9 +117,13 @@ def main():
     words=p.read_words(); byid={w["id"]:w for ws in words.values() for w in ws}
     # Prefer concrete, familiar child nouns with ordinary lexical categories.
     cats={}
+    active_ids=set()
     for f in Path("outputs/library-modules/entries/core").glob("*.json"):
         for row in json.loads(f.read_text()):
-            cats[row["id"]]=row["fields"].get("categories",[])
+            fields=row["fields"]
+            cats[row["id"]]=fields.get("categories",[])
+            if fields.get("language")=="ru" and fields.get("kind")=="word" and not fields.get("same_lexical_meaning_as") and not (fields.get("editorial") or {}).get("disputed"):
+                active_ids.add(row["id"])
     illustrated=set()
     for f in Path("outputs/library-modules/entries/illustrations").glob("*.json"):
         for row in json.loads(f.read_text()):
@@ -142,9 +149,10 @@ def main():
     saved_electronic=sum(r.get("rights_status")=="owner_asserted_permission_unverified" for r in old)
     recovering=bool(previous_index) and not saved_electronic
     # Continue with wider coverage while retaining all previously reviewed and pending records.
-    batch_size=65
-    refill_size=25
+    batch_size=75
+    refill_size=20
     groups=collections.defaultdict(list);seen=set();stat=collections.Counter()
+    seen_texts=collections.defaultdict(list)
     lemma_counts=collections.Counter()
     rejected_path=out/"rejected-riddles.json"
     rejected_records=json.loads(rejected_path.read_text()) if rejected_path.exists() else []
@@ -167,12 +175,14 @@ def main():
                 covered_rejects.add(r["id"])
                 rejected_texts.append(key(r["text"]))
     assert covered_rejects==rejected_ids, "Not all excluded texts recovered from reviewed snapshots"
+    def near_match(k,other):
+        if min(len(k),len(other))<25 or min(len(k),len(other))/max(len(k),len(other))<.88:return False
+        matcher=difflib.SequenceMatcher(None,k,other,autojunk=False)
+        return matcher.quick_ratio()>=.92 and matcher.ratio()>=.92
     def rejected_match(k):
         if hashlib.sha256(k.encode()).hexdigest() in rejected_hashes:return "human_rejected_text"
         for oldkey in rejected_texts:
-            if min(len(k),len(oldkey))<25 or min(len(k),len(oldkey))/max(len(k),len(oldkey))<.90:continue
-            matcher=difflib.SequenceMatcher(None,k,oldkey,autojunk=False)
-            if matcher.quick_ratio()>=.94 and matcher.ratio()>=.94:return "near_human_rejected_text"
+            if near_match(k,oldkey):return "near_human_rejected_text"
         return None
     # New material: four short lines and a meaningful final completion are
     # preferences, not proof of rhyme or methodical suitability.
@@ -190,12 +200,13 @@ def main():
             if reason:stat[reason]+=1;return
         if k in seen:stat["duplicate"]+=1;return
         label=norm(w["lemma"])
+        if row.get("status")!="accepted" and any(near_match(k,x) for x in seen_texts[label]):stat["near_existing_duplicate"]+=1;return
         if lemma_counts[label]>=10:stat["lemma_hard_cap"]+=1;return
-        seen.add(k);groups[w["id"]].append(row);lemma_counts[label]+=1
+        seen.add(k);seen_texts[label].append(k);groups[w["id"]].append(row);lemma_counts[label]+=1
     for row in old:
         if row.get("status")=="accepted":
             k=key(row["text"]); assert row["id"] not in rejected_ids
-            seen.add(k);groups[row["word_id"]].append(row);lemma_counts[norm(row["lemma"])]+=1
+            seen.add(k);seen_texts[norm(row["lemma"])].append(k);groups[row["word_id"]].append(row);lemma_counts[norm(row["lemma"])]+=1
         else:put(row)
     report={"sources":{},"candidate_rights_status":"owner_asserted_permission_unverified","published_to_games":0}
     for host in (Z,R):
@@ -214,7 +225,7 @@ def main():
             prior=previous.get("sources",{}).get(host,{})
             prior_words=set(prior.get("candidate_words",[]))
             visited=set(prior.get("processed_word_ids",[]))
-            candidates=sorted((x for x in index.values() if cap(x[1])>len(groups[x[1]["id"]]) and not x[1]["meaning"] and x[1]["part_of_speech"]=="noun"),key=lambda x:(int(x[1]["id"] in illustrated),len(groups[x[1]["id"]])==0,len(groups[x[1]["id"]])<3,gap_priority(x[1]),len(groups[x[1]["id"]])<5,x[1]["weight"] or 0,-len(groups[x[1]["id"]]),x[1]["id"]),reverse=True)
+            candidates=sorted((x for x in index.values() if x[1]["id"] in active_ids and cap(x[1])>len(groups[x[1]["id"]]) and len(groups[x[1]["id"]])<3 and x[1]["part_of_speech"]=="noun" and gap_priority(x[1])>0),key=lambda x:(int(x[1]["id"] in illustrated),len(groups[x[1]["id"]])==0,gap_priority(x[1]),x[1]["weight"] or 0,-len(groups[x[1]["id"]]),x[1]["id"]),reverse=True)
             recover=[x for x in candidates if recovering and x[1]["lemma"] in prior_words]
             refill_done=set(prior.get("refilled_word_ids",[]))
             additional=[x for x in candidates if x[1]["id"] not in visited and x[1]["lemma"] not in prior_words][:batch_size]
@@ -235,7 +246,7 @@ def main():
                     if rows:info["pages_with_extracted_rows"]+=1;info["candidate_words"].append(w["lemma"])
                     # Prefer multi-line verse candidates and concise texts before the quota.
                     rows.sort(key=lambda x:preference(x[0]))
-                    target=min(cap(w),max(3,len(groups[w["id"]])+2)) if len(groups[w["id"]])<5 else len(groups[w["id"]])
+                    target=min(cap(w),3)
                     for text,detail,sourceid in rows:
                         if len(groups[w["id"]])>=target or lemma_counts[norm(w["lemma"])]>=10:break
                         put({"id":"riddle-"+hashlib.sha256((key(text)+"|"+w["id"]).encode()).hexdigest()[:24],"word_id":w["id"],"lemma":w["lemma"],"answer":w["lemma"],"text":text,"source_id":SOURCES[host]["id"],"source_url":detail or url,"source_record_id":sourceid,"license":None,"rights_status":"owner_asserted_permission_unverified","status":"candidate","eligible_for_games":False,"form":"verse_candidate" if "\n" in text else "unclassified","difficulty":None,"quality":{"score":None,"status":"unverified","flags":["methodical_quality_unverified","rights_not_independently_verified"]},"length":{"words":len(text.split()),"characters":len(text),"lines":text.count("\n")+1},"short_clue_candidate":len(text.split())<=8})
@@ -261,6 +272,8 @@ def main():
     assert all(r in result for r in old if r.get("status")=="accepted"), "Accepted record changed or lost"
     sourcecounts=collections.Counter(r["source_id"] for r in result)
     assert any(r.get("status")=="candidate" for r in result), "No new riddles found"
+    forms_adapter=load("answer_forms","prepare-riddle-answer-forms.py")
+    result=forms_adapter.prepare(result)
     report["maximum_per_lemma"]=max(collections.Counter(norm(r["lemma"]) for r in result).values(),default=0)
     report["hard_cap_per_lemma"]=10
     report["human_accepted_retained"]=sum(r.get("status")=="accepted" for r in result)

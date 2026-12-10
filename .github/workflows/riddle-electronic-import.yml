@@ -48,8 +48,11 @@ jobs:
           assert len(rows)>=len(before), 'Coverage regression'
           assert all(x['id'] in byid and hashlib.sha256(byid[x['id']]['text'].encode()).hexdigest()==x['text_sha256'] for x in pending)
           assert report['electronic_texts_saved_publicly']==len(pending)
-          assert sum(x['status']=='accepted' for x in rows)==393
-          assert report['rejected_blocklist_size']==543
+          rejected=json.loads((p/'rejected-riddles.json').read_text())
+          assert sum(x['status']=='accepted' for x in rows)==sum(x['status']=='accepted' for x in before)
+          assert report['rejected_blocklist_size']==len({x['id'] for x in rejected})
+          assert not ({x['id'] for x in rows}&{x['id'] for x in rejected})
+          assert all(x.get('answer_card') and x.get('answer_form') for x in rows if x['status']=='candidate')
           assert report['retained_candidates']==len(rows)
           assert report['weapon_count']==0 and report['mill_count']<=1
           assert all(n<=10 for n in collections.Counter(x['word_id'] for x in rows).values())
@@ -73,11 +76,12 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Collect full electronic riddle texts and source provenance'
           python editorial/tools/render-riddle-review-next.py
-          git add -- editorial/review/riddles-review-next.html
+          cp editorial/review/riddles-review-next.html editorial/review/riddles-review-pack-04.html
+          git add -- editorial/review/riddles-review-next.html editorial/review/riddles-review-pack-04.html
           git commit -m 'Prepare next offline riddle review from new candidates'
           git push origin HEAD:library/riddles-pilot-20261209
       - uses: actions/upload-artifact@v4
         with:
           name: zabavograd-riddles-next-review
-          path: editorial/review/riddles-review-next.html
+          path: editorial/review/riddles-review-pack-04.html
           retention-days: 30

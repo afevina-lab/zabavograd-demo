@@ -21,6 +21,17 @@ def prepare(rows):
         r.setdefault("answer_card",{"word_id":r["word_id"],"label":lemma,"form":"base","number":number,"case":"nomn","material_key":None,"binding_status":"base_word_linked"})
         r.setdefault("answer_form_review",{"status":"context_review_pending","note":"Проверьте точную отгадку по смыслу, согласованию и рифме. Не заменяйте её автоматически именительным падежом."})
         card=r["answer_card"]
+        if c.get("meaning") and r["answer_form_review"]["status"]=="context_review_pending":
+            r["answer_form_review"]["note"]+=" Уточните значение: "+str(c["meaning"])+"."
+        match=re.search(r"(?:^|\s)(для|без|из|от|до|около|у|к|ко|над|перед)\s*(?:…|\.{3})\s*[!?]?\s*$",r["text"],re.I)
+        if match and r["answer_form_review"]["status"]=="context_review_pending" and number in ("sing","plur"):
+            case={"к":"datv","ко":"datv","над":"ablt","перед":"ablt"}.get(match.group(1).lower(),"gent")
+            value=forms.get(case+"_"+number)
+            if value:
+                r["answer"]=r["answer_form"]=value
+                card["case"]=case
+                r["answer_form_review"]["status"]="context_suggestion"
+                r["answer_form_review"]["note"]+=" Предложена форма по предлогу; проверьте рифму."
         if card.get("form")!="base":
             card["material_key"]=card["label"]
             if card["form"]=="plural" and norm(forms.get("nomn_plur"))==norm(card["label"]):
