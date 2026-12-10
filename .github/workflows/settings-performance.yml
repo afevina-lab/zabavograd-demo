@@ -1,0 +1,47 @@
+name: Settings performance comparison (no deployment)
+on:
+  push:
+    branches: ['perf/settings-benchmark-20261210']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build identical-library before and after releases
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check pillow
+          git worktree add --detach "$RUNNER_TEMP/zg-before" e2c8e092462f7d126a41adeb8bcbe4d4fc67b437
+          git worktree add --detach "$RUNNER_TEMP/zg-after" 5915076d6dbeecc0251c944b651a56e52660a3ad
+          for variant in before after; do
+            (
+              cd "$RUNNER_TEMP/zg-$variant"
+              npm install --no-package-lock --ignore-scripts
+              node scripts/sync-runtime.cjs
+              node node_modules/vite/bin/vite.js build --base /zabavograd-demo/
+              python scripts/prepare-card-skins.py dist
+              sha256sum dist/library.json
+            )
+          done
+          cmp "$RUNNER_TEMP/zg-before/dist/library.json" "$RUNNER_TEMP/zg-after/dist/library.json"
+      - name: Compare browser timings (three independent navigations per game and version)
+        run: |
+          BEFORE_DIST="$RUNNER_TEMP/zg-before/dist" AFTER_DIST="$RUNNER_TEMP/zg-after/dist" node scripts/measure-settings-performance.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: settings-performance
+          path: ui-smoke/settings-performance/
+          if-no-files-found: warn
