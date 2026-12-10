@@ -117,22 +117,33 @@ def main():
     for f in Path("outputs/library-modules/entries/core").glob("*.json"):
         for row in json.loads(f.read_text()):
             cats[row["id"]]=row["fields"].get("categories",[])
+    illustrated=set()
+    for f in Path("outputs/library-modules/entries/illustrations").glob("*.json"):
+        for row in json.loads(f.read_text()):
+            if any(v.get("src") for sense in row["fields"].get("illustrations",{}).get("senses",[]) for v in sense.get("variants",[])):
+                illustrated.add(row["id"])
+    priority_groups=[("Человек/Одежда, обувь и аксессуары","Человек/Профессии","Человек/Люди","Человек/Части тела"),("Дом и быт","Игры, творчество и увлечения/Игрушки"),("Еда и напитки","Растительный мир и грибы"),("Общество и окружающая среда","Время и календарь","Природа и окружающий мир"),("Животный мир","Игры, творчество и увлечения")]
+    def gap_priority(w):
+        paths=[c.get("path","") for c in cats.get(w["id"],[]) if c.get("default_selection",True) and c.get("typicality") not in ("excluded","exclude")]
+        for i,group in enumerate(priority_groups):
+            if any(p==g or p.startswith(g+"/") for p in paths for g in group):return len(priority_groups)-i
+        return 0
     def rank(w):
         concrete=w["part_of_speech"]=="noun" and any(c.get("default_selection") and c.get("path","").split("/")[0] in {"Животный мир","Растительный мир и грибы","Еда и напитки","Дом и быт","Человек","Игры, творчество и увлечения","Природа и окружающий мир","Общество и окружающая среда"} for c in cats.get(w["id"],[]))
-        return (int(concrete),w["weight"] or 0)
+        return (int(w["id"] in illustrated),int(concrete),gap_priority(w),w["weight"] or 0)
     high={w["id"] for w in sorted(byid.values(),key=rank,reverse=True)[:500]}
     def cap(w):
         if norm(w["lemma"]) in BLOCK:return 0
         if norm(w["lemma"])=="мельница":return 1
-        return 10 if w["id"] in high else 3 if (w["weight"] or 0)>=60 else 1
+        return 10 if w["id"] in illustrated or w["id"] in high else 3 if (w["weight"] or 0)>=60 else 1
     old=json.loads((out/"candidates.json").read_text())
     previous=json.loads((out/"electronic-import-report.json").read_text()) if (out/"electronic-import-report.json").exists() else {}
     previous_index=json.loads((out/"electronic-candidates-index.json").read_text()) if (out/"electronic-candidates-index.json").exists() else []
     saved_electronic=sum(r.get("rights_status")=="owner_asserted_permission_unverified" for r in old)
     recovering=bool(previous_index) and not saved_electronic
     # Continue with wider coverage while retaining all previously reviewed and pending records.
-    batch_size=50
-    refill_size=15
+    batch_size=65
+    refill_size=25
     groups=collections.defaultdict(list);seen=set();stat=collections.Counter()
     lemma_counts=collections.Counter()
     rejected_path=out/"rejected-riddles.json"
@@ -144,15 +155,18 @@ def main():
     # Compare against the original reviewed snapshot for nearly identical rewrites.
     import difflib,subprocess
     rejected_texts=[]
-    review_path=out/"editorial-review-report.json"
-    if review_path.exists():
-        review=json.loads(review_path.read_text())
-        html=Path("editorial/review/riddles-review.html").read_text(encoding="utf-8")
-        snapshot_packet=json.loads(re.search(r'<script type="application/json" id="snapshot">(.*?)</script>',html,re.S).group(1))
-        assert snapshot_packet["blob_sha"]==review["source_blob_sha"]
-        snapshot=snapshot_packet["rows"]
-        assert len({r["id"] for r in snapshot}&rejected_ids)>=295
-        rejected_texts=[key(r["text"]) for r in snapshot if r["id"] in rejected_ids]
+    covered_rejects=set()
+    for review_file in sorted(Path("editorial/reviews").glob("riddle-decisions-*.json")):
+        packet=json.loads(review_file.read_text())
+        commit=packet["source_commit"]
+        path="outputs/riddle-library/candidates.json"
+        assert subprocess.check_output(["git","rev-parse",commit+":"+path],text=True).strip()==packet["source_blob_sha"]
+        snapshot=json.loads(subprocess.check_output(["git","show",commit+":"+path]))
+        for r in snapshot:
+            if r["id"] in rejected_ids:
+                covered_rejects.add(r["id"])
+                rejected_texts.append(key(r["text"]))
+    assert covered_rejects==rejected_ids, "Not all excluded texts recovered from reviewed snapshots"
     def rejected_match(k):
         if hashlib.sha256(k.encode()).hexdigest() in rejected_hashes:return "human_rejected_text"
         for oldkey in rejected_texts:
@@ -178,7 +192,11 @@ def main():
         label=norm(w["lemma"])
         if lemma_counts[label]>=10:stat["lemma_hard_cap"]+=1;return
         seen.add(k);groups[w["id"]].append(row);lemma_counts[label]+=1
-    for row in old:put(row)
+    for row in old:
+        if row.get("status")=="accepted":
+            k=key(row["text"]); assert row["id"] not in rejected_ids
+            seen.add(k);groups[row["word_id"]].append(row);lemma_counts[norm(row["lemma"])]+=1
+        else:put(row)
     report={"sources":{},"candidate_rights_status":"owner_asserted_permission_unverified","published_to_games":0}
     for host in (Z,R):
         info={"pages_checked":0,"pages_with_extracted_rows":0,"parsed":0,"candidate_words":[],"errors":[],"processed_word_ids":[],"recovery_pages":0,"refilled_word_ids":[],"refill_pages":0}
@@ -196,11 +214,11 @@ def main():
             prior=previous.get("sources",{}).get(host,{})
             prior_words=set(prior.get("candidate_words",[]))
             visited=set(prior.get("processed_word_ids",[]))
-            candidates=sorted((x for x in index.values() if cap(x[1])>len(groups[x[1]["id"]]) and not x[1]["meaning"]),key=lambda x:(len(groups[x[1]["id"]])==0,len(groups[x[1]["id"]])<3,len(groups[x[1]["id"]])<5,*rank(x[1]),-len(groups[x[1]["id"]]),x[1]["id"]),reverse=True)
+            candidates=sorted((x for x in index.values() if cap(x[1])>len(groups[x[1]["id"]]) and not x[1]["meaning"] and x[1]["part_of_speech"]=="noun"),key=lambda x:(int(x[1]["id"] in illustrated),len(groups[x[1]["id"]])==0,len(groups[x[1]["id"]])<3,gap_priority(x[1]),len(groups[x[1]["id"]])<5,x[1]["weight"] or 0,-len(groups[x[1]["id"]]),x[1]["id"]),reverse=True)
             recover=[x for x in candidates if recovering and x[1]["lemma"] in prior_words]
             refill_done=set(prior.get("refilled_word_ids",[]))
             additional=[x for x in candidates if x[1]["id"] not in visited and x[1]["lemma"] not in prior_words][:batch_size]
-            refill=[x for x in candidates if x[1]["id"] in visited and x[1]["id"] not in refill_done and x[1]["id"] in high][:refill_size]
+            refill=[x for x in candidates if x[1]["id"] in visited and x[1]["id"] not in refill_done and x[1]["id"] in illustrated][:refill_size]
             selected=recover+additional+refill
             refill_ids={w["id"] for _,w in refill}
             info["recovery_pages"]=len(recover)
@@ -217,7 +235,7 @@ def main():
                     if rows:info["pages_with_extracted_rows"]+=1;info["candidate_words"].append(w["lemma"])
                     # Prefer multi-line verse candidates and concise texts before the quota.
                     rows.sort(key=lambda x:preference(x[0]))
-                    target=min(cap(w),5) if len(groups[w["id"]])<5 else cap(w)
+                    target=min(cap(w),max(3,len(groups[w["id"]])+2)) if len(groups[w["id"]])<5 else len(groups[w["id"]])
                     for text,detail,sourceid in rows:
                         if len(groups[w["id"]])>=target or lemma_counts[norm(w["lemma"])]>=10:break
                         put({"id":"riddle-"+hashlib.sha256((key(text)+"|"+w["id"]).encode()).hexdigest()[:24],"word_id":w["id"],"lemma":w["lemma"],"answer":w["lemma"],"text":text,"source_id":SOURCES[host]["id"],"source_url":detail or url,"source_record_id":sourceid,"license":None,"rights_status":"owner_asserted_permission_unverified","status":"candidate","eligible_for_games":False,"form":"verse_candidate" if "\n" in text else "unclassified","difficulty":None,"quality":{"score":None,"status":"unverified","flags":["methodical_quality_unverified","rights_not_independently_verified"]},"length":{"words":len(text.split()),"characters":len(text),"lines":text.count("\n")+1},"short_clue_candidate":len(text.split())<=8})
@@ -228,11 +246,13 @@ def main():
         except (ValueError,OSError) as e:info["errors"].append({"reason":str(e)})
     result=[]
     for wid,rows in groups.items():
+        if not rows:continue
         rows.sort(key=lambda r:(r.get("status")!="accepted",r["id"] not in {x["id"] for x in old},preference(r["text"])))
-        result.extend(rows[:cap(byid[wid])])
-        stat["over_quota"]+=max(0,len(rows)-cap(byid[wid]))
+        limit=max(sum(r.get("status")=="accepted" for r in rows),cap(byid[wid]) if wid in byid else 0)
+        result.extend(rows[:limit])
+        stat["over_quota"]+=max(0,len(rows)-limit)
     count=collections.Counter(r["word_id"] for r in result)
-    assert all(count[wid]<=cap(byid[wid]) for wid in count)
+    assert all(n<=10 for n in count.values())
     assert all(n<=10 for n in collections.Counter(norm(r["lemma"]) for r in result).values())
     assert len({r["id"] for r in result})==len(result)
     assert not ({r["id"] for r in result}&rejected_ids)
@@ -240,6 +260,7 @@ def main():
     oldmap={r["id"]:r for r in old}
     assert all(r in result for r in old if r.get("status")=="accepted"), "Accepted record changed or lost"
     sourcecounts=collections.Counter(r["source_id"] for r in result)
+    assert any(r.get("status")=="candidate" for r in result), "No new riddles found"
     report["maximum_per_lemma"]=max(collections.Counter(norm(r["lemma"]) for r in result).values(),default=0)
     report["hard_cap_per_lemma"]=10
     report["human_accepted_retained"]=sum(r.get("status")=="accepted" for r in result)
