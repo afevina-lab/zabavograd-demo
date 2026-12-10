@@ -1,0 +1,73 @@
+name: Import approved riddles into canonical library
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-approved-riddles.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: library-canonical-enrichment
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validate and stage approved records
+        run: |
+          git fetch --no-tags --depth=1 origin f2b94b4240b4ae7237357d7887225c5c9bf6b811
+          node <<'NODE'
+          const fs=require('fs'),assert=require('node:assert/strict'),cp=require('node:child_process');
+          const source='f2b94b4240b4ae7237357d7887225c5c9bf6b811';
+          const read=p=>JSON.parse(cp.execFileSync('git',['show',source+':outputs/riddle-library/'+p],{maxBuffer:10*1024*1024}));
+          const rows=read('candidates.json').filter(r=>r.status==='accepted'),deny=read('rejected-riddles.json');
+          assert.equal(rows.length,511);assert.equal(new Set(rows.map(r=>r.id)).size,511);
+          const current=require('./scripts/library-source.cjs').readSource(),db=structuredClone(current.db),byId=new Map(db.entries.map(e=>[e.id,e]));
+          const denied=new Set(deny.map(r=>r.id)),missing=[],groups=new Map();
+          for(const r of rows){
+            assert(!denied.has(r.id));assert(r.text&&r.answer&&r.editorial_review?.status==='accepted');
+            if(!byId.has(r.word_id)){missing.push(r.id);continue;}
+            if(r.answer_illustration){
+              const e=byId.get(r.word_id),a=r.answer_illustration;
+              assert(e.illustrations.senses.some(s=>s.id===a.sense_id&&s.variants.some(v=>v.id===a.variant_id&&v.src===a.src)),'Missing exact illustration '+r.id);
+            }
+            if(!groups.has(r.word_id))groups.set(r.word_id,[]);
+            groups.get(r.word_id).push({...r,eligible_for_games:false});
+          }
+          assert.deepEqual(missing,[],'Unknown canonical word IDs');
+          for(const [id,records] of groups){
+            const e=byId.get(id),existing=e.riddles||[];
+            assert(Array.isArray(existing));const merged=new Map(existing.map(r=>[r.id,r]));
+            for(const r of records){if(merged.has(r.id))assert.deepEqual(merged.get(r.id),r);else merged.set(r.id,r);}
+            assert(merged.size<=10,'Riddle limit '+id);e.riddles=[...merged.values()];
+          }
+          const writer=require('./scripts/library-analysis-writer.cjs');
+          const changed=writer.verifyUpdate(current.db,db,{fields:['riddles'],ids:[...groups.keys()]});
+          if(changed){
+            const dest=process.env.RUNNER_TEMP+'/riddle-modules';
+            console.log(writer.stageVerified({db:current.db,manifest:require('./scripts/library-store.cjs').load(current.path).manifest,source_sha256:current.sha256},db,dest,{changed}));
+            fs.rmSync(current.path,{recursive:true});fs.renameSync(dest,current.path);
+          }
+          fs.mkdirSync('editorial/reviews',{recursive:true});
+          fs.writeFileSync('editorial/reviews/riddle-rejection-blocklist.json',JSON.stringify(deny,null,2)+'\n');
+          console.log(JSON.stringify({accepted:rows.length,words:groups.size,rejected:deny.length,changed}));
+          NODE
+      - name: Commit only validated changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/check-library-v2.cjs
+          git add outputs/library-modules editorial/reviews/riddle-rejection-blocklist.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Import 511 human-approved riddles into canonical library'
+          git push origin HEAD:main
+          gh workflow run visual-publish.yml --ref main
