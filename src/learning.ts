@@ -5,7 +5,7 @@ import {meetsDifficulty} from './speech-difficulty.ts';
 import {generateExerciseWords} from './exercise-generator.ts';
 import type {ExerciseOptions} from './exercise-types.ts';
 import {mathMaterial,exerciseGenerationLimit,type MathSettings} from './math-material.ts';
-import {contentKinds,effectivePatterns,matchesReading,materialCandidates,type ReadingOptions,type ContentKind,type Pattern} from './reading.ts';
+import {contentKinds,effectivePatterns,matchesReading,materialCandidates,syllableChains,syllableChainLength,type ReadingOptions,type ContentKind,type Pattern} from './reading.ts';
 import type {Word,Filters,SoundOccurrence as MaterialSoundOccurrence} from './material-types.ts';
 import {pickWords,materialSelectionBand} from './material-selection.ts';
 import {hasROpposition,canSelectAutomatically,isCanonicalMaterial,materialWeight} from './material-policy.ts';
@@ -14,7 +14,7 @@ export const positions=['начало','середина','конец','посл
 export type SoundOccurrence=MaterialSoundOccurrence;
 export type SoundPreference='exclude'|'neutral'|'prefer';
 export type SoundRule={allowAssimilation?:boolean;allowLetterMismatch?:boolean;allowWrittenTarget?:boolean;repeatPreference?:SoundPreference;clusterPreference?:SoundPreference;positions:string[];clusters:string[]|null;clusterDirections?:('before'|'after')[];atLeastTwo?:boolean;excludeMultiple?:boolean;searchClusters?:'any'|'only'|'without'};
-export type Learning={distractorMode?:'similar'|'varied';gameDifficulty?:1|2|3|4|5|6;gameDifficultyResolved?:1|2|3|4|5;materialDifficulty?:MaterialDifficulty;math?:Partial<MathSettings>;targetSlots?:Partial<Record<Pattern,number[]>>;reading?:Partial<ReadingOptions>;contentKinds?:ContentKind[];syllablePatterns?:Pattern[];categoryPaths?:string[];categoryPathsExact?:boolean;exercise?:ExerciseOptions;mode:'exercise'|'any'|'lexical'|'automation'|'differentiation'|'structure'|'search'|'reading'|'math';searchTarget?:'sound'|'letter';sounds:string[];rules:Record<string,SoundRule>;preferShared:boolean;sharedSoundPreference?:SoundPreference;excludedSounds?:string[];exclusionsEdited?:boolean;topics?:string[];subtopics?:Record<string,string[]>;additional?:{learning:Learning;filters:Filters}[];exclusions?:{learning:Learning;filters:Filters}[];selectionMode?:'automatic'|'approved';approvedWordIds?:string[]};
+export type Learning={distractorMode?:'similar'|'varied';gameDifficulty?:1|2|3|4|5|6;gameDifficultyResolved?:1|2|3|4|5;materialDifficulty?:MaterialDifficulty;math?:Partial<MathSettings>;targetSlots?:Partial<Record<Pattern,number[]>>;reading?:Partial<ReadingOptions>;contentKinds?:ContentKind[];syllablePatterns?:Pattern[];syllableChainLength?:number;categoryPaths?:string[];categoryPathsExact?:boolean;exercise?:ExerciseOptions;mode:'exercise'|'any'|'lexical'|'automation'|'differentiation'|'structure'|'search'|'reading'|'math';searchTarget?:'sound'|'letter';sounds:string[];rules:Record<string,SoundRule>;preferShared:boolean;sharedSoundPreference?:SoundPreference;excludedSounds?:string[];exclusionsEdited?:boolean;topics?:string[];subtopics?:Record<string,string[]>;additional?:{learning:Learning;filters:Filters}[];exclusions?:{learning:Learning;filters:Filters}[];selectionMode?:'automatic'|'approved';approvedWordIds?:string[]};
 export const initialLearning:Learning={materialDifficulty:6,mode:'any',sounds:[],rules:{},preferShared:false,excludedSounds:[]};
 export const defaultSoundRule=(mode:Learning['mode']):SoundRule=>({
   positions:mode==='search'?['начало','середина','конец']:['начало','середина','конец','после согласного','перед согласным'],
@@ -65,6 +65,7 @@ function soundRestriction(w:Word,s:string,rule:SoundRule):boolean{
 }
 function sharedTargets(w:Word,l:Learning){return l.sounds.filter(s=>presentTargetCount(w,s,l.rules[s]||defaultSoundRule(l.mode))>0).length;}
 function soundSelectionPriority(w:Word,l:Learning):number{
+ if(w.syllableParts?.length)return Math.max(...w.syllableParts.map(part=>soundSelectionPriority(part,l)));
  if(!isSpeechSelection(l))return 1;
  let score=0;
  for(const s of l.sounds){const r=l.rules[s]||defaultSoundRule(l.mode),rows=soundTargetOccurrences(w,s,r);if(r.repeatPreference==='prefer'&&rows.length>1)score++;if(r.clusterPreference==='prefer'&&rows.some(x=>matchesCluster(x.occurrence,x.sound,r)))score++;}
@@ -72,6 +73,7 @@ function soundSelectionPriority(w:Word,l:Learning):number{
  return 1+Math.min(3,score);
 }
 export function matchesSound(w:Word,s:string,learning:Learning):boolean{
+ if(w.syllableParts?.length)return w.syllableParts.some(part=>matchesSound(part,s,learning));
   const searching=learning.mode==='search';
   const rule=learning.rules[s]||defaultSoundRule(learning.mode);
   if(searching&&learning.searchTarget==='letter'){
@@ -111,6 +113,7 @@ export function containsExcludedSound(w:Word,sound:string):boolean{
  return !sound.endsWith("'")&&Boolean(w.sounds?.[sound+"'"]?.some(o=>o.eligibility==='before_soft_consonant'));
 }
 export function matchesMaterial(w:Word,f:Filters,l:Learning,applyDifficulty=true):boolean {
+ if(w.syllableParts?.length)return ['reading','automation','differentiation'].includes(l.mode)&&contentKinds(l).includes('syllables')&&w.syllableParts.length===syllableChainLength(l)&&w.syllableParts.every(part=>matchesMaterial(part,f,l,applyDifficulty));
  const structure=w.type===null?f.untyped:f.types.includes(w.type);
  const topics=l.topics??(f.topic?[f.topic]:[]);
  const lexical=l.categoryPaths!==undefined?matchesTopicSelection(w.categories,l.categoryPaths!,l.categoryPathsExact):topics.length>0&&topics.some(t=>w.topic===t&&(!l.subtopics?.[t]?.length||l.subtopics[t].includes(w.subcategory||'')));
@@ -151,7 +154,9 @@ export function learningPool(words:Word[],f:Filters,l:Learning,automatic=true){
   if(!speech&&(!['any','lexical'].includes(l.mode)||base.variants?.length||!w.variants?.length))return [];
   return [{...w,aliasOf:undefined,formOf:base.id,weight:w.formWeight??base.weight,categories:base.categories,topic:base.topic,subcategory:base.subcategory}];
  });
- const candidates=materialCandidates([...words,...variants],l).filter(w=>selected(w)&&inCategory(w)&&matchesMaterial(w,f,l,false)).map(profile).filter(withinMaterialLevel).map(w=>(l.mode==='lexical'||l.additional?.some(r=>r.learning.mode==='lexical'))?{...w,weight:materialWeight(w,true)}:w).filter(w=>manual||canSelectAutomatically(w));
+ const raw=materialCandidates([...words,...variants],l),length=syllableChainLength(l);
+ const source=length>1&&['reading','automation','differentiation'].includes(l.mode)&&contentKinds(l).includes('syllables')?[...raw.filter(w=>w.materialKind!=='syllables'),...syllableChains(raw.filter(w=>w.materialKind==='syllables'&&inCategory(w)&&matchesMaterial(w,f,l,false)),length)]:raw;
+ const candidates=source.filter(w=>selected(w)&&inCategory(w)&&matchesMaterial(w,f,l,false)).map(profile).filter(withinMaterialLevel).map(w=>(l.mode==='lexical'||l.additional?.some(r=>r.learning.mode==='lexical'))?{...w,weight:materialWeight(w,true)}:w).filter(w=>manual||canSelectAutomatically(w));
  const grouped=new Map<string,Word>();
  for(const w of candidates){const key=w.formOf??w.id,previous=grouped.get(key);
   if(!previous||(!previous.variants?.length&&w.variants?.length)||Boolean(previous.variants?.length)===Boolean(w.variants?.length)&&w.weight>previous.weight)grouped.set(key,w);

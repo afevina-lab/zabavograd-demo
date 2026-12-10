@@ -88,6 +88,25 @@ export function generateCombinations(l:Learning):Word[]{
  }
  return result;
 }
+export const syllableChainLength=(l:Learning)=>Math.min(4,Math.max(1,Math.round(l.syllableChainLength||1)));
+/** Each part has already passed the same sound/letter filters. Bound the pool without
+ * a Cartesian product; keep separately pronounced units and stable IDs. */
+export function syllableChains(parts:Word[],length:number):Word[]{
+ const groups=new Map<string,Word[]>(),out=new Map<string,Word>();
+ for(const part of parts){const pattern=part.syllablePattern||'';const bin=groups.get(pattern)||[];bin.push(part);groups.set(pattern,bin);}
+ for(const bin of groups.values()){
+  const n=bin.length;for(let i=0;i<Math.min(n,120);i++){
+   const start=Math.floor(i*n/Math.min(n,120));
+   for(const step of [1,-1,2]){
+    const chosen=Array.from({length},(_,j)=>bin[(start+j*step+n*length)%n]);
+    if(n>=length&&new Set(chosen.map(w=>w.id)).size!==length)continue;
+    const label=chosen.map(w=>w.label).join('–');
+    out.set(label,{...chosen[0],id:'chain:'+chosen.map(w=>w.id).join('|'),label,syllableParts:chosen,phonemes:chosen.every(w=>w.phonemes)?chosen.flatMap(w=>w.phonemes||[]):undefined,sounds:undefined});
+   }
+  }
+ }
+ return [...out.values()];
+}
 export function materialCandidates(words:Word[],l:Learning):Word[]{
  const letters:Word[]=l.mode==='reading'&&contentKinds(l).includes('letters')?readingOptions(l).available.map(label=>({id:'letter:'+label,label,materialKind:'letters',topic:null,subcategory:null,position:'',type:null,opposition:[],weight:100,images:0})):[];
  const generated=[...letters,...generateCombinations(l)].concat((l.additional||[]).flatMap(r=>materialCandidates([],r.learning)));
