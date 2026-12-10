@@ -6,6 +6,7 @@
 | --- | --- |
 | Цели, продукт, карта, приключения, кабинеты | [PROJECT.md](PROJECT.md) |
 | Утверждённые решения и уточнения по датам | [DECISIONS.md](DECISIONS.md) |
+| Целевое дерево учебных задач и настройки (10.12) | [LEARNING_DIRECTIONS_20261210.md](../docs/LEARNING_DIRECTIONS_20261210.md), [статус реализации](LEARNING_TASKS.md) |
 | Методические правила, данные и редактор | [LIBRARY_EDITOR.md](LIBRARY_EDITOR.md), [инструментарий](../docs/LIBRARY_TOOLKIT.md), [удалённые запросы](../docs/LIBRARY_REMOTE.md) |
 | Новое меню настроек, поиск, таймер и жизни | [SETTINGS_ALBUM_TZ_20261130.md](../docs/SETTINGS_ALBUM_TZ_20261130.md) |
 | Игровые механики и исключения | [GAMES.md](GAMES.md) |
