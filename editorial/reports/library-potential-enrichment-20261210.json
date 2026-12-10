@@ -1,0 +1,775 @@
+{
+  "source_sha256": "f3145cff24b593395986c3d380bc557a6fbb7115b63a5c7473b4581b2ec849b6",
+  "semantic": {
+    "added": 101,
+    "resolved": 0,
+    "addedRecords": [
+      [
+        "платье",
+        "is_a",
+        "одежда"
+      ],
+      [
+        "футболка",
+        "is_a",
+        "одежда"
+      ],
+      [
+        "брюки",
+        "is_a",
+        "одежда"
+      ],
+      [
+        "ботинок",
+        "is_a",
+        "обувь"
+      ],
+      [
+        "январь",
+        "is_a",
+        "месяц"
+      ],
+      [
+        "февраль",
+        "is_a",
+        "месяц"
+      ],
+      [
+        "март",
+        "is_a",
+        "месяц"
+      ],
+      [
+        "апрель",
+        "is_a",
+        "месяц"
+      ],
+      [
+        "май",
+        "is_a",
+        "месяц"
+      ],
+      [
+        "июнь",
+        "is_a",
+        "месяц"
+      ],
+      [
+        "июль",
+        "is_a",
+        "месяц"
+      ],
+      [
+        "август",
+        "is_a",
+        "месяц"
+      ],
+      [
+        "сентябрь",
+        "is_a",
+        "месяц"
+      ],
+      [
+        "октябрь",
+        "is_a",
+        "месяц"
+      ],
+      [
+        "ноябрь",
+        "is_a",
+        "месяц"
+      ],
+      [
+        "декабрь",
+        "is_a",
+        "месяц"
+      ],
+      [
+        "какао",
+        "is_a",
+        "напиток"
+      ],
+      [
+        "кисель",
+        "is_a",
+        "напиток"
+      ],
+      [
+        "лимонад",
+        "is_a",
+        "напиток"
+      ],
+      [
+        "телефон",
+        "used_for",
+        "звонить"
+      ],
+      [
+        "вешалка",
+        "used_for",
+        "вешать"
+      ],
+      [
+        "плечики",
+        "used_for",
+        "вешать"
+      ],
+      [
+        "будильник",
+        "used_for",
+        "будить"
+      ],
+      [
+        "спички",
+        "used_for",
+        "зажигать"
+      ],
+      [
+        "свеча",
+        "used_for",
+        "освещать"
+      ],
+      [
+        "зажигалка",
+        "used_for",
+        "зажигать"
+      ],
+      [
+        "топор",
+        "used_for",
+        "рубить"
+      ],
+      [
+        "обруч",
+        "used_for",
+        "крутить"
+      ],
+      [
+        "улица",
+        "part_of",
+        "город"
+      ],
+      [
+        "колос",
+        "part_of",
+        "пшеница"
+      ],
+      [
+        "магазин",
+        "typically_contains",
+        "товар"
+      ],
+      [
+        "аптека",
+        "typically_contains",
+        "лекарство"
+      ],
+      [
+        "контейнер",
+        "typically_contains",
+        "еда"
+      ],
+      [
+        "театр",
+        "typically_contains",
+        "сцена"
+      ],
+      [
+        "пельмени",
+        "made_from",
+        "тесто"
+      ],
+      [
+        "котлета",
+        "made_from",
+        "мясо"
+      ],
+      [
+        "бусы",
+        "is_a",
+        "украшение"
+      ],
+      [
+        "браслет",
+        "is_a",
+        "украшение"
+      ],
+      [
+        "старт",
+        "contrasts_with",
+        "финиш"
+      ],
+      [
+        "открывать",
+        "contrasts_with",
+        "закрывать"
+      ],
+      [
+        "туман",
+        "typically_has_property",
+        "густой"
+      ],
+      [
+        "пена",
+        "typically_has_property",
+        "воздушный"
+      ],
+      [
+        "яма",
+        "typically_has_property",
+        "глубокий"
+      ],
+      [
+        "заяц",
+        "eats",
+        "трава"
+      ],
+      [
+        "заяц",
+        "eats",
+        "кора"
+      ],
+      [
+        "белка",
+        "eats",
+        "орех"
+      ],
+      [
+        "белка",
+        "eats",
+        "семя"
+      ],
+      [
+        "ёж",
+        "eats",
+        "жук"
+      ],
+      [
+        "ёж",
+        "eats",
+        "червь"
+      ],
+      [
+        "корова",
+        "eats",
+        "трава"
+      ],
+      [
+        "корова",
+        "eats",
+        "сено"
+      ],
+      [
+        "лошадь",
+        "eats",
+        "сено"
+      ],
+      [
+        "овца",
+        "eats",
+        "трава"
+      ],
+      [
+        "овца",
+        "eats",
+        "сено"
+      ],
+      [
+        "коза",
+        "eats",
+        "трава"
+      ],
+      [
+        "коза",
+        "eats",
+        "сено"
+      ],
+      [
+        "курица",
+        "eats",
+        "зерно"
+      ],
+      [
+        "курица",
+        "eats",
+        "червь"
+      ],
+      [
+        "лягушка",
+        "eats",
+        "муха"
+      ],
+      [
+        "лягушка",
+        "eats",
+        "комар"
+      ],
+      [
+        "паук",
+        "eats",
+        "муха"
+      ],
+      [
+        "тигр",
+        "eats",
+        "мясо"
+      ],
+      [
+        "лев",
+        "eats",
+        "мясо"
+      ],
+      [
+        "волк",
+        "eats",
+        "мясо"
+      ],
+      [
+        "ласточка",
+        "eats",
+        "муха"
+      ],
+      [
+        "дятел",
+        "eats",
+        "насекомое"
+      ],
+      [
+        "кролик",
+        "eats",
+        "сено"
+      ],
+      [
+        "кролик",
+        "eats",
+        "трава"
+      ],
+      [
+        "хомяк",
+        "eats",
+        "зерно"
+      ],
+      [
+        "жираф",
+        "eats",
+        "лист"
+      ],
+      [
+        "слон",
+        "eats",
+        "трава"
+      ],
+      [
+        "слон",
+        "eats",
+        "лист"
+      ],
+      [
+        "врач",
+        "needs_tool",
+        "стетоскоп"
+      ],
+      [
+        "врач",
+        "needs_tool",
+        "термометр"
+      ],
+      [
+        "повар",
+        "needs_tool",
+        "кастрюля"
+      ],
+      [
+        "повар",
+        "needs_tool",
+        "сковорода"
+      ],
+      [
+        "повар",
+        "needs_tool",
+        "половник"
+      ],
+      [
+        "парикмахер",
+        "needs_tool",
+        "ножницы"
+      ],
+      [
+        "парикмахер",
+        "needs_tool",
+        "расчёска"
+      ],
+      [
+        "швея",
+        "needs_tool",
+        "игла"
+      ],
+      [
+        "швея",
+        "needs_tool",
+        "ножницы"
+      ],
+      [
+        "швея",
+        "needs_tool",
+        "швейная машина"
+      ],
+      [
+        "садовник",
+        "needs_tool",
+        "лейка"
+      ],
+      [
+        "садовник",
+        "needs_tool",
+        "лопата"
+      ],
+      [
+        "садовник",
+        "needs_tool",
+        "секатор"
+      ],
+      [
+        "фотограф",
+        "needs_tool",
+        "фотоаппарат"
+      ],
+      [
+        "скрипач",
+        "needs_tool",
+        "скрипка"
+      ],
+      [
+        "пианист",
+        "needs_tool",
+        "пианино"
+      ],
+      [
+        "барабанщик",
+        "needs_tool",
+        "барабан"
+      ],
+      [
+        "рыбак",
+        "needs_tool",
+        "удочка"
+      ],
+      [
+        "учитель",
+        "needs_tool",
+        "доска"
+      ],
+      [
+        "учитель",
+        "needs_tool",
+        "мел"
+      ],
+      [
+        "пекарь",
+        "needs_tool",
+        "печь"
+      ],
+      [
+        "почтальон",
+        "needs_tool",
+        "сумка"
+      ],
+      [
+        "белка",
+        "dwells_in",
+        "дупло"
+      ],
+      [
+        "кролик",
+        "dwells_in",
+        "нора"
+      ],
+      [
+        "мука",
+        "made_from",
+        "зерно"
+      ],
+      [
+        "сметана",
+        "made_from",
+        "сливки"
+      ],
+      [
+        "бумага",
+        "made_from",
+        "древесина"
+      ],
+      [
+        "сладкий",
+        "antonym",
+        "горький"
+      ],
+      [
+        "передний",
+        "antonym",
+        "задний"
+      ]
+    ],
+    "curation": {
+      "removed": 0,
+      "removedProposals": 0
+    }
+  },
+  "framesAdded": [
+    {
+      "verb": "читать",
+      "role": "patient",
+      "case": "acc",
+      "preposition": "",
+      "participants": 5
+    },
+    {
+      "verb": "рисовать",
+      "role": "instrument",
+      "case": "ins",
+      "preposition": "",
+      "participants": 3
+    },
+    {
+      "verb": "писать",
+      "role": "instrument",
+      "case": "ins",
+      "preposition": "",
+      "participants": 2
+    },
+    {
+      "verb": "резать",
+      "role": "instrument",
+      "case": "ins",
+      "preposition": "",
+      "participants": 2
+    },
+    {
+      "verb": "шить",
+      "role": "instrument",
+      "case": "ins",
+      "preposition": "",
+      "participants": 1
+    },
+    {
+      "verb": "вязать",
+      "role": "instrument",
+      "case": "ins",
+      "preposition": "",
+      "participants": 1
+    },
+    {
+      "verb": "копать",
+      "role": "instrument",
+      "case": "ins",
+      "preposition": "",
+      "participants": 1
+    },
+    {
+      "verb": "подметать",
+      "role": "instrument",
+      "case": "ins",
+      "preposition": "",
+      "participants": 2
+    },
+    {
+      "verb": "вытирать",
+      "role": "instrument",
+      "case": "ins",
+      "preposition": "",
+      "participants": 3
+    },
+    {
+      "verb": "поливать",
+      "role": "patient",
+      "case": "acc",
+      "preposition": "",
+      "participants": 2
+    },
+    {
+      "verb": "мыть",
+      "role": "patient",
+      "case": "acc",
+      "preposition": "",
+      "participants": 4
+    },
+    {
+      "verb": "чистить",
+      "role": "patient",
+      "case": "acc",
+      "preposition": "",
+      "participants": 2
+    },
+    {
+      "verb": "кормить",
+      "role": "patient",
+      "case": "acc",
+      "preposition": "",
+      "participants": 4
+    },
+    {
+      "verb": "помогать",
+      "role": "recipient",
+      "case": "dat",
+      "preposition": "",
+      "participants": 5
+    },
+    {
+      "verb": "дарить",
+      "role": "recipient",
+      "case": "dat",
+      "preposition": "",
+      "participants": 5
+    },
+    {
+      "verb": "играть",
+      "role": "instrument",
+      "case": "prep",
+      "preposition": "на",
+      "participants": 4
+    },
+    {
+      "verb": "играть",
+      "role": "companion",
+      "case": "ins",
+      "preposition": "с",
+      "participants": 4
+    },
+    {
+      "verb": "ехать",
+      "role": "destination",
+      "case": "acc",
+      "preposition": "в",
+      "participants": 4
+    },
+    {
+      "verb": "идти",
+      "role": "destination",
+      "case": "acc",
+      "preposition": "в",
+      "participants": 4
+    },
+    {
+      "verb": "гулять",
+      "role": "location",
+      "case": "prep",
+      "preposition": "в",
+      "participants": 3
+    },
+    {
+      "verb": "лежать",
+      "role": "location",
+      "case": "prep",
+      "preposition": "на",
+      "participants": 4
+    },
+    {
+      "verb": "сидеть",
+      "role": "location",
+      "case": "prep",
+      "preposition": "на",
+      "participants": 3
+    },
+    {
+      "verb": "прыгать",
+      "role": "source",
+      "case": "gen",
+      "preposition": "с",
+      "participants": 1
+    },
+    {
+      "verb": "пить",
+      "role": "source",
+      "case": "gen",
+      "preposition": "из",
+      "participants": 3
+    },
+    {
+      "verb": "есть",
+      "role": "instrument",
+      "case": "ins",
+      "preposition": "",
+      "participants": 2
+    },
+    {
+      "verb": "строить",
+      "role": "patient",
+      "case": "acc",
+      "preposition": "",
+      "participants": 3
+    },
+    {
+      "verb": "готовить",
+      "role": "patient",
+      "case": "acc",
+      "preposition": "",
+      "participants": 3
+    },
+    {
+      "verb": "стирать",
+      "role": "patient",
+      "case": "acc",
+      "preposition": "",
+      "participants": 3
+    },
+    {
+      "verb": "надевать",
+      "role": "patient",
+      "case": "acc",
+      "preposition": "",
+      "participants": 4
+    },
+    {
+      "verb": "снимать",
+      "role": "patient",
+      "case": "acc",
+      "preposition": "",
+      "participants": 4
+    }
+  ],
+  "framesSkipped": [],
+  "stage": {
+    "changed": 131,
+    "status": "validated_candidate_not_approved",
+    "source_sha256": "f3145cff24b593395986c3d380bc557a6fbb7115b63a5c7473b4581b2ec849b6",
+    "result_source_sha256": "1fc556dce59f9cf059a2db45dca60bb19b9e21d37a04d7f8eb3aff4317cdf4fd",
+    "delta": {
+      "added": [],
+      "removed": [],
+      "modified": [
+        "metadata.json",
+        "relation-order.json",
+        "relations/00.json",
+        "relations/01.json",
+        "relations/02.json",
+        "relations/03.json",
+        "relations/04.json",
+        "relations/05.json",
+        "relations/06.json",
+        "relations/07.json",
+        "relations/08.json",
+        "relations/09.json",
+        "relations/0a.json",
+        "relations/0b.json",
+        "relations/0c.json",
+        "relations/0d.json",
+        "relations/0f.json",
+        "relations/10.json",
+        "relations/11.json",
+        "relations/12.json",
+        "relations/13.json",
+        "relations/14.json",
+        "relations/15.json",
+        "relations/16.json",
+        "relations/17.json",
+        "relations/18.json",
+        "relations/19.json",
+        "relations/1a.json",
+        "relations/1b.json",
+        "relations/1c.json",
+        "relations/1d.json",
+        "relations/1f.json"
+      ]
+    }
+  }
+}

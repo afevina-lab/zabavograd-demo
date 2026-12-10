@@ -3058,5 +3058,1028 @@
     },
     "rows": 1434,
     "policy": "Exact matches omitted; full original is immutable in Git. Conflicting and novel values retained, not approval."
-  }
+  },
+  "speech_frames": [
+    {
+      "id": "frame-54d65e87e8773a5c468605e7",
+      "verb_id": "ru-action-20261109-0246",
+      "semantic_intent": "читать patient",
+      "roles": [
+        {
+          "role": "patient",
+          "case": "acc",
+          "preposition": "",
+          "required": true,
+          "allowed_entry_ids": [
+            "ru-noun-extra-20261109-040",
+            "candidate-lex-aee58a047fb76e59c7fce3ea",
+            "ru-pack77-20261125-pismo",
+            "candidate-lex-7ffe81a80c351b0e076a6d14",
+            "ru-r-add-d0b6d183d180d0bdd0b0d0bb"
+          ]
+        }
+      ],
+      "status": "verified",
+      "usable_for_generation": true,
+      "review": {
+        "sense_checked": true,
+        "grammar_checked": true,
+        "typical_for_children": true,
+        "independent_authoring": true,
+        "publication_clearance": true,
+        "human_reviewed": false
+      },
+      "attribution": {
+        "source": "editorial",
+        "source_revision": "potential-20261210-v1",
+        "editorial_derivation": true
+      },
+      "note": "Независимо составленная общеупотребительная модель; точные однозначные словарные идентификаторы."
+    },
+    {
+      "id": "frame-1708e766b6c8179f20e0298d",
+      "verb_id": "ru-action-20261109-0187",
+      "semantic_intent": "рисовать instrument",
+      "roles": [
+        {
+          "role": "instrument",
+          "case": "ins",
+          "preposition": "",
+          "required": true,
+          "allowed_entry_ids": [
+            "ru-r-025",
+            "ru-new-20261102-0044",
+            "ru-noun-extra-20261109-045"
+          ]
+        }
+      ],
+      "status": "verified",
+      "usable_for_generation": true,
+      "review": {
+        "sense_checked": true,
+        "grammar_checked": true,
+        "typical_for_children": true,
+        "independent_authoring": true,
+        "publication_clearance": true,
+        "human_reviewed": false
+      },
+      "attribution": {
+        "source": "editorial",
+        "source_revision": "potential-20261210-v1",
+        "editorial_derivation": true
+      },
+      "note": "Независимо составленная общеупотребительная модель; точные однозначные словарные идентификаторы."
+    },
+    {
+      "id": "frame-174a1be968e79731c93e5aee",
+      "verb_id": "ru-action-20261109-0128",
+      "semantic_intent": "писать instrument",
+      "roles": [
+        {
+          "role": "instrument",
+          "case": "ins",
+          "preposition": "",
+          "required": true,
+          "allowed_entry_ids": [
+            "ru-r-025",
+            "ru-noun-extra-20261109-045"
+          ]
+        }
+      ],
+      "status": "verified",
+      "usable_for_generation": true,
+      "review": {
+        "sense_checked": true,
+        "grammar_checked": true,
+        "typical_for_children": true,
+        "independent_authoring": true,
+        "publication_clearance": true,
+        "human_reviewed": false
+      },
+      "attribution": {
+        "source": "editorial",
+        "source_revision": "potential-20261210-v1",
+        "editorial_derivation": true
+      },
+      "note": "Независимо составленная общеупотребительная модель; точные однозначные словарные идентификаторы."
+    },
+    {
+      "id": "frame-ae99ed92be5933ba4e848973",
+      "verb_id": "ru-sem-20261105-8e48d4c",
+      "semantic_intent": "резать instrument",
+      "roles": [
+        {
+          "role": "instrument",
+          "case": "ins",
+          "preposition": "",
+          "required": true,
+          "allowed_entry_ids": [
+            "ru-home-20261105-a7f282c0",
+            "ru-home-20261105-62ced432"
+          ]
+        }
+      ],
+      "status": "verified",
+      "usable_for_generation": true,
+      "review": {
+        "sense_checked": true,
+        "grammar_checked": true,
+        "typical_for_children": true,
+        "independent_authoring": true,
+        "publication_clearance": true,
+        "human_reviewed": false
+      },
+      "attribution": {
+        "source": "editorial",
+        "source_revision": "potential-20261210-v1",
+        "editorial_derivation": true
+      },
+      "note": "Независимо составленная общеупотребительная модель; точные однозначные словарные идентификаторы."
+    },
+    {
+      "id": "frame-f153a1c007d4d28bc202b606",
+      "verb_id": "ru-action-20261109-0250",
+      "semantic_intent": "шить instrument",
+      "roles": [
+        {
+          "role": "instrument",
+          "case": "ins",
+          "preposition": "",
+          "required": true,
+          "allowed_entry_ids": [
+            "candidate-lex-4dc02d300ff8543b1ef08a8a"
+          ]
+        }
+      ],
+      "status": "verified",
+      "usable_for_generation": true,
+      "review": {
+        "sense_checked": true,
+        "grammar_checked": true,
+        "typical_for_children": true,
+        "independent_authoring": true,
+        "publication_clearance": true,
+        "human_reviewed": false
+      },
+      "attribution": {
+        "source": "editorial",
+        "source_revision": "potential-20261210-v1",
+        "editorial_derivation": true
+      },
+      "note": "Независимо составленная общеупотребительная модель; точные однозначные словарные идентификаторы."
+    },
+    {
+      "id": "frame-837cfa4ce5f94531757f008f",
+      "verb_id": "ru-action-20261109-0022",
+      "semantic_intent": "вязать instrument",
+      "roles": [
+        {
+          "role": "instrument",
+          "case": "ins",
+          "preposition": "",
+          "required": true,
+          "allowed_entry_ids": [
+            "ru-noun-import-20261115-kryuchok"
+          ]
+        }
+      ],
+      "status": "verified",
+      "usable_for_generation": true,
+      "review": {
+        "sense_checked": true,
+        "grammar_checked": true,
+        "typical_for_children": true,
+        "independent_authoring": true,
+        "publication_clearance": true,
+        "human_reviewed": false
+      },
+      "attribution": {
+        "source": "editorial",
+        "source_revision": "potential-20261210-v1",
+        "editorial_derivation": true
+      },
+      "note": "Независимо составленная общеупотребительная модель; точные однозначные словарные идентификаторы."
+    },
+    {
+      "id": "frame-97c19c1c67fce8c6f9d8ba96",
+      "verb_id": "ru-action-20261109-0073",
+      "semantic_intent": "копать instrument",
+      "roles": [
+        {
+          "role": "instrument",
+          "case": "ins",
+          "preposition": "",
+          "required": true,
+          "allowed_entry_ids": [
+            "ru-home-20261105-85858c77"
+          ]
+        }
+      ],
+      "status": "verified",
+      "usable_for_generation": true,
+      "review": {
+        "sense_checked": true,
+        "grammar_checked": true,
+        "typical_for_children": true,
+        "independent_authoring": true,
+        "publication_clearance": true,
+        "human_reviewed": false
+      },
+      "attribution": {
+        "source": "editorial",
+        "source_revision": "potential-20261210-v1",
+        "editorial_derivation": true
+      },
+      "note": "Независимо составленная общеупотребительная модель; точные однозначные словарные идентификаторы."
+    },
+    {
+      "id": "frame-b9a786024a77a0aa22102a49",
+      "verb_id": "ru-sem-20261105-821ed302",
+      "semantic_intent": "подметать instrument",
+      "roles": [
+        {
+          "role": "instrument",
+          "case": "ins",
+          "preposition": "",
+          "required": true,
+          "allowed_entry_ids": [
+            "ru-home-20261105-1166080b",
+            "ru-home-20261105-6329bf55"
+          ]
+        }
+      ],
+      "status": "verified",
+      "usable_for_generation": true,
+      "review": {
+        "sense_checked": true,
+        "grammar_checked": true,
+        "typical_for_children": true,
+        "independent_authoring": true,
+        "publication_clearance": true,
+        "human_reviewed": false
+      },
+      "attribution": {
+        "source": "editorial",
+        "source_revision": "potential-20261210-v1",
+        "editorial_derivation": true
+      },
+      "note": "Независимо составленная общеупотребительная модель; точные однозначные словарные идентификаторы."
+    },
+    {
+      "id": "frame-0f2cadc24db665bea97d69e5",
+      "verb_id": "ru-sem-20261105-2fc0c409",
+      "semantic_intent": "вытирать instrument",
+      "roles": [
+        {
+          "role": "instrument",
+          "case": "ins",
+          "preposition": "",
+          "required": true,
+          "allowed_entry_ids": [
+            "ru-home-20261105-9ee9a0f2",
+            "ru-home-20261105-1703889",
+            "ru-home-20261105-6f93de3a"
+          ]
+        }
+      ],
+      "status": "verified",
+      "usable_for_generation": true,
+      "review": {
+        "sense_checked": true,
+        "grammar_checked": true,
+        "typical_for_children": true,
+        "independent_authoring": true,
+        "publication_clearance": true,
+        "human_reviewed": false
+      },
+      "attribution": {
+        "source": "editorial",
+        "source_revision": "potential-20261210-v1",
+        "editorial_derivation": true
+      },
+      "note": "Независимо составленная общеупотребительная модель; точные однозначные словарные идентификаторы."
+    },
+    {
+      "id": "frame-35894e0fd91ef52e46304ad1",
+      "verb_id": "ru-action-20261109-0141",
+      "semantic_intent": "поливать patient",
+      "roles": [
+        {
+          "role": "patient",
+          "case": "acc",
+          "preposition": "",
+          "required": true,
+          "allowed_entry_ids": [
+            "ru-plant-20261104-d180d0b0d181d182d0b5d0bdd0b8d0b5",
+            "modular-noun-f3e407d94948df30b0d8a9cc"
+          ]
+        }
+      ],
+      "status": "verified",
+      "usable_for_generation": true,
+      "review": {
+        "sense_checked": true,
+        "grammar_checked": true,
+        "typical_for_children": true,
+        "independent_authoring": true,
+        "publication_clearance": true,
+        "human_reviewed": false
+      },
+      "attribution": {
+        "source": "editorial",
+        "source_revision": "potential-20261210-v1",
+        "editorial_derivation": true
+      },
+      "note": "Независимо составленная общеупотребительная модель; точные однозначные словарные идентификаторы."
+    },
+    {
+      "id": "frame-5a524cbb360dfcd1199eaacb",
+      "verb_id": "ru-sem-20261105-57222209",
+      "semantic_intent": "мыть patient",
+      "roles": [
+        {
+          "role": "patient",
+          "case": "acc",
+          "preposition": "",
+          "required": true,
+          "allowed_entry_ids": [
+            "ru-r-068",
+            "ru-gen-20261104-dishes",
+            "ru-home-20261105-259cc695",
+            "ru-home-20261105-6f1d7df8"
+          ]
+        }
+      ],
+      "status": "verified",
+      "usable_for_generation": true,
+      "review": {
+        "sense_checked": true,
+        "grammar_checked": true,
+        "typical_for_children": true,
+        "independent_authoring": true,
+        "publication_clearance": true,
+        "human_reviewed": false
+      },
+      "attribution": {
+        "source": "editorial",
+        "source_revision": "potential-20261210-v1",
+        "editorial_derivation": true
+      },
+      "note": "Независимо составленная общеупотребительная модель; точные однозначные словарные идентификаторы."
+    },
+    {
+      "id": "frame-1636b6ff9f063e43ff3692ab",
+      "verb_id": "ru-sem-20261105-45f4b504",
+      "semantic_intent": "чистить patient",
+      "roles": [
+        {
+          "role": "patient",
+          "case": "acc",
+          "preposition": "",
+          "required": true,
+          "allowed_entry_ids": [
+            "lex-v2-d0b7d183d0b1",
+            "ru-r-046"
+          ]
+        }
+      ],
+      "status": "verified",
+      "usable_for_generation": true,
+      "review": {
+        "sense_checked": true,
+        "grammar_checked": true,
+        "typical_for_children": true,
+        "independent_authoring": true,
+        "publication_clearance": true,
+        "human_reviewed": false
+      },
+      "attribution": {
+        "source": "editorial",
+        "source_revision": "potential-20261210-v1",
+        "editorial_derivation": true
+      },
+      "note": "Независимо составленная общеупотребительная модель; точные однозначные словарные идентификаторы."
+    },
+    {
+      "id": "frame-ac80371f77fb550fe6884610",
+      "verb_id": "ru-new-20261102-0082",
+      "semantic_intent": "кормить patient",
+      "roles": [
+        {
+          "role": "patient",
+          "case": "acc",
+          "preposition": "",
+          "required": true,
+          "allowed_entry_ids": [
+            "lex-v2-d181d0bed0b1d0b0d0bad0b0",
+            "lex-v2-d0bad0bed188d0bad0b0",
+            "ru-r-041",
+            "lex-v2-d0bad183d180d0b8d186d0b0"
+          ]
+        }
+      ],
+      "status": "verified",
+      "usable_for_generation": true,
+      "review": {
+        "sense_checked": true,
+        "grammar_checked": true,
+        "typical_for_children": true,
+        "independent_authoring": true,
+        "publication_clearance": true,
+        "human_reviewed": false
+      },
+      "attribution": {
+        "source": "editorial",
+        "source_revision": "potential-20261210-v1",
+        "editorial_derivation": true
+      },
+      "note": "Независимо составленная общеупотребительная модель; точные однозначные словарные идентификаторы."
+    },
+    {
+      "id": "frame-caae0bdf1ca90e6e17e00aed",
+      "verb_id": "ru-action-20261109-0145",
+      "semantic_intent": "помогать recipient",
+      "roles": [
+        {
+          "role": "recipient",
+          "case": "dat",
+          "preposition": "",
+          "required": true,
+          "allowed_entry_ids": [
+            "lex-v2-d0bcd0b0d0bcd0b0",
+            "lex-v2-d0bfd0b0d0bfd0b0",
+            "lex-v2-d0b1d0b0d0b1d183d188d0bad0b0",
+            "lex-v2-d0b4d0b5d0b4d183d188d0bad0b0",
+            "ru-r-add-d0b4d180d183d0b7d18cd18f"
+          ]
+        }
+      ],
+      "status": "verified",
+      "usable_for_generation": true,
+      "review": {
+        "sense_checked": true,
+        "grammar_checked": true,
+        "typical_for_children": true,
+        "independent_authoring": true,
+        "publication_clearance": true,
+        "human_reviewed": false
+      },
+      "attribution": {
+        "source": "editorial",
+        "source_revision": "potential-20261210-v1",
+        "editorial_derivation": true
+      },
+      "note": "Независимо составленная общеупотребительная модель; точные однозначные словарные идентификаторы."
+    },
+    {
+      "id": "frame-7f4b8a4a42ee828249e52dd5",
+      "verb_id": "ru-action-20261109-0029",
+      "semantic_intent": "дарить recipient",
+      "roles": [
+        {
+          "role": "recipient",
+          "case": "dat",
+          "preposition": "",
+          "required": true,
+          "allowed_entry_ids": [
+            "lex-v2-d0bcd0b0d0bcd0b0",
+            "lex-v2-d0b1d0b0d0b1d183d188d0bad0b0",
+            "ru-r-add-d0b4d180d183d0b7d18cd18f",
+            "ru-r-add-d181d0b5d181d182d180d0b0",
+            "ru-new-20261102-0060"
+          ]
+        }
+      ],
+      "status": "verified",
+      "usable_for_generation": true,
+      "review": {
+        "sense_checked": true,
+        "grammar_checked": true,
+        "typical_for_children": true,
+        "independent_authoring": true,
+        "publication_clearance": true,
+        "human_reviewed": false
+      },
+      "attribution": {
+        "source": "editorial",
+        "source_revision": "potential-20261210-v1",
+        "editorial_derivation": true
+      },
+      "note": "Независимо составленная общеупотребительная модель; точные однозначные словарные идентификаторы."
+    },
+    {
+      "id": "frame-006b4befed5dd36bf0f7c0d9",
+      "verb_id": "ru-action-20261109-0060",
+      "semantic_intent": "играть на instrument",
+      "roles": [
+        {
+          "role": "instrument",
+          "case": "prep",
+          "preposition": "на",
+          "required": true,
+          "allowed_entry_ids": [
+            "ru-noun-20261109-0048",
+            "ru-noun-20261109-0049",
+            "ru-r-012",
+            "ru-r-003"
+          ]
+        }
+      ],
+      "status": "verified",
+      "usable_for_generation": true,
+      "review": {
+        "sense_checked": true,
+        "grammar_checked": true,
+        "typical_for_children": true,
+        "independent_authoring": true,
+        "publication_clearance": true,
+        "human_reviewed": false
+      },
+      "attribution": {
+        "source": "editorial",
+        "source_revision": "potential-20261210-v1",
+        "editorial_derivation": true
+      },
+      "note": "Независимо составленная общеупотребительная модель; точные однозначные словарные идентификаторы."
+    },
+    {
+      "id": "frame-4a5a30950428b28ff2f43f78",
+      "verb_id": "ru-action-20261109-0060",
+      "semantic_intent": "играть с companion",
+      "roles": [
+        {
+          "role": "companion",
+          "case": "ins",
+          "preposition": "с",
+          "required": true,
+          "allowed_entry_ids": [
+            "ru-r-add-d0b4d180d183d0b7d18cd18f",
+            "ru-new-20261102-0061",
+            "ru-new-20261102-0060",
+            "ru-r-add-d181d0b5d181d182d180d0b0"
+          ]
+        }
+      ],
+      "status": "verified",
+      "usable_for_generation": true,
+      "review": {
+        "sense_checked": true,
+        "grammar_checked": true,
+        "typical_for_children": true,
+        "independent_authoring": true,
+        "publication_clearance": true,
+        "human_reviewed": false
+      },
+      "attribution": {
+        "source": "editorial",
+        "source_revision": "potential-20261210-v1",
+        "editorial_derivation": true
+      },
+      "note": "Независимо составленная общеупотребительная модель; точные однозначные словарные идентификаторы."
+    },
+    {
+      "id": "frame-e3c588a47cdc8c4c76751929",
+      "verb_id": "ru-action-20261109-0042",
+      "semantic_intent": "ехать в destination",
+      "roles": [
+        {
+          "role": "destination",
+          "case": "acc",
+          "preposition": "в",
+          "required": true,
+          "allowed_entry_ids": [
+            "candidate-lex-7d93d6c6522c781854998e3d",
+            "ru-noun-20261109-0089",
+            "ru-noun-extra-20261109-025",
+            "ru-noun-20261109-0085"
+          ]
+        }
+      ],
+      "status": "verified",
+      "usable_for_generation": true,
+      "review": {
+        "sense_checked": true,
+        "grammar_checked": true,
+        "typical_for_children": true,
+        "independent_authoring": true,
+        "publication_clearance": true,
+        "human_reviewed": false
+      },
+      "attribution": {
+        "source": "editorial",
+        "source_revision": "potential-20261210-v1",
+        "editorial_derivation": true
+      },
+      "note": "Независимо составленная общеупотребительная модель; точные однозначные словарные идентификаторы."
+    },
+    {
+      "id": "frame-06a026f951acd9c9941acb99",
+      "verb_id": "ru-action-20261109-0061",
+      "semantic_intent": "идти в destination",
+      "roles": [
+        {
+          "role": "destination",
+          "case": "acc",
+          "preposition": "в",
+          "required": true,
+          "allowed_entry_ids": [
+            "ru-noun-extra-20261109-025",
+            "ru-noun-20261109-0085",
+            "ru-noun-20261109-0084",
+            "ru-noun-20261109-0091"
+          ]
+        }
+      ],
+      "status": "verified",
+      "usable_for_generation": true,
+      "review": {
+        "sense_checked": true,
+        "grammar_checked": true,
+        "typical_for_children": true,
+        "independent_authoring": true,
+        "publication_clearance": true,
+        "human_reviewed": false
+      },
+      "attribution": {
+        "source": "editorial",
+        "source_revision": "potential-20261210-v1",
+        "editorial_derivation": true
+      },
+      "note": "Независимо составленная общеупотребительная модель; точные однозначные словарные идентификаторы."
+    },
+    {
+      "id": "frame-87697595b011b45b45efa18b",
+      "verb_id": "ru-action-20261109-0027",
+      "semantic_intent": "гулять в location",
+      "roles": [
+        {
+          "role": "location",
+          "case": "prep",
+          "preposition": "в",
+          "required": true,
+          "allowed_entry_ids": [
+            "ru-noun-20261109-0084",
+            "ru-noun-20261109-0091",
+            "modular-noun-e4b16ee4be9e8cdeab4548ad"
+          ]
+        }
+      ],
+      "status": "verified",
+      "usable_for_generation": true,
+      "review": {
+        "sense_checked": true,
+        "grammar_checked": true,
+        "typical_for_children": true,
+        "independent_authoring": true,
+        "publication_clearance": true,
+        "human_reviewed": false
+      },
+      "attribution": {
+        "source": "editorial",
+        "source_revision": "potential-20261210-v1",
+        "editorial_derivation": true
+      },
+      "note": "Независимо составленная общеупотребительная модель; точные однозначные словарные идентификаторы."
+    },
+    {
+      "id": "frame-f556a99afc043f809601cee3",
+      "verb_id": "ru-action-20261109-0081",
+      "semantic_intent": "лежать на location",
+      "roles": [
+        {
+          "role": "location",
+          "case": "prep",
+          "preposition": "на",
+          "required": true,
+          "allowed_entry_ids": [
+            "ru-r-add-d0bad180d0bed0b2d0b0d182d18c",
+            "ru-home-20261105-c54e368a",
+            "ru-home-20261105-7f2d4b7",
+            "ru-r-extra-014"
+          ]
+        }
+      ],
+      "status": "verified",
+      "usable_for_generation": true,
+      "review": {
+        "sense_checked": true,
+        "grammar_checked": true,
+        "typical_for_children": true,
+        "independent_authoring": true,
+        "publication_clearance": true,
+        "human_reviewed": false
+      },
+      "attribution": {
+        "source": "editorial",
+        "source_revision": "potential-20261210-v1",
+        "editorial_derivation": true
+      },
+      "note": "Независимо составленная общеупотребительная модель; точные однозначные словарные идентификаторы."
+    },
+    {
+      "id": "frame-12c61336b9b415abffdb6cce",
+      "verb_id": "ru-action-20261109-0193",
+      "semantic_intent": "сидеть на location",
+      "roles": [
+        {
+          "role": "location",
+          "case": "prep",
+          "preposition": "на",
+          "required": true,
+          "allowed_entry_ids": [
+            "ru-home-20261105-83f6f264",
+            "image-pack-20261123-1b7d9df0e6b5",
+            "ru-home-20261105-c54e368a"
+          ]
+        }
+      ],
+      "status": "verified",
+      "usable_for_generation": true,
+      "review": {
+        "sense_checked": true,
+        "grammar_checked": true,
+        "typical_for_children": true,
+        "independent_authoring": true,
+        "publication_clearance": true,
+        "human_reviewed": false
+      },
+      "attribution": {
+        "source": "editorial",
+        "source_revision": "potential-20261210-v1",
+        "editorial_derivation": true
+      },
+      "note": "Независимо составленная общеупотребительная модель; точные однозначные словарные идентификаторы."
+    },
+    {
+      "id": "frame-05d414e7762f9fc726239657",
+      "verb_id": "ru-new-20261102-0081",
+      "semantic_intent": "прыгать с source",
+      "roles": [
+        {
+          "role": "source",
+          "case": "gen",
+          "preposition": "с",
+          "required": true,
+          "allowed_entry_ids": [
+            "image-pack-20261123-1b7d9df0e6b5"
+          ]
+        }
+      ],
+      "status": "verified",
+      "usable_for_generation": true,
+      "review": {
+        "sense_checked": true,
+        "grammar_checked": true,
+        "typical_for_children": true,
+        "independent_authoring": true,
+        "publication_clearance": true,
+        "human_reviewed": false
+      },
+      "attribution": {
+        "source": "editorial",
+        "source_revision": "potential-20261210-v1",
+        "editorial_derivation": true
+      },
+      "note": "Независимо составленная общеупотребительная модель; точные однозначные словарные идентификаторы."
+    },
+    {
+      "id": "frame-c1d12ed0f7484f132e00c0dd",
+      "verb_id": "ru-action-20261109-0129",
+      "semantic_intent": "пить из source",
+      "roles": [
+        {
+          "role": "source",
+          "case": "gen",
+          "preposition": "из",
+          "required": true,
+          "allowed_entry_ids": [
+            "ru-home-20261105-6f1d7df8",
+            "ru-home-20261105-1e2c3905",
+            "ru-r-043"
+          ]
+        }
+      ],
+      "status": "verified",
+      "usable_for_generation": true,
+      "review": {
+        "sense_checked": true,
+        "grammar_checked": true,
+        "typical_for_children": true,
+        "independent_authoring": true,
+        "publication_clearance": true,
+        "human_reviewed": false
+      },
+      "attribution": {
+        "source": "editorial",
+        "source_revision": "potential-20261210-v1",
+        "editorial_derivation": true
+      },
+      "note": "Независимо составленная общеупотребительная модель; точные однозначные словарные идентификаторы."
+    },
+    {
+      "id": "frame-45770205a100c5695a502c85",
+      "verb_id": "ru-action-20261109-0041",
+      "semantic_intent": "есть instrument",
+      "roles": [
+        {
+          "role": "instrument",
+          "case": "ins",
+          "preposition": "",
+          "required": true,
+          "allowed_entry_ids": [
+            "ru-home-20261105-5423908",
+            "ru-home-20261105-5eb96006"
+          ]
+        }
+      ],
+      "status": "verified",
+      "usable_for_generation": true,
+      "review": {
+        "sense_checked": true,
+        "grammar_checked": true,
+        "typical_for_children": true,
+        "independent_authoring": true,
+        "publication_clearance": true,
+        "human_reviewed": false
+      },
+      "attribution": {
+        "source": "editorial",
+        "source_revision": "potential-20261210-v1",
+        "editorial_derivation": true
+      },
+      "note": "Независимо составленная общеупотребительная модель; точные однозначные словарные идентификаторы."
+    },
+    {
+      "id": "frame-7dd3d7eb65158181f521d91f",
+      "verb_id": "ru-new-20261102-0080",
+      "semantic_intent": "строить patient",
+      "roles": [
+        {
+          "role": "patient",
+          "case": "acc",
+          "preposition": "",
+          "required": true,
+          "allowed_entry_ids": [
+            "ru-home-20261105-8bcb0907",
+            "ru-noun-20261109-0080",
+            "candidate-lex-82cce4d855d63d7eebf34deb"
+          ]
+        }
+      ],
+      "status": "verified",
+      "usable_for_generation": true,
+      "review": {
+        "sense_checked": true,
+        "grammar_checked": true,
+        "typical_for_children": true,
+        "independent_authoring": true,
+        "publication_clearance": true,
+        "human_reviewed": false
+      },
+      "attribution": {
+        "source": "editorial",
+        "source_revision": "potential-20261210-v1",
+        "editorial_derivation": true
+      },
+      "note": "Независимо составленная общеупотребительная модель; точные однозначные словарные идентификаторы."
+    },
+    {
+      "id": "frame-d807437c5a1a78038d142033",
+      "verb_id": "ru-sem-20261105-4d408d13",
+      "semantic_intent": "готовить patient",
+      "roles": [
+        {
+          "role": "patient",
+          "case": "acc",
+          "preposition": "",
+          "required": true,
+          "allowed_entry_ids": [
+            "ru-noun-20261109-0061",
+            "ru-noun-20261109-0062",
+            "ru-noun-20261109-0063"
+          ]
+        }
+      ],
+      "status": "verified",
+      "usable_for_generation": true,
+      "review": {
+        "sense_checked": true,
+        "grammar_checked": true,
+        "typical_for_children": true,
+        "independent_authoring": true,
+        "publication_clearance": true,
+        "human_reviewed": false
+      },
+      "attribution": {
+        "source": "editorial",
+        "source_revision": "potential-20261210-v1",
+        "editorial_derivation": true
+      },
+      "note": "Независимо составленная общеупотребительная модель; точные однозначные словарные идентификаторы."
+    },
+    {
+      "id": "frame-2250b236af02a563f2a244c1",
+      "verb_id": "ru-sem-20261105-aca36a39",
+      "semantic_intent": "стирать patient",
+      "roles": [
+        {
+          "role": "patient",
+          "case": "acc",
+          "preposition": "",
+          "required": true,
+          "allowed_entry_ids": [
+            "ru-r-067",
+            "ru-noun-20261109-0001",
+            "ru-home-20261105-9ee9a0f2"
+          ]
+        }
+      ],
+      "status": "verified",
+      "usable_for_generation": true,
+      "review": {
+        "sense_checked": true,
+        "grammar_checked": true,
+        "typical_for_children": true,
+        "independent_authoring": true,
+        "publication_clearance": true,
+        "human_reviewed": false
+      },
+      "attribution": {
+        "source": "editorial",
+        "source_revision": "potential-20261210-v1",
+        "editorial_derivation": true
+      },
+      "note": "Независимо составленная общеупотребительная модель; точные однозначные словарные идентификаторы."
+    },
+    {
+      "id": "frame-c8788aabbcd27cd5b3b3bb38",
+      "verb_id": "ru-action-20261109-0098",
+      "semantic_intent": "надевать patient",
+      "roles": [
+        {
+          "role": "patient",
+          "case": "acc",
+          "preposition": "",
+          "required": true,
+          "allowed_entry_ids": [
+            "ru-noun-20261109-0011",
+            "ru-r-045",
+            "ru-noun-20261109-0008",
+            "ru-noun-20261109-0001"
+          ]
+        }
+      ],
+      "status": "verified",
+      "usable_for_generation": true,
+      "review": {
+        "sense_checked": true,
+        "grammar_checked": true,
+        "typical_for_children": true,
+        "independent_authoring": true,
+        "publication_clearance": true,
+        "human_reviewed": false
+      },
+      "attribution": {
+        "source": "editorial",
+        "source_revision": "potential-20261210-v1",
+        "editorial_derivation": true
+      },
+      "note": "Независимо составленная общеупотребительная модель; точные однозначные словарные идентификаторы."
+    },
+    {
+      "id": "frame-37fe48c658109134ab652c2e",
+      "verb_id": "ru-action-20261109-0202",
+      "semantic_intent": "снимать patient",
+      "roles": [
+        {
+          "role": "patient",
+          "case": "acc",
+          "preposition": "",
+          "required": true,
+          "allowed_entry_ids": [
+            "ru-noun-20261109-0011",
+            "ru-r-045",
+            "ru-noun-20261109-0008",
+            "ru-noun-20261109-0001"
+          ]
+        }
+      ],
+      "status": "verified",
+      "usable_for_generation": true,
+      "review": {
+        "sense_checked": true,
+        "grammar_checked": true,
+        "typical_for_children": true,
+        "independent_authoring": true,
+        "publication_clearance": true,
+        "human_reviewed": false
+      },
+      "attribution": {
+        "source": "editorial",
+        "source_revision": "potential-20261210-v1",
+        "editorial_derivation": true
+      },
+      "note": "Независимо составленная общеупотребительная модель; точные однозначные словарные идентификаторы."
+    }
+  ]
 }
