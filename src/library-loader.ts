@@ -1,4 +1,5 @@
 import type {Word} from './material-types.ts';
+import {FULL,sections,mergeLibraryParts,type LibraryIndex,type LibraryPart} from './library-sections.ts';
 
 export function validateRuntimeLibrary(value:unknown):Word[]{
  if(!Array.isArray(value))throw Error('Библиотека должна быть массивом.');
@@ -36,6 +37,22 @@ export async function loadPackedJson(url:string,signal?:AbortSignal):Promise<unk
  if(!response.ok)throw Error('Не удалось загрузить данные: '+response.status);
  return response.json();
 }
-export async function loadRuntimeLibrary(url:string,signal?:AbortSignal):Promise<Word[]>{
- return validateRuntimeLibrary(await loadPackedJson(url,signal));
+const runtimeParts=new Map<string,Promise<unknown>>();
+function loadPart(url:string){let existing=runtimeParts.get(url);if(!existing){existing=loadPackedJson(url).catch(e=>{runtimeParts.delete(url);throw e});runtimeParts.set(url,existing)}return existing;}
+export async function loadRuntimeLibrary(url:string,signal?:AbortSignal,mask=FULL):Promise<Word[]>{
+ const base=new URL('.',url).href;
+ try{
+  const index=await loadPart(base+'library-index.json') as LibraryIndex;
+  const parts=await Promise.all(sections.filter(([,bit])=>mask&bit).map(async([name])=>{
+   const p=await loadPart(base+'library-sections/'+name+'.json') as LibraryPart;
+   if(p.section!==name)throw Error('Incorrect runtime section');return p;
+  }));
+  if(signal?.aborted)throw new DOMException('Aborted','AbortError');
+  return validateRuntimeLibrary(mergeLibraryParts(index,parts));
+ }catch(e){
+  if(signal?.aborted)throw e;
+  // A mixed deployment or a legacy offline copy may lack the split assets.
+  // Never select from a partially reconstructed library.
+  return validateRuntimeLibrary(await loadPackedJson(url,signal));
+ }
 }

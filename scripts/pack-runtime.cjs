@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'../public');
-const files=['library.json','semantic-graph.json','grammar-frames.json',...['memory','matching','sorting','conveyor','transformations','maze'].map(g=>'task-catalogs/'+g+'.json')];
+const files=['library-index.json',...['phonetics','morphology','semantics','translations'].map(s=>'library-sections/'+s+'.json'),'library.json','semantic-graph.json','grammar-frames.json',...['memory','matching','sorting','conveyor','transformations','maze'].map(g=>'task-catalogs/'+g+'.json')];
 for(const file of files){
  const original=fs.readFileSync(path.join(root,file)),dest=path.join(root,file+'.gz');
  let packed;

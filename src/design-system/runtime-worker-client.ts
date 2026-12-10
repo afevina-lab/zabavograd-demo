@@ -1,6 +1,7 @@
 import type {Word} from '../material-types.ts';
 import type {TaskPreset} from '../task-presets.ts';
 import {loadRuntimeLibrary} from '../library-loader.ts';
+import {FULL,PHONETICS,MORPHOLOGY,SEMANTICS} from '../library-sections.ts';
 import {scopedTopicPresets} from '../settings/task-catalog.ts';
 import type {RuntimeReply,RuntimeRequest} from './runtime-worker.ts';
 type Input={kind:'library'}|{kind:'topic';topic:TaskPreset;presets:TaskPreset[]};
@@ -22,21 +23,25 @@ function getWorker(){
  return worker;
 }
 const libraryUrl=()=>new URL(import.meta.env.BASE_URL+'library.json',location.href).href;
-function ask(input:Input):Promise<Result>{
+function ask(input:Input,mask:number):Promise<Result>{
  return new Promise((resolve,reject)=>{let w:Worker;try{w=getWorker()}catch(e){reject(e);return}const id=++nextId;
   const timer=setTimeout(()=>stop('Runtime worker timed out'),60000);
   pending.set(id,{resolve,reject,timer});
-  try{w.postMessage({...input,id,url:libraryUrl()} satisfies RuntimeRequest)}catch(e){clearTimeout(timer);pending.delete(id);reject(e)}
+  try{w.postMessage({...input,id,mask,url:libraryUrl()} satisfies RuntimeRequest)}catch(e){clearTimeout(timer);pending.delete(id);reject(e)}
  });
 }
-let canonical:Word[]|undefined;
-export async function fetchRuntimeWords():Promise<Word[]>{
- try{canonical=await ask({kind:'library'}) as Word[];}catch{canonical=await loadRuntimeLibrary(libraryUrl());}
- return canonical;
+const canonical=new WeakMap<Word[],number>();
+export function runtimeMask(words:Word[]){return canonical.get(words)}
+export function runtimeHasMask(words:Word[],required:number){const mask=runtimeMask(words);return !!words.length&&(mask===undefined||(mask&required)===required)}
+export async function fetchRuntimeWords(mask=FULL):Promise<Word[]>{
+ let words:Word[];
+ try{words=await ask({kind:'library'},mask) as Word[];}catch{words=await loadRuntimeLibrary(libraryUrl(),undefined,mask);}
+ canonical.set(words,mask);return words;
 }
 export async function fetchScopedTopic(topic:TaskPreset,presets:TaskPreset[],words:Word[]):Promise<TaskPreset[]>{
- // Preserve caller-specific material (e.g. filtered/custom libraries) exactly.
- if(words!==canonical||disabled)return scopedTopicPresets(topic,presets,words);
- try{return await ask({kind:'topic',topic,presets:presets.filter(p=>p.learning.exercise)}) as TaskPreset[];}
- catch{return scopedTopicPresets(topic,presets,words);}
+ const mask=runtimeMask(words);
+ if(mask===undefined)return scopedTopicPresets(topic,presets,words);
+ const required=mask|PHONETICS|MORPHOLOGY|SEMANTICS;
+ try{return await ask({kind:'topic',topic,presets:presets.filter(p=>p.learning.exercise)},required) as TaskPreset[];}
+ catch{return scopedTopicPresets((await Promise.resolve(topic)),presets,(mask&required)===required?words:await loadRuntimeLibrary(libraryUrl(),undefined,required));}
 }
