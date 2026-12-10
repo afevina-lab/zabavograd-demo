@@ -1,6 +1,6 @@
 import type {Mechanic} from '../exercise-types.ts';
 import type {TaskPreset} from '../task-presets.ts';
-import type {CatalogNode} from './task-catalog.ts';
+import type {CatalogNode} from '../settings/task-catalog.ts';
 export type TaskCatalog={schema:1;game:Mechanic;revision:string;presets:TaskPreset[];tree:CatalogNode};
 const loaded=new Map<Mechanic,TaskCatalog>(),pending=new Map<Mechanic,Promise<TaskCatalog>>();
 export const cachedTaskCatalog=(game:Mechanic)=>loaded.get(game);
