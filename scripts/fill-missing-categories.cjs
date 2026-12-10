@@ -9,6 +9,7 @@ const byLemma=new Map();for(const e of db.entries.filter(safe)){const a=byLemma.
 const originalMissing=db.entries.filter(e=>safe(e)&&!e.categories.length),added=[],review=[];
 const abstractPath='Расширенный словарь/Абстрактные понятия';
 if(!paths.has(abstractPath)){db.categories.push({path:abstractPath,parent_paths:['Расширенный словарь']});paths.add(abstractPath);}
+for(const path of ['Человек/Профессии/Спортсмены','Человек/Профессии/Музыканты'])if(!paths.has(path)){db.categories.push({path,parent_paths:['Человек','Человек/Профессии']});paths.add(path);}
 const rules={
  'Человек/Люди/Семья':'отец мать дед бабушка дедушка сын дочь брат сестра внук внучка тётя дядя',
  'Человек/Люди/Дети и взрослые':'ребята дитя ребёнок девушка парень малыш подросток',
@@ -51,6 +52,8 @@ const rules={
  'Служебные слова/Частицы':'ли бы же',
  [abstractPath]:'жизнь правда ложь помощь внимание вред участие желание красота секрет причина попытка решение подготовка запрет наказание порядок выбор ошибка мысль смысл знание информация понимание значение отличие успех победа вина результат отсутствие ожидание доброта отказ чистота потеря безопасность забота волшебство чудо сила труд память ум душа беда идея продолжение поведение действие'
 };
+const more=require('../editorial/remaining-category-rules-20261210.json');
+for(const [path,list] of Object.entries(more))rules[path]=[rules[path]||'',list].filter(Boolean).join(' ');
 const generic=new Set('человек цветок дерево птица рыба одежда еда продукты игрушка зверь посуда растение мебель фрукт обувь гриб овощ пища животное транспорт насекомое инструмент ягода техника предмет вещь'.split(' '));
 function add(e,path,method,hidden=false){
  assert(paths.has(path),'Unknown path '+path);
@@ -87,7 +90,7 @@ const before=new Map(original.entries.map(e=>[e.id,e]));
 for(const e of db.entries){const old=before.get(e.id);const a=structuredClone(e);a.categories=old.categories;assert.deepEqual(a,old,'Unexpected non-category edit');if(old.categories.length)assert.deepEqual(e.categories,old.categories);}
 assert.deepEqual(db.relations,original.relations);
 const report={canonicalMissingBefore:originalMissing.length,canonicalMissingAfter:originalMissing.filter(e=>!e.categories.length).length,added,review,remaining:originalMissing.filter(e=>!e.categories.length).map(e=>({id:e.id,lemma:e.lemma,meaning:e.meaning,partOfSpeech:pos(e),weight:e.selection?.base_weight})).sort((a,b)=>(b.weight||0)-(a.weight||0))};
-const changed=added.length+Number(!original.categories.some(c=>c.path===abstractPath));
+const changed=added.length+db.categories.length-original.categories.length;
 const staged=require('./library-analysis-writer.cjs').stageVerified(current,db,process.argv[2],{changed});
 fs.writeFileSync(process.argv[3],JSON.stringify({...report,stage:staged},null,2)+'\n');
 console.log('CATEGORY '+JSON.stringify({before:report.canonicalMissingBefore,after:report.canonicalMissingAfter,added:added.length,hidden:added.filter(x=>x.hidden).length,review:review.length}));

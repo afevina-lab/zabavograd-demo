@@ -1,0 +1,80 @@
+name: Replay validated lexical enrichment on library with approved riddles
+on:
+  push:
+    branches: ['library/coverage-consolidated-20261211']
+    paths: ['.github/workflows/library-coverage-continuation.yml','editorial/remaining-stress-20261210.json','editorial/remaining-category-rules-20261210.json','scripts/fill-priority-translations.cjs','.github/workflows/library-coverage-enrichment.yml','scripts/fill-missing-phonetics.py','scripts/fill-missing-categories.cjs','scripts/apply-missing-phonetics.cjs','editorial/priority-standard-relations.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: library-coverage-consolidated-20261211
+  cancel-in-progress: false
+jobs:
+  phonetics-categories:
+    if: github.ref_name == 'library/coverage-consolidated-20261211'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install existing pinned G2P analyzer
+        run: |
+          python -m pip install --disable-pip-version-check pymorphy3==2.0.6 pymorphy3-dicts-ru==2.4.417150.4580142 dawg-python==0.7.2 lxml==5.3.2
+          git clone --no-checkout https://github.com/nsu-ai/russian_g2p.git "$RUNNER_TEMP/g2p"
+          git -C "$RUNNER_TEMP/g2p" checkout --detach 20305523bfe4ccb632c7538e9a5e925bde54b52e
+          echo "PYTHONPATH=$RUNNER_TEMP/g2p" >> "$GITHUB_ENV"
+      - name: Classify missing categories and retain intentional hidden memberships
+        run: |
+          node scripts/fill-missing-categories.cjs "$RUNNER_TEMP/category-candidate" "$RUNNER_TEMP/categories-coverage.json"
+          if test -d "$RUNNER_TEMP/category-candidate"; then rm -rf outputs/library-modules; mv "$RUNNER_TEMP/category-candidate" outputs/library-modules; fi
+      - name: Analyze every missing eligible Russian word, illustrated first
+        run: |
+          python scripts/fill-missing-phonetics.py "$RUNNER_TEMP/phonetic-draft.json" "$RUNNER_TEMP/phonetics-candidates.json"
+          node scripts/apply-missing-phonetics.cjs "$RUNNER_TEMP/phonetic-draft.json" "$RUNNER_TEMP/phonetics-candidate" "$RUNNER_TEMP/phonetics-applied.json"
+          if test -d "$RUNNER_TEMP/phonetics-candidate"; then rm -rf outputs/library-modules; mv "$RUNNER_TEMP/phonetics-candidate" outputs/library-modules; fi
+      - name: Replay validated semantic and translation batch on the latest dictionary
+        run: |
+          node scripts/fill-library-potential.cjs "$RUNNER_TEMP/semantic-candidate" "$RUNNER_TEMP/semantic-continuation.json"
+          if test -d "$RUNNER_TEMP/semantic-candidate"; then rm -rf outputs/library-modules; mv "$RUNNER_TEMP/semantic-candidate" outputs/library-modules; fi
+          node scripts/fill-priority-translations.cjs "$RUNNER_TEMP/priority-candidate" "$RUNNER_TEMP/priority-continuation.json"
+          if test -d "$RUNNER_TEMP/priority-candidate"; then rm -rf outputs/library-modules; mv "$RUNNER_TEMP/priority-candidate" outputs/library-modules; fi
+      - name: Validate and measure usable material
+        run: |
+          node scripts/sync-runtime.cjs
+          node scripts/check-library-v2.cjs
+          node --experimental-strip-types --test tests/library-phonetic-review.test.ts tests/library-topic-review.test.ts tests/material-eligibility-regression.test.ts tests/roadmap-exercises.test.ts
+          node --experimental-strip-types scripts/audit-library-potential.mts "$RUNNER_TEMP/coverage-after-phonetics.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phonetic-category-coverage
+          path: |
+            ${{ runner.temp }}/categories-coverage.json
+            ${{ runner.temp }}/phonetics-*.json
+            ${{ runner.temp }}/coverage-after-phonetics.json
+            ${{ runner.temp }}/*-continuation.json
+          if-no-files-found: warn
+      - name: Commit only validated data
+        run: |
+          set -euo pipefail
+          git fetch origin
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/library/coverage-consolidated-20261211)"
+          cp "$RUNNER_TEMP/categories-coverage.json" editorial/reports/categories-continuation-20261210.json
+          cp "$RUNNER_TEMP/phonetics-candidates.json" editorial/reports/phonetics-continuation-candidates-20261210.json
+          cp "$RUNNER_TEMP/phonetics-applied.json" editorial/reports/phonetics-continuation-applied-20261210.json
+          cp "$RUNNER_TEMP/coverage-after-phonetics.json" editorial/reports/coverage-continuation-20261210.json
+          cp "$RUNNER_TEMP/semantic-continuation.json" editorial/reports/semantic-continuation-20261210.json
+          cp "$RUNNER_TEMP/priority-continuation.json" editorial/reports/priority-continuation-20261210.json
+          git add -A -- outputs/library-modules editorial/reports
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Fill missing phonetics and verified lexical categories'
+          git push origin HEAD:library/coverage-consolidated-20261211
