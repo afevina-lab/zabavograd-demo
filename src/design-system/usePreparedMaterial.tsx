@@ -5,7 +5,7 @@ import {manualMaterial} from '../material-eligibility.ts';
 import {prepareMaterial} from './DerivedArtwork.tsx';
 export function usePreparedMaterial(words:Word[],kind:'outline'|'silhouette'|null,limit=words.length,automaticWords=words){
  const [revision,setRevision]=useState(0),[priority,setPriority]=useState<{source:Word[];ids:string[]}|null>(null);
- const order=useMemo(()=>{const chosen=priority?.source===words?priority.ids:[];return [...chosen.flatMap(id=>words.find(w=>w.id===id)?[manualMaterial(words.find(w=>w.id===id)!)]:[]),...preferredMaterialOrder(automaticWords.filter(w=>w.weight>0&&!chosen.includes(w.id)),Math.max(0,limit-chosen.length))];},[words,automaticWords,priority,revision,limit]);
+ const order=useMemo(()=>{if(!kind)return [];const chosen=priority?.source===words?priority.ids:[];return [...chosen.flatMap(id=>words.find(w=>w.id===id)?[manualMaterial(words.find(w=>w.id===id)!)]:[]),...preferredMaterialOrder(automaticWords.filter(w=>w.weight>0&&!chosen.includes(w.id)),Math.max(0,limit-chosen.length))];},[words,automaticWords,priority,revision,limit,kind]);
  const [state,setState]=useState<{source:Word[];kind:typeof kind;limit:number;words:Word[];done:number;ready:boolean}|null>(null);
  const [cancelled,setCancelled]=useState<Word[]|null>(null);const stopped=cancelled===order;
  useEffect(()=>{if(!kind||stopped)return;const c=new AbortController();setState({source:order,kind,limit,words:[],done:0,ready:false});

@@ -8,6 +8,8 @@ assert(!/<script[^>]+src=["']https?:\/\//i.test(index),'External runtime script 
 assert(!/<link[^>]+href=["']https?:\/\//i.test(index),'External runtime stylesheet found');
 const words=JSON.parse(read('library.json'));
 assert(Array.isArray(words)&&words.length>0,'Missing game library');
+const catalogDir=path.join(root,'task-catalogs');
+for(const game of ['memory','matching','sorting','conveyor','transformations','maze']){const c=JSON.parse(fs.readFileSync(path.join(catalogDir,game+'.json'),'utf8'));assert(c.schema===1&&c.game===game&&Array.isArray(c.presets)&&c.tree?.children?.length,'Invalid task catalog '+game);}
 const ids=new Set(words.map(w=>w.id));
 assert(ids.size===words.length,'Duplicate public library IDs');
 const semanticIds=new Set(words.flatMap(w=>w.lemmaId?[w.id,w.lemmaId]:[w.id]));

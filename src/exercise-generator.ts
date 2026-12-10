@@ -26,13 +26,15 @@ const figures:Record<string,string>={'круг':'circle','квадрат':'squar
 export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDifficulty?:1|2|3|4|5,universe:Word[]=words,learning?:Learning):Word[]{
  if(!compatibleTask(o.task,o.game))return [];
  const policy:Learning=learning??{mode:'exercise',sounds:[],rules:{},preferShared:false,materialDifficulty:materialDifficulty??6,exercise:o};
- const byId=new Map(universe.map(w=>[w.id,w]));
- const source=words.filter(w=>!w.aliasOf&&!w.dataDisputed&&!w.exercise&&(o.presentation!=='image'||!!w.variants?.length)).map(w=>eligibleMaterial(w,policy)).filter((w):w is Word=>!!w);
- const result:Word[]=[],limit=Math.max(2,Math.min(['composition','number-quantity'].includes(o.task)?20:1000,o.limit??(o.task==='composition'?7:10))),seed=o.seed??0;
+ const numeric=['composition','neighbors','comparison','parity','number-quantity'].includes(o.task);
+ const needsPictures=o.task==='number-quantity'||o.task==='comparison'&&o.quantityPictures;
+ const byId=new Map<string,Word>(numeric?[]:universe.map(w=>[w.id,w]));
+ const source=numeric&&!needsPictures?[]:words.filter(w=>!w.aliasOf&&!w.dataDisputed&&!w.exercise&&(o.presentation!=='image'||!!w.variants?.length)).map(w=>eligibleMaterial(w,policy)).filter((w):w is Word=>!!w);
+ const result:Word[]=[],limit=Math.max(o.task==='number-quantity'?1:2,Math.min(o.task==='number-quantity'&&o.game==='matching'?10:['composition','number-quantity'].includes(o.task)?20:1000,o.limit??(o.task==='composition'?7:10))),seed=o.seed??0;
  const add=(w:Word,p:Display,r:Display,suffix='',expected?:boolean,members:Word[]=[])=>{const checked=combineMaterial(w,members,policy);if(checked)result.push(entry(o.task,w.id+suffix,p,r,checked,expected));};
  if(['composition','neighbors','comparison','parity','number-quantity'].includes(o.task)){
   const pictures=source.filter(w=>countingImage(w)).map(w=>({...w,variants:[countingImage(w)!]}));
-  const quantity=(n:number):Display=>({kind:'quantity',count:n,srcs:Array.from({length:Math.max(1,n)},(_,i)=>pictures[o.heterogeneous?(i+seed)%pictures.length:seed%pictures.length]?.variants?.[0].src).filter((src):src is string=>Boolean(src)),seed});
+  const quantity=(n:number):Display=>{const selected=Array.from({length:Math.max(1,n)},(_,i)=>pictures[o.heterogeneous?(i+seed)%pictures.length:seed%pictures.length]).filter(Boolean);return {kind:'quantity',count:n,srcs:selected.map(w=>w.variants![0].src),labels:selected.map(w=>w.label),seed};};
   for(let n=o.task==='composition'?limit:1;n<=limit;n++){
    const w={...base(String(n)),mathBand:(o.task==='composition'?(n<=3?1:n<=5?2:n<=7?3:n<=9?4:5):o.task==='number-quantity'?(n<=3?1:n<=5?2:n<=7?3:n<=10?4:5):n<=5?1:n<=10?2:n<=20?3:n<=100?4:5) as 1|2|3|4|5};
    if(o.task==='composition'){
@@ -44,7 +46,7 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
    }
    if(o.task==='neighbors'&&n<limit)add(w,text((n-1)+'  ?  '+(n+1)),text(String(n)));
    if(o.task==='parity')add(w,text(String(n)),text(n%2?'Нечётные':'Чётные'));
-   if(o.task==='number-quantity'&&pictures.length&&n<=20){const q=quantity(n);add(w,o.reverse?text(String(n)):q,o.reverse?q:text(String(n)));}
+   if(o.task==='number-quantity'&&pictures.length&&n<=20){const q=quantity(n);const reverse=o.game==='matching'&&!!o.reverse;add(w,reverse?text(String(n)):q,reverse?q:text(String(n)));}
    if(o.task==='comparison')for(const other of [Math.max(0,n-1),n,n+1].filter(value=>value<=limit)){
     if(o.quantityPictures&&!pictures.length)continue;
     const sign=n<other?'<':n>other?'>':'=';
@@ -159,8 +161,11 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
  }
  return filtered;
 }
+const availabilityCache=new WeakMap<Word[],Map<ExerciseOptions['game'],typeof exerciseTasks>>();
 export function availableExerciseTasks(words:Word[],game:ExerciseOptions['game']){
- return exerciseTasks.filter(t=>{if(!compatibleTask(t.id,game))return false;const rows=generateExerciseWords(words,{task:t.id,game,presentation:t.presentations.length===1?t.presentations[0]:undefined,level:'positions',sound:t.id==='voiced-voiceless'?'б':'с',limit:7});if(game==='sorting'){const counts=new Map<string,number>();for(const w of rows)counts.set(w.exercise!.group,(counts.get(w.exercise!.group)||0)+1);return [...counts.values()].filter(n=>n>=2).length>=2;}if(game==='conveyor')return rows.some(w=>w.exercise?.expected===true)&&rows.some(w=>w.exercise?.expected===false);return rows.length>=(game==='memory'?3:game==='matching'?2:1);});
+ let cached=availabilityCache.get(words);if(!cached){cached=new Map();availabilityCache.set(words,cached)}const previous=cached.get(game);if(previous)return previous;
+ const tasks=exerciseTasks.filter(t=>{if(!compatibleTask(t.id,game))return false;const rows=generateExerciseWords(words,{task:t.id,game,presentation:t.presentations.length===1?t.presentations[0]:undefined,level:'positions',sound:t.id==='voiced-voiceless'?'б':'с',limit:7});if(game==='sorting'){const counts=new Map<string,number>();for(const w of rows)counts.set(w.exercise!.group,(counts.get(w.exercise!.group)||0)+1);return [...counts.values()].filter(n=>n>=2).length>=2;}if(game==='conveyor')return rows.some(w=>w.exercise?.expected===true)&&rows.some(w=>w.exercise?.expected===false);return rows.length>=(game==='memory'?3:game==='matching'?2:1);});
+ cached.set(game,tasks);return tasks;
 }
 
 /** The catalog remains inspectable even when a task is hidden for lack of data. */
