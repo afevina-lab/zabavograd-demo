@@ -1,0 +1,76 @@
+{
+  "statistics": {
+    "source_groups_en": 5715,
+    "source_groups_fr": 4215,
+    "source_groups_es": 3446,
+    "source_groups_de": 3591,
+    "source_groups_ruwiktionary": 0,
+    "review_de": 475,
+    "review_en": 1056,
+    "review_fr": 605,
+    "review_es": 397,
+    "added_en": 1126,
+    "added_fr": 997,
+    "added_es": 970,
+    "added_de": 857,
+    "native_metadata_en": 17
+  },
+  "coverage": {
+    "en": 2509,
+    "fr": 2294,
+    "es": 2235,
+    "de": 2134,
+    "all_four": 1320,
+    "entries": 4493
+  },
+  "pictured_coverage": {
+    "en": 408,
+    "fr": 427,
+    "es": 427,
+    "de": 435,
+    "all_four": 289,
+    "entries": 651
+  },
+  "sources": {
+    "freedict-en": {
+      "source": "FreeDict / WikDict / DBnary / Wiktionary contributors",
+      "url": "https://download.freedict.org/dictionaries/rus-eng/2026.11.26/freedict-rus-eng-2026.11.26.src.tar.xz",
+      "version": "2026.11.26",
+      "sha512": "66edf77357b3473dace14214537cbc0bfa2e3424b377aeeeec31bbac377e26c427c64e5e52dabcc77f76cfa8a3252cf8c24458cd1ff2823075c42625212e76d9",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "https://freedict.org/ ; https://www.wikdict.com/ ; https://ru.wiktionary.org/"
+    },
+    "freedict-fr": {
+      "source": "FreeDict / WikDict / DBnary / Wiktionary contributors",
+      "url": "https://download.freedict.org/dictionaries/rus-fra/2026.11.26/freedict-rus-fra-2026.11.26.src.tar.xz",
+      "version": "2026.11.26",
+      "sha512": "9aac1be39aee563a869f196d7dc58184790ae7922f5e902d33b3f97562ffc6a864c851daf8f19219177bfc9a6a606200f2bc999fc007bcdae1663f3c8fcea46a",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "https://freedict.org/ ; https://www.wikdict.com/ ; https://ru.wiktionary.org/"
+    },
+    "freedict-es": {
+      "source": "FreeDict / WikDict / DBnary / Wiktionary contributors",
+      "url": "https://download.freedict.org/dictionaries/rus-spa/2026.11.26/freedict-rus-spa-2026.11.26.src.tar.xz",
+      "version": "2026.11.26",
+      "sha512": "87b1c849436c488ebd1d44d1118fb02f41cd678ed6480519022c86d4af54a3711f0251e8e71ee8d42a8fe5a40f8d00a9747747476585a0a8a8b8405eb9cf0462",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "https://freedict.org/ ; https://www.wikdict.com/ ; https://ru.wiktionary.org/"
+    },
+    "freedict-de": {
+      "source": "FreeDict / WikDict / DBnary / Wiktionary contributors",
+      "url": "https://download.freedict.org/dictionaries/rus-deu/2026.11.26/freedict-rus-deu-2026.11.26.src.tar.xz",
+      "version": "2026.11.26",
+      "sha512": "845b9e7b26244a8cd6469c1e7b74c95cde0c0c1202833b5391762149d2c20413d1f22260775b483558e8d3abd4a97dcfdd25e8eea5c0ae415ca29e1a5071ed05",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "https://freedict.org/ ; https://www.wikdict.com/ ; https://ru.wiktionary.org/"
+    },
+    "ruwiktionary": {
+      "source": "Russian Wiktionary contributors via Kaikki/Wiktextract",
+      "url": "https://kaikki.org/ruwiktionary/raw-wiktextract-data.jsonl.gz",
+      "sha256": "98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "https://ru.wiktionary.org/ ; https://kaikki.org/"
+    }
+  },
+  "source_errors": []
+}
