@@ -18,7 +18,7 @@ import { starsForScore, newGroup, sortingPools, makeSorting, type SortItem } fro
 type Exclusion={learning:Learning;filters:typeof defaultFilters};
 export function useSortingController(){
 const roundPlan=useRoundPlan<SortItem>('sorting');
-const {words,error:loadError}=useLibrary();
+const {words,error:loadError}=useLibrary(true);
 const [actionError,setError]=useState('');
 const error=loadError||actionError;
 const [groups,setGroups]=useState([newGroup(0),newGroup(1)]),[exclusions,setExclusions]=useState<Exclusion[]>([]);

@@ -14,7 +14,7 @@ import { groups, initialLearning, learningPool, balancedPick } from "../learning
 import { arithmeticDeck, compositionDeck, corruptWord, conveyorConditions, materialConveyorDeck, conveyorErrorCount, validConveyorNegative, startConveyor, stepConveyor, answerConveyor, conveyorTarget, type ConveyorCard, type ConveyorState, type ConveyorLevel } from "../conveyor.ts";
 
 export function useConveyorController(){
-const {words,error}=useLibrary(),[theme,setTheme]=useTheme();
+const {words,error}=useLibrary(true),[theme,setTheme]=useTheme();
 const [learning,setLearning]=useState(initialLearning),[filters,setFilters]=useState(defaultFilters);
 const [task,setTask]=useState('naming');
 const [mathKind,setMathKind]=useState<'examples'|'composition'>('examples'),[add,setAdd]=useState(true),[subtract,setSubtract]=useState(true),[multiply,setMultiply]=useState(false),[divide,setDivide]=useState(false),[includeZero,setIncludeZero]=useState(true);

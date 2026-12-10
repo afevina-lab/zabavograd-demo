@@ -17,7 +17,7 @@ import { transformationEligibility, type TransformationMode, type Transformation
 
 export function useTransformationsController(){
 const[theme,setTheme]=useTheme(),[mode,setMode]=useState<TransformationMode>('reading'),[phase,setPhase]=useState<TransformationPhase>('question');
-const {words:library,error}=useLibrary();
+const {words:library,error}=useLibrary(true);
 const words=useMemo(()=>availableMaterial(library,false,false),[library]);
 const [paused,setPaused]=useState(false),[completed,setCompleted]=useState(false);
 const errors=useRef(new Set<number>());

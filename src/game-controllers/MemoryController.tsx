@@ -35,7 +35,7 @@ const {rounds,setRounds}=roundPlan;
 const sessionStats=useRef({matched:0,turns:0,elapsed:0,excess:0,manual:0});
 function playSound(name:string){playGameSound(name,theme,soundOn)}
 function nextRound(){const next=roundPlan.advance(memoryStars(round?.matched.length||0,round?round.deck.length/2:0,round?.excess,round?.manualPenalties));if(!next)return;if(round){sessionStats.current.matched+=round.matched.length;sessionStats.current.turns+=round.turns;sessionStats.current.elapsed+=round.elapsed;sessionStats.current.excess+=round.excess||0;sessionStats.current.manual+=round.manualPenalties||0;}playSound('deal');setPaused(false);undo.current=null;setMessage('');setRound(newRound(next,preview,timed?seconds:null,withLives?lifeCount:null,mode,{openingLimit:memoryOpeningLimit(next.length,learning.gameDifficulty,preview,learning.materialDifficulty,mode),automaticLives:automaticLives(lifeMode)}));setPreviewLeft(20);setDeal(n=>n+1);}
-const {words,error:loadError}=useLibrary();
+const {words,error:loadError}=useLibrary(true);
 const [filters,setFilters]=useState<Filters>(defaultFilters),[pairs,setPairs]=useState<number>(typeof prefs.pairs==='number'&&Number.isInteger(prefs.pairs)&&prefs.pairs>=3&&prefs.pairs<=10?prefs.pairs:6);
 const [theme,setTheme]=useTheme();
 const [preview,setPreview]=useState(prefs.preview===true),[timed,setTimed]=useState(false),[seconds,setSeconds]=useState(120),[withLives,setWithLives]=useState(false);
