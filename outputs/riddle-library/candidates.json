@@ -9099,6 +9099,113 @@
     }
   },
   {
+    "id": "riddle-51aa687a24d22b867a0faf9b",
+    "word_id": "ru-r-046",
+    "lemma": "морковь",
+    "answer": "морковь",
+    "text": "В чёрном царстве партизан красный.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_morkov.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "unclassified",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 5,
+      "characters": 34,
+      "lines": 1
+    },
+    "short_clue_candidate": true,
+    "source_answer": "морковь",
+    "answer_form": "морковь",
+    "answer_card": {
+      "word_id": "ru-r-046",
+      "label": "морковь",
+      "form": "base",
+      "number": "sing",
+      "case": "nomn",
+      "material_key": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending",
+      "note": "Проверьте точную отгадку по смыслу, согласованию и рифме. Не заменяйте её автоматически именительным падежом."
+    },
+    "answer_form_options": [
+      {
+        "case": "ablt",
+        "number": "plur",
+        "text": "морковями"
+      },
+      {
+        "case": "ablt",
+        "number": "sing",
+        "text": "морковью"
+      },
+      {
+        "case": "accs",
+        "number": "plur",
+        "text": "моркови"
+      },
+      {
+        "case": "accs",
+        "number": "sing",
+        "text": "морковь"
+      },
+      {
+        "case": "datv",
+        "number": "plur",
+        "text": "морковям"
+      },
+      {
+        "case": "datv",
+        "number": "sing",
+        "text": "моркови"
+      },
+      {
+        "case": "gent",
+        "number": "plur",
+        "text": "морковей"
+      },
+      {
+        "case": "gent",
+        "number": "sing",
+        "text": "моркови"
+      },
+      {
+        "case": "loct",
+        "number": "plur",
+        "text": "морковях"
+      },
+      {
+        "case": "loct",
+        "number": "sing",
+        "text": "моркови"
+      },
+      {
+        "case": "nomn",
+        "number": "plur",
+        "text": "моркови"
+      },
+      {
+        "case": "nomn",
+        "number": "sing",
+        "text": "морковь"
+      }
+    ]
+  },
+  {
     "id": "riddle-014d3f20ff990c1ebc729351",
     "word_id": "ru-plant-20261104-d0bfd0bed0b4d181d0bdd0b5d0b6d0bdd0b8d0ba",
     "lemma": "подснежник",
@@ -12106,6 +12213,113 @@
     }
   },
   {
+    "id": "riddle-9207a12e87b949d648d0be62",
+    "word_id": "ru-plant-20261104-d0bed0b3d183d180d0b5d186",
+    "lemma": "огурец",
+    "answer": "огурец",
+    "text": "Лежит на грядке\nЗелёный да гладкий.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_oguretc.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 6,
+      "characters": 35,
+      "lines": 2
+    },
+    "short_clue_candidate": true,
+    "source_answer": "огурец",
+    "answer_form": "огурец",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d0bed0b3d183d180d0b5d186",
+      "label": "огурец",
+      "form": "base",
+      "number": "sing",
+      "case": "nomn",
+      "material_key": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending",
+      "note": "Проверьте точную отгадку по смыслу, согласованию и рифме. Не заменяйте её автоматически именительным падежом."
+    },
+    "answer_form_options": [
+      {
+        "case": "ablt",
+        "number": "plur",
+        "text": "огурцами"
+      },
+      {
+        "case": "ablt",
+        "number": "sing",
+        "text": "огурцом"
+      },
+      {
+        "case": "accs",
+        "number": "plur",
+        "text": "огурцы"
+      },
+      {
+        "case": "accs",
+        "number": "sing",
+        "text": "огурец"
+      },
+      {
+        "case": "datv",
+        "number": "plur",
+        "text": "огурцам"
+      },
+      {
+        "case": "datv",
+        "number": "sing",
+        "text": "огурцу"
+      },
+      {
+        "case": "gent",
+        "number": "plur",
+        "text": "огурцов"
+      },
+      {
+        "case": "gent",
+        "number": "sing",
+        "text": "огурца"
+      },
+      {
+        "case": "loct",
+        "number": "plur",
+        "text": "огурцах"
+      },
+      {
+        "case": "loct",
+        "number": "sing",
+        "text": "огурце"
+      },
+      {
+        "case": "nomn",
+        "number": "plur",
+        "text": "огурцы"
+      },
+      {
+        "case": "nomn",
+        "number": "sing",
+        "text": "огурец"
+      }
+    ]
+  },
+  {
     "id": "riddle-15307ccba415e6cf36f0ebbc",
     "word_id": "lex-v2-d0bfd0b5d182d183d185",
     "lemma": "петух",
@@ -12937,6 +13151,113 @@
     }
   },
   {
+    "id": "riddle-7b2b4f901be327cc54e04d88",
+    "word_id": "image-pack-20261114-489bdafad7ab",
+    "lemma": "бант",
+    "answer": "бант",
+    "text": "Ношу на голове поля,\nНо это вовсе не земля.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_bant.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 9,
+      "characters": 43,
+      "lines": 2
+    },
+    "short_clue_candidate": false,
+    "source_answer": "бант",
+    "answer_form": "бант",
+    "answer_card": {
+      "word_id": "image-pack-20261114-489bdafad7ab",
+      "label": "бант",
+      "form": "base",
+      "number": "sing",
+      "case": "nomn",
+      "material_key": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending",
+      "note": "Проверьте точную отгадку по смыслу, согласованию и рифме. Не заменяйте её автоматически именительным падежом."
+    },
+    "answer_form_options": [
+      {
+        "case": "ablt",
+        "number": "plur",
+        "text": "бантами"
+      },
+      {
+        "case": "ablt",
+        "number": "sing",
+        "text": "бантом"
+      },
+      {
+        "case": "accs",
+        "number": "plur",
+        "text": "банты"
+      },
+      {
+        "case": "accs",
+        "number": "sing",
+        "text": "бант"
+      },
+      {
+        "case": "datv",
+        "number": "plur",
+        "text": "бантам"
+      },
+      {
+        "case": "datv",
+        "number": "sing",
+        "text": "банту"
+      },
+      {
+        "case": "gent",
+        "number": "plur",
+        "text": "бантов"
+      },
+      {
+        "case": "gent",
+        "number": "sing",
+        "text": "банта"
+      },
+      {
+        "case": "loct",
+        "number": "plur",
+        "text": "бантах"
+      },
+      {
+        "case": "loct",
+        "number": "sing",
+        "text": "банте"
+      },
+      {
+        "case": "nomn",
+        "number": "plur",
+        "text": "банты"
+      },
+      {
+        "case": "nomn",
+        "number": "sing",
+        "text": "бант"
+      }
+    ]
+  },
+  {
     "id": "riddle-81938f11a261e75e7437d6b9",
     "word_id": "ru-r-003",
     "lemma": "барабан",
@@ -13581,6 +13902,113 @@
       "source_blob_sha": "73efa6f47ff3960b5c788c0dfcb0e19490631338",
       "original_word_id": "lex-v2-d0bad0bed181d0bcd0bed0bdd0b0d0b2d182"
     }
+  },
+  {
+    "id": "riddle-f2534ae4423c855b1bce3516",
+    "word_id": "lex-v2-d0bad0bed181d0bcd0bed0bdd0b0d0b2d182",
+    "lemma": "космонавт",
+    "answer": "космонавт",
+    "text": "Сначала его в центрифуге крутили,\nА после в тяжёлый скафандр нарядили.\nОтправился он полетать среди звёзд.\nЯ тоже хочу! Говорят, не дорос.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_kosmonavta.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 22,
+      "characters": 138,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "source_answer": "космонавт",
+    "answer_form": "космонавт",
+    "answer_card": {
+      "word_id": "lex-v2-d0bad0bed181d0bcd0bed0bdd0b0d0b2d182",
+      "label": "космонавт",
+      "form": "base",
+      "number": "sing",
+      "case": "nomn",
+      "material_key": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending",
+      "note": "Проверьте точную отгадку по смыслу, согласованию и рифме. Не заменяйте её автоматически именительным падежом."
+    },
+    "answer_form_options": [
+      {
+        "case": "ablt",
+        "number": "plur",
+        "text": "космонавтами"
+      },
+      {
+        "case": "ablt",
+        "number": "sing",
+        "text": "космонавтом"
+      },
+      {
+        "case": "accs",
+        "number": "plur",
+        "text": "космонавтов"
+      },
+      {
+        "case": "accs",
+        "number": "sing",
+        "text": "космонавта"
+      },
+      {
+        "case": "datv",
+        "number": "plur",
+        "text": "космонавтам"
+      },
+      {
+        "case": "datv",
+        "number": "sing",
+        "text": "космонавту"
+      },
+      {
+        "case": "gent",
+        "number": "plur",
+        "text": "космонавтов"
+      },
+      {
+        "case": "gent",
+        "number": "sing",
+        "text": "космонавта"
+      },
+      {
+        "case": "loct",
+        "number": "plur",
+        "text": "космонавтах"
+      },
+      {
+        "case": "loct",
+        "number": "sing",
+        "text": "космонавте"
+      },
+      {
+        "case": "nomn",
+        "number": "plur",
+        "text": "космонавты"
+      },
+      {
+        "case": "nomn",
+        "number": "sing",
+        "text": "космонавт"
+      }
+    ]
   },
   {
     "id": "riddle-6f346ae30b8cae46846dc3e2",
@@ -14988,6 +15416,113 @@
     }
   },
   {
+    "id": "riddle-5e562ba1735153d99936ab3a",
+    "word_id": "ru-home-20261105-442b0155",
+    "lemma": "вешалка",
+    "answer": "вешалка",
+    "text": "Стоит, беря и отдавая.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_veshalku.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "unclassified",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 4,
+      "characters": 22,
+      "lines": 1
+    },
+    "short_clue_candidate": true,
+    "source_answer": "вешалка",
+    "answer_form": "вешалка",
+    "answer_card": {
+      "word_id": "ru-home-20261105-442b0155",
+      "label": "вешалка",
+      "form": "base",
+      "number": "sing",
+      "case": "nomn",
+      "material_key": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending",
+      "note": "Проверьте точную отгадку по смыслу, согласованию и рифме. Не заменяйте её автоматически именительным падежом."
+    },
+    "answer_form_options": [
+      {
+        "case": "ablt",
+        "number": "plur",
+        "text": "вешалками"
+      },
+      {
+        "case": "ablt",
+        "number": "sing",
+        "text": "вешалкой"
+      },
+      {
+        "case": "accs",
+        "number": "plur",
+        "text": "вешалки"
+      },
+      {
+        "case": "accs",
+        "number": "sing",
+        "text": "вешалку"
+      },
+      {
+        "case": "datv",
+        "number": "plur",
+        "text": "вешалкам"
+      },
+      {
+        "case": "datv",
+        "number": "sing",
+        "text": "вешалке"
+      },
+      {
+        "case": "gent",
+        "number": "plur",
+        "text": "вешалок"
+      },
+      {
+        "case": "gent",
+        "number": "sing",
+        "text": "вешалки"
+      },
+      {
+        "case": "loct",
+        "number": "plur",
+        "text": "вешалках"
+      },
+      {
+        "case": "loct",
+        "number": "sing",
+        "text": "вешалке"
+      },
+      {
+        "case": "nomn",
+        "number": "plur",
+        "text": "вешалки"
+      },
+      {
+        "case": "nomn",
+        "number": "sing",
+        "text": "вешалка"
+      }
+    ]
+  },
+  {
     "id": "riddle-5626f63eef116da6ae5e3763",
     "word_id": "ru-home-20261105-fc4de587",
     "lemma": "духовка",
@@ -15590,6 +16125,113 @@
       "original_word_id": "ru-r-067",
       "reviewed_at": "2026-12-10T11:22:47.172Z"
     }
+  },
+  {
+    "id": "riddle-cb7c9981685ed851ce67a54c",
+    "word_id": "ru-r-067",
+    "lemma": "рубашка",
+    "answer": "рубашка",
+    "text": "Дуйся, не дуйся,\nЧерез голову суйся,\nПопляши день-деньской\nИ пойдёшь на покой.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_rubashku.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 12,
+      "characters": 78,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "source_answer": "рубашка",
+    "answer_form": "рубашка",
+    "answer_card": {
+      "word_id": "ru-r-067",
+      "label": "рубашка",
+      "form": "base",
+      "number": "sing",
+      "case": "nomn",
+      "material_key": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending",
+      "note": "Проверьте точную отгадку по смыслу, согласованию и рифме. Не заменяйте её автоматически именительным падежом."
+    },
+    "answer_form_options": [
+      {
+        "case": "ablt",
+        "number": "plur",
+        "text": "рубашками"
+      },
+      {
+        "case": "ablt",
+        "number": "sing",
+        "text": "рубашкой"
+      },
+      {
+        "case": "accs",
+        "number": "plur",
+        "text": "рубашки"
+      },
+      {
+        "case": "accs",
+        "number": "sing",
+        "text": "рубашку"
+      },
+      {
+        "case": "datv",
+        "number": "plur",
+        "text": "рубашкам"
+      },
+      {
+        "case": "datv",
+        "number": "sing",
+        "text": "рубашке"
+      },
+      {
+        "case": "gent",
+        "number": "plur",
+        "text": "рубашек"
+      },
+      {
+        "case": "gent",
+        "number": "sing",
+        "text": "рубашки"
+      },
+      {
+        "case": "loct",
+        "number": "plur",
+        "text": "рубашках"
+      },
+      {
+        "case": "loct",
+        "number": "sing",
+        "text": "рубашке"
+      },
+      {
+        "case": "nomn",
+        "number": "plur",
+        "text": "рубашки"
+      },
+      {
+        "case": "nomn",
+        "number": "sing",
+        "text": "рубашка"
+      }
+    ]
   },
   {
     "id": "riddle-d2f7208d7ca01cda1acf8586",
@@ -17125,6 +17767,220 @@
     }
   },
   {
+    "id": "riddle-3e85d702eae98891f72c91c3",
+    "word_id": "modular-noun-b9e83f6976d030f7ab32cdbe",
+    "lemma": "сирень",
+    "answer": "сирень",
+    "text": "С ароматными цветами,\nДа с несъедобными плодами.\nВ мае гроздьями цветёт,\nЛето за собой ведёт.",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/s-aromatnymi-tsvetami-da-s-nesedobnymi-plodami/",
+    "source_record_id": "1857",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 15,
+      "characters": 93,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "source_answer": "сирень",
+    "answer_form": "сирень",
+    "answer_card": {
+      "word_id": "modular-noun-b9e83f6976d030f7ab32cdbe",
+      "label": "сирень",
+      "form": "base",
+      "number": "sing",
+      "case": "nomn",
+      "material_key": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending",
+      "note": "Проверьте точную отгадку по смыслу, согласованию и рифме. Не заменяйте её автоматически именительным падежом. Уточните значение: куст сирени."
+    },
+    "answer_form_options": [
+      {
+        "case": "ablt",
+        "number": "plur",
+        "text": "сиренями"
+      },
+      {
+        "case": "ablt",
+        "number": "sing",
+        "text": "сиренью"
+      },
+      {
+        "case": "accs",
+        "number": "plur",
+        "text": "сирени"
+      },
+      {
+        "case": "accs",
+        "number": "sing",
+        "text": "сирень"
+      },
+      {
+        "case": "datv",
+        "number": "plur",
+        "text": "сиреням"
+      },
+      {
+        "case": "datv",
+        "number": "sing",
+        "text": "сирени"
+      },
+      {
+        "case": "gent",
+        "number": "plur",
+        "text": "сиреней"
+      },
+      {
+        "case": "gent",
+        "number": "sing",
+        "text": "сирени"
+      },
+      {
+        "case": "loct",
+        "number": "plur",
+        "text": "сиренях"
+      },
+      {
+        "case": "loct",
+        "number": "sing",
+        "text": "сирени"
+      },
+      {
+        "case": "nomn",
+        "number": "plur",
+        "text": "сирени"
+      },
+      {
+        "case": "nomn",
+        "number": "sing",
+        "text": "сирень"
+      }
+    ]
+  },
+  {
+    "id": "riddle-7220725457950818707a3837",
+    "word_id": "modular-noun-b9e83f6976d030f7ab32cdbe",
+    "lemma": "сирень",
+    "answer": "сирень",
+    "text": "У домов ее сажают,\nВ медицине применяют.\nВ мае гроздьями цветет,\nПчёлам мёд она даёт",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/u-domov-ee-sazhayut-v-meditsine-primenyayut/",
+    "source_record_id": "1774",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 15,
+      "characters": 84,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "source_answer": "сирень",
+    "answer_form": "сирень",
+    "answer_card": {
+      "word_id": "modular-noun-b9e83f6976d030f7ab32cdbe",
+      "label": "сирень",
+      "form": "base",
+      "number": "sing",
+      "case": "nomn",
+      "material_key": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending",
+      "note": "Проверьте точную отгадку по смыслу, согласованию и рифме. Не заменяйте её автоматически именительным падежом. Уточните значение: куст сирени."
+    },
+    "answer_form_options": [
+      {
+        "case": "ablt",
+        "number": "plur",
+        "text": "сиренями"
+      },
+      {
+        "case": "ablt",
+        "number": "sing",
+        "text": "сиренью"
+      },
+      {
+        "case": "accs",
+        "number": "plur",
+        "text": "сирени"
+      },
+      {
+        "case": "accs",
+        "number": "sing",
+        "text": "сирень"
+      },
+      {
+        "case": "datv",
+        "number": "plur",
+        "text": "сиреням"
+      },
+      {
+        "case": "datv",
+        "number": "sing",
+        "text": "сирени"
+      },
+      {
+        "case": "gent",
+        "number": "plur",
+        "text": "сиреней"
+      },
+      {
+        "case": "gent",
+        "number": "sing",
+        "text": "сирени"
+      },
+      {
+        "case": "loct",
+        "number": "plur",
+        "text": "сиренях"
+      },
+      {
+        "case": "loct",
+        "number": "sing",
+        "text": "сирени"
+      },
+      {
+        "case": "nomn",
+        "number": "plur",
+        "text": "сирени"
+      },
+      {
+        "case": "nomn",
+        "number": "sing",
+        "text": "сирень"
+      }
+    ]
+  },
+  {
     "id": "riddle-8f2c24ace0d13b39dc0f219b",
     "word_id": "ru-noun-import-20261115-panda",
     "lemma": "панда",
@@ -17347,6 +18203,113 @@
     }
   },
   {
+    "id": "riddle-3a1054bd8cab826bbaf4dc9c",
+    "word_id": "ru-noun-import-20261115-panda",
+    "lemma": "панда",
+    "answer": "панда",
+    "text": "Медведь тот с белой головою\nЖуёт бамбук обычно стоя\nИ стебли крепкие на вид\nУспешно зубками крошит!",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/medved-tot-s-beloj-golovoyu-zhuyot-bambuk/",
+    "source_record_id": "4669",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 17,
+      "characters": 99,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "source_answer": "панда",
+    "answer_form": "панда",
+    "answer_card": {
+      "word_id": "ru-noun-import-20261115-panda",
+      "label": "панда",
+      "form": "base",
+      "number": "sing",
+      "case": "nomn",
+      "material_key": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending",
+      "note": "Проверьте точную отгадку по смыслу, согласованию и рифме. Не заменяйте её автоматически именительным падежом. Уточните значение: большая панда, медведь."
+    },
+    "answer_form_options": [
+      {
+        "case": "ablt",
+        "number": "plur",
+        "text": "пандами"
+      },
+      {
+        "case": "ablt",
+        "number": "sing",
+        "text": "пандой"
+      },
+      {
+        "case": "accs",
+        "number": "plur",
+        "text": "панд"
+      },
+      {
+        "case": "accs",
+        "number": "sing",
+        "text": "панду"
+      },
+      {
+        "case": "datv",
+        "number": "plur",
+        "text": "пандам"
+      },
+      {
+        "case": "datv",
+        "number": "sing",
+        "text": "панде"
+      },
+      {
+        "case": "gent",
+        "number": "plur",
+        "text": "панд"
+      },
+      {
+        "case": "gent",
+        "number": "sing",
+        "text": "панды"
+      },
+      {
+        "case": "loct",
+        "number": "plur",
+        "text": "пандах"
+      },
+      {
+        "case": "loct",
+        "number": "sing",
+        "text": "панде"
+      },
+      {
+        "case": "nomn",
+        "number": "plur",
+        "text": "панды"
+      },
+      {
+        "case": "nomn",
+        "number": "sing",
+        "text": "панда"
+      }
+    ]
+  },
+  {
     "id": "riddle-2f754ec3277b8288abe12370",
     "word_id": "ru-noun-import-20261115-snegovik",
     "lemma": "снеговик",
@@ -17455,529 +18418,6 @@
       "source_blob_sha": "8b9c0d71934d52cf49a7071518b9c4dddd1ecae4",
       "original_word_id": "modular-noun-1c76dc1f7979ef34ee06294d",
       "reviewed_at": "2026-12-10T16:58:35.245Z"
-    }
-  },
-  {
-    "id": "riddle-3f6b9591cc49e315600be973",
-    "word_id": "modular-noun-f6ca66210aaf6767a81894c6",
-    "lemma": "лето",
-    "answer": "лето",
-    "text": "Долгожданная пора!\nДетвора кричит: Ура!\nЧто ж за радость это?\nНаступило…",
-    "source_id": "zagadki-otveti-owner-authorized",
-    "source_url": "https://zagadki-otveti.ru/dolgozhdannaya-pora-detvora-krichit-ura-chto-zh/",
-    "source_record_id": "990",
-    "license": null,
-    "rights_status": "owner_asserted_permission_unverified",
-    "status": "accepted",
-    "eligible_for_games": false,
-    "form": "verse_candidate",
-    "difficulty": null,
-    "quality": {
-      "score": null,
-      "status": "human_accepted",
-      "flags": [
-        "rights_not_independently_verified"
-      ]
-    },
-    "length": {
-      "words": 11,
-      "characters": 72,
-      "lines": 4
-    },
-    "short_clue_candidate": false,
-    "source_answer": "лето",
-    "answer_form": "лето",
-    "answer_card": {
-      "word_id": "modular-noun-f6ca66210aaf6767a81894c6",
-      "label": "лето",
-      "form": "base",
-      "number": "sing",
-      "case": "nomn",
-      "binding_status": "base_word_linked",
-      "material_key": null
-    },
-    "answer_form_review": {
-      "status": "human_accepted"
-    },
-    "answer_form_options": [
-      {
-        "case": "ablt",
-        "number": "sing",
-        "text": "летом"
-      },
-      {
-        "case": "accs",
-        "number": "sing",
-        "text": "лето"
-      },
-      {
-        "case": "datv",
-        "number": "sing",
-        "text": "лету"
-      },
-      {
-        "case": "gent",
-        "number": "sing",
-        "text": "лета"
-      },
-      {
-        "case": "loct",
-        "number": "sing",
-        "text": "лете"
-      },
-      {
-        "case": "nomn",
-        "number": "sing",
-        "text": "лето"
-      }
-    ],
-    "editorial_review": {
-      "status": "accepted",
-      "source_blob_sha": "8b9c0d71934d52cf49a7071518b9c4dddd1ecae4",
-      "original_word_id": "modular-noun-f6ca66210aaf6767a81894c6",
-      "reviewed_at": "2026-12-10T17:00:09.824Z"
-    }
-  },
-  {
-    "id": "riddle-4e38d8a552a7944f589f5234",
-    "word_id": "modular-noun-f6ca66210aaf6767a81894c6",
-    "lemma": "лето",
-    "answer": "летом",
-    "text": "Солнце припекает,\nЦветы расцветают,\nБабочки порхают,\nЯгоды поспевают,\nКогда это бывает?",
-    "source_id": "zagadki-otveti-owner-authorized",
-    "source_url": "https://zagadki-otveti.ru/solntse-pripekaet-tsvety-rastsvetayut-babochki-porhayut-yagody/",
-    "source_record_id": "1010",
-    "license": null,
-    "rights_status": "owner_asserted_permission_unverified",
-    "status": "accepted",
-    "eligible_for_games": false,
-    "form": "verse_candidate",
-    "difficulty": null,
-    "quality": {
-      "score": null,
-      "status": "human_accepted",
-      "flags": [
-        "rights_not_independently_verified"
-      ]
-    },
-    "length": {
-      "words": 11,
-      "characters": 87,
-      "lines": 5
-    },
-    "short_clue_candidate": false,
-    "source_answer": "лето",
-    "answer_form": "летом",
-    "answer_card": {
-      "word_id": "modular-noun-f6ca66210aaf6767a81894c6",
-      "label": "лето",
-      "form": "base",
-      "number": "sing",
-      "case": "ablt",
-      "binding_status": "base_word_linked",
-      "material_key": null
-    },
-    "answer_form_review": {
-      "status": "human_accepted"
-    },
-    "answer_form_options": [
-      {
-        "case": "ablt",
-        "number": "sing",
-        "text": "летом"
-      },
-      {
-        "case": "accs",
-        "number": "sing",
-        "text": "лето"
-      },
-      {
-        "case": "datv",
-        "number": "sing",
-        "text": "лету"
-      },
-      {
-        "case": "gent",
-        "number": "sing",
-        "text": "лета"
-      },
-      {
-        "case": "loct",
-        "number": "sing",
-        "text": "лете"
-      },
-      {
-        "case": "nomn",
-        "number": "sing",
-        "text": "лето"
-      }
-    ],
-    "editorial_review": {
-      "status": "accepted",
-      "source_blob_sha": "8b9c0d71934d52cf49a7071518b9c4dddd1ecae4",
-      "original_word_id": "modular-noun-f6ca66210aaf6767a81894c6",
-      "reviewed_at": "2026-12-10T17:01:01.416Z"
-    }
-  },
-  {
-    "id": "riddle-1649b68f7839cf7d890a47aa",
-    "word_id": "modular-noun-8e2b04dc36463383c8d11c2f",
-    "lemma": "осень",
-    "answer": "осень",
-    "text": "Как заведённый дождь идет,\nИ день тепла нам не приносит.\nПечален листьев хоровод.\nВсе ясно: наступила…",
-    "source_id": "zagadki-otveti-owner-authorized",
-    "source_url": "https://zagadki-otveti.ru/kak-zavedyonnyj-dozhd-idet-i-den-tepla/",
-    "source_record_id": "1043",
-    "license": null,
-    "rights_status": "owner_asserted_permission_unverified",
-    "status": "accepted",
-    "eligible_for_games": false,
-    "form": "verse_candidate",
-    "difficulty": null,
-    "quality": {
-      "score": null,
-      "status": "human_accepted",
-      "flags": [
-        "rights_not_independently_verified"
-      ]
-    },
-    "length": {
-      "words": 16,
-      "characters": 102,
-      "lines": 4
-    },
-    "short_clue_candidate": false,
-    "source_answer": "осень",
-    "answer_form": "осень",
-    "answer_card": {
-      "word_id": "modular-noun-8e2b04dc36463383c8d11c2f",
-      "label": "осень",
-      "form": "base",
-      "number": "sing",
-      "case": "nomn",
-      "binding_status": "base_word_linked",
-      "material_key": null
-    },
-    "answer_form_review": {
-      "status": "human_accepted"
-    },
-    "answer_form_options": [
-      {
-        "case": "ablt",
-        "number": "plur",
-        "text": "осенями"
-      },
-      {
-        "case": "ablt",
-        "number": "sing",
-        "text": "осенью"
-      },
-      {
-        "case": "accs",
-        "number": "plur",
-        "text": "осени"
-      },
-      {
-        "case": "accs",
-        "number": "sing",
-        "text": "осень"
-      },
-      {
-        "case": "datv",
-        "number": "plur",
-        "text": "осеням"
-      },
-      {
-        "case": "datv",
-        "number": "sing",
-        "text": "осени"
-      },
-      {
-        "case": "gent",
-        "number": "plur",
-        "text": "осеней"
-      },
-      {
-        "case": "gent",
-        "number": "sing",
-        "text": "осени"
-      },
-      {
-        "case": "loct",
-        "number": "plur",
-        "text": "осенях"
-      },
-      {
-        "case": "loct",
-        "number": "sing",
-        "text": "осени"
-      },
-      {
-        "case": "nomn",
-        "number": "plur",
-        "text": "осени"
-      },
-      {
-        "case": "nomn",
-        "number": "sing",
-        "text": "осень"
-      }
-    ],
-    "editorial_review": {
-      "status": "accepted",
-      "source_blob_sha": "8b9c0d71934d52cf49a7071518b9c4dddd1ecae4",
-      "original_word_id": "modular-noun-8e2b04dc36463383c8d11c2f",
-      "reviewed_at": "2026-12-10T17:04:17.910Z"
-    }
-  },
-  {
-    "id": "riddle-dd0ad28fefd1e8bd2a9cf365",
-    "word_id": "modular-noun-35a4a967463d32d5a5a78d34",
-    "lemma": "Дед Мороз",
-    "answer": "Дедушка Мороз",
-    "text": "Сколько здесь игрушек ярких,\nЭто для детей подарки,\nИх в мешке своем принес\nДобрый…",
-    "source_id": "zagadki-otveti-owner-authorized",
-    "source_url": "https://zagadki-otveti.ru/skolko-zdes-igrushek-yarkih-eto-dlya-detej/",
-    "source_record_id": "15540",
-    "license": null,
-    "rights_status": "owner_asserted_permission_unverified",
-    "status": "accepted",
-    "eligible_for_games": false,
-    "form": "verse_candidate",
-    "difficulty": null,
-    "quality": {
-      "score": null,
-      "status": "human_accepted",
-      "flags": [
-        "rights_not_independently_verified"
-      ]
-    },
-    "length": {
-      "words": 14,
-      "characters": 83,
-      "lines": 4
-    },
-    "short_clue_candidate": false,
-    "source_answer": "Дед Мороз",
-    "answer_form": "Дедушка Мороз",
-    "answer_card": {
-      "word_id": "modular-noun-35a4a967463d32d5a5a78d34",
-      "label": "Дед Мороз",
-      "form": "base",
-      "number": null,
-      "case": "nomn",
-      "binding_status": "base_word_linked",
-      "material_key": null
-    },
-    "answer_form_review": {
-      "status": "human_accepted"
-    },
-    "answer_form_options": [],
-    "editorial_review": {
-      "status": "accepted",
-      "source_blob_sha": "8b9c0d71934d52cf49a7071518b9c4dddd1ecae4",
-      "original_word_id": "modular-noun-35a4a967463d32d5a5a78d34",
-      "reviewed_at": "2026-12-10T16:55:18.751Z"
-    }
-  },
-  {
-    "id": "riddle-054ac8e3ad152107e8615ce7",
-    "word_id": "modular-noun-35a4a967463d32d5a5a78d34",
-    "lemma": "Дед Мороз",
-    "answer": "Дед Мороз",
-    "text": "В красной шубе с бородой\nВ гости к нам спешил домой.\nНа оленях радость вез.\nКто он, дети?",
-    "source_id": "zagadki-otveti-owner-authorized",
-    "source_url": "https://zagadki-otveti.ru/v-krasnoj-shube-s-borodoj-v-gosti/",
-    "source_record_id": "15537",
-    "license": null,
-    "rights_status": "owner_asserted_permission_unverified",
-    "status": "accepted",
-    "eligible_for_games": false,
-    "form": "verse_candidate",
-    "difficulty": null,
-    "quality": {
-      "score": null,
-      "status": "human_accepted",
-      "flags": [
-        "rights_not_independently_verified"
-      ]
-    },
-    "length": {
-      "words": 18,
-      "characters": 89,
-      "lines": 4
-    },
-    "short_clue_candidate": false,
-    "source_answer": "Дед Мороз",
-    "answer_form": "Дед Мороз",
-    "answer_card": {
-      "word_id": "modular-noun-35a4a967463d32d5a5a78d34",
-      "label": "Дед Мороз",
-      "form": "base",
-      "number": null,
-      "case": "nomn",
-      "binding_status": "base_word_linked",
-      "material_key": null
-    },
-    "answer_form_review": {
-      "status": "human_accepted"
-    },
-    "answer_form_options": [],
-    "editorial_review": {
-      "status": "accepted",
-      "source_blob_sha": "8b9c0d71934d52cf49a7071518b9c4dddd1ecae4",
-      "original_word_id": "modular-noun-35a4a967463d32d5a5a78d34",
-      "reviewed_at": "2026-12-10T16:55:28.350Z"
-    }
-  },
-  {
-    "id": "riddle-f0c9f3b4718f010b44b92971",
-    "word_id": "modular-noun-3a60f197e41634cccf9776ec",
-    "lemma": "Новый год",
-    "answer": "Новый год",
-    "text": "Игры, радость, пляски\nДед Мороз пусть принесет!\nЗдравствуй снова, сказка!\nЗдравствуй, елка, …",
-    "source_id": "zagadki-otveti-owner-authorized",
-    "source_url": "https://zagadki-otveti.ru/igry-radost-plyaski-ded-moroz-pust-prineset/",
-    "source_record_id": "15577",
-    "license": null,
-    "rights_status": "owner_asserted_permission_unverified",
-    "status": "accepted",
-    "eligible_for_games": false,
-    "form": "verse_candidate",
-    "difficulty": null,
-    "quality": {
-      "score": null,
-      "status": "human_accepted",
-      "flags": [
-        "rights_not_independently_verified"
-      ]
-    },
-    "length": {
-      "words": 13,
-      "characters": 93,
-      "lines": 4
-    },
-    "short_clue_candidate": false,
-    "source_answer": "Новый год",
-    "answer_form": "Новый год",
-    "answer_card": {
-      "word_id": "modular-noun-3a60f197e41634cccf9776ec",
-      "label": "Новый год",
-      "form": "base",
-      "number": null,
-      "case": "nomn",
-      "binding_status": "base_word_linked",
-      "material_key": null
-    },
-    "answer_form_review": {
-      "status": "human_accepted"
-    },
-    "answer_form_options": [],
-    "editorial_review": {
-      "status": "accepted",
-      "source_blob_sha": "8b9c0d71934d52cf49a7071518b9c4dddd1ecae4",
-      "original_word_id": "modular-noun-3a60f197e41634cccf9776ec",
-      "reviewed_at": "2026-12-10T17:03:15.256Z"
-    }
-  },
-  {
-    "id": "riddle-c797a995dd3fbca4085b87c6",
-    "word_id": "modular-noun-3a60f197e41634cccf9776ec",
-    "lemma": "Новый год",
-    "answer": "Новый год",
-    "text": "Этот яркий день зимы\nОчень сильно любим мы.\nЖдут салют и хоровод\nНас в веселый…",
-    "source_id": "zagadki-otveti-owner-authorized",
-    "source_url": "https://zagadki-otveti.ru/etot-yarkij-den-zimy-ochen-silno-lyubim/",
-    "source_record_id": "15634",
-    "license": null,
-    "rights_status": "owner_asserted_permission_unverified",
-    "status": "accepted",
-    "eligible_for_games": false,
-    "form": "verse_candidate",
-    "difficulty": null,
-    "quality": {
-      "score": null,
-      "status": "human_accepted",
-      "flags": [
-        "rights_not_independently_verified"
-      ]
-    },
-    "length": {
-      "words": 15,
-      "characters": 79,
-      "lines": 4
-    },
-    "short_clue_candidate": false,
-    "source_answer": "Новый год",
-    "answer_form": "Новый год",
-    "answer_card": {
-      "word_id": "modular-noun-3a60f197e41634cccf9776ec",
-      "label": "Новый год",
-      "form": "base",
-      "number": null,
-      "case": "nomn",
-      "binding_status": "base_word_linked",
-      "material_key": null
-    },
-    "answer_form_review": {
-      "status": "human_accepted"
-    },
-    "answer_form_options": [],
-    "editorial_review": {
-      "status": "accepted",
-      "source_blob_sha": "8b9c0d71934d52cf49a7071518b9c4dddd1ecae4",
-      "original_word_id": "modular-noun-3a60f197e41634cccf9776ec",
-      "reviewed_at": "2026-12-10T17:03:18.016Z"
-    }
-  },
-  {
-    "id": "riddle-a3ccd3980347f6ca74f96ba5",
-    "word_id": "modular-noun-3a60f197e41634cccf9776ec",
-    "lemma": "Новый год",
-    "answer": "Новый год",
-    "text": "Мы дружные ребята,\nМы водим хоровод,\nВстречаем с Дед Морозом\nВеселый …",
-    "source_id": "zagadki-otveti-owner-authorized",
-    "source_url": "https://zagadki-otveti.ru/my-druzhnye-rebyata-my-vodim-horovod-vstrechaem/",
-    "source_record_id": "15581",
-    "license": null,
-    "rights_status": "owner_asserted_permission_unverified",
-    "status": "accepted",
-    "eligible_for_games": false,
-    "form": "verse_candidate",
-    "difficulty": null,
-    "quality": {
-      "score": null,
-      "status": "human_accepted",
-      "flags": [
-        "rights_not_independently_verified"
-      ]
-    },
-    "length": {
-      "words": 12,
-      "characters": 70,
-      "lines": 4
-    },
-    "short_clue_candidate": false,
-    "source_answer": "Новый год",
-    "answer_form": "Новый год",
-    "answer_card": {
-      "word_id": "modular-noun-3a60f197e41634cccf9776ec",
-      "label": "Новый год",
-      "form": "base",
-      "number": null,
-      "case": "nomn",
-      "binding_status": "base_word_linked",
-      "material_key": null
-    },
-    "answer_form_review": {
-      "status": "human_accepted"
-    },
-    "answer_form_options": [],
-    "editorial_review": {
-      "status": "accepted",
-      "source_blob_sha": "8b9c0d71934d52cf49a7071518b9c4dddd1ecae4",
-      "original_word_id": "modular-noun-3a60f197e41634cccf9776ec",
-      "reviewed_at": "2026-12-10T17:03:21.082Z"
     }
   },
   {
@@ -18314,6 +18754,866 @@
     }
   },
   {
+    "id": "riddle-3f6b9591cc49e315600be973",
+    "word_id": "modular-noun-f6ca66210aaf6767a81894c6",
+    "lemma": "лето",
+    "answer": "лето",
+    "text": "Долгожданная пора!\nДетвора кричит: Ура!\nЧто ж за радость это?\nНаступило…",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/dolgozhdannaya-pora-detvora-krichit-ura-chto-zh/",
+    "source_record_id": "990",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "accepted",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "human_accepted",
+      "flags": [
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 11,
+      "characters": 72,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "source_answer": "лето",
+    "answer_form": "лето",
+    "answer_card": {
+      "word_id": "modular-noun-f6ca66210aaf6767a81894c6",
+      "label": "лето",
+      "form": "base",
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
+    },
+    "answer_form_review": {
+      "status": "human_accepted"
+    },
+    "answer_form_options": [
+      {
+        "case": "ablt",
+        "number": "sing",
+        "text": "летом"
+      },
+      {
+        "case": "accs",
+        "number": "sing",
+        "text": "лето"
+      },
+      {
+        "case": "datv",
+        "number": "sing",
+        "text": "лету"
+      },
+      {
+        "case": "gent",
+        "number": "sing",
+        "text": "лета"
+      },
+      {
+        "case": "loct",
+        "number": "sing",
+        "text": "лете"
+      },
+      {
+        "case": "nomn",
+        "number": "sing",
+        "text": "лето"
+      }
+    ],
+    "editorial_review": {
+      "status": "accepted",
+      "source_blob_sha": "8b9c0d71934d52cf49a7071518b9c4dddd1ecae4",
+      "original_word_id": "modular-noun-f6ca66210aaf6767a81894c6",
+      "reviewed_at": "2026-12-10T17:00:09.824Z"
+    }
+  },
+  {
+    "id": "riddle-4e38d8a552a7944f589f5234",
+    "word_id": "modular-noun-f6ca66210aaf6767a81894c6",
+    "lemma": "лето",
+    "answer": "летом",
+    "text": "Солнце припекает,\nЦветы расцветают,\nБабочки порхают,\nЯгоды поспевают,\nКогда это бывает?",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/solntse-pripekaet-tsvety-rastsvetayut-babochki-porhayut-yagody/",
+    "source_record_id": "1010",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "accepted",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "human_accepted",
+      "flags": [
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 11,
+      "characters": 87,
+      "lines": 5
+    },
+    "short_clue_candidate": false,
+    "source_answer": "лето",
+    "answer_form": "летом",
+    "answer_card": {
+      "word_id": "modular-noun-f6ca66210aaf6767a81894c6",
+      "label": "лето",
+      "form": "base",
+      "number": "sing",
+      "case": "ablt",
+      "binding_status": "base_word_linked",
+      "material_key": null
+    },
+    "answer_form_review": {
+      "status": "human_accepted"
+    },
+    "answer_form_options": [
+      {
+        "case": "ablt",
+        "number": "sing",
+        "text": "летом"
+      },
+      {
+        "case": "accs",
+        "number": "sing",
+        "text": "лето"
+      },
+      {
+        "case": "datv",
+        "number": "sing",
+        "text": "лету"
+      },
+      {
+        "case": "gent",
+        "number": "sing",
+        "text": "лета"
+      },
+      {
+        "case": "loct",
+        "number": "sing",
+        "text": "лете"
+      },
+      {
+        "case": "nomn",
+        "number": "sing",
+        "text": "лето"
+      }
+    ],
+    "editorial_review": {
+      "status": "accepted",
+      "source_blob_sha": "8b9c0d71934d52cf49a7071518b9c4dddd1ecae4",
+      "original_word_id": "modular-noun-f6ca66210aaf6767a81894c6",
+      "reviewed_at": "2026-12-10T17:01:01.416Z"
+    }
+  },
+  {
+    "id": "riddle-32f3a8eff1b3cdba16f21d6d",
+    "word_id": "modular-noun-f6ca66210aaf6767a81894c6",
+    "lemma": "лето",
+    "answer": "лето",
+    "text": "Без него плачемся,\nА как появится,\nОт него прячемся.",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/bez-nego-plachemsya-a-kak-poyavitsya-ot/",
+    "source_record_id": "970",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 9,
+      "characters": 52,
+      "lines": 3
+    },
+    "short_clue_candidate": false,
+    "source_answer": "лето",
+    "answer_form": "лето",
+    "answer_card": {
+      "word_id": "modular-noun-f6ca66210aaf6767a81894c6",
+      "label": "лето",
+      "form": "base",
+      "number": "sing",
+      "case": "nomn",
+      "material_key": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending",
+      "note": "Проверьте точную отгадку по смыслу, согласованию и рифме. Не заменяйте её автоматически именительным падежом. Уточните значение: Время года между весной и осенью.."
+    },
+    "answer_form_options": [
+      {
+        "case": "ablt",
+        "number": "sing",
+        "text": "летом"
+      },
+      {
+        "case": "accs",
+        "number": "sing",
+        "text": "лето"
+      },
+      {
+        "case": "datv",
+        "number": "sing",
+        "text": "лету"
+      },
+      {
+        "case": "gent",
+        "number": "sing",
+        "text": "лета"
+      },
+      {
+        "case": "loct",
+        "number": "sing",
+        "text": "лете"
+      },
+      {
+        "case": "nomn",
+        "number": "sing",
+        "text": "лето"
+      }
+    ]
+  },
+  {
+    "id": "riddle-1649b68f7839cf7d890a47aa",
+    "word_id": "modular-noun-8e2b04dc36463383c8d11c2f",
+    "lemma": "осень",
+    "answer": "осень",
+    "text": "Как заведённый дождь идет,\nИ день тепла нам не приносит.\nПечален листьев хоровод.\nВсе ясно: наступила…",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/kak-zavedyonnyj-dozhd-idet-i-den-tepla/",
+    "source_record_id": "1043",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "accepted",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "human_accepted",
+      "flags": [
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 16,
+      "characters": 102,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "source_answer": "осень",
+    "answer_form": "осень",
+    "answer_card": {
+      "word_id": "modular-noun-8e2b04dc36463383c8d11c2f",
+      "label": "осень",
+      "form": "base",
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
+    },
+    "answer_form_review": {
+      "status": "human_accepted"
+    },
+    "answer_form_options": [
+      {
+        "case": "ablt",
+        "number": "plur",
+        "text": "осенями"
+      },
+      {
+        "case": "ablt",
+        "number": "sing",
+        "text": "осенью"
+      },
+      {
+        "case": "accs",
+        "number": "plur",
+        "text": "осени"
+      },
+      {
+        "case": "accs",
+        "number": "sing",
+        "text": "осень"
+      },
+      {
+        "case": "datv",
+        "number": "plur",
+        "text": "осеням"
+      },
+      {
+        "case": "datv",
+        "number": "sing",
+        "text": "осени"
+      },
+      {
+        "case": "gent",
+        "number": "plur",
+        "text": "осеней"
+      },
+      {
+        "case": "gent",
+        "number": "sing",
+        "text": "осени"
+      },
+      {
+        "case": "loct",
+        "number": "plur",
+        "text": "осенях"
+      },
+      {
+        "case": "loct",
+        "number": "sing",
+        "text": "осени"
+      },
+      {
+        "case": "nomn",
+        "number": "plur",
+        "text": "осени"
+      },
+      {
+        "case": "nomn",
+        "number": "sing",
+        "text": "осень"
+      }
+    ],
+    "editorial_review": {
+      "status": "accepted",
+      "source_blob_sha": "8b9c0d71934d52cf49a7071518b9c4dddd1ecae4",
+      "original_word_id": "modular-noun-8e2b04dc36463383c8d11c2f",
+      "reviewed_at": "2026-12-10T17:04:17.910Z"
+    }
+  },
+  {
+    "id": "riddle-1742673e995571807a471718",
+    "word_id": "modular-noun-8e2b04dc36463383c8d11c2f",
+    "lemma": "осень",
+    "answer": "осень",
+    "text": "Листья с веток облетают,\nПтицы к югу улетают.\n«Что за время года?» – спросим.\nНам ответят: «Это…»",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/listya-s-vetok-obletayut-ptitsy-k-yugu/",
+    "source_record_id": "1048",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 17,
+      "characters": 97,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "source_answer": "осень",
+    "answer_form": "осень",
+    "answer_card": {
+      "word_id": "modular-noun-8e2b04dc36463383c8d11c2f",
+      "label": "осень",
+      "form": "base",
+      "number": "sing",
+      "case": "nomn",
+      "material_key": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending",
+      "note": "Проверьте точную отгадку по смыслу, согласованию и рифме. Не заменяйте её автоматически именительным падежом. Уточните значение: Время года между летом и зимой.."
+    },
+    "answer_form_options": [
+      {
+        "case": "ablt",
+        "number": "plur",
+        "text": "осенями"
+      },
+      {
+        "case": "ablt",
+        "number": "sing",
+        "text": "осенью"
+      },
+      {
+        "case": "accs",
+        "number": "plur",
+        "text": "осени"
+      },
+      {
+        "case": "accs",
+        "number": "sing",
+        "text": "осень"
+      },
+      {
+        "case": "datv",
+        "number": "plur",
+        "text": "осеням"
+      },
+      {
+        "case": "datv",
+        "number": "sing",
+        "text": "осени"
+      },
+      {
+        "case": "gent",
+        "number": "plur",
+        "text": "осеней"
+      },
+      {
+        "case": "gent",
+        "number": "sing",
+        "text": "осени"
+      },
+      {
+        "case": "loct",
+        "number": "plur",
+        "text": "осенях"
+      },
+      {
+        "case": "loct",
+        "number": "sing",
+        "text": "осени"
+      },
+      {
+        "case": "nomn",
+        "number": "plur",
+        "text": "осени"
+      },
+      {
+        "case": "nomn",
+        "number": "sing",
+        "text": "осень"
+      }
+    ]
+  },
+  {
+    "id": "riddle-b95d2e3c1f76ac71cdb34f4e",
+    "word_id": "modular-noun-8e2b04dc36463383c8d11c2f",
+    "lemma": "осень",
+    "answer": "осень",
+    "text": "Собрались в небе дружно,\nНа юг лететь им нужно.\nДалёк их путь, мои друзья,\nТуда, где тёплые края.",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/sobralis-v-nebe-druzhno-na-yug-letet/",
+    "source_record_id": "1020",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 18,
+      "characters": 97,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "source_answer": "осень",
+    "answer_form": "осень",
+    "answer_card": {
+      "word_id": "modular-noun-8e2b04dc36463383c8d11c2f",
+      "label": "осень",
+      "form": "base",
+      "number": "sing",
+      "case": "nomn",
+      "material_key": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending",
+      "note": "Проверьте точную отгадку по смыслу, согласованию и рифме. Не заменяйте её автоматически именительным падежом. Уточните значение: Время года между летом и зимой.."
+    },
+    "answer_form_options": [
+      {
+        "case": "ablt",
+        "number": "plur",
+        "text": "осенями"
+      },
+      {
+        "case": "ablt",
+        "number": "sing",
+        "text": "осенью"
+      },
+      {
+        "case": "accs",
+        "number": "plur",
+        "text": "осени"
+      },
+      {
+        "case": "accs",
+        "number": "sing",
+        "text": "осень"
+      },
+      {
+        "case": "datv",
+        "number": "plur",
+        "text": "осеням"
+      },
+      {
+        "case": "datv",
+        "number": "sing",
+        "text": "осени"
+      },
+      {
+        "case": "gent",
+        "number": "plur",
+        "text": "осеней"
+      },
+      {
+        "case": "gent",
+        "number": "sing",
+        "text": "осени"
+      },
+      {
+        "case": "loct",
+        "number": "plur",
+        "text": "осенях"
+      },
+      {
+        "case": "loct",
+        "number": "sing",
+        "text": "осени"
+      },
+      {
+        "case": "nomn",
+        "number": "plur",
+        "text": "осени"
+      },
+      {
+        "case": "nomn",
+        "number": "sing",
+        "text": "осень"
+      }
+    ]
+  },
+  {
+    "id": "riddle-dd0ad28fefd1e8bd2a9cf365",
+    "word_id": "modular-noun-35a4a967463d32d5a5a78d34",
+    "lemma": "Дед Мороз",
+    "answer": "Дедушка Мороз",
+    "text": "Сколько здесь игрушек ярких,\nЭто для детей подарки,\nИх в мешке своем принес\nДобрый…",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/skolko-zdes-igrushek-yarkih-eto-dlya-detej/",
+    "source_record_id": "15540",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "accepted",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "human_accepted",
+      "flags": [
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 14,
+      "characters": 83,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "source_answer": "Дед Мороз",
+    "answer_form": "Дедушка Мороз",
+    "answer_card": {
+      "word_id": "modular-noun-35a4a967463d32d5a5a78d34",
+      "label": "Дед Мороз",
+      "form": "base",
+      "number": null,
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
+    },
+    "answer_form_review": {
+      "status": "human_accepted"
+    },
+    "answer_form_options": [],
+    "editorial_review": {
+      "status": "accepted",
+      "source_blob_sha": "8b9c0d71934d52cf49a7071518b9c4dddd1ecae4",
+      "original_word_id": "modular-noun-35a4a967463d32d5a5a78d34",
+      "reviewed_at": "2026-12-10T16:55:18.751Z"
+    }
+  },
+  {
+    "id": "riddle-054ac8e3ad152107e8615ce7",
+    "word_id": "modular-noun-35a4a967463d32d5a5a78d34",
+    "lemma": "Дед Мороз",
+    "answer": "Дед Мороз",
+    "text": "В красной шубе с бородой\nВ гости к нам спешил домой.\nНа оленях радость вез.\nКто он, дети?",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/v-krasnoj-shube-s-borodoj-v-gosti/",
+    "source_record_id": "15537",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "accepted",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "human_accepted",
+      "flags": [
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 18,
+      "characters": 89,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "source_answer": "Дед Мороз",
+    "answer_form": "Дед Мороз",
+    "answer_card": {
+      "word_id": "modular-noun-35a4a967463d32d5a5a78d34",
+      "label": "Дед Мороз",
+      "form": "base",
+      "number": null,
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
+    },
+    "answer_form_review": {
+      "status": "human_accepted"
+    },
+    "answer_form_options": [],
+    "editorial_review": {
+      "status": "accepted",
+      "source_blob_sha": "8b9c0d71934d52cf49a7071518b9c4dddd1ecae4",
+      "original_word_id": "modular-noun-35a4a967463d32d5a5a78d34",
+      "reviewed_at": "2026-12-10T16:55:28.350Z"
+    }
+  },
+  {
+    "id": "riddle-0af1e07ce450a0e6573f3dac",
+    "word_id": "modular-noun-35a4a967463d32d5a5a78d34",
+    "lemma": "Дед Мороз",
+    "answer": "Дед Мороз",
+    "text": "Он детишек непослушных\nЩиплет за носы и уши,\nА послушным в Новый год\nОн подарки раздаёт.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_deda_moroza.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 16,
+      "characters": 88,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "source_answer": "Дед Мороз",
+    "answer_form": "Дед Мороз",
+    "answer_card": {
+      "word_id": "modular-noun-35a4a967463d32d5a5a78d34",
+      "label": "Дед Мороз",
+      "form": "base",
+      "number": null,
+      "case": "nomn",
+      "material_key": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending",
+      "note": "Проверьте точную отгадку по смыслу, согласованию и рифме. Не заменяйте её автоматически именительным падежом. Уточните значение: Традиционный сказочный персонаж новогоднего праздника.."
+    },
+    "answer_form_options": []
+  },
+  {
+    "id": "riddle-f0c9f3b4718f010b44b92971",
+    "word_id": "modular-noun-3a60f197e41634cccf9776ec",
+    "lemma": "Новый год",
+    "answer": "Новый год",
+    "text": "Игры, радость, пляски\nДед Мороз пусть принесет!\nЗдравствуй снова, сказка!\nЗдравствуй, елка, …",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/igry-radost-plyaski-ded-moroz-pust-prineset/",
+    "source_record_id": "15577",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "accepted",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "human_accepted",
+      "flags": [
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 13,
+      "characters": 93,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "source_answer": "Новый год",
+    "answer_form": "Новый год",
+    "answer_card": {
+      "word_id": "modular-noun-3a60f197e41634cccf9776ec",
+      "label": "Новый год",
+      "form": "base",
+      "number": null,
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
+    },
+    "answer_form_review": {
+      "status": "human_accepted"
+    },
+    "answer_form_options": [],
+    "editorial_review": {
+      "status": "accepted",
+      "source_blob_sha": "8b9c0d71934d52cf49a7071518b9c4dddd1ecae4",
+      "original_word_id": "modular-noun-3a60f197e41634cccf9776ec",
+      "reviewed_at": "2026-12-10T17:03:15.256Z"
+    }
+  },
+  {
+    "id": "riddle-c797a995dd3fbca4085b87c6",
+    "word_id": "modular-noun-3a60f197e41634cccf9776ec",
+    "lemma": "Новый год",
+    "answer": "Новый год",
+    "text": "Этот яркий день зимы\nОчень сильно любим мы.\nЖдут салют и хоровод\nНас в веселый…",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/etot-yarkij-den-zimy-ochen-silno-lyubim/",
+    "source_record_id": "15634",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "accepted",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "human_accepted",
+      "flags": [
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 15,
+      "characters": 79,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "source_answer": "Новый год",
+    "answer_form": "Новый год",
+    "answer_card": {
+      "word_id": "modular-noun-3a60f197e41634cccf9776ec",
+      "label": "Новый год",
+      "form": "base",
+      "number": null,
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
+    },
+    "answer_form_review": {
+      "status": "human_accepted"
+    },
+    "answer_form_options": [],
+    "editorial_review": {
+      "status": "accepted",
+      "source_blob_sha": "8b9c0d71934d52cf49a7071518b9c4dddd1ecae4",
+      "original_word_id": "modular-noun-3a60f197e41634cccf9776ec",
+      "reviewed_at": "2026-12-10T17:03:18.016Z"
+    }
+  },
+  {
+    "id": "riddle-a3ccd3980347f6ca74f96ba5",
+    "word_id": "modular-noun-3a60f197e41634cccf9776ec",
+    "lemma": "Новый год",
+    "answer": "Новый год",
+    "text": "Мы дружные ребята,\nМы водим хоровод,\nВстречаем с Дед Морозом\nВеселый …",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/my-druzhnye-rebyata-my-vodim-horovod-vstrechaem/",
+    "source_record_id": "15581",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "accepted",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "human_accepted",
+      "flags": [
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 12,
+      "characters": 70,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "source_answer": "Новый год",
+    "answer_form": "Новый год",
+    "answer_card": {
+      "word_id": "modular-noun-3a60f197e41634cccf9776ec",
+      "label": "Новый год",
+      "form": "base",
+      "number": null,
+      "case": "nomn",
+      "binding_status": "base_word_linked",
+      "material_key": null
+    },
+    "answer_form_review": {
+      "status": "human_accepted"
+    },
+    "answer_form_options": [],
+    "editorial_review": {
+      "status": "accepted",
+      "source_blob_sha": "8b9c0d71934d52cf49a7071518b9c4dddd1ecae4",
+      "original_word_id": "modular-noun-3a60f197e41634cccf9776ec",
+      "reviewed_at": "2026-12-10T17:03:21.082Z"
+    }
+  },
+  {
     "id": "riddle-bfad3fa363f85bcfb4ac3dc4",
     "word_id": "modular-noun-e9693d582998baffb250aed3",
     "lemma": "Снегурочка",
@@ -18423,6 +19723,220 @@
       "original_word_id": "modular-noun-e9693d582998baffb250aed3",
       "reviewed_at": "2026-12-10T17:35:53.315Z"
     }
+  },
+  {
+    "id": "riddle-f4e4fc9ca49e66308d688ac2",
+    "word_id": "modular-noun-e9693d582998baffb250aed3",
+    "lemma": "Снегурочка",
+    "answer": "Снегурочка",
+    "text": "Для неё под каждой ёлкой\nМесто на полу нашлось.\nИ её главнее только\nДобрый Дедушка Мороз.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_snegurochku.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 16,
+      "characters": 89,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "source_answer": "Снегурочка",
+    "answer_form": "Снегурочка",
+    "answer_card": {
+      "word_id": "modular-noun-e9693d582998baffb250aed3",
+      "label": "Снегурочка",
+      "form": "base",
+      "number": "sing",
+      "case": "nomn",
+      "material_key": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending",
+      "note": "Проверьте точную отгадку по смыслу, согласованию и рифме. Не заменяйте её автоматически именительным падежом. Уточните значение: Традиционный сказочный персонаж, спутница Деда Мороза.."
+    },
+    "answer_form_options": [
+      {
+        "case": "ablt",
+        "number": "plur",
+        "text": "снегурочками"
+      },
+      {
+        "case": "ablt",
+        "number": "sing",
+        "text": "снегурочкой"
+      },
+      {
+        "case": "accs",
+        "number": "plur",
+        "text": "снегурочек"
+      },
+      {
+        "case": "accs",
+        "number": "sing",
+        "text": "снегурочку"
+      },
+      {
+        "case": "datv",
+        "number": "plur",
+        "text": "снегурочкам"
+      },
+      {
+        "case": "datv",
+        "number": "sing",
+        "text": "снегурочке"
+      },
+      {
+        "case": "gent",
+        "number": "plur",
+        "text": "снегурочек"
+      },
+      {
+        "case": "gent",
+        "number": "sing",
+        "text": "снегурочки"
+      },
+      {
+        "case": "loct",
+        "number": "plur",
+        "text": "снегурочках"
+      },
+      {
+        "case": "loct",
+        "number": "sing",
+        "text": "снегурочке"
+      },
+      {
+        "case": "nomn",
+        "number": "plur",
+        "text": "снегурочки"
+      },
+      {
+        "case": "nomn",
+        "number": "sing",
+        "text": "снегурочка"
+      }
+    ]
+  },
+  {
+    "id": "riddle-7a6d590d746114c36d1cd7c2",
+    "word_id": "modular-noun-e9693d582998baffb250aed3",
+    "lemma": "Снегурочка",
+    "answer": "Снегурочка",
+    "text": "Зимнюю девчушкой\nПришла на Новый год.\nРаздала игрушки,\nПустилась в хоровод.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_snegurochku.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 11,
+      "characters": 75,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "source_answer": "Снегурочка",
+    "answer_form": "Снегурочка",
+    "answer_card": {
+      "word_id": "modular-noun-e9693d582998baffb250aed3",
+      "label": "Снегурочка",
+      "form": "base",
+      "number": "sing",
+      "case": "nomn",
+      "material_key": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending",
+      "note": "Проверьте точную отгадку по смыслу, согласованию и рифме. Не заменяйте её автоматически именительным падежом. Уточните значение: Традиционный сказочный персонаж, спутница Деда Мороза.."
+    },
+    "answer_form_options": [
+      {
+        "case": "ablt",
+        "number": "plur",
+        "text": "снегурочками"
+      },
+      {
+        "case": "ablt",
+        "number": "sing",
+        "text": "снегурочкой"
+      },
+      {
+        "case": "accs",
+        "number": "plur",
+        "text": "снегурочек"
+      },
+      {
+        "case": "accs",
+        "number": "sing",
+        "text": "снегурочку"
+      },
+      {
+        "case": "datv",
+        "number": "plur",
+        "text": "снегурочкам"
+      },
+      {
+        "case": "datv",
+        "number": "sing",
+        "text": "снегурочке"
+      },
+      {
+        "case": "gent",
+        "number": "plur",
+        "text": "снегурочек"
+      },
+      {
+        "case": "gent",
+        "number": "sing",
+        "text": "снегурочки"
+      },
+      {
+        "case": "loct",
+        "number": "plur",
+        "text": "снегурочках"
+      },
+      {
+        "case": "loct",
+        "number": "sing",
+        "text": "снегурочке"
+      },
+      {
+        "case": "nomn",
+        "number": "plur",
+        "text": "снегурочки"
+      },
+      {
+        "case": "nomn",
+        "number": "sing",
+        "text": "снегурочка"
+      }
+    ]
   },
   {
     "id": "riddle-52e9755ab686fa5645c4002d",
@@ -21385,5 +22899,1931 @@
       "original_word_id": "modular-noun-13fe8fe36c33f27548aebe58",
       "reviewed_at": "2026-12-10T17:42:10.002Z"
     }
+  },
+  {
+    "id": "riddle-07b8752a28ea47e08a4cb2a4",
+    "word_id": "modular-noun-320aa54e9263352017278d7b",
+    "lemma": "весна",
+    "answer": "весна",
+    "text": "Желтые, пушистые,\nШарики душистые.\nПодарю я маме,\nПосмотрите сами.",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/zheltye-pushistye-shariki-dushistye-podaryu-ya-mame/",
+    "source_record_id": "992",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 9,
+      "characters": 66,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "source_answer": "весна",
+    "answer_form": "весна",
+    "answer_card": {
+      "word_id": "modular-noun-320aa54e9263352017278d7b",
+      "label": "весна",
+      "form": "base",
+      "number": "sing",
+      "case": "nomn",
+      "material_key": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending",
+      "note": "Проверьте точную отгадку по смыслу, согласованию и рифме. Не заменяйте её автоматически именительным падежом. Уточните значение: Время года между зимой и летом.."
+    },
+    "answer_form_options": [
+      {
+        "case": "ablt",
+        "number": "plur",
+        "text": "вёснами"
+      },
+      {
+        "case": "ablt",
+        "number": "sing",
+        "text": "весной"
+      },
+      {
+        "case": "accs",
+        "number": "plur",
+        "text": "вёсны"
+      },
+      {
+        "case": "accs",
+        "number": "sing",
+        "text": "весну"
+      },
+      {
+        "case": "datv",
+        "number": "plur",
+        "text": "вёснам"
+      },
+      {
+        "case": "datv",
+        "number": "sing",
+        "text": "весне"
+      },
+      {
+        "case": "gent",
+        "number": "plur",
+        "text": "вёсен"
+      },
+      {
+        "case": "gent",
+        "number": "sing",
+        "text": "весны"
+      },
+      {
+        "case": "loct",
+        "number": "plur",
+        "text": "вёснах"
+      },
+      {
+        "case": "loct",
+        "number": "sing",
+        "text": "весне"
+      },
+      {
+        "case": "nomn",
+        "number": "plur",
+        "text": "вёсны"
+      },
+      {
+        "case": "nomn",
+        "number": "sing",
+        "text": "весна"
+      }
+    ]
+  },
+  {
+    "id": "riddle-5e8090b8c5c69fbe1987ebe5",
+    "word_id": "modular-noun-320aa54e9263352017278d7b",
+    "lemma": "весна",
+    "answer": "весна",
+    "text": "Как только снег исчез,\nПошла с корзинкой в лес.\nТам этот месяц посылает всем привет,\nА с ним подснежников букет.",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/kak-tolko-sneg-ischez-poshla-s-korzinkoj/",
+    "source_record_id": "1046",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 20,
+      "characters": 112,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "source_answer": "весна",
+    "answer_form": "весна",
+    "answer_card": {
+      "word_id": "modular-noun-320aa54e9263352017278d7b",
+      "label": "весна",
+      "form": "base",
+      "number": "sing",
+      "case": "nomn",
+      "material_key": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending",
+      "note": "Проверьте точную отгадку по смыслу, согласованию и рифме. Не заменяйте её автоматически именительным падежом. Уточните значение: Время года между зимой и летом.."
+    },
+    "answer_form_options": [
+      {
+        "case": "ablt",
+        "number": "plur",
+        "text": "вёснами"
+      },
+      {
+        "case": "ablt",
+        "number": "sing",
+        "text": "весной"
+      },
+      {
+        "case": "accs",
+        "number": "plur",
+        "text": "вёсны"
+      },
+      {
+        "case": "accs",
+        "number": "sing",
+        "text": "весну"
+      },
+      {
+        "case": "datv",
+        "number": "plur",
+        "text": "вёснам"
+      },
+      {
+        "case": "datv",
+        "number": "sing",
+        "text": "весне"
+      },
+      {
+        "case": "gent",
+        "number": "plur",
+        "text": "вёсен"
+      },
+      {
+        "case": "gent",
+        "number": "sing",
+        "text": "весны"
+      },
+      {
+        "case": "loct",
+        "number": "plur",
+        "text": "вёснах"
+      },
+      {
+        "case": "loct",
+        "number": "sing",
+        "text": "весне"
+      },
+      {
+        "case": "nomn",
+        "number": "plur",
+        "text": "вёсны"
+      },
+      {
+        "case": "nomn",
+        "number": "sing",
+        "text": "весна"
+      }
+    ]
+  },
+  {
+    "id": "riddle-0eafc3df0e1a4d9c1009a4c5",
+    "word_id": "modular-noun-320aa54e9263352017278d7b",
+    "lemma": "весна",
+    "answer": "весна",
+    "text": "Кончилось время\nСнега и льда.\nБерег реки\nЗатопляет вода.\nДень удлиняется,\nНочь убывает.\nКак это время,\nСкажи, называют?",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/konchilos-vremya-snega-i-lda-bereg-reki/",
+    "source_record_id": "978",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 18,
+      "characters": 119,
+      "lines": 8
+    },
+    "short_clue_candidate": false,
+    "source_answer": "весна",
+    "answer_form": "весна",
+    "answer_card": {
+      "word_id": "modular-noun-320aa54e9263352017278d7b",
+      "label": "весна",
+      "form": "base",
+      "number": "sing",
+      "case": "nomn",
+      "material_key": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending",
+      "note": "Проверьте точную отгадку по смыслу, согласованию и рифме. Не заменяйте её автоматически именительным падежом. Уточните значение: Время года между зимой и летом.."
+    },
+    "answer_form_options": [
+      {
+        "case": "ablt",
+        "number": "plur",
+        "text": "вёснами"
+      },
+      {
+        "case": "ablt",
+        "number": "sing",
+        "text": "весной"
+      },
+      {
+        "case": "accs",
+        "number": "plur",
+        "text": "вёсны"
+      },
+      {
+        "case": "accs",
+        "number": "sing",
+        "text": "весну"
+      },
+      {
+        "case": "datv",
+        "number": "plur",
+        "text": "вёснам"
+      },
+      {
+        "case": "datv",
+        "number": "sing",
+        "text": "весне"
+      },
+      {
+        "case": "gent",
+        "number": "plur",
+        "text": "вёсен"
+      },
+      {
+        "case": "gent",
+        "number": "sing",
+        "text": "весны"
+      },
+      {
+        "case": "loct",
+        "number": "plur",
+        "text": "вёснах"
+      },
+      {
+        "case": "loct",
+        "number": "sing",
+        "text": "весне"
+      },
+      {
+        "case": "nomn",
+        "number": "plur",
+        "text": "вёсны"
+      },
+      {
+        "case": "nomn",
+        "number": "sing",
+        "text": "весна"
+      }
+    ]
+  },
+  {
+    "id": "riddle-52c7b4c85f8182ee65084a0d",
+    "word_id": "modular-noun-1c76dc1f7979ef34ee06294d",
+    "lemma": "зима",
+    "answer": "зима",
+    "text": "Кто поляны белит белым,\nИ на стенах пишет мелом,\nШьёт пуховые перины,\nРазукрасил все витрины?",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_zimu.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 15,
+      "characters": 93,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "source_answer": "зима",
+    "answer_form": "зима",
+    "answer_card": {
+      "word_id": "modular-noun-1c76dc1f7979ef34ee06294d",
+      "label": "зима",
+      "form": "base",
+      "number": "sing",
+      "case": "nomn",
+      "material_key": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending",
+      "note": "Проверьте точную отгадку по смыслу, согласованию и рифме. Не заменяйте её автоматически именительным падежом. Уточните значение: Время года между осенью и весной.."
+    },
+    "answer_form_options": [
+      {
+        "case": "ablt",
+        "number": "plur",
+        "text": "зимами"
+      },
+      {
+        "case": "ablt",
+        "number": "sing",
+        "text": "зимой"
+      },
+      {
+        "case": "accs",
+        "number": "plur",
+        "text": "зимы"
+      },
+      {
+        "case": "accs",
+        "number": "sing",
+        "text": "зиму"
+      },
+      {
+        "case": "datv",
+        "number": "plur",
+        "text": "зимам"
+      },
+      {
+        "case": "datv",
+        "number": "sing",
+        "text": "зиме"
+      },
+      {
+        "case": "gent",
+        "number": "plur",
+        "text": "зим"
+      },
+      {
+        "case": "gent",
+        "number": "sing",
+        "text": "зимы"
+      },
+      {
+        "case": "loct",
+        "number": "plur",
+        "text": "зимах"
+      },
+      {
+        "case": "loct",
+        "number": "sing",
+        "text": "зиме"
+      },
+      {
+        "case": "nomn",
+        "number": "plur",
+        "text": "зимы"
+      },
+      {
+        "case": "nomn",
+        "number": "sing",
+        "text": "зима"
+      }
+    ]
+  },
+  {
+    "id": "riddle-3179b123b4763680d6580f9b",
+    "word_id": "modular-noun-1c76dc1f7979ef34ee06294d",
+    "lemma": "зима",
+    "answer": "зима",
+    "text": "После осени пришла.\nИ сугробы намела.",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/posle-oseni-prishla-i-sugroby-namela/",
+    "source_record_id": "23821",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 6,
+      "characters": 37,
+      "lines": 2
+    },
+    "short_clue_candidate": true,
+    "source_answer": "зима",
+    "answer_form": "зима",
+    "answer_card": {
+      "word_id": "modular-noun-1c76dc1f7979ef34ee06294d",
+      "label": "зима",
+      "form": "base",
+      "number": "sing",
+      "case": "nomn",
+      "material_key": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending",
+      "note": "Проверьте точную отгадку по смыслу, согласованию и рифме. Не заменяйте её автоматически именительным падежом. Уточните значение: Время года между осенью и весной.."
+    },
+    "answer_form_options": [
+      {
+        "case": "ablt",
+        "number": "plur",
+        "text": "зимами"
+      },
+      {
+        "case": "ablt",
+        "number": "sing",
+        "text": "зимой"
+      },
+      {
+        "case": "accs",
+        "number": "plur",
+        "text": "зимы"
+      },
+      {
+        "case": "accs",
+        "number": "sing",
+        "text": "зиму"
+      },
+      {
+        "case": "datv",
+        "number": "plur",
+        "text": "зимам"
+      },
+      {
+        "case": "datv",
+        "number": "sing",
+        "text": "зиме"
+      },
+      {
+        "case": "gent",
+        "number": "plur",
+        "text": "зим"
+      },
+      {
+        "case": "gent",
+        "number": "sing",
+        "text": "зимы"
+      },
+      {
+        "case": "loct",
+        "number": "plur",
+        "text": "зимах"
+      },
+      {
+        "case": "loct",
+        "number": "sing",
+        "text": "зиме"
+      },
+      {
+        "case": "nomn",
+        "number": "plur",
+        "text": "зимы"
+      },
+      {
+        "case": "nomn",
+        "number": "sing",
+        "text": "зима"
+      }
+    ]
+  },
+  {
+    "id": "riddle-7c852d7918dc489cef2bec33",
+    "word_id": "modular-noun-1c76dc1f7979ef34ee06294d",
+    "lemma": "зима",
+    "answer": "зима",
+    "text": "Он всегда стоит с метлой,\nНо не хочет чистить снег.\nНе могу понять я толком,\nКто же этот человек?\nПочему ему морозы\nИ метели нипочем?\nПочему весною слезы\nПо нему бегут ручьем?",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/on-vsegda-stoit-s-metloj-no-ne/",
+    "source_record_id": "24120",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 32,
+      "characters": 175,
+      "lines": 8
+    },
+    "short_clue_candidate": false,
+    "source_answer": "зима",
+    "answer_form": "зима",
+    "answer_card": {
+      "word_id": "modular-noun-1c76dc1f7979ef34ee06294d",
+      "label": "зима",
+      "form": "base",
+      "number": "sing",
+      "case": "nomn",
+      "material_key": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending",
+      "note": "Проверьте точную отгадку по смыслу, согласованию и рифме. Не заменяйте её автоматически именительным падежом. Уточните значение: Время года между осенью и весной.."
+    },
+    "answer_form_options": [
+      {
+        "case": "ablt",
+        "number": "plur",
+        "text": "зимами"
+      },
+      {
+        "case": "ablt",
+        "number": "sing",
+        "text": "зимой"
+      },
+      {
+        "case": "accs",
+        "number": "plur",
+        "text": "зимы"
+      },
+      {
+        "case": "accs",
+        "number": "sing",
+        "text": "зиму"
+      },
+      {
+        "case": "datv",
+        "number": "plur",
+        "text": "зимам"
+      },
+      {
+        "case": "datv",
+        "number": "sing",
+        "text": "зиме"
+      },
+      {
+        "case": "gent",
+        "number": "plur",
+        "text": "зим"
+      },
+      {
+        "case": "gent",
+        "number": "sing",
+        "text": "зимы"
+      },
+      {
+        "case": "loct",
+        "number": "plur",
+        "text": "зимах"
+      },
+      {
+        "case": "loct",
+        "number": "sing",
+        "text": "зиме"
+      },
+      {
+        "case": "nomn",
+        "number": "plur",
+        "text": "зимы"
+      },
+      {
+        "case": "nomn",
+        "number": "sing",
+        "text": "зима"
+      }
+    ]
+  },
+  {
+    "id": "riddle-56296102b35a364b107d00be",
+    "word_id": "lex-v2-d0bad0b0d0bcd0b1d0b0d0bbd0b0",
+    "lemma": "камбала",
+    "answer": "камбала",
+    "text": "Они живут на самом дне,\nГлаза у них все на спине.\nПоет ребятам ла-ла-ла\nСмешная рыба...",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_kambalu.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 16,
+      "characters": 87,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "source_answer": "камбала",
+    "answer_form": "камбала",
+    "answer_card": {
+      "word_id": "lex-v2-d0bad0b0d0bcd0b1d0b0d0bbd0b0",
+      "label": "камбала",
+      "form": "base",
+      "number": "sing",
+      "case": "nomn",
+      "material_key": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending",
+      "note": "Проверьте точную отгадку по смыслу, согласованию и рифме. Не заменяйте её автоматически именительным падежом."
+    },
+    "answer_form_options": [
+      {
+        "case": "ablt",
+        "number": "plur",
+        "text": "камбалами"
+      },
+      {
+        "case": "ablt",
+        "number": "sing",
+        "text": "камбалой"
+      },
+      {
+        "case": "accs",
+        "number": "plur",
+        "text": "камбал"
+      },
+      {
+        "case": "accs",
+        "number": "sing",
+        "text": "камбалу"
+      },
+      {
+        "case": "datv",
+        "number": "plur",
+        "text": "камбалам"
+      },
+      {
+        "case": "datv",
+        "number": "sing",
+        "text": "камбале"
+      },
+      {
+        "case": "gent",
+        "number": "plur",
+        "text": "камбал"
+      },
+      {
+        "case": "gent",
+        "number": "sing",
+        "text": "камбалы"
+      },
+      {
+        "case": "loct",
+        "number": "plur",
+        "text": "камбалах"
+      },
+      {
+        "case": "loct",
+        "number": "sing",
+        "text": "камбале"
+      },
+      {
+        "case": "nomn",
+        "number": "plur",
+        "text": "камбалы"
+      },
+      {
+        "case": "nomn",
+        "number": "sing",
+        "text": "камбала"
+      }
+    ]
+  },
+  {
+    "id": "riddle-f4ea62276ff105fda6b59fa4",
+    "word_id": "modular-noun-a905fe14867ee0e390d67776",
+    "lemma": "хлопушка",
+    "answer": "хлопушка",
+    "text": "Какая игрушка\nСтреляет, как пушка?\nНе один Новый год\nБез нее не пройдет.",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/kakaya-igrushka-strelyaet-kak-pushka-ne-odin/",
+    "source_record_id": "15699",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 13,
+      "characters": 72,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "source_answer": "хлопушка",
+    "answer_form": "хлопушка",
+    "answer_card": {
+      "word_id": "modular-noun-a905fe14867ee0e390d67776",
+      "label": "хлопушка",
+      "form": "base",
+      "number": "sing",
+      "case": "nomn",
+      "material_key": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending",
+      "note": "Проверьте точную отгадку по смыслу, согласованию и рифме. Не заменяйте её автоматически именительным падежом. Уточните значение: Праздничное устройство с конфетти.."
+    },
+    "answer_form_options": [
+      {
+        "case": "ablt",
+        "number": "plur",
+        "text": "хлопушками"
+      },
+      {
+        "case": "ablt",
+        "number": "sing",
+        "text": "хлопушкой"
+      },
+      {
+        "case": "accs",
+        "number": "plur",
+        "text": "хлопушки"
+      },
+      {
+        "case": "accs",
+        "number": "sing",
+        "text": "хлопушку"
+      },
+      {
+        "case": "datv",
+        "number": "plur",
+        "text": "хлопушкам"
+      },
+      {
+        "case": "datv",
+        "number": "sing",
+        "text": "хлопушке"
+      },
+      {
+        "case": "gent",
+        "number": "plur",
+        "text": "хлопушек"
+      },
+      {
+        "case": "gent",
+        "number": "sing",
+        "text": "хлопушки"
+      },
+      {
+        "case": "loct",
+        "number": "plur",
+        "text": "хлопушках"
+      },
+      {
+        "case": "loct",
+        "number": "sing",
+        "text": "хлопушке"
+      },
+      {
+        "case": "nomn",
+        "number": "plur",
+        "text": "хлопушки"
+      },
+      {
+        "case": "nomn",
+        "number": "sing",
+        "text": "хлопушка"
+      }
+    ]
+  },
+  {
+    "id": "riddle-e0c533e77a08fb81a31c94ef",
+    "word_id": "modular-noun-a905fe14867ee0e390d67776",
+    "lemma": "хлопушка",
+    "answer": "хлопушка",
+    "text": "Капсула с начинкой\nВ картонной серединке,\nНо если дёргаешь кольцо,\nНе нужно направлять в лицо!",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/kapsula-s-nachinkoj-v-kartonnoj-seredinke/",
+    "source_record_id": "15708",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 15,
+      "characters": 94,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "source_answer": "хлопушка",
+    "answer_form": "хлопушка",
+    "answer_card": {
+      "word_id": "modular-noun-a905fe14867ee0e390d67776",
+      "label": "хлопушка",
+      "form": "base",
+      "number": "sing",
+      "case": "nomn",
+      "material_key": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending",
+      "note": "Проверьте точную отгадку по смыслу, согласованию и рифме. Не заменяйте её автоматически именительным падежом. Уточните значение: Праздничное устройство с конфетти.."
+    },
+    "answer_form_options": [
+      {
+        "case": "ablt",
+        "number": "plur",
+        "text": "хлопушками"
+      },
+      {
+        "case": "ablt",
+        "number": "sing",
+        "text": "хлопушкой"
+      },
+      {
+        "case": "accs",
+        "number": "plur",
+        "text": "хлопушки"
+      },
+      {
+        "case": "accs",
+        "number": "sing",
+        "text": "хлопушку"
+      },
+      {
+        "case": "datv",
+        "number": "plur",
+        "text": "хлопушкам"
+      },
+      {
+        "case": "datv",
+        "number": "sing",
+        "text": "хлопушке"
+      },
+      {
+        "case": "gent",
+        "number": "plur",
+        "text": "хлопушек"
+      },
+      {
+        "case": "gent",
+        "number": "sing",
+        "text": "хлопушки"
+      },
+      {
+        "case": "loct",
+        "number": "plur",
+        "text": "хлопушках"
+      },
+      {
+        "case": "loct",
+        "number": "sing",
+        "text": "хлопушке"
+      },
+      {
+        "case": "nomn",
+        "number": "plur",
+        "text": "хлопушки"
+      },
+      {
+        "case": "nomn",
+        "number": "sing",
+        "text": "хлопушка"
+      }
+    ]
+  },
+  {
+    "id": "riddle-7446ed753b278839a027706a",
+    "word_id": "modular-noun-a905fe14867ee0e390d67776",
+    "lemma": "хлопушка",
+    "answer": "хлопушка",
+    "text": "Минивзрыв с дымком.\nМы говорим о чём,\nКогда возле ёлки\nОна громко «щёлкает»?",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/minivzryv-s-dymkom-my-govorim-o-chyom/",
+    "source_record_id": "15701",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 13,
+      "characters": 76,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "source_answer": "хлопушка",
+    "answer_form": "хлопушка",
+    "answer_card": {
+      "word_id": "modular-noun-a905fe14867ee0e390d67776",
+      "label": "хлопушка",
+      "form": "base",
+      "number": "sing",
+      "case": "nomn",
+      "material_key": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending",
+      "note": "Проверьте точную отгадку по смыслу, согласованию и рифме. Не заменяйте её автоматически именительным падежом. Уточните значение: Праздничное устройство с конфетти.."
+    },
+    "answer_form_options": [
+      {
+        "case": "ablt",
+        "number": "plur",
+        "text": "хлопушками"
+      },
+      {
+        "case": "ablt",
+        "number": "sing",
+        "text": "хлопушкой"
+      },
+      {
+        "case": "accs",
+        "number": "plur",
+        "text": "хлопушки"
+      },
+      {
+        "case": "accs",
+        "number": "sing",
+        "text": "хлопушку"
+      },
+      {
+        "case": "datv",
+        "number": "plur",
+        "text": "хлопушкам"
+      },
+      {
+        "case": "datv",
+        "number": "sing",
+        "text": "хлопушке"
+      },
+      {
+        "case": "gent",
+        "number": "plur",
+        "text": "хлопушек"
+      },
+      {
+        "case": "gent",
+        "number": "sing",
+        "text": "хлопушки"
+      },
+      {
+        "case": "loct",
+        "number": "plur",
+        "text": "хлопушках"
+      },
+      {
+        "case": "loct",
+        "number": "sing",
+        "text": "хлопушке"
+      },
+      {
+        "case": "nomn",
+        "number": "plur",
+        "text": "хлопушки"
+      },
+      {
+        "case": "nomn",
+        "number": "sing",
+        "text": "хлопушка"
+      }
+    ]
+  },
+  {
+    "id": "riddle-d3a4890589ed8fc371c17991",
+    "word_id": "modular-noun-dc267f15d090c85b96b7e31e",
+    "lemma": "шашлык",
+    "answer": "шашлык",
+    "text": "Всё, сгорело! Уголёчки чуть пыхтят,\nМы нанизываем мясо плотно в ряд,\nЗаполняя шампурами весь мангал.\nКак зовется это блюдо? Угадал?",
+    "source_id": "zagadki-otveti-owner-authorized",
+    "source_url": "https://zagadki-otveti.ru/vsyo-sgorelo-ugolyochki-chut-pyhtyat-my-nanizyvaem/",
+    "source_record_id": "2648",
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 20,
+      "characters": 131,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "source_answer": "шашлык",
+    "answer_form": "шашлык",
+    "answer_card": {
+      "word_id": "modular-noun-dc267f15d090c85b96b7e31e",
+      "label": "шашлык",
+      "form": "base",
+      "number": "sing",
+      "case": "nomn",
+      "material_key": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending",
+      "note": "Проверьте точную отгадку по смыслу, согласованию и рифме. Не заменяйте её автоматически именительным падежом. Уточните значение: Кусочки мяса, зажаренные на шампуре.."
+    },
+    "answer_form_options": [
+      {
+        "case": "ablt",
+        "number": "plur",
+        "text": "шашлыками"
+      },
+      {
+        "case": "ablt",
+        "number": "sing",
+        "text": "шашлыком"
+      },
+      {
+        "case": "accs",
+        "number": "plur",
+        "text": "шашлыки"
+      },
+      {
+        "case": "accs",
+        "number": "sing",
+        "text": "шашлык"
+      },
+      {
+        "case": "datv",
+        "number": "plur",
+        "text": "шашлыкам"
+      },
+      {
+        "case": "datv",
+        "number": "sing",
+        "text": "шашлыку"
+      },
+      {
+        "case": "gent",
+        "number": "plur",
+        "text": "шашлыков"
+      },
+      {
+        "case": "gent",
+        "number": "sing",
+        "text": "шашлыка"
+      },
+      {
+        "case": "loct",
+        "number": "plur",
+        "text": "шашлыках"
+      },
+      {
+        "case": "loct",
+        "number": "sing",
+        "text": "шашлыке"
+      },
+      {
+        "case": "nomn",
+        "number": "plur",
+        "text": "шашлыки"
+      },
+      {
+        "case": "nomn",
+        "number": "sing",
+        "text": "шашлык"
+      }
+    ]
+  },
+  {
+    "id": "riddle-6b227f9aec240f7f4e48b4f6",
+    "word_id": "ru-noun-import-20261115-kalendar",
+    "lemma": "календарь",
+    "answer": "календарь",
+    "text": "Что ни день, по одёжке\nОтдаёт нам Серёжка.\nА с последней расстался —\nСам куда-то девался!",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_kalendar.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 16,
+      "characters": 89,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "source_answer": "календарь",
+    "answer_form": "календарь",
+    "answer_card": {
+      "word_id": "ru-noun-import-20261115-kalendar",
+      "label": "календарь",
+      "form": "base",
+      "number": "sing",
+      "case": "nomn",
+      "material_key": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending",
+      "note": "Проверьте точную отгадку по смыслу, согласованию и рифме. Не заменяйте её автоматически именительным падежом. Уточните значение: настольный календарь."
+    },
+    "answer_form_options": [
+      {
+        "case": "ablt",
+        "number": "plur",
+        "text": "календарями"
+      },
+      {
+        "case": "ablt",
+        "number": "sing",
+        "text": "календарём"
+      },
+      {
+        "case": "accs",
+        "number": "plur",
+        "text": "календари"
+      },
+      {
+        "case": "accs",
+        "number": "sing",
+        "text": "календарь"
+      },
+      {
+        "case": "datv",
+        "number": "plur",
+        "text": "календарям"
+      },
+      {
+        "case": "datv",
+        "number": "sing",
+        "text": "календарю"
+      },
+      {
+        "case": "gent",
+        "number": "plur",
+        "text": "календарей"
+      },
+      {
+        "case": "gent",
+        "number": "sing",
+        "text": "календаря"
+      },
+      {
+        "case": "loct",
+        "number": "plur",
+        "text": "календарях"
+      },
+      {
+        "case": "loct",
+        "number": "sing",
+        "text": "календаре"
+      },
+      {
+        "case": "nomn",
+        "number": "plur",
+        "text": "календари"
+      },
+      {
+        "case": "nomn",
+        "number": "sing",
+        "text": "календарь"
+      }
+    ]
+  },
+  {
+    "id": "riddle-c1331f7cc41fb913458a1dea",
+    "word_id": "ru-noun-import-20261115-kalendar",
+    "lemma": "календарь",
+    "answer": "календарь",
+    "text": "Под Новый год пришёл он в дом\nТаким румяным толстяком,\nНо с каждым днём терял он вес\nИ наконец совсем исчез.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_kalendar.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 21,
+      "characters": 108,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "source_answer": "календарь",
+    "answer_form": "календарь",
+    "answer_card": {
+      "word_id": "ru-noun-import-20261115-kalendar",
+      "label": "календарь",
+      "form": "base",
+      "number": "sing",
+      "case": "nomn",
+      "material_key": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending",
+      "note": "Проверьте точную отгадку по смыслу, согласованию и рифме. Не заменяйте её автоматически именительным падежом. Уточните значение: настольный календарь."
+    },
+    "answer_form_options": [
+      {
+        "case": "ablt",
+        "number": "plur",
+        "text": "календарями"
+      },
+      {
+        "case": "ablt",
+        "number": "sing",
+        "text": "календарём"
+      },
+      {
+        "case": "accs",
+        "number": "plur",
+        "text": "календари"
+      },
+      {
+        "case": "accs",
+        "number": "sing",
+        "text": "календарь"
+      },
+      {
+        "case": "datv",
+        "number": "plur",
+        "text": "календарям"
+      },
+      {
+        "case": "datv",
+        "number": "sing",
+        "text": "календарю"
+      },
+      {
+        "case": "gent",
+        "number": "plur",
+        "text": "календарей"
+      },
+      {
+        "case": "gent",
+        "number": "sing",
+        "text": "календаря"
+      },
+      {
+        "case": "loct",
+        "number": "plur",
+        "text": "календарях"
+      },
+      {
+        "case": "loct",
+        "number": "sing",
+        "text": "календаре"
+      },
+      {
+        "case": "nomn",
+        "number": "plur",
+        "text": "календари"
+      },
+      {
+        "case": "nomn",
+        "number": "sing",
+        "text": "календарь"
+      }
+    ]
+  },
+  {
+    "id": "riddle-c4cfcd9f72617c439014198c",
+    "word_id": "ru-noun-import-20261115-kalendar",
+    "lemma": "календарь",
+    "answer": "календарь",
+    "text": "Худеет с каждым днём толстяк\nИ не поправится никак.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_kalendar.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 9,
+      "characters": 51,
+      "lines": 2
+    },
+    "short_clue_candidate": false,
+    "source_answer": "календарь",
+    "answer_form": "календарь",
+    "answer_card": {
+      "word_id": "ru-noun-import-20261115-kalendar",
+      "label": "календарь",
+      "form": "base",
+      "number": "sing",
+      "case": "nomn",
+      "material_key": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending",
+      "note": "Проверьте точную отгадку по смыслу, согласованию и рифме. Не заменяйте её автоматически именительным падежом. Уточните значение: настольный календарь."
+    },
+    "answer_form_options": [
+      {
+        "case": "ablt",
+        "number": "plur",
+        "text": "календарями"
+      },
+      {
+        "case": "ablt",
+        "number": "sing",
+        "text": "календарём"
+      },
+      {
+        "case": "accs",
+        "number": "plur",
+        "text": "календари"
+      },
+      {
+        "case": "accs",
+        "number": "sing",
+        "text": "календарь"
+      },
+      {
+        "case": "datv",
+        "number": "plur",
+        "text": "календарям"
+      },
+      {
+        "case": "datv",
+        "number": "sing",
+        "text": "календарю"
+      },
+      {
+        "case": "gent",
+        "number": "plur",
+        "text": "календарей"
+      },
+      {
+        "case": "gent",
+        "number": "sing",
+        "text": "календаря"
+      },
+      {
+        "case": "loct",
+        "number": "plur",
+        "text": "календарях"
+      },
+      {
+        "case": "loct",
+        "number": "sing",
+        "text": "календаре"
+      },
+      {
+        "case": "nomn",
+        "number": "plur",
+        "text": "календари"
+      },
+      {
+        "case": "nomn",
+        "number": "sing",
+        "text": "календарь"
+      }
+    ]
+  },
+  {
+    "id": "riddle-212b8b1fa674861fb44323f8",
+    "word_id": "ru-noun-20261109-0042",
+    "lemma": "скакалка",
+    "answer": "скакалка",
+    "text": "На гимнастику хожу,\nКрепко с мячиком дружу.\nЯ не палка и не скалка,\nА весёлая...?",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_skakalku.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 15,
+      "characters": 81,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "source_answer": "скакалка",
+    "answer_form": "скакалка",
+    "answer_card": {
+      "word_id": "ru-noun-20261109-0042",
+      "label": "скакалка",
+      "form": "base",
+      "number": "sing",
+      "case": "nomn",
+      "material_key": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending",
+      "note": "Проверьте точную отгадку по смыслу, согласованию и рифме. Не заменяйте её автоматически именительным падежом."
+    },
+    "answer_form_options": [
+      {
+        "case": "ablt",
+        "number": "plur",
+        "text": "скакалками"
+      },
+      {
+        "case": "ablt",
+        "number": "sing",
+        "text": "скакалкой"
+      },
+      {
+        "case": "accs",
+        "number": "plur",
+        "text": "скакалки"
+      },
+      {
+        "case": "accs",
+        "number": "sing",
+        "text": "скакалку"
+      },
+      {
+        "case": "datv",
+        "number": "plur",
+        "text": "скакалкам"
+      },
+      {
+        "case": "datv",
+        "number": "sing",
+        "text": "скакалке"
+      },
+      {
+        "case": "gent",
+        "number": "plur",
+        "text": "скакалок"
+      },
+      {
+        "case": "gent",
+        "number": "sing",
+        "text": "скакалки"
+      },
+      {
+        "case": "loct",
+        "number": "plur",
+        "text": "скакалках"
+      },
+      {
+        "case": "loct",
+        "number": "sing",
+        "text": "скакалке"
+      },
+      {
+        "case": "nomn",
+        "number": "plur",
+        "text": "скакалки"
+      },
+      {
+        "case": "nomn",
+        "number": "sing",
+        "text": "скакалка"
+      }
+    ]
+  },
+  {
+    "id": "riddle-38476d5ca64f206d76a0eca1",
+    "word_id": "ru-noun-20261109-0042",
+    "lemma": "скакалка",
+    "answer": "скакалка",
+    "text": "В руки ты меня возьми,\nПрыгать поскорей начни.\nРаз прыжок и два прыжок,\nУгадай, кто я, дружок?",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_skakalku.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 17,
+      "characters": 94,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "source_answer": "скакалка",
+    "answer_form": "скакалка",
+    "answer_card": {
+      "word_id": "ru-noun-20261109-0042",
+      "label": "скакалка",
+      "form": "base",
+      "number": "sing",
+      "case": "nomn",
+      "material_key": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending",
+      "note": "Проверьте точную отгадку по смыслу, согласованию и рифме. Не заменяйте её автоматически именительным падежом."
+    },
+    "answer_form_options": [
+      {
+        "case": "ablt",
+        "number": "plur",
+        "text": "скакалками"
+      },
+      {
+        "case": "ablt",
+        "number": "sing",
+        "text": "скакалкой"
+      },
+      {
+        "case": "accs",
+        "number": "plur",
+        "text": "скакалки"
+      },
+      {
+        "case": "accs",
+        "number": "sing",
+        "text": "скакалку"
+      },
+      {
+        "case": "datv",
+        "number": "plur",
+        "text": "скакалкам"
+      },
+      {
+        "case": "datv",
+        "number": "sing",
+        "text": "скакалке"
+      },
+      {
+        "case": "gent",
+        "number": "plur",
+        "text": "скакалок"
+      },
+      {
+        "case": "gent",
+        "number": "sing",
+        "text": "скакалки"
+      },
+      {
+        "case": "loct",
+        "number": "plur",
+        "text": "скакалках"
+      },
+      {
+        "case": "loct",
+        "number": "sing",
+        "text": "скакалке"
+      },
+      {
+        "case": "nomn",
+        "number": "plur",
+        "text": "скакалки"
+      },
+      {
+        "case": "nomn",
+        "number": "sing",
+        "text": "скакалка"
+      }
+    ]
+  },
+  {
+    "id": "riddle-25c5745c5c7dd1cafac71584",
+    "word_id": "ru-noun-20261109-0042",
+    "lemma": "скакалка",
+    "answer": "скакалка",
+    "text": "Когда апрель берёт своё,\nИ ручейки бегут звеня,\nЯ прыгаю через неё,\nА она — через меня.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_skakalku.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 17,
+      "characters": 87,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "source_answer": "скакалка",
+    "answer_form": "скакалка",
+    "answer_card": {
+      "word_id": "ru-noun-20261109-0042",
+      "label": "скакалка",
+      "form": "base",
+      "number": "sing",
+      "case": "nomn",
+      "material_key": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending",
+      "note": "Проверьте точную отгадку по смыслу, согласованию и рифме. Не заменяйте её автоматически именительным падежом."
+    },
+    "answer_form_options": [
+      {
+        "case": "ablt",
+        "number": "plur",
+        "text": "скакалками"
+      },
+      {
+        "case": "ablt",
+        "number": "sing",
+        "text": "скакалкой"
+      },
+      {
+        "case": "accs",
+        "number": "plur",
+        "text": "скакалки"
+      },
+      {
+        "case": "accs",
+        "number": "sing",
+        "text": "скакалку"
+      },
+      {
+        "case": "datv",
+        "number": "plur",
+        "text": "скакалкам"
+      },
+      {
+        "case": "datv",
+        "number": "sing",
+        "text": "скакалке"
+      },
+      {
+        "case": "gent",
+        "number": "plur",
+        "text": "скакалок"
+      },
+      {
+        "case": "gent",
+        "number": "sing",
+        "text": "скакалки"
+      },
+      {
+        "case": "loct",
+        "number": "plur",
+        "text": "скакалках"
+      },
+      {
+        "case": "loct",
+        "number": "sing",
+        "text": "скакалке"
+      },
+      {
+        "case": "nomn",
+        "number": "plur",
+        "text": "скакалки"
+      },
+      {
+        "case": "nomn",
+        "number": "sing",
+        "text": "скакалка"
+      }
+    ]
+  },
+  {
+    "id": "riddle-d0b7fba451bad129c9507cec",
+    "word_id": "lex-v2-d184d0bbd0b0d0bcd0b8d0bdd0b3d0be",
+    "lemma": "фламинго",
+    "answer": "фламинго",
+    "text": "Важная птица\nШагает по водице.\nРозовое оперенье —\nВсем на загляденье.",
+    "source_id": "riddle-su-owner-authorized",
+    "source_url": "https://riddle.su/pro_flamingo.html",
+    "source_record_id": null,
+    "license": null,
+    "rights_status": "owner_asserted_permission_unverified",
+    "status": "candidate",
+    "eligible_for_games": false,
+    "form": "verse_candidate",
+    "difficulty": null,
+    "quality": {
+      "score": null,
+      "status": "unverified",
+      "flags": [
+        "methodical_quality_unverified",
+        "rights_not_independently_verified"
+      ]
+    },
+    "length": {
+      "words": 11,
+      "characters": 69,
+      "lines": 4
+    },
+    "short_clue_candidate": false,
+    "source_answer": "фламинго",
+    "answer_form": "фламинго",
+    "answer_card": {
+      "word_id": "lex-v2-d184d0bbd0b0d0bcd0b8d0bdd0b3d0be",
+      "label": "фламинго",
+      "form": "base",
+      "number": null,
+      "case": "nomn",
+      "material_key": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending",
+      "note": "Проверьте точную отгадку по смыслу, согласованию и рифме. Не заменяйте её автоматически именительным падежом."
+    },
+    "answer_form_options": [
+      {
+        "case": "ablt",
+        "number": "plur",
+        "text": "фламинго"
+      },
+      {
+        "case": "ablt",
+        "number": "sing",
+        "text": "фламинго"
+      },
+      {
+        "case": "accs",
+        "number": "plur",
+        "text": "фламинго"
+      },
+      {
+        "case": "accs",
+        "number": "sing",
+        "text": "фламинго"
+      },
+      {
+        "case": "datv",
+        "number": "plur",
+        "text": "фламинго"
+      },
+      {
+        "case": "datv",
+        "number": "sing",
+        "text": "фламинго"
+      },
+      {
+        "case": "gent",
+        "number": "plur",
+        "text": "фламинго"
+      },
+      {
+        "case": "gent",
+        "number": "sing",
+        "text": "фламинго"
+      },
+      {
+        "case": "loct",
+        "number": "plur",
+        "text": "фламинго"
+      },
+      {
+        "case": "loct",
+        "number": "sing",
+        "text": "фламинго"
+      },
+      {
+        "case": "nomn",
+        "number": "plur",
+        "text": "фламинго"
+      },
+      {
+        "case": "nomn",
+        "number": "sing",
+        "text": "фламинго"
+      }
+    ]
   }
 ]
