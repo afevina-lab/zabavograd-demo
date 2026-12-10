@@ -149,8 +149,8 @@ def main():
     saved_electronic=sum(r.get("rights_status")=="owner_asserted_permission_unverified" for r in old)
     recovering=bool(previous_index) and not saved_electronic
     # Continue with wider coverage while retaining all previously reviewed and pending records.
-    batch_size=75
-    refill_size=20
+    batch_size=85
+    refill_size=30
     groups=collections.defaultdict(list);seen=set();stat=collections.Counter()
     seen_texts=collections.defaultdict(list)
     lemma_counts=collections.Counter()

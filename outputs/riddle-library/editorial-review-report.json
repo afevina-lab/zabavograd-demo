@@ -1,12 +1,12 @@
 {
-  "source_blob_sha": "6c62dab161a8806c8d113780dec3a8fe6980b46b",
-  "reviewed": 184,
-  "accepted": 74,
-  "rejected_removed": 110,
+  "source_blob_sha": "8b9c0d71934d52cf49a7071518b9c4dddd1ecae4",
+  "reviewed": 136,
+  "accepted": 44,
+  "rejected_removed": 92,
   "pending_reviewed_snapshot": 0,
-  "retained_total": 467,
-  "covered_word_ids": 220,
-  "reimport_blocklist_count": 653,
+  "retained_total": 511,
+  "covered_word_ids": 253,
+  "reimport_blocklist_count": 745,
   "corrections": [
     {
       "id": "riddle-0d3bdb4f030bcf370fb90e56",
@@ -40,21 +40,48 @@
     }
   ],
   "previous_review": {
-    "source_blob_sha": "73efa6f47ff3960b5c788c0dfcb0e19490631338",
-    "reviewed": 441,
-    "accepted": 193,
-    "rejected_removed": 248
+    "source_blob_sha": "6c62dab161a8806c8d113780dec3a8fe6980b46b",
+    "reviewed": 184,
+    "accepted": 74,
+    "rejected_removed": 110
   },
   "cumulative": {
-    "reviewed": 1120,
-    "accepted": 467,
-    "rejected": 653
+    "reviewed": 1256,
+    "accepted": 511,
+    "rejected": 745
   },
   "answer_forms": {
-    "base": 70,
-    "diminutive": 2,
-    "plural": 2
+    "base": 44
   },
   "non_nominative_answers": 3,
-  "published_to_games": 0
+  "published_to_games": 0,
+  "latest_answer_corrections": [
+    {
+      "id": "riddle-2f754ec3277b8288abe12370",
+      "old_word_id": "modular-noun-1c76dc1f7979ef34ee06294d",
+      "new_word_id": "ru-noun-import-20261115-snegovik",
+      "answer": "снеговик",
+      "card_label": "снеговик",
+      "answer_form": "снеговик",
+      "case": "nomn"
+    },
+    {
+      "id": "riddle-4e38d8a552a7944f589f5234",
+      "old_word_id": "modular-noun-f6ca66210aaf6767a81894c6",
+      "new_word_id": "modular-noun-f6ca66210aaf6767a81894c6",
+      "answer": "летом",
+      "card_label": "лето",
+      "answer_form": "летом",
+      "case": "ablt"
+    },
+    {
+      "id": "riddle-dd0ad28fefd1e8bd2a9cf365",
+      "old_word_id": "modular-noun-35a4a967463d32d5a5a78d34",
+      "new_word_id": "modular-noun-35a4a967463d32d5a5a78d34",
+      "answer": "Дедушка Мороз",
+      "card_label": "Дед Мороз",
+      "answer_form": "Дедушка Мороз",
+      "case": "nomn"
+    }
+  ]
 }

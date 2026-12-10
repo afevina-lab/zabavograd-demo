@@ -1,0 +1,2492 @@
+{
+  "schema_version": 1,
+  "project": "zabavograd",
+  "source_commit": "66df3a23bf9e369f3215a2b1e2cb1a83b5c81b4e",
+  "source_blob_sha": "8b9c0d71934d52cf49a7071518b9c4dddd1ecae4",
+  "exported_at": "2026-12-10T17:42:48.880Z",
+  "counts": {
+    "total": 136,
+    "accepted": 44,
+    "rejected": 92,
+    "pending": 0
+  },
+  "decisions": [
+    {
+      "id": "riddle-898678b7722d6aec98df0f44",
+      "word_id": "modular-noun-b9e83f6976d030f7ab32cdbe",
+      "lemma": "сирень",
+      "text_fingerprint": "fnv1a32:0ef0ca55",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T17:07:31.699Z",
+      "answer_review": {
+        "answer": "сирень",
+        "answer_form": "сирень",
+        "card_label": "сирень",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-b9e83f6976d030f7ab32cdbe"
+      }
+    },
+    {
+      "id": "riddle-a9f0b0f7b820aa4d99b5e5a3",
+      "word_id": "modular-noun-b9e83f6976d030f7ab32cdbe",
+      "lemma": "сирень",
+      "text_fingerprint": "fnv1a32:b7ad37e8",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:07:40.837Z",
+      "answer_review": {
+        "answer": "сирень",
+        "answer_form": "сирень",
+        "card_label": "сирень",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-b9e83f6976d030f7ab32cdbe"
+      }
+    },
+    {
+      "id": "riddle-2056683869f8002d963f9b4a",
+      "word_id": "modular-noun-b9e83f6976d030f7ab32cdbe",
+      "lemma": "сирень",
+      "text_fingerprint": "fnv1a32:26698ba1",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:07:46.005Z",
+      "answer_review": {
+        "answer": "сирень",
+        "answer_form": "сирень",
+        "card_label": "сирень",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-b9e83f6976d030f7ab32cdbe"
+      }
+    },
+    {
+      "id": "riddle-de5333db7fe93cdf5d932721",
+      "word_id": "ru-noun-import-20261115-panda",
+      "lemma": "панда",
+      "text_fingerprint": "fnv1a32:1844e3c1",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:04:45.615Z",
+      "answer_review": {
+        "answer": "панда",
+        "answer_form": "панда",
+        "card_label": "панда",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-noun-import-20261115-panda"
+      }
+    },
+    {
+      "id": "riddle-8f2c24ace0d13b39dc0f219b",
+      "word_id": "ru-noun-import-20261115-panda",
+      "lemma": "панда",
+      "text_fingerprint": "fnv1a32:cb781a78",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T17:04:50.387Z",
+      "answer_review": {
+        "answer": "панда",
+        "answer_form": "панда",
+        "card_label": "панда",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-noun-import-20261115-panda"
+      }
+    },
+    {
+      "id": "riddle-e02b0a1396fb8f4bc2af124c",
+      "word_id": "ru-noun-import-20261115-panda",
+      "lemma": "панда",
+      "text_fingerprint": "fnv1a32:a88ef076",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T17:04:56.983Z",
+      "answer_review": {
+        "answer": "панда",
+        "answer_form": "панда",
+        "card_label": "панда",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-noun-import-20261115-panda"
+      }
+    },
+    {
+      "id": "riddle-bfd0381e5a56ffa83e002513",
+      "word_id": "lex-v2-d181d0b2d0b5d180d187d0bed0ba",
+      "lemma": "сверчок",
+      "text_fingerprint": "fnv1a32:adeb2ce3",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:07:24.964Z",
+      "answer_review": {
+        "answer": "сверчок",
+        "answer_form": "сверчок",
+        "card_label": "сверчок",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "lex-v2-d181d0b2d0b5d180d187d0bed0ba"
+      }
+    },
+    {
+      "id": "riddle-19e1017b55d8960eda9e0f0e",
+      "word_id": "modular-noun-320aa54e9263352017278d7b",
+      "lemma": "весна",
+      "text_fingerprint": "fnv1a32:bbdeb25f",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T16:53:12.955Z",
+      "answer_review": {
+        "answer": "весна",
+        "answer_form": "весна",
+        "card_label": "весна",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-320aa54e9263352017278d7b"
+      }
+    },
+    {
+      "id": "riddle-973a1fd5b92b451c288cc34a",
+      "word_id": "modular-noun-320aa54e9263352017278d7b",
+      "lemma": "весна",
+      "text_fingerprint": "fnv1a32:46b20edb",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T16:53:19.530Z",
+      "answer_review": {
+        "answer": "весна",
+        "answer_form": "весна",
+        "card_label": "весна",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-320aa54e9263352017278d7b"
+      }
+    },
+    {
+      "id": "riddle-754cbc8d5bb86633b056aa0f",
+      "word_id": "modular-noun-320aa54e9263352017278d7b",
+      "lemma": "весна",
+      "text_fingerprint": "fnv1a32:7c4c0cda",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T16:53:25.528Z",
+      "answer_review": {
+        "answer": "весна",
+        "answer_form": "весна",
+        "card_label": "весна",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-320aa54e9263352017278d7b"
+      }
+    },
+    {
+      "id": "riddle-2ca0608d0c9ecd83b23dbbae",
+      "word_id": "modular-noun-1c76dc1f7979ef34ee06294d",
+      "lemma": "зима",
+      "text_fingerprint": "fnv1a32:0e86353c",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T16:57:53.324Z",
+      "answer_review": {
+        "answer": "зима",
+        "answer_form": "зима",
+        "card_label": "зима",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-1c76dc1f7979ef34ee06294d"
+      }
+    },
+    {
+      "id": "riddle-2f754ec3277b8288abe12370",
+      "word_id": "modular-noun-1c76dc1f7979ef34ee06294d",
+      "lemma": "зима",
+      "text_fingerprint": "fnv1a32:4d9083ac",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T16:58:35.245Z",
+      "answer_review": {
+        "answer": "снеговик",
+        "answer_form": "снеговик",
+        "card_label": "снеговик",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-1c76dc1f7979ef34ee06294d"
+      }
+    },
+    {
+      "id": "riddle-9007ad8430d1e83c8189620a",
+      "word_id": "modular-noun-1c76dc1f7979ef34ee06294d",
+      "lemma": "зима",
+      "text_fingerprint": "fnv1a32:af301508",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T16:58:44.012Z",
+      "answer_review": {
+        "answer": "зима",
+        "answer_form": "зима",
+        "card_label": "зима",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-1c76dc1f7979ef34ee06294d"
+      }
+    },
+    {
+      "id": "riddle-3f6b9591cc49e315600be973",
+      "word_id": "modular-noun-f6ca66210aaf6767a81894c6",
+      "lemma": "лето",
+      "text_fingerprint": "fnv1a32:b784c9be",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T17:00:09.824Z",
+      "answer_review": {
+        "answer": "лето",
+        "answer_form": "лето",
+        "card_label": "лето",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-f6ca66210aaf6767a81894c6"
+      }
+    },
+    {
+      "id": "riddle-68c03d58660fa31e591e5827",
+      "word_id": "modular-noun-f6ca66210aaf6767a81894c6",
+      "lemma": "лето",
+      "text_fingerprint": "fnv1a32:ce1c6806",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:00:13.527Z",
+      "answer_review": {
+        "answer": "лето",
+        "answer_form": "лето",
+        "card_label": "лето",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-f6ca66210aaf6767a81894c6"
+      }
+    },
+    {
+      "id": "riddle-4e38d8a552a7944f589f5234",
+      "word_id": "modular-noun-f6ca66210aaf6767a81894c6",
+      "lemma": "лето",
+      "text_fingerprint": "fnv1a32:c17af3df",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T17:01:01.416Z",
+      "answer_review": {
+        "answer": "летом",
+        "answer_form": "лето",
+        "card_label": "лето",
+        "card_form": "base",
+        "card_case": "ablt",
+        "card_number": "sing",
+        "word_id": "modular-noun-f6ca66210aaf6767a81894c6"
+      }
+    },
+    {
+      "id": "riddle-1649b68f7839cf7d890a47aa",
+      "word_id": "modular-noun-8e2b04dc36463383c8d11c2f",
+      "lemma": "осень",
+      "text_fingerprint": "fnv1a32:7fa8a6a5",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T17:04:17.910Z",
+      "answer_review": {
+        "answer": "осень",
+        "answer_form": "осень",
+        "card_label": "осень",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-8e2b04dc36463383c8d11c2f"
+      }
+    },
+    {
+      "id": "riddle-4bcb160aa92f18d742b24862",
+      "word_id": "modular-noun-8e2b04dc36463383c8d11c2f",
+      "lemma": "осень",
+      "text_fingerprint": "fnv1a32:bccbd547",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:04:21.854Z",
+      "answer_review": {
+        "answer": "осень",
+        "answer_form": "осень",
+        "card_label": "осень",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-8e2b04dc36463383c8d11c2f"
+      }
+    },
+    {
+      "id": "riddle-0d759f54cc3664734962bead",
+      "word_id": "modular-noun-8e2b04dc36463383c8d11c2f",
+      "lemma": "осень",
+      "text_fingerprint": "fnv1a32:9460da34",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:04:27.771Z",
+      "answer_review": {
+        "answer": "осень",
+        "answer_form": "осень",
+        "card_label": "осень",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-8e2b04dc36463383c8d11c2f"
+      }
+    },
+    {
+      "id": "riddle-32f80a183045b01040dd2d6d",
+      "word_id": "lex-v2-d0bed0bad183d0bdd18c",
+      "lemma": "окунь",
+      "text_fingerprint": "fnv1a32:860d877b",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:03:33.829Z",
+      "answer_review": {
+        "answer": "окунь",
+        "answer_form": "окунь",
+        "card_label": "окунь",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "lex-v2-d0bed0bad183d0bdd18c"
+      }
+    },
+    {
+      "id": "riddle-dd0ad28fefd1e8bd2a9cf365",
+      "word_id": "modular-noun-35a4a967463d32d5a5a78d34",
+      "lemma": "Дед Мороз",
+      "text_fingerprint": "fnv1a32:14b2a388",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T16:55:18.751Z",
+      "answer_review": {
+        "answer": "Дедушка Мороз",
+        "answer_form": "Дедушка Мороз",
+        "card_label": "Дед Мороз",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "",
+        "word_id": "modular-noun-35a4a967463d32d5a5a78d34"
+      }
+    },
+    {
+      "id": "riddle-054ac8e3ad152107e8615ce7",
+      "word_id": "modular-noun-35a4a967463d32d5a5a78d34",
+      "lemma": "Дед Мороз",
+      "text_fingerprint": "fnv1a32:99de5922",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T16:55:28.350Z",
+      "answer_review": {
+        "answer": "Дед Мороз",
+        "answer_form": "Дед Мороз",
+        "card_label": "Дед Мороз",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "",
+        "word_id": "modular-noun-35a4a967463d32d5a5a78d34"
+      }
+    },
+    {
+      "id": "riddle-f20a1b7f427ef731384f2640",
+      "word_id": "modular-noun-35a4a967463d32d5a5a78d34",
+      "lemma": "Дед Мороз",
+      "text_fingerprint": "fnv1a32:a0b5fd22",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T16:55:36.627Z",
+      "answer_review": {
+        "answer": "Дед Мороз",
+        "answer_form": "Дед Мороз",
+        "card_label": "Дед Мороз",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "",
+        "word_id": "modular-noun-35a4a967463d32d5a5a78d34"
+      }
+    },
+    {
+      "id": "riddle-ab01d7102e6915e15017633f",
+      "word_id": "modular-noun-12b8ac91ffa3728225326545",
+      "lemma": "новогодняя ёлка",
+      "text_fingerprint": "fnv1a32:03d5c5b0",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:02:44.547Z",
+      "answer_review": {
+        "answer": "новогодняя ёлка",
+        "answer_form": "новогодняя ёлка",
+        "card_label": "новогодняя ёлка",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "",
+        "word_id": "modular-noun-12b8ac91ffa3728225326545"
+      }
+    },
+    {
+      "id": "riddle-185c4ef1fd3c902208c1bc57",
+      "word_id": "modular-noun-12b8ac91ffa3728225326545",
+      "lemma": "новогодняя ёлка",
+      "text_fingerprint": "fnv1a32:200ee94d",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:02:49.000Z",
+      "answer_review": {
+        "answer": "новогодняя ёлка",
+        "answer_form": "новогодняя ёлка",
+        "card_label": "новогодняя ёлка",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "",
+        "word_id": "modular-noun-12b8ac91ffa3728225326545"
+      }
+    },
+    {
+      "id": "riddle-e97c8fde3552f8d11031cbac",
+      "word_id": "modular-noun-12b8ac91ffa3728225326545",
+      "lemma": "новогодняя ёлка",
+      "text_fingerprint": "fnv1a32:16dea04c",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:02:56.027Z",
+      "answer_review": {
+        "answer": "новогодняя ёлка",
+        "answer_form": "новогодняя ёлка",
+        "card_label": "новогодняя ёлка",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "",
+        "word_id": "modular-noun-12b8ac91ffa3728225326545"
+      }
+    },
+    {
+      "id": "riddle-f0c9f3b4718f010b44b92971",
+      "word_id": "modular-noun-3a60f197e41634cccf9776ec",
+      "lemma": "Новый год",
+      "text_fingerprint": "fnv1a32:a9225818",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T17:03:15.256Z",
+      "answer_review": {
+        "answer": "Новый год",
+        "answer_form": "Новый год",
+        "card_label": "Новый год",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "",
+        "word_id": "modular-noun-3a60f197e41634cccf9776ec"
+      }
+    },
+    {
+      "id": "riddle-c797a995dd3fbca4085b87c6",
+      "word_id": "modular-noun-3a60f197e41634cccf9776ec",
+      "lemma": "Новый год",
+      "text_fingerprint": "fnv1a32:aff837c9",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T17:03:18.016Z",
+      "answer_review": {
+        "answer": "Новый год",
+        "answer_form": "Новый год",
+        "card_label": "Новый год",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "",
+        "word_id": "modular-noun-3a60f197e41634cccf9776ec"
+      }
+    },
+    {
+      "id": "riddle-a3ccd3980347f6ca74f96ba5",
+      "word_id": "modular-noun-3a60f197e41634cccf9776ec",
+      "lemma": "Новый год",
+      "text_fingerprint": "fnv1a32:8aba3464",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T17:03:21.082Z",
+      "answer_review": {
+        "answer": "Новый год",
+        "answer_form": "Новый год",
+        "card_label": "Новый год",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "",
+        "word_id": "modular-noun-3a60f197e41634cccf9776ec"
+      }
+    },
+    {
+      "id": "riddle-afd5f8a94710cb68f2a47416",
+      "word_id": "ru-noun-import-20261115-snegovik",
+      "lemma": "снеговик",
+      "text_fingerprint": "fnv1a32:e0051343",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T17:08:31.925Z",
+      "answer_review": {
+        "answer": "снеговик",
+        "answer_form": "снеговик",
+        "card_label": "снеговик",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-noun-import-20261115-snegovik"
+      }
+    },
+    {
+      "id": "riddle-6e67e425d6a8bf91edb45232",
+      "word_id": "ru-noun-import-20261115-snegovik",
+      "lemma": "снеговик",
+      "text_fingerprint": "fnv1a32:5e558fdc",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T17:10:09.310Z",
+      "answer_review": {
+        "answer": "снеговик",
+        "answer_form": "снеговик",
+        "card_label": "снеговик",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-noun-import-20261115-snegovik"
+      }
+    },
+    {
+      "id": "riddle-c5fc48936afbe51bf220214e",
+      "word_id": "ru-noun-import-20261115-snegovik",
+      "lemma": "снеговик",
+      "text_fingerprint": "fnv1a32:c6de4004",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T17:10:13.965Z",
+      "answer_review": {
+        "answer": "снеговик",
+        "answer_form": "снеговик",
+        "card_label": "снеговик",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-noun-import-20261115-snegovik"
+      }
+    },
+    {
+      "id": "riddle-737f36ee81626fb5c80e3360",
+      "word_id": "modular-noun-e9693d582998baffb250aed3",
+      "lemma": "Снегурочка",
+      "text_fingerprint": "fnv1a32:a1e80180",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:35:47.938Z",
+      "answer_review": {
+        "answer": "Снегурочка",
+        "answer_form": "Снегурочка",
+        "card_label": "Снегурочка",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-e9693d582998baffb250aed3"
+      }
+    },
+    {
+      "id": "riddle-bfad3fa363f85bcfb4ac3dc4",
+      "word_id": "modular-noun-e9693d582998baffb250aed3",
+      "lemma": "Снегурочка",
+      "text_fingerprint": "fnv1a32:7e763dbb",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T17:35:53.315Z",
+      "answer_review": {
+        "answer": "Снегурочка",
+        "answer_form": "Снегурочка",
+        "card_label": "Снегурочка",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-e9693d582998baffb250aed3"
+      }
+    },
+    {
+      "id": "riddle-699f812505317918bd25b2f1",
+      "word_id": "modular-noun-e9693d582998baffb250aed3",
+      "lemma": "Снегурочка",
+      "text_fingerprint": "fnv1a32:b8a4d9da",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:36:05.863Z",
+      "answer_review": {
+        "answer": "Снегурочка",
+        "answer_form": "Снегурочка",
+        "card_label": "Снегурочка",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-e9693d582998baffb250aed3"
+      }
+    },
+    {
+      "id": "riddle-54b03d002b3c6eed6c73efcd",
+      "word_id": "modular-noun-a905fe14867ee0e390d67776",
+      "lemma": "хлопушка",
+      "text_fingerprint": "fnv1a32:59749586",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:40:00.945Z",
+      "answer_review": {
+        "answer": "хлопушка",
+        "answer_form": "хлопушка",
+        "card_label": "хлопушка",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-a905fe14867ee0e390d67776"
+      }
+    },
+    {
+      "id": "riddle-b9a112a67369ad5d03b48e72",
+      "word_id": "modular-noun-a905fe14867ee0e390d67776",
+      "lemma": "хлопушка",
+      "text_fingerprint": "fnv1a32:b54920d1",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:40:06.101Z",
+      "answer_review": {
+        "answer": "хлопушка",
+        "answer_form": "хлопушка",
+        "card_label": "хлопушка",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-a905fe14867ee0e390d67776"
+      }
+    },
+    {
+      "id": "riddle-b21c55fd243e220cfcfdf52d",
+      "word_id": "modular-noun-a905fe14867ee0e390d67776",
+      "lemma": "хлопушка",
+      "text_fingerprint": "fnv1a32:ab21a779",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:40:09.564Z",
+      "answer_review": {
+        "answer": "хлопушка",
+        "answer_form": "хлопушка",
+        "card_label": "хлопушка",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-a905fe14867ee0e390d67776"
+      }
+    },
+    {
+      "id": "riddle-8ab581ccadf824f4d70cc416",
+      "word_id": "ru-editorial-gap-20261123-e443e93fdf99178f",
+      "lemma": "мёд",
+      "text_fingerprint": "fnv1a32:3a24cc22",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:01:44.612Z",
+      "answer_review": {
+        "answer": "мёд",
+        "answer_form": "мёд",
+        "card_label": "мёд",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-editorial-gap-20261123-e443e93fdf99178f"
+      }
+    },
+    {
+      "id": "riddle-66fca32f5c4b420e7243c610",
+      "word_id": "modular-noun-dc267f15d090c85b96b7e31e",
+      "lemma": "шашлык",
+      "text_fingerprint": "fnv1a32:2e2205b8",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:41:06.124Z",
+      "answer_review": {
+        "answer": "шашлык",
+        "answer_form": "шашлык",
+        "card_label": "шашлык",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-dc267f15d090c85b96b7e31e"
+      }
+    },
+    {
+      "id": "riddle-2fbba9322538cd908926bc44",
+      "word_id": "modular-noun-dc267f15d090c85b96b7e31e",
+      "lemma": "шашлык",
+      "text_fingerprint": "fnv1a32:89dfb450",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:41:16.349Z",
+      "answer_review": {
+        "answer": "шашлык",
+        "answer_form": "шашлык",
+        "card_label": "шашлык",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-dc267f15d090c85b96b7e31e"
+      }
+    },
+    {
+      "id": "riddle-3999dc953ed8bb966767edfa",
+      "word_id": "modular-noun-dc267f15d090c85b96b7e31e",
+      "lemma": "шашлык",
+      "text_fingerprint": "fnv1a32:31adc214",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:41:19.128Z",
+      "answer_review": {
+        "answer": "шашлык",
+        "answer_form": "шашлык",
+        "card_label": "шашлык",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-dc267f15d090c85b96b7e31e"
+      }
+    },
+    {
+      "id": "riddle-099ca7303cfba41f7a3f97af",
+      "word_id": "modular-noun-f7a0b3860459ad011e348a6a",
+      "lemma": "аквариум",
+      "text_fingerprint": "fnv1a32:8ee99d3f",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T16:52:18.755Z",
+      "answer_review": {
+        "answer": "аквариум",
+        "answer_form": "аквариум",
+        "card_label": "аквариум",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-f7a0b3860459ad011e348a6a"
+      }
+    },
+    {
+      "id": "riddle-52e9755ab686fa5645c4002d",
+      "word_id": "ru-new-20261102-0109",
+      "lemma": "апрель",
+      "text_fingerprint": "fnv1a32:300e0555",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T16:52:28.101Z",
+      "answer_review": {
+        "answer": "апрель",
+        "answer_form": "апрель",
+        "card_label": "апрель",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-new-20261102-0109"
+      }
+    },
+    {
+      "id": "riddle-db09ad152c24171e5c85d1bb",
+      "word_id": "ru-plant-20261104-d0b0d181d182d180d0b0",
+      "lemma": "астра",
+      "text_fingerprint": "fnv1a32:3a1dacc8",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T16:52:37.606Z",
+      "answer_review": {
+        "answer": "астра",
+        "answer_form": "астра",
+        "card_label": "астра",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-plant-20261104-d0b0d181d182d180d0b0"
+      }
+    },
+    {
+      "id": "riddle-4233968bb185accabb426dcf",
+      "word_id": "modular-noun-68e09715a3a9fd88ef9c820e",
+      "lemma": "батут",
+      "text_fingerprint": "fnv1a32:4768db3c",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T16:52:47.270Z",
+      "answer_review": {
+        "answer": "батут",
+        "answer_form": "батут",
+        "card_label": "батут",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-68e09715a3a9fd88ef9c820e"
+      }
+    },
+    {
+      "id": "riddle-329ee491cfcd7a201cb4cf6e",
+      "word_id": "ru-noun-20261109-0075",
+      "lemma": "бульдозер",
+      "text_fingerprint": "fnv1a32:37bc98f6",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T16:52:51.829Z",
+      "answer_review": {
+        "answer": "бульдозер",
+        "answer_form": "бульдозер",
+        "card_label": "бульдозер",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-noun-20261109-0075"
+      }
+    },
+    {
+      "id": "riddle-dbefb414586b9ddfd823942d",
+      "word_id": "ru-noun-20261109-0078",
+      "lemma": "вагон",
+      "text_fingerprint": "fnv1a32:def7a9a5",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T16:53:04.304Z",
+      "answer_review": {
+        "answer": "вагон",
+        "answer_form": "вагон",
+        "card_label": "вагон",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-noun-20261109-0078"
+      }
+    },
+    {
+      "id": "riddle-610dcef08199a58bca1a683c",
+      "word_id": "modular-noun-6466b4caa2fc7c3ded67d278",
+      "lemma": "весы",
+      "text_fingerprint": "fnv1a32:4c5b4ff6",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T16:53:29.473Z",
+      "answer_review": {
+        "answer": "весы",
+        "answer_form": "весы",
+        "card_label": "весы",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "plur",
+        "word_id": "modular-noun-6466b4caa2fc7c3ded67d278"
+      }
+    },
+    {
+      "id": "riddle-02623624979d17fa12028ec4",
+      "word_id": "modular-noun-ec48302832eb7549d3466dc2",
+      "lemma": "воздушный змей",
+      "text_fingerprint": "fnv1a32:522c1da7",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T16:53:34.641Z",
+      "answer_review": {
+        "answer": "воздушный змей",
+        "answer_form": "воздушный змей",
+        "card_label": "воздушный змей",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "",
+        "word_id": "modular-noun-ec48302832eb7549d3466dc2"
+      }
+    },
+    {
+      "id": "riddle-251792077bb12a4ccfe7d305",
+      "word_id": "ru-noun-20261109-0041",
+      "lemma": "волчок",
+      "text_fingerprint": "fnv1a32:0345e408",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T16:53:42.435Z",
+      "answer_review": {
+        "answer": "волчок",
+        "answer_form": "волчок",
+        "card_label": "волчок",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-noun-20261109-0041"
+      }
+    },
+    {
+      "id": "riddle-61e85411346d479478026cf1",
+      "word_id": "ru-plant-20261104-d0b3d0b5d0bed180d0b3d0b8d0bd",
+      "lemma": "георгин",
+      "text_fingerprint": "fnv1a32:e0284fc4",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T16:54:36.381Z",
+      "answer_review": {
+        "answer": "георгин",
+        "answer_form": "георгин",
+        "card_label": "георгин",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-plant-20261104-d0b3d0b5d0bed180d0b3d0b8d0bd"
+      }
+    },
+    {
+      "id": "riddle-e445c75b308ba83e61e95c30",
+      "word_id": "ru-new-20261102-0017",
+      "lemma": "гепард",
+      "text_fingerprint": "fnv1a32:b7edc563",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T16:54:44.608Z",
+      "answer_review": {
+        "answer": "гепард",
+        "answer_form": "гепард",
+        "card_label": "гепард",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-new-20261102-0017"
+      }
+    },
+    {
+      "id": "riddle-2c0f6a1d84c9228491af15ab",
+      "word_id": "modular-noun-683ac6a96f662a5b2135ddb9",
+      "lemma": "гнездо",
+      "text_fingerprint": "fnv1a32:61d07375",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T16:54:50.578Z",
+      "answer_review": {
+        "answer": "гнездо",
+        "answer_form": "гнездо",
+        "card_label": "гнездо",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-683ac6a96f662a5b2135ddb9"
+      }
+    },
+    {
+      "id": "riddle-22924e550c17b9ae72d80934",
+      "word_id": "modular-noun-683ac6a96f662a5b2135ddb9",
+      "lemma": "гнездо",
+      "text_fingerprint": "fnv1a32:f19f8508",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T16:54:52.820Z",
+      "answer_review": {
+        "answer": "гнездо",
+        "answer_form": "гнездо",
+        "card_label": "гнездо",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-683ac6a96f662a5b2135ddb9"
+      }
+    },
+    {
+      "id": "riddle-2a048fde81305b172cdbef15",
+      "word_id": "ru-plant-20261104-d0b3d180d183d0b7d0b4d18c",
+      "lemma": "груздь",
+      "text_fingerprint": "fnv1a32:9acb9550",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T16:55:00.756Z",
+      "answer_review": {
+        "answer": "груздь",
+        "answer_form": "груздь",
+        "card_label": "груздь",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-plant-20261104-d0b3d180d183d0b7d0b4d18c"
+      }
+    },
+    {
+      "id": "riddle-ab219ab9cb006695363b11a7",
+      "word_id": "ru-new-20261102-0117",
+      "lemma": "декабрь",
+      "text_fingerprint": "fnv1a32:346493a9",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T16:55:50.633Z",
+      "answer_review": {
+        "answer": "декабрь",
+        "answer_form": "декабрь",
+        "card_label": "декабрь",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-new-20261102-0117"
+      }
+    },
+    {
+      "id": "riddle-8501663f0bbdcb8f3ca94976",
+      "word_id": "modular-noun-9f93793ced4e91e368f5703e",
+      "lemma": "деньги",
+      "text_fingerprint": "fnv1a32:72d26a7e",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T16:55:54.978Z",
+      "answer_review": {
+        "answer": "деньги",
+        "answer_form": "деньги",
+        "card_label": "деньги",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "",
+        "word_id": "modular-noun-9f93793ced4e91e368f5703e"
+      }
+    },
+    {
+      "id": "riddle-4689bcad7dbbeaa6fd22ad8a",
+      "word_id": "modular-noun-1271a15ab70a3a716fbcb331",
+      "lemma": "дневник",
+      "text_fingerprint": "fnv1a32:ef509b73",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T16:56:02.286Z",
+      "answer_review": {
+        "answer": "дневник",
+        "answer_form": "дневник",
+        "card_label": "дневник",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-1271a15ab70a3a716fbcb331"
+      }
+    },
+    {
+      "id": "riddle-bf4ffa425b84d9f8753e3196",
+      "word_id": "ru-noun-extra-20261109-019",
+      "lemma": "домино",
+      "text_fingerprint": "fnv1a32:e9b810a2",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T16:56:07.313Z",
+      "answer_review": {
+        "answer": "домино",
+        "answer_form": "домино",
+        "card_label": "домино",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "",
+        "word_id": "ru-noun-extra-20261109-019"
+      }
+    },
+    {
+      "id": "riddle-51378999e783f21ee6a9b3a4",
+      "word_id": "useful-20261113-d0b4d18bd0bc",
+      "lemma": "дым",
+      "text_fingerprint": "fnv1a32:693d8450",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T16:56:14.318Z",
+      "answer_review": {
+        "answer": "дым",
+        "answer_form": "дым",
+        "card_label": "дым",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "useful-20261113-d0b4d18bd0bc"
+      }
+    },
+    {
+      "id": "riddle-e73059a12d258c1f0b2aa00c",
+      "word_id": "useful-20261113-d0b4d18bd0bc",
+      "lemma": "дым",
+      "text_fingerprint": "fnv1a32:0216b667",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T16:56:18.246Z",
+      "answer_review": {
+        "answer": "дым",
+        "answer_form": "дым",
+        "card_label": "дым",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "useful-20261113-d0b4d18bd0bc"
+      }
+    },
+    {
+      "id": "riddle-ee45a8c1b37a41f940bb1d97",
+      "word_id": "useful-20261113-d0b4d18bd0bc",
+      "lemma": "дым",
+      "text_fingerprint": "fnv1a32:ab8a627c",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T16:56:25.234Z",
+      "answer_review": {
+        "answer": "дым",
+        "answer_form": "дым",
+        "card_label": "дым",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "useful-20261113-d0b4d18bd0bc"
+      }
+    },
+    {
+      "id": "riddle-d0e6e36f7b5cc9fdd934cde0",
+      "word_id": "ru-r-add-d0b6d0b0d0b2d0bed180d0bed0bdd0bed0ba",
+      "lemma": "жаворонок",
+      "text_fingerprint": "fnv1a32:3afaaf8f",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T16:57:43.961Z",
+      "answer_review": {
+        "answer": "жаворонок",
+        "answer_form": "жаворонок",
+        "card_label": "жаворонок",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-r-add-d0b6d0b0d0b2d0bed180d0bed0bdd0bed0ba"
+      }
+    },
+    {
+      "id": "riddle-8d19fead2afa026f2e8b60ea",
+      "word_id": "ru-plant-20261104-d0b8d180d0b8d181",
+      "lemma": "ирис",
+      "text_fingerprint": "fnv1a32:6a25ca46",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T16:58:54.692Z",
+      "answer_review": {
+        "answer": "ирис",
+        "answer_form": "ирис",
+        "card_label": "ирис",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-plant-20261104-d0b8d180d0b8d181"
+      }
+    },
+    {
+      "id": "riddle-40292850229a6a27e2214cd6",
+      "word_id": "ru-new-20261102-0111",
+      "lemma": "июнь",
+      "text_fingerprint": "fnv1a32:1a0e071b",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T16:59:01.637Z",
+      "answer_review": {
+        "answer": "июнь",
+        "answer_form": "июнь",
+        "card_label": "июнь",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-new-20261102-0111"
+      }
+    },
+    {
+      "id": "riddle-bc244e17c1afd89e23ee197e",
+      "word_id": "ru-noun-import-20261115-kalendar",
+      "lemma": "календарь",
+      "text_fingerprint": "fnv1a32:8a84fc38",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T16:59:08.294Z",
+      "answer_review": {
+        "answer": "календарь",
+        "answer_form": "календарь",
+        "card_label": "календарь",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-noun-import-20261115-kalendar"
+      }
+    },
+    {
+      "id": "riddle-f12bb87a538d99ab3f098855",
+      "word_id": "ru-noun-import-20261115-kalendar",
+      "lemma": "календарь",
+      "text_fingerprint": "fnv1a32:01822ccd",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T16:59:13.438Z",
+      "answer_review": {
+        "answer": "календарь",
+        "answer_form": "календарь",
+        "card_label": "календарь",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-noun-import-20261115-kalendar"
+      }
+    },
+    {
+      "id": "riddle-c5098cb22bd502c0b49f7089",
+      "word_id": "ru-noun-import-20261115-kalendar",
+      "lemma": "календарь",
+      "text_fingerprint": "fnv1a32:31d6b6db",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T16:59:23.834Z",
+      "answer_review": {
+        "answer": "календарь",
+        "answer_form": "календарь",
+        "card_label": "календарь",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-noun-import-20261115-kalendar"
+      }
+    },
+    {
+      "id": "riddle-33a185d7b8eaa030debe5fe2",
+      "word_id": "ru-plant-20261104-d0bad0b0d0bbd0b8d0bdd0b0",
+      "lemma": "калина",
+      "text_fingerprint": "fnv1a32:a861b6af",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T16:59:28.274Z",
+      "answer_review": {
+        "answer": "калина",
+        "answer_form": "калина",
+        "card_label": "калина",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-plant-20261104-d0bad0b0d0bbd0b8d0bdd0b0"
+      }
+    },
+    {
+      "id": "riddle-52ed55e1e912e7e2f65176cb",
+      "word_id": "ru-noun-20261109-0100",
+      "lemma": "камень",
+      "text_fingerprint": "fnv1a32:b321e492",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T16:59:36.207Z",
+      "answer_review": {
+        "answer": "камень",
+        "answer_form": "камень",
+        "card_label": "камень",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-noun-20261109-0100"
+      }
+    },
+    {
+      "id": "riddle-f5ca61bafbb76eecf6b82c83",
+      "word_id": "ru-noun-extra-20261109-006",
+      "lemma": "кисель",
+      "text_fingerprint": "fnv1a32:befdd1d9",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T16:59:40.075Z",
+      "answer_review": {
+        "answer": "кисель",
+        "answer_form": "кисель",
+        "card_label": "кисель",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-noun-extra-20261109-006"
+      }
+    },
+    {
+      "id": "riddle-c522a0b2e45825afb1cc777b",
+      "word_id": "modular-noun-51cdccb8236d89f32d3da689",
+      "lemma": "класс",
+      "text_fingerprint": "fnv1a32:7ee34693",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T16:59:47.315Z",
+      "answer_review": {
+        "answer": "класс",
+        "answer_form": "класс",
+        "card_label": "класс",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-51cdccb8236d89f32d3da689"
+      }
+    },
+    {
+      "id": "riddle-0bd52b80c8d8942d27336cc2",
+      "word_id": "ru-noun-20261109-0047",
+      "lemma": "клюшка",
+      "text_fingerprint": "fnv1a32:ced602cf",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T16:59:54.725Z",
+      "answer_review": {
+        "answer": "клюшка",
+        "answer_form": "клюшка",
+        "card_label": "клюшка",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-noun-20261109-0047"
+      }
+    },
+    {
+      "id": "riddle-ded71855fda7f1fb18f2a8f4",
+      "word_id": "modular-noun-8f871b39f044ba793fe4c12b",
+      "lemma": "кормушка",
+      "text_fingerprint": "fnv1a32:7c818169",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:00:03.428Z",
+      "answer_review": {
+        "answer": "кормушка",
+        "answer_form": "кормушка",
+        "card_label": "кормушка",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-8f871b39f044ba793fe4c12b"
+      }
+    },
+    {
+      "id": "riddle-a0c24df178f1af19009c8c97",
+      "word_id": "ru-plant-20261104-d0bbd0b8d181d182d0b2d0b5d0bdd0bdd0b8d186d0b0",
+      "lemma": "лиственница",
+      "text_fingerprint": "fnv1a32:a96358c7",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:01:14.779Z",
+      "answer_review": {
+        "answer": "лиственница",
+        "answer_form": "лиственница",
+        "card_label": "лиственница",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-plant-20261104-d0bbd0b8d181d182d0b2d0b5d0bdd0bdd0b8d186d0b0"
+      }
+    },
+    {
+      "id": "riddle-6e5b0bb1788feb2479057933",
+      "word_id": "ru-noun-extra-20261109-018",
+      "lemma": "лото",
+      "text_fingerprint": "fnv1a32:823bbeb4",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:01:17.734Z",
+      "answer_review": {
+        "answer": "лото",
+        "answer_form": "лото",
+        "card_label": "лото",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "",
+        "word_id": "ru-noun-extra-20261109-018"
+      }
+    },
+    {
+      "id": "riddle-bf1ba33251c1d67d43941ca8",
+      "word_id": "ru-new-20261102-0110",
+      "lemma": "май",
+      "text_fingerprint": "fnv1a32:6824882c",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T17:01:25.383Z",
+      "answer_review": {
+        "answer": "май",
+        "answer_form": "май",
+        "card_label": "май",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-new-20261102-0110"
+      }
+    },
+    {
+      "id": "riddle-b50fe161140341134f5b3249",
+      "word_id": "ru-r-add-d0bcd0b0d180d182",
+      "lemma": "март",
+      "text_fingerprint": "fnv1a32:2addce3c",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T17:01:32.201Z",
+      "answer_review": {
+        "answer": "март",
+        "answer_form": "март",
+        "card_label": "март",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-r-add-d0bcd0b0d180d182"
+      }
+    },
+    {
+      "id": "riddle-1f6600e18e2ebcafa05327b1",
+      "word_id": "ru-noun-extra-20261109-045",
+      "lemma": "мел",
+      "text_fingerprint": "fnv1a32:587fbf05",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T17:01:48.615Z",
+      "answer_review": {
+        "answer": "мел",
+        "answer_form": "мел",
+        "card_label": "мел",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-noun-extra-20261109-045"
+      }
+    },
+    {
+      "id": "riddle-c15a9980b082e8f540eeb050",
+      "word_id": "ru-r-extra-021",
+      "lemma": "морж",
+      "text_fingerprint": "fnv1a32:2fa26d5a",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T17:01:55.069Z",
+      "answer_review": {
+        "answer": "морж",
+        "answer_form": "морж",
+        "card_label": "морж",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-r-extra-021"
+      }
+    },
+    {
+      "id": "riddle-d6ce7eb9041bf3bfad567e29",
+      "word_id": "ru-noun-20261109-0080",
+      "lemma": "мост",
+      "text_fingerprint": "fnv1a32:6424e176",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T17:02:10.363Z",
+      "answer_review": {
+        "answer": "мост",
+        "answer_form": "мост",
+        "card_label": "мост",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-noun-20261109-0080"
+      }
+    },
+    {
+      "id": "riddle-6219d8308107d8dc782214f4",
+      "word_id": "ru-noun-20261109-0080",
+      "lemma": "мост",
+      "text_fingerprint": "fnv1a32:bd66fbad",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T17:02:17.389Z",
+      "answer_review": {
+        "answer": "мост",
+        "answer_form": "мост",
+        "card_label": "мост",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-noun-20261109-0080"
+      }
+    },
+    {
+      "id": "riddle-6c9d61ab4cb26a7cea144237",
+      "word_id": "ru-noun-20261109-0080",
+      "lemma": "мост",
+      "text_fingerprint": "fnv1a32:c7d485cb",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T17:02:20.369Z",
+      "answer_review": {
+        "answer": "мост",
+        "answer_form": "мост",
+        "card_label": "мост",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-noun-20261109-0080"
+      }
+    },
+    {
+      "id": "riddle-03f31823be8fdcf7c3a72dae",
+      "word_id": "useful-20261113-d0bcd0bed185",
+      "lemma": "мох",
+      "text_fingerprint": "fnv1a32:d4091778",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:02:23.238Z",
+      "answer_review": {
+        "answer": "мох",
+        "answer_form": "мох",
+        "card_label": "мох",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "useful-20261113-d0bcd0bed185"
+      }
+    },
+    {
+      "id": "riddle-18b85e0d9d1d214dcafb02a9",
+      "word_id": "useful-20261113-d0bcd183d0bad0b0",
+      "lemma": "мука",
+      "text_fingerprint": "fnv1a32:e0a42eb7",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:02:27.346Z",
+      "answer_review": {
+        "answer": "мука",
+        "answer_form": "мука",
+        "card_label": "мука",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "useful-20261113-d0bcd183d0bad0b0"
+      }
+    },
+    {
+      "id": "riddle-a97660dbdb5333f632a07198",
+      "word_id": "ru-editorial-gap-20261123-7d873ad573e2697f",
+      "lemma": "муравейник",
+      "text_fingerprint": "fnv1a32:cd90e94b",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:02:30.662Z",
+      "answer_review": {
+        "answer": "муравейник",
+        "answer_form": "муравейник",
+        "card_label": "муравейник",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-editorial-gap-20261123-7d873ad573e2697f"
+      }
+    },
+    {
+      "id": "riddle-69247e1e2118212501fad5f8",
+      "word_id": "ru-plant-20261104-d0bdd0b5d0b7d0b0d0b1d183d0b4d0bad0b0",
+      "lemma": "незабудка",
+      "text_fingerprint": "fnv1a32:05811870",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:02:34.801Z",
+      "answer_review": {
+        "answer": "незабудка",
+        "answer_form": "незабудка",
+        "card_label": "незабудка",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-plant-20261104-d0bdd0b5d0b7d0b0d0b1d183d0b4d0bad0b0"
+      }
+    },
+    {
+      "id": "riddle-06403f704d46bdf0bf7604f5",
+      "word_id": "ru-noun-20261109-0043",
+      "lemma": "обруч",
+      "text_fingerprint": "fnv1a32:6fe79105",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:03:27.736Z",
+      "answer_review": {
+        "answer": "обруч",
+        "answer_form": "обруч",
+        "card_label": "обруч",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-noun-20261109-0043"
+      }
+    },
+    {
+      "id": "riddle-c9c88231f7cc9fe0a4bd863e",
+      "word_id": "modular-noun-4b6d2590b82a05179869c582",
+      "lemma": "орех",
+      "text_fingerprint": "fnv1a32:087ce339",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:03:38.413Z",
+      "answer_review": {
+        "answer": "орех",
+        "answer_form": "орех",
+        "card_label": "орех",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-4b6d2590b82a05179869c582"
+      }
+    },
+    {
+      "id": "riddle-e885fec6e4262af760e8fa0b",
+      "word_id": "ru-plant-20261104-d0bed181d0b8d0bdd0b0",
+      "lemma": "осина",
+      "text_fingerprint": "fnv1a32:bf46bf27",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:04:36.351Z",
+      "answer_review": {
+        "answer": "осина",
+        "answer_form": "осина",
+        "card_label": "осина",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-plant-20261104-d0bed181d0b8d0bdd0b0"
+      }
+    },
+    {
+      "id": "riddle-ef9eec0268ab85e2de02180f",
+      "word_id": "lex-v2-d0bfd0b0d0b2d0bbd0b8d0bd",
+      "lemma": "павлин",
+      "text_fingerprint": "fnv1a32:5e0c8268",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T17:04:40.861Z",
+      "answer_review": {
+        "answer": "павлин",
+        "answer_form": "павлин",
+        "card_label": "павлин",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "lex-v2-d0bfd0b0d0b2d0bbd0b8d0bd"
+      }
+    },
+    {
+      "id": "riddle-107f70e00dcdd9fbdb412fa4",
+      "word_id": "lex-v2-d0bfd0b5d0bbd0b8d0bad0b0d0bd",
+      "lemma": "пеликан",
+      "text_fingerprint": "fnv1a32:bfaad3cd",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:05:21.156Z",
+      "answer_review": {
+        "answer": "пеликан",
+        "answer_form": "пеликан",
+        "card_label": "пеликан",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "lex-v2-d0bfd0b5d0bbd0b8d0bad0b0d0bd"
+      }
+    },
+    {
+      "id": "riddle-15aed1e78895cdd536258bb3",
+      "word_id": "ru-noun-20261109-0095",
+      "lemma": "песок",
+      "text_fingerprint": "fnv1a32:b3690c9e",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T17:05:42.219Z",
+      "answer_review": {
+        "answer": "песок",
+        "answer_form": "песок",
+        "card_label": "песок",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-noun-20261109-0095"
+      }
+    },
+    {
+      "id": "riddle-948146b4d0ff9c9c251dcfa0",
+      "word_id": "ru-plant-20261104-d0bfd0b8d0bed0bd",
+      "lemma": "пион",
+      "text_fingerprint": "fnv1a32:11450bb7",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:05:49.241Z",
+      "answer_review": {
+        "answer": "пион",
+        "answer_form": "пион",
+        "card_label": "пион",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-plant-20261104-d0bfd0b8d0bed0bd"
+      }
+    },
+    {
+      "id": "riddle-ea0448208efda6b5a1cbdd4c",
+      "word_id": "ru-plant-20261104-d0b1d0bbd0b5d0b4d0bdd0b0d18f20d0bfd0bed0b3d0b0d0bdd0bad0b0",
+      "lemma": "поганка",
+      "text_fingerprint": "fnv1a32:3eaf3a5e",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T17:05:52.863Z",
+      "answer_review": {
+        "answer": "поганка",
+        "answer_form": "поганка",
+        "card_label": "поганка",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-plant-20261104-d0b1d0bbd0b5d0b4d0bdd0b0d18f20d0bfd0bed0b3d0b0d0bdd0bad0b0"
+      }
+    },
+    {
+      "id": "riddle-3244cb3d18a6ac401fdc50a5",
+      "word_id": "modular-noun-f70b0427ded473a8bcef9bdc",
+      "lemma": "пояс",
+      "text_fingerprint": "fnv1a32:b387c5f8",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:05:58.899Z",
+      "answer_review": {
+        "answer": "пояс",
+        "answer_form": "пояс",
+        "card_label": "пояс",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-f70b0427ded473a8bcef9bdc"
+      }
+    },
+    {
+      "id": "riddle-85a2d6a021e22ed90aa23d69",
+      "word_id": "ru-plant-20261104-d180d0b5d0bfd0b0",
+      "lemma": "репа",
+      "text_fingerprint": "fnv1a32:282a3ae0",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:06:19.013Z",
+      "answer_review": {
+        "answer": "репа",
+        "answer_form": "репа",
+        "card_label": "репа",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-plant-20261104-d180d0b5d0bfd0b0"
+      }
+    },
+    {
+      "id": "riddle-60ae78e4f991e5028d598aba",
+      "word_id": "ru-plant-20261104-d180d0b5d0bfd0b0",
+      "lemma": "репа",
+      "text_fingerprint": "fnv1a32:cfe17371",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:06:20.833Z",
+      "answer_review": {
+        "answer": "репа",
+        "answer_form": "репа",
+        "card_label": "репа",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-plant-20261104-d180d0b5d0bfd0b0"
+      }
+    },
+    {
+      "id": "riddle-e068f39f26197735f3c22c8d",
+      "word_id": "ru-pack77-20261125-roliki",
+      "lemma": "ролики",
+      "text_fingerprint": "fnv1a32:71c1eb36",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T17:06:49.808Z",
+      "answer_review": {
+        "answer": "ролики",
+        "answer_form": "ролики",
+        "card_label": "ролики",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "",
+        "word_id": "ru-pack77-20261125-roliki"
+      }
+    },
+    {
+      "id": "riddle-4f52b9ea0ca775a5beb58002",
+      "word_id": "ru-pack77-20261125-roliki",
+      "lemma": "ролики",
+      "text_fingerprint": "fnv1a32:c08b6b3a",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:06:48.834Z",
+      "answer_review": {
+        "answer": "ролики",
+        "answer_form": "ролики",
+        "card_label": "ролики",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "",
+        "word_id": "ru-pack77-20261125-roliki"
+      }
+    },
+    {
+      "id": "riddle-04b8ddfd793e66f1f4e0998b",
+      "word_id": "ru-r-add-d180d0bed181d0b0",
+      "lemma": "роса",
+      "text_fingerprint": "fnv1a32:174f3de0",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:06:59.257Z",
+      "answer_review": {
+        "answer": "роса",
+        "answer_form": "роса",
+        "card_label": "роса",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-r-add-d180d0bed181d0b0"
+      }
+    },
+    {
+      "id": "riddle-b25e43ff8b261d30bb4b31d1",
+      "word_id": "ru-r-add-d180d0bed181d0b0",
+      "lemma": "роса",
+      "text_fingerprint": "fnv1a32:f29bef00",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:07:02.760Z",
+      "answer_review": {
+        "answer": "роса",
+        "answer_form": "роса",
+        "card_label": "роса",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-r-add-d180d0bed181d0b0"
+      }
+    },
+    {
+      "id": "riddle-514aedc5a1cf13157fd98075",
+      "word_id": "ru-r-add-d180d0bed181d0b0",
+      "lemma": "роса",
+      "text_fingerprint": "fnv1a32:5599a42f",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:07:05.785Z",
+      "answer_review": {
+        "answer": "роса",
+        "answer_form": "роса",
+        "card_label": "роса",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-r-add-d180d0bed181d0b0"
+      }
+    },
+    {
+      "id": "riddle-69ad52c0ced5ec3953e3f484",
+      "word_id": "ru-r-072",
+      "lemma": "рыжик",
+      "text_fingerprint": "fnv1a32:2185a738",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T17:07:10.820Z",
+      "answer_review": {
+        "answer": "рыжик",
+        "answer_form": "рыжик",
+        "card_label": "рыжик",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-r-072"
+      }
+    },
+    {
+      "id": "riddle-3ae694eeece4d9e5f35d9ca8",
+      "word_id": "lex-v2-d181d0bad0b2d0bed180d0b5d186",
+      "lemma": "скворец",
+      "text_fingerprint": "fnv1a32:2acddeed",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:07:56.078Z",
+      "answer_review": {
+        "answer": "скворец",
+        "answer_form": "скворец",
+        "card_label": "скворец",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "lex-v2-d181d0bad0b2d0bed180d0b5d186"
+      }
+    },
+    {
+      "id": "riddle-e97781f45d85be4c1a34d445",
+      "word_id": "ru-editorial-gap-20261123-540ace8499d262d2",
+      "lemma": "скворечник",
+      "text_fingerprint": "fnv1a32:b9ed7fd9",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T17:08:06.132Z",
+      "answer_review": {
+        "answer": "скворечник",
+        "answer_form": "скворечник",
+        "card_label": "скворечник",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-editorial-gap-20261123-540ace8499d262d2"
+      }
+    },
+    {
+      "id": "riddle-20c64cdd57fb76ab1614615c",
+      "word_id": "lex-v2-d181d0bad0bed180d0bfd0b8d0bed0bd",
+      "lemma": "скорпион",
+      "text_fingerprint": "fnv1a32:c50359b4",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:08:23.275Z",
+      "answer_review": {
+        "answer": "скорпион",
+        "answer_form": "скорпион",
+        "card_label": "скорпион",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "lex-v2-d181d0bad0bed180d0bfd0b8d0bed0bd"
+      }
+    },
+    {
+      "id": "riddle-9392e0ae995f876c37248673",
+      "word_id": "ru-plant-20261104-d181d0bcd0bed180d187d0bed0ba",
+      "lemma": "сморчок",
+      "text_fingerprint": "fnv1a32:45847c4f",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:08:28.873Z",
+      "answer_review": {
+        "answer": "сморчок",
+        "answer_form": "сморчок",
+        "card_label": "сморчок",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-plant-20261104-d181d0bcd0bed180d187d0bed0ba"
+      }
+    },
+    {
+      "id": "riddle-4f7d68b3e4f2a9777e63d9dd",
+      "word_id": "modular-noun-5b67906812f9ce35661e1b0d",
+      "lemma": "соль",
+      "text_fingerprint": "fnv1a32:7f363656",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:37:08.457Z",
+      "answer_review": {
+        "answer": "соль",
+        "answer_form": "соль",
+        "card_label": "соль",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "",
+        "word_id": "modular-noun-5b67906812f9ce35661e1b0d"
+      }
+    },
+    {
+      "id": "riddle-8ef7b4cb44bf59305fb99dec",
+      "word_id": "modular-noun-5b67906812f9ce35661e1b0d",
+      "lemma": "соль",
+      "text_fingerprint": "fnv1a32:091dac83",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:37:12.707Z",
+      "answer_review": {
+        "answer": "соль",
+        "answer_form": "соль",
+        "card_label": "соль",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "",
+        "word_id": "modular-noun-5b67906812f9ce35661e1b0d"
+      }
+    },
+    {
+      "id": "riddle-1e93da934362b25c5b9a3086",
+      "word_id": "modular-noun-5b67906812f9ce35661e1b0d",
+      "lemma": "соль",
+      "text_fingerprint": "fnv1a32:73050762",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:37:14.968Z",
+      "answer_review": {
+        "answer": "соль",
+        "answer_form": "соль",
+        "card_label": "соль",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "",
+        "word_id": "modular-noun-5b67906812f9ce35661e1b0d"
+      }
+    },
+    {
+      "id": "riddle-b3fab11fa942ad1791c028ea",
+      "word_id": "lex-v2-d181d182d180d0b8d0b6",
+      "lemma": "стриж",
+      "text_fingerprint": "fnv1a32:d338da06",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T17:37:35.075Z",
+      "answer_review": {
+        "answer": "стриж",
+        "answer_form": "стриж",
+        "card_label": "стриж",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "lex-v2-d181d182d180d0b8d0b6"
+      }
+    },
+    {
+      "id": "riddle-11feb6ade5f526b7f29eb564",
+      "word_id": "lex-v2-d181d183d181d0bbd0b8d0ba",
+      "lemma": "суслик",
+      "text_fingerprint": "fnv1a32:515d7d41",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:37:56.341Z",
+      "answer_review": {
+        "answer": "суслик",
+        "answer_form": "суслик",
+        "card_label": "суслик",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "lex-v2-d181d183d181d0bbd0b8d0ba"
+      }
+    },
+    {
+      "id": "riddle-56820dd2c1b3d5fba49f3e68",
+      "word_id": "modular-noun-be7bcaf5f8bac7dbde17ac38",
+      "lemma": "точилка",
+      "text_fingerprint": "fnv1a32:3342478f",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T17:38:01.550Z",
+      "answer_review": {
+        "answer": "точилка",
+        "answer_form": "точилка",
+        "card_label": "точилка",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-be7bcaf5f8bac7dbde17ac38"
+      }
+    },
+    {
+      "id": "riddle-004ae65179a82c9367a79d44",
+      "word_id": "ru-r-085",
+      "lemma": "трактор",
+      "text_fingerprint": "fnv1a32:364cf405",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:38:06.888Z",
+      "answer_review": {
+        "answer": "трактор",
+        "answer_form": "трактор",
+        "card_label": "трактор",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-r-085"
+      }
+    },
+    {
+      "id": "riddle-cbf5c0f50584b3b773f1c5c3",
+      "word_id": "ru-r-085",
+      "lemma": "трактор",
+      "text_fingerprint": "fnv1a32:a8aa3e5c",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T17:38:09.215Z",
+      "answer_review": {
+        "answer": "трактор",
+        "answer_form": "трактор",
+        "card_label": "трактор",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-r-085"
+      }
+    },
+    {
+      "id": "riddle-1fce4984057ef93a8e42af4a",
+      "word_id": "ru-r-085",
+      "lemma": "трактор",
+      "text_fingerprint": "fnv1a32:4fc258b8",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:38:13.863Z",
+      "answer_review": {
+        "answer": "трактор",
+        "answer_form": "трактор",
+        "card_label": "трактор",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-r-085"
+      }
+    },
+    {
+      "id": "riddle-0834549acf19aea8545c69e7",
+      "word_id": "ru-new-20261102-0054",
+      "lemma": "троллейбус",
+      "text_fingerprint": "fnv1a32:a6af6455",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:38:21.922Z",
+      "answer_review": {
+        "answer": "троллейбус",
+        "answer_form": "троллейбус",
+        "card_label": "троллейбус",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-new-20261102-0054"
+      }
+    },
+    {
+      "id": "riddle-717a7ed3c0ac304e933c78df",
+      "word_id": "ru-noun-import-20261115-udochka",
+      "lemma": "удочка",
+      "text_fingerprint": "fnv1a32:b16072d6",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:38:31.839Z",
+      "answer_review": {
+        "answer": "удочка",
+        "answer_form": "удочка",
+        "card_label": "удочка",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-noun-import-20261115-udochka"
+      }
+    },
+    {
+      "id": "riddle-78fe35e8ad759399847c7636",
+      "word_id": "ru-noun-import-20261115-udochka",
+      "lemma": "удочка",
+      "text_fingerprint": "fnv1a32:d3636b24",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T17:38:35.676Z",
+      "answer_review": {
+        "answer": "удочка",
+        "answer_form": "удочка",
+        "card_label": "удочка",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-noun-import-20261115-udochka"
+      }
+    },
+    {
+      "id": "riddle-95c363aaa0d470e09895569d",
+      "word_id": "ru-noun-import-20261115-udochka",
+      "lemma": "удочка",
+      "text_fingerprint": "fnv1a32:c83db195",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T17:38:41.265Z",
+      "answer_review": {
+        "answer": "удочка",
+        "answer_form": "удочка",
+        "card_label": "удочка",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-noun-import-20261115-udochka"
+      }
+    },
+    {
+      "id": "riddle-3863ac1c80bf3edf7edef4f7",
+      "word_id": "modular-noun-79a2b0fa18b77d1eac2311e4",
+      "lemma": "ученик",
+      "text_fingerprint": "fnv1a32:f9fe9528",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:39:01.145Z",
+      "answer_review": {
+        "answer": "ученик",
+        "answer_form": "ученик",
+        "card_label": "ученик",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-79a2b0fa18b77d1eac2311e4"
+      }
+    },
+    {
+      "id": "riddle-b1607dfadba9c31a12d7df1e",
+      "word_id": "lex-v2-d184d0b8d0bbd0b8d0bd",
+      "lemma": "филин",
+      "text_fingerprint": "fnv1a32:cfd73d8a",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T17:39:15.804Z",
+      "answer_review": {
+        "answer": "филин",
+        "answer_form": "филин",
+        "card_label": "филин",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "lex-v2-d184d0b8d0bbd0b8d0bd"
+      }
+    },
+    {
+      "id": "riddle-fbd16da0f67fd929762ecdbd",
+      "word_id": "lex-v2-d186d0b0d0bfd0bbd18f",
+      "lemma": "цапля",
+      "text_fingerprint": "fnv1a32:ebc65806",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T17:40:15.113Z",
+      "answer_review": {
+        "answer": "цапля",
+        "answer_form": "цапля",
+        "card_label": "цапля",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "lex-v2-d186d0b0d0bfd0bbd18f"
+      }
+    },
+    {
+      "id": "riddle-e366a77f6897a3b64e37acc7",
+      "word_id": "ru-r-092",
+      "lemma": "червяк",
+      "text_fingerprint": "fnv1a32:0c348c20",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T17:40:24.030Z",
+      "answer_review": {
+        "answer": "червяк",
+        "answer_form": "червяк",
+        "card_label": "червяк",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-r-092"
+      }
+    },
+    {
+      "id": "riddle-1842613e9852de0f157c5b3d",
+      "word_id": "ru-r-092",
+      "lemma": "червяк",
+      "text_fingerprint": "fnv1a32:50a210ab",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:40:25.039Z",
+      "answer_review": {
+        "answer": "червяк",
+        "answer_form": "червяк",
+        "card_label": "червяк",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-r-092"
+      }
+    },
+    {
+      "id": "riddle-116c7fdc7ca1e797a43287e8",
+      "word_id": "ru-plant-20261104-d187d0b5d180d0b5d188d0bdd18f",
+      "lemma": "черешня",
+      "text_fingerprint": "fnv1a32:53f61c45",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:40:35.555Z",
+      "answer_review": {
+        "answer": "черешня",
+        "answer_form": "черешня",
+        "card_label": "черешня",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-plant-20261104-d187d0b5d180d0b5d188d0bdd18f"
+      }
+    },
+    {
+      "id": "riddle-36bf7557cd41854d34cef949",
+      "word_id": "ru-illustrated-sense-shayba-khokkeynaya",
+      "lemma": "шайба",
+      "text_fingerprint": "fnv1a32:d79c2f22",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T17:41:00.554Z",
+      "answer_review": {
+        "answer": "шайба",
+        "answer_form": "шайба",
+        "card_label": "шайба",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-illustrated-sense-shayba-khokkeynaya"
+      }
+    },
+    {
+      "id": "riddle-7ff0d1f7f8558d3d40275301",
+      "word_id": "modular-noun-13fe8fe36c33f27548aebe58",
+      "lemma": "шиповник",
+      "text_fingerprint": "fnv1a32:a2d8ffaa",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:41:49.362Z",
+      "answer_review": {
+        "answer": "шиповник",
+        "answer_form": "шиповник",
+        "card_label": "шиповник",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-13fe8fe36c33f27548aebe58"
+      }
+    },
+    {
+      "id": "riddle-ae3cff20d8df08336286e4d2",
+      "word_id": "modular-noun-13fe8fe36c33f27548aebe58",
+      "lemma": "шиповник",
+      "text_fingerprint": "fnv1a32:24771979",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:41:56.037Z",
+      "answer_review": {
+        "answer": "шиповник",
+        "answer_form": "шиповник",
+        "card_label": "шиповник",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-13fe8fe36c33f27548aebe58"
+      }
+    },
+    {
+      "id": "riddle-b4e7c4e768e4ddbc7a3d3e7f",
+      "word_id": "modular-noun-13fe8fe36c33f27548aebe58",
+      "lemma": "шиповник",
+      "text_fingerprint": "fnv1a32:811274ae",
+      "decision": "accepted",
+      "note": "",
+      "updated_at": "2026-12-10T17:42:10.002Z",
+      "answer_review": {
+        "answer": "шиповник",
+        "answer_form": "шиповник",
+        "card_label": "шиповник",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-13fe8fe36c33f27548aebe58"
+      }
+    },
+    {
+      "id": "riddle-61580749187e52584330c598",
+      "word_id": "modular-noun-666de362fdee772ce3c6ed41",
+      "lemma": "шланг",
+      "text_fingerprint": "fnv1a32:75488361",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:42:17.576Z",
+      "answer_review": {
+        "answer": "шланг",
+        "answer_form": "шланг",
+        "card_label": "шланг",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "modular-noun-666de362fdee772ce3c6ed41"
+      }
+    },
+    {
+      "id": "riddle-7129b559d7d3eae0c15cfc43",
+      "word_id": "useful-20261113-d18dd185d0be",
+      "lemma": "эхо",
+      "text_fingerprint": "fnv1a32:899d895a",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:42:25.786Z",
+      "answer_review": {
+        "answer": "эхо",
+        "answer_form": "эхо",
+        "card_label": "эхо",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "useful-20261113-d18dd185d0be"
+      }
+    },
+    {
+      "id": "riddle-ecd687d7795f8004e01d1bee",
+      "word_id": "ru-new-20261102-0107",
+      "lemma": "январь",
+      "text_fingerprint": "fnv1a32:6fd640e9",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:42:43.530Z",
+      "answer_review": {
+        "answer": "январь",
+        "answer_form": "январь",
+        "card_label": "январь",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "ru-new-20261102-0107"
+      }
+    },
+    {
+      "id": "riddle-8b4f2bacc155becffb115e81",
+      "word_id": "lex-v2-d18fd181d182d180d0b5d0b1",
+      "lemma": "ястреб",
+      "text_fingerprint": "fnv1a32:eb7643bf",
+      "decision": "rejected",
+      "note": "",
+      "updated_at": "2026-12-10T17:42:45.978Z",
+      "answer_review": {
+        "answer": "ястреб",
+        "answer_form": "ястреб",
+        "card_label": "ястреб",
+        "card_form": "base",
+        "card_case": "nomn",
+        "card_number": "sing",
+        "word_id": "lex-v2-d18fd181d182d180d0b5d0b1"
+      }
+    }
+  ],
+  "answer_edits": {
+    "riddle-dd0ad28fefd1e8bd2a9cf365": {
+      "answer": "Дедушка Мороз",
+      "answer_form": "Дедушка Мороз",
+      "card_label": "Дед Мороз",
+      "card_form": "base",
+      "card_case": "nomn",
+      "card_number": "",
+      "word_id": "modular-noun-35a4a967463d32d5a5a78d34"
+    },
+    "riddle-2f754ec3277b8288abe12370": {
+      "answer": "снеговик",
+      "answer_form": "снеговик",
+      "card_label": "снеговик",
+      "card_form": "base",
+      "card_case": "nomn",
+      "card_number": "sing",
+      "word_id": "modular-noun-1c76dc1f7979ef34ee06294d"
+    },
+    "riddle-4e38d8a552a7944f589f5234": {
+      "answer": "летом",
+      "answer_form": "лето",
+      "card_label": "лето",
+      "card_form": "base",
+      "card_case": "ablt",
+      "card_number": "sing",
+      "word_id": "modular-noun-f6ca66210aaf6767a81894c6"
+    }
+  }
+}

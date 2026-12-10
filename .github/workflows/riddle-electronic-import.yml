@@ -76,12 +76,12 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Collect full electronic riddle texts and source provenance'
           python editorial/tools/render-riddle-review-next.py
-          cp editorial/review/riddles-review-next.html editorial/review/riddles-review-pack-04.html
-          git add -- editorial/review/riddles-review-next.html editorial/review/riddles-review-pack-04.html
+          cp editorial/review/riddles-review-next.html editorial/review/riddles-review-pack-05.html
+          git add -- editorial/review/riddles-review-next.html editorial/review/riddles-review-pack-05.html
           git commit -m 'Prepare next offline riddle review from new candidates'
           git push origin HEAD:library/riddles-pilot-20261209
       - uses: actions/upload-artifact@v4
         with:
           name: zabavograd-riddles-next-review
-          path: editorial/review/riddles-review-pack-04.html
+          path: editorial/review/riddles-review-pack-05.html
           retention-days: 30
