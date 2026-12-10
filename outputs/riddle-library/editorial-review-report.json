@@ -1,12 +1,12 @@
 {
-  "source_blob_sha": "c48b5954510fa9b2f44aa97d41d83aab5e2ad5a5",
-  "reviewed": 495,
-  "accepted": 200,
-  "rejected_removed": 295,
+  "source_blob_sha": "73efa6f47ff3960b5c788c0dfcb0e19490631338",
+  "reviewed": 441,
+  "accepted": 193,
+  "rejected_removed": 248,
   "pending_reviewed_snapshot": 0,
-  "retained_total": 200,
-  "covered_word_ids": 101,
-  "reimport_blocklist_count": 295,
+  "retained_total": 393,
+  "covered_word_ids": 194,
+  "reimport_blocklist_count": 543,
   "corrections": [
     {
       "id": "riddle-0d3bdb4f030bcf370fb90e56",
@@ -39,38 +39,16 @@
       "answer_illustration": null
     }
   ],
-  "comparison": {
-    "accepted": {
-      "count": 200,
-      "mean_words": 13.8,
-      "mean_lines": 3.8,
-      "ends_ellipsis": 57,
-      "one_line": 1,
-      "source": {
-        "riddle-su-owner-authorized": 99,
-        "zagadki-otveti-owner-authorized": 101
-      },
-      "forms": {
-        "verse_candidate": 199,
-        "unclassified": 1
-      }
-    },
-    "rejected": {
-      "count": 295,
-      "mean_words": 11.7,
-      "mean_lines": 3.5,
-      "ends_ellipsis": 23,
-      "one_line": 19,
-      "source": {
-        "zagadki-otveti-owner-authorized": 97,
-        "riddle-su-owner-authorized": 187,
-        "dal-wikisource-2242965": 11
-      },
-      "forms": {
-        "verse_candidate": 276,
-        "unclassified": 19
-      }
-    }
+  "previous_review": {
+    "source_blob_sha": "c48b5954510fa9b2f44aa97d41d83aab5e2ad5a5",
+    "reviewed": 495,
+    "accepted": 200,
+    "rejected_removed": 295
+  },
+  "cumulative": {
+    "reviewed": 936,
+    "accepted": 393,
+    "rejected": 543
   },
   "published_to_games": 0
 }
