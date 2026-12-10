@@ -127,7 +127,7 @@ export function SettingsLayout({title,taskSearch,headerActions,headerLeading,lea
       </div>
      </Content>
      <footer className="v-settings-footer" onClickCapture={e=>{const label=(e.target as HTMLElement).closest("button")?.getAttribute("aria-label");if(label?.includes("вручную")||label?.includes("Выбрать слова"))requestLibrary(requiredMask)}}>{lockLaunch(footer,!ready)}{(catalog||!ready)&&<Button tone="primary" size="launch" className="v-album-next" disabled={catalog&&!current.selected.length} onClick={()=>catalog?advanceCatalog():finishMissing()}>Далее</Button>}</footer>
-     <div className="v-album-notice" role="status">{waitingLibrary?"Загружаем материал выбранной задачи…":album?.materialError||hasTask&&album?.materialBusy&&"Подбираем материал…":note}</div>
+     <div className="v-album-notice" role="status">{waitingLibrary?"Загружаем материал выбранной задачи…":album?.materialError||(hasTask&&album?.materialBusy?"Подбираем материал…":note)}</div>
      </div>
     </div>
     {appearance&&!compact&&<aside className="v-settings-appearance v-surface--panel" aria-label="Оформление игры"><div className="v-appearance-scroll">{appearance}</div></aside>}

@@ -27,7 +27,7 @@ export function useMazeController(){
  const dimensions=useMemo(()=>fixedMazeDimensions(grid),[grid]),level=dimensions.columns*dimensions.rows<=12?1:dimensions.columns*dimensions.rows<=23?2:dimensions.columns*dimensions.rows<=32?3:dimensions.columns*dimensions.rows<=41?4:5;
  const touch=typeof window!=='undefined'&&(window.matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0);
  const effectiveMode=learning.mode==='structure'?'arrows':mode;
- const {result:materialResult,busy:poolBusy,error:poolError}=useMaterialJob(words,{kind:'maze',filters,learning,material,effectiveMode,mode:effectiveMode} as import('../material-jobs.ts').MaterialJob,'maze',learning.mode!=='math');
+ const {result:materialResult,busy:poolBusy,error:poolError}=useMaterialJob(words,{kind:'maze',filters,learning,material,mode:effectiveMode},'maze',learning.mode!=='math');
  const pools=useMemo<{yes:ConveyorCard[];no:ConveyorCard[];error?:string}>(()=>{try{
   if(learning.mode==='math'){const m=effectiveMathSettings(learning.math,learning.materialDifficulty??6);const cards=arithmeticDeck(200,m.target,true,Math.random,m,learning);return {yes:cards.filter(c=>c.expected),no:cards.filter(c=>!c.expected)}}
   if(materialResult?.kind==='maze')return {yes:materialResult.yes,no:materialResult.no};return {yes:[],no:[],error:poolError||'Подбираем материал…'};
