@@ -4,8 +4,10 @@ import {loadRuntimeLibrary} from '../library-loader.ts';
 import {FULL,PHONETICS,MORPHOLOGY,SEMANTICS} from '../library-sections.ts';
 import {scopedTopicPresets} from '../settings/task-catalog.ts';
 import type {RuntimeReply,RuntimeRequest} from './runtime-worker.ts';
-type Input={kind:'library'}|{kind:'topic';topic:TaskPreset;presets:TaskPreset[]};
-type Result=Word[]|TaskPreset[];
+import {runMaterialJob,type MaterialJob} from '../material-jobs.ts';
+import {unpackMaterial,type PackedMaterial} from '../material-job-wire.ts';
+type Input={kind:'library'}|{kind:'topic';topic:TaskPreset;presets:TaskPreset[]}|{kind:'material';job:MaterialJob};
+type Result=Word[]|TaskPreset[]|PackedMaterial;
 let worker:Worker|undefined,disabled=false,nextId=0;
 const pending=new Map<number,{resolve:(r:Result)=>void;reject:(e:Error)=>void;timer:ReturnType<typeof setTimeout>}>();
 function stop(reason:string){
@@ -43,5 +45,12 @@ export async function fetchScopedTopic(topic:TaskPreset,presets:TaskPreset[],wor
  if(mask===undefined)return scopedTopicPresets(topic,presets,words);
  const required=mask|PHONETICS|MORPHOLOGY|SEMANTICS;
  try{return await ask({kind:'topic',topic,presets:presets.filter(p=>p.learning.exercise)},required) as TaskPreset[];}
- catch{return scopedTopicPresets((await Promise.resolve(topic)),presets,(mask&required)===required?words:await loadRuntimeLibrary(libraryUrl(),undefined,required));}
+ catch{return scopedTopicPresets(topic,presets,(mask&required)===required?words:await loadRuntimeLibrary(libraryUrl(),undefined,required));}
+}
+
+export async function fetchMaterialJob(words:Word[],job:MaterialJob){
+ const mask=runtimeMask(words);
+ if(mask===undefined||disabled)return runMaterialJob(words,job);
+ try{return unpackMaterial(await ask({kind:'material',job},mask) as PackedMaterial,words);}
+ catch{return runMaterialJob(words,job);}
 }

@@ -10,6 +10,7 @@ import { defaultFilters } from "../model.ts";
 import { useCardDrag } from "../design-system/useCardDrag.tsx";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLibrary, useFamilies } from "../useLibrary.ts";
+import {useLearningJob} from "../design-system/useMaterialJob.ts";
 import { familyGroups, visualGroups, validateGroups, checkMatching, shuffled, type MatchGroup, type MatchElement } from "../matching.ts";
 import { useTheme } from "../design-system/useTheme.ts";
 
@@ -27,8 +28,8 @@ const limits=useGameLimits(session.length>0&&!finished,paused);
 const drag=useCardDrag(paused||finished||!!limits.lost);
 const [displayMode,setDisplayMode]=useState('image-image');
 const groupDialog=useRef<HTMLDialogElement>(null);
-const available=useMemo(()=>learningPool(words,filters,learning,mode!=='manual'),[words,filters,learning,mode]);
-const manualAvailable=useMemo(()=>learningPool(words,filters,learning,false),[words,filters,learning]);
+const {automatic,manual:manualAvailable,poolBusy,poolError}=useLearningJob(words,{kind:'learning',filters,learning},'matching');
+const available=mode==='manual'?manualAvailable:automatic;
 const kind=(learning.mode==='math'||learning.mode==='exercise')?null:mode==='shadow'?'silhouette':mode==='outline'?'outline':null;
 const captionMode=!kind&&(displayMode==='word-image'||displayMode==='image-word');
 const visualWords=useMemo(()=>available.filter(w=>w.variants?.length),[available]);
@@ -36,9 +37,9 @@ const manualVisualWords=useMemo(()=>manualAvailable.filter(w=>w.variants?.length
 const prepared=usePreparedMaterial(manualVisualWords,kind,count,visualWords);
 const busy=prepared.busy;
 const [shuffleKey,setShuffleKey]=useState(0),[chosenGroups,setChosenGroups]=useState<{source:MatchGroup[];ids:string[]}|null>(null);
-const familyCandidates=useMemo(()=>learning.mode==='lexical'&&learning.categoryPaths?.length?familyGroups(words.map(w=>eligibleMaterial(w,learning)).filter((w):w is typeof words[number]=>!!w),families,'Животный мир',size).filter(g=>g.elements.slice(0,-1).some(e=>available.some(w=>w.id===e.word.id))):[],[words,families,learning,available,size]);
+const familyCandidates=useMemo(()=>families.length&&learning.mode==='lexical'&&learning.categoryPaths?.length?familyGroups(words.map(w=>eligibleMaterial(w,learning)).filter((w):w is typeof words[number]=>!!w),families,'Животный мир',size).filter(g=>g.elements.slice(0,-1).some(e=>available.some(w=>w.id===e.word.id))):[],[words,families,learning,available,size]);
 const familyAvailable=familyCandidates.length>0;
-useEffect(()=>{if(learning.mode==='exercise'){setMode('reading');setDisplayMode('word-word');setSize(2);setCount(Math.max(1,Math.min(4,available.length)))}},[learning.mode,learning.exercise?.task,available.length]);
+useEffect(()=>{if(!poolBusy&&learning.mode==='exercise'){setMode('reading');setDisplayMode('word-word');setSize(2);setCount(Math.max(1,Math.min(4,available.length)))}},[learning.mode,learning.exercise?.task,available.length,poolBusy]);
 const candidates=useMemo<MatchGroup[]>(()=>learning.mode==='math'||learning.mode==='exercise'?available.map(w=>({id:w.id,elements:[{id:w.id+':0',word:w,appearance:'word' as const},{id:w.id+':1',word:{...w,label:w.answer!,exercise:w.exercise?{...w.exercise,side:'response' as const}:undefined},appearance:'word' as const}]})):mode==='family'?familyCandidates:mode==='manual'?manual.map((row,i)=>({id:'manual-'+i,elements:row.flatMap((id,j)=>{const w=available.find(w=>w.id===id);return w?[{id:'manual-'+i+':'+j,word:w,appearance:'original' as const}]:[]})})):mode==='reading'?available.map(w=>({id:w.id,elements:[{id:w.id+':0',word:w,appearance:'word'},{id:w.id+':1',word:w,appearance:'original'}]})):visualGroups(visualWords,'',kind||'outline',size),[mode,familyCandidates,manual,available,visualWords,kind,learning.mode,size]);
 const manualCandidates=useMemo<MatchGroup[]>(()=>learning.mode==='math'||learning.mode==='exercise'?manualAvailable.map(w=>({id:w.id,elements:[{id:w.id+':0',word:w,appearance:'word' as const},{id:w.id+':1',word:{...w,label:w.answer!,exercise:w.exercise?{...w.exercise,side:'response' as const}:undefined},appearance:'word' as const}]})):mode==='family'?familyGroups(words.map(manualMaterial),families,'Животный мир',size).filter(g=>g.elements.slice(0,-1).some(e=>manualAvailable.some(w=>w.id===e.word.id))):mode==='manual'?manual.map((row,i)=>({id:'manual-'+i,elements:row.flatMap((id,j)=>{const w=manualAvailable.find(w=>w.id===id);return w?[{id:'manual-'+i+':'+j,word:w,appearance:'original' as const}]:[]})})):mode==='reading'?manualAvailable.map(w=>({id:w.id,elements:[{id:w.id+':0',word:w,appearance:'word'},{id:w.id+':1',word:w,appearance:'original'}]})):visualGroups(manualAvailable.filter(w=>w.variants?.length),'',kind||'outline',size),[mode,manual,manualAvailable,words,families,kind,learning.mode,size]);
 const displayCandidates=useMemo(()=>candidates.filter(g=>g.elements.every((e,i)=>(learning.mode==='math'||displayMode==='word-word'||(displayMode==='word-image'&&i===0)||(displayMode==='image-word'&&i>0))||!!e.word.variants?.length)).map(g=>({...g,elements:g.elements.map((e,i)=>({...e,appearance:displayMode==='word-word'||(displayMode==='word-image'&&i===0)||(displayMode==='image-word'&&i>0)?'word' as const:kind?e.appearance:'original' as const}))})),[candidates,displayMode,learning.mode]);
@@ -70,6 +71,6 @@ function retry(){setPlacements(p=>Object.fromEntries(Object.entries(p).map(([id,
 function remove(id:string){if(paused||finished||limits.lost)return;setPlacements(p=>Object.fromEntries(Object.entries(p).map(([g,ids])=>[g,ids.filter(x=>x!==id)])));setVerdict({});setSelected(null);}
 function resize(n:number){setSize(n);setManual(rows=>rows.map(row=>Array.from({length:n},(_,i)=>row[i]||'')));if(n>3)setMode('manual');}
 useGameViewport(session.length>0);
-return {errorIds,roundPlan,words,error,families,familyError,learning,setLearning,filters,setFilters,theme,setTheme,mode,setMode,size,setSize,count,setCount,manual,setManual,session,setSession,bank,setBank,placements,setPlacements,selected,setSelected,message,setMessage,paused,setPaused,checkMode,setCheckMode,verdict,setVerdict,finished,setFinished,captions,setCaptions,limits,drag,displayMode,setDisplayMode,groupDialog,available,manualCandidates,manualDisplayCandidates,kind,captionMode,visualWords,manualVisualWords,prepared,busy,shuffleKey,setShuffleKey,chosenGroups,setChosenGroups,familyCandidates,familyAvailable,candidates,displayCandidates,selectedGroups,groups,maxCount,setupError,placed,remaining,complete,loadRound,start,place,check,retry,remove,resize};
+return {poolBusy,poolError,errorIds,roundPlan,words,error,families,familyError,learning,setLearning,filters,setFilters,theme,setTheme,mode,setMode,size,setSize,count,setCount,manual,setManual,session,setSession,bank,setBank,placements,setPlacements,selected,setSelected,message,setMessage,paused,setPaused,checkMode,setCheckMode,verdict,setVerdict,finished,setFinished,captions,setCaptions,limits,drag,displayMode,setDisplayMode,groupDialog,available,manualCandidates,manualDisplayCandidates,kind,captionMode,visualWords,manualVisualWords,prepared,busy,shuffleKey,setShuffleKey,chosenGroups,setChosenGroups,familyCandidates,familyAvailable,candidates,displayCandidates,selectedGroups,groups,maxCount,setupError,placed,remaining,complete,loadRound,start,place,check,retry,remove,resize};
 }
 

@@ -53,7 +53,7 @@ export function SettingsLayout({title,taskSearch,headerActions,headerLeading,lea
  const learning=album?.learning,hasTask=Boolean(chosen||learning&&(learning.selectionMode==='approved'&&learning.approvedWordIds?.length||learning.mode==='lexical'&&learning.categoryPaths?.length||['automation','differentiation','search'].includes(learning.mode)&&learning.sounds.length||['math','reading','exercise','structure'].includes(learning.mode)));
  const requiresLibrary=game==='sorting'||libraryNeededForLearning(learning),requiredMask=libraryMaskForLearning(learning,game),waitingLibrary=hasTask&&requiresLibrary&&!runtimeHasMask(words,requiredMask);
  useEffect(()=>{if(hasTask&&requiresLibrary)requestLibrary(requiredMask)},[hasTask,requiresLibrary,requiredMask]);
- const manualWords=album?.manualSelection||learning?.selectionMode==='approved'&&!!learning.approvedWordIds?.length;const ready=hasTask&&!waitingLibrary&&(!album||(manualWords||album.material!==null||!!learning?.materialDifficulty)&&(album.game==='maze'||album.play!==null||!!learning?.gameDifficulty));
+ const manualWords=album?.manualSelection||learning?.selectionMode==='approved'&&!!learning.approvedWordIds?.length;const ready=hasTask&&!waitingLibrary&&!album?.materialBusy&&!album?.materialError&&(!album||(manualWords||album.material!==null||!!learning?.materialDifficulty)&&(album.game==='maze'||album.play!==null||!!learning?.gameDifficulty));
  useEffect(()=>{if(album&&chosenId)taskMetadata.set(album.game,{id:chosenId,title:chosen,labels:selectedLabels,topic:topicContext})},[album?.game,chosenId,chosen,selectedLabels,topicContext]);
  const materialSections=material??body??primary,taskSections=task??secondary,ruleSections=rules;
  const openEditor=(next:'main'|'additional'|'exclusions'='main')=>{setTab('material');setCatalog(false);setEditor(next)};
@@ -127,7 +127,7 @@ export function SettingsLayout({title,taskSearch,headerActions,headerLeading,lea
       </div>
      </Content>
      <footer className="v-settings-footer" onClickCapture={e=>{const label=(e.target as HTMLElement).closest("button")?.getAttribute("aria-label");if(label?.includes("вручную")||label?.includes("Выбрать слова"))requestLibrary(requiredMask)}}>{lockLaunch(footer,!ready)}{(catalog||!ready)&&<Button tone="primary" size="launch" className="v-album-next" disabled={catalog&&!current.selected.length} onClick={()=>catalog?advanceCatalog():finishMissing()}>Далее</Button>}</footer>
-     <div className="v-album-notice" role="status">{waitingLibrary?"Загружаем материал выбранной задачи…":note}</div>
+     <div className="v-album-notice" role="status">{waitingLibrary?"Загружаем материал выбранной задачи…":album?.materialError||hasTask&&album?.materialBusy&&"Подбираем материал…":note}</div>
      </div>
     </div>
     {appearance&&!compact&&<aside className="v-settings-appearance v-surface--panel" aria-label="Оформление игры"><div className="v-appearance-scroll">{appearance}</div></aside>}
