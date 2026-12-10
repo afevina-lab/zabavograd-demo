@@ -503,7 +503,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "5e67f845dc78e763da90838966cf296cf00ac853670f905092a13adab4b3dc10"
+    "text_sha256": "5e67f845dc78e763da90838966cf296cf00ac853670f905092a13adab4b3dc10",
+    "source_answer": "верблюд",
+    "answer_form": "верблюд",
+    "answer_card": {
+      "word_id": "lex-v2-d0b2d0b5d180d0b1d0bbd18ed0b4",
+      "label": "верблюд",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-c206f438d56387c48fd451b4",
@@ -533,13 +546,27 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "6609b25ba13dbdf80f52b34542a43db62385cf490e7556b022e6a263e5c1b0b1"
+    "text_sha256": "6609b25ba13dbdf80f52b34542a43db62385cf490e7556b022e6a263e5c1b0b1",
+    "source_answer": "верблюд",
+    "answer_form": "верблюд",
+    "answer_card": {
+      "word_id": "lex-v2-d0b2d0b5d180d0b1d0bbd18ed0b4",
+      "label": "верблюд",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_requires_review",
+      "note": "Рифма предполагает «верблюд», но конструкция «зовут его» допускает творительный; проверить авторскую форму, не менять текст загадки."
+    }
   },
   {
     "id": "riddle-37c2da52e7a9667a6c1842f6",
     "word_id": "lex-v2-d0b2d0b5d180d0b1d0bbd18ed0b4",
     "lemma": "верблюд",
-    "answer": "верблюд",
+    "answer": "верблюда",
     "source_id": "zagadki-otveti-owner-authorized",
     "source_url": "https://zagadki-otveti.ru/po-pustyne-on-idyot-gruz-nesyot-ne/",
     "source_record_id": "3739",
@@ -563,7 +590,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "f974bb8d9d3c0f6dcac350cc745f797e6aefec13259d498202bf5617e79d21c4"
+    "text_sha256": "f974bb8d9d3c0f6dcac350cc745f797e6aefec13259d498202bf5617e79d21c4",
+    "source_answer": "верблюд",
+    "answer_form": "верблюда",
+    "answer_card": {
+      "word_id": "lex-v2-d0b2d0b5d180d0b1d0bbd18ed0b4",
+      "label": "верблюд",
+      "form": "base",
+      "number": "sing",
+      "case": "gent",
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_checked"
+    }
   },
   {
     "id": "riddle-6eb08716d326659773d556d2",
@@ -593,7 +633,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "c362fdb98a2945e496a5876305077b0359fe8ccc0ac05a41330c08c8495f712f"
+    "text_sha256": "c362fdb98a2945e496a5876305077b0359fe8ccc0ac05a41330c08c8495f712f",
+    "source_answer": "верблюд",
+    "answer_form": "верблюд",
+    "answer_card": {
+      "word_id": "lex-v2-d0b2d0b5d180d0b1d0bbd18ed0b4",
+      "label": "верблюд",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-57dfdb2294a52cb8e430d1ca",
@@ -1541,7 +1594,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "86699e44ac93221e8f502b8d0bfcce93e77d236c9350e9cadddd69f779f02ef7"
+    "text_sha256": "86699e44ac93221e8f502b8d0bfcce93e77d236c9350e9cadddd69f779f02ef7",
+    "source_answer": "жираф",
+    "answer_form": "жираф",
+    "answer_card": {
+      "word_id": "ru-r-019",
+      "label": "жираф",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-00c77d682b7ecea1ab46cef4",
@@ -1571,7 +1637,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "6ebf2ae67baebd949f25caff529e970e17ab944ebb0b286cbd3069a0e06fc581"
+    "text_sha256": "6ebf2ae67baebd949f25caff529e970e17ab944ebb0b286cbd3069a0e06fc581",
+    "source_answer": "жираф",
+    "answer_form": "жираф",
+    "answer_card": {
+      "word_id": "ru-r-019",
+      "label": "жираф",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-94c2fbe9346c8c17ba723e26",
@@ -1601,7 +1680,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "13ebd4ae782abd646450e4b70058a0954e43bb1d0e7e3935485d2b1b2ca9329c"
+    "text_sha256": "13ebd4ae782abd646450e4b70058a0954e43bb1d0e7e3935485d2b1b2ca9329c",
+    "source_answer": "жираф",
+    "answer_form": "жираф",
+    "answer_card": {
+      "word_id": "ru-r-019",
+      "label": "жираф",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-3f646e8bf3f30937ce463ce6",
@@ -1631,7 +1723,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "5741b51ac80a4846cff8af0f4c33332cc16c86faba611cd5e03400e5b1805f3b"
+    "text_sha256": "5741b51ac80a4846cff8af0f4c33332cc16c86faba611cd5e03400e5b1805f3b",
+    "source_answer": "жираф",
+    "answer_form": "жираф",
+    "answer_card": {
+      "word_id": "ru-r-019",
+      "label": "жираф",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-5eca3c2d8eac67ef1147a4ee",
@@ -1909,7 +2014,7 @@
     "id": "riddle-474f8071b0a9685b7cb23380",
     "word_id": "lex-v2-d0b7d0b0d18fd186",
     "lemma": "заяц",
-    "answer": "заяц",
+    "answer": "зайчик",
     "source_id": "riddle-su-owner-authorized",
     "source_url": "https://riddle.su/pro_zaytca.html",
     "source_record_id": null,
@@ -1933,7 +2038,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "9cae76d795fe24fc51facd9288a188a325910820e9a337f46d99a7f2a24dc4eb"
+    "text_sha256": "9cae76d795fe24fc51facd9288a188a325910820e9a337f46d99a7f2a24dc4eb",
+    "source_answer": "заяц",
+    "answer_form": "зайчик",
+    "answer_card": {
+      "word_id": "lex-v2-d0b7d0b0d18fd186",
+      "label": "зайчик",
+      "form": "diminutive",
+      "number": "sing",
+      "case": "nomn",
+      "binding_status": "requires_form_card_verification"
+    },
+    "answer_form_review": {
+      "status": "context_checked"
+    }
   },
   {
     "id": "riddle-5533b58c4187e4d8e5a0397d",
@@ -1963,7 +2081,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "6133444375f140f885e2bf793d5d79d46a517883ddbc43d74b93e4fa664c6f0d"
+    "text_sha256": "6133444375f140f885e2bf793d5d79d46a517883ddbc43d74b93e4fa664c6f0d",
+    "source_answer": "заяц",
+    "answer_form": "заяц",
+    "answer_card": {
+      "word_id": "lex-v2-d0b7d0b0d18fd186",
+      "label": "заяц",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-36365671144c41e3bac03ebd",
@@ -2163,7 +2294,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "56902451897e725fc4e69e8169c4e3920b5493630c53480c0f18a9bea7981dd1"
+    "text_sha256": "56902451897e725fc4e69e8169c4e3920b5493630c53480c0f18a9bea7981dd1",
+    "source_answer": "змея",
+    "answer_form": "змея",
+    "answer_card": {
+      "word_id": "lex-v2-d0b7d0bcd0b5d18f",
+      "label": "змея",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-d8191b72811b2c10093e8989",
@@ -2193,7 +2337,20 @@
       "lines": 3
     },
     "short_clue_candidate": false,
-    "text_sha256": "9da11a537e90b9a28dd133e78ac2ba05129e450c48fcc46beab2a11a7943b4ea"
+    "text_sha256": "9da11a537e90b9a28dd133e78ac2ba05129e450c48fcc46beab2a11a7943b4ea",
+    "source_answer": "змея",
+    "answer_form": "змея",
+    "answer_card": {
+      "word_id": "lex-v2-d0b7d0bcd0b5d18f",
+      "label": "змея",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-af89a558db69eaa9c2a0b4b7",
@@ -2257,7 +2414,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "98a85b5a1affbcbc15d784a1610a7ecbadc42e5a8d34b0abb39bc62e75b12312"
+    "text_sha256": "98a85b5a1affbcbc15d784a1610a7ecbadc42e5a8d34b0abb39bc62e75b12312",
+    "source_answer": "кенгуру",
+    "answer_form": "кенгуру",
+    "answer_card": {
+      "word_id": "ru-r-028",
+      "label": "кенгуру",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-6b9f2777dbd6603d189f3d52",
@@ -2287,7 +2457,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "f1ee2e4ef31140efb0734c79f2918c29dafa66c4fa3c65787fb99df2458c557b"
+    "text_sha256": "f1ee2e4ef31140efb0734c79f2918c29dafa66c4fa3c65787fb99df2458c557b",
+    "source_answer": "кенгуру",
+    "answer_form": "кенгуру",
+    "answer_card": {
+      "word_id": "ru-r-028",
+      "label": "кенгуру",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-b650ad1723e6003d3e73f0fc",
@@ -2317,7 +2500,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "383b0971087be796252705b9a3e042ed41c5ffa21ff25710258553c9f824f98d"
+    "text_sha256": "383b0971087be796252705b9a3e042ed41c5ffa21ff25710258553c9f824f98d",
+    "source_answer": "кенгуру",
+    "answer_form": "кенгуру",
+    "answer_card": {
+      "word_id": "ru-r-028",
+      "label": "кенгуру",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-262713ff7fb96918688f9a47",
@@ -2517,7 +2713,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "a6e291a337c1f51b524c74f411fc1090a5896aeafce70d0eff6c07b67da56d62"
+    "text_sha256": "a6e291a337c1f51b524c74f411fc1090a5896aeafce70d0eff6c07b67da56d62",
+    "source_answer": "комар",
+    "answer_form": "комар",
+    "answer_card": {
+      "word_id": "ru-r-030",
+      "label": "комар",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-63cdd6502819fe434d90176c",
@@ -2547,7 +2756,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "b5250e3cd51737878c14ce7692ff4b921d4d8231a040a8ef789027331c40b81a"
+    "text_sha256": "b5250e3cd51737878c14ce7692ff4b921d4d8231a040a8ef789027331c40b81a",
+    "source_answer": "комар",
+    "answer_form": "комар",
+    "answer_card": {
+      "word_id": "ru-r-030",
+      "label": "комар",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-fa7b11d92b2bdfdb10bcc05b",
@@ -2577,7 +2799,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "9f10e6a4ff4ad5d2e5a0455bce3353ce7d9a644888af05517a06b23046155e61"
+    "text_sha256": "9f10e6a4ff4ad5d2e5a0455bce3353ce7d9a644888af05517a06b23046155e61",
+    "source_answer": "комар",
+    "answer_form": "комар",
+    "answer_card": {
+      "word_id": "ru-r-030",
+      "label": "комар",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-a018592a5dd9f7f840af587c",
@@ -2607,7 +2842,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "41cf7898536402e387a5c0c33bfbef6b7ef96e77c974252fc4a9ea4b0bc9d960"
+    "text_sha256": "41cf7898536402e387a5c0c33bfbef6b7ef96e77c974252fc4a9ea4b0bc9d960",
+    "source_answer": "комар",
+    "answer_form": "комар",
+    "answer_card": {
+      "word_id": "ru-r-030",
+      "label": "комар",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-346ff33c15f84e4b2a2fedce",
@@ -3463,7 +3711,7 @@
     "id": "riddle-cf3d71984db7e09f2bda3ecc",
     "word_id": "ru-r-041",
     "lemma": "кролик",
-    "answer": "кролик",
+    "answer": "кролика",
     "source_id": "riddle-su-owner-authorized",
     "source_url": "https://riddle.su/pro_krolika.html",
     "source_record_id": null,
@@ -3487,7 +3735,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "ca1f959e8a73e83ce69556fe17f8081d71b0497cede0482d95d68b1d3080b382"
+    "text_sha256": "ca1f959e8a73e83ce69556fe17f8081d71b0497cede0482d95d68b1d3080b382",
+    "source_answer": "кролик",
+    "answer_form": "кролика",
+    "answer_card": {
+      "word_id": "ru-r-041",
+      "label": "кролик",
+      "form": "base",
+      "number": "sing",
+      "case": "gent",
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_checked"
+    }
   },
   {
     "id": "riddle-2f0bdfe4c93870fc064c12ac",
@@ -3517,7 +3778,20 @@
       "lines": 4
     },
     "short_clue_candidate": true,
-    "text_sha256": "957c1ed814b5ec51840d0fe1dfa18624728e403f908315084060cf59090a1dd3"
+    "text_sha256": "957c1ed814b5ec51840d0fe1dfa18624728e403f908315084060cf59090a1dd3",
+    "source_answer": "кролик",
+    "answer_form": "кролик",
+    "answer_card": {
+      "word_id": "ru-r-041",
+      "label": "кролик",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-f49e89442b759196a2b87d75",
@@ -3989,7 +4263,21 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "2b1442b3156a00a7cacb4887a4e910381715eb7be9d7a627813a3d0848ece413"
+    "text_sha256": "2b1442b3156a00a7cacb4887a4e910381715eb7be9d7a627813a3d0848ece413",
+    "source_answer": "лиса",
+    "answer_form": "лиса",
+    "answer_card": {
+      "word_id": "lex-v2-d0bbd0b8d181d0b0",
+      "label": "лиса",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_requires_review",
+      "note": "Рифма предполагает «лиса», но конструкция «зовут её» допускает творительный; проверить, не заменять рифму механически."
+    }
   },
   {
     "id": "riddle-5a5c468f3fc7e6d2a5d25b55",
@@ -4019,7 +4307,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "ff2544aa1158f3da8e5a35970cd25e034da4f7b5b088f36f73a4561cc45e50c7"
+    "text_sha256": "ff2544aa1158f3da8e5a35970cd25e034da4f7b5b088f36f73a4561cc45e50c7",
+    "source_answer": "лиса",
+    "answer_form": "лиса",
+    "answer_card": {
+      "word_id": "lex-v2-d0bbd0b8d181d0b0",
+      "label": "лиса",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-1cad8f0bc4e5a31e39de5d0d",
@@ -4219,7 +4520,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "ae9ead302b326b52362017fbf9473f5cc7685ce84707f4b9ddbf8deaf247aa45"
+    "text_sha256": "ae9ead302b326b52362017fbf9473f5cc7685ce84707f4b9ddbf8deaf247aa45",
+    "source_answer": "лягушка",
+    "answer_form": "лягушка",
+    "answer_card": {
+      "word_id": "lex-v2-d0bbd18fd0b3d183d188d0bad0b0",
+      "label": "лягушка",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-fad4be2bd388de103485fa9c",
@@ -4249,7 +4563,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "3e2db8fe2cf765fc0ce575cb1b86f3dad37d14c9c01d21e7c1ce0b3e4aca8637"
+    "text_sha256": "3e2db8fe2cf765fc0ce575cb1b86f3dad37d14c9c01d21e7c1ce0b3e4aca8637",
+    "source_answer": "лягушка",
+    "answer_form": "лягушка",
+    "answer_card": {
+      "word_id": "lex-v2-d0bbd18fd0b3d183d188d0bad0b0",
+      "label": "лягушка",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-218cca7729fd6c93ecf7fbca",
@@ -4517,7 +4844,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "ec432e6463f58c57b1d3e174cf38191108eae3a3e5f92d163125dac2f9675840"
+    "text_sha256": "ec432e6463f58c57b1d3e174cf38191108eae3a3e5f92d163125dac2f9675840",
+    "source_answer": "мороженое",
+    "answer_form": "мороженое",
+    "answer_card": {
+      "word_id": "ru-r-047",
+      "label": "мороженое",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-2fc1a039d9460c6b60746a65",
@@ -4547,7 +4887,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "8b0ce17fa4708f1ce90a7d6d2b630d87fe6ed720326a433130f22b78a27b7e97"
+    "text_sha256": "8b0ce17fa4708f1ce90a7d6d2b630d87fe6ed720326a433130f22b78a27b7e97",
+    "source_answer": "мороженое",
+    "answer_form": "мороженое",
+    "answer_card": {
+      "word_id": "ru-r-047",
+      "label": "мороженое",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-71a6850b53f0d6133580fe96",
@@ -5019,7 +5372,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "b125881cfdc9a0426fc39b07164f79cfc19018181cc1970e5c6d1690b421bc17"
+    "text_sha256": "b125881cfdc9a0426fc39b07164f79cfc19018181cc1970e5c6d1690b421bc17",
+    "source_answer": "носорог",
+    "answer_form": "носорог",
+    "answer_card": {
+      "word_id": "ru-r-049",
+      "label": "носорог",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-6904e4a7e238b909b6cb0385",
@@ -5049,7 +5415,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "9e99b96a35754649dcb3b851902862cc710a5d5deccf2bf86398dd625d58b857"
+    "text_sha256": "9e99b96a35754649dcb3b851902862cc710a5d5deccf2bf86398dd625d58b857",
+    "source_answer": "носорог",
+    "answer_form": "носорог",
+    "answer_card": {
+      "word_id": "ru-r-049",
+      "label": "носорог",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-525afeb1615d6103256b46ed",
@@ -5215,7 +5594,20 @@
       "lines": 2
     },
     "short_clue_candidate": true,
-    "text_sha256": "3a66374bc05ebb5f519846d882f621c2df32d6af8d074768e5a626eb6c5c5b1a"
+    "text_sha256": "3a66374bc05ebb5f519846d882f621c2df32d6af8d074768e5a626eb6c5c5b1a",
+    "source_answer": "обезьяна",
+    "answer_form": "обезьяна",
+    "answer_card": {
+      "word_id": "lex-v2-d0bed0b1d0b5d0b7d18cd18fd0bdd0b0",
+      "label": "обезьяна",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-0d3bdb4f030bcf370fb90e56",
@@ -5640,7 +6032,7 @@
     "id": "riddle-e83f0d706676997793d6ef0b",
     "word_id": "ru-plant-20261104-d0bfd0bed0b4d181d0bed0bbd0bdd183d185",
     "lemma": "подсолнух",
-    "answer": "подсолнух",
+    "answer": "подсолнушком",
     "source_id": "zagadki-otveti-owner-authorized",
     "source_url": "https://zagadki-otveti.ru/u-gigantskogo-tsvetochka-vsya-seredka-v-chernyh/",
     "source_record_id": "22537",
@@ -5664,7 +6056,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "c47c7b186d6de82be1effeacaa9836d4b9c3f360dbe211bd8ee8500f9f62d49c"
+    "text_sha256": "c47c7b186d6de82be1effeacaa9836d4b9c3f360dbe211bd8ee8500f9f62d49c",
+    "source_answer": "подсолнух",
+    "answer_form": "подсолнушком",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d0bfd0bed0b4d181d0bed0bbd0bdd183d185",
+      "label": "подсолнушек",
+      "form": "diminutive",
+      "number": "sing",
+      "case": "ablt",
+      "binding_status": "requires_form_card_verification"
+    },
+    "answer_form_review": {
+      "status": "context_checked"
+    }
   },
   {
     "id": "riddle-6377eb4ce54e4b4e6dcb799e",
@@ -5694,7 +6099,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "ff74febfac793c78549a64d172b6475d17e3b19484cc48821770d23185b58873"
+    "text_sha256": "ff74febfac793c78549a64d172b6475d17e3b19484cc48821770d23185b58873",
+    "source_answer": "подсолнух",
+    "answer_form": "подсолнух",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d0bfd0bed0b4d181d0bed0bbd0bdd183d185",
+      "label": "подсолнух",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-20869b571852326edc6af4d8",
@@ -5724,7 +6142,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "94ccf4488487fcdccb840bc85b3f890f4738936b7e7f17626219ff8746de5f33"
+    "text_sha256": "94ccf4488487fcdccb840bc85b3f890f4738936b7e7f17626219ff8746de5f33",
+    "source_answer": "подсолнух",
+    "answer_form": "подсолнух",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d0bfd0bed0b4d181d0bed0bbd0bdd183d185",
+      "label": "подсолнух",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-4f2662000e6d81439ac4f451",
@@ -5754,7 +6185,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "93cc1463945eb0742025c1cec8e8a5e6f74ba4053e1a7b028fd3975d254edf69"
+    "text_sha256": "93cc1463945eb0742025c1cec8e8a5e6f74ba4053e1a7b028fd3975d254edf69",
+    "source_answer": "подсолнух",
+    "answer_form": "подсолнух",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d0bfd0bed0b4d181d0bed0bbd0bdd183d185",
+      "label": "подсолнух",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-6a174cfce4db6c1cc8859bc2",
@@ -5954,7 +6398,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "34e6318dab510a844cfa41cfda4701220ea109f9ae8c49de9ca24f73aaebf44d"
+    "text_sha256": "34e6318dab510a844cfa41cfda4701220ea109f9ae8c49de9ca24f73aaebf44d",
+    "source_answer": "роза",
+    "answer_form": "роза",
+    "answer_card": {
+      "word_id": "ru-r-066",
+      "label": "роза",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-bff4fed419bd80e7a99a0457",
@@ -6086,7 +6543,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "3ce0b998ceb35bcda11479e3c031191c4e61e4356c0c8832e72b44a891b6803a"
+    "text_sha256": "3ce0b998ceb35bcda11479e3c031191c4e61e4356c0c8832e72b44a891b6803a",
+    "source_answer": "ромашка",
+    "answer_form": "ромашка",
+    "answer_card": {
+      "word_id": "ru-r-add-d180d0bed0bcd0b0d188d0bad0b0",
+      "label": "ромашка",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-cb9b37e954839de31733fd31",
@@ -6116,7 +6586,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "1e8daf8d34239eee4f8b4f485ccd1e866a9d619070ddd4808502f61e751f20f7"
+    "text_sha256": "1e8daf8d34239eee4f8b4f485ccd1e866a9d619070ddd4808502f61e751f20f7",
+    "source_answer": "ромашка",
+    "answer_form": "ромашка",
+    "answer_card": {
+      "word_id": "ru-r-add-d180d0bed0bcd0b0d188d0bad0b0",
+      "label": "ромашка",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-2770e58eb1666508962fd163",
@@ -6316,7 +6799,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "68d69820764872a60b12448dde680c54c1bf2ab13699d3b0298498124bb593f7"
+    "text_sha256": "68d69820764872a60b12448dde680c54c1bf2ab13699d3b0298498124bb593f7",
+    "source_answer": "слон",
+    "answer_form": "слон",
+    "answer_card": {
+      "word_id": "lex-v2-d181d0bbd0bed0bd",
+      "label": "слон",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-78d9841f4752f9b7f83e6c8a",
@@ -6346,7 +6842,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "b60ff1d228f670be891eaacc74196de351b46c01338a0511bb9ea6005068e302"
+    "text_sha256": "b60ff1d228f670be891eaacc74196de351b46c01338a0511bb9ea6005068e302",
+    "source_answer": "слон",
+    "answer_form": "слон",
+    "answer_card": {
+      "word_id": "lex-v2-d181d0bbd0bed0bd",
+      "label": "слон",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-82961c1cd37dd8ef098906d4",
@@ -6546,7 +7055,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "91f1db496ad5d4cc63300a76c29e5251bb27ade82b3b1acd39fa61ca06407d32"
+    "text_sha256": "91f1db496ad5d4cc63300a76c29e5251bb27ade82b3b1acd39fa61ca06407d32",
+    "source_answer": "собака",
+    "answer_form": "собака",
+    "answer_card": {
+      "word_id": "lex-v2-d181d0bed0b1d0b0d0bad0b0",
+      "label": "собака",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-df65a2f9edc80faeb7ff0875",
@@ -6576,7 +7098,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "7fc29232d1d301fb5fa60314381628160a403b0479ab704a5013e17154619018"
+    "text_sha256": "7fc29232d1d301fb5fa60314381628160a403b0479ab704a5013e17154619018",
+    "source_answer": "собака",
+    "answer_form": "собака",
+    "answer_card": {
+      "word_id": "lex-v2-d181d0bed0b1d0b0d0bad0b0",
+      "label": "собака",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-1769e31322cc52664ac4bc68",
@@ -8646,7 +9181,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "b17c0855d74e00a1099c8ce1e0477bff3c5e6ec8642598c9b714d1a44faad3a5"
+    "text_sha256": "b17c0855d74e00a1099c8ce1e0477bff3c5e6ec8642598c9b714d1a44faad3a5",
+    "source_answer": "зебра",
+    "answer_form": "зебра",
+    "answer_card": {
+      "word_id": "ru-r-021",
+      "label": "зебра",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-b42f70caca7e53f90bc9ded1",
@@ -8676,7 +9224,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "5df5b1504f61b2aef1489476c68c4950c2fb8459ac8e4780b3238343113955e6"
+    "text_sha256": "5df5b1504f61b2aef1489476c68c4950c2fb8459ac8e4780b3238343113955e6",
+    "source_answer": "зебра",
+    "answer_form": "зебра",
+    "answer_card": {
+      "word_id": "ru-r-021",
+      "label": "зебра",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-8b27e2e8b65cb7ff98c6b41c",
@@ -8706,7 +9267,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "93063545fcb68c71025fd6f0dd13b4c48c79ebeea198ecbe67d16ef91dad54cf"
+    "text_sha256": "93063545fcb68c71025fd6f0dd13b4c48c79ebeea198ecbe67d16ef91dad54cf",
+    "source_answer": "зебра",
+    "answer_form": "зебра",
+    "answer_card": {
+      "word_id": "ru-r-021",
+      "label": "зебра",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-cbb372ae933d6f7a584375da",
@@ -8736,7 +9310,20 @@
       "lines": 2
     },
     "short_clue_candidate": true,
-    "text_sha256": "c21589f6e2ea60024b0ac8a74a356a2bc519b5d31025a43ea3ba4ab473e6c20f"
+    "text_sha256": "c21589f6e2ea60024b0ac8a74a356a2bc519b5d31025a43ea3ba4ab473e6c20f",
+    "source_answer": "зебра",
+    "answer_form": "зебра",
+    "answer_card": {
+      "word_id": "ru-r-021",
+      "label": "зебра",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-9aa4544059804bd9547a0339",
@@ -8800,7 +9387,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "fff1a4470558a621202109d4c12a5c6ae73795ae6bd9d744accb5996c20f4714"
+    "text_sha256": "fff1a4470558a621202109d4c12a5c6ae73795ae6bd9d744accb5996c20f4714",
+    "source_answer": "ива",
+    "answer_form": "ива",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d0b8d0b2d0b0",
+      "label": "ива",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-f39a8e9f31fba39d9aa19e21",
@@ -8830,7 +9430,20 @@
       "lines": 5
     },
     "short_clue_candidate": false,
-    "text_sha256": "a9e7d3af5c34205730138704ad476071050425a73592f9e442ddc93ad87db39e"
+    "text_sha256": "a9e7d3af5c34205730138704ad476071050425a73592f9e442ddc93ad87db39e",
+    "source_answer": "ива",
+    "answer_form": "ива",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d0b8d0b2d0b0",
+      "label": "ива",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-9ba40a6b20567eb4575f8805",
@@ -8860,7 +9473,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "86cfd3f5d8b03f811c4d81e71f5b17043b277120fd922081c0278ed9c2bcfbec"
+    "text_sha256": "86cfd3f5d8b03f811c4d81e71f5b17043b277120fd922081c0278ed9c2bcfbec",
+    "source_answer": "ива",
+    "answer_form": "ива",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d0b8d0b2d0b0",
+      "label": "ива",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-a42a11e7b76b3f5ba98159cd",
@@ -8890,7 +9516,20 @@
       "lines": 8
     },
     "short_clue_candidate": false,
-    "text_sha256": "ca5f77ba89b08bd009e03af23f8f79d90ee15dbbeb90f7d66f7131ac613e1c52"
+    "text_sha256": "ca5f77ba89b08bd009e03af23f8f79d90ee15dbbeb90f7d66f7131ac613e1c52",
+    "source_answer": "ива",
+    "answer_form": "ива",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d0b8d0b2d0b0",
+      "label": "ива",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-9ac6218e70a199254fec3eef",
@@ -9022,7 +9661,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "0a244a0a5c598ffa9aa9ccef2ddbbeeb2dbd6ef088093a2a933f5ddd0388ea7b"
+    "text_sha256": "0a244a0a5c598ffa9aa9ccef2ddbbeeb2dbd6ef088093a2a933f5ddd0388ea7b",
+    "source_answer": "кузнечик",
+    "answer_form": "кузнечик",
+    "answer_card": {
+      "word_id": "lex-v2-d0bad183d0b7d0bdd0b5d187d0b8d0ba",
+      "label": "кузнечик",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-397f785ecbe82a47046154a5",
@@ -9052,7 +9704,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "1b992186d68e1be14a758f4dc36f09c725b8388180ef5b4c7a2dc71d7e2f0e5f"
+    "text_sha256": "1b992186d68e1be14a758f4dc36f09c725b8388180ef5b4c7a2dc71d7e2f0e5f",
+    "source_answer": "кузнечик",
+    "answer_form": "кузнечик",
+    "answer_card": {
+      "word_id": "lex-v2-d0bad183d0b7d0bdd0b5d187d0b8d0ba",
+      "label": "кузнечик",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-5705100ec4ad8bedc9c45fb7",
@@ -9082,7 +9747,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "b86b8b272a3424c5d78cfcc48cc02fb02a9f7866e8d7f5629b45613e2a5f0de4"
+    "text_sha256": "b86b8b272a3424c5d78cfcc48cc02fb02a9f7866e8d7f5629b45613e2a5f0de4",
+    "source_answer": "кузнечик",
+    "answer_form": "кузнечик",
+    "answer_card": {
+      "word_id": "lex-v2-d0bad183d0b7d0bdd0b5d187d0b8d0ba",
+      "label": "кузнечик",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-5cf0dab59fcd31f95a85b8cd",
@@ -9112,7 +9790,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "d5ab66f22e5ea9e5e48e1b1612d083e4bb0fdf0a2b9125a256fd364e4eb3a468"
+    "text_sha256": "d5ab66f22e5ea9e5e48e1b1612d083e4bb0fdf0a2b9125a256fd364e4eb3a468",
+    "source_answer": "кузнечик",
+    "answer_form": "кузнечик",
+    "answer_card": {
+      "word_id": "lex-v2-d0bad183d0b7d0bdd0b5d187d0b8d0ba",
+      "label": "кузнечик",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-0c9227eb54748905d426fed1",
@@ -9448,7 +10139,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "45d8e1d7eb452e7ff6bc6376e94927eeff3110c167704953f56a80b35b478bf4"
+    "text_sha256": "45d8e1d7eb452e7ff6bc6376e94927eeff3110c167704953f56a80b35b478bf4",
+    "source_answer": "рысь",
+    "answer_form": "рысь",
+    "answer_card": {
+      "word_id": "ru-r-073",
+      "label": "рысь",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-dbd6776bbf6e42bb520bf57c",
@@ -9478,7 +10182,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "d33cda5f74763d2ce44cb0e2f33e6f8392ca816304876244d7aafb60d848087f"
+    "text_sha256": "d33cda5f74763d2ce44cb0e2f33e6f8392ca816304876244d7aafb60d848087f",
+    "source_answer": "рысь",
+    "answer_form": "рысь",
+    "answer_card": {
+      "word_id": "ru-r-073",
+      "label": "рысь",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-b7a0a19a88121e851e9acd86",
@@ -9508,7 +10225,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "080d65a12cea09ffe103ad6089759838d3005e153257f545b3e2da33cf96247e"
+    "text_sha256": "080d65a12cea09ffe103ad6089759838d3005e153257f545b3e2da33cf96247e",
+    "source_answer": "рысь",
+    "answer_form": "рысь",
+    "answer_card": {
+      "word_id": "ru-r-073",
+      "label": "рысь",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-aacc2104cc7f651a86a47ef1",
@@ -9538,7 +10268,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "58a2055899f506aa5c764046291549406b699e63e8745bab7253af0917b769e3"
+    "text_sha256": "58a2055899f506aa5c764046291549406b699e63e8745bab7253af0917b769e3",
+    "source_answer": "рысь",
+    "answer_form": "рысь",
+    "answer_card": {
+      "word_id": "ru-r-073",
+      "label": "рысь",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-2cf2fd37f691dc610667793a",
@@ -9908,13 +10651,26 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "1956decf0aa044febd14dcc7dbbe2740763f96d904feb5708057a15f33a9ca37"
+    "text_sha256": "1956decf0aa044febd14dcc7dbbe2740763f96d904feb5708057a15f33a9ca37",
+    "source_answer": "хомяк",
+    "answer_form": "хомяк",
+    "answer_card": {
+      "word_id": "lex-v2-d185d0bed0bcd18fd0ba",
+      "label": "хомяк",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-661962f07ec66427d50d0067",
     "word_id": "lex-v2-d185d0bed0bcd18fd0ba",
     "lemma": "хомяк",
-    "answer": "хомяк",
+    "answer": "хомяками",
     "source_id": "zagadki-otveti-owner-authorized",
     "source_url": "https://zagadki-otveti.ru/my-ochen-ochen-domovity-vse-kladovye-edoj/",
     "source_record_id": "4223",
@@ -9938,7 +10694,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "c8d2a9154aee83f2b83773fe0a1dcd40b993a56a3532e698bc41cebbe321ecf1"
+    "text_sha256": "c8d2a9154aee83f2b83773fe0a1dcd40b993a56a3532e698bc41cebbe321ecf1",
+    "source_answer": "хомяк",
+    "answer_form": "хомяками",
+    "answer_card": {
+      "word_id": "lex-v2-d185d0bed0bcd18fd0ba",
+      "label": "хомяки",
+      "form": "plural",
+      "number": "plur",
+      "case": "ablt",
+      "binding_status": "requires_form_card_verification"
+    },
+    "answer_form_review": {
+      "status": "context_checked"
+    }
   },
   {
     "id": "riddle-ce31013fc047e2daf3a92f9a",
@@ -9968,7 +10737,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "afcd686be2655b7b7ddeca3e620825c4751953db1c6fe2f696fe3be445d8a21b"
+    "text_sha256": "afcd686be2655b7b7ddeca3e620825c4751953db1c6fe2f696fe3be445d8a21b",
+    "source_answer": "хомяк",
+    "answer_form": "хомяк",
+    "answer_card": {
+      "word_id": "lex-v2-d185d0bed0bcd18fd0ba",
+      "label": "хомяк",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-0171c57e448d4145b28fab32",
@@ -9998,7 +10780,21 @@
       "lines": 8
     },
     "short_clue_candidate": false,
-    "text_sha256": "c9c2febfb5748b7cb5f994a9a9b07435adb753b7827e17acf49836c8ea93af8d"
+    "text_sha256": "c9c2febfb5748b7cb5f994a9a9b07435adb753b7827e17acf49836c8ea93af8d",
+    "source_answer": "хомяк",
+    "answer_form": "хомяк",
+    "answer_card": {
+      "word_id": "lex-v2-d185d0bed0bcd18fd0ba",
+      "label": "хомяк",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_requires_review",
+      "note": "Проверить форму при чтении как самостоятельная отгадка после тире."
+    }
   },
   {
     "id": "riddle-44eee3ef5620c2b29802765d",
@@ -10164,7 +10960,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "d5f58b4ca7cd3613d59c8e6f48aec9866cf6bdc2cf50d358e9fdc9374be3006f"
+    "text_sha256": "d5f58b4ca7cd3613d59c8e6f48aec9866cf6bdc2cf50d358e9fdc9374be3006f",
+    "source_answer": "бобр",
+    "answer_form": "бобр",
+    "answer_card": {
+      "word_id": "lex-v2-d0b1d0bed0b1d180",
+      "label": "бобр",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-48103abd68faf53d2dd2d6a7",
@@ -10194,7 +11003,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "6c8d9a1e1b2623bafeeb56969eccf9d9fe147caf7a42ef257077f118794bfe5b"
+    "text_sha256": "6c8d9a1e1b2623bafeeb56969eccf9d9fe147caf7a42ef257077f118794bfe5b",
+    "source_answer": "бобр",
+    "answer_form": "бобр",
+    "answer_card": {
+      "word_id": "lex-v2-d0b1d0bed0b1d180",
+      "label": "бобр",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-e02905e1cb0d4bd5c1e4f129",
@@ -10292,7 +11114,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "fd40de0ef42b9f8eb7cbf48f7b0730d388b6ba7c2359fdc4ea11e9ce012b9372"
+    "text_sha256": "fd40de0ef42b9f8eb7cbf48f7b0730d388b6ba7c2359fdc4ea11e9ce012b9372",
+    "source_answer": "дуб",
+    "answer_form": "дуб",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d0b4d183d0b1",
+      "label": "дуб",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-e0c1aa8101a34384baeb13c9",
@@ -10458,7 +11293,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "a2d164c074c3b5f49aa3e3e83c862e487fba6678cbe4e8a1c8335baa6187fbf6"
+    "text_sha256": "a2d164c074c3b5f49aa3e3e83c862e487fba6678cbe4e8a1c8335baa6187fbf6",
+    "source_answer": "коала",
+    "answer_form": "коала",
+    "answer_card": {
+      "word_id": "lex-v2-d0bad0bed0b0d0bbd0b0",
+      "label": "коала",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-97aaf9c66a7b44e4ad0e67cd",
@@ -10488,7 +11336,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "a97045d764938966815c2a981847663de0e6bdbfc46742f0359eec599aa2a0b8"
+    "text_sha256": "a97045d764938966815c2a981847663de0e6bdbfc46742f0359eec599aa2a0b8",
+    "source_answer": "коала",
+    "answer_form": "коала",
+    "answer_card": {
+      "word_id": "lex-v2-d0bad0bed0b0d0bbd0b0",
+      "label": "коала",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-f2f09b1be991059eacd8fcba",
@@ -10518,7 +11379,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "4e151a1b8d367144f5f6aa7ef63bc69648f9c79cd335386a764238a837958b47"
+    "text_sha256": "4e151a1b8d367144f5f6aa7ef63bc69648f9c79cd335386a764238a837958b47",
+    "source_answer": "коала",
+    "answer_form": "коала",
+    "answer_card": {
+      "word_id": "lex-v2-d0bad0bed0b0d0bbd0b0",
+      "label": "коала",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-001695f85b607014694e90ac",
@@ -10582,7 +11456,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "7ac8e035734bdf931c9f5b90f58905a8c338e1733ba0ae6538896c3259dfc4b3"
+    "text_sha256": "7ac8e035734bdf931c9f5b90f58905a8c338e1733ba0ae6538896c3259dfc4b3",
+    "source_answer": "песец",
+    "answer_form": "песец",
+    "answer_card": {
+      "word_id": "lex-v2-d0bfd0b5d181d0b5d186",
+      "label": "песец",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-ec70381b4cac4143fd8270d2",
@@ -10612,7 +11499,20 @@
       "lines": 12
     },
     "short_clue_candidate": false,
-    "text_sha256": "380f1e2187221fc229c7fa7ff420d2a4535ab3d5a6a488d20a69195bf32d0cbc"
+    "text_sha256": "380f1e2187221fc229c7fa7ff420d2a4535ab3d5a6a488d20a69195bf32d0cbc",
+    "source_answer": "песец",
+    "answer_form": "песец",
+    "answer_card": {
+      "word_id": "lex-v2-d0bfd0b5d181d0b5d186",
+      "label": "песец",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-4b833ce1f9833ed3a815eb45",
@@ -10982,13 +11882,26 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "73d08306225aa93e967b9ba1405a804b0841c1015de7feeffc73fb94fbfd7a9e"
+    "text_sha256": "73d08306225aa93e967b9ba1405a804b0841c1015de7feeffc73fb94fbfd7a9e",
+    "source_answer": "молоко",
+    "answer_form": "молоко",
+    "answer_card": {
+      "word_id": "ru-noun-20261109-0056",
+      "label": "молоко",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-a29acfa762fad53af39b3282",
     "word_id": "ru-noun-20261109-0056",
     "lemma": "молоко",
-    "answer": "молоко",
+    "answer": "из молока",
     "source_id": "zagadki-otveti-owner-authorized",
     "source_url": "https://zagadki-otveti.ru/iz-chego-tvorog-ya-sdelat-smog-mezhdu/",
     "source_record_id": "3072",
@@ -11012,7 +11925,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "edcc976d1b697c2f3d73ddc2e2c65bc0fd847aa8ed30c8ad1f5d600fa8ad461d"
+    "text_sha256": "edcc976d1b697c2f3d73ddc2e2c65bc0fd847aa8ed30c8ad1f5d600fa8ad461d",
+    "source_answer": "молоко",
+    "answer_form": "молока",
+    "answer_card": {
+      "word_id": "ru-noun-20261109-0056",
+      "label": "молоко",
+      "form": "base",
+      "number": "sing",
+      "case": "gent",
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_checked"
+    }
   },
   {
     "id": "riddle-d3f3ffe145aefc3427bab842",
@@ -11348,7 +12274,20 @@
       "lines": 1
     },
     "short_clue_candidate": false,
-    "text_sha256": "71fdfa05729c916d615cb256939f6727e7f5f289783fb673524c06fecba4b96d"
+    "text_sha256": "71fdfa05729c916d615cb256939f6727e7f5f289783fb673524c06fecba4b96d",
+    "source_answer": "яйцо",
+    "answer_form": "яйцо",
+    "answer_card": {
+      "word_id": "ru-new-20261108-a88df7da50",
+      "label": "яйцо",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-c2f24689527762d6edc5cefa",
@@ -11378,7 +12317,20 @@
       "lines": 1
     },
     "short_clue_candidate": false,
-    "text_sha256": "ca1709179a1fcccf08a1256e167da9f0c4e9f8ee899c40cd3b39d0622805d1e0"
+    "text_sha256": "ca1709179a1fcccf08a1256e167da9f0c4e9f8ee899c40cd3b39d0622805d1e0",
+    "source_answer": "яйцо",
+    "answer_form": "яйцо",
+    "answer_card": {
+      "word_id": "ru-new-20261108-a88df7da50",
+      "label": "яйцо",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-db568f109b1a0c905adfb8a4",
@@ -13142,7 +14094,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "a831672ed315a8c00e0128b649b5c833df86aaf7071f3b94b955985dcd2ed6bd"
+    "text_sha256": "a831672ed315a8c00e0128b649b5c833df86aaf7071f3b94b955985dcd2ed6bd",
+    "source_answer": "одуванчик",
+    "answer_form": "одуванчик",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d0bed0b4d183d0b2d0b0d0bdd187d0b8d0ba",
+      "label": "одуванчик",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-a8098528293a0ba742f8d99f",
@@ -13172,7 +14137,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "73e550637753459d849fad466c8ac94a71ee9e4350e27632e0cf71a154f43e21"
+    "text_sha256": "73e550637753459d849fad466c8ac94a71ee9e4350e27632e0cf71a154f43e21",
+    "source_answer": "одуванчик",
+    "answer_form": "одуванчик",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d0bed0b4d183d0b2d0b0d0bdd187d0b8d0ba",
+      "label": "одуванчик",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-6dc1f9ffce3344427c84ffab",
@@ -13236,7 +14214,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "9e313256af5bdd71c21295d4d007a72a007a5c71d88de2936a9bac5b372fa196"
+    "text_sha256": "9e313256af5bdd71c21295d4d007a72a007a5c71d88de2936a9bac5b372fa196",
+    "source_answer": "щука",
+    "answer_form": "щука",
+    "answer_card": {
+      "word_id": "lex-v2-d189d183d0bad0b0",
+      "label": "щука",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-d72d1b0a7624edad44c36f97",
@@ -13266,7 +14257,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "45a512086c33d07e53034ac47c965cb8005134ed0baba89bddd6703d6c57448a"
+    "text_sha256": "45a512086c33d07e53034ac47c965cb8005134ed0baba89bddd6703d6c57448a",
+    "source_answer": "щука",
+    "answer_form": "щука",
+    "answer_card": {
+      "word_id": "lex-v2-d189d183d0bad0b0",
+      "label": "щука",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-867c590e4053a1063b995549",
@@ -15098,7 +16102,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "4db7c552d647564d2cb196128324ca83590641147cb20dc3011c6210d501f743"
+    "text_sha256": "4db7c552d647564d2cb196128324ca83590641147cb20dc3011c6210d501f743",
+    "source_answer": "берёза",
+    "answer_form": "берёза",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d0b1d0b5d180d191d0b7d0b0",
+      "label": "берёза",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-e7cc238bf78cd1725c81912c",
@@ -15128,7 +16145,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "e268b6273ef44402c94d5794f3cfcae46f63c23a945b2dc8270d681b6e029658"
+    "text_sha256": "e268b6273ef44402c94d5794f3cfcae46f63c23a945b2dc8270d681b6e029658",
+    "source_answer": "берёза",
+    "answer_form": "берёза",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d0b1d0b5d180d191d0b7d0b0",
+      "label": "берёза",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-6ba7603ddb031875b80c43e6",
@@ -15226,7 +16256,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "5ef22aa19957528ca9f2f9df23d884c35396b5669b017f002be95d928bdb23ed"
+    "text_sha256": "5ef22aa19957528ca9f2f9df23d884c35396b5669b017f002be95d928bdb23ed",
+    "source_answer": "енот",
+    "answer_form": "енот",
+    "answer_card": {
+      "word_id": "lex-v2-d0b5d0bdd0bed182",
+      "label": "енот",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-676ce97112e1c369cf7f5068",
@@ -15256,7 +16299,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "f1a785ef15113e6dc91bc94a7a6920e6de79321fe1ac37ce17973ec749bfc12f"
+    "text_sha256": "f1a785ef15113e6dc91bc94a7a6920e6de79321fe1ac37ce17973ec749bfc12f",
+    "source_answer": "енот",
+    "answer_form": "енот",
+    "answer_card": {
+      "word_id": "lex-v2-d0b5d0bdd0bed182",
+      "label": "енот",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-270dbf9880b6c32c5439bd4a",
@@ -15320,7 +16376,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "a4229f4102bd36e09d6819cd4a57466b26c1197014bb017ee61284a3e2ce2f5c"
+    "text_sha256": "a4229f4102bd36e09d6819cd4a57466b26c1197014bb017ee61284a3e2ce2f5c",
+    "source_answer": "лось",
+    "answer_form": "лось",
+    "answer_card": {
+      "word_id": "lex-v2-d0bbd0bed181d18c",
+      "label": "лось",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-e7ffa1b8095d47e892342f42",
@@ -15350,7 +16419,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "34b3520bcfabbf1908292be25b6527d1cd5951def9da5c7d0f357efd1024fa34"
+    "text_sha256": "34b3520bcfabbf1908292be25b6527d1cd5951def9da5c7d0f357efd1024fa34",
+    "source_answer": "лось",
+    "answer_form": "лось",
+    "answer_card": {
+      "word_id": "lex-v2-d0bbd0bed181d18c",
+      "label": "лось",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-584afc0d0c055d707ae51454",
@@ -15890,7 +16972,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "41c834154cc5ce8ea6080367403c252473a5e686183747e42935400115500225"
+    "text_sha256": "41c834154cc5ce8ea6080367403c252473a5e686183747e42935400115500225",
+    "source_answer": "ландыш",
+    "answer_form": "ландыш",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d0bbd0b0d0bdd0b4d18bd188",
+      "label": "ландыш",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-946c1de97b8d1bb5aa16a6f0",
@@ -15920,7 +17015,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "cfa38eb7166b7ebfe80cbb4857dfe2afec173721d23b3cb6e9a1762d475df616"
+    "text_sha256": "cfa38eb7166b7ebfe80cbb4857dfe2afec173721d23b3cb6e9a1762d475df616",
+    "source_answer": "ландыш",
+    "answer_form": "ландыш",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d0bbd0b0d0bdd0b4d18bd188",
+      "label": "ландыш",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-34a0f57481e3536dac70707a",
@@ -15950,7 +17058,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "330d535b0580d58041b3ff878de92b15e7ef89c3e21bb26f10b9d6241439ecac"
+    "text_sha256": "330d535b0580d58041b3ff878de92b15e7ef89c3e21bb26f10b9d6241439ecac",
+    "source_answer": "ландыш",
+    "answer_form": "ландыш",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d0bbd0b0d0bdd0b4d18bd188",
+      "label": "ландыш",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-1f677f9b5a00c3b56b778af5",
@@ -15980,7 +17101,20 @@
       "lines": 2
     },
     "short_clue_candidate": true,
-    "text_sha256": "2469591e985b94bbe75fb7fd6565384e9a64c8b45195ce928b62f59eabcc4a5a"
+    "text_sha256": "2469591e985b94bbe75fb7fd6565384e9a64c8b45195ce928b62f59eabcc4a5a",
+    "source_answer": "ландыш",
+    "answer_form": "ландыш",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d0bbd0b0d0bdd0b4d18bd188",
+      "label": "ландыш",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-c7bc00eff942e341fec9fafa",
@@ -16010,7 +17144,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "e997a22f95ae7fbcdda0aa7a5193efe731acce01d68f175ded012217b4b12409"
+    "text_sha256": "e997a22f95ae7fbcdda0aa7a5193efe731acce01d68f175ded012217b4b12409",
+    "source_answer": "лилия",
+    "answer_form": "лилия",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d0bbd0b8d0bbd0b8d18f",
+      "label": "лилия",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-b1ad4773d2faaf9bc77af67c",
@@ -16040,7 +17187,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "934efedbb7bdcaed253b90c05d9532a843bba4bb81a7a89932f865b4ce5ee95c"
+    "text_sha256": "934efedbb7bdcaed253b90c05d9532a843bba4bb81a7a89932f865b4ce5ee95c",
+    "source_answer": "лилия",
+    "answer_form": "лилия",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d0bbd0b8d0bbd0b8d18f",
+      "label": "лилия",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-f9fd817578583f45db2adc12",
@@ -16070,7 +17230,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "53902406d49ca4e4c391f0154c9ce60fc2d7ab3f988e6dfeedecbf988c0ad05e"
+    "text_sha256": "53902406d49ca4e4c391f0154c9ce60fc2d7ab3f988e6dfeedecbf988c0ad05e",
+    "source_answer": "сом",
+    "answer_form": "сом",
+    "answer_card": {
+      "word_id": "lex-v2-d181d0bed0bc",
+      "label": "сом",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-cacb48a0abec18b7a256cadc",
@@ -16100,7 +17273,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "70496cf49e7e1e29fc881c5aff244f26f3b2e737126d05960e482a68d07c1fec"
+    "text_sha256": "70496cf49e7e1e29fc881c5aff244f26f3b2e737126d05960e482a68d07c1fec",
+    "source_answer": "сом",
+    "answer_form": "сом",
+    "answer_card": {
+      "word_id": "lex-v2-d181d0bed0bc",
+      "label": "сом",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-ddaf760f5d9172150d836e23",
@@ -16130,7 +17316,20 @@
       "lines": 3
     },
     "short_clue_candidate": false,
-    "text_sha256": "1eeab790215ebefa03268e71b64711d7605fadd76e690873d6a57662950d97b9"
+    "text_sha256": "1eeab790215ebefa03268e71b64711d7605fadd76e690873d6a57662950d97b9",
+    "source_answer": "сом",
+    "answer_form": "сом",
+    "answer_card": {
+      "word_id": "lex-v2-d181d0bed0bc",
+      "label": "сом",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-06bee2f9cb74bbbb870bd0d1",
@@ -16160,7 +17359,20 @@
       "lines": 2
     },
     "short_clue_candidate": false,
-    "text_sha256": "2c715f8ac8e942c538819db8df304c88a035f392635373ae821d975758105a15"
+    "text_sha256": "2c715f8ac8e942c538819db8df304c88a035f392635373ae821d975758105a15",
+    "source_answer": "сом",
+    "answer_form": "сом",
+    "answer_card": {
+      "word_id": "lex-v2-d181d0bed0bc",
+      "label": "сом",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-f84ea82a63bf3a2cc5dd090c",
@@ -16190,7 +17402,20 @@
       "lines": 2
     },
     "short_clue_candidate": false,
-    "text_sha256": "5db530ee72cd7110953b412b61dddbad05f6b3dfc3bad4dca41b9585374786b7"
+    "text_sha256": "5db530ee72cd7110953b412b61dddbad05f6b3dfc3bad4dca41b9585374786b7",
+    "source_answer": "сом",
+    "answer_form": "сом",
+    "answer_card": {
+      "word_id": "lex-v2-d181d0bed0bc",
+      "label": "сом",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-315266c5b0eb00394901a5a4",
@@ -16220,7 +17445,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "be4729ffff9c7e70e53ef034ee0e7cfbe4ba586e5dfc5488282a1dce0bbdcb28"
+    "text_sha256": "be4729ffff9c7e70e53ef034ee0e7cfbe4ba586e5dfc5488282a1dce0bbdcb28",
+    "source_answer": "рубашка",
+    "answer_form": "рубашка",
+    "answer_card": {
+      "word_id": "ru-r-067",
+      "label": "рубашка",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-8049494a8db8f95dbe9adf15",
@@ -16250,7 +17488,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "cc2a9a5ec0bf0cf7430a2ca7637af20014cfe7b6f0b9365487bc8e7ab9652c0d"
+    "text_sha256": "cc2a9a5ec0bf0cf7430a2ca7637af20014cfe7b6f0b9365487bc8e7ab9652c0d",
+    "source_answer": "рубашка",
+    "answer_form": "рубашка",
+    "answer_card": {
+      "word_id": "ru-r-067",
+      "label": "рубашка",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-a71edef192183b2286fafee1",
@@ -16280,7 +17531,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "812317c2fb59c379a166daa288e2dc95785b997817b4de6be16351c3566ca83f"
+    "text_sha256": "812317c2fb59c379a166daa288e2dc95785b997817b4de6be16351c3566ca83f",
+    "source_answer": "рубашка",
+    "answer_form": "рубашка",
+    "answer_card": {
+      "word_id": "ru-r-067",
+      "label": "рубашка",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-d2f7208d7ca01cda1acf8586",
@@ -16310,7 +17574,20 @@
       "lines": 6
     },
     "short_clue_candidate": false,
-    "text_sha256": "5d4160b2d66439400a13050a553a0f1c1a827d27f1540bbe60ab7bb76a7891b1"
+    "text_sha256": "5d4160b2d66439400a13050a553a0f1c1a827d27f1540bbe60ab7bb76a7891b1",
+    "source_answer": "абрикос",
+    "answer_form": "абрикос",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d0b0d0b1d180d0b8d0bad0bed181",
+      "label": "абрикос",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-d729be0c9328a1e9ed8f619d",
@@ -16340,7 +17617,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "2ea54ac9118ada013794e8acdffd8003099abcb51ced60984d793365d6f54b8c"
+    "text_sha256": "2ea54ac9118ada013794e8acdffd8003099abcb51ced60984d793365d6f54b8c",
+    "source_answer": "василёк",
+    "answer_form": "василёк",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d0b2d0b0d181d0b8d0bbd191d0ba",
+      "label": "василёк",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-d2746176726c9d8e1eae6c68",
@@ -16370,7 +17660,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "5c28ff47b797a01ccee4d337fb26504d57a475b9a43ce31fb5e08b0c1247e486"
+    "text_sha256": "5c28ff47b797a01ccee4d337fb26504d57a475b9a43ce31fb5e08b0c1247e486",
+    "source_answer": "вилы",
+    "answer_form": "вилы",
+    "answer_card": {
+      "word_id": "ru-home-20261105-124dae33",
+      "label": "вилы",
+      "form": "base",
+      "number": "plur",
+      "case": "nomn",
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-a4dd0dbdd90682c0bb823d40",
@@ -16400,13 +17703,26 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "3b9a46d70c67cc9e4a3e0f9812edfa0eec588438815f92fa48691c9290fde832"
+    "text_sha256": "3b9a46d70c67cc9e4a3e0f9812edfa0eec588438815f92fa48691c9290fde832",
+    "source_answer": "гиря",
+    "answer_form": "гиря",
+    "answer_card": {
+      "word_id": "image-pack-20261114-d7b1de1ecf68",
+      "label": "гиря",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-2226aaf855ef4069212ba41b",
     "word_id": "image-pack-20261114-d7b1de1ecf68",
     "lemma": "гиря",
-    "answer": "гиря",
+    "answer": "гири",
     "source_id": "riddle-su-owner-authorized",
     "source_url": "https://riddle.su/pro_giru.html",
     "source_record_id": null,
@@ -16430,7 +17746,20 @@
       "lines": 6
     },
     "short_clue_candidate": false,
-    "text_sha256": "354a67e3a8092651a381258d77f3ed3a6fece38e6b97bc749ab6629c43e076b9"
+    "text_sha256": "354a67e3a8092651a381258d77f3ed3a6fece38e6b97bc749ab6629c43e076b9",
+    "source_answer": "гиря",
+    "answer_form": "гири",
+    "answer_card": {
+      "word_id": "image-pack-20261114-d7b1de1ecf68",
+      "label": "гири",
+      "form": "plural",
+      "number": "plur",
+      "case": "accs",
+      "binding_status": "requires_form_card_verification"
+    },
+    "answer_form_review": {
+      "status": "context_checked"
+    }
   },
   {
     "id": "riddle-efab7b900e3568e7dec1edba",
@@ -16460,7 +17789,20 @@
       "lines": 8
     },
     "short_clue_candidate": false,
-    "text_sha256": "59e65b16a6171c7bd8a70d0a4700f63501f5722e4e55ba22b4537e3e75911b5a"
+    "text_sha256": "59e65b16a6171c7bd8a70d0a4700f63501f5722e4e55ba22b4537e3e75911b5a",
+    "source_answer": "гиря",
+    "answer_form": "гиря",
+    "answer_card": {
+      "word_id": "image-pack-20261114-d7b1de1ecf68",
+      "label": "гиря",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-f44efa4d919ba2ce2446d0f7",
@@ -16490,7 +17832,20 @@
       "lines": 3
     },
     "short_clue_candidate": false,
-    "text_sha256": "4a477477d893f2d1a91588c3cd3a106f78eba13591d40406ed0a7c2f39d35684"
+    "text_sha256": "4a477477d893f2d1a91588c3cd3a106f78eba13591d40406ed0a7c2f39d35684",
+    "source_answer": "горох",
+    "answer_form": "горох",
+    "answer_card": {
+      "word_id": "ru-r-015",
+      "label": "горох",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-b26b9596944d5999dd14b0b6",
@@ -16520,7 +17875,20 @@
       "lines": 3
     },
     "short_clue_candidate": true,
-    "text_sha256": "9d68c8ce59ae5886fed5f3f863bcad165e0f3ec8f947e0540bcd9f2dd62f2729"
+    "text_sha256": "9d68c8ce59ae5886fed5f3f863bcad165e0f3ec8f947e0540bcd9f2dd62f2729",
+    "source_answer": "горох",
+    "answer_form": "горох",
+    "answer_card": {
+      "word_id": "ru-r-015",
+      "label": "горох",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-50a232c995a59ef0e42dc14f",
@@ -16550,7 +17918,20 @@
       "lines": 2
     },
     "short_clue_candidate": true,
-    "text_sha256": "3065207ae7e98b6f067453325a295145a274e986efc357f4af23fa2c2baa2e21"
+    "text_sha256": "3065207ae7e98b6f067453325a295145a274e986efc357f4af23fa2c2baa2e21",
+    "source_answer": "горох",
+    "answer_form": "горох",
+    "answer_card": {
+      "word_id": "ru-r-015",
+      "label": "горох",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-74bfd8c10bc0853234554d5d",
@@ -16580,7 +17961,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "05c1e1bc9cc8b078313946b93c061487831260032fb05b6b1e3a379f4d9c94b0"
+    "text_sha256": "05c1e1bc9cc8b078313946b93c061487831260032fb05b6b1e3a379f4d9c94b0",
+    "source_answer": "гранат",
+    "answer_form": "гранат",
+    "answer_card": {
+      "word_id": "ru-r-extra-026",
+      "label": "гранат",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-68ead733ceb2725f38bdf4a3",
@@ -16610,7 +18004,20 @@
       "lines": 1
     },
     "short_clue_candidate": true,
-    "text_sha256": "f4203ba6596d291cf59020d774052943346adea82cdd2e9daf49de8d4a7e880e"
+    "text_sha256": "f4203ba6596d291cf59020d774052943346adea82cdd2e9daf49de8d4a7e880e",
+    "source_answer": "гранат",
+    "answer_form": "гранат",
+    "answer_card": {
+      "word_id": "ru-r-extra-026",
+      "label": "гранат",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-659abcb1330dd9bc03a57341",
@@ -16640,7 +18047,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "5a7c593f5e6f7848a76f9500f9287c4143f74202572ee1ce1c59e7415f27a3af"
+    "text_sha256": "5a7c593f5e6f7848a76f9500f9287c4143f74202572ee1ce1c59e7415f27a3af",
+    "source_answer": "грач",
+    "answer_form": "грач",
+    "answer_card": {
+      "word_id": "ru-r-add-d0b3d180d0b0d187",
+      "label": "грач",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-ebf28aa03a3da42b95bf1f60",
@@ -16670,7 +18090,20 @@
       "lines": 3
     },
     "short_clue_candidate": true,
-    "text_sha256": "3babe8c9ad5f6cc66af5bc0ce6ca82fb3d04b9c62c6db9966ee730eed1a53ac8"
+    "text_sha256": "3babe8c9ad5f6cc66af5bc0ce6ca82fb3d04b9c62c6db9966ee730eed1a53ac8",
+    "source_answer": "грач",
+    "answer_form": "грач",
+    "answer_card": {
+      "word_id": "ru-r-add-d0b3d180d0b0d187",
+      "label": "грач",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-912ecb2a0221af7ede3d43ed",
@@ -16700,7 +18133,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "84495b583faf9d4ffe345943997ed61cbeeb70c68b6f92ecab10aa200b7dae18"
+    "text_sha256": "84495b583faf9d4ffe345943997ed61cbeeb70c68b6f92ecab10aa200b7dae18",
+    "source_answer": "грач",
+    "answer_form": "грач",
+    "answer_card": {
+      "word_id": "ru-r-add-d0b3d180d0b0d187",
+      "label": "грач",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-695deda1dc51d249f29f7d03",
@@ -16730,7 +18176,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "0f87bff4870c1bfde1a83ad84abdab832049b6c20b4aa8b73036f271bb3de491"
+    "text_sha256": "0f87bff4870c1bfde1a83ad84abdab832049b6c20b4aa8b73036f271bb3de491",
+    "source_answer": "день",
+    "answer_form": "день",
+    "answer_card": {
+      "word_id": "ru-new-20261102-0002",
+      "label": "день",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-7ae8ad8332a177d842dd6f42",
@@ -16760,7 +18219,20 @@
       "lines": 3
     },
     "short_clue_candidate": false,
-    "text_sha256": "83dfbd7b69f93ac9cfa3322c04a4a83b05a7003fe0082330c5fa2ae1b0682016"
+    "text_sha256": "83dfbd7b69f93ac9cfa3322c04a4a83b05a7003fe0082330c5fa2ae1b0682016",
+    "source_answer": "день",
+    "answer_form": "день",
+    "answer_card": {
+      "word_id": "ru-new-20261102-0002",
+      "label": "день",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-22b3cbe51d32da47066878d5",
@@ -16790,7 +18262,20 @@
       "lines": 3
     },
     "short_clue_candidate": true,
-    "text_sha256": "dc6dba56c9dd60020bd394203d8a3b3af8fcdc41b38743021f431f9a9e3c09a1"
+    "text_sha256": "dc6dba56c9dd60020bd394203d8a3b3af8fcdc41b38743021f431f9a9e3c09a1",
+    "source_answer": "день",
+    "answer_form": "день",
+    "answer_card": {
+      "word_id": "ru-new-20261102-0002",
+      "label": "день",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-e1dd8c308baf6662ca8da28c",
@@ -16820,7 +18305,20 @@
       "lines": 5
     },
     "short_clue_candidate": false,
-    "text_sha256": "165ed8093924e6bf443a929694d76a229b17a662e9bb05e2c080b459040606bb"
+    "text_sha256": "165ed8093924e6bf443a929694d76a229b17a662e9bb05e2c080b459040606bb",
+    "source_answer": "дерево",
+    "answer_form": "дерево",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d0b4d0b5d180d0b5d0b2d0be",
+      "label": "дерево",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-d4c196e0c4e2bb4d24131cc3",
@@ -16850,7 +18348,20 @@
       "lines": 4
     },
     "short_clue_candidate": true,
-    "text_sha256": "d1327333fc029d334078c8c24dfbca25db0ff80266fa873326c72ed5fbf209f7"
+    "text_sha256": "d1327333fc029d334078c8c24dfbca25db0ff80266fa873326c72ed5fbf209f7",
+    "source_answer": "дерево",
+    "answer_form": "дерево",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d0b4d0b5d180d0b5d0b2d0be",
+      "label": "дерево",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-de837f7aca02408ba3145f9a",
@@ -16880,7 +18391,20 @@
       "lines": 1
     },
     "short_clue_candidate": true,
-    "text_sha256": "5b27dcdcb936470abe08340abf96199f0dc88f0c7970e6b525eabaebd8da50b0"
+    "text_sha256": "5b27dcdcb936470abe08340abf96199f0dc88f0c7970e6b525eabaebd8da50b0",
+    "source_answer": "дерево",
+    "answer_form": "дерево",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d0b4d0b5d180d0b5d0b2d0be",
+      "label": "дерево",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-3205905da0b35b2786ac9979",
@@ -16910,7 +18434,20 @@
       "lines": 6
     },
     "short_clue_candidate": false,
-    "text_sha256": "f075df9944012d3c22120feaa6ec975bad613189fc720552cf312a210a2c0b48"
+    "text_sha256": "f075df9944012d3c22120feaa6ec975bad613189fc720552cf312a210a2c0b48",
+    "source_answer": "ежевика",
+    "answer_form": "ежевика",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d0b5d0b6d0b5d0b2d0b8d0bad0b0",
+      "label": "ежевика",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-60ac9877a3622972a220e8f8",
@@ -16940,7 +18477,20 @@
       "lines": 8
     },
     "short_clue_candidate": false,
-    "text_sha256": "01e7f0699d227d0c07f091328eec1940074d41e9f5eab492c27f042014807918"
+    "text_sha256": "01e7f0699d227d0c07f091328eec1940074d41e9f5eab492c27f042014807918",
+    "source_answer": "ежевика",
+    "answer_form": "ежевика",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d0b5d0b6d0b5d0b2d0b8d0bad0b0",
+      "label": "ежевика",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-e8c6c8bfc93acc3c568895f3",
@@ -16970,7 +18520,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "fe3e011479ade2c4507eb74938a808d5c7c451ef985ad4479b1f31872ee8624e"
+    "text_sha256": "fe3e011479ade2c4507eb74938a808d5c7c451ef985ad4479b1f31872ee8624e",
+    "source_answer": "индюк",
+    "answer_form": "индюк",
+    "answer_card": {
+      "word_id": "lex-v2-d0b8d0bdd0b4d18ed0ba",
+      "label": "индюк",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-dfec0f3096b8f4df759bcc24",
@@ -17000,7 +18563,20 @@
       "lines": 1
     },
     "short_clue_candidate": true,
-    "text_sha256": "d1e1214dae953325c139016a99dc1030da228f6275c515ce1dcb4df6a8a35844"
+    "text_sha256": "d1e1214dae953325c139016a99dc1030da228f6275c515ce1dcb4df6a8a35844",
+    "source_answer": "индюк",
+    "answer_form": "индюк",
+    "answer_card": {
+      "word_id": "lex-v2-d0b8d0bdd0b4d18ed0ba",
+      "label": "индюк",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-dadee0fe8ae7c526174032a3",
@@ -17030,13 +18606,26 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "8240de2621851407c0b41a84093102edd6cbdda1fd9d25312249e41090b797c7"
+    "text_sha256": "8240de2621851407c0b41a84093102edd6cbdda1fd9d25312249e41090b797c7",
+    "source_answer": "клавиатура",
+    "answer_form": "клавиатура",
+    "answer_card": {
+      "word_id": "ru-home-20261105-8224c0b5",
+      "label": "клавиатура",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-bf77548d392bbf3e0b4406fc",
     "word_id": "lex-v2-d0bad0bed181d0b0d182d0bad0b0",
     "lemma": "косатка",
-    "answer": "косатка",
+    "answer": "косатки",
     "source_id": "riddle-su-owner-authorized",
     "source_url": "https://riddle.su/pro_kosatku.html",
     "source_record_id": null,
@@ -17060,7 +18649,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "e39277ce14b87435e6cb94a1b35244ddb672ee6b993b01b736e8faa5e60a8a66"
+    "text_sha256": "e39277ce14b87435e6cb94a1b35244ddb672ee6b993b01b736e8faa5e60a8a66",
+    "source_answer": "косатка",
+    "answer_form": "косатки",
+    "answer_card": {
+      "word_id": "lex-v2-d0bad0bed181d0b0d182d0bad0b0",
+      "label": "косатки",
+      "form": "plural",
+      "number": "plur",
+      "case": "nomn",
+      "binding_status": "requires_form_card_verification"
+    },
+    "answer_form_review": {
+      "status": "context_checked"
+    }
   },
   {
     "id": "riddle-186c1c5b9bb3e1aa8a1f042b",
@@ -17090,7 +18692,20 @@
       "lines": 2
     },
     "short_clue_candidate": false,
-    "text_sha256": "53d7fe9e8d75d1c1492c6213f69430d23b0e1173eeec0b0080fef6b01e032b8e"
+    "text_sha256": "53d7fe9e8d75d1c1492c6213f69430d23b0e1173eeec0b0080fef6b01e032b8e",
+    "source_answer": "косатка",
+    "answer_form": "косатка",
+    "answer_card": {
+      "word_id": "lex-v2-d0bad0bed181d0b0d182d0bad0b0",
+      "label": "косатка",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-f194b92a0d32ec2593b4ec79",
@@ -17120,7 +18735,20 @@
       "lines": 2
     },
     "short_clue_candidate": true,
-    "text_sha256": "cc8dc01f2a5f5a5a74ea52e83532e8a357de1a758bf0eae3ede819b3b9d126d1"
+    "text_sha256": "cc8dc01f2a5f5a5a74ea52e83532e8a357de1a758bf0eae3ede819b3b9d126d1",
+    "source_answer": "кукуруза",
+    "answer_form": "кукуруза",
+    "answer_card": {
+      "word_id": "ru-r-044",
+      "label": "кукуруза",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-8d778bf5d5fb96d0470bdd50",
@@ -17150,7 +18778,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "cd5d3a5facccab9a65ec52e04a6d2c28bcd0f6f885e9debdc931f9fee38fe4da"
+    "text_sha256": "cd5d3a5facccab9a65ec52e04a6d2c28bcd0f6f885e9debdc931f9fee38fe4da",
+    "source_answer": "лейка",
+    "answer_form": "лейка",
+    "answer_card": {
+      "word_id": "ru-home-20261105-2de93e3e",
+      "label": "лейка",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-05900d3f6791882407df7713",
@@ -17180,7 +18821,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "3ac6333881c1a6dd27c02b3edf229d7a741989068b9975611bf74cdd848e3f55"
+    "text_sha256": "3ac6333881c1a6dd27c02b3edf229d7a741989068b9975611bf74cdd848e3f55",
+    "source_answer": "лейка",
+    "answer_form": "лейка",
+    "answer_card": {
+      "word_id": "ru-home-20261105-2de93e3e",
+      "label": "лейка",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-187a28fd1659a7fed6aa0228",
@@ -17210,7 +18864,20 @@
       "lines": 1
     },
     "short_clue_candidate": true,
-    "text_sha256": "28833e528ec6b7c9bd011fcfaedb889c98f09dfbfad9a1034dcb9d040d6237a6"
+    "text_sha256": "28833e528ec6b7c9bd011fcfaedb889c98f09dfbfad9a1034dcb9d040d6237a6",
+    "source_answer": "лейка",
+    "answer_form": "лейка",
+    "answer_card": {
+      "word_id": "ru-home-20261105-2de93e3e",
+      "label": "лейка",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-95cbaf043f19b6731c2929c9",
@@ -17240,7 +18907,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "54ddaea078c1a27beda0fe56a96c9b2bd13bcb2fd8c6f480e74c5249c6ed9a7e"
+    "text_sha256": "54ddaea078c1a27beda0fe56a96c9b2bd13bcb2fd8c6f480e74c5249c6ed9a7e",
+    "source_answer": "мак",
+    "answer_form": "мак",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d0bcd0b0d0ba",
+      "label": "мак",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-ce97c71269376cecc77fe02d",
@@ -17270,7 +18950,20 @@
       "lines": 6
     },
     "short_clue_candidate": false,
-    "text_sha256": "2bcbc2781fc233f179ac001698fecac392587f818e00456a1fae6b50effc16ef"
+    "text_sha256": "2bcbc2781fc233f179ac001698fecac392587f818e00456a1fae6b50effc16ef",
+    "source_answer": "мак",
+    "answer_form": "мак",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d0bcd0b0d0ba",
+      "label": "мак",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-245f7545a975c47d8ec84164",
@@ -17300,7 +18993,20 @@
       "lines": 2
     },
     "short_clue_candidate": true,
-    "text_sha256": "71c37d54685805694d992f38c5b892944d19ee2ca09f212c4c6f2ec2e8e5212c"
+    "text_sha256": "71c37d54685805694d992f38c5b892944d19ee2ca09f212c4c6f2ec2e8e5212c",
+    "source_answer": "мак",
+    "answer_form": "мак",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d0bcd0b0d0ba",
+      "label": "мак",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-7b424f42a160379aa8662303",
@@ -17330,7 +19036,20 @@
       "lines": 3
     },
     "short_clue_candidate": false,
-    "text_sha256": "71c7fa7f3cf45a4c1684a2294efdfc5eae0b23f7ab4eb67c5b7fb012eea93c15"
+    "text_sha256": "71c7fa7f3cf45a4c1684a2294efdfc5eae0b23f7ab4eb67c5b7fb012eea93c15",
+    "source_answer": "метла",
+    "answer_form": "метла",
+    "answer_card": {
+      "word_id": "ru-home-20261105-6329bf55",
+      "label": "метла",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-fc0951fc132a5bf0b2908ece",
@@ -17360,7 +19079,20 @@
       "lines": 3
     },
     "short_clue_candidate": false,
-    "text_sha256": "7040d72a25080c40511152a1983be36f9bc1239639bcdaff75104cac13a8fd85"
+    "text_sha256": "7040d72a25080c40511152a1983be36f9bc1239639bcdaff75104cac13a8fd85",
+    "source_answer": "метла",
+    "answer_form": "метла",
+    "answer_card": {
+      "word_id": "ru-home-20261105-6329bf55",
+      "label": "метла",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-adfc83c37ccb4f6302da6d2f",
@@ -17390,7 +19122,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "db5672e5bf6820ea6542f9be3c5ce3d7fc90e80c4ca390ca3880f79f15bb59af"
+    "text_sha256": "db5672e5bf6820ea6542f9be3c5ce3d7fc90e80c4ca390ca3880f79f15bb59af",
+    "source_answer": "монитор",
+    "answer_form": "монитор",
+    "answer_card": {
+      "word_id": "ru-home-20261105-b1462dee",
+      "label": "монитор",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-831f5758c85de4c9e35b0b7d",
@@ -17420,7 +19165,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "f94d0eb06c0fcf78fdb38883f7434d4853a6938bdd89be64079d8e19d26cb5a9"
+    "text_sha256": "f94d0eb06c0fcf78fdb38883f7434d4853a6938bdd89be64079d8e19d26cb5a9",
+    "source_answer": "мухомор",
+    "answer_form": "мухомор",
+    "answer_card": {
+      "word_id": "ru-r-extra-001",
+      "label": "мухомор",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-9755aac148ef4cf5cdb14ef2",
@@ -17450,7 +19208,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "003f602e94dfd9f41a5529027a8a31abe0e859908cfdbee9e383c899d1027596"
+    "text_sha256": "003f602e94dfd9f41a5529027a8a31abe0e859908cfdbee9e383c899d1027596",
+    "source_answer": "мухомор",
+    "answer_form": "мухомор",
+    "answer_card": {
+      "word_id": "ru-r-extra-001",
+      "label": "мухомор",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-1fc6a7b890a96505706ae093",
@@ -17480,7 +19251,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "8ccf2ffb9c6f91314f725727bd228eb1de5c016011ff8fc7fb3e5b1e46c3d671"
+    "text_sha256": "8ccf2ffb9c6f91314f725727bd228eb1de5c016011ff8fc7fb3e5b1e46c3d671",
+    "source_answer": "мухомор",
+    "answer_form": "мухомор",
+    "answer_card": {
+      "word_id": "ru-r-extra-001",
+      "label": "мухомор",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-68e1e5e80f98cb4f153411cf",
@@ -17510,7 +19294,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "7f0e3662c249c36566007c925d7592bc3191e57db2ab37c0453d5a2550698762"
+    "text_sha256": "7f0e3662c249c36566007c925d7592bc3191e57db2ab37c0453d5a2550698762",
+    "source_answer": "мясорубка",
+    "answer_form": "мясорубка",
+    "answer_card": {
+      "word_id": "ru-home-20261105-821917f1",
+      "label": "мясорубка",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-a45d8306e3083c9399589163",
@@ -17540,7 +19337,20 @@
       "lines": 2
     },
     "short_clue_candidate": false,
-    "text_sha256": "71b0661cfdf0858f3eb58aa941510e6f126ffb5965cb8c2faaf3a5c513c29760"
+    "text_sha256": "71b0661cfdf0858f3eb58aa941510e6f126ffb5965cb8c2faaf3a5c513c29760",
+    "source_answer": "ночь",
+    "answer_form": "ночь",
+    "answer_card": {
+      "word_id": "ru-new-20261102-0003",
+      "label": "ночь",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-beadbbcc5c64470062fc6fc2",
@@ -17570,7 +19380,20 @@
       "lines": 2
     },
     "short_clue_candidate": true,
-    "text_sha256": "814f454dd3c7b7720828ecbf99baf6cfd9e0c77fe0489ba585f13532a711381b"
+    "text_sha256": "814f454dd3c7b7720828ecbf99baf6cfd9e0c77fe0489ba585f13532a711381b",
+    "source_answer": "ночь",
+    "answer_form": "ночь",
+    "answer_card": {
+      "word_id": "ru-new-20261102-0003",
+      "label": "ночь",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-1bbf185a8ddc40436bfdffa4",
@@ -17600,7 +19423,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "4aada1d6144e4a2bcb8301b755bd951ec93e132271eb5a83db04ca36a45c33f4"
+    "text_sha256": "4aada1d6144e4a2bcb8301b755bd951ec93e132271eb5a83db04ca36a45c33f4",
+    "source_answer": "осьминог",
+    "answer_form": "осьминог",
+    "answer_card": {
+      "word_id": "lex-v2-d0bed181d18cd0bcd0b8d0bdd0bed0b3",
+      "label": "осьминог",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-ac917cee6b96382777e60589",
@@ -17630,7 +19466,20 @@
       "lines": 3
     },
     "short_clue_candidate": true,
-    "text_sha256": "e43f9fde66f960ab98701a94a9bd6fd5abe34d4f8ba2166d2d855c4679a88e4f"
+    "text_sha256": "e43f9fde66f960ab98701a94a9bd6fd5abe34d4f8ba2166d2d855c4679a88e4f",
+    "source_answer": "осьминог",
+    "answer_form": "осьминог",
+    "answer_card": {
+      "word_id": "lex-v2-d0bed181d18cd0bcd0b8d0bdd0bed0b3",
+      "label": "осьминог",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-eaab1d7181ebed99ac219d1e",
@@ -17660,7 +19509,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "63fa8f73ae047055b349d337fe7742b52ed4a8b04c410692fe9005dd868be5a2"
+    "text_sha256": "63fa8f73ae047055b349d337fe7742b52ed4a8b04c410692fe9005dd868be5a2",
+    "source_answer": "парта",
+    "answer_form": "парта",
+    "answer_card": {
+      "word_id": "ru-new-20261102-0042",
+      "label": "парта",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-5aaae230e3c069ae1fdfc7bd",
@@ -17690,7 +19552,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "516bad58e904f3288309f2312cd6df16764b48befd3f5a231cbb70a9da179497"
+    "text_sha256": "516bad58e904f3288309f2312cd6df16764b48befd3f5a231cbb70a9da179497",
+    "source_answer": "пенал",
+    "answer_form": "пенал",
+    "answer_card": {
+      "word_id": "ru-noun-extra-20261109-041",
+      "label": "пенал",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-e64a9e193ea777b3fafa04ab",
@@ -17720,7 +19595,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "fa0c974bc1a53ba4c21243b9ca04b53584f9486e379cfd4a047592d058d7b5d0"
+    "text_sha256": "fa0c974bc1a53ba4c21243b9ca04b53584f9486e379cfd4a047592d058d7b5d0",
+    "source_answer": "пенал",
+    "answer_form": "пенал",
+    "answer_card": {
+      "word_id": "ru-noun-extra-20261109-041",
+      "label": "пенал",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-e0d45c7e01429800eef64a4b",
@@ -17750,7 +19638,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "92abf3f2dd06e6674bf895fcaa56179bb40f4f33a8eacbd8a426d06276a45d52"
+    "text_sha256": "92abf3f2dd06e6674bf895fcaa56179bb40f4f33a8eacbd8a426d06276a45d52",
+    "source_answer": "пенал",
+    "answer_form": "пенал",
+    "answer_card": {
+      "word_id": "ru-noun-extra-20261109-041",
+      "label": "пенал",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-b430afbe574421d384044118",
@@ -17780,7 +19681,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "5d9c2f67224762f55c9c37e6a36522ffccc09d1fa10c8c28c125953fbfa9aa42"
+    "text_sha256": "5d9c2f67224762f55c9c37e6a36522ffccc09d1fa10c8c28c125953fbfa9aa42",
+    "source_answer": "планшет",
+    "answer_form": "планшет",
+    "answer_card": {
+      "word_id": "ru-home-20261105-c68a5d59",
+      "label": "планшет",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-b6547f34186520aaa9171fea",
@@ -17810,7 +19724,20 @@
       "lines": 5
     },
     "short_clue_candidate": false,
-    "text_sha256": "a3eaf63757fdbb1272ba1782119f1d4d4db086f27e9cbb63803c01284dcb8dca"
+    "text_sha256": "a3eaf63757fdbb1272ba1782119f1d4d4db086f27e9cbb63803c01284dcb8dca",
+    "source_answer": "повар",
+    "answer_form": "повар",
+    "answer_card": {
+      "word_id": "ru-r-053",
+      "label": "повар",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-805f40c635055fb0ee2a5f20",
@@ -17840,7 +19767,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "a1be085886234e8c442127770c64ca507dac9dcb96aa238ae61959049028252b"
+    "text_sha256": "a1be085886234e8c442127770c64ca507dac9dcb96aa238ae61959049028252b",
+    "source_answer": "повар",
+    "answer_form": "повар",
+    "answer_card": {
+      "word_id": "ru-r-053",
+      "label": "повар",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-4a969a1db50e3eecae72e54e",
@@ -17870,7 +19810,20 @@
       "lines": 6
     },
     "short_clue_candidate": false,
-    "text_sha256": "21f2ce7692c67c9cdedc788b4bf7f120d736090be435138b7d3e5b6c38b4b1c5"
+    "text_sha256": "21f2ce7692c67c9cdedc788b4bf7f120d736090be435138b7d3e5b6c38b4b1c5",
+    "source_answer": "повар",
+    "answer_form": "повар",
+    "answer_card": {
+      "word_id": "ru-r-053",
+      "label": "повар",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-c07198e3d6de9d00c9a33b8b",
@@ -17900,7 +19853,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "957fa2831e84ac8947a90c5bde363e68b01bc72276b5478172ee92ccc4b21056"
+    "text_sha256": "957fa2831e84ac8947a90c5bde363e68b01bc72276b5478172ee92ccc4b21056",
+    "source_answer": "подберёзовик",
+    "answer_form": "подберёзовик",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d0bfd0bed0b4d0b1d0b5d180d191d0b7d0bed0b2d0b8d0ba",
+      "label": "подберёзовик",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-e87c3dea138ebb1da393292e",
@@ -17930,7 +19896,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "c4351b15b800db6ed47c422f9de0b050d86a269da978dbac7c41e6851c6b2ee3"
+    "text_sha256": "c4351b15b800db6ed47c422f9de0b050d86a269da978dbac7c41e6851c6b2ee3",
+    "source_answer": "подосиновик",
+    "answer_form": "подосиновик",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d0bfd0bed0b4d0bed181d0b8d0bdd0bed0b2d0b8d0ba",
+      "label": "подосиновик",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-e0aa48af5bc55f63fc2a69cc",
@@ -17960,7 +19939,20 @@
       "lines": 3
     },
     "short_clue_candidate": true,
-    "text_sha256": "7943227d99efc5c96c250a7a84a23e4aa4f24b1d32868226cbfcc55421e1e772"
+    "text_sha256": "7943227d99efc5c96c250a7a84a23e4aa4f24b1d32868226cbfcc55421e1e772",
+    "source_answer": "подосиновик",
+    "answer_form": "подосиновик",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d0bfd0bed0b4d0bed181d0b8d0bdd0bed0b2d0b8d0ba",
+      "label": "подосиновик",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-8df8c0e7d82cbb4e05ef9400",
@@ -17990,7 +19982,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "bead44fa9a832cff0f6064f9114d13fde7b2df74e6ca044bffc4cbe22df83346"
+    "text_sha256": "bead44fa9a832cff0f6064f9114d13fde7b2df74e6ca044bffc4cbe22df83346",
+    "source_answer": "прорубь",
+    "answer_form": "прорубь",
+    "answer_card": {
+      "word_id": "ru-r-add-d0bfd180d0bed180d183d0b1d18c",
+      "label": "прорубь",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-8aa02144f89b2a626e9e85f8",
@@ -18020,7 +20025,20 @@
       "lines": 2
     },
     "short_clue_candidate": true,
-    "text_sha256": "df04f06cfe1e25d0852175dc24e95fd32b76102604a75f2f70122da09b17178e"
+    "text_sha256": "df04f06cfe1e25d0852175dc24e95fd32b76102604a75f2f70122da09b17178e",
+    "source_answer": "прорубь",
+    "answer_form": "прорубь",
+    "answer_card": {
+      "word_id": "ru-r-add-d0bfd180d0bed180d183d0b1d18c",
+      "label": "прорубь",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-e0466287d1f4a80a2024cf7b",
@@ -18050,7 +20068,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "a699d495213e1fda60545225c7099b1e65f3e1b08b9254a4dfa14f0df9b1d710"
+    "text_sha256": "a699d495213e1fda60545225c7099b1e65f3e1b08b9254a4dfa14f0df9b1d710",
+    "source_answer": "расчёска",
+    "answer_form": "расчёска",
+    "answer_card": {
+      "word_id": "ru-r-064",
+      "label": "расчёска",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-493fa7e1880bb9a330ac7fc0",
@@ -18080,7 +20111,20 @@
       "lines": 1
     },
     "short_clue_candidate": true,
-    "text_sha256": "9a047352bb4a31e11620eb3518ddcc20ee90d84f722d8243ac9554a42f86a188"
+    "text_sha256": "9a047352bb4a31e11620eb3518ddcc20ee90d84f722d8243ac9554a42f86a188",
+    "source_answer": "расчёска",
+    "answer_form": "расчёска",
+    "answer_card": {
+      "word_id": "ru-r-064",
+      "label": "расчёска",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-823595f18b9b40fba08a63e0",
@@ -18110,7 +20154,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "f1193c156a6195fae568b0aa446dcd89e392b150ec51ae767ae8648b093f95ea"
+    "text_sha256": "f1193c156a6195fae568b0aa446dcd89e392b150ec51ae767ae8648b093f95ea",
+    "source_answer": "рояль",
+    "answer_form": "рояль",
+    "answer_card": {
+      "word_id": "ru-r-add-d180d0bed18fd0bbd18c",
+      "label": "рояль",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-3f78452bef0f2ec494ee2f34",
@@ -18140,7 +20197,20 @@
       "lines": 2
     },
     "short_clue_candidate": false,
-    "text_sha256": "3a72c7785c3483dfde63845710581cb20772ef225de362e4be3690327922325a"
+    "text_sha256": "3a72c7785c3483dfde63845710581cb20772ef225de362e4be3690327922325a",
+    "source_answer": "рояль",
+    "answer_form": "рояль",
+    "answer_card": {
+      "word_id": "ru-r-add-d180d0bed18fd0bbd18c",
+      "label": "рояль",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-ffdc676dcd00e1d49819d0a9",
@@ -18170,7 +20240,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "cbebddedaca167a0a795b90ab4e4158d2c3335c72da1e5a8caa15f749753dfcb"
+    "text_sha256": "cbebddedaca167a0a795b90ab4e4158d2c3335c72da1e5a8caa15f749753dfcb",
+    "source_answer": "рыба",
+    "answer_form": "рыба",
+    "answer_card": {
+      "word_id": "ru-r-071",
+      "label": "рыба",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-edd67d7abdaf04375ae99b3d",
@@ -18200,7 +20283,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "e3a41077e8856e56cf5466b0bd68dd3d5683fad19ccd555366ea168921481fa9"
+    "text_sha256": "e3a41077e8856e56cf5466b0bd68dd3d5683fad19ccd555366ea168921481fa9",
+    "source_answer": "рыба",
+    "answer_form": "рыба",
+    "answer_card": {
+      "word_id": "ru-r-071",
+      "label": "рыба",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-c41b94c37e698cbe974b7eb8",
@@ -18230,7 +20326,20 @@
       "lines": 3
     },
     "short_clue_candidate": false,
-    "text_sha256": "b2fccb8bdea7f7eb8ed0be31b63830b289cd0052b0b2edd3646c5eeb0e3d4f20"
+    "text_sha256": "b2fccb8bdea7f7eb8ed0be31b63830b289cd0052b0b2edd3646c5eeb0e3d4f20",
+    "source_answer": "рыба",
+    "answer_form": "рыба",
+    "answer_card": {
+      "word_id": "ru-r-071",
+      "label": "рыба",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-baec735320c4caf2bebe86c3",
@@ -18260,7 +20369,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "8538309b50b0f93532df46fffd286ce5b09ff07b808ab2c675e5814ec0847288"
+    "text_sha256": "8538309b50b0f93532df46fffd286ce5b09ff07b808ab2c675e5814ec0847288",
+    "source_answer": "сердце",
+    "answer_form": "сердце",
+    "answer_card": {
+      "word_id": "ru-r-add-d181d0b5d180d0b4d186d0b5",
+      "label": "сердце",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-e7770523ed6ce2710c379dc4",
@@ -18290,7 +20412,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "f3e786ff1c78a0cbd3efc2a38b9cdd17d0c0e02001765542cd6a35d1aba193db"
+    "text_sha256": "f3e786ff1c78a0cbd3efc2a38b9cdd17d0c0e02001765542cd6a35d1aba193db",
+    "source_answer": "сито",
+    "answer_form": "сито",
+    "answer_card": {
+      "word_id": "ru-home-20261105-e43736d0",
+      "label": "сито",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-3140cac72a560c8421499cf2",
@@ -18320,7 +20455,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "4853695212f386dd35d2a1476b22939f524cfe299af8a317a7c04a0efdfae4cf"
+    "text_sha256": "4853695212f386dd35d2a1476b22939f524cfe299af8a317a7c04a0efdfae4cf",
+    "source_answer": "снегирь",
+    "answer_form": "снегирь",
+    "answer_card": {
+      "word_id": "lex-v2-d181d0bdd0b5d0b3d0b8d180d18c",
+      "label": "снегирь",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-e4c237cc40cc2bea8c97aac4",
@@ -18350,7 +20498,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "549d7312eeaec859d24087eb9ebdd9e9869e75e6aadf97b8f0ae8a802e6aea79"
+    "text_sha256": "549d7312eeaec859d24087eb9ebdd9e9869e75e6aadf97b8f0ae8a802e6aea79",
+    "source_answer": "снегирь",
+    "answer_form": "снегирь",
+    "answer_card": {
+      "word_id": "lex-v2-d181d0bdd0b5d0b3d0b8d180d18c",
+      "label": "снегирь",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-1c64fd3190a408d5905ce7f5",
@@ -18380,7 +20541,20 @@
       "lines": 5
     },
     "short_clue_candidate": false,
-    "text_sha256": "9cb3962d3ddbef1f7962aec679e735cd01ae00166ee4a547bd678fd0b96e7481"
+    "text_sha256": "9cb3962d3ddbef1f7962aec679e735cd01ae00166ee4a547bd678fd0b96e7481",
+    "source_answer": "снегирь",
+    "answer_form": "снегирь",
+    "answer_card": {
+      "word_id": "lex-v2-d181d0bdd0b5d0b3d0b8d180d18c",
+      "label": "снегирь",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-de456d2dbeeb9487c69faf60",
@@ -18410,7 +20584,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "e6e6a6da8836a72f86f74164589658900c60775febbaca075b1e1bd6dbdad0b2"
+    "text_sha256": "e6e6a6da8836a72f86f74164589658900c60775febbaca075b1e1bd6dbdad0b2",
+    "source_answer": "тёрка",
+    "answer_form": "тёрка",
+    "answer_card": {
+      "word_id": "ru-r-add-d182d191d180d0bad0b0",
+      "label": "тёрка",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-00d5c716cd747303bedb0a5e",
@@ -18440,7 +20627,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "c69d3c7422353ed6564a7a48ee3ad58c95d202d8578b8c75ae27f4e0d796649e"
+    "text_sha256": "c69d3c7422353ed6564a7a48ee3ad58c95d202d8578b8c75ae27f4e0d796649e",
+    "source_answer": "тёрка",
+    "answer_form": "тёрка",
+    "answer_card": {
+      "word_id": "ru-r-add-d182d191d180d0bad0b0",
+      "label": "тёрка",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-bb8c60b34d3df8af8b0b126e",
@@ -18470,7 +20670,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "0e7500ad8fe327bde1fdfc3f2d437cfc475af50e222b287c83645b2cd0410962"
+    "text_sha256": "0e7500ad8fe327bde1fdfc3f2d437cfc475af50e222b287c83645b2cd0410962",
+    "source_answer": "термос",
+    "answer_form": "термос",
+    "answer_card": {
+      "word_id": "ru-home-20261105-d5ba6493",
+      "label": "термос",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-9b59ac6f682c4c1c6eef2268",
@@ -18500,7 +20713,20 @@
       "lines": 6
     },
     "short_clue_candidate": false,
-    "text_sha256": "b7ad22bb185183f4ab3181a4ec04f780eda522420cd576f2fd3ca1d252699b4c"
+    "text_sha256": "b7ad22bb185183f4ab3181a4ec04f780eda522420cd576f2fd3ca1d252699b4c",
+    "source_answer": "тополь",
+    "answer_form": "тополь",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d182d0bed0bfd0bed0bbd18c",
+      "label": "тополь",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-38134e7b29af02d8cf36a858",
@@ -18530,7 +20756,20 @@
       "lines": 8
     },
     "short_clue_candidate": false,
-    "text_sha256": "33ffa203ecd39424dcf443e3f97885915dade71ff8ec6d9f0966580c2b5b401f"
+    "text_sha256": "33ffa203ecd39424dcf443e3f97885915dade71ff8ec6d9f0966580c2b5b401f",
+    "source_answer": "тыква",
+    "answer_form": "тыква",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d182d18bd0bad0b2d0b0",
+      "label": "тыква",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-f8d5403c4a68d099cebcd7f3",
@@ -18560,13 +20799,26 @@
       "lines": 2
     },
     "short_clue_candidate": true,
-    "text_sha256": "c1e08ebeaa7de7730ec150825d9daf5377d98a9af5711326767f99b4814a17ff"
+    "text_sha256": "c1e08ebeaa7de7730ec150825d9daf5377d98a9af5711326767f99b4814a17ff",
+    "source_answer": "тыква",
+    "answer_form": "тыква",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d182d18bd0bad0b2d0b0",
+      "label": "тыква",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-bf5f9f09552218529eb6ebc9",
     "word_id": "ru-plant-20261104-d184d0b8d0b0d0bbd0bad0b0",
     "lemma": "фиалка",
-    "answer": "фиалка",
+    "answer": "фиалкой",
     "source_id": "riddle-su-owner-authorized",
     "source_url": "https://riddle.su/pro_fialku.html",
     "source_record_id": null,
@@ -18590,7 +20842,20 @@
       "lines": 6
     },
     "short_clue_candidate": false,
-    "text_sha256": "51244d382303cb9919bba224c0fb09492114d19eff728b695d5509eb63bb1bea"
+    "text_sha256": "51244d382303cb9919bba224c0fb09492114d19eff728b695d5509eb63bb1bea",
+    "source_answer": "фиалка",
+    "answer_form": "фиалкой",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d184d0b8d0b0d0bbd0bad0b0",
+      "label": "фиалка",
+      "form": "base",
+      "number": "sing",
+      "case": "ablt",
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_checked"
+    }
   },
   {
     "id": "riddle-aa402298105496a1c17fe8e7",
@@ -18620,7 +20885,21 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "9de21995b8d52c39cb64457ccd047ddce5722fa5267e3e06070a99d7d4a313f2"
+    "text_sha256": "9de21995b8d52c39cb64457ccd047ddce5722fa5267e3e06070a99d7d4a313f2",
+    "source_answer": "цыплёнок",
+    "answer_form": "цыплёнок",
+    "answer_card": {
+      "word_id": "lex-v2-d186d18bd0bfd0bbd191d0bdd0bed0ba",
+      "label": "цыплёнок",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_requires_review",
+      "note": "Рифма предполагает «цыплёнок»; при чтении как продолжение предложения нормативен творительный. Проверить авторскую форму."
+    }
   },
   {
     "id": "riddle-ef8c2d3e2cea89a78695da0f",
@@ -18650,7 +20929,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "e626fc4b581098a7d054c626b21243a05119da059a8b51b0e801e08e53ad4655"
+    "text_sha256": "e626fc4b581098a7d054c626b21243a05119da059a8b51b0e801e08e53ad4655",
+    "source_answer": "цыплёнок",
+    "answer_form": "цыплёнок",
+    "answer_card": {
+      "word_id": "lex-v2-d186d18bd0bfd0bbd191d0bdd0bed0ba",
+      "label": "цыплёнок",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-2d5ca367ab394ececdf5c292",
@@ -18680,7 +20972,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "12e43563c7a99334de7ae8be10a8c796ec67f2eea971b57efa767df5c66453e1"
+    "text_sha256": "12e43563c7a99334de7ae8be10a8c796ec67f2eea971b57efa767df5c66453e1",
+    "source_answer": "цыплёнок",
+    "answer_form": "цыплёнок",
+    "answer_card": {
+      "word_id": "lex-v2-d186d18bd0bfd0bbd191d0bdd0bed0ba",
+      "label": "цыплёнок",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-2938349d515bd653cd855e6f",
@@ -18710,7 +21015,20 @@
       "lines": 6
     },
     "short_clue_candidate": false,
-    "text_sha256": "1c916c09bc9e0eb94ac8801397f09f3a5d1140722b59e08eb6932b6769439a71"
+    "text_sha256": "1c916c09bc9e0eb94ac8801397f09f3a5d1140722b59e08eb6932b6769439a71",
+    "source_answer": "чеснок",
+    "answer_form": "чеснок",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d187d0b5d181d0bdd0bed0ba",
+      "label": "чеснок",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-2697d0bda2497ae3573eb9a4",
@@ -18740,7 +21058,20 @@
       "lines": 1
     },
     "short_clue_candidate": true,
-    "text_sha256": "fdccbbffc3845dee4f3a0b3b351688051804c689de0c6ced34f825239680fd29"
+    "text_sha256": "fdccbbffc3845dee4f3a0b3b351688051804c689de0c6ced34f825239680fd29",
+    "source_answer": "чеснок",
+    "answer_form": "чеснок",
+    "answer_card": {
+      "word_id": "ru-plant-20261104-d187d0b5d181d0bdd0bed0ba",
+      "label": "чеснок",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-c425ef8eb32c386dd51ef0a4",
@@ -18770,7 +21101,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "3daa87096966b9f27ce51be880e435dd13b7ddaf6bf0a06aeacb7d1e3b523569"
+    "text_sha256": "3daa87096966b9f27ce51be880e435dd13b7ddaf6bf0a06aeacb7d1e3b523569",
+    "source_answer": "шуба",
+    "answer_form": "шуба",
+    "answer_card": {
+      "word_id": "ru-new-20261108-4f67adafc5",
+      "label": "шуба",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-1ec9e1b86346d2bc9e8bf99e",
@@ -18800,7 +21144,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "8ab47f497888e907975fa81c1bfc95c7cda0ee8360d096dc8e01c71587567613"
+    "text_sha256": "8ab47f497888e907975fa81c1bfc95c7cda0ee8360d096dc8e01c71587567613",
+    "source_answer": "шуба",
+    "answer_form": "шуба",
+    "answer_card": {
+      "word_id": "ru-new-20261108-4f67adafc5",
+      "label": "шуба",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-17c32ace93190a15910067ca",
@@ -18830,7 +21187,20 @@
       "lines": 2
     },
     "short_clue_candidate": false,
-    "text_sha256": "b175e7330e38f130a57d6f6f29d7e012f55c5d2174172987de06447dce45391a"
+    "text_sha256": "b175e7330e38f130a57d6f6f29d7e012f55c5d2174172987de06447dce45391a",
+    "source_answer": "шуба",
+    "answer_form": "шуба",
+    "answer_card": {
+      "word_id": "ru-new-20261108-4f67adafc5",
+      "label": "шуба",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-920d05e14d5a9e4b7fe8a5c9",
@@ -18860,7 +21230,20 @@
       "lines": 4
     },
     "short_clue_candidate": false,
-    "text_sha256": "d96495c561950ca8de21f6d35e869ec5f779d6fbfd6a9cae6f318af385d8a3b6"
+    "text_sha256": "d96495c561950ca8de21f6d35e869ec5f779d6fbfd6a9cae6f318af385d8a3b6",
+    "source_answer": "экскаватор",
+    "answer_form": "экскаватор",
+    "answer_card": {
+      "word_id": "ru-r-add-d18dd0bad181d0bad0b0d0b2d0b0d182d0bed180",
+      "label": "экскаватор",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   },
   {
     "id": "riddle-4f4608081d58c2f6ba6c042c",
@@ -18890,6 +21273,19 @@
       "lines": 6
     },
     "short_clue_candidate": false,
-    "text_sha256": "21f32c9179461f1189c111d46d4598bda72f933c31d38941bb084a2aeb970d93"
+    "text_sha256": "21f32c9179461f1189c111d46d4598bda72f933c31d38941bb084a2aeb970d93",
+    "source_answer": "экскаватор",
+    "answer_form": "экскаватор",
+    "answer_card": {
+      "word_id": "ru-r-add-d18dd0bad181d0bad0b0d0b2d0b0d182d0bed180",
+      "label": "экскаватор",
+      "form": "base",
+      "number": null,
+      "case": null,
+      "binding_status": "base_word_linked"
+    },
+    "answer_form_review": {
+      "status": "context_review_pending"
+    }
   }
 ]
