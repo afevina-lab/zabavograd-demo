@@ -11,7 +11,7 @@ const median=a=>{const s=[...a].sort((a,b)=>a-b);return s.length?s[Math.floor(s.
 const round=x=>Math.round(x*10)/10;
 async function measure(api,action,predicate){
  const {evaluate}=api;
- return evaluate(`(async()=>{const t=performance.now();(${action})();const deadline=t+9000;while(!(${predicate})&&performance.now()<deadline)await new Promise(r=>requestAnimationFrame(r));if(!(${predicate}))throw Error('Target not ready: '+document.body.innerText.slice(0,350));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));return performance.now()-t})()`);
+ return evaluate(`(async()=>{const t=performance.now();await (${action})();const deadline=t+9000;while(!(${predicate})&&performance.now()<deadline)await new Promise(r=>requestAnimationFrame(r));if(!(${predicate}))throw Error('Target not ready: '+document.body.innerText.slice(0,350));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));return performance.now()-t})()`);
 }
 const tile=t=>`[...document.querySelectorAll('.v-task-tile')].find(e=>e.querySelector('strong')?.textContent===${JSON.stringify(t)})`;
 const rootReady="document.querySelectorAll('.v-task-tile').length===8";
@@ -33,7 +33,7 @@ for(const [version,rootDirectory] of variants){
     row.libraryBytes=await evaluate("performance.getEntriesByType('resource').filter(e=>e.name.endsWith('/library.json')).reduce((n,e)=>n+e.encodedBodySize,0)");
     const seen=await evaluate('window.__long||[]');row.coldLongTaskMaxMs=Math.max(0,...seen.map(x=>x.duration));row.coldLongTaskTotalMs=seen.reduce((n,x)=>n+x.duration,0);
     row.navigationMs=round(await measure(api,'()=>'+tile('Окружающий мир')+'.click()','!!'+tile('Растительный мир и грибы')));
-    row.subtopicMs=round(await measure(api,'()=>{'+tile('Растительный мир и грибы')+'.click(); const b=document.querySelector(".v-album-next");if(b&&!b.disabled)b.click()}','!!'+tile('Фрукты')));
+    row.subtopicMs=round(await measure(api,'async()=>{'+tile('Растительный мир и грибы')+'.click(); await new Promise(r=>requestAnimationFrame(r)); if(!'+tile('Фрукты')+'){const b=document.querySelector(".v-album-next");if(b&&!b.disabled)b.click()}}','!!'+tile('Фрукты')));
     // Return to root and use the real search selection. Test material preview on
     // memory and matching, where the preview is a list of selected words.
     if(['memory','matching'].includes(game)){
