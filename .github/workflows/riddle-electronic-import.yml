@@ -48,7 +48,9 @@ jobs:
           assert report['electronic_texts_saved_publicly']==len(pending)
           assert report['retained_candidates']==len(rows)
           assert report['weapon_count']==0 and report['mill_count']<=1
-          assert all(n<=5 for n in collections.Counter(x['word_id'] for x in rows).values())
+          assert all(n<=10 for n in collections.Counter(x['word_id'] for x in rows).values())
+          assert all(n<=10 for n in collections.Counter(x['lemma'].casefold().replace('ё','е').strip() for x in rows).values())
+          assert report['hard_cap_per_lemma']==10 and report['maximum_per_lemma']<=10
           assert len({x['id'] for x in rows})==len(rows)
           PY
       - uses: actions/upload-artifact@v4
