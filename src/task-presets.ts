@@ -1,4 +1,4 @@
-import {publicTopicPath,vocabularyTopic,topicDisplayTitle} from './settings/topic-navigation.ts';
+import {publicTopicPath,vocabularyTopic,topicDisplayTitle,mostSpecificCategories,isDefaultOffTopic} from './settings/topic-navigation.ts';
 import {defaultPresentation} from './task-material-policy.ts';
 import type {Mechanic} from './exercise-types.ts';
 import {availableExerciseTasks,generateExerciseWords} from './exercise-generator.ts';
@@ -13,15 +13,15 @@ const settings=(types:number[],untyped=false):Filters=>({...defaultFilters,types
 export function buildTaskPresets(words:Word[],game:Mechanic='memory'):TaskPreset[]{
  if(game==='maze')return buildTaskPresets(words,'conveyor');
  const index=new Map<string,{paths:Set<string>;ids:Set<string>;pictures:Set<string>}>();
- for(const word of words)for(const leaf of word.categories||[]){const publicPath=publicTopicPath(leaf);if(!publicPath)continue;const parts=publicPath.split('/');for(let n=1;n<=parts.length;n++){const path=parts.slice(0,n).join('/'),node=index.get(path)||{paths:new Set<string>(),ids:new Set<string>(),pictures:new Set<string>()};node.paths.add(leaf);node.ids.add(word.id);if(word.variants?.length)node.pictures.add(word.id);index.set(path,node)}}
+ for(const word of words)for(const leaf of mostSpecificCategories(word.categories||[])){const publicPath=publicTopicPath(leaf);if(!publicPath)continue;const parts=publicPath.split('/');for(let n=1;n<=parts.length;n++){const path=parts.slice(0,n).join('/'),node=index.get(path)||{paths:new Set<string>(),ids:new Set<string>(),pictures:new Set<string>()};if(isDefaultOffTopic(leaf)&&!isDefaultOffTopic(path))continue;node.paths.add(leaf);node.ids.add(word.id);if(word.variants?.length)node.pictures.add(word.id);index.set(path,node)}}
  const presets:TaskPreset[]=[];
- for(const [path,node] of index){if((!path.includes('/')&&vocabularyTopic(path)==='subjects')||node.ids.size<3)continue;const title=topicDisplayTitle(path),paths=[...node.paths],picture=node.pictures.size>=3,count=Math.min(8,picture?node.pictures.size:node.ids.size),learning:Learning={...initialLearning,mode:'lexical',categoryPaths:paths};
-  const children=[...index].filter(([p,n])=>p.startsWith(path+'/')&&p.split('/').length===path.split('/').length+1&&n.pictures.size>=2);
-  const peers=[...index].filter(([p,n])=>p!==path&&p.split('/').slice(0,-1).join('/')===path.split('/').slice(0,-1).join('/')&&n.pictures.size>=2);
+ for(const [path,node] of index){if((!path.includes('/')&&vocabularyTopic(path)==='subjects')||node.ids.size<3)continue;const title=topicDisplayTitle(path),paths=[...node.paths],picture=node.pictures.size>=3,count=Math.min(8,picture?node.pictures.size:node.ids.size),learning:Learning={...initialLearning,mode:'lexical',categoryPaths:paths,categoryPathsExact:true};
+  const children=[...index].filter(([p,n])=>!isDefaultOffTopic(p)&&p.startsWith(path+'/')&&p.split('/').length===path.split('/').length+1&&n.pictures.size>=2);
+  const peers=[...index].filter(([p,n])=>!isDefaultOffTopic(p)&&p!==path&&p.split('/').slice(0,-1).join('/')===path.split('/').slice(0,-1).join('/')&&n.pictures.size>=2);
   const usedPictures=new Set<string>(),bins:(typeof children[number])[]=[];
   for(const candidate of [...children,...peers]){const ids=[...candidate[1].pictures];if(ids.length<2||ids.some(id=>usedPictures.has(id)))continue;bins.push(candidate);ids.forEach(id=>usedPictures.add(id));if(bins.length===4)break;}
   if(bins.length<2&&node.pictures.size>=2&&![...node.pictures].some(id=>usedPictures.has(id))&&!peers.some(([,n])=>[...n.pictures].some(id=>node.pictures.has(id))))bins.push([path,node]);
-  const sorting=bins.length>=2?bins.map(([name,n])=>({name:topicDisplayTitle(name),learning:{...initialLearning,mode:'lexical' as const,categoryPaths:[...n.paths]},count:Math.min(4,n.pictures.size)})):[];
+  const sorting=bins.length>=2?bins.map(([name,n])=>({name:topicDisplayTitle(name),learning:{...initialLearning,mode:'lexical' as const,categoryPaths:[...n.paths],categoryPathsExact:true},count:Math.min(4,n.pictures.size)})):[];
   presets.push({game,id:'category:'+path,kind:'topic',title,description:path.split('/').slice(0,-1).join(' › ')+' · '+(picture?'Картинки':'Слова')+' · '+(picture?node.pictures.size:node.ids.size),learning,filters:{...defaultFilters},presentation:picture?'pictures':'words',count,...(sorting.length>=2?{sorting}:{} )});
   presets.push({id:'reading:'+path,kind:'topic',title:title+' · чтение',description:'Чтение слов по подтеме',learning:{...learning,mode:'reading',contentKinds:['words']},filters:{...defaultFilters},presentation:'words',count:Math.min(8,node.ids.size)});
  }
@@ -48,9 +48,12 @@ export function buildTaskPresets(words:Word[],game:Mechanic='memory'):TaskPreset
  presets.push(
  {game,id:'setup:lexical',title:'Расширение словаря без темы',description:'Называние знакомых слов без ограничения лексической темы',editor:'standard',learning:{...initialLearning,mode:'any'},filters:{...defaultFilters},presentation:'pictures',count:6},
  {id:'setup:automation',title:'Автоматизация звуков',description:'Выбор звуков и позиций',editor:'sounds',learning:{...initialLearning,mode:'automation',contentKinds:['words']},filters:{...defaultFilters},presentation:'pictures',count:6},
+ {id:'setup:automation:syllables',title:'Автоматизация звуков в слогах',description:'Выбор звуков и слогов',editor:'sounds',learning:{...initialLearning,mode:'automation',contentKinds:['syllables']},filters:{...defaultFilters},presentation:'words',count:6},
+ {id:'setup:differentiation:syllables',title:'Дифференциация звуков в слогах',description:'Выбор оппозиционных звуков и слогов',editor:'sounds',learning:{...initialLearning,mode:'differentiation',contentKinds:['syllables']},filters:{...defaultFilters},presentation:'words',count:6},
  {id:'setup:differentiation',title:'Дифференциация звуков',description:'Выбор целевых звуков',editor:'sounds',learning:{...initialLearning,mode:'differentiation',contentKinds:['words']},filters:{...defaultFilters},presentation:'pictures',count:6},
  {id:'setup:letters',title:'Буквы',description:'Изучение и различение букв',editor:'letters',learning:{...initialLearning,mode:'reading',contentKinds:['letters'],reading:{available:alphabet,required:[]}},filters:{...defaultFilters},presentation:'words',count:6},
  {id:'setup:reading',title:'Буквы, слоги и слова',description:'Чтение: выбор букв и материала',editor:'letters',learning:{...initialLearning,mode:'reading',contentKinds:['words']},filters:{...defaultFilters},presentation:'words',count:6},
+ {id:'setup:reading:syllables',title:'Чтение слогов',description:'Чтение: выбор букв и видов слогов',editor:'letters',learning:{...initialLearning,mode:'reading',contentKinds:['syllables']},filters:{...defaultFilters},presentation:'words',count:6},
  {id:'setup:structure',title:'Слоговая структура',description:'Выбор типов слоговой структуры',editor:'standard',learning:{...initialLearning,mode:'structure'},filters:settings([]),presentation:'pictures',count:6},
  {id:'setup:arithmetic',title:'Арифметические действия',description:'Выбор операций и числового диапазона',editor:'standard',learning:{...initialLearning,mode:'math',math:{kind:'examples',add:true,subtract:true,multiply:false,divide:false}},filters:{...defaultFilters},presentation:'words',count:6});
  return presets;

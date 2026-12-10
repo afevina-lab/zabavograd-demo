@@ -1,3 +1,4 @@
+import {matchesTopicSelection} from './settings/topic-navigation.ts';
 import {withinMaterialLevel} from './material-eligibility.ts';
 import {attachMaterialProfile,materialLevel,type MaterialDifficulty} from './material-difficulty-profile.ts';
 import {meetsDifficulty} from './speech-difficulty.ts';
@@ -12,7 +13,7 @@ export const groups:Record<string,string[]>={'Ранний онтогенез':[
 export const positions=['начало','середина','конец','после согласного','перед согласным','несколько вхождений'];
 export type SoundOccurrence=MaterialSoundOccurrence;
 export type SoundRule={allowAssimilation?:boolean;positions:string[];clusters:string[]|null;clusterDirections?:('before'|'after')[];atLeastTwo?:boolean;excludeMultiple?:boolean;searchClusters?:'any'|'only'|'without'};
-export type Learning={distractorMode?:'similar'|'varied';gameDifficulty?:1|2|3|4|5;materialDifficulty?:MaterialDifficulty;math?:Partial<MathSettings>;targetSlots?:Partial<Record<Pattern,number[]>>;reading?:Partial<ReadingOptions>;contentKinds?:ContentKind[];syllablePatterns?:Pattern[];categoryPaths?:string[];exercise?:ExerciseOptions;mode:'exercise'|'any'|'lexical'|'automation'|'differentiation'|'structure'|'search'|'reading'|'math';searchTarget?:'sound'|'letter';sounds:string[];rules:Record<string,SoundRule>;preferShared:boolean;excludedSounds?:string[];exclusionsEdited?:boolean;topics?:string[];subtopics?:Record<string,string[]>;additional?:{learning:Learning;filters:Filters}[];exclusions?:{learning:Learning;filters:Filters}[];selectionMode?:'automatic'|'approved';approvedWordIds?:string[]};
+export type Learning={distractorMode?:'similar'|'varied';gameDifficulty?:1|2|3|4|5;materialDifficulty?:MaterialDifficulty;math?:Partial<MathSettings>;targetSlots?:Partial<Record<Pattern,number[]>>;reading?:Partial<ReadingOptions>;contentKinds?:ContentKind[];syllablePatterns?:Pattern[];categoryPaths?:string[];categoryPathsExact?:boolean;exercise?:ExerciseOptions;mode:'exercise'|'any'|'lexical'|'automation'|'differentiation'|'structure'|'search'|'reading'|'math';searchTarget?:'sound'|'letter';sounds:string[];rules:Record<string,SoundRule>;preferShared:boolean;excludedSounds?:string[];exclusionsEdited?:boolean;topics?:string[];subtopics?:Record<string,string[]>;additional?:{learning:Learning;filters:Filters}[];exclusions?:{learning:Learning;filters:Filters}[];selectionMode?:'automatic'|'approved';approvedWordIds?:string[]};
 export const initialLearning:Learning={materialDifficulty:6,mode:'any',sounds:[],rules:{},preferShared:false,excludedSounds:[]};
 export const defaultSoundRule=(mode:Learning['mode']):SoundRule=>({
   positions:mode==='search'?['начало','середина','конец']:['начало','середина','конец','после согласного','перед согласным'],
@@ -69,9 +70,9 @@ export function containsExcludedSound(w:Word,sound:string):boolean{
 export function matchesMaterial(w:Word,f:Filters,l:Learning,applyDifficulty=true):boolean {
  const structure=w.type===null?f.untyped:f.types.includes(w.type);
  const topics=l.topics??(f.topic?[f.topic]:[]);
- const lexical=l.categoryPaths!==undefined?(w.categories||[]).some(p=>l.categoryPaths!.some(c=>p===c||p.startsWith(c+'/'))):topics.length>0&&topics.some(t=>w.topic===t&&(!l.subtopics?.[t]?.length||l.subtopics[t].includes(w.subcategory||'')));
+ const lexical=l.categoryPaths!==undefined?matchesTopicSelection(w.categories,l.categoryPaths!,l.categoryPathsExact):topics.length>0&&topics.some(t=>w.topic===t&&(!l.subtopics?.[t]?.length||l.subtopics[t].includes(w.subcategory||'')));
  const contentAllowed=['reading','automation','differentiation'].includes(l.mode)?contentKinds(l).includes(w.materialKind||'words')&&(w.materialKind!=='syllables'||effectivePatterns(l).includes(w.syllablePattern as Pattern)):!w.materialKind;
- const base=contentAllowed&&(l.mode==='reading'?matchesReading(w,l)&&(!!w.materialKind||!l.sounds.length||l.sounds.some(s=>matchesSound(w,s,l))):l.mode==='any'?true:l.mode==='lexical'?lexical:l.mode==='structure'?structure:(w.materialKind==='syllables'||structure)&&l.sounds.some(s=>matchesSound(w,s,l)));
+ const base=contentAllowed&&(l.mode==='reading'?matchesReading(w,l)&&(!!w.materialKind||structure)&&(!!w.materialKind||!l.sounds.length||l.sounds.some(s=>matchesSound(w,s,l))):l.mode==='any'?true:l.mode==='lexical'?lexical:l.mode==='structure'?structure:(w.materialKind==='syllables'||structure)&&l.sounds.some(s=>matchesSound(w,s,l)));
  const forbidden=(l.exclusionsEdited===false?[]:l.excludedSounds||[]).filter(s=>!l.sounds.includes(s));
  const soundAllowed=l.mode==='reading'&&!l.sounds.length||!forbidden.length||(!!w.phonemes&&!forbidden.some(s=>containsExcludedSound(w,s)));
  const allowed=base&&(!f.noOpposition||l.mode!=='automation'||l.sounds[0]!=='р'||!hasROpposition(w));
@@ -91,7 +92,7 @@ export function learningPool(words:Word[],f:Filters,l:Learning,automatic=true){
  const approved=l.selectionMode==='approved'?new Set((l.approvedWordIds||[]).map(id=>aliases.get(id)??id)):null;
  const profile=(w:Word)=>attachMaterialProfile(w,profileLearning);
  const selected=(w:Word)=>isCanonicalMaterial(w)&&(!approved||approved.has(w.formOf??w.id))&&(manual||canSelectAutomatically(w));
- const inCategory=(w:Word)=>!l.categoryPaths?.length||w.categories?.some(c=>l.categoryPaths!.some(p=>c===p||c.startsWith(p+'/')));
+ const inCategory=(w:Word)=>!l.categoryPaths?.length||matchesTopicSelection(w.categories,l.categoryPaths!,l.categoryPathsExact);
  if(l.mode==='exercise'){
   if(!l.exercise)return [];
   const material=words.filter(w=>selected(w)&&inCategory(w)).map(profile).filter(withinMaterialLevel);

@@ -42,3 +42,23 @@ test('Catalog does not expose superseded direction names and preserves a single 
 
  test('Reading, Russian and mathematics default to text unless the task needs a visual object',()=>{assert.equal(defaultPresentation({...initialLearning,mode:'reading'}),'words');assert.equal(defaultPresentation({...initialLearning,mode:'math'}),'words');assert.equal(defaultPresentation({...initialLearning,mode:'exercise',exercise:{task:'gender',game:'sorting'}},'Русский язык'),'words');assert.equal(defaultPresentation({...initialLearning,mode:'exercise',exercise:{task:'one-many',game:'memory'}},'Математика'),'pictures');assert.equal(defaultPresentation({...initialLearning,mode:'exercise',exercise:{task:'comparison',game:'conveyor'}}),'words');assert.equal(defaultPresentation({...initialLearning,mode:'automation'}),'pictures');});
 
+
+
+test('Topic projection groups hobbies, keeps family separate, and omits optional accessories from broad selection',()=>{
+ const paths=['Человек/Одежда, обувь и аксессуары/Одежда','Человек/Одежда, обувь и аксессуары/Аксессуары','Человек/Люди/Семья','Игры, творчество и увлечения/Шитьё и рукоделие','Игры, творчество и увлечения/Рыбалка и принадлежности'];
+ const rows=paths.flatMap((category,i)=>words.slice(0,3).map((w,j)=>({...w,id:'projected-'+i+'-'+j,categories:[category,category.split('/').slice(0,-1).join('/')]})));
+ const presets=buildTaskPresets(rows);const parent=presets.find(p=>p.id==='category:Человек/Одежда, обувь и аксессуары')!;
+ assert(parent);assert.deepEqual(learningPool(rows,defaultFilters,parent.learning).map(w=>w.id),['projected-0-0','projected-0-1','projected-0-2']);
+ const accessory=presets.find(p=>p.id==='category:Человек/Одежда, обувь и аксессуары/Аксессуары')!;
+ assert.equal(learningPool(rows,defaultFilters,accessory.learning).length,3);
+ assert(presets.some(p=>p.id==='category:Человек/Семья'));
+ assert(presets.some(p=>p.id==='category:Игры, творчество и увлечения/Увлечения/Рукоделие'));
+ assert(presets.some(p=>p.id==='category:Игры, творчество и увлечения/Увлечения/Рыбалка'));
+});
+test('Existing supported sound and reading tasks have separate syllable and word entrances',()=>{
+ const tree=buildTaskCatalog(buildTaskPresets(words),words);
+ const find=(path:string[])=>path.reduce<ReturnType<typeof buildTaskCatalog>|undefined>((node,title)=>node?.children.find(n=>n.title===title),tree);
+ assert.deepEqual(find(['Развитие речи','Звукопроизношение','Автоматизация','Слоги'])?.preset?.learning.contentKinds,['syllables']);
+ assert.deepEqual(find(['Грамота и чтение','Чтение','Слоги'])?.preset?.learning.contentKinds,['syllables']);
+ assert.deepEqual(find(['Грамота и чтение','Чтение','Слова','Без темы'])?.preset?.learning.contentKinds,['words']);
+});

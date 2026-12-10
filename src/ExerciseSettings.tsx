@@ -2,6 +2,7 @@ import {effectiveExerciseLimit} from './math-material.ts';
 import {useEffect,useMemo} from 'react';
 import {GameSelect} from './GameSelect.tsx';
 import {Choice} from './visual/primitives/Choice.tsx';
+import {matchesTopicSelection} from './settings/topic-navigation.ts';
 import {CategoryPicker} from './CategoryPicker.tsx';
 import {availableExerciseTasks,generateExerciseWords,countingImage} from './exercise-generator.ts';
 import {taskById,compatibleTask} from './task-registry.ts';
@@ -14,7 +15,7 @@ export function ExerciseSettings({words,l,setL,game,groupIndex=0,allowTaskSelect
  const o:ExerciseOptions={...raw,limit:effectiveExerciseLimit(raw,l.materialDifficulty??6)};
  const update=(part:Partial<ExerciseOptions>)=>setL({...l,exercise:{...raw,...part,game}});
  useEffect(()=>{if(!o.task&&tasks.length)update({task:tasks[0].id});else if(o.game!==game)update({});},[o.task,o.game,game,tasks.length]);
- const scopedWords=useMemo(()=>l.categoryPaths?.length?words.filter(w=>w.categories?.some(c=>l.categoryPaths!.includes(c))):words,[words,l.categoryPaths]);
+ const scopedWords=useMemo(()=>l.categoryPaths?.length?words.filter(w=>matchesTopicSelection(w.categories,l.categoryPaths!,l.categoryPathsExact)):words,[words,l.categoryPaths]);
  const answers=useMemo(()=>[...new Set(generateExerciseWords(scopedWords,{...o,target:undefined,game}).map(w=>w.exercise!.group))],[scopedWords,JSON.stringify(o),game]);
  useEffect(()=>{if(game==='sorting'&&answers.length&&!o.target)update({target:answers[groupIndex%answers.length]});},[game,o.task,answers.join('|'),o.target]);
  const modules=[...new Set(tasks.map(t=>t.module))],task=taskById(o.task);
@@ -35,6 +36,6 @@ export function ExerciseSettings({words,l,setL,game,groupIndex=0,allowTaskSelect
  {game==='sorting'&&<GameSelect label="Группа ответов" value={o.target||answers[0]||''} onChange={target=>update({target})}>{answers.map(answer=><option key={answer} value={answer}>{answer}</option>)}</GameSelect>}
  {game==='conveyor'&&o.task==='comparison'&&<p>Оцениваем показанное сравнение: верно или неверно.</p>}
  {task?.module!=='Математика'&&!['one-many','speech-count'].includes(o.task)&&<GameSelect label="Материал задания" value={o.presentation||'word'} onChange={presentation=>update({presentation:presentation as ExerciseOptions['presentation'],target:undefined})}><option value="word">Слово</option><option value="image">Картинка</option></GameSelect>}
- {task?.module!=='Математика'&&<details><summary>Лексическая тема — необязательно</summary><CategoryPicker words={words} selected={l.categoryPaths||[]} onChange={categoryPaths=>setL({...l,categoryPaths})}/></details>}
+ {task?.module!=='Математика'&&<details><summary>Лексическая тема — необязательно</summary><CategoryPicker words={words} selected={l.categoryPaths||[]} onChange={categoryPaths=>setL({...l,categoryPaths,categoryPathsExact:true})}/></details>}
  </div>;
 }

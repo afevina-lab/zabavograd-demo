@@ -8,7 +8,7 @@ export const lexicalSection='Лексический строй речи';
 export const grammarSection='Грамматический строй речи';
 export const topicLearningTitle='Ознакомление и закрепление';
 export const lexicalRelationIds=[
- 'part-whole','dwelling','nutrition','voice','offspring','produces','purpose',
+ 'part-whole','whose-trace','dwelling','nutrition','voice','offspring','produces','purpose',
  'source-product','profession-tool','property-object','synonyms','antonyms'
 ] as const;
 export function isLexicalRelation(id:string):boolean{
