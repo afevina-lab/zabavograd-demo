@@ -1,10 +1,13 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-function verifyRetainedWords(previous,next,migration){
+function verifyRetainedWords(previous,next,migration,notation=[]){
+ const notationById=new Map(notation.map(row=>[row.id,row]));
  const approved=new Map((migration?.removed||[]).map(r=>[r.id,r]));
  const byId=new Map(next.map(w=>[w.id,w]));let consolidated=0;
  for(const word of previous){
   if(byId.has(word.id))continue;
+  const symbol=notationById.get(word.id);
+  if(symbol){assert.equal(symbol.label,word.label,'Notation label changed');assert(/^\\d+$/.test(symbol.label)&&Number(symbol.label)===symbol.value,'Invalid notation value');for(const image of word.variants||[])assert(symbol.variants?.some(v=>v.id===image.id&&v.src===image.src),'Notation image lost '+image.id);consolidated++;continue;}
   const change=approved.get(word.id);
   if(change){
    assert.equal(word.label,change.label,'Explicit migration old label differs '+word.id);
@@ -32,7 +35,7 @@ if(require.main===module){
 const dir=process.argv[2],read=f=>JSON.parse(fs.readFileSync(f,'utf8'));
 const previous=read(path.join(dir,'library.json')),next=read('public/library.json');
 const migrationFile=path.join(__dirname,'../editorial/library-normalization-20261204.json');
-const consolidated=verifyRetainedWords(previous,next,fs.existsSync(migrationFile)?read(migrationFile):undefined);
+const consolidated=verifyRetainedWords(previous,next,fs.existsSync(migrationFile)?read(migrationFile):undefined,fs.existsSync('public/number-symbols.json')?read('public/number-symbols.json'):[]);
 for(const word of next)for(const v of word.variants||[]){
  assert(v.src.startsWith('/assets/')&&!v.src.includes('..'),'Unsafe image path');
  assert(fs.existsSync(path.join(dir,v.src)),'Asset not published '+v.src);
