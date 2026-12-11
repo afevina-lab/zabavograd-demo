@@ -3,9 +3,9 @@
   "source": {
     "master": {
       "path": "generated V2 from modules",
-      "sha256": "94b81948c50da9539f4b11c8ef84f09d943bed630f670ab1d3c98c825fec6a68",
-      "git_blob": "886e4732a5c216e64f9e1865263f2b8d9189ec01",
-      "bytes": 68082864,
+      "sha256": "6346c1d446d00d37ce03f5ddf47d9e200324356f6ffc082a6bb4879d491d4d0a",
+      "git_blob": "6fb2494a69207da5b40451ed38e1850506380a33",
+      "bytes": 68083723,
       "mode": "modules"
     },
     "syllables": {
@@ -27,7 +27,7 @@
       "bytes": 5054
     }
   },
-  "entries": 4627,
+  "entries": 4617,
   "categories": 302,
   "relations": 3335,
   "page_size": 40,
@@ -13608,13 +13608,13 @@
     {
       "file": "weight-0/page-001.json",
       "weight": 0,
-      "count": 20,
+      "count": 10,
       "first_id": "image-pack-20261204-faraon",
       "last_id": "ru-plant-20261104-d0bfd0b0d182d0b8d181d181d0bed0bd"
     }
   ],
   "weights": {
-    "0": 20,
+    "0": 10,
     "9": 1,
     "12": 2,
     "16": 1,
@@ -15557,7 +15557,7 @@
   "phonetic_status": {
     "automatic_candidate_needs_review": 4432,
     "filled_with_explicit_extended_cases": 3,
-    "pending_automatic_analysis": 192
+    "pending_automatic_analysis": 182
   },
   "morphology_status": {
     "automatic_candidate_needs_review": 3923,
@@ -15567,60 +15567,60 @@
     "machine_checked_forms_subset": 22,
     "partial_editorial": 3,
     "pending": 46,
-    "pending_automatic_analysis": 157
+    "pending_automatic_analysis": 147
   },
   "fields": {
     "id": {
-      "entries": 4627,
-      "value_bytes": 162722
+      "entries": 4617,
+      "value_bytes": 162502
     },
     "lemma": {
-      "entries": 4627,
-      "value_bytes": 74256
+      "entries": 4617,
+      "value_bytes": 74226
     },
     "language": {
-      "entries": 4627,
-      "value_bytes": 18508
+      "entries": 4617,
+      "value_bytes": 18468
     },
     "meaning": {
-      "entries": 4627,
-      "value_bytes": 35017
+      "entries": 4617,
+      "value_bytes": 34977
     },
     "kind": {
-      "entries": 4627,
-      "value_bytes": 27838
+      "entries": 4617,
+      "value_bytes": 27768
     },
     "selection": {
-      "entries": 4627,
-      "value_bytes": 4868045
+      "entries": 4617,
+      "value_bytes": 4866965
     },
     "categories": {
-      "entries": 4627,
-      "value_bytes": 700054
+      "entries": 4617,
+      "value_bytes": 698784
     },
     "phonetic_tags": {
-      "entries": 4627,
-      "value_bytes": 1804962
+      "entries": 4617,
+      "value_bytes": 1803442
     },
     "morphology": {
-      "entries": 4627,
-      "value_bytes": 6464205
+      "entries": 4617,
+      "value_bytes": 6461275
     },
     "illustrations": {
-      "entries": 4627,
-      "value_bytes": 731192
+      "entries": 4617,
+      "value_bytes": 730272
     },
     "metadata_completion": {
-      "entries": 4538,
-      "value_bytes": 361440
+      "entries": 4528,
+      "value_bytes": 359390
     },
     "legacy_source": {
-      "entries": 2067,
-      "value_bytes": 1866034
+      "entries": 2057,
+      "value_bytes": 1844384
     },
     "editorial": {
-      "entries": 4627,
-      "value_bytes": 860843
+      "entries": 4617,
+      "value_bytes": 860803
     },
     "imageability": {
       "entries": 2083,
@@ -15659,24 +15659,16 @@
       "value_bytes": 5771
     },
     "machine_analysis": {
-      "entries": 1423,
-      "value_bytes": 2733523
+      "entries": 1413,
+      "value_bytes": 2731453
     },
     "consolidation_inactive_external_proposals": {
       "entries": 1,
       "value_bytes": 613
     },
     "lexical_eligible_by_default": {
-      "entries": 3376,
-      "value_bytes": 15191
-    },
-    "usage_modes": {
-      "entries": 10,
-      "value_bytes": 300
-    },
-    "lexical_tasks": {
-      "entries": 10,
-      "value_bytes": 450
+      "entries": 3366,
+      "value_bytes": 15141
     },
     "variant_context_templates": {
       "entries": 7,
@@ -15693,6 +15685,10 @@
     "is_proper_noun": {
       "entries": 3,
       "value_bytes": 12
+    },
+    "numeric_value": {
+      "entries": 30,
+      "value_bytes": 53
     }
   },
   "syllable_index_fresh": false,
