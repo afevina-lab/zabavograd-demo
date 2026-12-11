@@ -163,7 +163,7 @@ export function transferTaskPreset(preset:TaskPreset,previous:TaskPreset['learni
  if(previous.mode!=='exercise'||!source||!target)return {...preset,learning:previous,filters};
  const targetGame=target.game;
  const {game:_game,target:_target,reverse:_reverse,...conditions}=source;
- const exercise={...target,...conditions,game:targetGame,...(source.sound?{sound:source.sound}:{}),...(targetGame==='matching'&&source.reverse!==undefined?{reverse:source.reverse}:{})};
+ const exercise={...target,...conditions,...(taskById(target.task)?.presentations.length===1?{presentation:taskById(target.task)!.presentations[0]}:{}),game:targetGame,...(source.sound?{sound:source.sound}:{}),...(targetGame==='matching'&&source.reverse!==undefined?{reverse:source.reverse}:{})};
  const learning={...previous,exercise};
  const sorting=preset.sorting?.map(bin=>({...bin,learning:{...learning,exercise:{...exercise,target:bin.learning.exercise?.target}}}));
  return {...preset,learning,filters,...(sorting?{sorting}:{})};
