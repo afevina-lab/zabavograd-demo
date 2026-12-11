@@ -1,0 +1,487 @@
+{
+  "source_sha256": "94b81948c50da9539f4b11c8ef84f09d943bed630f670ab1d3c98c825fec6a68",
+  "semantic": {
+    "added": 35,
+    "resolved": 0,
+    "addedRecords": [
+      [
+        "зеркало",
+        "made_of",
+        "стекло"
+      ],
+      [
+        "кирпич",
+        "made_of",
+        "глина"
+      ],
+      [
+        "игла",
+        "made_of",
+        "металл"
+      ],
+      [
+        "гвоздь",
+        "made_of",
+        "металл"
+      ],
+      [
+        "винт",
+        "made_of",
+        "металл"
+      ],
+      [
+        "болт",
+        "made_of",
+        "металл"
+      ],
+      [
+        "топор",
+        "made_of",
+        "металл"
+      ],
+      [
+        "газета",
+        "made_of",
+        "бумага"
+      ],
+      [
+        "шина",
+        "made_of",
+        "резина"
+      ],
+      [
+        "ластик",
+        "made_of",
+        "резина"
+      ],
+      [
+        "кошка",
+        "typically_does",
+        "мяукать"
+      ],
+      [
+        "собака",
+        "typically_does",
+        "лаять"
+      ],
+      [
+        "корова",
+        "typically_does",
+        "мычать"
+      ],
+      [
+        "свинья",
+        "typically_does",
+        "хрюкать"
+      ],
+      [
+        "лягушка",
+        "typically_does",
+        "квакать"
+      ],
+      [
+        "рыба",
+        "typically_does",
+        "плавать"
+      ],
+      [
+        "врач",
+        "typically_does",
+        "лечить"
+      ],
+      [
+        "парикмахер",
+        "typically_does",
+        "стричь"
+      ],
+      [
+        "писатель",
+        "typically_does",
+        "писать"
+      ],
+      [
+        "фотограф",
+        "typically_does",
+        "фотографировать"
+      ],
+      [
+        "водитель",
+        "typically_does",
+        "водить"
+      ],
+      [
+        "портной",
+        "typically_does",
+        "шить"
+      ],
+      [
+        "пловец",
+        "typically_does",
+        "плавать"
+      ],
+      [
+        "бегун",
+        "typically_does",
+        "бегать"
+      ],
+      [
+        "продавец",
+        "typically_does",
+        "продавать"
+      ],
+      [
+        "дно",
+        "part_of",
+        "кастрюля"
+      ],
+      [
+        "страница",
+        "part_of",
+        "книга"
+      ],
+      [
+        "обложка",
+        "part_of",
+        "книга"
+      ],
+      [
+        "капюшон",
+        "part_of",
+        "куртка"
+      ],
+      [
+        "подошва",
+        "part_of",
+        "ботинок"
+      ],
+      [
+        "пылесос",
+        "used_for",
+        "убирать"
+      ],
+      [
+        "отвёртка",
+        "used_for",
+        "откручивать"
+      ],
+      [
+        "фотоаппарат",
+        "used_for",
+        "фотографировать"
+      ],
+      [
+        "знакомый",
+        "antonym",
+        "незнакомый"
+      ],
+      [
+        "собирать",
+        "antonym",
+        "разбирать"
+      ]
+    ],
+    "curation": {
+      "removed": 0,
+      "removedProposals": 0
+    }
+  },
+  "framesAdded": [
+    {
+      "verb": "слушать",
+      "role": "patient",
+      "case": "acc",
+      "preposition": "",
+      "participants": 3
+    },
+    {
+      "verb": "заботиться",
+      "role": "theme",
+      "case": "prep",
+      "preposition": "о",
+      "participants": 4
+    },
+    {
+      "verb": "смотреть",
+      "role": "location",
+      "case": "acc",
+      "preposition": "на",
+      "participants": 3
+    },
+    {
+      "verb": "рассказывать",
+      "role": "theme",
+      "case": "prep",
+      "preposition": "о",
+      "participants": 3
+    },
+    {
+      "verb": "звонить",
+      "role": "recipient",
+      "case": "dat",
+      "preposition": "",
+      "participants": 4
+    },
+    {
+      "verb": "рисовать",
+      "role": "patient",
+      "case": "acc",
+      "preposition": "",
+      "participants": 2
+    },
+    {
+      "verb": "писать",
+      "role": "patient",
+      "case": "acc",
+      "preposition": "",
+      "participants": 3
+    },
+    {
+      "verb": "играть",
+      "role": "instrument",
+      "case": "acc",
+      "preposition": "в",
+      "participants": 2
+    },
+    {
+      "verb": "плыть",
+      "role": "location",
+      "case": "dat",
+      "preposition": "по",
+      "participants": 2
+    },
+    {
+      "verb": "кататься",
+      "role": "instrument",
+      "case": "prep",
+      "preposition": "на",
+      "participants": 2
+    },
+    {
+      "verb": "покупать",
+      "role": "patient",
+      "case": "acc",
+      "preposition": "",
+      "participants": 3
+    },
+    {
+      "verb": "класть",
+      "role": "destination",
+      "case": "acc",
+      "preposition": "в",
+      "participants": 3
+    },
+    {
+      "verb": "доставать",
+      "role": "source",
+      "case": "gen",
+      "preposition": "из",
+      "participants": 3
+    },
+    {
+      "verb": "лепить",
+      "role": "material",
+      "case": "gen",
+      "preposition": "из",
+      "participants": 2
+    },
+    {
+      "verb": "выращивать",
+      "role": "patient",
+      "case": "acc",
+      "preposition": "",
+      "participants": 3
+    }
+  ],
+  "framesSkipped": [
+    {
+      "verb": "читать",
+      "role": "patient",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "рисовать",
+      "role": "instrument",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "писать",
+      "role": "instrument",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "резать",
+      "role": "instrument",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "шить",
+      "role": "instrument",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "вязать",
+      "role": "instrument",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "копать",
+      "role": "instrument",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "подметать",
+      "role": "instrument",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "вытирать",
+      "role": "instrument",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "поливать",
+      "role": "patient",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "мыть",
+      "role": "patient",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "чистить",
+      "role": "patient",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "кормить",
+      "role": "patient",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "помогать",
+      "role": "recipient",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "дарить",
+      "role": "recipient",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "играть",
+      "role": "instrument",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "играть",
+      "role": "companion",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "ехать",
+      "role": "destination",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "идти",
+      "role": "destination",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "гулять",
+      "role": "location",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "лежать",
+      "role": "location",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "сидеть",
+      "role": "location",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "прыгать",
+      "role": "source",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "пить",
+      "role": "source",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "есть",
+      "role": "instrument",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "строить",
+      "role": "patient",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "готовить",
+      "role": "patient",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "стирать",
+      "role": "patient",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "надевать",
+      "role": "patient",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "снимать",
+      "role": "patient",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "любоваться",
+      "role": "patient",
+      "reason": "missing_or_ambiguous_verb"
+    }
+  ],
+  "stage": {
+    "changed": 50,
+    "status": "validated_candidate_not_approved",
+    "source_sha256": "94b81948c50da9539f4b11c8ef84f09d943bed630f670ab1d3c98c825fec6a68",
+    "result_source_sha256": "968199543b11a120957c7f119057cce822eb7d2ef2382936fe2cee4423dd0caa",
+    "delta": {
+      "added": [],
+      "removed": [],
+      "modified": [
+        "metadata.json",
+        "relation-order.json",
+        "relations/00.json",
+        "relations/01.json",
+        "relations/02.json",
+        "relations/04.json",
+        "relations/05.json",
+        "relations/06.json",
+        "relations/09.json",
+        "relations/0a.json",
+        "relations/0b.json",
+        "relations/0c.json",
+        "relations/0d.json",
+        "relations/0f.json",
+        "relations/10.json",
+        "relations/12.json",
+        "relations/16.json",
+        "relations/17.json",
+        "relations/18.json",
+        "relations/1b.json",
+        "relations/1c.json",
+        "relations/1e.json",
+        "relations/1f.json"
+      ]
+    }
+  }
+}
