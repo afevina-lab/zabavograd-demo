@@ -182,7 +182,7 @@ export function exercisePresetOptions(words:Word[],id:string,game:ExerciseOption
  const sounds=id==='voiced-voiceless'?['б','в','г','д','ж','з']:id==='hard-soft'?['с',...'бвгдзклмнпртфх']:['sound-presence','sound-analysis'].includes(id)?['с',...new Set(words.flatMap(w=>w.phonemes||[]))]:['с'];
  const levels:NonNullable<ExerciseOptions['level']>[]=id==='sound-analysis'?['positions','sounds']:['positions'];
  // Forced image tasks must use image data for both availability and the actual preset.
- const presentations=task.presentations.length===1?task.presentations:[undefined];
+ const presentations:ExerciseOptions['presentation'][]=task.presentations.length===1?task.presentations:task.module==='Математика'||id==='translation'||['synonyms','antonyms'].includes(id)?['word','image']:['image','word'];
  for(const presentation of presentations)for(const level of levels)for(const sound of new Set(sounds)){
   let options:ExerciseOptions={task:id,game,level,sound,limit:7,limitManual:false,presentation};
   let rows=generateExerciseWords(words,options);
