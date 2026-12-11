@@ -625,3 +625,13 @@ body:has(#setup:not([hidden])){background:linear-gradient(0deg,color-mix(in srgb
 .studio:has(#setup:not([hidden])) .dual-range input[type=range]::-webkit-slider-thumb{margin-top:-3px}
 @media(max-width:699px){.setup-material{flex-basis:100%}.setup-footer{gap:12px}.setup-word-chips{flex-basis:190px}}
 @media(max-height:550px) and (orientation:landscape){.setup-material{gap:8px 12px}.setup-word-chips{gap:6px;min-height:44px}.setup-footer{gap:10px}.studio:has(#setup:not([hidden])) input[type=range]::-webkit-slider-runnable-track{height:16px}.studio:has(#setup:not([hidden])) input[type=range]::-webkit-slider-thumb{width:22px;height:22px;margin-top:-4.5px}.studio:has(#setup:not([hidden])) input[type=range]::-moz-range-track{height:16px}.studio:has(#setup:not([hidden])) input[type=range]::-moz-range-thumb{width:22px;height:22px}.studio:has(#setup:not([hidden])) input[type=range]{min-height:26px}.studio:has(#setup:not([hidden])) .dual-range{height:26px}.studio:has(#setup:not([hidden])) .dual-range input[type=range]::-webkit-slider-thumb{margin-top:-3px}}
+
+/* Compact material controls: caption above two secondary actions, aligned with Play. */
+.setup-material{align-items:center}
+.setup-material-head{display:grid;grid-template-columns:repeat(2,30px);grid-template-rows:16px 30px;gap:4px 7px;align-content:center;justify-content:start;min-height:54px}
+.setup-material-head::before{content:'Материал:';grid-column:1/-1;grid-row:1;font-size:12px;font-weight:750;line-height:16px;color:var(--ink);white-space:nowrap}
+.setup-material-head .material-icon{grid-row:2;width:30px;height:30px;min-height:30px;border-radius:8px;padding:0}
+.setup-material-head .material-icon>.material-glyph{width:17px;height:17px}
+.setup-material-head #setup-auto:not([hidden]){grid-column:1/-1;grid-row:3}
+.setup-word-chips{min-height:0}
+@media(max-height:550px) and (orientation:landscape){.setup-material-head{grid-template-columns:repeat(2,26px);grid-template-rows:13px 26px;gap:3px 6px;min-height:44px}.setup-material-head::before{font-size:11px;line-height:13px}.setup-material-head .material-icon{width:26px;height:26px;min-height:26px}.setup-material-head .material-icon>.material-glyph{width:15px;height:15px}}
