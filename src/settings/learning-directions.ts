@@ -9,7 +9,7 @@ export const grammarSection='Грамматический строй речи';
 export const topicLearningTitle='Ознакомление и закрепление';
 export const lexicalRelationIds=[
  'part-whole','whose-trace','dwelling','nutrition','voice','offspring','produces','purpose',
- 'source-product','profession-tool','property-object','synonyms','antonyms'
+ 'source-product','profession-tool','property-object','made-of','object-action','tool-action','riddles','synonyms','antonyms'
 ] as const;
 export function isLexicalRelation(id:string):boolean{
  return (lexicalRelationIds as readonly string[]).includes(id);

@@ -31,6 +31,11 @@ export const exerciseTasks:ExerciseTask[]=[
  task('source-product','Речь','Лексические отношения','Что из чего получают',[...pair,'sorting'],['made_from']),
  task('profession-tool','Речь','Лексические отношения','Кому что нужно',[...pair,'sorting'],['needs_tool']),
  task('property-object','Речь','Лексические отношения','Признак — предмет',[...pair,'sorting','conveyor'],['property']),
+ task('made-of','Речь','Лексические отношения','Из чего сделано',[...pair,'sorting'],['made_of']),
+ task('object-action','Речь','Лексические отношения','Кто что делает',[...pair,'sorting'],['typically_does']),
+ task('tool-action','Речь','Лексические отношения','Чем выполняют действие',[...pair,'sorting'],['purpose_of']),
+ task('cases','Речь','Словоизменение','Управление глаголов',['matching','transformations'],['government','inflections']),
+ task('riddles','Речь','Лексические отношения','Загадки',['matching','transformations'],['riddles']),
  task('synonyms','Речь','Значения слов','Синонимы',pair,['synonym']),
  task('antonyms','Речь','Значения слов','Антонимы',pair,['antonym']),
  task('speech-count','Речь','Словоизменение','Посчитай',['transformations'],['count_forms','gender','images']),
@@ -42,7 +47,7 @@ export const exerciseTasks:ExerciseTask[]=[
  task('figure-name','Математика','Форма','Фигура — название',[...pair,'sorting']),
  task('object-shape','Математика','Форма','Форма предмета — фигура',[...pair,'sorting'],['pictured_shape']),
  task('translation','Иностранные языки','Лексика','Перевод слов',pair,['translation']),
- ...['schema-coloring','cases','adjective-agreement','verb-forms','made-of','object-action','tool-action','ordinal-count','number-sequence'].map(id=>task(id,'Резерв','Запланировано',id,[],[],'disabled')),
+ ...['schema-coloring','adjective-agreement','verb-forms','ordinal-count','number-sequence'].map(id=>task(id,'Резерв','Запланировано',id,[],[],'disabled')),
 ];
 export const taskById=(id:string)=>exerciseTasks.find(t=>t.id===id);
 export const isBinaryGame=(game:Mechanic)=>game==='conveyor'||game==='maze';

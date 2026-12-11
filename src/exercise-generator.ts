@@ -21,7 +21,7 @@ export function countedPhrase(w:Word,n:number){
  const number=n===1?gender==='ж'?'одна':gender==='ср'?'одно':'один':n===2?gender==='ж'?'две':'два':n===3?'три':n===4?'четыре':'пять';
  return number+' '+(n===1?w.countForms.one:n<5?w.countForms.two:w.countForms.five);
 }
-const relationType:Record<string,string[]>={'part-whole':['part_of'],'whose-trace':['belongs_to'],'dwelling':['dwells_in'],'nutrition':['eats','feeds_on'],'voice':['typical_voice'],'offspring':['offspring'],'produces':['produces'],'purpose':['used_for'],'source-product':['made_from'],'profession-tool':['needs_tool'],'property-object':['typically_has_property'],'synonyms':['synonym'],'antonyms':['antonym']};
+const relationType:Record<string,string[]>={'part-whole':['part_of'],'whose-trace':['belongs_to'],'dwelling':['dwells_in'],'nutrition':['eats','feeds_on'],'voice':['typical_voice'],'offspring':['offspring'],'produces':['produces'],'purpose':['used_for'],'source-product':['made_from'],'profession-tool':['needs_tool'],'property-object':['typically_has_property'],'synonyms':['synonym'],'antonyms':['antonym'],'made-of':['made_of'],'object-action':['typically_does'],'tool-action':['purpose_of']};
 const figures:Record<string,string>={'круг':'circle','квадрат':'square','треугольник':'triangle','прямоугольник':'rectangle','овал':'oval','ромб':'rhombus','трапеция':'trapezoid','пятиугольник':'pentagon','шестиугольник':'hexagon'};
 export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDifficulty?:1|2|3|4|5,universe:Word[]=words,learning?:Learning):Word[]{
  if(!compatibleTask(o.task,o.game))return [];
@@ -33,7 +33,7 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
  const numeric=['composition','neighbors','comparison','parity','number-quantity'].includes(o.task);
  const needsPictures=o.task==='number-quantity'||o.task==='comparison'&&o.quantityPictures;
  const byId=new Map<string,Word>(numeric?[]:universe.map(w=>[w.id,w]));
- const source=numeric&&!needsPictures?[]:words.filter(w=>!w.aliasOf&&!w.dataDisputed&&!w.exercise&&(o.presentation!=='image'||!!w.variants?.length)).map(w=>eligibleMaterial(w,policy)).filter((w):w is Word=>!!w);
+ const source=numeric&&!needsPictures?[]:words.filter(w=>!w.aliasOf&&!w.dataDisputed&&!w.exercise&&(o.presentation!=='image'||!!w.variants?.length||['cases','tool-action'].includes(o.task))).map(w=>eligibleMaterial(w,policy)).filter((w):w is Word=>!!w);
  const result:Word[]=[],limit=Math.max(o.task==='number-quantity'?1:2,Math.min(o.task==='number-quantity'&&o.game==='matching'?10:['composition','number-quantity'].includes(o.task)?20:1000,o.limit??(o.task==='composition'?7:10))),seed=o.seed??0;
  const add=(w:Word,p:Display,r:Display,suffix='',expected?:boolean,members:Word[]=[])=>{const checked=combineMaterial(w,members,policy);if(checked)result.push(entry(o.task,w.id+suffix,p,r,checked,expected));};
  if(['composition','neighbors','comparison','parity','number-quantity'].includes(o.task)){
@@ -74,11 +74,15 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
    for(const r of relations){
     if(!permitted(r.characteristicness))continue;
     let label=r.label;
-    if(o.task==='voice'){label=r.forms?.present_3sg||'';if(!label)continue;}
+    if(o.task==='voice'){label=r.forms?.present_3sg||'';if(!label)continue;} if(o.task==='object-action'){label=r.forms?.present_3sg||r.label;}
     candidates.push({word:w,target:r.targetId,label,all:new Set(relations.map(x=>x.targetId))});
    }
    candidates.push(...scoped);
   }
+  // Choose from all verified alternatives, not permanently the first edge in the dictionary.
+  // Keep one unambiguous partner per visible face for pair games.
+  const hash=(s:string)=>{let h=(2166136261+seed)>>>0;for(const ch of s){h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;}return h;};
+  candidates.sort((a,b)=>hash(a.word.id+':'+a.target+':'+(a.variantId||''))-hash(b.word.id+':'+b.target+':'+(b.variantId||'')));
   const chosen:typeof candidates=[];
   for(const c of candidates){
    const target=byId.get(c.target);
@@ -87,9 +91,9 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
    const checked=combineMaterial(c.word,target?[formMaterial(target,c.label)]:[],policy);
    if(!checked)continue;
    c.word=checked;
-   if(o.game!=='sorting'&&chosen.some(p=>p.word.id===c.word.id&&p.variantId===c.variantId))continue;
+   if(['memory','matching'].includes(o.game)&&chosen.some(p=>p.word.id===c.word.id&&p.variantId===c.variantId))continue;
    if(['memory','matching'].includes(o.game)&&chosen.some(p=>p.target===c.target||p.all.has(c.target)||c.all.has(p.target)))continue;
-   chosen.push(c);const p=wordDisplay(c.word,o),r=text(c.label),reverse=!!o.reverse!==(o.task==='property-object');
+   chosen.push(c);const p=wordDisplay(c.word,o),r=o.task==='tool-action'&&o.presentation==='image'&&target?.variants?.[0]?{kind:'image' as const,src:target.variants[0].src,label:target.label}:text(c.label),reverse=!!o.reverse!==(o.task==='property-object');
    if(o.game==='sorting'){const row=entry(o.task,reverse?c.target:c.word.id+(c.variantId?':'+c.variantId:''),reverse?r:p,reverse?p:r,c.word);row.exercise!.sourceId=reverse?c.target:c.word.id;result.push(row);}
    else add(c.word,reverse?r:p,reverse?p:r,':'+c.target+(c.variantId?':'+c.variantId:''));
   }
@@ -147,6 +151,23 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
   if(o.task==='object-shape')for(const v of w.variants||[])for(const fact of v.depictedFacts||[]){if(fact.kind==='attribute'&&fact.polarity==='present'&&fact.facet==='shape'){
    const names:Record<string,string>={'круглый':'circle','квадратный':'square','треугольный':'triangle','прямоугольный':'rectangle','овальный':'oval'};if(names[fact.label])add(w,{kind:'image',src:v.src,label:w.label},{kind:'shape',shape:names[fact.label]},':'+v.id);
   }}
+  if(o.task==='cases'){
+   const suffix:Record<string,string>={nom:'nomn',gen:'gent',dat:'datv',acc:'accs',ins:'ablt',prep:'loct'};
+   for(const frame of w.government||[])for(const id of frame.participants){
+    const participant=byId.get(id),k=suffix[frame.case];if(!participant||!k)continue;
+    const forms=participant.inflections||{},singular=!!forms.nomn_sing;
+    const inflected=forms[k+(singular?'_sing':'_plur')];if(!inflected)continue;
+    const prefix=w.label+(frame.preposition?' '+frame.preposition:'');
+    add(w,text(prefix+' ('+participant.label+')'),text(prefix+' '+inflected),':'+id+':'+frame.case+':'+frame.preposition,undefined,[formMaterial(participant,inflected)]);
+   }
+  }
+  if(o.task==='riddles'){
+   for(const r of w.riddles||[]){
+    const v=r.variantId?w.variants?.find(v=>v.id===r.variantId):w.variants?.[0];
+    if(o.presentation==='image'&&!v)continue;
+    add(w,text(r.text),o.presentation==='image'&&v?{kind:'image',src:v.src,label:w.label}:text(r.answer),':'+r.id);
+   }
+  }
   if(o.task==='translation'){
    const t=w.translations?.[o.language||'en'];if(!t||t.disputed||!t.text)continue;
    const articleAllowed=t.countable!==false&&(t.number!=='plural'||['fr','es'].includes(o.language||'en'));
@@ -156,7 +177,7 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
  }
  if(o.task==='same-first'||o.task==='same-last'){
   const index=new Map<string,Word[]>();for(const w of source){const sound=o.task==='same-first'?w.phonemes?.[0]:w.phonemes?.at(-1);if(sound)(index.get(sound)||index.set(sound,[]).get(sound)!).push(w);}
-  for(const [sound,values]of index){const a=values[0],b=values.find(w=>w.id!==a.id&&w.label!==a.label&&w.variants?.[0]?.src!==a.variants?.[0]?.src);if(b)add(a,wordDisplay(a,o),wordDisplay(b,o),':'+sound,undefined,[b]);}
+  for(const [sound,values]of index){const start=((seed%values.length)+values.length)%values.length,ordered=[...values.slice(start),...values.slice(0,start)];const a=ordered[0],b=ordered.find(w=>w.id!==a.id&&w.label!==a.label&&w.variants?.[0]?.src!==a.variants?.[0]?.src);if(b)add(a,wordDisplay(a,o),wordDisplay(b,o),':'+sound,undefined,[b]);}
  }
  const classified=isBinaryGame(o.game)&&isTargetClassification(o.task);
  const filtered=classified?result.map(w=>({...w,exercise:{...w.exercise!,expected:o.target===undefined?undefined:w.exercise!.group===o.target}})):result.filter(w=>!o.target||w.exercise!.group===o.target);

@@ -17,7 +17,23 @@ const scopedIndex=scoped.build(db);
 const semantic=require('./semantic-review.cjs').validateExport(db);
 const relationById=new Map(db.relations.map(r=>[r.id,r]));
 const relationIndex=new Map(),entryIndex=new Map(db.entries.map(e=>[e.id,e]));
-for(const r of semantic.relations){const rows=relationIndex.get(r.subject_id)||[];const target=entryIndex.get(r.object_id);rows.push({type:r.type,targetId:r.object_id,label:target.lemma,characteristicness:relationById.get(r.id)?.characteristicness,forms:require('./library-generation-data.cjs').generationData(target).forms});relationIndex.set(r.subject_id,rows);}
+const generatedById=new Map(db.entries.map(e=>[e.id,require('./library-generation-data.cjs').generationData(e)]));
+function addEdge(subject,target,type,characteristicness){
+ const rows=relationIndex.get(subject)||[],entry=entryIndex.get(target);
+ if(!entry||rows.some(r=>r.type===type&&r.targetId===target))return;
+ rows.push({type,targetId:target,label:entry.lemma,characteristicness,forms:generatedById.get(target).forms});relationIndex.set(subject,rows);
+}
+for(const r of semantic.relations){
+ const characteristicness=relationById.get(r.id)?.characteristicness;
+ addEdge(r.subject_id,r.object_id,r.type,characteristicness);
+ if(r.inverse_type)addEdge(r.object_id,r.subject_id,r.inverse_type,characteristicness);
+}
+const grammarByVerb=new Map();
+for(const frame of require('./grammar-review.cjs').validateFrames(db).frames){
+ const rows=grammarByVerb.get(frame.verb_id)||[];
+ rows.push(...frame.roles.map(r=>({case:r.case,preposition:r.preposition,role:r.role,participants:r.allowed_entry_ids})));
+ grammarByVerb.set(frame.verb_id,rows);
+}
 for(const family of semantic.families)for(const adult of [...new Set([family.male_id,family.female_id,family.adult_id])])if(adult&&family.offspring_id){const rows=relationIndex.get(adult)||[],target=entryIndex.get(family.offspring_id);rows.push({type:'offspring',targetId:target.id,label:target.lemma,characteristicness:'characteristic'});relationIndex.set(adult,rows);}
 function exportVariant(v){const depictedFacts=scopedIndex.variant(v);return {id:v.id,src:v.src,bounds:v.bounds,lexicalContext:v.lexical_context,scopedRelations:v.scoped_relations,depictedCount:require('./library-quantity-observations.cjs').depictedCount(v),...(depictedFacts?{depictedFacts}:{})};}
 const genericParents=new Map();
@@ -74,6 +90,8 @@ const entries=db.entries.map(e=>{
   id:e.id,label:e.lemma,meaning:e.meaning||null,relations:relationIndex.get(e.id)||[],translations:e.translations,
   stressSyllable:editorial?.stress_syllable??null,stressedVowel:editorial?.stressed_vowel?.toLocaleLowerCase('ru')??null,syllableCount:editorial?.syllable_count??null,
   dataDisputed:generated.disputed,
+  ...(grammarByVerb.has(e.id)?{government:grammarByVerb.get(e.id)}:{}),
+  ...(e.riddles?.length?{riddles:e.riddles.filter(r=>r.status==='accepted'&&r.editorial_review?.status==='accepted'&&r.word_id===e.id&&typeof r.text==='string'&&r.text.trim()&&typeof r.answer==='string'&&r.answer.trim()).map(r=>({id:r.id,text:r.text,answer:r.answer,...(r.answer_illustration?{variantId:r.answer_illustration.variant_id}:{})}))}:{}),
   formMaterials:formMaterials(e),
   ...(scopedIndex.byWord.has(e.id)?{semanticFacts:scopedIndex.byWord.get(e.id)}:{}),
   ...(e.part_of_speech==='adjective'||e.legacy_source?.raw?.part_of_speech==='adjective'?{attributeFacet:scoped.facet(e)}:{}),
