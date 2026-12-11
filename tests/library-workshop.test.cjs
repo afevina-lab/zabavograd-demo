@@ -12,3 +12,26 @@ test('canonical detail preserves values, exact relations and per-language covera
  for(const row of result.catalog.rows)assert.deepEqual(Object.keys(row.status).sort(),Object.keys(result.catalog.labels).sort());
 });
 test('false and zero remain explicit values rather than empty placeholders',()=>{assert.equal(present(false),true);assert.equal(present(0),true);assert.equal(present([]),false);assert.equal(present(null),false)});
+
+test('stage exact artwork facts, preserve unrelated facts and reject stale artwork',()=>{
+ const {apply}=require('../scripts/apply-library-workshop.cjs'),sha='a'.repeat(64),asset='b'.repeat(64);
+ const e={id:'a',lemma:'кот',meaning:null,illustrations:{senses:[{id:'s',variants:[{id:'v',src:'/assets/cat.webp'}]}]}};
+ const red={id:'red',lemma:'красный',kind:'word',part_of_speech:'adjective',categories:[{path:'Признаки/Цвета'}]};
+ const db={entries:[e,red]},op={id:'a',lemma:'кот',meaning:null,source_sha256:sha,kind:'image_observation',target:{sense_id:'s',variant_id:'v',src:'/assets/cat.webp',asset_sha256:asset},expect:null,value:{color:['red']}};
+ const packet={format:'zabavograd-workshop-request-v1',request_id:'test',operations:[op]};
+ const next=apply(db,packet,{assetHash:()=>asset});
+ assert.equal(next.db.entries[0].illustrations.senses[0].variants[0].visual_observations.facts[0].value_id,'red');
+ assert.equal(e.illustrations.senses[0].variants[0].visual_observations,undefined);
+ assert.throws(()=>apply(db,packet,{assetHash:()=>sha}),/Artwork changed/);
+ assert.throws(()=>apply(next.db,packet,{assetHash:()=>asset}),/Observations changed/);
+});
+test('manual riddle additions respect exact entry and ten-item cap; note is retained separately',()=>{
+ const {apply}=require('../scripts/apply-library-workshop.cjs'),e={id:'a',lemma:'кот',meaning:null},db={entries:[e]},base={id:'a',lemma:'кот',meaning:null,source_sha256:'a'.repeat(64)};
+ const op={...base,kind:'riddle_add',expect:[],value:{text:'Кто мурлычет?',answer:'кот',source:'Авторская'}};
+ const note={...base,kind:'editorial_decision',value:'Проверить значение'};
+ const packet={format:'zabavograd-workshop-request-v1',request_id:'test',operations:[op,note]};
+ const next=apply(db,packet);
+ assert.equal(next.db.entries[0].riddles[0].eligible_for_games,false);assert.equal(next.decisions.length,1);assert.equal(e.riddles,undefined);
+ assert.throws(()=>apply(next.db,packet),/Riddles changed/);
+ assert.throws(()=>apply(db,packet,{denied:[{text:'Кто мурлычет?'}]}),/rejected/);
+});
