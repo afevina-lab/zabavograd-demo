@@ -1,0 +1,465 @@
+{
+  "eligible": 4366,
+  "classified": 4307,
+  "pictured": 654,
+  "picturedClassified": 651,
+  "excluded": 272,
+  "missing": [
+    {
+      "id": "ru-r-add-d0b7d0b0d180d0bed181d0bbd0b8",
+      "lemma": "заросли",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "ru-r-add-d18ed0bfd0b8d182d0b5d180",
+      "lemma": "юпитер",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "ru-r-add-d0b2d0b5d0bdd0b5d180d0b0",
+      "lemma": "венера",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "ru-r-add-d0bcd0b5d180d0bad183d180d0b8d0b9",
+      "lemma": "меркурий",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "ru-r-add-d181d0b0d182d183d180d0bd",
+      "lemma": "сатурн",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "ru-r-add-d0bfd180d0bed0b2d0bed0b4",
+      "lemma": "провод",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "lex-v2-d0b2d0bed180d0bed0bd",
+      "lemma": "ворон",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "lex-v2-d0b3d183d0bfd0bfd0b8",
+      "lemma": "гуппи",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "lex-v2-d0bad0b0d0b1d0b0d0bdd0b8d185d0b0",
+      "lemma": "кабаниха",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "lex-v2-d0bcd0b5d0b4d181d0b5d181d182d180d0b0",
+      "lemma": "медсестра",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "lex-v2-d0bed0bbd0b5d0bdd0b8d185d0b0",
+      "lemma": "олениха",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "lex-v2-d181d183d180d0b8d0bad0b0d182",
+      "lemma": "сурикат",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "lex-v2-d182d180d0b5d181d0bad0b0",
+      "lemma": "треска",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "ru-plant-20261104-d0b1d0b0d0bed0b1d0b0d0b1",
+      "lemma": "баобаб",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "ru-plant-20261104-d0bfd0bed0b4d181d0bdd0b5d0b6d0bdd0b8d0ba",
+      "lemma": "подснежник",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "ru-plant-20261104-d0b8d180d0b8d181",
+      "lemma": "ирис",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "ru-plant-20261104-d0bcd0bed0bdd181d182d0b5d180d0b0",
+      "lemma": "монстера",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "ru-plant-20261104-d0bad0b0d0bbd0b0d0bdd185d0bed18d",
+      "lemma": "каланхоэ",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "ru-plant-20261104-d182d0bed0bbd181d182d18fd0bdd0bad0b0",
+      "lemma": "толстянка",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "ru-plant-20261104-d0bbd0b8d187d0b8",
+      "lemma": "личи",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "ru-plant-20261104-d185d0b2d0bed18f",
+      "lemma": "хвоя",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "ru-home-20261105-dfa4b2aa",
+      "lemma": "замок",
+      "pictured": true,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "ru-home-20261105-b663f83",
+      "lemma": "овощечистка",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "ru-action-20261109-0119",
+      "lemma": "отжимать",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "ru-noun-20261109-0004",
+      "lemma": "джинсы",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "ru-attr-20261109-168",
+      "lemma": "уже",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "image-pack-20261114-b0e3e8a40c2c",
+      "lemma": "пиджак",
+      "pictured": true,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "modular-noun-d94e5d30943ddc81fc29dcd2",
+      "lemma": "джип",
+      "pictured": true,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "modular-noun-167ab8d3a355d669a509b81f",
+      "lemma": "петля",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "core-lex-f47776ceb727bc98bf994240",
+      "lemma": "сорок",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "candidate-lex-6770cc56d838a8d8dbd90831",
+      "lemma": "вообще",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "candidate-lex-81f475ac73b6261225f1fedb",
+      "lemma": "волос",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "candidate-lex-bd07067e9c84836c1778f576",
+      "lemma": "трусы",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "candidate-lex-73435a77fc9c0a45820efb68",
+      "lemma": "отсюда",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "candidate-lex-360b4382fffe819d49800d07",
+      "lemma": "сила",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "candidate-lex-ba672cd53d1c97b947109378",
+      "lemma": "наоборот",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "candidate-lex-022632d9997e96e560dfaf7d",
+      "lemma": "душа",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "candidate-lex-26cd431a1c3f2b1aa323016e",
+      "lemma": "вдвоём",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "candidate-lex-831fc67f1e00b553943ee86d",
+      "lemma": "вина",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "candidate-lex-59fc512222bf902e5785a519",
+      "lemma": "зоопарк",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "candidate-lex-4c3b81b9c8c76322114066dc",
+      "lemma": "стрелка",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "candidate-lex-69e63e890eda6085ae6385cc",
+      "lemma": "сообщить",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "candidate-lex-2e7a29cc520bc4b1f046e8d1",
+      "lemma": "ничья",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "candidate-lex-b10fc4e67af4677f34bd0bbd",
+      "lemma": "мести",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "candidate-lex-1d24da39d19b2224d7663356",
+      "lemma": "щи",
+      "pictured": false,
+      "reason": "outside_approved_structure_taxonomy"
+    },
+    {
+      "id": "candidate-lex-83bb66acb299fe4ba2169961",
+      "lemma": "уха",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "candidate-lex-6c3687376362c9560cc9d8ed",
+      "lemma": "поджечь",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "candidate-lex-50fc0e221825ae90264c0140",
+      "lemma": "фотоаппарат",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "candidate-lex-18a994590bc8e6d33456c887",
+      "lemma": "хоккеист",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "candidate-lex-eb9711445f7684a2ba5dc883",
+      "lemma": "подземный",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "candidate-lex-642a40bb0a134ae7404cb0bb",
+      "lemma": "фортепиано",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "candidate-lex-2059d708107f0fad9b36c0bd",
+      "lemma": "спортзал",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "candidate-lex-9506ce2240ff6ac7e2f009d7",
+      "lemma": "джунгли",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "candidate-lex-8510eec1bd7743fc628d73fc",
+      "lemma": "стоящий",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "candidate-lex-358ab01a4c4d85b2d2a922e0",
+      "lemma": "пообещать",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "candidate-lex-85254d53442eb5ba83e14da9",
+      "lemma": "пасти",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "candidate-lex-dff16c1b9257a7c0d4c42b17",
+      "lemma": "сообразить",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "candidate-lex-45682d0a92ba362a3b334d40",
+      "lemma": "суша",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    },
+    {
+      "id": "sense-57d9eb1e31825f8567f5994b",
+      "lemma": "стрелка",
+      "pictured": false,
+      "reason": "phonetics_missing"
+    }
+  ],
+  "byCode": {
+    "1": 135,
+    "2": 171,
+    "3": 158,
+    "4": 431,
+    "5": 209,
+    "6": 283,
+    "7": 334,
+    "8": 276,
+    "9": 419,
+    "10": 232,
+    "11": 128,
+    "12": 63,
+    "13": 216,
+    "14": 100,
+    "15": 51,
+    "5.1": 78,
+    "14.1": 76,
+    "6.2": 33,
+    "10.1": 54,
+    "6.1": 172,
+    "13.1": 73,
+    "14.2": 253,
+    "12.1": 30,
+    "14.3": 138,
+    "15.1": 115,
+    "12.2": 17,
+    "13.2": 20,
+    "10.2": 41,
+    "12.3": 1
+  },
+  "byLevel": {
+    "medium": 1576,
+    "simple": 895,
+    "complex": 1467,
+    "very_complex": 369
+  },
+  "corrections": [
+    {
+      "id": "ru-r-031",
+      "lemma": "компьютер",
+      "computed": "10.1",
+      "approved": "10.1"
+    },
+    {
+      "id": "ru-r-054",
+      "lemma": "подарок",
+      "computed": "7",
+      "approved": "7"
+    },
+    {
+      "id": "ru-r-056",
+      "lemma": "портфель",
+      "computed": "13.1",
+      "approved": "13.1"
+    }
+  ],
+  "changed": 4307,
+  "stage": {
+    "changed": 4307,
+    "status": "validated_candidate_not_approved",
+    "source_sha256": "07864e41ccd9e43b5aba5ce7e9df08f9e21051e532fa0230b1d2e484486124a3",
+    "result_source_sha256": "59dbbd31191d0defea1ba7099ce8c6cd1b8fe5e715d3b8c0741a9b4defc6a27b",
+    "delta": {
+      "added": [],
+      "removed": [],
+      "modified": [
+        "entries/phonetics/00.json",
+        "entries/phonetics/01.json",
+        "entries/phonetics/02.json",
+        "entries/phonetics/03.json",
+        "entries/phonetics/04.json",
+        "entries/phonetics/05.json",
+        "entries/phonetics/06.json",
+        "entries/phonetics/07.json",
+        "entries/phonetics/08.json",
+        "entries/phonetics/09.json",
+        "entries/phonetics/0a.json",
+        "entries/phonetics/0b.json",
+        "entries/phonetics/0c.json",
+        "entries/phonetics/0d.json",
+        "entries/phonetics/0e.json",
+        "entries/phonetics/0f.json",
+        "entries/phonetics/10.json",
+        "entries/phonetics/11.json",
+        "entries/phonetics/12.json",
+        "entries/phonetics/13.json",
+        "entries/phonetics/14.json",
+        "entries/phonetics/15.json",
+        "entries/phonetics/16.json",
+        "entries/phonetics/17.json",
+        "entries/phonetics/18.json",
+        "entries/phonetics/19.json",
+        "entries/phonetics/1a.json",
+        "entries/phonetics/1b.json",
+        "entries/phonetics/1c.json",
+        "entries/phonetics/1d.json",
+        "entries/phonetics/1e.json",
+        "entries/phonetics/1f.json"
+      ]
+    }
+  }
+}
