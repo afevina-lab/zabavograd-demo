@@ -58,12 +58,12 @@ function card(id,kind,p,motif,options={}){
 }
 function renderFan(){
  if(!config)return;
- const pal=state[active];
+ const setupVisible=!q('#setup').hidden;const themeId=document.documentElement.dataset.theme;const setupTheme=getTheme(themeId==='children-room'?'room':themeId)||getTheme('forest');const pal=setupVisible?setupTheme[2]:state[active];const motif=setupVisible?config.defaultMotif:selectedMotif;
  for(const item of document.querySelectorAll('.fan-item')){
   const face=item.querySelector('.face'),name=item.dataset.face,kind=item.dataset.renderKind||(name==='back'?'number':'picture');
   const old=face.querySelector('.fan-card-art');if(old)old.remove();
   const layer=document.createElement('span');layer.className='fan-card-art';layer.setAttribute('aria-hidden','true');
-  layer.innerHTML=card('fan-'+name,kind,pal,selectedMotif,{caption:false,footer:name==='center'&&kind==='picture'&&!q('.caption-toggle').hidden,word:document.querySelector('#syllables').checked?(item.closest('.fan').dataset.syllables||'ли-са'):(item.closest('.fan').dataset.word||'лиса'),image:item.closest('.fan').dataset.image,number:1});
+  layer.innerHTML=card('fan-'+name,kind,pal,motif,{caption:false,footer:name==='center'&&kind==='picture'&&!q('.caption-toggle').hidden,word:document.querySelector('#syllables').checked?(item.closest('.fan').dataset.syllables||'ли-са'):(item.closest('.fan').dataset.word||'лиса'),image:item.closest('.fan').dataset.image,number:1});
   face.prepend(layer);face.classList.add('shared-card-render');
  }
 }
