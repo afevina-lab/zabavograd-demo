@@ -1,24 +1,26 @@
 import type {ExerciseTask,Mechanic} from './exercise-types.ts';
-const pair:Mechanic[]=['memory','matching','transformations'],classify:Mechanic[]=['matching','sorting'];
+const pair:Mechanic[]=['memory','matching','transformations'];
+const revealAndClassify:Mechanic[]=['memory','matching','sorting','transformations'];
+const binaryClassify:Mechanic[]=['matching','sorting','transformations','conveyor'];
 const task=(id:string,module:string,category:string,title:string,games:Mechanic[],requires:string[]=[],status:ExerciseTask['status']='available'):ExerciseTask=>({id,module,category,title,games,requires,status,materialParameters:['categoryPaths','sourceId'],assignmentParameters:['target','sound','level','limit','reverse'],displayParameters:['presentation','captions','quantityPictures','heterogeneous'],presentations:['one-many','speech-count','whose-trace'].includes(id)?['image']:['word','image'],answerCheck:'explicit-target'});
 /** One stable task ID; topics are material parameters, and games are compatibility. */
 export const exerciseTasks:ExerciseTask[]=[
- task('sound-analysis','Фонематические процессы','Звуковой анализ','Звуковой анализ',classify,['phonemes']),
- task('sound-count','Фонематические процессы','Звуковой анализ','Количество звуков',classify,['phonemes']),
- task('syllable-count','Грамота','Слоговой анализ','Количество слогов',['matching','sorting','transformations'],['syllables']),
- task('syllable-schema','Грамота','Слоговой анализ','Слоговая схема',classify,['syllables']),
+ task('sound-analysis','Фонематические процессы','Звуковой анализ','Звуковой анализ',revealAndClassify,['phonemes']),
+ task('sound-count','Фонематические процессы','Звуковой анализ','Количество звуков',[...revealAndClassify,'conveyor'],['phonemes']),
+ task('syllable-count','Грамота','Слоговой анализ','Количество слогов',[...revealAndClassify,'conveyor'],['syllables']),
+ task('syllable-schema','Грамота','Слоговой анализ','Слоговая схема',revealAndClassify,['syllables']),
  task('stressed-vowel','Грамота','Ударение','Ударный гласный — слово',[...pair,'sorting'],['stress']),
- task('first-sound','Фонематические процессы','Звуки слова','Первый звук',[...classify,'transformations'],['phonemes']),
- task('last-sound','Фонематические процессы','Звуки слова','Последний звук',[...classify,'transformations'],['phonemes']),
- task('same-first','Фонематические процессы','Звуки слова','Одинаковый первый звук',['matching'],['phonemes']),
- task('same-last','Фонематические процессы','Звуки слова','Одинаковый последний звук',['matching'],['phonemes']),
- task('vowel-consonant','Фонематические процессы','Классификация звуков','Гласный или согласный',['sorting'],['phonemes']),
- task('hard-soft','Фонематические процессы','Дифференциация','Твёрдый или мягкий',['sorting'],['phonemes']),
- task('voiced-voiceless','Фонематические процессы','Дифференциация','Звонкий или глухой',['sorting'],['phonemes']),
- task('sound-presence','Фонематические процессы','Дифференциация','Есть звук — нет звука',['sorting','conveyor'],['phonemes']),
+ task('first-sound','Фонематические процессы','Звуки слова','Первый звук',[...revealAndClassify,'conveyor'],['phonemes']),
+ task('last-sound','Фонематические процессы','Звуки слова','Последний звук',[...revealAndClassify,'conveyor'],['phonemes']),
+ task('same-first','Фонематические процессы','Звуки слова','Одинаковый первый звук',pair,['phonemes']),
+ task('same-last','Фонематические процессы','Звуки слова','Одинаковый последний звук',pair,['phonemes']),
+ task('vowel-consonant','Фонематические процессы','Классификация звуков','Гласный или согласный',binaryClassify,['phonemes']),
+ task('hard-soft','Фонематические процессы','Дифференциация','Твёрдый или мягкий',binaryClassify,['phonemes']),
+ task('voiced-voiceless','Фонематические процессы','Дифференциация','Звонкий или глухой',binaryClassify,['phonemes']),
+ task('sound-presence','Фонематические процессы','Дифференциация','Есть звук — нет звука',binaryClassify,['phonemes']),
  task('one-many','Речь','Словоизменение','Один — много',pair,['plural','images']),
  task('diminutive','Речь','Словообразование','Назови ласково',pair,['diminutive','images']),
- task('gender','Речь','Словоизменение','Род и число',['sorting','transformations'],['gender']),
+ task('gender','Речь','Словоизменение','Род и число',[...revealAndClassify,'conveyor'],['gender']),
  task('part-whole','Речь','Лексические отношения','Часть — целое',[...pair,'sorting'],['part_of']),
  task('whose-trace','Речь','Лексические отношения','Кто оставил след?',[...pair,'sorting'],['images','belongs_to']),
  task('dwelling','Речь','Лексические отношения','Кто где живёт',[...pair,'sorting'],['dwells_in']),
@@ -33,16 +35,19 @@ export const exerciseTasks:ExerciseTask[]=[
  task('synonyms','Речь','Значения слов','Синонимы',pair,['synonym']),
  task('antonyms','Речь','Значения слов','Антонимы',pair,['antonym']),
  task('speech-count','Речь','Словоизменение','Посчитай',['transformations'],['count_forms','gender','images']),
- task('composition','Математика','Числа','Состав числа',['matching','transformations','conveyor']),
+ task('composition','Математика','Числа','Состав числа',['memory','matching','transformations','conveyor']),
  task('number-quantity','Математика','Числа','Число — количество',[...pair,'sorting'],['images']),
- task('neighbors','Математика','Числа','Соседи числа',['matching','transformations']),
+ task('neighbors','Математика','Числа','Соседи числа',pair),
  task('comparison','Математика','Сравнение','Больше — меньше — равно',['sorting','conveyor','transformations']),
- task('parity','Математика','Числа','Чётные и нечётные',['sorting']),
+ task('parity','Математика','Числа','Чётные и нечётные',binaryClassify),
  task('figure-name','Математика','Форма','Фигура — название',[...pair,'sorting']),
  task('object-shape','Математика','Форма','Форма предмета — фигура',[...pair,'sorting'],['pictured_shape']),
  task('translation','Иностранные языки','Лексика','Перевод слов',pair,['translation']),
  ...['schema-coloring','cases','adjective-agreement','verb-forms','made-of','object-action','tool-action','ordinal-count','number-sequence'].map(id=>task(id,'Резерв','Запланировано',id,[],[],'disabled')),
 ];
 export const taskById=(id:string)=>exerciseTasks.find(t=>t.id===id);
-export function compatibleTask(id:string,game:Mechanic){const task=taskById(id);return task?.status==='available'&&task.games.includes(game);}
+export const isBinaryGame=(game:Mechanic)=>game==='conveyor'||game==='maze';
+/** These rules classify only explicit, calculated answers; absence of a lexical fact is not a negative. */
+export const isTargetClassification=(id:string)=>['sound-count','syllable-count','first-sound','last-sound','vowel-consonant','hard-soft','voiced-voiceless','gender','parity'].includes(id);
+export function compatibleTask(id:string,game:Mechanic){const task=taskById(id);return task?.status==='available'&&task.games.includes(game==='maze'?'conveyor':game);}
 export const learningModes=[['any','Без темы'],['lexical','Лексика'],['automation','Звуки'],['reading','Чтение'],['structure','Слоговая структура'],['math','Математика'],['exercise','Учебные упражнения'],['saved','Мои наборы']] as const;
