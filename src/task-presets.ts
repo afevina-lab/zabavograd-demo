@@ -1,7 +1,7 @@
 import {publicTopicPath,vocabularyTopic,topicDisplayTitle,mostSpecificCategories,isDefaultOffTopic} from './settings/topic-navigation.ts';
 import {defaultPresentation} from './task-material-policy.ts';
 import type {Mechanic} from './exercise-types.ts';
-import {availableExerciseTasks,generateExerciseWords} from './exercise-generator.ts';
+import {availableExerciseTasks,generateExerciseWords,exercisePresetOptions} from './exercise-generator.ts';
 import {syllableStructureDescriptions} from './syllable-structure.ts';
 import {initialLearning,defaultSoundRule,confirmSoundSelection,groups,type Learning} from './learning.ts';
 import {alphabet,type ContentKind} from './reading.ts';
@@ -11,7 +11,6 @@ export type TaskPreset={perception?:'same'|'outline'|'silhouette';game?:Mechanic
 const normalize=(value:string)=>value.toLocaleLowerCase('ru').replaceAll('ё','е').replaceAll('’',"'").trim();
 const settings=(types:number[],untyped=false):Filters=>({...defaultFilters,types,untyped});
 export function buildTaskPresets(words:Word[],game:Mechanic='memory'):TaskPreset[]{
- if(game==='maze')return buildTaskPresets(words,'conveyor');
  const index=new Map<string,{paths:Set<string>;ids:Set<string>;pictures:Set<string>}>();
  for(const word of words)for(const leaf of mostSpecificCategories(word.categories||[])){const publicPath=publicTopicPath(leaf);if(!publicPath)continue;const parts=publicPath.split('/');for(let n=1;n<=parts.length;n++){const path=parts.slice(0,n).join('/'),node=index.get(path)||{paths:new Set<string>(),ids:new Set<string>(),pictures:new Set<string>()};if(isDefaultOffTopic(leaf)&&!isDefaultOffTopic(path))continue;node.paths.add(leaf);node.ids.add(word.id);if(word.variants?.length)node.pictures.add(word.id);index.set(path,node)}}
  const presets:TaskPreset[]=[];
@@ -39,7 +38,7 @@ export function buildTaskPresets(words:Word[],game:Mechanic='memory'):TaskPreset
  Object.entries(syllableStructureDescriptions).forEach(([key,description])=>{const type=Number(key),pool=words.filter(w=>w.type===type),images=pool.filter(w=>w.variants?.length);presets.push({id:'structure:'+type,kind:'structure',title:'Слоговая структура · '+type+' тип',description,learning:{...initialLearning,mode:'structure'},filters:settings([type]),presentation:'pictures',count:Math.max(3,Math.min(6,images.length>=3?images.length:pool.length))})});
  for(const [id,label,operations] of [['add','Сложение',{add:true,subtract:false}],['subtract','Вычитание',{add:false,subtract:true}],['mixed','Сложение и вычитание',{add:true,subtract:true}],['multiply','Умножение',{add:false,subtract:false,multiply:true}],['divide','Деление',{add:false,subtract:false,divide:true}]] as const)for(const target of [10,5,20])presets.push({id:'math:'+id+':'+target,kind:'math',title:label+' до '+target,description:'Примеры · '+label+' в пределах '+target,learning:{...initialLearning,mode:'math',math:{kind:'examples',target,...operations}},filters:{...defaultFilters},presentation:'words',count:6});
  for(const task of availableExerciseTasks(words,game)){
-  const options={task:task.id,game,level:'positions' as const,sound:task.id==='voiced-voiceless'?'б':'с',limit:7,limitManual:false};
+  const options=exercisePresetOptions(words,task.id,game)!;
   const rows=generateExerciseWords(words,options),learning:Learning={...initialLearning,mode:'exercise',exercise:options};
   const answers=[...new Set(rows.map(w=>w.exercise!.group))];
   const sorting=game==='sorting'?answers.filter(answer=>rows.filter(w=>w.exercise!.group===answer).length>=2).slice(0,4).map(answer=>({name:answer,learning:{...learning,exercise:{...options,target:answer}},count:Math.min(4,rows.filter(w=>w.exercise!.group===answer).length)})):undefined;

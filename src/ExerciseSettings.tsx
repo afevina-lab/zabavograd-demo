@@ -6,26 +6,31 @@ import {GameSelect} from './GameSelect.tsx';
 import {Choice} from './visual/primitives/Choice.tsx';
 import {matchesTopicSelection} from './settings/topic-navigation.ts';
 import {CategoryPicker} from './CategoryPicker.tsx';
-import {availableExerciseTasks,generateExerciseWords,countingImage} from './exercise-generator.ts';
-import {taskById,compatibleTask} from './task-registry.ts';
+import {availableExerciseTasks,generateExerciseWords,countingImage,classificationTargets,exercisePresetOptions} from './exercise-generator.ts';
+import {taskById,compatibleTask,isBinaryGame,isTargetClassification} from './task-registry.ts';
 import type {Learning} from './learning.ts';
 import type {Word} from './material-types.ts';
 import type {ExerciseOptions,Mechanic} from './exercise-types.ts';
 export function ExerciseSettings({words,l,setL,game,groupIndex=0,allowTaskSelection=false}:{words:Word[];l:Learning;setL:(l:Learning)=>void;game:Mechanic;groupIndex?:number;allowTaskSelection?:boolean}){
  const needsTasks=allowTaskSelection||!l.exercise?.task;
  const tasks=useMemo(()=>needsTasks?availableExerciseTasks(words,game):[],[words,game,needsTasks]);
- const raw:ExerciseOptions=l.exercise||{task:tasks[0]?.id||'',game,level:'positions',sound:'с'};
+ const raw:ExerciseOptions=l.exercise||exercisePresetOptions(words,tasks[0]?.id||'',game)||{task:'',game,level:'positions',sound:'с'};
  const o:ExerciseOptions={...raw,limit:effectiveExerciseLimit(raw,l.materialDifficulty??6)};
  const update=(part:Partial<ExerciseOptions>)=>setL({...l,exercise:{...raw,...part,game}});
- useEffect(()=>{if(!o.task&&tasks.length)update({task:tasks[0].id});else if(o.game!==game)update({});},[o.task,o.game,game,tasks.length]);
- const scopedWords=useMemo(()=>game!=='sorting'?[]:l.categoryPaths?.length?words.filter(w=>matchesTopicSelection(w.categories,l.categoryPaths!,l.categoryPathsExact)):words,[game,words,l.categoryPaths,l.categoryPathsExact]);
- const answers=useMemo(()=>game==='sorting'?[...new Set(generateExerciseWords(scopedWords,{...o,target:undefined,game}).map(w=>w.exercise!.group))]:[],[scopedWords,JSON.stringify(o),game]);
- useEffect(()=>{if(game==='sorting'&&answers.length&&!o.target)update({target:answers[groupIndex%answers.length]});},[game,o.task,answers.join('|'),o.target]);
+ useEffect(()=>{if(!o.task&&tasks.length)update(exercisePresetOptions(words,tasks[0].id,game)||{task:tasks[0].id});else if(o.game!==game)update({});},[o.task,o.game,game,tasks.length]);
+ const binaryTarget=isBinaryGame(game)&&isTargetClassification(o.task),needsAnswers=game==='sorting'||binaryTarget;
+ const scopedWords=useMemo(()=>!needsAnswers?[]:l.categoryPaths?.length?words.filter(w=>matchesTopicSelection(w.categories,l.categoryPaths!,l.categoryPathsExact)):words,[needsAnswers,words,l.categoryPaths,l.categoryPathsExact]);
+ const answers=useMemo(()=>{
+  if(!needsAnswers)return [];
+  const rows=generateExerciseWords(scopedWords,{...o,target:undefined,game},undefined,words);
+  return binaryTarget?classificationTargets(rows):[...new Set(rows.map(w=>w.exercise!.group))];
+ },[scopedWords,JSON.stringify(o),game,needsAnswers,binaryTarget,words]);
+ useEffect(()=>{if(needsAnswers&&answers.length&&(!o.target||binaryTarget&&!answers.includes(o.target)))update({target:answers[groupIndex%answers.length]});},[game,o.task,answers.join('|'),o.target,needsAnswers,binaryTarget,groupIndex]);
  const modules=[...new Set(tasks.map(t=>t.module))],task=taskById(o.task);
  const soundOptions=useMemo(()=>o.task==='voiced-voiceless'?['б','в','г','д','ж','з']:o.task==='hard-soft'?[...'бвгдзклмнпрстфх']:o.task==='sound-presence'||o.task==='sound-analysis'&&o.level==='positions'?[...new Set(words.flatMap(w=>w.phonemes||[]))].sort((a,b)=>a.localeCompare(b,'ru')):[],[words,o.task,o.level]);
  const numericMax=o.task==='number-quantity'?(game==='matching'?10:20):o.task==='composition'?20:1000,numericMin=o.task==='number-quantity'?1:2;
  return <div className="exercise-settings">
- {allowTaskSelection&&<GameSelect label="Упражнение" value={o.task} onChange={id=>setL({...l,categoryPaths:undefined,exercise:{task:id,game,level:'positions',sound:id==='voiced-voiceless'?'б':'с',limit:id==='composition'?7:10,limitManual:false,seed:Date.now()%997}})}>{modules.map(module=><optgroup label={module} key={module}>{tasks.filter(t=>t.module===module).map(t=><option key={t.id} value={t.id}>{t.title}</option>)}</optgroup>)}</GameSelect>}
+ {allowTaskSelection&&<GameSelect label="Упражнение" value={o.task} onChange={id=>setL({...l,categoryPaths:undefined,exercise:{...(exercisePresetOptions(words,id,game)||{task:id,game,level:'positions'}),seed:Date.now()%997}})}>{modules.map(module=><optgroup label={module} key={module}>{tasks.filter(t=>t.module===module).map(t=><option key={t.id} value={t.id}>{t.title}</option>)}</optgroup>)}</GameSelect>}
  {o.task&&!compatibleTask(o.task,game)&&<p role="status">Сохранённое упражнение не подходит этой игре. Выберите другое.</p>}
  {needsTasks&&!tasks.length&&<p role="status">Для этой механики пока нет упражнений с подходящими данными.</p>}
  {o.task==='sound-analysis'&&<GameSelect label="Уровень" value={o.level||'positions'} onChange={level=>update({level:level as ExerciseOptions['level'],target:undefined})}><option value="positions">Простой: начало, середина, конец</option><option value="sounds">Средний: каждый звук</option><option value="school">Школьный: слияния</option></GameSelect>}
@@ -38,9 +43,11 @@ export function ExerciseSettings({words,l,setL,game,groupIndex=0,allowTaskSelect
  {game==='matching'&&o.task==='number-quantity'&&<ToggleGroup<'quantity-number'|'number-quantity'> label="Направление задания" value={o.reverse?'number-quantity':'quantity-number'} options={[{value:'quantity-number',label:'Количество → число'},{value:'number-quantity',label:'Число → количество'}]} onChange={direction=>update({reverse:direction==='number-quantity'})}/>}
  {game!=='memory'&&(['translation','part-whole','dwelling','source-product','synonyms','antonyms'].includes(o.task))&&<Choice label="Обратное направление" checked={!!o.reverse} onChange={reverse=>update({reverse})}/>}
  {o.task==='speech-count'&&<><GameSelect label="Предмет" value={o.sourceId||''} onChange={sourceId=>update({sourceId})}><option value="">Первый подходящий</option>{words.filter(w=>w.countForms&&countingImage(w)).map(w=><option key={w.id} value={w.id}>{w.label}</option>)}</GameSelect><Choice label="С подписями" checked={!!o.captions} onChange={captions=>update({captions})}/></>}
+ {binaryTarget&&<GameSelect label="Правильное условие" value={o.target||answers[0]||''} onChange={target=>update({target})}>{answers.map(answer=><option key={answer} value={answer}>{answer}</option>)}</GameSelect>}
+ {binaryTarget&&!answers.length&&<p role="status">Недостаточно материала для двух вариантов ответа.</p>}
  {game==='sorting'&&<GameSelect label="Группа ответов" value={o.target||answers[0]||''} onChange={target=>update({target})}>{answers.map(answer=><option key={answer} value={answer}>{answer}</option>)}</GameSelect>}
  {game==='conveyor'&&o.task==='comparison'&&<p>Оцениваем показанное сравнение: верно или неверно.</p>}
- {task?.module!=='Математика'&&!['one-many','speech-count'].includes(o.task)&&<GameSelect label="Материал задания" value={o.presentation||'word'} onChange={presentation=>update({presentation:presentation as ExerciseOptions['presentation'],target:undefined})}><option value="word">Слово</option><option value="image">Картинка</option></GameSelect>}
+ {task?.module!=='Математика'&&task?.presentations.length===2&&<GameSelect label="Материал задания" value={o.presentation||'word'} onChange={presentation=>update({presentation:presentation as ExerciseOptions['presentation'],target:undefined})}><option value="word">Слово</option><option value="image">Картинка</option></GameSelect>}
  {task?.module!=='Математика'&&<details><summary>Лексическая тема — необязательно</summary><CategoryPicker words={words} selected={l.categoryPaths||[]} onChange={categoryPaths=>setL({...l,categoryPaths,categoryPathsExact:true})}/></details>}
  </div>;
 }

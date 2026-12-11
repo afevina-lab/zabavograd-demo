@@ -15,7 +15,7 @@ mkdirSync(out,{recursive:true});
 function current(game:Mechanic){try{return JSON.parse(readFileSync(join(out,game+'.json'),'utf8')).revision===revision}catch{return false}}
 if(games.every(current)){console.log('Task catalogs already current');process.exit(0)}
 const words=JSON.parse(input.toString()) as Word[];
-for(const game of games){const started=performance.now(),presets=buildTaskPresets(words,game),tree=buildTaskCatalog(presets,words);
+for(const game of games){const started=performance.now(),presets=buildTaskPresets(words,game),tree=buildTaskCatalog(presets,words,game);
  // Navigation artwork needs only the rendering fields, not grammatical facts,
  // image-linked relations or editorial context. Preserve all preset conditions.
  function compact(node:typeof tree){if(node.picture){const {id,src,bounds}=node.picture.image;node.picture={label:node.picture.label,image:{id,src,...(bounds?{bounds}:{})}};}node.children.forEach(compact);}
