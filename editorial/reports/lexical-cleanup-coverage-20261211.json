@@ -1,33 +1,33 @@
 {
   "schema": 1,
-  "source_sha256": "4e48100f2ffb4d3f27856b3e3bd30da672f4af77d8bf204ea8328cdd7d679149",
-  "canonicalEntries": 4616,
-  "canonicalWords": 4561,
+  "source_sha256": "ecbb9a496b1b1151873196f4f29d41eace8b8ab2f601d1eb672227e5673eb589",
+  "canonicalEntries": 4601,
+  "canonicalWords": 4546,
   "relations": 3335,
   "categories": 306,
   "groups": {
     "all": {
-      "total": 4574,
+      "total": 4559,
       "image": 657,
-      "partOfSpeech": 4495,
-      "age": 4476,
-      "phonemes": 4403,
-      "stress": 4403,
+      "partOfSpeech": 4480,
+      "age": 4461,
+      "phonemes": 4389,
+      "stress": 4389,
       "syllableType": 3,
       "category": 4273,
-      "inflections": 3985,
-      "grammar": 4443,
+      "inflections": 3970,
+      "grammar": 4428,
       "relations": 1303,
       "diminutive": 457,
-      "plural": 2807,
-      "countForms": 2036,
-      "gender": 2747,
+      "plural": 2792,
+      "countForms": 2021,
+      "gender": 2734,
       "quantityImage": 577,
-      "allFour": 1381,
-      "translation_en": 2553,
-      "translation_fr": 2323,
-      "translation_es": 2257,
-      "translation_de": 2167
+      "allFour": 1377,
+      "translation_en": 2545,
+      "translation_fr": 2315,
+      "translation_es": 2253,
+      "translation_de": 2163
     },
     "pictured": {
       "total": 657,
@@ -53,27 +53,27 @@
       "translation_de": 474
     },
     "nouns": {
-      "total": 2396,
+      "total": 2381,
       "image": 644,
-      "partOfSpeech": 2396,
-      "age": 2345,
-      "phonemes": 2332,
-      "stress": 2332,
+      "partOfSpeech": 2381,
+      "age": 2330,
+      "phonemes": 2318,
+      "stress": 2318,
       "syllableType": 2,
       "category": 2101,
-      "inflections": 2351,
-      "grammar": 2348,
+      "inflections": 2336,
+      "grammar": 2333,
       "relations": 1050,
       "diminutive": 455,
-      "plural": 2304,
-      "countForms": 2023,
-      "gender": 2304,
+      "plural": 2289,
+      "countForms": 2008,
+      "gender": 2291,
       "quantityImage": 573,
-      "allFour": 975,
-      "translation_en": 1511,
-      "translation_fr": 1490,
-      "translation_es": 1399,
-      "translation_de": 1450
+      "allFour": 971,
+      "translation_en": 1503,
+      "translation_fr": 1482,
+      "translation_es": 1395,
+      "translation_de": 1446
     },
     "picturedNouns": {
       "total": 644,
@@ -122,50 +122,50 @@
       "translation_de": 42
     },
     "age5": {
-      "total": 1327,
+      "total": 1326,
       "image": 309,
-      "partOfSpeech": 1300,
-      "age": 1327,
-      "phonemes": 1282,
-      "stress": 1282,
+      "partOfSpeech": 1299,
+      "age": 1326,
+      "phonemes": 1281,
+      "stress": 1281,
       "syllableType": 1,
       "category": 1265,
-      "inflections": 1123,
-      "grammar": 1276,
+      "inflections": 1122,
+      "grammar": 1275,
       "relations": 525,
       "diminutive": 255,
-      "plural": 737,
-      "countForms": 548,
-      "gender": 729,
+      "plural": 736,
+      "countForms": 547,
+      "gender": 728,
       "quantityImage": 259,
       "allFour": 483,
       "translation_en": 757,
-      "translation_fr": 748,
+      "translation_fr": 747,
       "translation_es": 768,
       "translation_de": 728
     },
     "age7": {
-      "total": 4076,
+      "total": 4061,
       "image": 568,
-      "partOfSpeech": 4015,
-      "age": 4076,
-      "phonemes": 3956,
-      "stress": 3956,
+      "partOfSpeech": 4000,
+      "age": 4061,
+      "phonemes": 3942,
+      "stress": 3942,
       "syllableType": 3,
       "category": 3812,
-      "inflections": 3597,
-      "grammar": 3985,
+      "inflections": 3582,
+      "grammar": 3970,
       "relations": 1022,
       "diminutive": 421,
-      "plural": 2432,
-      "countForms": 1693,
-      "gender": 2372,
+      "plural": 2417,
+      "countForms": 1678,
+      "gender": 2359,
       "quantityImage": 494,
-      "allFour": 1221,
-      "translation_en": 2264,
-      "translation_fr": 2061,
-      "translation_es": 2032,
-      "translation_de": 1917
+      "allFour": 1217,
+      "translation_en": 2256,
+      "translation_fr": 2053,
+      "translation_es": 2028,
+      "translation_de": 1913
     }
   },
   "relationCounts": {
@@ -6171,13 +6171,13 @@
     {
       "sound": "р",
       "level": 3,
-      "words": 729,
+      "words": 724,
       "images": 171
     },
     {
       "sound": "р",
       "level": 6,
-      "words": 1094,
+      "words": 1089,
       "images": 222
     },
     {
@@ -6195,13 +6195,13 @@
     {
       "sound": "р'",
       "level": 3,
-      "words": 320,
+      "words": 318,
       "images": 35
     },
     {
       "sound": "р'",
       "level": 6,
-      "words": 485,
+      "words": 482,
       "images": 59
     },
     {
@@ -6219,13 +6219,13 @@
     {
       "sound": "л",
       "level": 3,
-      "words": 369,
+      "words": 367,
       "images": 76
     },
     {
       "sound": "л",
       "level": 6,
-      "words": 497,
+      "words": 495,
       "images": 90
     },
     {
@@ -6243,13 +6243,13 @@
     {
       "sound": "л'",
       "level": 3,
-      "words": 373,
+      "words": 372,
       "images": 58
     },
     {
       "sound": "л'",
       "level": 6,
-      "words": 572,
+      "words": 571,
       "images": 80
     },
     {
@@ -6267,13 +6267,13 @@
     {
       "sound": "с",
       "level": 3,
-      "words": 453,
+      "words": 452,
       "images": 64
     },
     {
       "sound": "с",
       "level": 6,
-      "words": 726,
+      "words": 725,
       "images": 99
     },
     {
@@ -6321,7 +6321,7 @@
     {
       "sound": "з",
       "level": 6,
-      "words": 339,
+      "words": 338,
       "images": 21
     },
     {
@@ -6387,13 +6387,13 @@
     {
       "sound": "ш",
       "level": 3,
-      "words": 187,
+      "words": 186,
       "images": 49
     },
     {
       "sound": "ш",
       "level": 6,
-      "words": 256,
+      "words": 255,
       "images": 64
     },
     {
@@ -6411,13 +6411,13 @@
     {
       "sound": "ж",
       "level": 3,
-      "words": 150,
+      "words": 149,
       "images": 19
     },
     {
       "sound": "ж",
       "level": 6,
-      "words": 216,
+      "words": 215,
       "images": 28
     },
     {
@@ -6483,13 +6483,13 @@
     {
       "sound": "к",
       "level": 3,
-      "words": 576,
+      "words": 574,
       "images": 155
     },
     {
       "sound": "к",
       "level": 6,
-      "words": 1108,
+      "words": 1105,
       "images": 280
     },
     {
@@ -6525,19 +6525,19 @@
     {
       "sound": "г",
       "level": 2,
-      "words": 44,
+      "words": 43,
       "images": 7
     },
     {
       "sound": "г",
       "level": 3,
-      "words": 188,
+      "words": 185,
       "images": 30
     },
     {
       "sound": "г",
       "level": 6,
-      "words": 302,
+      "words": 299,
       "images": 41
     },
     {
@@ -6579,13 +6579,13 @@
     {
       "sound": "х",
       "level": 3,
-      "words": 130,
+      "words": 128,
       "images": 6
     },
     {
       "sound": "х",
       "level": 6,
-      "words": 168,
+      "words": 166,
       "images": 15
     },
     {
@@ -6603,13 +6603,13 @@
     {
       "sound": "в",
       "level": 3,
-      "words": 315,
+      "words": 314,
       "images": 33
     },
     {
       "sound": "в",
       "level": 6,
-      "words": 582,
+      "words": 581,
       "images": 51
     },
     {
@@ -6633,7 +6633,7 @@
     {
       "sound": "в'",
       "level": 6,
-      "words": 271,
+      "words": 270,
       "images": 43
     },
     {
@@ -6705,7 +6705,7 @@
     {
       "sound": "т",
       "level": 6,
-      "words": 783,
+      "words": 781,
       "images": 132
     },
     {
@@ -6717,19 +6717,19 @@
     {
       "sound": "т'",
       "level": 2,
-      "words": 175,
+      "words": 174,
       "images": 7
     },
     {
       "sound": "т'",
       "level": 3,
-      "words": 690,
+      "words": 689,
       "images": 22
     },
     {
       "sound": "т'",
       "level": 6,
-      "words": 1190,
+      "words": 1189,
       "images": 44
     },
     {
@@ -6741,19 +6741,19 @@
     {
       "sound": "д",
       "level": 2,
-      "words": 53,
+      "words": 52,
       "images": 8
     },
     {
       "sound": "д",
       "level": 3,
-      "words": 265,
+      "words": 263,
       "images": 29
     },
     {
       "sound": "д",
       "level": 6,
-      "words": 385,
+      "words": 383,
       "images": 44
     },
     {
@@ -6771,13 +6771,13 @@
     {
       "sound": "д'",
       "level": 3,
-      "words": 133,
+      "words": 132,
       "images": 14
     },
     {
       "sound": "д'",
       "level": 6,
-      "words": 192,
+      "words": 190,
       "images": 21
     },
     {
@@ -6795,13 +6795,13 @@
     {
       "sound": "б",
       "level": 3,
-      "words": 192,
+      "words": 190,
       "images": 36
     },
     {
       "sound": "б",
       "level": 6,
-      "words": 290,
+      "words": 288,
       "images": 56
     },
     {
@@ -6819,13 +6819,13 @@
     {
       "sound": "б'",
       "level": 3,
-      "words": 80,
+      "words": 79,
       "images": 10
     },
     {
       "sound": "б'",
       "level": 6,
-      "words": 131,
+      "words": 130,
       "images": 17
     },
     {
@@ -6891,13 +6891,13 @@
     {
       "sound": "м",
       "level": 3,
-      "words": 229,
+      "words": 228,
       "images": 38
     },
     {
       "sound": "м",
       "level": 6,
-      "words": 367,
+      "words": 366,
       "images": 60
     },
     {
@@ -6963,13 +6963,13 @@
     {
       "sound": "н'",
       "level": 3,
-      "words": 309,
+      "words": 307,
       "images": 29
     },
     {
       "sound": "н'",
       "level": 6,
-      "words": 552,
+      "words": 549,
       "images": 49
     }
   ],
@@ -7002,9 +7002,9 @@
       "presentation": "word",
       "language": null,
       "level": 6,
-      "rows": 1061,
-      "distinctSources": 1061,
-      "groups": 1061,
+      "rows": 1060,
+      "distinctSources": 1060,
+      "groups": 1060,
       "playable": true
     },
     {
@@ -7046,8 +7046,8 @@
       "presentation": "word",
       "language": null,
       "level": 2,
-      "rows": 921,
-      "distinctSources": 921,
+      "rows": 920,
+      "distinctSources": 920,
       "groups": 153,
       "playable": true
     },
@@ -7057,8 +7057,8 @@
       "presentation": "word",
       "language": null,
       "level": 3,
-      "rows": 3617,
-      "distinctSources": 3617,
+      "rows": 3604,
+      "distinctSources": 3604,
       "groups": 682,
       "playable": true
     },
@@ -7068,9 +7068,9 @@
       "presentation": "word",
       "language": null,
       "level": 6,
-      "rows": 4403,
-      "distinctSources": 4403,
-      "groups": 1061,
+      "rows": 4389,
+      "distinctSources": 4389,
+      "groups": 1060,
       "playable": true
     },
     {
@@ -7178,8 +7178,8 @@
       "presentation": "word",
       "language": null,
       "level": 2,
-      "rows": 921,
-      "distinctSources": 921,
+      "rows": 920,
+      "distinctSources": 920,
       "groups": 6,
       "playable": true
     },
@@ -7189,8 +7189,8 @@
       "presentation": "word",
       "language": null,
       "level": 3,
-      "rows": 3617,
-      "distinctSources": 3617,
+      "rows": 3604,
+      "distinctSources": 3604,
       "groups": 12,
       "playable": true
     },
@@ -7200,8 +7200,8 @@
       "presentation": "word",
       "language": null,
       "level": 6,
-      "rows": 4403,
-      "distinctSources": 4403,
+      "rows": 4389,
+      "distinctSources": 4389,
       "groups": 15,
       "playable": true
     },
@@ -7310,8 +7310,8 @@
       "presentation": "word",
       "language": null,
       "level": 2,
-      "rows": 921,
-      "distinctSources": 921,
+      "rows": 920,
+      "distinctSources": 920,
       "groups": 3,
       "playable": true
     },
@@ -7321,8 +7321,8 @@
       "presentation": "word",
       "language": null,
       "level": 3,
-      "rows": 3617,
-      "distinctSources": 3617,
+      "rows": 3604,
+      "distinctSources": 3604,
       "groups": 6,
       "playable": true
     },
@@ -7332,8 +7332,8 @@
       "presentation": "word",
       "language": null,
       "level": 6,
-      "rows": 4403,
-      "distinctSources": 4403,
+      "rows": 4389,
+      "distinctSources": 4389,
       "groups": 7,
       "playable": true
     },
@@ -7376,8 +7376,8 @@
       "presentation": "word",
       "language": null,
       "level": 2,
-      "rows": 921,
-      "distinctSources": 921,
+      "rows": 920,
+      "distinctSources": 920,
       "groups": 3,
       "playable": true
     },
@@ -7387,8 +7387,8 @@
       "presentation": "word",
       "language": null,
       "level": 3,
-      "rows": 3617,
-      "distinctSources": 3617,
+      "rows": 3604,
+      "distinctSources": 3604,
       "groups": 6,
       "playable": true
     },
@@ -7398,8 +7398,8 @@
       "presentation": "word",
       "language": null,
       "level": 6,
-      "rows": 4403,
-      "distinctSources": 4403,
+      "rows": 4389,
+      "distinctSources": 4389,
       "groups": 7,
       "playable": true
     },
@@ -7508,8 +7508,8 @@
       "presentation": "word",
       "language": null,
       "level": 2,
-      "rows": 921,
-      "distinctSources": 921,
+      "rows": 920,
+      "distinctSources": 920,
       "groups": 6,
       "playable": true
     },
@@ -7519,8 +7519,8 @@
       "presentation": "word",
       "language": null,
       "level": 3,
-      "rows": 3617,
-      "distinctSources": 3617,
+      "rows": 3604,
+      "distinctSources": 3604,
       "groups": 16,
       "playable": true
     },
@@ -7530,8 +7530,8 @@
       "presentation": "word",
       "language": null,
       "level": 6,
-      "rows": 4403,
-      "distinctSources": 4403,
+      "rows": 4389,
+      "distinctSources": 4389,
       "groups": 19,
       "playable": true
     },
@@ -7706,8 +7706,8 @@
       "presentation": "word",
       "language": null,
       "level": 2,
-      "rows": 921,
-      "distinctSources": 921,
+      "rows": 920,
+      "distinctSources": 920,
       "groups": 6,
       "playable": true
     },
@@ -7717,8 +7717,8 @@
       "presentation": "word",
       "language": null,
       "level": 3,
-      "rows": 3617,
-      "distinctSources": 3617,
+      "rows": 3604,
+      "distinctSources": 3604,
       "groups": 6,
       "playable": true
     },
@@ -7728,8 +7728,8 @@
       "presentation": "word",
       "language": null,
       "level": 6,
-      "rows": 4403,
-      "distinctSources": 4403,
+      "rows": 4389,
+      "distinctSources": 4389,
       "groups": 6,
       "playable": true
     },
@@ -7772,8 +7772,8 @@
       "presentation": "word",
       "language": null,
       "level": 2,
-      "rows": 921,
-      "distinctSources": 921,
+      "rows": 920,
+      "distinctSources": 920,
       "groups": 6,
       "playable": true
     },
@@ -7783,8 +7783,8 @@
       "presentation": "word",
       "language": null,
       "level": 3,
-      "rows": 3617,
-      "distinctSources": 3617,
+      "rows": 3604,
+      "distinctSources": 3604,
       "groups": 6,
       "playable": true
     },
@@ -7794,8 +7794,8 @@
       "presentation": "word",
       "language": null,
       "level": 6,
-      "rows": 4403,
-      "distinctSources": 4403,
+      "rows": 4389,
+      "distinctSources": 4389,
       "groups": 6,
       "playable": true
     },
@@ -7904,8 +7904,8 @@
       "presentation": "word",
       "language": null,
       "level": 2,
-      "rows": 921,
-      "distinctSources": 921,
+      "rows": 920,
+      "distinctSources": 920,
       "groups": 41,
       "playable": true
     },
@@ -7915,8 +7915,8 @@
       "presentation": "word",
       "language": null,
       "level": 3,
-      "rows": 3617,
-      "distinctSources": 3617,
+      "rows": 3604,
+      "distinctSources": 3604,
       "groups": 42,
       "playable": true
     },
@@ -7926,8 +7926,8 @@
       "presentation": "word",
       "language": null,
       "level": 6,
-      "rows": 4403,
-      "distinctSources": 4403,
+      "rows": 4389,
+      "distinctSources": 4389,
       "groups": 42,
       "playable": true
     },
@@ -7970,8 +7970,8 @@
       "presentation": "word",
       "language": null,
       "level": 2,
-      "rows": 921,
-      "distinctSources": 921,
+      "rows": 920,
+      "distinctSources": 920,
       "groups": 41,
       "playable": true
     },
@@ -7981,8 +7981,8 @@
       "presentation": "word",
       "language": null,
       "level": 3,
-      "rows": 3617,
-      "distinctSources": 3617,
+      "rows": 3604,
+      "distinctSources": 3604,
       "groups": 42,
       "playable": true
     },
@@ -7992,8 +7992,8 @@
       "presentation": "word",
       "language": null,
       "level": 6,
-      "rows": 4403,
-      "distinctSources": 4403,
+      "rows": 4389,
+      "distinctSources": 4389,
       "groups": 42,
       "playable": true
     },
@@ -8102,8 +8102,8 @@
       "presentation": "word",
       "language": null,
       "level": 2,
-      "rows": 921,
-      "distinctSources": 921,
+      "rows": 920,
+      "distinctSources": 920,
       "groups": 29,
       "playable": true
     },
@@ -8113,8 +8113,8 @@
       "presentation": "word",
       "language": null,
       "level": 3,
-      "rows": 3617,
-      "distinctSources": 3617,
+      "rows": 3604,
+      "distinctSources": 3604,
       "groups": 29,
       "playable": true
     },
@@ -8124,8 +8124,8 @@
       "presentation": "word",
       "language": null,
       "level": 6,
-      "rows": 4403,
-      "distinctSources": 4403,
+      "rows": 4389,
+      "distinctSources": 4389,
       "groups": 29,
       "playable": true
     },
@@ -8168,8 +8168,8 @@
       "presentation": "word",
       "language": null,
       "level": 2,
-      "rows": 921,
-      "distinctSources": 921,
+      "rows": 920,
+      "distinctSources": 920,
       "groups": 29,
       "playable": true
     },
@@ -8179,8 +8179,8 @@
       "presentation": "word",
       "language": null,
       "level": 3,
-      "rows": 3617,
-      "distinctSources": 3617,
+      "rows": 3604,
+      "distinctSources": 3604,
       "groups": 29,
       "playable": true
     },
@@ -8190,8 +8190,8 @@
       "presentation": "word",
       "language": null,
       "level": 6,
-      "rows": 4403,
-      "distinctSources": 4403,
+      "rows": 4389,
+      "distinctSources": 4389,
       "groups": 29,
       "playable": true
     },
@@ -8366,8 +8366,8 @@
       "presentation": "word",
       "language": null,
       "level": 2,
-      "rows": 1258,
-      "distinctSources": 1258,
+      "rows": 1257,
+      "distinctSources": 1257,
       "groups": 2,
       "playable": true
     },
@@ -8377,8 +8377,8 @@
       "presentation": "word",
       "language": null,
       "level": 3,
-      "rows": 3909,
-      "distinctSources": 3909,
+      "rows": 3895,
+      "distinctSources": 3895,
       "groups": 2,
       "playable": true
     },
@@ -8388,8 +8388,8 @@
       "presentation": "word",
       "language": null,
       "level": 6,
-      "rows": 4353,
-      "distinctSources": 4353,
+      "rows": 4339,
+      "distinctSources": 4339,
       "groups": 2,
       "playable": true
     },
@@ -8443,8 +8443,8 @@
       "presentation": "word",
       "language": null,
       "level": 3,
-      "rows": 1229,
-      "distinctSources": 1229,
+      "rows": 1222,
+      "distinctSources": 1222,
       "groups": 2,
       "playable": true
     },
@@ -8454,8 +8454,8 @@
       "presentation": "word",
       "language": null,
       "level": 6,
-      "rows": 1637,
-      "distinctSources": 1637,
+      "rows": 1629,
+      "distinctSources": 1629,
       "groups": 2,
       "playable": true
     },
@@ -8498,8 +8498,8 @@
       "presentation": "word",
       "language": null,
       "level": 2,
-      "rows": 353,
-      "distinctSources": 353,
+      "rows": 352,
+      "distinctSources": 352,
       "groups": 2,
       "playable": true
     },
@@ -8509,8 +8509,8 @@
       "presentation": "word",
       "language": null,
       "level": 3,
-      "rows": 1631,
-      "distinctSources": 1631,
+      "rows": 1624,
+      "distinctSources": 1624,
       "groups": 2,
       "playable": true
     },
@@ -8520,8 +8520,8 @@
       "presentation": "word",
       "language": null,
       "level": 6,
-      "rows": 2043,
-      "distinctSources": 2043,
+      "rows": 2035,
+      "distinctSources": 2035,
       "groups": 2,
       "playable": true
     },
@@ -8564,8 +8564,8 @@
       "presentation": "word",
       "language": null,
       "level": 2,
-      "rows": 921,
-      "distinctSources": 921,
+      "rows": 920,
+      "distinctSources": 920,
       "groups": 2,
       "playable": true
     },
@@ -8575,8 +8575,8 @@
       "presentation": "word",
       "language": null,
       "level": 3,
-      "rows": 3617,
-      "distinctSources": 3617,
+      "rows": 3604,
+      "distinctSources": 3604,
       "groups": 2,
       "playable": true
     },
@@ -8586,8 +8586,8 @@
       "presentation": "word",
       "language": null,
       "level": 6,
-      "rows": 4403,
-      "distinctSources": 4403,
+      "rows": 4389,
+      "distinctSources": 4389,
       "groups": 2,
       "playable": true
     },
@@ -8630,8 +8630,8 @@
       "presentation": "word",
       "language": null,
       "level": 2,
-      "rows": 921,
-      "distinctSources": 921,
+      "rows": 920,
+      "distinctSources": 920,
       "groups": 2,
       "playable": true
     },
@@ -8641,8 +8641,8 @@
       "presentation": "word",
       "language": null,
       "level": 3,
-      "rows": 3617,
-      "distinctSources": 3617,
+      "rows": 3604,
+      "distinctSources": 3604,
       "groups": 2,
       "playable": true
     },
@@ -8652,8 +8652,8 @@
       "presentation": "word",
       "language": null,
       "level": 6,
-      "rows": 4403,
-      "distinctSources": 4403,
+      "rows": 4389,
+      "distinctSources": 4389,
       "groups": 2,
       "playable": true
     },
@@ -8993,8 +8993,8 @@
       "presentation": "word",
       "language": null,
       "level": 2,
-      "rows": 719,
-      "distinctSources": 719,
+      "rows": 718,
+      "distinctSources": 718,
       "groups": 3,
       "playable": true
     },
@@ -9004,8 +9004,8 @@
       "presentation": "word",
       "language": null,
       "level": 3,
-      "rows": 2354,
-      "distinctSources": 2354,
+      "rows": 2341,
+      "distinctSources": 2341,
       "groups": 3,
       "playable": true
     },
@@ -9015,8 +9015,8 @@
       "presentation": "word",
       "language": null,
       "level": 6,
-      "rows": 2725,
-      "distinctSources": 2725,
+      "rows": 2712,
+      "distinctSources": 2712,
       "groups": 3,
       "playable": true
     },
@@ -9059,8 +9059,8 @@
       "presentation": "word",
       "language": null,
       "level": 2,
-      "rows": 719,
-      "distinctSources": 719,
+      "rows": 718,
+      "distinctSources": 718,
       "groups": 3,
       "playable": true
     },
@@ -9070,8 +9070,8 @@
       "presentation": "word",
       "language": null,
       "level": 3,
-      "rows": 2354,
-      "distinctSources": 2354,
+      "rows": 2341,
+      "distinctSources": 2341,
       "groups": 3,
       "playable": true
     },
@@ -9081,8 +9081,8 @@
       "presentation": "word",
       "language": null,
       "level": 6,
-      "rows": 2725,
-      "distinctSources": 2725,
+      "rows": 2712,
+      "distinctSources": 2712,
       "groups": 3,
       "playable": true
     },
@@ -13525,9 +13525,9 @@
       "presentation": "word",
       "language": "en",
       "level": 3,
-      "rows": 1884,
-      "distinctSources": 1884,
-      "groups": 1884,
+      "rows": 1879,
+      "distinctSources": 1879,
+      "groups": 1879,
       "playable": true
     },
     {
@@ -13536,9 +13536,9 @@
       "presentation": "word",
       "language": "en",
       "level": 6,
-      "rows": 2133,
-      "distinctSources": 2133,
-      "groups": 2133,
+      "rows": 2128,
+      "distinctSources": 2128,
+      "groups": 2128,
       "playable": true
     },
     {
@@ -13547,9 +13547,9 @@
       "presentation": "word",
       "language": "fr",
       "level": 2,
-      "rows": 672,
-      "distinctSources": 672,
-      "groups": 672,
+      "rows": 671,
+      "distinctSources": 671,
+      "groups": 671,
       "playable": true
     },
     {
@@ -13558,9 +13558,9 @@
       "presentation": "word",
       "language": "fr",
       "level": 3,
-      "rows": 1791,
-      "distinctSources": 1791,
-      "groups": 1791,
+      "rows": 1783,
+      "distinctSources": 1783,
+      "groups": 1783,
       "playable": true
     },
     {
@@ -13569,9 +13569,9 @@
       "presentation": "word",
       "language": "fr",
       "level": 6,
-      "rows": 2031,
-      "distinctSources": 2031,
-      "groups": 2031,
+      "rows": 2023,
+      "distinctSources": 2023,
+      "groups": 2023,
       "playable": true
     },
     {
@@ -13591,9 +13591,9 @@
       "presentation": "word",
       "language": "es",
       "level": 3,
-      "rows": 1779,
-      "distinctSources": 1779,
-      "groups": 1779,
+      "rows": 1775,
+      "distinctSources": 1775,
+      "groups": 1775,
       "playable": true
     },
     {
@@ -13602,9 +13602,9 @@
       "presentation": "word",
       "language": "es",
       "level": 6,
-      "rows": 1986,
-      "distinctSources": 1986,
-      "groups": 1986,
+      "rows": 1982,
+      "distinctSources": 1982,
+      "groups": 1982,
       "playable": true
     },
     {
@@ -13624,9 +13624,9 @@
       "presentation": "word",
       "language": "de",
       "level": 3,
-      "rows": 1597,
-      "distinctSources": 1597,
-      "groups": 1597,
+      "rows": 1593,
+      "distinctSources": 1593,
+      "groups": 1593,
       "playable": true
     },
     {
@@ -13635,9 +13635,9 @@
       "presentation": "word",
       "language": "de",
       "level": 6,
-      "rows": 1809,
-      "distinctSources": 1809,
-      "groups": 1809,
+      "rows": 1805,
+      "distinctSources": 1805,
+      "groups": 1805,
       "playable": true
     },
     {
@@ -13789,9 +13789,9 @@
       "presentation": "word",
       "language": "en",
       "level": 3,
-      "rows": 1884,
-      "distinctSources": 1884,
-      "groups": 1884,
+      "rows": 1879,
+      "distinctSources": 1879,
+      "groups": 1879,
       "playable": true
     },
     {
@@ -13800,9 +13800,9 @@
       "presentation": "word",
       "language": "en",
       "level": 6,
-      "rows": 2133,
-      "distinctSources": 2133,
-      "groups": 2133,
+      "rows": 2128,
+      "distinctSources": 2128,
+      "groups": 2128,
       "playable": true
     },
     {
@@ -13811,9 +13811,9 @@
       "presentation": "word",
       "language": "fr",
       "level": 2,
-      "rows": 672,
-      "distinctSources": 672,
-      "groups": 672,
+      "rows": 671,
+      "distinctSources": 671,
+      "groups": 671,
       "playable": true
     },
     {
@@ -13822,9 +13822,9 @@
       "presentation": "word",
       "language": "fr",
       "level": 3,
-      "rows": 1791,
-      "distinctSources": 1791,
-      "groups": 1791,
+      "rows": 1783,
+      "distinctSources": 1783,
+      "groups": 1783,
       "playable": true
     },
     {
@@ -13833,9 +13833,9 @@
       "presentation": "word",
       "language": "fr",
       "level": 6,
-      "rows": 2031,
-      "distinctSources": 2031,
-      "groups": 2031,
+      "rows": 2023,
+      "distinctSources": 2023,
+      "groups": 2023,
       "playable": true
     },
     {
@@ -13855,9 +13855,9 @@
       "presentation": "word",
       "language": "es",
       "level": 3,
-      "rows": 1779,
-      "distinctSources": 1779,
-      "groups": 1779,
+      "rows": 1775,
+      "distinctSources": 1775,
+      "groups": 1775,
       "playable": true
     },
     {
@@ -13866,9 +13866,9 @@
       "presentation": "word",
       "language": "es",
       "level": 6,
-      "rows": 1986,
-      "distinctSources": 1986,
-      "groups": 1986,
+      "rows": 1982,
+      "distinctSources": 1982,
+      "groups": 1982,
       "playable": true
     },
     {
@@ -13888,9 +13888,9 @@
       "presentation": "word",
       "language": "de",
       "level": 3,
-      "rows": 1597,
-      "distinctSources": 1597,
-      "groups": 1597,
+      "rows": 1593,
+      "distinctSources": 1593,
+      "groups": 1593,
       "playable": true
     },
     {
@@ -13899,9 +13899,9 @@
       "presentation": "word",
       "language": "de",
       "level": 6,
-      "rows": 1809,
-      "distinctSources": 1809,
-      "groups": 1809,
+      "rows": 1805,
+      "distinctSources": 1805,
+      "groups": 1805,
       "playable": true
     },
     {
@@ -14053,9 +14053,9 @@
       "presentation": "word",
       "language": "en",
       "level": 3,
-      "rows": 2264,
-      "distinctSources": 2264,
-      "groups": 1884,
+      "rows": 2256,
+      "distinctSources": 2256,
+      "groups": 1879,
       "playable": true
     },
     {
@@ -14064,9 +14064,9 @@
       "presentation": "word",
       "language": "en",
       "level": 6,
-      "rows": 2553,
-      "distinctSources": 2553,
-      "groups": 2133,
+      "rows": 2545,
+      "distinctSources": 2545,
+      "groups": 2128,
       "playable": true
     },
     {
@@ -14075,9 +14075,9 @@
       "presentation": "word",
       "language": "fr",
       "level": 2,
-      "rows": 748,
-      "distinctSources": 748,
-      "groups": 672,
+      "rows": 747,
+      "distinctSources": 747,
+      "groups": 671,
       "playable": true
     },
     {
@@ -14086,9 +14086,9 @@
       "presentation": "word",
       "language": "fr",
       "level": 3,
-      "rows": 2061,
-      "distinctSources": 2061,
-      "groups": 1792,
+      "rows": 2053,
+      "distinctSources": 2053,
+      "groups": 1784,
       "playable": true
     },
     {
@@ -14097,9 +14097,9 @@
       "presentation": "word",
       "language": "fr",
       "level": 6,
-      "rows": 2323,
-      "distinctSources": 2323,
-      "groups": 2032,
+      "rows": 2315,
+      "distinctSources": 2315,
+      "groups": 2024,
       "playable": true
     },
     {
@@ -14119,9 +14119,9 @@
       "presentation": "word",
       "language": "es",
       "level": 3,
-      "rows": 2032,
-      "distinctSources": 2032,
-      "groups": 1779,
+      "rows": 2028,
+      "distinctSources": 2028,
+      "groups": 1775,
       "playable": true
     },
     {
@@ -14130,9 +14130,9 @@
       "presentation": "word",
       "language": "es",
       "level": 6,
-      "rows": 2257,
-      "distinctSources": 2257,
-      "groups": 1986,
+      "rows": 2253,
+      "distinctSources": 2253,
+      "groups": 1982,
       "playable": true
     },
     {
@@ -14152,9 +14152,9 @@
       "presentation": "word",
       "language": "de",
       "level": 3,
-      "rows": 1917,
-      "distinctSources": 1917,
-      "groups": 1619,
+      "rows": 1913,
+      "distinctSources": 1913,
+      "groups": 1615,
       "playable": true
     },
     {
@@ -14163,9 +14163,9 @@
       "presentation": "word",
       "language": "de",
       "level": 6,
-      "rows": 2167,
-      "distinctSources": 2167,
-      "groups": 1833,
+      "rows": 2163,
+      "distinctSources": 2163,
+      "groups": 1829,
       "playable": true
     },
     {
@@ -45137,26 +45137,6 @@
       ]
     },
     {
-      "id": "candidate-lex-a243a56eed79664d2448f3f8",
-      "label": "гадость",
-      "age": 5,
-      "weight": 58.4,
-      "partOfSpeech": "noun",
-      "categories": [],
-      "missing": [
-        "image",
-        "syllableType",
-        "category",
-        "relations",
-        "diminutive",
-        "quantityImage",
-        "allFour",
-        "translation_en",
-        "translation_es",
-        "translation_de"
-      ]
-    },
-    {
       "id": "candidate-lex-aa694d7fd5723dccdd0feca5",
       "label": "запретить",
       "age": 5.9,
@@ -51086,22 +51066,6 @@
         "translation_fr",
         "translation_es",
         "translation_de"
-      ]
-    },
-    {
-      "id": "candidate-lex-b647028acf35db7cd10b4ac1",
-      "label": "зараза",
-      "age": 5.05,
-      "weight": 56.1,
-      "partOfSpeech": "noun",
-      "categories": [],
-      "missing": [
-        "image",
-        "syllableType",
-        "category",
-        "relations",
-        "diminutive",
-        "quantityImage"
       ]
     },
     {
@@ -59935,25 +59899,6 @@
       ]
     },
     {
-      "id": "candidate-lex-1ffba7c44f126c5ca8886ba3",
-      "label": "вонь",
-      "age": 5.2,
-      "weight": 53,
-      "partOfSpeech": "noun",
-      "categories": [],
-      "missing": [
-        "image",
-        "syllableType",
-        "category",
-        "relations",
-        "diminutive",
-        "quantityImage",
-        "allFour",
-        "translation_es",
-        "translation_de"
-      ]
-    },
-    {
       "id": "candidate-lex-59e7646c322e9bcdcbb474e4",
       "label": "курить",
       "age": 6.75,
@@ -60797,26 +60742,6 @@
         "allFour",
         "translation_fr",
         "translation_es"
-      ]
-    },
-    {
-      "id": "candidate-lex-77d4694abbd67f4d3c906c5f",
-      "label": "трус",
-      "age": 5.619,
-      "weight": 52.79,
-      "partOfSpeech": "noun",
-      "categories": [],
-      "missing": [
-        "image",
-        "syllableType",
-        "category",
-        "relations",
-        "diminutive",
-        "quantityImage",
-        "allFour",
-        "translation_en",
-        "translation_es",
-        "translation_de"
       ]
     },
     {
@@ -63929,22 +63854,6 @@
       ]
     },
     {
-      "id": "candidate-lex-deb3b9287b28dcaa0acff54f",
-      "label": "чёрт",
-      "age": 6.6,
-      "weight": 51.7,
-      "partOfSpeech": "noun",
-      "categories": [],
-      "missing": [
-        "image",
-        "syllableType",
-        "category",
-        "relations",
-        "diminutive",
-        "quantityImage"
-      ]
-    },
-    {
       "id": "candidate-lex-a26cbe12bd3f7cdec200d7e2",
       "label": "ссориться",
       "age": 5.87,
@@ -64586,29 +64495,6 @@
       ]
     },
     {
-      "id": "candidate-lex-103ae79216db382dd4644e4e",
-      "label": "джин",
-      "age": 6.857,
-      "weight": 51.46,
-      "partOfSpeech": "noun",
-      "categories": [],
-      "missing": [
-        "image",
-        "phonemes",
-        "stress",
-        "syllableType",
-        "category",
-        "relations",
-        "diminutive",
-        "quantityImage",
-        "allFour",
-        "translation_en",
-        "translation_fr",
-        "translation_es",
-        "translation_de"
-      ]
-    },
-    {
       "id": "lex-v2-d181d0bbd0bed0bdd191d0bdd0bed0ba",
       "label": "слонёнок",
       "weight": 51.46,
@@ -65034,25 +64920,6 @@
         "allFour",
         "translation_en",
         "translation_es"
-      ]
-    },
-    {
-      "id": "candidate-lex-9e1c6fffedb452eca6a19362",
-      "label": "бардак",
-      "age": 6.15,
-      "weight": 51.3,
-      "partOfSpeech": "noun",
-      "categories": [],
-      "missing": [
-        "image",
-        "syllableType",
-        "category",
-        "relations",
-        "diminutive",
-        "quantityImage",
-        "allFour",
-        "translation_es",
-        "translation_de"
       ]
     },
     {
@@ -69296,22 +69163,6 @@
         "translation_fr",
         "translation_es",
         "translation_de"
-      ]
-    },
-    {
-      "id": "candidate-lex-f5ee85a350d5df70cac84989",
-      "label": "чушь",
-      "age": 6.85,
-      "weight": 49.9,
-      "partOfSpeech": "noun",
-      "categories": [],
-      "missing": [
-        "image",
-        "syllableType",
-        "category",
-        "relations",
-        "diminutive",
-        "quantityImage"
       ]
     },
     {
@@ -76325,27 +76176,6 @@
       ]
     },
     {
-      "id": "candidate-lex-f2847b7dd3d9342e53b9212a",
-      "label": "приведение",
-      "age": 6.346,
-      "weight": 47.22,
-      "partOfSpeech": "noun",
-      "categories": [],
-      "missing": [
-        "image",
-        "syllableType",
-        "category",
-        "relations",
-        "diminutive",
-        "quantityImage",
-        "allFour",
-        "translation_en",
-        "translation_fr",
-        "translation_es",
-        "translation_de"
-      ]
-    },
-    {
       "id": "candidate-lex-8513840e65ff55f96f6d3def",
       "label": "сказочно",
       "age": 6.048,
@@ -78489,27 +78319,6 @@
       ]
     },
     {
-      "id": "candidate-lex-273fb16fc8fa4b47d8a6e351",
-      "label": "хлам",
-      "age": 6.96,
-      "weight": 46.34,
-      "partOfSpeech": "noun",
-      "categories": [],
-      "missing": [
-        "image",
-        "syllableType",
-        "category",
-        "relations",
-        "diminutive",
-        "quantityImage",
-        "allFour",
-        "translation_en",
-        "translation_fr",
-        "translation_es",
-        "translation_de"
-      ]
-    },
-    {
       "id": "candidate-lex-c27204fc93ac9770c7c15237",
       "label": "древесина",
       "age": 6.381,
@@ -78655,26 +78464,6 @@
         "relations",
         "allFour",
         "translation_fr"
-      ]
-    },
-    {
-      "id": "candidate-lex-b080913a52f23a1973c13e99",
-      "label": "брюхо",
-      "age": 6.538,
-      "weight": 46.27,
-      "partOfSpeech": "noun",
-      "categories": [],
-      "missing": [
-        "image",
-        "syllableType",
-        "category",
-        "relations",
-        "diminutive",
-        "quantityImage",
-        "allFour",
-        "translation_fr",
-        "translation_es",
-        "translation_de"
       ]
     },
     {
@@ -81037,27 +80826,6 @@
       ]
     },
     {
-      "id": "candidate-lex-695132aa01d3696dcb557151",
-      "label": "бродяга",
-      "age": 6.75,
-      "weight": 45.3,
-      "partOfSpeech": "noun",
-      "categories": [],
-      "missing": [
-        "image",
-        "syllableType",
-        "category",
-        "relations",
-        "diminutive",
-        "gender",
-        "quantityImage",
-        "allFour",
-        "translation_fr",
-        "translation_es",
-        "translation_de"
-      ]
-    },
-    {
       "id": "candidate-lex-e8111d00aef0c5f5285cca01",
       "label": "женатый",
       "age": 6.45,
@@ -81238,27 +81006,6 @@
       "missing": [
         "image",
         "syllableType",
-        "relations",
-        "diminutive",
-        "quantityImage",
-        "allFour",
-        "translation_en",
-        "translation_fr",
-        "translation_es",
-        "translation_de"
-      ]
-    },
-    {
-      "id": "candidate-lex-39505a43be21c0f25309cd6d",
-      "label": "жулик",
-      "age": 6.238,
-      "weight": 45.27,
-      "partOfSpeech": "noun",
-      "categories": [],
-      "missing": [
-        "image",
-        "syllableType",
-        "category",
         "relations",
         "diminutive",
         "quantityImage",
@@ -81963,27 +81710,6 @@
       "missing": [
         "image",
         "syllableType",
-        "diminutive",
-        "quantityImage",
-        "allFour",
-        "translation_en",
-        "translation_fr",
-        "translation_es",
-        "translation_de"
-      ]
-    },
-    {
-      "id": "candidate-lex-63ff96bc4ae110420d6a84f6",
-      "label": "прикол",
-      "age": 6.692,
-      "weight": 44.95,
-      "partOfSpeech": "noun",
-      "categories": [],
-      "missing": [
-        "image",
-        "syllableType",
-        "category",
-        "relations",
         "diminutive",
         "quantityImage",
         "allFour",
@@ -84719,23 +84445,6 @@
         "syllableType",
         "relations",
         "diminutive"
-      ]
-    },
-    {
-      "id": "candidate-lex-722c607341c646c9c2957865",
-      "label": "бедняга",
-      "age": 6.95,
-      "weight": 43.5,
-      "partOfSpeech": "noun",
-      "categories": [],
-      "missing": [
-        "image",
-        "syllableType",
-        "category",
-        "relations",
-        "diminutive",
-        "gender",
-        "quantityImage"
       ]
     },
     {
