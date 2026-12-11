@@ -1,0 +1,601 @@
+{
+  "source_sha256": "da849fde81eb17b1b4783e0b8e4bae2d10156aea9086477b2a38dcd2316b77e7",
+  "semantic": {
+    "added": 79,
+    "resolved": 0,
+    "addedRecords": [
+      [
+        "клюв",
+        "part_of",
+        "ворона"
+      ],
+      [
+        "клюв",
+        "part_of",
+        "сорока"
+      ],
+      [
+        "клюв",
+        "part_of",
+        "утка"
+      ],
+      [
+        "клюв",
+        "part_of",
+        "курица"
+      ],
+      [
+        "клюв",
+        "part_of",
+        "голубь"
+      ],
+      [
+        "клюв",
+        "part_of",
+        "воробей"
+      ],
+      [
+        "рог",
+        "part_of",
+        "олень"
+      ],
+      [
+        "рог",
+        "part_of",
+        "лось"
+      ],
+      [
+        "хвост",
+        "part_of",
+        "кошка"
+      ],
+      [
+        "хвост",
+        "part_of",
+        "собака"
+      ],
+      [
+        "хвост",
+        "part_of",
+        "лиса"
+      ],
+      [
+        "хвост",
+        "part_of",
+        "белка"
+      ],
+      [
+        "хвост",
+        "part_of",
+        "лошадь"
+      ],
+      [
+        "хвост",
+        "part_of",
+        "волк"
+      ],
+      [
+        "крыло",
+        "part_of",
+        "бабочка"
+      ],
+      [
+        "крыло",
+        "part_of",
+        "пчела"
+      ],
+      [
+        "крыло",
+        "part_of",
+        "воробей"
+      ],
+      [
+        "крыло",
+        "part_of",
+        "голубь"
+      ],
+      [
+        "крыло",
+        "part_of",
+        "самолёт"
+      ],
+      [
+        "панцирь",
+        "part_of",
+        "черепаха"
+      ],
+      [
+        "колесо",
+        "part_of",
+        "велосипед"
+      ],
+      [
+        "колесо",
+        "part_of",
+        "автомобиль"
+      ],
+      [
+        "колесо",
+        "part_of",
+        "трактор"
+      ],
+      [
+        "педаль",
+        "part_of",
+        "велосипед"
+      ],
+      [
+        "соль",
+        "typically_has_property",
+        "солёный"
+      ],
+      [
+        "уголь",
+        "typically_has_property",
+        "чёрный"
+      ],
+      [
+        "вода",
+        "typically_has_property",
+        "жидкий"
+      ],
+      [
+        "мыло",
+        "typically_has_property",
+        "скользкий"
+      ],
+      [
+        "олень",
+        "eats",
+        "трава"
+      ],
+      [
+        "лось",
+        "eats",
+        "ветка"
+      ],
+      [
+        "лось",
+        "eats",
+        "кора"
+      ],
+      [
+        "барсук",
+        "eats",
+        "червь"
+      ],
+      [
+        "барсук",
+        "eats",
+        "жук"
+      ],
+      [
+        "медведь",
+        "eats",
+        "ягода"
+      ],
+      [
+        "медведь",
+        "eats",
+        "рыба"
+      ],
+      [
+        "воробей",
+        "eats",
+        "зерно"
+      ],
+      [
+        "голубь",
+        "eats",
+        "зерно"
+      ],
+      [
+        "утка",
+        "eats",
+        "зерно"
+      ],
+      [
+        "аист",
+        "eats",
+        "лягушка"
+      ],
+      [
+        "крот",
+        "eats",
+        "червь"
+      ],
+      [
+        "бобр",
+        "eats",
+        "кора"
+      ],
+      [
+        "стрекоза",
+        "eats",
+        "комар"
+      ],
+      [
+        "божья коровка",
+        "eats",
+        "тля"
+      ],
+      [
+        "белый медведь",
+        "eats",
+        "тюлень"
+      ],
+      [
+        "пингвин",
+        "eats",
+        "рыба"
+      ],
+      [
+        "крокодил",
+        "eats",
+        "рыба"
+      ],
+      [
+        "дельфин",
+        "eats",
+        "рыба"
+      ],
+      [
+        "акула",
+        "eats",
+        "рыба"
+      ],
+      [
+        "сова",
+        "dwells_in",
+        "дупло"
+      ],
+      [
+        "хомяк",
+        "dwells_in",
+        "нора"
+      ],
+      [
+        "ласточка",
+        "dwells_in",
+        "гнездо"
+      ],
+      [
+        "аист",
+        "dwells_in",
+        "гнездо"
+      ],
+      [
+        "маляр",
+        "needs_tool",
+        "валик"
+      ],
+      [
+        "пожарный",
+        "needs_tool",
+        "каска"
+      ],
+      [
+        "дворник",
+        "needs_tool",
+        "метла"
+      ],
+      [
+        "дворник",
+        "needs_tool",
+        "лопата"
+      ],
+      [
+        "ветеринар",
+        "needs_tool",
+        "стетоскоп"
+      ],
+      [
+        "портной",
+        "needs_tool",
+        "игла"
+      ],
+      [
+        "портной",
+        "needs_tool",
+        "ножницы"
+      ],
+      [
+        "кондитер",
+        "needs_tool",
+        "венчик"
+      ],
+      [
+        "пекарь",
+        "needs_tool",
+        "противень"
+      ],
+      [
+        "шахтёр",
+        "needs_tool",
+        "каска"
+      ],
+      [
+        "гитарист",
+        "needs_tool",
+        "гитара"
+      ],
+      [
+        "полотенце",
+        "used_for",
+        "вытирать"
+      ],
+      [
+        "ластик",
+        "used_for",
+        "стирать"
+      ],
+      [
+        "фонарь",
+        "used_for",
+        "освещать"
+      ],
+      [
+        "тесто",
+        "made_from",
+        "мука"
+      ],
+      [
+        "изюм",
+        "made_from",
+        "виноград"
+      ],
+      [
+        "молодой",
+        "antonym",
+        "старый"
+      ],
+      [
+        "верхний",
+        "antonym",
+        "нижний"
+      ],
+      [
+        "трудный",
+        "antonym",
+        "лёгкий"
+      ],
+      [
+        "начало",
+        "antonym",
+        "конец"
+      ],
+      [
+        "вход",
+        "antonym",
+        "выход"
+      ],
+      [
+        "покупать",
+        "antonym",
+        "продавать"
+      ],
+      [
+        "давать",
+        "antonym",
+        "брать"
+      ],
+      [
+        "вставать",
+        "antonym",
+        "садиться"
+      ],
+      [
+        "засыпать",
+        "antonym",
+        "просыпаться"
+      ],
+      [
+        "молчать",
+        "antonym",
+        "говорить"
+      ],
+      [
+        "смеяться",
+        "antonym",
+        "плакать"
+      ]
+    ],
+    "curation": {
+      "removed": 0,
+      "removedProposals": 0
+    }
+  },
+  "framesAdded": [],
+  "framesSkipped": [
+    {
+      "verb": "читать",
+      "role": "patient",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "рисовать",
+      "role": "instrument",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "писать",
+      "role": "instrument",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "резать",
+      "role": "instrument",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "шить",
+      "role": "instrument",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "вязать",
+      "role": "instrument",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "копать",
+      "role": "instrument",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "подметать",
+      "role": "instrument",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "вытирать",
+      "role": "instrument",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "поливать",
+      "role": "patient",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "мыть",
+      "role": "patient",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "чистить",
+      "role": "patient",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "кормить",
+      "role": "patient",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "помогать",
+      "role": "recipient",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "дарить",
+      "role": "recipient",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "играть",
+      "role": "instrument",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "играть",
+      "role": "companion",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "ехать",
+      "role": "destination",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "идти",
+      "role": "destination",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "гулять",
+      "role": "location",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "лежать",
+      "role": "location",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "сидеть",
+      "role": "location",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "прыгать",
+      "role": "source",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "пить",
+      "role": "source",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "есть",
+      "role": "instrument",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "строить",
+      "role": "patient",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "готовить",
+      "role": "patient",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "стирать",
+      "role": "patient",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "надевать",
+      "role": "patient",
+      "reason": "existing_model"
+    },
+    {
+      "verb": "снимать",
+      "role": "patient",
+      "reason": "existing_model"
+    }
+  ],
+  "stage": {
+    "changed": 79,
+    "status": "validated_candidate_not_approved",
+    "source_sha256": "da849fde81eb17b1b4783e0b8e4bae2d10156aea9086477b2a38dcd2316b77e7",
+    "result_source_sha256": "19573726982229c7cf5af2aa3e73bbfaa181066f4f96df9ef4a8970f44d1d373",
+    "delta": {
+      "added": [],
+      "removed": [],
+      "modified": [
+        "relation-order.json",
+        "relations/00.json",
+        "relations/01.json",
+        "relations/04.json",
+        "relations/05.json",
+        "relations/06.json",
+        "relations/07.json",
+        "relations/09.json",
+        "relations/0a.json",
+        "relations/0b.json",
+        "relations/0c.json",
+        "relations/0d.json",
+        "relations/0e.json",
+        "relations/0f.json",
+        "relations/11.json",
+        "relations/12.json",
+        "relations/13.json",
+        "relations/14.json",
+        "relations/15.json",
+        "relations/16.json",
+        "relations/17.json",
+        "relations/18.json",
+        "relations/19.json",
+        "relations/1a.json",
+        "relations/1b.json",
+        "relations/1c.json",
+        "relations/1e.json",
+        "relations/1f.json"
+      ]
+    }
+  }
+}

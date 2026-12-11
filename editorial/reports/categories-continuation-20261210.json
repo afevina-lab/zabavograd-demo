@@ -1,0 +1,4955 @@
+{
+  "canonicalMissingBefore": 746,
+  "canonicalMissingAfter": 425,
+  "added": [
+    {
+      "id": "candidate-lex-6fc3ee1a417718b31301fbf4",
+      "lemma": "прадед",
+      "path": "Человек/Люди/Семья",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-da8ab55a30befde048f150c9",
+      "lemma": "родня",
+      "path": "Человек/Люди/Семья",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-30010081746282a6792faba7",
+      "lemma": "родство",
+      "path": "Человек/Люди/Семья",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-d27b70cbd6d66f39f8b85783",
+      "lemma": "отчество",
+      "path": "Человек/Люди/Семья",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-062fc831bfa8f32730438abb",
+      "lemma": "фамилия",
+      "path": "Человек/Люди/Семья",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-5f7e329d78bff07e7fd8a5ea",
+      "lemma": "малютка",
+      "path": "Человек/Люди/Дети и взрослые",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-aafe4e9bc38aaecb220903c3",
+      "lemma": "ровесник",
+      "path": "Человек/Люди/Дети и взрослые",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-0382e1b5eb7abc9c2295b516",
+      "lemma": "пенсионер",
+      "path": "Человек/Люди/Дети и взрослые",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-2aea0ff849c5df34663576c1",
+      "lemma": "здоровье",
+      "path": "Человек/Здоровье",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-7b56e8c07f28e89ce494f182",
+      "lemma": "лечение",
+      "path": "Человек/Здоровье",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-e767f7dea3b389cd750ef259",
+      "lemma": "простуда",
+      "path": "Человек/Здоровье",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-3ac0c7ea29681a0666b6e1c8",
+      "lemma": "аппетит",
+      "path": "Человек/Здоровье",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-2e7fd4ab4479a217011cbf44",
+      "lemma": "голод",
+      "path": "Человек/Здоровье",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-810960b4b930f261b9e568a0",
+      "lemma": "синяк",
+      "path": "Человек/Здоровье",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-df3c784f09038a0ea693d7be",
+      "lemma": "ушиб",
+      "path": "Человек/Здоровье",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-b267731547d3bf97557f6650",
+      "lemma": "насморк",
+      "path": "Человек/Здоровье",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-a65439f3f50d2db2ae8fb8f5",
+      "lemma": "ранение",
+      "path": "Человек/Здоровье",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-5851a78bba4f3a1ba78682de",
+      "lemma": "отравление",
+      "path": "Человек/Здоровье",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-3f9997fea884f56c989a3ace",
+      "lemma": "заболевание",
+      "path": "Человек/Здоровье",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-48d13583fc9b7a816e908acc",
+      "lemma": "ожог",
+      "path": "Человек/Здоровье",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-44ad3744735fcae281ad604c",
+      "lemma": "шрам",
+      "path": "Человек/Здоровье",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-7b3eed3160d84bc99325e44c",
+      "lemma": "выздоровление",
+      "path": "Человек/Здоровье",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-88598cf7a8110a828b09f43d",
+      "lemma": "тошнота",
+      "path": "Человек/Здоровье",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-f656cc3f274eb6e2f39938ca",
+      "lemma": "осмотр",
+      "path": "Человек/Здоровье",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-9a65b9b27c5a0913e98e04f0",
+      "lemma": "массаж",
+      "path": "Человек/Здоровье",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-ac2bf0abddd3de92160febf6",
+      "lemma": "печаль",
+      "path": "Человек/Эмоции и состояния",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-8c8fd7695fef3a071e43a429",
+      "lemma": "боязнь",
+      "path": "Человек/Эмоции и состояния",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-4c419e206163d6a9ab4ca37b",
+      "lemma": "кошмар",
+      "path": "Человек/Эмоции и состояния",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-3a15c638108441e9bbf98bb8",
+      "lemma": "недовольство",
+      "path": "Человек/Эмоции и состояния",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-3473f8aab3af9a6bd144d4f1",
+      "lemma": "любопытство",
+      "path": "Человек/Эмоции и состояния",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-88eb6bfc001e0639f82bf73e",
+      "lemma": "истерика",
+      "path": "Человек/Эмоции и состояния",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-82995d705a1900fddb9fe00f",
+      "lemma": "смелость",
+      "path": "Человек/Эмоции и состояния",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-1e614fc3f36261be8c8145d9",
+      "lemma": "жадность",
+      "path": "Человек/Эмоции и состояния",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-f38934c7c3826960ee4ee55c",
+      "lemma": "отвага",
+      "path": "Человек/Эмоции и состояния",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-9dfb9e000167231d44c4b676",
+      "lemma": "беседа",
+      "path": "Человек/Общение и отношения",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-e168dc12b88bb99fb211ee22",
+      "lemma": "общение",
+      "path": "Человек/Общение и отношения",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-54702fce3ce03f38e590739d",
+      "lemma": "прощание",
+      "path": "Человек/Общение и отношения",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-eacd3d4b39bbf30e220b8006",
+      "lemma": "поздравление",
+      "path": "Человек/Общение и отношения",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-7e40a5e8592131c5706a0b11",
+      "lemma": "приглашение",
+      "path": "Человек/Общение и отношения",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-23ecca885d9a906f0cf4b642",
+      "lemma": "просьба",
+      "path": "Человек/Общение и отношения",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-a81097a7b7517990c855905a",
+      "lemma": "похвала",
+      "path": "Человек/Общение и отношения",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-69968580790ae64102e4cc5d",
+      "lemma": "шутка",
+      "path": "Человек/Общение и отношения",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-db65454e849d2b4f1a386674",
+      "lemma": "соседство",
+      "path": "Человек/Общение и отношения",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-490ee1c6d5e4e9857c5ec214",
+      "lemma": "няня",
+      "path": "Человек/Профессии",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-8365dc3cebbcda6698f2c5b5",
+      "lemma": "поэт",
+      "path": "Человек/Профессии",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-50da89374fe5aca4e57a950a",
+      "lemma": "артист",
+      "path": "Человек/Профессии",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-db52c7288d9cf3676c1cf0a0",
+      "lemma": "работник",
+      "path": "Человек/Профессии",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-62a63ffa4130bf533a99cd83",
+      "lemma": "продавщица",
+      "path": "Человек/Профессии",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-e2fe71c02f32ea1e2faf4806",
+      "lemma": "педагог",
+      "path": "Человек/Профессии",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-8d84a536dbec55ddd544996c",
+      "lemma": "медик",
+      "path": "Человек/Профессии",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-917ce2a1bf550e3ede3a2560",
+      "lemma": "терапевт",
+      "path": "Человек/Профессии",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-4a4d17c0f8c85d658bbbf4ff",
+      "lemma": "таксист",
+      "path": "Человек/Профессии",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-af786f250ac114f4935c5cec",
+      "lemma": "лесник",
+      "path": "Человек/Профессии",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-f9283792189a20245872b475",
+      "lemma": "сторож",
+      "path": "Человек/Профессии",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-fabefb8a4ef6d2e0187e5266",
+      "lemma": "уборщица",
+      "path": "Человек/Профессии",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-c91e443a380db3aa2aaa20f1",
+      "lemma": "мельник",
+      "path": "Человек/Профессии",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-c6e916bdd8d8e708430b1816",
+      "lemma": "рассказчик",
+      "path": "Человек/Профессии",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-4838b45d68d6bf62ffc3882f",
+      "lemma": "плавки",
+      "path": "Человек/Одежда, обувь и аксессуары/Одежда",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-d3fafc1a0197d929ad250593",
+      "lemma": "ступень",
+      "path": "Дом и быт/Жилище/Части дома",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-1777e7198692bae1fa1c72ff",
+      "lemma": "люк",
+      "path": "Дом и быт/Жилище/Части дома",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-81afbeae4dc3a8f88b2cae40",
+      "lemma": "обои",
+      "path": "Дом и быт/Жилище/Части дома",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-3f614e3640a4fe0335cd4df7",
+      "lemma": "уборка",
+      "path": "Дом и быт/Уборка и стирка",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-b70af6c3d581287bd9e61ec0",
+      "lemma": "беспорядок",
+      "path": "Дом и быт/Уборка и стирка",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-39765677b3397e839b941bf1",
+      "lemma": "чаепитие",
+      "path": "Еда и напитки/Приёмы пищи",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-9b22d67326e5ee7b98bfa0b6",
+      "lemma": "питание",
+      "path": "Еда и напитки/Приёмы пищи",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-49c61db99d213050e1c51b14",
+      "lemma": "пень",
+      "path": "Растительный мир и грибы/Вспомогательные/Части растений",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-ca3f7fa9e8c0d3802db83a55",
+      "lemma": "сук",
+      "path": "Растительный мир и грибы/Вспомогательные/Части растений",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-07835bdf3078d420b1609c49",
+      "lemma": "верхушка",
+      "path": "Растительный мир и грибы/Вспомогательные/Части растений",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-961a978d7815894e494c31f9",
+      "lemma": "головоломка",
+      "path": "Игры, творчество и увлечения/Игровые понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-70d0b9810a4791a46b0db4d2",
+      "lemma": "лабиринт",
+      "path": "Игры, творчество и увлечения/Игровые понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-5903bdec6c17de2851d2cae7",
+      "lemma": "аттракцион",
+      "path": "Игры, творчество и увлечения/Игровые понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-873668d32cb226794c78c80b",
+      "lemma": "бокс",
+      "path": "Игры, творчество и увлечения/Спортивные занятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-e02584ed5bba17179df0820b",
+      "lemma": "баскетбол",
+      "path": "Игры, творчество и увлечения/Спортивные занятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-2a36018dd6cde3a32bfdc141",
+      "lemma": "плавание",
+      "path": "Игры, творчество и увлечения/Спортивные занятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-0a617b6b293889748a6f6d65",
+      "lemma": "гимнастика",
+      "path": "Игры, творчество и увлечения/Спортивные занятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-480c4e72f82e51c8f564c12f",
+      "lemma": "физкультура",
+      "path": "Игры, творчество и увлечения/Спортивные занятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-1c15df37544455cb095c8fe7",
+      "lemma": "тренировка",
+      "path": "Игры, творчество и увлечения/Спортивные занятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-570d8112f1a605f27d97b39c",
+      "lemma": "соревнование",
+      "path": "Игры, творчество и увлечения/Спортивные занятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-631aef78a7f7d5f0115f167e",
+      "lemma": "рекорд",
+      "path": "Игры, творчество и увлечения/Спортивные занятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-fcc6bf14862a0e3a2a12e94c",
+      "lemma": "канат",
+      "path": "Игры, творчество и увлечения/Спортивный инвентарь",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-d4594f8bc221635048abb24d",
+      "lemma": "балет",
+      "path": "Игры, творчество и увлечения/Музыка и выступления",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-81685b6e2cc822268473c027",
+      "lemma": "мелодия",
+      "path": "Игры, творчество и увлечения/Музыка и выступления",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-47fdedf191dffff6258baf0f",
+      "lemma": "нота",
+      "path": "Игры, творчество и увлечения/Музыка и выступления",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-a4e73aec0311fff6cf5fefb0",
+      "lemma": "припев",
+      "path": "Игры, творчество и увлечения/Музыка и выступления",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-ce541d54dd94b7fff85569ee",
+      "lemma": "куплет",
+      "path": "Игры, творчество и увлечения/Музыка и выступления",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-354eacd2a030640250ed8276",
+      "lemma": "гимн",
+      "path": "Игры, творчество и увлечения/Музыка и выступления",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-d6658942d88f37e4f6cc9a17",
+      "lemma": "сцена",
+      "path": "Игры, творчество и увлечения/Музыка и выступления",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-f448d47ae004d5e42131f353",
+      "lemma": "дискотека",
+      "path": "Игры, творчество и увлечения/Музыка и выступления",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-c4e567da08500f2cfb27204c",
+      "lemma": "акварель",
+      "path": "Игры, творчество и увлечения/Материалы для творчества",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-412929986a84f813b66698d2",
+      "lemma": "кинотеатр",
+      "path": "Общество и окружающая среда/Город и село/Здания и учреждения",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-dc979b06b51f554adbd9594e",
+      "lemma": "поликлиника",
+      "path": "Общество и окружающая среда/Город и село/Здания и учреждения",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-59fc512222bf902e5785a519",
+      "lemma": "зоопарк",
+      "path": "Общество и окружающая среда/Город и село/Здания и учреждения",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-823c84e815e2a2795bac144a",
+      "lemma": "ясли",
+      "path": "Общество и окружающая среда/Город и село/Здания и учреждения",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-add4963d4274874e3488fd36",
+      "lemma": "киоск",
+      "path": "Общество и окружающая среда/Город и село/Здания и учреждения",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-2059d708107f0fad9b36c0bd",
+      "lemma": "спортзал",
+      "path": "Общество и окружающая среда/Город и село/Здания и учреждения",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-c0fbb94eeb7c819275312bf4",
+      "lemma": "переулок",
+      "path": "Общество и окружающая среда/Город и село/Улицы и общественные пространства",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-8e9484d87d7e3d9008d704c2",
+      "lemma": "аллея",
+      "path": "Общество и окружающая среда/Город и село/Улицы и общественные пространства",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-7ed2f9c1b455bd234ff9e17e",
+      "lemma": "газон",
+      "path": "Общество и окружающая среда/Город и село/Улицы и общественные пространства",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-e2063964612f37f76bec0ca2",
+      "lemma": "памятник",
+      "path": "Общество и окружающая среда/Город и село/Улицы и общественные пространства",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-194813083ef95258a4267f4d",
+      "lemma": "пляж",
+      "path": "Общество и окружающая среда/Город и село/Улицы и общественные пространства",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-fe80773d8ca2dd4c9848bff0",
+      "lemma": "сарай",
+      "path": "Общество и окружающая среда/Город и село/Сельская местность",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-f0b8563207aaea28bc4edd0c",
+      "lemma": "колодец",
+      "path": "Общество и окружающая среда/Город и село/Сельская местность",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-d383e13fa3dc9702aee4ffd3",
+      "lemma": "мельница",
+      "path": "Общество и окружающая среда/Город и село/Сельская местность",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-b035bb757e158613dab9cb91",
+      "lemma": "блокнот",
+      "path": "Общество и окружающая среда/Учёба и образование/Школьные принадлежности",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-917e15e135ed34f3f86080f4",
+      "lemma": "словарь",
+      "path": "Общество и окружающая среда/Учёба и образование/Школьные принадлежности",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-c6032a1fe6b1d5fe251e1252",
+      "lemma": "математика",
+      "path": "Общество и окружающая среда/Учёба и образование/Занятия",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-fbd17247de7383b6655d9641",
+      "lemma": "рисование",
+      "path": "Общество и окружающая среда/Учёба и образование/Занятия",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-e9447abfba1484eba47767f0",
+      "lemma": "пересказ",
+      "path": "Общество и окружающая среда/Учёба и образование/Занятия",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-b959c3a1ad7bdbdb1dd7e169",
+      "lemma": "учёба",
+      "path": "Общество и окружающая среда/Учёба и образование/Занятия",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-1a3f95617fe3cf51b9440f47",
+      "lemma": "упражнение",
+      "path": "Общество и окружающая среда/Учёба и образование/Занятия",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-3140a00926d118de0e4618a6",
+      "lemma": "каникулы",
+      "path": "Общество и окружающая среда/Учёба и образование/Школьная жизнь",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-9976d5e2cc25df17b0b1f5bd",
+      "lemma": "расписание",
+      "path": "Общество и окружающая среда/Учёба и образование/Школьная жизнь",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-9876c42b926207e239eeb7c2",
+      "lemma": "копейка",
+      "path": "Общество и окружающая среда/Торговля и покупки",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-60cb5a0998bb7d48764e0e00",
+      "lemma": "базар",
+      "path": "Общество и окружающая среда/Торговля и покупки",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-04fa7dee47e4d9a91938e916",
+      "lemma": "будни",
+      "path": "Время и календарь/Временные представления",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-87619d7a060745e1a76e1ff7",
+      "lemma": "секунда",
+      "path": "Время и календарь/Временные представления",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-c41205e3e86fe8b02cda40e5",
+      "lemma": "пауза",
+      "path": "Время и календарь/Временные представления",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-e335a0956f4afadcfdb82d38",
+      "lemma": "снегопад",
+      "path": "Природа и окружающий мир/Погодные явления",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-eee496590c427198ad0fd4ec",
+      "lemma": "ливень",
+      "path": "Природа и окружающий мир/Погодные явления",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-bdc3604c08c9b16f24401d70",
+      "lemma": "буря",
+      "path": "Природа и окружающий мир/Погодные явления",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-1905afd2fe32cd05d2026e9b",
+      "lemma": "торнадо",
+      "path": "Природа и окружающий мир/Погодные явления",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-8d5efe42b41e21c6c9429ba7",
+      "lemma": "непогода",
+      "path": "Природа и окружающий мир/Погодные явления",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-023cc010245812a810cb3e8c",
+      "lemma": "потепление",
+      "path": "Природа и окружающий мир/Погодные явления",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-df8fa1d5ae7f8f567ef9348f",
+      "lemma": "поляна",
+      "path": "Природа и окружающий мир/Природные объекты",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-4b77f63b60623319eba643d3",
+      "lemma": "побережье",
+      "path": "Природа и окружающий мир/Природные объекты",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-232b9b409b39b693993d3765",
+      "lemma": "пустыня",
+      "path": "Природа и окружающий мир/Природные объекты",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-9506ce2240ff6ac7e2f009d7",
+      "lemma": "джунгли",
+      "path": "Природа и окружающий мир/Природные объекты",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-8f6739434396d584dd4b19c4",
+      "lemma": "склон",
+      "path": "Природа и окружающий мир/Природные объекты",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-2231d04d3dff4ed1448ccfc3",
+      "lemma": "вершина",
+      "path": "Природа и окружающий мир/Природные объекты",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-888ad0c756bd8f79ca0fc53e",
+      "lemma": "почва",
+      "path": "Природа и окружающий мир/Природные объекты",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-0e88b7cb09c08a381756cd48",
+      "lemma": "глина",
+      "path": "Природа и окружающий мир/Природные объекты",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-a4f1f784978563ecad4d1fe3",
+      "lemma": "рассвет",
+      "path": "Природа и окружающий мир/Явления",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-79fc5385c0db86cc09e32e42",
+      "lemma": "заря",
+      "path": "Природа и окружающий мир/Явления",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-e0f40bb2211c1164a691782b",
+      "lemma": "восход",
+      "path": "Природа и окружающий мир/Явления",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-8de5311f1e51ffd80fd9e818",
+      "lemma": "сияние",
+      "path": "Природа и окружающий мир/Явления",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-e3f5f855d7675ded0a0ac31e",
+      "lemma": "темнота",
+      "path": "Природа и окружающий мир/Явления",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-36374c2e216a27ef041c5ce8",
+      "lemma": "тьма",
+      "path": "Природа и окружающий мир/Явления",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-c7e18410f031020f3f7baf99",
+      "lemma": "лай",
+      "path": "Природа и окружающий мир/Звуки",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-c5ecc8b3fd1d9a037c0772c3",
+      "lemma": "вой",
+      "path": "Природа и окружающий мир/Звуки",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-a7756eec1c638e93a60cc349",
+      "lemma": "визг",
+      "path": "Природа и окружающий мир/Звуки",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-720c280860298b8c3c92233d",
+      "lemma": "писк",
+      "path": "Природа и окружающий мир/Звуки",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-6bc0c63c43d2b7d46f8f89a4",
+      "lemma": "грохот",
+      "path": "Природа и окружающий мир/Звуки",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-49a4272355e2323093de986a",
+      "lemma": "скрип",
+      "path": "Природа и окружающий мир/Звуки",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-33659ae77cd62052af261bb1",
+      "lemma": "треск",
+      "path": "Природа и окружающий мир/Звуки",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-2d5116f17c1f109f85e7655a",
+      "lemma": "гудок",
+      "path": "Природа и окружающий мир/Звуки",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-395bfcf6cceac81e9a8686fb",
+      "lemma": "щелчок",
+      "path": "Природа и окружающий мир/Звуки",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-59cbf2a646faad1e4eea007a",
+      "lemma": "стук",
+      "path": "Природа и окружающий мир/Звуки",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-efac45c58da8fd5ddb3c2df0",
+      "lemma": "мех",
+      "path": "Животный мир/Вспомогательные/Покровы животных",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-1ba163323f93cb947a7ae8bd",
+      "lemma": "шкура",
+      "path": "Животный мир/Вспомогательные/Покровы животных",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-76641f39c112ca0a035860df",
+      "lemma": "клюв",
+      "path": "Животный мир/Вспомогательные/Части тела животных",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-fc93a4812438f9dcf5276e6e",
+      "lemma": "панцирь",
+      "path": "Животный мир/Вспомогательные/Части тела животных",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-9df75fd3b6636bd8af65c376",
+      "lemma": "морда",
+      "path": "Животный мир/Вспомогательные/Части тела животных",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-9e06203a609a63f2fbe14766",
+      "lemma": "сумма",
+      "path": "Математические представления/Числа и счёт/Понятия",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-f787bdb145fcc8c5eb6f83ee",
+      "lemma": "единица",
+      "path": "Математические представления/Числа и счёт/Понятия",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-98ffc6e31cbf5c5eb4a76a32",
+      "lemma": "сотня",
+      "path": "Математические представления/Числа и счёт/Понятия",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-e18096396473a80bb260bcec",
+      "lemma": "нуль",
+      "path": "Математические представления/Числа и счёт/Понятия",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-5ee2cba4decccb4e37cad8df",
+      "lemma": "сложение",
+      "path": "Математические представления/Числа и счёт/Понятия",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-7391f4b55cf83e97184f3937",
+      "lemma": "ширина",
+      "path": "Математические представления/Величина",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-1ad0c080a0ac006f38aaba5f",
+      "lemma": "глубина",
+      "path": "Математические представления/Величина",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-0183c20c73e876771c1025da",
+      "lemma": "толщина",
+      "path": "Математические представления/Величина",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-92c7d62a3fa45d5117ae7113",
+      "lemma": "сантиметр",
+      "path": "Математические представления/Величина",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-92a285249a09d3114ec1876b",
+      "lemma": "килограмм",
+      "path": "Математические представления/Величина",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-eaae08642881a3a6f335f342",
+      "lemma": "имя",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-0abd065efb62906060f4a5e0",
+      "lemma": "вопрос",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-00669d8220206320ca2d993d",
+      "lemma": "ответ",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-ec9ddc6b1bf4365308b1bae1",
+      "lemma": "название",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-7db7f26beff75b5583b76fc1",
+      "lemma": "смерть",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-63cde7aa8877a3c17f6d6d0c",
+      "lemma": "чувство",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-fa2a486d87e23e283a708016",
+      "lemma": "уважение",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-ef8dcd025df72b0cc52b04c8",
+      "lemma": "необходимость",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-15151ff786bef477100403e4",
+      "lemma": "терпение",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-124c233661471ab24b5f20ab",
+      "lemma": "объяснение",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-fd96ca6584ad5686ec014e97",
+      "lemma": "обещание",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-d32605cab3d97f87198ff126",
+      "lemma": "разрешение",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-5daeb224dad38cf424f93d28",
+      "lemma": "изменение",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-05eb3ab3f10991b701b13978",
+      "lemma": "приключение",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-72ff9ca65b03124a9ff636b4",
+      "lemma": "поступок",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-9e5235ce9ff99036a52ad94e",
+      "lemma": "польза",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-1e6fba39048089d88025a7de",
+      "lemma": "обман",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-2b972599b169afd75ee79543",
+      "lemma": "согласие",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-0f7b6e76f0c9e7568cdd6fde",
+      "lemma": "привычка",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-1590a53dc391f01406caa96d",
+      "lemma": "мечта",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-f75c37e8ffd6cf68f408cb8d",
+      "lemma": "фантазия",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-505022751468c04e5fa29eef",
+      "lemma": "воспоминание",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-87f20d82371398758da258f4",
+      "lemma": "самостоятельность",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-d2a32af466f094e493f3cb67",
+      "lemma": "осторожность",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-a632de47f9c7d56b38eebf88",
+      "lemma": "трудность",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-1763759a7c732e73dc4f69f5",
+      "lemma": "сложность",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-2ac883710c624bddba29a6e5",
+      "lemma": "незнание",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-976cbdbfd12c235d44faa6ec",
+      "lemma": "умение",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-d695a61a1d1623a7e888a308",
+      "lemma": "ловкость",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-d71c0b626ed85861f201b3e8",
+      "lemma": "хитрость",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-3a73e4a6c4eb4ccedb3374c0",
+      "lemma": "наглость",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-c2b1d032d9251c7d948973d9",
+      "lemma": "жестокость",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-a068dee3b93f7b34fb48e3a9",
+      "lemma": "свежесть",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-8334335716298df0bb305ee8",
+      "lemma": "сухость",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-f7d74ab35e5cf9fada58cf6a",
+      "lemma": "бедность",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-1c4063565f873397a62bf710",
+      "lemma": "удача",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-d2ac86e43f46a52f0d7cd8cd",
+      "lemma": "неудача",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-60b4bfc85f36a8c38519c9be",
+      "lemma": "различие",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-2500d976eae922633ff3721c",
+      "lemma": "готовность",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-cb31e6cd8c72b4266ed6a530",
+      "lemma": "устойчивость",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-9ebc2c1e06e5a35b2570e68d",
+      "lemma": "случайность",
+      "path": "Расширенный словарь/Абстрактные понятия",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-71de5b9df8b3d05e6b2f2bad",
+      "lemma": "житель",
+      "path": "Человек/Люди/Общение и социальные роли",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-30903b2eecb8a87256eb721a",
+      "lemma": "участник",
+      "path": "Человек/Люди/Общение и социальные роли",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-355ff213a8ecac08a82782a8",
+      "lemma": "товарищ",
+      "path": "Человек/Люди/Общение и социальные роли",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-4fdc7b6baf417e7e6e514cba",
+      "lemma": "путешественник",
+      "path": "Человек/Люди/Общение и социальные роли",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-1e429e4b2cd0d1a10c493e47",
+      "lemma": "читатель",
+      "path": "Человек/Люди/Общение и социальные роли",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-53cdbc0297e058e74c64b425",
+      "lemma": "туловище",
+      "path": "Человек/Части тела/Тело и конечности",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-696263d56c1af5f84e6bfcd7",
+      "lemma": "затылок",
+      "path": "Человек/Части тела/Тело и конечности",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-a9bba36ac88a8fd63bc3b656",
+      "lemma": "выдох",
+      "path": "Человек/Вспомогательные/Физиологические проявления",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-f3ffdf9ca9e244b8d98d4f0b",
+      "lemma": "вздох",
+      "path": "Человек/Вспомогательные/Физиологические проявления",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-d6ab0cd106a6034d81ad3c73",
+      "lemma": "дыхание",
+      "path": "Человек/Вспомогательные/Физиологические проявления",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-e56abd9c7765dce9ecc0e33b",
+      "lemma": "дрожь",
+      "path": "Человек/Вспомогательные/Физиологические проявления",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-888cb3feeff3780400ee98c6",
+      "lemma": "пот",
+      "path": "Человек/Вспомогательные/Физиологические проявления",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-353a2a9252042a7450e883c2",
+      "lemma": "мурашки",
+      "path": "Человек/Вспомогательные/Физиологические проявления",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-f2117d3f8f99128b790420db",
+      "lemma": "причёска",
+      "path": "Человек/Вспомогательные/Причёски",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-b4a69f30c11c5e64bd5d450b",
+      "lemma": "йод",
+      "path": "Человек/Здоровье/Лекарства и медицинские принадлежности",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-93186b3d686f03b2205c6c00",
+      "lemma": "мазь",
+      "path": "Человек/Здоровье/Лекарства и медицинские принадлежности",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-260a1f08c1f6f3ee23c79b3b",
+      "lemma": "витамин",
+      "path": "Человек/Здоровье/Лекарства и медицинские принадлежности",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-215e8469f3415aa653d6a83d",
+      "lemma": "отдых",
+      "path": "Человек/Повседневная жизнь/Отдых",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-b51469510b50813422c9775a",
+      "lemma": "купание",
+      "path": "Человек/Повседневная жизнь/Отдых",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-c2feef26c04badf400f7fa33",
+      "lemma": "пикник",
+      "path": "Человек/Повседневная жизнь/Отдых",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-4f75f53f29b284ee5475e8c7",
+      "lemma": "шов",
+      "path": "Человек/Одежда, обувь и аксессуары/Части одежды",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-d9dab6fa59415d7fe27d0df0",
+      "lemma": "магнитофон",
+      "path": "Дом и быт/Бытовая техника и электроника/Электроника",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-1bcdea8800ba26b115229b82",
+      "lemma": "калькулятор",
+      "path": "Дом и быт/Бытовая техника и электроника/Электроника",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-50fc0e221825ae90264c0140",
+      "lemma": "фотоаппарат",
+      "path": "Дом и быт/Бытовая техника и электроника/Электроника",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-f1bc74d5cccff43f9d90e56a",
+      "lemma": "экран",
+      "path": "Дом и быт/Бытовая техника и электроника/Электроника",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-a40a8af49ea66c1fdc85dfd3",
+      "lemma": "микрофон",
+      "path": "Дом и быт/Бытовая техника и электроника/Электроника",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-30300ef3dc09e72b2d192705",
+      "lemma": "жильё",
+      "path": "Дом и быт/Жилище/Виды жилища",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-9be3ffd863e83734cd1472d5",
+      "lemma": "жилище",
+      "path": "Дом и быт/Жилище/Виды жилища",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-169a6e937ec5654ca56c15f2",
+      "lemma": "колыбель",
+      "path": "Дом и быт/Мебель",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-f03ffc0cd79122e3eeb9867e",
+      "lemma": "сундук",
+      "path": "Дом и быт/Мебель",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-2ad9731e5f6c701ed4f9497f",
+      "lemma": "молот",
+      "path": "Дом и быт/Инструменты/Ручные инструменты",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-69aa11902e6c20c238717ff4",
+      "lemma": "шило",
+      "path": "Дом и быт/Инструменты/Ручные инструменты",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-a14722f34262ffb65aba8f93",
+      "lemma": "винт",
+      "path": "Дом и быт/Инструменты/Крепёжные и вспомогательные материалы",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-3d67ef01160e27f31a1831d7",
+      "lemma": "проволока",
+      "path": "Дом и быт/Инструменты/Крепёжные и вспомогательные материалы",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-5bfc6e09f826e96bc78ffe33",
+      "lemma": "поднос",
+      "path": "Дом и быт/Посуда и кухонные принадлежности/Столовая посуда",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-a6045c52e3717a9533e4f120",
+      "lemma": "чаша",
+      "path": "Дом и быт/Посуда и кухонные принадлежности/Столовая посуда",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-1d24da39d19b2224d7663356",
+      "lemma": "щи",
+      "path": "Еда и напитки/Готовые блюда",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-83bb66acb299fe4ba2169961",
+      "lemma": "уха",
+      "path": "Еда и напитки/Готовые блюда",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-9e1f3f7978088ee85aa4f0e1",
+      "lemma": "плов",
+      "path": "Еда и напитки/Готовые блюда",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-a272a44f3883389f9ece2d5a",
+      "lemma": "пицца",
+      "path": "Еда и напитки/Готовые блюда",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-2cc8ebda357e932cc1655049",
+      "lemma": "бульон",
+      "path": "Еда и напитки/Готовые блюда",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-bb55e10bcfdc84024eb4b53a",
+      "lemma": "жаркое",
+      "path": "Еда и напитки/Готовые блюда",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-e43205c99ee856525ea48e6e",
+      "lemma": "лапша",
+      "path": "Еда и напитки/Готовые блюда",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-5229c7f4c8cc3784df875cda",
+      "lemma": "квас",
+      "path": "Еда и напитки/Напитки",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-5b9c0bed0f84dbca4c1ae205",
+      "lemma": "кипяток",
+      "path": "Еда и напитки/Напитки",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-09bb7a108926055eec494eb1",
+      "lemma": "соус",
+      "path": "Еда и напитки/Ингредиенты",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-89a20c7a0ccaa26e343f5ef3",
+      "lemma": "майонез",
+      "path": "Еда и напитки/Ингредиенты",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-c03e913cc51d57e047696ecf",
+      "lemma": "горчица",
+      "path": "Еда и напитки/Ингредиенты",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-0c3828530e79609411d8f42f",
+      "lemma": "начинка",
+      "path": "Еда и напитки/Ингредиенты",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-b6e42f0b3eb3df9fbe84ab58",
+      "lemma": "жир",
+      "path": "Еда и напитки/Ингредиенты",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-43d61c82a1cb6c6174cdddb7",
+      "lemma": "сало",
+      "path": "Еда и напитки/Мясные продукты",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-9727df6ff53fc9ac9d91937d",
+      "lemma": "свинина",
+      "path": "Еда и напитки/Мясные продукты",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-0b050eccce62f432fea0f463",
+      "lemma": "ветчина",
+      "path": "Еда и напитки/Мясные продукты",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-8b141338b57aa243998cfa83",
+      "lemma": "миндаль",
+      "path": "Еда и напитки/Орехи",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-16671f72226afe221caf457e",
+      "lemma": "червь",
+      "path": "Животный мир/Другие беспозвоночные",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-2894ab5d1f29f8d1c8c404f5",
+      "lemma": "кормление",
+      "path": "Животный мир/Вспомогательные/Уход за питомцами",
+      "hidden": true
+    },
+    {
+      "id": "candidate-lex-5b4a13193db0da1067f42eda",
+      "lemma": "кустарник",
+      "path": "Растительный мир и грибы/Кустарники и заросли",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-9e4dd17ada5353ba1c2be4cc",
+      "lemma": "ёлка",
+      "path": "Растительный мир и грибы/Деревья",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-d446d452bc455dba9e1d2395",
+      "lemma": "удобрение",
+      "path": "Растительный мир и грибы/Сад и огород/Выращивание растений",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-937d15ca0285fe01b6eabbd7",
+      "lemma": "щелкунчик",
+      "path": "Игры, творчество и увлечения/Игрушки",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-642a40bb0a134ae7404cb0bb",
+      "lemma": "фортепиано",
+      "path": "Игры, творчество и увлечения/Музыкальные инструменты/Клавишные",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-e3d9042eede774f240b0978a",
+      "lemma": "рыбалка",
+      "path": "Игры, творчество и увлечения/Рыбалка и принадлежности",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-e5afbd495e33f718bf101d5a",
+      "lemma": "ловля",
+      "path": "Игры, творчество и увлечения/Рыбалка и принадлежности",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-a461945b76e7640d88c4ea99",
+      "lemma": "рыболовство",
+      "path": "Игры, творчество и увлечения/Рыбалка и принадлежности",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-565afde07de720431ea2832d",
+      "lemma": "чудовище",
+      "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-5e1f3bd61f4f5993d99c7cae",
+      "lemma": "злодей",
+      "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-60d0b69bf80f4468537efdc3",
+      "lemma": "царица",
+      "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-0efcd378035fbc83943449cf",
+      "lemma": "богатырь",
+      "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-6118b88716c8c7e3144e24cd",
+      "lemma": "маг",
+      "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-bb51498f1eb761fcae9c0eee",
+      "lemma": "колдун",
+      "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-32c2508b21a709bca85cef0d",
+      "lemma": "чародей",
+      "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-a9dabaa50d6f059f15389c44",
+      "lemma": "эльф",
+      "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-b7009d90a82934ae3b8942d5",
+      "lemma": "невидимка",
+      "path": "Игры, творчество и увлечения/Сказочные персонажи и предметы",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-e3cd284deba04a89988da57f",
+      "lemma": "внедорожник",
+      "path": "Общество и окружающая среда/Транспорт и специальная техника/Личный транспорт",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-d59b0aae00bed3c819b25e8a",
+      "lemma": "шина",
+      "path": "Общество и окружающая среда/Транспорт и специальная техника/Части транспорта",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-36074745e6e066ce70898345",
+      "lemma": "проезд",
+      "path": "Общество и окружающая среда/Транспорт и специальная техника/Дорожные понятия",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-2bd355406857bfd804690dc9",
+      "lemma": "выезд",
+      "path": "Общество и окружающая среда/Транспорт и специальная техника/Дорожные понятия",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-0014db25fe3574b5a8d41b73",
+      "lemma": "въезд",
+      "path": "Общество и окружающая среда/Транспорт и специальная техника/Дорожные понятия",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-a837e23c26270c5c50f130b3",
+      "lemma": "объезд",
+      "path": "Общество и окружающая среда/Транспорт и специальная техника/Дорожные понятия",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-1450b889691b18d53fd05f41",
+      "lemma": "разворот",
+      "path": "Общество и окружающая среда/Транспорт и специальная техника/Дорожные понятия",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-2df5f11a9b8fd17e4a85c275",
+      "lemma": "свадьба",
+      "path": "Общество и окружающая среда/Праздники и события/Праздники",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-d0258f3d1f039ef7436cad03",
+      "lemma": "масленица",
+      "path": "Общество и окружающая среда/Праздники и события/Праздники",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-9d28eddd8f6bef51227f82de",
+      "lemma": "пасха",
+      "path": "Общество и окружающая среда/Праздники и события/Праздники",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-3e5bcc3b4af429c29321ed28",
+      "lemma": "именины",
+      "path": "Общество и окружающая среда/Праздники и события/Праздники",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-33912c731d53f3982da4f0fe",
+      "lemma": "салют",
+      "path": "Общество и окружающая среда/Праздники и события/Праздничные атрибуты",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-4c9c5272a05aa0aa3cfd99f0",
+      "lemma": "школьник",
+      "path": "Общество и окружающая среда/Учёба и образование/Люди",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-7e9f7b41867cef15e2a3e03f",
+      "lemma": "одноклассник",
+      "path": "Общество и окружающая среда/Учёба и образование/Люди",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-bc5c10f38590a455c6d8d972",
+      "lemma": "отличник",
+      "path": "Общество и окружающая среда/Учёба и образование/Люди",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-2fbd31e6e2a6cb1cd80e1ac6",
+      "lemma": "ремонт",
+      "path": "Общество и окружающая среда/Строительство",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-0f46ce178ba8c5f343a671aa",
+      "lemma": "бревно",
+      "path": "Общество и окружающая среда/Строительство",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-b9b529c613fe983b5e73f39c",
+      "lemma": "столица",
+      "path": "Природа и окружающий мир/География/Понятия и символика",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-6835c3c656f8069efe6994db",
+      "lemma": "восток",
+      "path": "Природа и окружающий мир/География/Понятия и символика",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-eafb47ec4b039312c00f8b92",
+      "lemma": "север",
+      "path": "Природа и окружающий мир/География/Понятия и символика",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-3159ebd9abe9b2015805e607",
+      "lemma": "юг",
+      "path": "Природа и окружающий мир/География/Понятия и символика",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-ad876c90a431c56c74a0180f",
+      "lemma": "космос",
+      "path": "Природа и окружающий мир/Космос",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-d2d05b3c094145350af570e1",
+      "lemma": "полнолуние",
+      "path": "Природа и окружающий мир/Космос",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-6ef6f71fa5c9b01da303089f",
+      "lemma": "пепел",
+      "path": "Природа и окружающий мир/Огонь и тепло",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-e58f83cb345ccd751509e6a3",
+      "lemma": "металл",
+      "path": "Расширенный словарь/Материалы и детали",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-ecf36d51b95a27cca960c997",
+      "lemma": "серебро",
+      "path": "Расширенный словарь/Материалы и детали",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-42320120dc9ab32ec3dd04a5",
+      "lemma": "золото",
+      "path": "Расширенный словарь/Материалы и детали",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-515f4dd0e6c3be0b90a97299",
+      "lemma": "резина",
+      "path": "Расширенный словарь/Материалы и детали",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-c27204fc93ac9770c7c15237",
+      "lemma": "древесина",
+      "path": "Расширенный словарь/Материалы и детали",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-57f22ce48b408fc0870694fd",
+      "lemma": "смола",
+      "path": "Расширенный словарь/Материалы и детали",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-a528595c453726e57f0fefe3",
+      "lemma": "осколок",
+      "path": "Расширенный словарь/Материалы и детали",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-08e855180ec87407b457f826",
+      "lemma": "жемчуг",
+      "path": "Расширенный словарь/Камни и украшения",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-bf256bfcaf2470d71fdc2160",
+      "lemma": "бегун",
+      "path": "Человек/Профессии/Спортсмены",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-18af61b3ad619b909fea46de",
+      "lemma": "чемпион",
+      "path": "Человек/Профессии/Спортсмены",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-18a994590bc8e6d33456c887",
+      "lemma": "хоккеист",
+      "path": "Человек/Профессии/Спортсмены",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-d45ecc83dafe44055665b25a",
+      "lemma": "баскетболист",
+      "path": "Человек/Профессии/Спортсмены",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-27ab5b06d77fbed11c8a7fd5",
+      "lemma": "велосипедист",
+      "path": "Человек/Профессии/Спортсмены",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-8a0e5122fa1fbcc8a8dfa86a",
+      "lemma": "лыжник",
+      "path": "Человек/Профессии/Спортсмены",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-189f0df146edc82c2aaa7e62",
+      "lemma": "гимнаст",
+      "path": "Человек/Профессии/Спортсмены",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-fb8f30defd5e9d24ad6211b3",
+      "lemma": "фигурист",
+      "path": "Человек/Профессии/Спортсмены",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-e6e10ad8d26ae82c8b6831db",
+      "lemma": "пловец",
+      "path": "Человек/Профессии/Спортсмены",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-e48d4076379f32614bdb783d",
+      "lemma": "гитарист",
+      "path": "Человек/Профессии/Музыканты",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-1ca8247e9395c89754fb0c23",
+      "lemma": "пианист",
+      "path": "Человек/Профессии/Музыканты",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-b072e55e8d9b10c3695d7c7d",
+      "lemma": "барабанщик",
+      "path": "Человек/Профессии/Музыканты",
+      "hidden": false
+    },
+    {
+      "id": "candidate-lex-60793d6d4a6581435b8d4d89",
+      "lemma": "скрипач",
+      "path": "Человек/Профессии/Музыканты",
+      "hidden": false
+    }
+  ],
+  "review": [],
+  "remaining": [
+    {
+      "id": "candidate-lex-e6fe3fd6d909444b68d58d0b",
+      "lemma": "спасибо",
+      "meaning": null,
+      "partOfSpeech": "interjection",
+      "weight": 86.57
+    },
+    {
+      "id": "candidate-lex-3491c7643f64420ab128c8ab",
+      "lemma": "привет",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 83.2
+    },
+    {
+      "id": "candidate-lex-91723f4a781196bd1eacef40",
+      "lemma": "место",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 82.7
+    },
+    {
+      "id": "candidate-lex-7d93d6c6522c781854998e3d",
+      "lemma": "город",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 80.9
+    },
+    {
+      "id": "candidate-lex-951cd2372c4f28f3ce725bac",
+      "lemma": "еда",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 78.89
+    },
+    {
+      "id": "candidate-lex-ec3a353b22a9a224787f2f97",
+      "lemma": "свет",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 78.01
+    },
+    {
+      "id": "candidate-lex-8bd25765958201e270dca631",
+      "lemma": "цвет",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 77.5
+    },
+    {
+      "id": "candidate-lex-826c93f71c11af968c50fe15",
+      "lemma": "слово",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 77.43
+    },
+    {
+      "id": "candidate-lex-0998ae10efecb991901d1242",
+      "lemma": "молодец",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 76.76
+    },
+    {
+      "id": "candidate-lex-3cc96c1e4ede5c3cebb5fa92",
+      "lemma": "голос",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 76.5
+    },
+    {
+      "id": "candidate-lex-d561fb962423e493a1ce16a5",
+      "lemma": "рост",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 75.59
+    },
+    {
+      "id": "candidate-lex-568bad40741f77f892f01a9a",
+      "lemma": "удар",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 75.1
+    },
+    {
+      "id": "candidate-lex-36840f3d98f071f1ed3200a7",
+      "lemma": "вещь",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 74.85
+    },
+    {
+      "id": "candidate-lex-7ead49e8fb1b5e58727283c0",
+      "lemma": "рисунок",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 74.66
+    },
+    {
+      "id": "candidate-lex-f754d3b3ba2dc01e00d2848a",
+      "lemma": "сон",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 74.61
+    },
+    {
+      "id": "candidate-lex-839cf1cd62c3f6c6903970ce",
+      "lemma": "фильм",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 73.79
+    },
+    {
+      "id": "candidate-lex-1f84ae53fadb9f932b3f630b",
+      "lemma": "мир",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 73.4
+    },
+    {
+      "id": "candidate-lex-dacbfbf17b8674a7042e06d3",
+      "lemma": "мультфильм",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 72.8
+    },
+    {
+      "id": "candidate-lex-2000143c559ecee77022d292",
+      "lemma": "холод",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 72.4
+    },
+    {
+      "id": "candidate-lex-aee58a047fb76e59c7fce3ea",
+      "lemma": "сказка",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 72.3
+    },
+    {
+      "id": "candidate-lex-57804ed63a3530daa7c59d28",
+      "lemma": "шаг",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 72.3
+    },
+    {
+      "id": "candidate-lex-9937a9ef6f4568d30a1bca09",
+      "lemma": "работа",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 72.16
+    },
+    {
+      "id": "candidate-lex-f6cacc383524ce660479a9c0",
+      "lemma": "запах",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 71.65
+    },
+    {
+      "id": "candidate-lex-ea3c282f0bab685ffce915a1",
+      "lemma": "номер",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 71.6
+    },
+    {
+      "id": "candidate-lex-898185a9472a5c210aceeb00",
+      "lemma": "дело",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 71.5
+    },
+    {
+      "id": "candidate-lex-e39eff66d610eae99697847f",
+      "lemma": "крик",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 71.1
+    },
+    {
+      "id": "candidate-lex-3f542af68b9a39c97ee8c66e",
+      "lemma": "путь",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 70.6
+    },
+    {
+      "id": "candidate-lex-57a2a0052866038c347a0054",
+      "lemma": "команда",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 69.7
+    },
+    {
+      "id": "candidate-lex-ae5ea3164c7d1c75339b2a16",
+      "lemma": "кусок",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 69.4
+    },
+    {
+      "id": "candidate-lex-3203f0abb18b2e3099876d34",
+      "lemma": "падение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 69.2
+    },
+    {
+      "id": "candidate-lex-70df7085b658d355ef7144fa",
+      "lemma": "выход",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 69.1
+    },
+    {
+      "id": "candidate-lex-eb214e4fc1ec80517312c345",
+      "lemma": "кино",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 69.1
+    },
+    {
+      "id": "candidate-lex-666eb3d98cc894722865ba15",
+      "lemma": "шарик",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 68.7
+    },
+    {
+      "id": "candidate-lex-1f97985312eb27226aded841",
+      "lemma": "адрес",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 68.53
+    },
+    {
+      "id": "candidate-lex-ee8761834c8036d499f5f58a",
+      "lemma": "история",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 68.41
+    },
+    {
+      "id": "candidate-lex-0a46f49ce0db7120a8d584d7",
+      "lemma": "зверь",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 68.4
+    },
+    {
+      "id": "candidate-lex-27861cca9c668c874efc4307",
+      "lemma": "слух",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 68.35
+    },
+    {
+      "id": "candidate-lex-f680543211dc38cea1ec3c8f",
+      "lemma": "фото",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 68.2
+    },
+    {
+      "id": "candidate-lex-b966f7b49540307dc561d196",
+      "lemma": "вид",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 68.16
+    },
+    {
+      "id": "candidate-lex-e479f558898dd06973a189b4",
+      "lemma": "верх",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 68.1
+    },
+    {
+      "id": "candidate-lex-c85465b189324480227655fd",
+      "lemma": "здание",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 68.04
+    },
+    {
+      "id": "candidate-lex-044c7e29517fb6f509392211",
+      "lemma": "буква",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 67.7
+    },
+    {
+      "id": "candidate-lex-fda52e82756a83a357b17e30",
+      "lemma": "газета",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 67.57
+    },
+    {
+      "id": "candidate-lex-3010410d5aa619e73d05d1d6",
+      "lemma": "стекло",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 67.5
+    },
+    {
+      "id": "candidate-lex-300bdccb903bcf495ae53fed",
+      "lemma": "грязь",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 67.4
+    },
+    {
+      "id": "candidate-lex-ec8bcbdea6964eecd9915798",
+      "lemma": "вкус",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 67.39
+    },
+    {
+      "id": "candidate-lex-455bfd839c3342c4a0f4d5f6",
+      "lemma": "температура",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 67.2
+    },
+    {
+      "id": "candidate-lex-7abcab22d47d47d7e2eb8b05",
+      "lemma": "волна",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 66.6
+    },
+    {
+      "id": "candidate-lex-255c893e75dff7329924e787",
+      "lemma": "взгляд",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 66.5
+    },
+    {
+      "id": "candidate-lex-e7111d59ecc4abbdcd20752c",
+      "lemma": "бог",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 66.5
+    },
+    {
+      "id": "candidate-lex-75c88b901bc50bc128fe3f15",
+      "lemma": "автор",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 66.44
+    },
+    {
+      "id": "candidate-lex-7515d0beb70ec60f3fef1102",
+      "lemma": "шоу",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 66.21
+    },
+    {
+      "id": "candidate-lex-e07f76bc9040885673faf741",
+      "lemma": "предмет",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 66.11
+    },
+    {
+      "id": "candidate-lex-2a9df5706ace4ceb7f7d5499",
+      "lemma": "речь",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 66.1
+    },
+    {
+      "id": "candidate-lex-b0c31700206232cb786fcdbd",
+      "lemma": "пара",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 65.99
+    },
+    {
+      "id": "candidate-lex-52640858b7fe47cc8e89c14d",
+      "lemma": "прыжок",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 65.8
+    },
+    {
+      "id": "candidate-lex-99eb49be8fa33a4f65fe4131",
+      "lemma": "куча",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 65.8
+    },
+    {
+      "id": "candidate-lex-9a75ddd0b44a418e0a8b7998",
+      "lemma": "штука",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 65.76
+    },
+    {
+      "id": "candidate-lex-2cf8215b1cbf2270ee0e5328",
+      "lemma": "тишина",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 65.6
+    },
+    {
+      "id": "candidate-lex-a01edb8ebf02684b25fc8c05",
+      "lemma": "детство",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 65.55
+    },
+    {
+      "id": "candidate-lex-ab59efec44496def916b569b",
+      "lemma": "обмен",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 65.5
+    },
+    {
+      "id": "candidate-lex-39fee96e6dd305d5a56e1437",
+      "lemma": "поездка",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 65.3
+    },
+    {
+      "id": "candidate-lex-80d418352d317e986308cd13",
+      "lemma": "течение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 65.11
+    },
+    {
+      "id": "candidate-lex-23bc8573d4e6f6b03f55fbb1",
+      "lemma": "движение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 65.1
+    },
+    {
+      "id": "candidate-lex-b624b2da765a4ff898c1abd9",
+      "lemma": "качели",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 65.05
+    },
+    {
+      "id": "candidate-lex-8874f62b15275d245ffcd547",
+      "lemma": "глоток",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 64.99
+    },
+    {
+      "id": "candidate-lex-bc92d3ff42cab9d6095d2c09",
+      "lemma": "край",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 64.9
+    },
+    {
+      "id": "candidate-lex-133e22d5ec42a5813f625554",
+      "lemma": "знак",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 64.8
+    },
+    {
+      "id": "candidate-lex-e824554fefcb642e277e9506",
+      "lemma": "центр",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 64.7
+    },
+    {
+      "id": "candidate-lex-57d142689756cfc595d070d5",
+      "lemma": "меч",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 64.6
+    },
+    {
+      "id": "candidate-lex-46d87eba8f16424e2e3f5557",
+      "lemma": "зелень",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 64.55
+    },
+    {
+      "id": "candidate-lex-c6271a90c0d2c1edd7c61c8e",
+      "lemma": "запись",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 64.5
+    },
+    {
+      "id": "candidate-lex-f84741415e802e5fa75a48e6",
+      "lemma": "список",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 64.4
+    },
+    {
+      "id": "candidate-lex-7e2a2f464aaf04ed8d4c0ff8",
+      "lemma": "очередь",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 64.3
+    },
+    {
+      "id": "candidate-lex-21430ad0631149c83e1acafe",
+      "lemma": "ход",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 64.25
+    },
+    {
+      "id": "candidate-lex-7022c1586c0a4ee04d48d338",
+      "lemma": "мужик",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 64.1
+    },
+    {
+      "id": "candidate-lex-83f7e2f18f49e23a94ce00ea",
+      "lemma": "природа",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 63.8
+    },
+    {
+      "id": "candidate-lex-ce6769bd7a0b8f50e32bc387",
+      "lemma": "задача",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 63.8
+    },
+    {
+      "id": "candidate-lex-8c605c9e0accfff589bb77c2",
+      "lemma": "ряд",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 63.78
+    },
+    {
+      "id": "candidate-lex-de8b1df519911598369f95fd",
+      "lemma": "баба",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 63.57
+    },
+    {
+      "id": "candidate-lex-79f9f8ff8e54d55544384407",
+      "lemma": "победитель",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 63.4
+    },
+    {
+      "id": "candidate-lex-f58779464af462c0228252b5",
+      "lemma": "бок",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 63.3
+    },
+    {
+      "id": "candidate-lex-81c97bca6cd039c79ce07b5f",
+      "lemma": "приз",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 63.3
+    },
+    {
+      "id": "candidate-lex-0691dc41b12ae0855a5ffde2",
+      "lemma": "конь",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 63.22
+    },
+    {
+      "id": "candidate-lex-e79e7258a7b19e9cb359c4c1",
+      "lemma": "пример",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 62.71
+    },
+    {
+      "id": "candidate-lex-e34d7265004af4a042e9d476",
+      "lemma": "умница",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 62.54
+    },
+    {
+      "id": "candidate-lex-87d81ffb209073496fc3fd28",
+      "lemma": "враг",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 62.2
+    },
+    {
+      "id": "candidate-lex-a711abc52a8ae76fca9680b8",
+      "lemma": "форма",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 62.2
+    },
+    {
+      "id": "candidate-lex-f7c01545bed8390a991f0698",
+      "lemma": "глава",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 62.2
+    },
+    {
+      "id": "candidate-lex-44d946a9035588db8bc72ca9",
+      "lemma": "канал",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 61.9
+    },
+    {
+      "id": "candidate-lex-31b24196a2ebbe4ad284a7fb",
+      "lemma": "палка",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 61.83
+    },
+    {
+      "id": "candidate-lex-3c0891ba15a1987bf2cbb11d",
+      "lemma": "пища",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 61.7
+    },
+    {
+      "id": "candidate-lex-4ef354b4a915f6ce4e0be520",
+      "lemma": "дурак",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 61.7
+    },
+    {
+      "id": "candidate-lex-6154df9f76ff15383b9572dd",
+      "lemma": "путешествие",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 61.6
+    },
+    {
+      "id": "candidate-lex-a38102a8df0ec79575f1872f",
+      "lemma": "интернет",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 61.6
+    },
+    {
+      "id": "candidate-lex-69ce9a5b7f7e5b573d146b08",
+      "lemma": "коляска",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 61.3
+    },
+    {
+      "id": "candidate-lex-5a1c998ce5a33f25608c5999",
+      "lemma": "крест",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 61.3
+    },
+    {
+      "id": "candidate-lex-fad4649c15cf53d08a5bb74b",
+      "lemma": "флаг",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 61.27
+    },
+    {
+      "id": "candidate-lex-c3a572d0449c2c45c985aa9b",
+      "lemma": "предложение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 61.2
+    },
+    {
+      "id": "candidate-lex-db8cdb9e60a7e836ce756ac6",
+      "lemma": "молчание",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 61.15
+    },
+    {
+      "id": "candidate-lex-6b3bd1bbed473ddd1725a3c3",
+      "lemma": "награда",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 61.1
+    },
+    {
+      "id": "candidate-lex-30bddee4b66c5fd920aa8ed9",
+      "lemma": "сторона",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 60.9
+    },
+    {
+      "id": "candidate-lex-dbc820a517cd7428ca9b01cf",
+      "lemma": "царство",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 60.73
+    },
+    {
+      "id": "candidate-lex-2d51365c55067f89013b7164",
+      "lemma": "конкурс",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 60.69
+    },
+    {
+      "id": "candidate-lex-be0384b7d0d37c76cc7465b3",
+      "lemma": "столб",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 60.6
+    },
+    {
+      "id": "candidate-lex-854c1f5d2bade905393a32d5",
+      "lemma": "война",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 60.6
+    },
+    {
+      "id": "candidate-lex-39547023a7a6dc923bf8e2ae",
+      "lemma": "вор",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 60.3
+    },
+    {
+      "id": "candidate-lex-52dd5323a2ef8ec4cb58b703",
+      "lemma": "уход",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 60.29
+    },
+    {
+      "id": "candidate-lex-b55c4a6f3df98d48cd56b318",
+      "lemma": "танк",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 60.27
+    },
+    {
+      "id": "candidate-lex-0a6eb4ad4bc94e4d007c5b40",
+      "lemma": "звон",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 60.2
+    },
+    {
+      "id": "candidate-lex-30f4653c25de9a5d0cbe5691",
+      "lemma": "алфавит",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 60.16
+    },
+    {
+      "id": "candidate-lex-bc497a1e205793d638aeded6",
+      "lemma": "текст",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 60.1
+    },
+    {
+      "id": "candidate-lex-3e1e0414335a3a395a955c7a",
+      "lemma": "сюрприз",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 59.9
+    },
+    {
+      "id": "candidate-lex-3e22f2e1e1bcf8ab54886bff",
+      "lemma": "ком",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 59.88
+    },
+    {
+      "id": "candidate-lex-de912fd46d9d886a8949003e",
+      "lemma": "участок",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 59.8
+    },
+    {
+      "id": "candidate-lex-7ffe81a80c351b0e076a6d14",
+      "lemma": "стихотворение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 59.75
+    },
+    {
+      "id": "candidate-lex-e60d3b2669993379338e0bc6",
+      "lemma": "увеличение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 59.71
+    },
+    {
+      "id": "candidate-lex-f0170579d0a144da72650ca4",
+      "lemma": "рождение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 59.7
+    },
+    {
+      "id": "candidate-lex-ee81a10181a3cfa481e73bc2",
+      "lemma": "надпись",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 59.5
+    },
+    {
+      "id": "candidate-lex-ffaf6589951716000b3d83ef",
+      "lemma": "вдох",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 59.44
+    },
+    {
+      "id": "candidate-lex-72034a726d25972324a7b661",
+      "lemma": "техника",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 59.4
+    },
+    {
+      "id": "candidate-lex-20327119398c4c9b05361c46",
+      "lemma": "ангел",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 59.3
+    },
+    {
+      "id": "candidate-lex-5176b6061790f385be9cf091",
+      "lemma": "получение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 59
+    },
+    {
+      "id": "candidate-lex-687ae53c90a65d4d388ad32c",
+      "lemma": "жар",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 58.93
+    },
+    {
+      "id": "candidate-lex-dbd0a8e37cccc7781e0cbbbc",
+      "lemma": "укус",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 58.91
+    },
+    {
+      "id": "candidate-lex-0e31d90d58ceaef35eaf0939",
+      "lemma": "газ",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 58.9
+    },
+    {
+      "id": "candidate-lex-9f552b7a59fb4560392631db",
+      "lemma": "крошка",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 58.8
+    },
+    {
+      "id": "candidate-lex-e0f44a583247827ff641b722",
+      "lemma": "изображение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 58.74
+    },
+    {
+      "id": "candidate-lex-78140a114a380eab77c80762",
+      "lemma": "звонок",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 58.7
+    },
+    {
+      "id": "candidate-lex-06f2ff0675ca5321d1d4ab48",
+      "lemma": "кнопка",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 58.6
+    },
+    {
+      "id": "candidate-lex-8d7ca21b30f8541ccb3df7b3",
+      "lemma": "глупость",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 58.6
+    },
+    {
+      "id": "candidate-lex-a243a56eed79664d2448f3f8",
+      "lemma": "гадость",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 58.4
+    },
+    {
+      "id": "candidate-lex-fb85c47845f87cfe3e1e861d",
+      "lemma": "преступник",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 58.4
+    },
+    {
+      "id": "candidate-lex-579abc1ec46d820fb6b96ad0",
+      "lemma": "бой",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 58.36
+    },
+    {
+      "id": "candidate-lex-f31aa0ca9496d22eb4ae9ba5",
+      "lemma": "середина",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 58.34
+    },
+    {
+      "id": "candidate-lex-c9fa598eaad9f5c4cb6cd607",
+      "lemma": "азбука",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 58.26
+    },
+    {
+      "id": "candidate-lex-14b03e788e15517746722299",
+      "lemma": "страница",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 58.1
+    },
+    {
+      "id": "candidate-lex-28ce1a8daa6b8f9448cd3453",
+      "lemma": "помещение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 58.1
+    },
+    {
+      "id": "candidate-lex-00cd5e8c68135d1323c786a2",
+      "lemma": "парад",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 58
+    },
+    {
+      "id": "candidate-lex-20167dbd07428cc426700330",
+      "lemma": "проверка",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 57.97
+    },
+    {
+      "id": "candidate-lex-e703abbde66993acacb72b45",
+      "lemma": "поход",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 57.94
+    },
+    {
+      "id": "candidate-lex-5494e80d2ca4fb07d0776bbd",
+      "lemma": "зрение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 57.9
+    },
+    {
+      "id": "candidate-lex-aa15f3ae479659c6ba62f90a",
+      "lemma": "охота",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 57.9
+    },
+    {
+      "id": "candidate-lex-d9804868bc76dcbf41903814",
+      "lemma": "пистолет",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 57.9
+    },
+    {
+      "id": "candidate-lex-6df3bb4708a1dd09b48d8865",
+      "lemma": "инструмент",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 57.84
+    },
+    {
+      "id": "candidate-lex-024cd0a60faf2a8805b2fcd3",
+      "lemma": "дама",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 57.8
+    },
+    {
+      "id": "candidate-lex-cfe3133b6cf18181efb95b8b",
+      "lemma": "население",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 57.8
+    },
+    {
+      "id": "candidate-lex-5cbab53290d5c020d389e5f5",
+      "lemma": "воин",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 57.7
+    },
+    {
+      "id": "candidate-lex-9511a1002a9415c57ec0ee02",
+      "lemma": "рассказ",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 57.7
+    },
+    {
+      "id": "candidate-lex-bdfd0ac06340436360d17578",
+      "lemma": "хозяйство",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 57.5
+    },
+    {
+      "id": "candidate-lex-3bc667f75b6daabbc6461c3a",
+      "lemma": "выставка",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 57.5
+    },
+    {
+      "id": "candidate-lex-23e3be493924cf0993c3bc37",
+      "lemma": "изучение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 57.47
+    },
+    {
+      "id": "candidate-lex-962b3381563e2385dff5638a",
+      "lemma": "смесь",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 57.41
+    },
+    {
+      "id": "candidate-lex-bf1a6b4ff6ebde8367da5cc1",
+      "lemma": "полоса",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 57.4
+    },
+    {
+      "id": "candidate-lex-8b587681213d00648fbebc31",
+      "lemma": "совесть",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 57.36
+    },
+    {
+      "id": "candidate-lex-4ddc8897011846949804aef6",
+      "lemma": "охрана",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 57.36
+    },
+    {
+      "id": "candidate-lex-19e7ff4c396a66858ab9215b",
+      "lemma": "толпа",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 57.31
+    },
+    {
+      "id": "candidate-lex-cd93f413098ca4b31d488f9c",
+      "lemma": "бал",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 57.1
+    },
+    {
+      "id": "candidate-lex-5aa3dcbbd921a7600192d38d",
+      "lemma": "счёт",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 57.1
+    },
+    {
+      "id": "candidate-lex-88d18a00e602ae044cc6ab11",
+      "lemma": "неправда",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 57.04
+    },
+    {
+      "id": "candidate-lex-b10bb509cb8f110416ea04ee",
+      "lemma": "королевство",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 57.01
+    },
+    {
+      "id": "candidate-lex-843dd1ca67cde07f17c4b87b",
+      "lemma": "дно",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 57
+    },
+    {
+      "id": "candidate-lex-652c25d2733076e743fd426f",
+      "lemma": "сладость",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 56.9
+    },
+    {
+      "id": "candidate-lex-4c3b81b9c8c76322114066dc",
+      "lemma": "стрелка",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 56.8
+    },
+    {
+      "id": "candidate-lex-fbdb2f4d7012366b81770b80",
+      "lemma": "телевидение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 56.76
+    },
+    {
+      "id": "candidate-lex-1ed31dae875b9f94555ea1a6",
+      "lemma": "загадка",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 56.69
+    },
+    {
+      "id": "candidate-lex-87fb4537a1cc341bc22ddfab",
+      "lemma": "авария",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 56.6
+    },
+    {
+      "id": "candidate-lex-d62bc528d96a5b181cd82746",
+      "lemma": "громкость",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 56.56
+    },
+    {
+      "id": "candidate-lex-fcfb482c703760014cc2cdff",
+      "lemma": "замечание",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 56.5
+    },
+    {
+      "id": "candidate-lex-41d8a4dd029cea51c39d467b",
+      "lemma": "низ",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 56.4
+    },
+    {
+      "id": "candidate-lex-1194dcbc100924abac998d29",
+      "lemma": "фокус",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 56.3
+    },
+    {
+      "id": "candidate-lex-4b426485f1c4aa4e2ccc8918",
+      "lemma": "кладбище",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 56.27
+    },
+    {
+      "id": "candidate-lex-ab92c0159d60ee15f2934d77",
+      "lemma": "добыча",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 56.25
+    },
+    {
+      "id": "candidate-lex-fd0b171e865e386e693926e6",
+      "lemma": "записка",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 56.23
+    },
+    {
+      "id": "candidate-lex-f7c1fcb7d6c654785ad63ee9",
+      "lemma": "выстрел",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 56.2
+    },
+    {
+      "id": "candidate-lex-d8bc86af910fc5e6a5ddc366",
+      "lemma": "блюдо",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 56.2
+    },
+    {
+      "id": "candidate-lex-b647028acf35db7cd10b4ac1",
+      "lemma": "зараза",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 56.1
+    },
+    {
+      "id": "candidate-lex-0b4c467d1682f7374ac2ecb4",
+      "lemma": "почта",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 56.1
+    },
+    {
+      "id": "candidate-lex-d377b62c063dfd10b9fc0c06",
+      "lemma": "кафе",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 56.1
+    },
+    {
+      "id": "candidate-lex-d95a2651638c832fa043cac6",
+      "lemma": "пацан",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 56.02
+    },
+    {
+      "id": "candidate-lex-96fe3a2f7961a757c2946245",
+      "lemma": "спуск",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 56
+    },
+    {
+      "id": "candidate-lex-0ea0fb7d2e51b8065a23b3ae",
+      "lemma": "задание",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 55.96
+    },
+    {
+      "id": "candidate-lex-282c8c99f778627b33abf74b",
+      "lemma": "включение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 55.9
+    },
+    {
+      "id": "candidate-lex-0537ae5771109a0b4cd5bad5",
+      "lemma": "набор",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 55.89
+    },
+    {
+      "id": "candidate-lex-e1a1a358cd28ba57ba14b089",
+      "lemma": "новость",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 55.89
+    },
+    {
+      "id": "candidate-lex-8c842570307ecdd4d236d090",
+      "lemma": "битва",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 55.85
+    },
+    {
+      "id": "candidate-lex-2787fcc64aa59b58c2482649",
+      "lemma": "свисток",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 55.83
+    },
+    {
+      "id": "candidate-lex-04256248d102cd78392c0d0b",
+      "lemma": "запуск",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 55.79
+    },
+    {
+      "id": "candidate-lex-768e58f1ddddf8591ab3f234",
+      "lemma": "напиток",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 55.7
+    },
+    {
+      "id": "candidate-lex-45ee970dbb748d9170b803e2",
+      "lemma": "фигура",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 55.7
+    },
+    {
+      "id": "candidate-lex-77f834d1b96981ca358a6473",
+      "lemma": "клад",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 55.65
+    },
+    {
+      "id": "candidate-lex-053b1abf219c653b04c1f18e",
+      "lemma": "лагерь",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 55.5
+    },
+    {
+      "id": "candidate-lex-c83454c059fc3c31c3c68e2c",
+      "lemma": "представление",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 55.5
+    },
+    {
+      "id": "candidate-lex-4e5e26b4efc0bd6d43a74d3b",
+      "lemma": "бум",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 55.4
+    },
+    {
+      "id": "candidate-lex-2dd5ad713a3086835fe1f977",
+      "lemma": "пятно",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 55.4
+    },
+    {
+      "id": "candidate-lex-ba15840ce47728d7c06f8470",
+      "lemma": "порог",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 55.4
+    },
+    {
+      "id": "candidate-lex-11137903f241a223761d3954",
+      "lemma": "скандал",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 55.3
+    },
+    {
+      "id": "candidate-lex-8a9dab851274ba713028b141",
+      "lemma": "орган",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 54.97
+    },
+    {
+      "id": "candidate-lex-a28bafc5b25d30d8b6e7eeed",
+      "lemma": "пламя",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 54.9
+    },
+    {
+      "id": "candidate-lex-7954f813a3f1b94b81dd00a1",
+      "lemma": "бросок",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 54.88
+    },
+    {
+      "id": "candidate-lex-1e2977fb4a4aa45f14b38fd5",
+      "lemma": "слабость",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 54.8
+    },
+    {
+      "id": "candidate-lex-fc264bf9ded6d68cb2db56e7",
+      "lemma": "ил",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 54.8
+    },
+    {
+      "id": "candidate-lex-278694a03ffd80a2c9b23721",
+      "lemma": "позор",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 54.7
+    },
+    {
+      "id": "candidate-lex-4e28533d31c6c3e2295a6512",
+      "lemma": "воспитание",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 54.66
+    },
+    {
+      "id": "candidate-lex-97e9dda3193497161dfa080f",
+      "lemma": "событие",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 54.66
+    },
+    {
+      "id": "candidate-lex-0be7a43a7b95d094794d8ac4",
+      "lemma": "марш",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 54.6
+    },
+    {
+      "id": "candidate-lex-cbe07d7353f7815cf076db23",
+      "lemma": "камера",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 54.6
+    },
+    {
+      "id": "candidate-lex-8046f2781416596134ae36fe",
+      "lemma": "гроб",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 54.4
+    },
+    {
+      "id": "candidate-lex-f865250fe9ca2c83591fb80b",
+      "lemma": "спасение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 54.4
+    },
+    {
+      "id": "candidate-lex-996ea0c65ea22108bb62166f",
+      "lemma": "присутствие",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 54.4
+    },
+    {
+      "id": "candidate-lex-01cb1e8fac3895917c388b68",
+      "lemma": "карточка",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 54.3
+    },
+    {
+      "id": "candidate-lex-d07c0cf595ca1c23779c9d99",
+      "lemma": "организм",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 54.25
+    },
+    {
+      "id": "candidate-lex-8cf0f2f1912dd7574d75544b",
+      "lemma": "батарея",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 54.2
+    },
+    {
+      "id": "candidate-lex-6be811ff123a0462219d10bd",
+      "lemma": "мелочь",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 54.2
+    },
+    {
+      "id": "candidate-lex-09e5859198a8e91b2a7e4696",
+      "lemma": "сидение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 54.14
+    },
+    {
+      "id": "candidate-lex-a5cfec67aff9e8b4047162c5",
+      "lemma": "электричество",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 54.1
+    },
+    {
+      "id": "candidate-lex-9d62f7dbef8b5d172f4d3c66",
+      "lemma": "прелесть",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 54.1
+    },
+    {
+      "id": "candidate-lex-604161c3b04375ffe3e17a78",
+      "lemma": "деталь",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 54.02
+    },
+    {
+      "id": "candidate-lex-6e682a480a080b57ddf4ec4f",
+      "lemma": "пуля",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 54
+    },
+    {
+      "id": "candidate-lex-b36f2208bf3482662c828896",
+      "lemma": "изюм",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 53.91
+    },
+    {
+      "id": "candidate-lex-9a4a79c6c2af0090f312ef54",
+      "lemma": "тяжесть",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 53.9
+    },
+    {
+      "id": "candidate-lex-df2a869fcecf1652ba13db39",
+      "lemma": "портрет",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 53.9
+    },
+    {
+      "id": "candidate-lex-a7feee1ed4b69e3cc07ce5f9",
+      "lemma": "колокол",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 53.86
+    },
+    {
+      "id": "candidate-lex-2e7a29cc520bc4b1f046e8d1",
+      "lemma": "ничья",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 53.8
+    },
+    {
+      "id": "candidate-lex-d685aa3f9c5786521a735026",
+      "lemma": "пустота",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 53.74
+    },
+    {
+      "id": "candidate-lex-8519caa2491c5084b14efd5b",
+      "lemma": "снимок",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 53.7
+    },
+    {
+      "id": "candidate-lex-9bffac6449c09d4ec908a026",
+      "lemma": "рой",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 53.7
+    },
+    {
+      "id": "candidate-lex-f1624d25be4700eed3f89eb0",
+      "lemma": "брызги",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 53.57
+    },
+    {
+      "id": "candidate-lex-1a93f78afb7274f9ded03a8c",
+      "lemma": "тесто",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 53.5
+    },
+    {
+      "id": "candidate-lex-f182a21ef3fb50b70a39a04a",
+      "lemma": "жидкость",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 53.5
+    },
+    {
+      "id": "candidate-lex-d402d488a8e4cd2f28431b7a",
+      "lemma": "нападение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 53.5
+    },
+    {
+      "id": "candidate-lex-75d06fd5f822dc2c02ca679e",
+      "lemma": "посещение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 53.4
+    },
+    {
+      "id": "candidate-lex-5b9613f340aac11a51372e88",
+      "lemma": "бензин",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 53.4
+    },
+    {
+      "id": "candidate-lex-7a7cff80382cc901ab7d3b2a",
+      "lemma": "норма",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 53.36
+    },
+    {
+      "id": "candidate-lex-9b93e10c0bdb4db492e84cf0",
+      "lemma": "раунд",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 53.3
+    },
+    {
+      "id": "candidate-lex-ffe8566fb461c9fc7dfb6d70",
+      "lemma": "освещение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 53.06
+    },
+    {
+      "id": "candidate-lex-1ffba7c44f126c5ca8886ba3",
+      "lemma": "вонь",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 53
+    },
+    {
+      "id": "candidate-lex-9d7106e302e8fd7bede06fb1",
+      "lemma": "профессия",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 52.97
+    },
+    {
+      "id": "candidate-lex-9de6f7ba2ec53115264915f6",
+      "lemma": "остаток",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 52.96
+    },
+    {
+      "id": "candidate-lex-ace5ad241813d3edb028025b",
+      "lemma": "враньё",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 52.9
+    },
+    {
+      "id": "candidate-lex-af3e22f14ce1f09fe087ce07",
+      "lemma": "превращение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 52.9
+    },
+    {
+      "id": "candidate-lex-710d9e5395ebebfa119c3672",
+      "lemma": "учение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 52.8
+    },
+    {
+      "id": "candidate-lex-77d4694abbd67f4d3c906c5f",
+      "lemma": "трус",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 52.79
+    },
+    {
+      "id": "candidate-lex-c1713bfff2448417bfcaf0b7",
+      "lemma": "существо",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 52.75
+    },
+    {
+      "id": "candidate-lex-9c1e2f991e55d70fff2a5537",
+      "lemma": "нить",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 52.7
+    },
+    {
+      "id": "candidate-lex-1b7876ed4f26df33d1b5cd5d",
+      "lemma": "священник",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 52.6
+    },
+    {
+      "id": "candidate-lex-75a0f26921120adad3cc76b2",
+      "lemma": "магия",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 52.58
+    },
+    {
+      "id": "candidate-lex-20271543a16e630f51344fc4",
+      "lemma": "проход",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 52.44
+    },
+    {
+      "id": "candidate-lex-8e4f4b8ea9376f96cbb1de77",
+      "lemma": "тропа",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 52.4
+    },
+    {
+      "id": "candidate-lex-5904e97a21a0d7dd30258c1d",
+      "lemma": "украшение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 52.3
+    },
+    {
+      "id": "candidate-lex-2b809edde0d9bcc3f55f38f5",
+      "lemma": "старость",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 52.3
+    },
+    {
+      "id": "candidate-lex-21e71b310ea5adf988e603c5",
+      "lemma": "пучок",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 52.26
+    },
+    {
+      "id": "candidate-lex-0050fc2714263e6fad27d9af",
+      "lemma": "повторение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 52.2
+    },
+    {
+      "id": "candidate-lex-9165a59ce09b77c528e04f4d",
+      "lemma": "семейство",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 52.14
+    },
+    {
+      "id": "candidate-lex-8deda2128e1cc406964feb21",
+      "lemma": "празднование",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 52.1
+    },
+    {
+      "id": "candidate-lex-a1f1caf3314a0f58804832ba",
+      "lemma": "персонаж",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 52.1
+    },
+    {
+      "id": "candidate-lex-ea62c1643160810fa11987cd",
+      "lemma": "тайна",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 52.1
+    },
+    {
+      "id": "candidate-lex-ffb4931b0836445f42f85901",
+      "lemma": "подвиг",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 52.06
+    },
+    {
+      "id": "candidate-lex-57408e1528e87c8708cbcdca",
+      "lemma": "цепочка",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 52
+    },
+    {
+      "id": "candidate-lex-98863601e2445c03443e0d58",
+      "lemma": "значок",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 52
+    },
+    {
+      "id": "candidate-lex-e6880fae4b55adb843212698",
+      "lemma": "зомби",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 51.9
+    },
+    {
+      "id": "candidate-lex-ded7ed25d4d755e759467954",
+      "lemma": "хищник",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 51.8
+    },
+    {
+      "id": "candidate-lex-deb3b9287b28dcaa0acff54f",
+      "lemma": "чёрт",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 51.7
+    },
+    {
+      "id": "candidate-lex-cbbc075b44289bfe8ed7fd22",
+      "lemma": "плен",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 51.7
+    },
+    {
+      "id": "candidate-lex-fc5a2e67ff12a79b449606eb",
+      "lemma": "стадо",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 51.67
+    },
+    {
+      "id": "candidate-lex-78d57731ac88c1e7c3b542d2",
+      "lemma": "трубка",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 51.6
+    },
+    {
+      "id": "candidate-lex-3f99a35c662bf6779a1de948",
+      "lemma": "шут",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 51.6
+    },
+    {
+      "id": "candidate-lex-363991036d378ca4fab042ce",
+      "lemma": "бомба",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 51.5
+    },
+    {
+      "id": "candidate-lex-6dd3789ca6c81850e7849abc",
+      "lemma": "предупреждение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 51.5
+    },
+    {
+      "id": "candidate-lex-103ae79216db382dd4644e4e",
+      "lemma": "джин",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 51.46
+    },
+    {
+      "id": "candidate-lex-8574aa7aafba0dff04c2617f",
+      "lemma": "реклама",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 51.39
+    },
+    {
+      "id": "candidate-lex-a3502d5d232d39aa1c824ae3",
+      "lemma": "повтор",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 51.3
+    },
+    {
+      "id": "candidate-lex-9e1c6fffedb452eca6a19362",
+      "lemma": "бардак",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 51.3
+    },
+    {
+      "id": "candidate-lex-f49893018da8654237eea22c",
+      "lemma": "кража",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 51.3
+    },
+    {
+      "id": "candidate-lex-ff1cf3e544995a49460d129f",
+      "lemma": "уголь",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 51.3
+    },
+    {
+      "id": "candidate-lex-2260026f307b30374726cbd3",
+      "lemma": "ходьба",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 51.1
+    },
+    {
+      "id": "candidate-lex-91676db4fb4b0bce78ce31f7",
+      "lemma": "разбойник",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 51.1
+    },
+    {
+      "id": "candidate-lex-d70d5de53a98164f2eca32b2",
+      "lemma": "порода",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 51.02
+    },
+    {
+      "id": "candidate-lex-88861ed0c9fab4095d9ca244",
+      "lemma": "закрытие",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 50.95
+    },
+    {
+      "id": "candidate-lex-afa01cfedb7a7e9f358fc3d8",
+      "lemma": "ветеран",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 50.95
+    },
+    {
+      "id": "candidate-lex-3edfa73fe9c65c9f350cde83",
+      "lemma": "лавка",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 50.93
+    },
+    {
+      "id": "candidate-lex-13132104d76c83d008301320",
+      "lemma": "чучело",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 50.9
+    },
+    {
+      "id": "candidate-lex-6d04d436e71597207961c325",
+      "lemma": "яд",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 50.8
+    },
+    {
+      "id": "candidate-lex-0a081890fa07d82b1b616e72",
+      "lemma": "орудие",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 50.8
+    },
+    {
+      "id": "candidate-lex-46b3dc2fd654204de7f8afb1",
+      "lemma": "толстяк",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 50.7
+    },
+    {
+      "id": "candidate-lex-a910ae380c5a7ad58acf5792",
+      "lemma": "безобразие",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 50.7
+    },
+    {
+      "id": "candidate-lex-21a8677ff536b08cd6d9c5d5",
+      "lemma": "развлечение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 50.7
+    },
+    {
+      "id": "candidate-lex-894057ef25a4ea7e4f0fb994",
+      "lemma": "посиделки",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 50.6
+    },
+    {
+      "id": "candidate-lex-6c608466fe4e486e5f1cb8f6",
+      "lemma": "пачка",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 50.6
+    },
+    {
+      "id": "candidate-lex-1fcd13fb8fc2f50350c3fa07",
+      "lemma": "скачок",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 50.6
+    },
+    {
+      "id": "candidate-lex-55e6d48dcf4f677d30f8a807",
+      "lemma": "могила",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 50.6
+    },
+    {
+      "id": "candidate-lex-4c3d1fcaa3bde3d788d8f4ec",
+      "lemma": "отверстие",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 50.57
+    },
+    {
+      "id": "candidate-lex-bdc40e695a7d740356f64ea6",
+      "lemma": "угощение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 50.5
+    },
+    {
+      "id": "candidate-lex-87d339ae543269dedc8a59ae",
+      "lemma": "хлопья",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 50.5
+    },
+    {
+      "id": "candidate-lex-640b2bc6184bd566a10aac63",
+      "lemma": "ловушка",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 50.5
+    },
+    {
+      "id": "candidate-lex-596df15738e2f9857a3a566d",
+      "lemma": "каток",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 50.46
+    },
+    {
+      "id": "candidate-lex-6b8c97a9c9cafd82cb3b60c7",
+      "lemma": "поклон",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 50.4
+    },
+    {
+      "id": "candidate-lex-4dae58d657d782ac87bca30b",
+      "lemma": "разрушение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 50.3
+    },
+    {
+      "id": "candidate-lex-1c801fabed621db20876faf6",
+      "lemma": "плакат",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 50.14
+    },
+    {
+      "id": "candidate-lex-0eebba9f9becfb5675e38525",
+      "lemma": "воровство",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 50.06
+    },
+    {
+      "id": "candidate-lex-7e4cd13339cc824209a49a2b",
+      "lemma": "хулиган",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 50.02
+    },
+    {
+      "id": "candidate-lex-c13fe092ce6290d1e590e001",
+      "lemma": "лень",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 50
+    },
+    {
+      "id": "candidate-lex-6687d3f9130bc13bb0eebc6f",
+      "lemma": "шнур",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 49.97
+    },
+    {
+      "id": "candidate-lex-f5ee85a350d5df70cac84989",
+      "lemma": "чушь",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 49.9
+    },
+    {
+      "id": "candidate-lex-3138aa508249f62c34eebf49",
+      "lemma": "стая",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 49.86
+    },
+    {
+      "id": "candidate-lex-f401c1dd7c49618db5756406",
+      "lemma": "красавец",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 49.85
+    },
+    {
+      "id": "candidate-lex-a9da9ed7db5ba9e39d166ddb",
+      "lemma": "понос",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 49.8
+    },
+    {
+      "id": "candidate-lex-d3c6d34e7c859c856ea3fbb2",
+      "lemma": "колдовство",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 49.79
+    },
+    {
+      "id": "candidate-lex-9bf33113bb81c193dc15bb65",
+      "lemma": "двойка",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 49.6
+    },
+    {
+      "id": "candidate-lex-b53e2c745dbbef6c98940b6a",
+      "lemma": "пробка",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 49.6
+    },
+    {
+      "id": "candidate-lex-1a16e4693e9a8d3715cd7fd2",
+      "lemma": "якорь",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 49.6
+    },
+    {
+      "id": "candidate-lex-085e0c97f15e767d1adb0e6e",
+      "lemma": "глазок",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 49.54
+    },
+    {
+      "id": "candidate-lex-e3181aec1e6af1223a1e0ae3",
+      "lemma": "шприц",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 49.5
+    },
+    {
+      "id": "candidate-lex-95355ffdd3b5580e1638ea2a",
+      "lemma": "щель",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 49.5
+    },
+    {
+      "id": "candidate-lex-52d893ddfb828eaddf0bf78a",
+      "lemma": "бандит",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 49.5
+    },
+    {
+      "id": "candidate-lex-785b14cb9e40f0bcff706554",
+      "lemma": "трещина",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 49.3
+    },
+    {
+      "id": "candidate-lex-5757d27696eeb5b6ddbad008",
+      "lemma": "подъём",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 49.3
+    },
+    {
+      "id": "candidate-lex-0e85458f4282fc27563cb9d2",
+      "lemma": "упаковка",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 49.3
+    },
+    {
+      "id": "candidate-lex-5ccda38f7bc68eb68507de7d",
+      "lemma": "обрыв",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 49.14
+    },
+    {
+      "id": "candidate-lex-c2a056fe42e8503dfab51e89",
+      "lemma": "мякоть",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 49
+    },
+    {
+      "id": "candidate-lex-9f2ba14e24ae87279676066c",
+      "lemma": "урод",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 49
+    },
+    {
+      "id": "candidate-lex-d026e33d3de5cd14d794a464",
+      "lemma": "пуск",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 48.89
+    },
+    {
+      "id": "candidate-lex-8e8b19ea394c205cbf998562",
+      "lemma": "питомец",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 48.87
+    },
+    {
+      "id": "candidate-lex-64e9c1f65c862ddd1443ed62",
+      "lemma": "зарядка",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 48.8
+    },
+    {
+      "id": "candidate-lex-5e14648229d74891a6a497a3",
+      "lemma": "старение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 48.8
+    },
+    {
+      "id": "candidate-lex-581885d6dd26211c9d6f6bf6",
+      "lemma": "отрывок",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 48.8
+    },
+    {
+      "id": "candidate-lex-4499c575aa3c12d0b72aa5fe",
+      "lemma": "банда",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 48.8
+    },
+    {
+      "id": "candidate-lex-aa7c4f1dfb0625d4900d94bc",
+      "lemma": "скот",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 48.8
+    },
+    {
+      "id": "candidate-lex-43c86ed35b0bc38f4ef0dafd",
+      "lemma": "проигрыш",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 48.77
+    },
+    {
+      "id": "candidate-lex-5b2fcd1ba6e05f22682e0274",
+      "lemma": "очистка",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 48.7
+    },
+    {
+      "id": "candidate-lex-09bb58e138e5c400eb84c116",
+      "lemma": "блеск",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 48.7
+    },
+    {
+      "id": "candidate-lex-222f2b0f58513bbafb421c81",
+      "lemma": "погреб",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 48.69
+    },
+    {
+      "id": "candidate-lex-6055d5571775ae2ccec6545f",
+      "lemma": "багаж",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 48.69
+    },
+    {
+      "id": "candidate-lex-4c905ff2ad479ce1a8993988",
+      "lemma": "стража",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 48.43
+    },
+    {
+      "id": "candidate-lex-2ede9905f4329395d6bf959c",
+      "lemma": "строка",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 48.4
+    },
+    {
+      "id": "candidate-lex-93cc8e78f8391cee40a89537",
+      "lemma": "инвалид",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 48.4
+    },
+    {
+      "id": "candidate-lex-4a6ee2b9b9bccb2636cc20ee",
+      "lemma": "соблюдение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 48.4
+    },
+    {
+      "id": "candidate-lex-8bd3cc1bfe0cbd3cd92f3a2b",
+      "lemma": "отмена",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 48.32
+    },
+    {
+      "id": "candidate-lex-250f848cb0cc57fc18da04f3",
+      "lemma": "цветение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 48.27
+    },
+    {
+      "id": "candidate-lex-617f30f9d307db6b98c1b433",
+      "lemma": "прикосновение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 48.15
+    },
+    {
+      "id": "candidate-lex-0d3f86ec144f4bede959e0ad",
+      "lemma": "консервы",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 48.1
+    },
+    {
+      "id": "candidate-lex-39b24a040d2dd891359368c1",
+      "lemma": "паста",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 48.05
+    },
+    {
+      "id": "candidate-lex-08c4d90931382e632e763389",
+      "lemma": "экскурсия",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 48.01
+    },
+    {
+      "id": "candidate-lex-9cf4c68a4f8629ee10535e09",
+      "lemma": "мягкость",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 48
+    },
+    {
+      "id": "candidate-lex-28944f9824b7948735e23d84",
+      "lemma": "лак",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 47.95
+    },
+    {
+      "id": "candidate-lex-365da744cdcb30973c3ad516",
+      "lemma": "гигант",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 47.79
+    },
+    {
+      "id": "candidate-lex-2228e4ba9779f50da03352fc",
+      "lemma": "анекдот",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 47.56
+    },
+    {
+      "id": "candidate-lex-12cf278083bcaf8aeb4ded48",
+      "lemma": "дебил",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 47.5
+    },
+    {
+      "id": "candidate-lex-c40937226eff047c220d180f",
+      "lemma": "подсказка",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 47.46
+    },
+    {
+      "id": "candidate-lex-e1763b1f506402cffe57c441",
+      "lemma": "препятствие",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 47.43
+    },
+    {
+      "id": "candidate-lex-c14d74387f52f530bb4e8051",
+      "lemma": "пословица",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 47.4
+    },
+    {
+      "id": "candidate-lex-c94dce4de5c5512e0534ab10",
+      "lemma": "юмор",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 47.4
+    },
+    {
+      "id": "candidate-lex-8d55853102664dcb97a5a6ce",
+      "lemma": "обложка",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 47.34
+    },
+    {
+      "id": "candidate-lex-f2847b7dd3d9342e53b9212a",
+      "lemma": "приведение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 47.22
+    },
+    {
+      "id": "candidate-lex-ce1553d17423fd88bbbdad66",
+      "lemma": "поговорка",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 47.2
+    },
+    {
+      "id": "candidate-lex-4798db0f40e7cbbcef42537b",
+      "lemma": "вращение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 47.17
+    },
+    {
+      "id": "candidate-lex-a42cf3d3eeb0c5742b70a7c8",
+      "lemma": "кинофильм",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 47.06
+    },
+    {
+      "id": "candidate-lex-b6e5966715e9c56fe6354327",
+      "lemma": "рвота",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 47
+    },
+    {
+      "id": "candidate-lex-c4e20af1dfa8ee7397c65447",
+      "lemma": "пьяница",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 46.86
+    },
+    {
+      "id": "candidate-lex-7dad150b08589ef08ac098b4",
+      "lemma": "растительность",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 46.86
+    },
+    {
+      "id": "candidate-lex-3268e6dfdff1b9cbe3d65849",
+      "lemma": "слог",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 46.8
+    },
+    {
+      "id": "candidate-lex-df144a16d1f3508912083cb0",
+      "lemma": "всплеск",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 46.78
+    },
+    {
+      "id": "candidate-lex-a46460785944f0708de2f68d",
+      "lemma": "написание",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 46.77
+    },
+    {
+      "id": "candidate-lex-a90a8e135aacd42151b52900",
+      "lemma": "батюшка",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 46.74
+    },
+    {
+      "id": "candidate-lex-7116c4a9eac90e4dd925de9b",
+      "lemma": "финиш",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 46.7
+    },
+    {
+      "id": "candidate-lex-48c34af36bc942dfbfbcdede",
+      "lemma": "добавка",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 46.6
+    },
+    {
+      "id": "candidate-lex-04efb894157e471442b6f7fb",
+      "lemma": "грабитель",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 46.6
+    },
+    {
+      "id": "candidate-lex-4b5ec2b14c63c4d0c8ad0370",
+      "lemma": "звучание",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 46.5
+    },
+    {
+      "id": "candidate-lex-047c0265becf1c2608201ea4",
+      "lemma": "наклон",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 46.39
+    },
+    {
+      "id": "candidate-lex-273fb16fc8fa4b47d8a6e351",
+      "lemma": "хлам",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 46.34
+    },
+    {
+      "id": "candidate-lex-b080913a52f23a1973c13e99",
+      "lemma": "брюхо",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 46.27
+    },
+    {
+      "id": "candidate-lex-46f4b02bb56976ff4b7e1545",
+      "lemma": "напоминание",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 46.2
+    },
+    {
+      "id": "candidate-lex-ef4bf57ce24f718e51030817",
+      "lemma": "выпадение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 46.04
+    },
+    {
+      "id": "candidate-lex-bfd0b885130c49839de1d3d9",
+      "lemma": "пшеница",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 46
+    },
+    {
+      "id": "candidate-lex-b6f31cb5a0910434723adace",
+      "lemma": "винтовка",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 45.94
+    },
+    {
+      "id": "candidate-lex-db4da2c39e7df43b766dc797",
+      "lemma": "навоз",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 45.9
+    },
+    {
+      "id": "candidate-lex-692924a49345410327f1d9a8",
+      "lemma": "сдача",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 45.8
+    },
+    {
+      "id": "candidate-lex-d707eb77585e7495428b07a5",
+      "lemma": "вывеска",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 45.7
+    },
+    {
+      "id": "candidate-lex-2df5115f97da90d5334e655d",
+      "lemma": "знаменитость",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 45.7
+    },
+    {
+      "id": "candidate-lex-533b90387cdcb27c8bd3f862",
+      "lemma": "спаситель",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 45.6
+    },
+    {
+      "id": "candidate-lex-d6c295fb7367ff0757210bb2",
+      "lemma": "инопланетянин",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 45.5
+    },
+    {
+      "id": "candidate-lex-6756f6753508fd76d635655f",
+      "lemma": "опоздание",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 45.5
+    },
+    {
+      "id": "candidate-lex-14aca77cb1f9f16fb32e7755",
+      "lemma": "неприятность",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 45.5
+    },
+    {
+      "id": "candidate-lex-f96aa315c6a00af803ceb75a",
+      "lemma": "пробуждение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 45.5
+    },
+    {
+      "id": "candidate-lex-85ba68ad9e8f0e20c3c7e208",
+      "lemma": "автомобилист",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 45.37
+    },
+    {
+      "id": "candidate-lex-afb6f0379319aaad38d71fdd",
+      "lemma": "искатель",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 45.3
+    },
+    {
+      "id": "candidate-lex-695132aa01d3696dcb557151",
+      "lemma": "бродяга",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 45.3
+    },
+    {
+      "id": "candidate-lex-39505a43be21c0f25309cd6d",
+      "lemma": "жулик",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 45.27
+    },
+    {
+      "id": "candidate-lex-5161cb472ca58abf8802ca6b",
+      "lemma": "лезвие",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 45.1
+    },
+    {
+      "id": "candidate-lex-e030b053c93608c6dc30c8e6",
+      "lemma": "крюк",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 44.98
+    },
+    {
+      "id": "candidate-lex-63ff96bc4ae110420d6a84f6",
+      "lemma": "прикол",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 44.95
+    },
+    {
+      "id": "candidate-lex-b5389f1d84c2c8ca6ae228ba",
+      "lemma": "тушение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 44.9
+    },
+    {
+      "id": "candidate-lex-fd870734c3d1e02ed71e1dfe",
+      "lemma": "слизь",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 44.9
+    },
+    {
+      "id": "candidate-lex-b0ff56d9ed4deb8101b8c9de",
+      "lemma": "сирота",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 44.76
+    },
+    {
+      "id": "candidate-lex-98eece9b4816c94aa5989cfd",
+      "lemma": "любимец",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 44.65
+    },
+    {
+      "id": "candidate-lex-ed3111cccf8d4e8ad524f292",
+      "lemma": "башка",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 44.61
+    },
+    {
+      "id": "candidate-lex-e4f70bae52438c097295d5dc",
+      "lemma": "запятая",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 44.6
+    },
+    {
+      "id": "candidate-lex-aaf7c2155fb2249f4163add9",
+      "lemma": "походка",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 44.5
+    },
+    {
+      "id": "candidate-lex-3f6498313fdca4dcb9d2a060",
+      "lemma": "глупец",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 44.2
+    },
+    {
+      "id": "candidate-lex-52da149e89adc4c2639c406b",
+      "lemma": "тайник",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 44.17
+    },
+    {
+      "id": "candidate-lex-4435355bf953c3b35e81026e",
+      "lemma": "улов",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 44.16
+    },
+    {
+      "id": "candidate-lex-1b4fd14d290edd53023a9b0e",
+      "lemma": "контур",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 44.06
+    },
+    {
+      "id": "candidate-lex-cc6617b68933ca0cdb31e3b5",
+      "lemma": "выдумка",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 44
+    },
+    {
+      "id": "candidate-lex-722c607341c646c9c2957865",
+      "lemma": "бедняга",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 43.5
+    },
+    {
+      "id": "candidate-lex-2b95a46d2496ec503604a227",
+      "lemma": "шутник",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 43.31
+    },
+    {
+      "id": "candidate-lex-66a6c4e15788eb5f8e029523",
+      "lemma": "сжигание",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 43.12
+    },
+    {
+      "id": "candidate-lex-fdc5332bc0791ad3739d7202",
+      "lemma": "капкан",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 42.96
+    },
+    {
+      "id": "candidate-lex-0e298576b280daa6d9bc4bbc",
+      "lemma": "переключение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 42.6
+    },
+    {
+      "id": "candidate-lex-080854235a2a62e57db0d6c9",
+      "lemma": "комок",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 42.5
+    },
+    {
+      "id": "candidate-lex-6f3f2a57ac6275531fed0e91",
+      "lemma": "левша",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 42.4
+    },
+    {
+      "id": "candidate-lex-20527852e5a2b5ba97dfd733",
+      "lemma": "навес",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 42.22
+    },
+    {
+      "id": "candidate-lex-535c892d7e2605d3edd8eebe",
+      "lemma": "нарушитель",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 42.2
+    },
+    {
+      "id": "candidate-lex-a859f687a88be1c5b8bffe10",
+      "lemma": "касание",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 42.1
+    },
+    {
+      "id": "candidate-lex-bc919a13057651cd166f2d09",
+      "lemma": "поднятие",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 42.1
+    },
+    {
+      "id": "candidate-lex-82e3796ff8192946a7f94bca",
+      "lemma": "ругань",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 41.9
+    },
+    {
+      "id": "candidate-lex-40f8e6cf17f672d92c3cf591",
+      "lemma": "разлив",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 41.7
+    },
+    {
+      "id": "candidate-lex-f82170a28ac28a093b9c420a",
+      "lemma": "неудобство",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 41.4
+    },
+    {
+      "id": "candidate-lex-4afe1c8d865317c1f7b9cd56",
+      "lemma": "рожь",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 41.3
+    },
+    {
+      "id": "candidate-lex-2d6a4a64bc0730dc6a486eca",
+      "lemma": "тупица",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 41
+    },
+    {
+      "id": "candidate-lex-d0b20a0b86dbbf4d1ebdc807",
+      "lemma": "плитка",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 40.9
+    },
+    {
+      "id": "candidate-lex-596e1f9faa4d9ac08e85b939",
+      "lemma": "мотоциклист",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 40.81
+    },
+    {
+      "id": "candidate-lex-3c4e135c5b72e4b9c2a4bdf3",
+      "lemma": "свечение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 40.8
+    },
+    {
+      "id": "candidate-lex-c490bb4ec4118b87329a70d6",
+      "lemma": "ласка",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 40.6
+    },
+    {
+      "id": "candidate-lex-cc853111ed36e7cd0489e75a",
+      "lemma": "успокоение",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 40.6
+    },
+    {
+      "id": "candidate-lex-45682d0a92ba362a3b334d40",
+      "lemma": "суша",
+      "meaning": null,
+      "partOfSpeech": "noun",
+      "weight": 40.3
+    }
+  ],
+  "stage": {
+    "changed": 323,
+    "status": "validated_candidate_not_approved",
+    "source_sha256": "69380b063eba9c771e3792fa047ada617a65ac3bf855ceb84aecc4a812ee40d3",
+    "result_source_sha256": "cc86d3659d0d93adde7af0a1e9143a55128e7c4c1d756b77dcfc10828724d779",
+    "delta": {
+      "added": [],
+      "removed": [],
+      "modified": [
+        "categories.json",
+        "entries/core/00.json",
+        "entries/core/01.json",
+        "entries/core/02.json",
+        "entries/core/03.json",
+        "entries/core/04.json",
+        "entries/core/05.json",
+        "entries/core/06.json",
+        "entries/core/07.json",
+        "entries/core/08.json",
+        "entries/core/09.json",
+        "entries/core/0a.json",
+        "entries/core/0b.json",
+        "entries/core/0c.json",
+        "entries/core/0d.json",
+        "entries/core/0e.json",
+        "entries/core/0f.json",
+        "entries/core/10.json",
+        "entries/core/11.json",
+        "entries/core/12.json",
+        "entries/core/13.json",
+        "entries/core/14.json",
+        "entries/core/15.json",
+        "entries/core/16.json",
+        "entries/core/17.json",
+        "entries/core/18.json",
+        "entries/core/19.json",
+        "entries/core/1a.json",
+        "entries/core/1b.json",
+        "entries/core/1c.json",
+        "entries/core/1d.json",
+        "entries/core/1e.json",
+        "entries/core/1f.json"
+      ]
+    }
+  }
+}

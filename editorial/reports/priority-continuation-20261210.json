@@ -1,0 +1,1016 @@
+{
+  "changed": 65,
+  "added": [
+    {
+      "id": "lex-v2-d0bcd0b0d0bcd0b0",
+      "lemma": "мама",
+      "lang": "en",
+      "text": "mom"
+    },
+    {
+      "id": "lex-v2-d0bcd0b0d0bcd0b0",
+      "lemma": "мама",
+      "lang": "fr",
+      "text": "maman"
+    },
+    {
+      "id": "lex-v2-d0bfd0b0d0bfd0b0",
+      "lemma": "папа",
+      "lang": "en",
+      "text": "dad"
+    },
+    {
+      "id": "lex-v2-d0bfd0b0d0bfd0b0",
+      "lemma": "папа",
+      "lang": "fr",
+      "text": "papa"
+    },
+    {
+      "id": "lex-v2-d0bfd0b0d0bfd0b0",
+      "lemma": "папа",
+      "lang": "es",
+      "text": "papá"
+    },
+    {
+      "id": "lex-v2-d0bfd0b0d0bfd0b0",
+      "lemma": "папа",
+      "lang": "de",
+      "text": "Papa"
+    },
+    {
+      "id": "ru-noun-20261109-0055",
+      "lemma": "вода",
+      "lang": "en",
+      "text": "water"
+    },
+    {
+      "id": "ru-noun-20261109-0055",
+      "lemma": "вода",
+      "lang": "de",
+      "text": "Wasser"
+    },
+    {
+      "id": "ru-home-20261105-8bcb0907",
+      "lemma": "дом",
+      "lang": "fr",
+      "text": "maison"
+    },
+    {
+      "id": "lex-v2-d0b3d0bed0bbd0bed0b2d0b0",
+      "lemma": "голова",
+      "lang": "en",
+      "text": "head"
+    },
+    {
+      "id": "lex-v2-d0b3d0bed0bbd0bed0b2d0b0",
+      "lemma": "голова",
+      "lang": "de",
+      "text": "Kopf"
+    },
+    {
+      "id": "lex-v2-d181d18bd0bd",
+      "lemma": "сын",
+      "lang": "en",
+      "text": "son"
+    },
+    {
+      "id": "lex-v2-d181d18bd0bd",
+      "lemma": "сын",
+      "lang": "fr",
+      "text": "fils"
+    },
+    {
+      "id": "lex-v2-d181d18bd0bd",
+      "lemma": "сын",
+      "lang": "es",
+      "text": "hijo"
+    },
+    {
+      "id": "lex-v2-d0b1d0b0d0b1d183d188d0bad0b0",
+      "lemma": "бабушка",
+      "lang": "en",
+      "text": "grandmother"
+    },
+    {
+      "id": "ru-home-20261105-f31fd446",
+      "lemma": "дверь",
+      "lang": "en",
+      "text": "door"
+    },
+    {
+      "id": "ru-home-20261105-f31fd446",
+      "lemma": "дверь",
+      "lang": "fr",
+      "text": "porte"
+    },
+    {
+      "id": "ru-home-20261105-f31fd446",
+      "lemma": "дверь",
+      "lang": "es",
+      "text": "puerta"
+    },
+    {
+      "id": "ru-home-20261105-f31fd446",
+      "lemma": "дверь",
+      "lang": "de",
+      "text": "Tür"
+    },
+    {
+      "id": "ru-home-20261105-9769581b",
+      "lemma": "стол",
+      "lang": "en",
+      "text": "table"
+    },
+    {
+      "id": "ru-home-20261105-9769581b",
+      "lemma": "стол",
+      "lang": "fr",
+      "text": "table"
+    },
+    {
+      "id": "ru-home-20261105-9769581b",
+      "lemma": "стол",
+      "lang": "es",
+      "text": "mesa"
+    },
+    {
+      "id": "ru-home-20261105-9769581b",
+      "lemma": "стол",
+      "lang": "de",
+      "text": "Tisch"
+    },
+    {
+      "id": "lex-v2-d181d0bed0b1d0b0d0bad0b0",
+      "lemma": "собака",
+      "lang": "en",
+      "text": "dog"
+    },
+    {
+      "id": "lex-v2-d181d0bed0b1d0b0d0bad0b0",
+      "lemma": "собака",
+      "lang": "fr",
+      "text": "chien"
+    },
+    {
+      "id": "lex-v2-d181d0bed0b1d0b0d0bad0b0",
+      "lemma": "собака",
+      "lang": "es",
+      "text": "perro"
+    },
+    {
+      "id": "lex-v2-d181d0bed0b1d0b0d0bad0b0",
+      "lemma": "собака",
+      "lang": "de",
+      "text": "Hund"
+    },
+    {
+      "id": "lex-v2-d0bad0bed182",
+      "lemma": "кот",
+      "lang": "en",
+      "text": "cat"
+    },
+    {
+      "id": "lex-v2-d0bad0bed182",
+      "lemma": "кот",
+      "lang": "fr",
+      "text": "chat"
+    },
+    {
+      "id": "lex-v2-d0bad0bed182",
+      "lemma": "кот",
+      "lang": "es",
+      "text": "gato"
+    },
+    {
+      "id": "ru-noun-extra-20261109-030",
+      "lemma": "дождь",
+      "lang": "en",
+      "text": "rain"
+    },
+    {
+      "id": "ru-noun-20261109-0056",
+      "lemma": "молоко",
+      "lang": "en",
+      "text": "milk"
+    },
+    {
+      "id": "ru-noun-20261109-0056",
+      "lemma": "молоко",
+      "lang": "fr",
+      "text": "lait"
+    },
+    {
+      "id": "ru-noun-20261109-0056",
+      "lemma": "молоко",
+      "lang": "es",
+      "text": "leche"
+    },
+    {
+      "id": "lex-v2-d0bbd0b5d0b2",
+      "lemma": "лев",
+      "lang": "en",
+      "text": "lion"
+    },
+    {
+      "id": "lex-v2-d0bbd0b5d0b2",
+      "lemma": "лев",
+      "lang": "de",
+      "text": "Löwe"
+    },
+    {
+      "id": "ru-r-010",
+      "lemma": "врач",
+      "lang": "en",
+      "text": "doctor"
+    },
+    {
+      "id": "ru-r-010",
+      "lemma": "врач",
+      "lang": "fr",
+      "text": "médecin"
+    },
+    {
+      "id": "ru-r-010",
+      "lemma": "врач",
+      "lang": "es",
+      "text": "médico"
+    },
+    {
+      "id": "ru-noun-extra-20261109-008",
+      "lemma": "хлеб",
+      "lang": "fr",
+      "text": "pain"
+    },
+    {
+      "id": "ru-noun-extra-20261109-008",
+      "lemma": "хлеб",
+      "lang": "de",
+      "text": "Brot"
+    },
+    {
+      "id": "ru-new-20261102-0321",
+      "lemma": "мышь",
+      "lang": "en",
+      "text": "mouse"
+    },
+    {
+      "id": "ru-new-20261102-0321",
+      "lemma": "мышь",
+      "lang": "fr",
+      "text": "souris"
+    },
+    {
+      "id": "ru-new-20261102-0321",
+      "lemma": "мышь",
+      "lang": "es",
+      "text": "ratón"
+    },
+    {
+      "id": "ru-new-20261102-0321",
+      "lemma": "мышь",
+      "lang": "de",
+      "text": "Maus"
+    },
+    {
+      "id": "ru-noun-20261109-0001",
+      "lemma": "платье",
+      "lang": "en",
+      "text": "dress"
+    },
+    {
+      "id": "ru-noun-20261109-0001",
+      "lemma": "платье",
+      "lang": "fr",
+      "text": "robe"
+    },
+    {
+      "id": "ru-noun-20261109-0001",
+      "lemma": "платье",
+      "lang": "de",
+      "text": "Kleid"
+    },
+    {
+      "id": "ru-gen-20261104-bird",
+      "lemma": "птица",
+      "lang": "en",
+      "text": "bird"
+    },
+    {
+      "id": "lex-v2-d0b6d0b8d0b2d0bed182",
+      "lemma": "живот",
+      "lang": "en",
+      "text": "belly"
+    },
+    {
+      "id": "ru-r-017",
+      "lemma": "дорога",
+      "lang": "en",
+      "text": "road"
+    },
+    {
+      "id": "ru-r-017",
+      "lemma": "дорога",
+      "lang": "de",
+      "text": "Straße"
+    },
+    {
+      "id": "modular-noun-088178cdc9131aa81552a9ee",
+      "lemma": "огонь",
+      "lang": "en",
+      "text": "fire"
+    },
+    {
+      "id": "modular-noun-088178cdc9131aa81552a9ee",
+      "lemma": "огонь",
+      "lang": "de",
+      "text": "Feuer"
+    },
+    {
+      "id": "ru-home-20261105-83f6f264",
+      "lemma": "стул",
+      "lang": "en",
+      "text": "chair"
+    },
+    {
+      "id": "ru-plant-20261104-d18fd0b1d0bbd0bed0bad0be",
+      "lemma": "яблоко",
+      "lang": "fr",
+      "text": "pomme"
+    },
+    {
+      "id": "ru-plant-20261104-d18fd0b1d0bbd0bed0bad0be",
+      "lemma": "яблоко",
+      "lang": "es",
+      "text": "manzana"
+    },
+    {
+      "id": "ru-plant-20261104-d18fd0b1d0bbd0bed0bad0be",
+      "lemma": "яблоко",
+      "lang": "de",
+      "text": "Apfel"
+    },
+    {
+      "id": "ru-home-20261105-35ae72a6",
+      "lemma": "окно",
+      "lang": "en",
+      "text": "window"
+    },
+    {
+      "id": "ru-home-20261105-35ae72a6",
+      "lemma": "окно",
+      "lang": "fr",
+      "text": "fenêtre"
+    },
+    {
+      "id": "ru-home-20261105-35ae72a6",
+      "lemma": "окно",
+      "lang": "es",
+      "text": "ventana"
+    },
+    {
+      "id": "ru-home-20261105-35ae72a6",
+      "lemma": "окно",
+      "lang": "de",
+      "text": "Fenster"
+    },
+    {
+      "id": "modular-noun-f6ca66210aaf6767a81894c6",
+      "lemma": "лето",
+      "lang": "en",
+      "text": "summer"
+    },
+    {
+      "id": "modular-noun-f6ca66210aaf6767a81894c6",
+      "lemma": "лето",
+      "lang": "fr",
+      "text": "été"
+    },
+    {
+      "id": "ru-noun-20261109-0030",
+      "lemma": "кукла",
+      "lang": "en",
+      "text": "doll"
+    },
+    {
+      "id": "ru-noun-20261109-0030",
+      "lemma": "кукла",
+      "lang": "fr",
+      "text": "poupée"
+    },
+    {
+      "id": "ru-noun-20261109-0030",
+      "lemma": "кукла",
+      "lang": "es",
+      "text": "muñeca"
+    },
+    {
+      "id": "ru-noun-20261109-0030",
+      "lemma": "кукла",
+      "lang": "de",
+      "text": "Puppe"
+    },
+    {
+      "id": "lex-v2-d0bcd0b5d0b4d0b2d0b5d0b4d18c",
+      "lemma": "медведь",
+      "lang": "en",
+      "text": "bear"
+    },
+    {
+      "id": "lex-v2-d0bcd0b5d0b4d0b2d0b5d0b4d18c",
+      "lemma": "медведь",
+      "lang": "fr",
+      "text": "ours"
+    },
+    {
+      "id": "lex-v2-d0bcd0b5d0b4d0b2d0b5d0b4d18c",
+      "lemma": "медведь",
+      "lang": "es",
+      "text": "oso"
+    },
+    {
+      "id": "lex-v2-d0bcd0b5d0b4d0b2d0b5d0b4d18c",
+      "lemma": "медведь",
+      "lang": "de",
+      "text": "Bär"
+    },
+    {
+      "id": "lex-v2-d0b2d0bed0b4d0b8d182d0b5d0bbd18c",
+      "lemma": "водитель",
+      "lang": "de",
+      "text": "Fahrer"
+    },
+    {
+      "id": "lex-v2-d0bfd180d0b8d0bdd186d0b5d181d181d0b0",
+      "lemma": "принцесса",
+      "lang": "fr",
+      "text": "princesse"
+    },
+    {
+      "id": "lex-v2-d0bfd180d0b8d0bdd186d0b5d181d181d0b0",
+      "lemma": "принцесса",
+      "lang": "es",
+      "text": "princesa"
+    },
+    {
+      "id": "lex-v2-d0bfd180d0b8d0bdd186d0b5d181d181d0b0",
+      "lemma": "принцесса",
+      "lang": "de",
+      "text": "Prinzessin"
+    },
+    {
+      "id": "ru-noun-20261109-0057",
+      "lemma": "сок",
+      "lang": "en",
+      "text": "juice"
+    },
+    {
+      "id": "ru-noun-20261109-0057",
+      "lemma": "сок",
+      "lang": "fr",
+      "text": "jus"
+    },
+    {
+      "id": "ru-noun-20261109-0057",
+      "lemma": "сок",
+      "lang": "es",
+      "text": "zumo"
+    },
+    {
+      "id": "ru-noun-20261109-0057",
+      "lemma": "сок",
+      "lang": "de",
+      "text": "Saft"
+    },
+    {
+      "id": "lex-v2-d0b1d0b5d0bbd0bad0b0",
+      "lemma": "белка",
+      "lang": "en",
+      "text": "squirrel"
+    },
+    {
+      "id": "lex-v2-d0b1d0b5d0bbd0bad0b0",
+      "lemma": "белка",
+      "lang": "de",
+      "text": "Eichhörnchen"
+    },
+    {
+      "id": "ru-home-20261105-f93c9433",
+      "lemma": "кухня",
+      "lang": "en",
+      "text": "kitchen"
+    },
+    {
+      "id": "ru-noun-20261109-0084",
+      "lemma": "парк",
+      "lang": "en",
+      "text": "park"
+    },
+    {
+      "id": "ru-noun-20261109-0084",
+      "lemma": "парк",
+      "lang": "de",
+      "text": "Park"
+    },
+    {
+      "id": "modular-noun-1c76dc1f7979ef34ee06294d",
+      "lemma": "зима",
+      "lang": "en",
+      "text": "winter"
+    },
+    {
+      "id": "modular-noun-1c76dc1f7979ef34ee06294d",
+      "lemma": "зима",
+      "lang": "de",
+      "text": "Winter"
+    },
+    {
+      "id": "ru-noun-20261109-0069",
+      "lemma": "поезд",
+      "lang": "en",
+      "text": "train"
+    },
+    {
+      "id": "ru-r-add-d181d0b5d180d0b4d186d0b5",
+      "lemma": "сердце",
+      "lang": "en",
+      "text": "heart"
+    },
+    {
+      "id": "ru-r-add-d181d0b5d180d0b4d186d0b5",
+      "lemma": "сердце",
+      "lang": "fr",
+      "text": "cœur"
+    },
+    {
+      "id": "ru-r-add-d181d0b5d180d0b4d186d0b5",
+      "lemma": "сердце",
+      "lang": "es",
+      "text": "corazón"
+    },
+    {
+      "id": "ru-r-add-d181d0b5d180d0b4d186d0b5",
+      "lemma": "сердце",
+      "lang": "de",
+      "text": "Herz"
+    },
+    {
+      "id": "lex-v2-d181d0b2d0b8d0bdd18cd18f",
+      "lemma": "свинья",
+      "lang": "de",
+      "text": "Schwein"
+    },
+    {
+      "id": "ru-home-20261105-99e06d53",
+      "lemma": "телефон",
+      "lang": "en",
+      "text": "phone"
+    },
+    {
+      "id": "ru-home-20261105-99e06d53",
+      "lemma": "телефон",
+      "lang": "de",
+      "text": "Telefon"
+    },
+    {
+      "id": "lex-v2-d0b6d183d0ba",
+      "lemma": "жук",
+      "lang": "en",
+      "text": "beetle"
+    },
+    {
+      "id": "lex-v2-d0b6d183d0ba",
+      "lemma": "жук",
+      "lang": "es",
+      "text": "escarabajo"
+    },
+    {
+      "id": "ru-r-013",
+      "lemma": "гора",
+      "lang": "en",
+      "text": "mountain"
+    },
+    {
+      "id": "ru-r-013",
+      "lemma": "гора",
+      "lang": "de",
+      "text": "Berg"
+    },
+    {
+      "id": "image-pack-20261114-504adad504c0",
+      "lemma": "учительница",
+      "lang": "en",
+      "text": "teacher"
+    },
+    {
+      "id": "image-pack-20261114-504adad504c0",
+      "lemma": "учительница",
+      "lang": "fr",
+      "text": "enseignante"
+    },
+    {
+      "id": "image-pack-20261114-504adad504c0",
+      "lemma": "учительница",
+      "lang": "es",
+      "text": "maestra"
+    },
+    {
+      "id": "image-pack-20261114-504adad504c0",
+      "lemma": "учительница",
+      "lang": "de",
+      "text": "Lehrerin"
+    },
+    {
+      "id": "ru-home-20261105-3cc18977",
+      "lemma": "холодильник",
+      "lang": "en",
+      "text": "refrigerator"
+    },
+    {
+      "id": "ru-home-20261105-3cc18977",
+      "lemma": "холодильник",
+      "lang": "fr",
+      "text": "réfrigérateur"
+    },
+    {
+      "id": "ru-home-20261105-3cc18977",
+      "lemma": "холодильник",
+      "lang": "es",
+      "text": "refrigerador"
+    },
+    {
+      "id": "ru-home-20261105-f2834e7d",
+      "lemma": "шкаф",
+      "lang": "en",
+      "text": "cupboard"
+    },
+    {
+      "id": "ru-home-20261105-f2834e7d",
+      "lemma": "шкаф",
+      "lang": "fr",
+      "text": "armoire"
+    },
+    {
+      "id": "ru-home-20261105-f2834e7d",
+      "lemma": "шкаф",
+      "lang": "es",
+      "text": "armario"
+    },
+    {
+      "id": "ru-home-20261105-f2834e7d",
+      "lemma": "шкаф",
+      "lang": "de",
+      "text": "Schrank"
+    },
+    {
+      "id": "modular-noun-5b67906812f9ce35661e1b0d",
+      "lemma": "соль",
+      "lang": "es",
+      "text": "sal"
+    },
+    {
+      "id": "modular-noun-5b67906812f9ce35661e1b0d",
+      "lemma": "соль",
+      "lang": "de",
+      "text": "Salz"
+    },
+    {
+      "id": "ru-home-20261105-7074370",
+      "lemma": "кресло",
+      "lang": "en",
+      "text": "armchair"
+    },
+    {
+      "id": "lex-v2-d0b1d0b0d0b1d0bed187d0bad0b0",
+      "lemma": "бабочка",
+      "lang": "en",
+      "text": "butterfly"
+    },
+    {
+      "id": "lex-v2-d0b1d0b0d0b1d0bed187d0bad0b0",
+      "lemma": "бабочка",
+      "lang": "fr",
+      "text": "papillon"
+    },
+    {
+      "id": "lex-v2-d0b1d0b0d0b1d0bed187d0bad0b0",
+      "lemma": "бабочка",
+      "lang": "es",
+      "text": "mariposa"
+    },
+    {
+      "id": "lex-v2-d0b1d0b0d0b1d0bed187d0bad0b0",
+      "lemma": "бабочка",
+      "lang": "de",
+      "text": "Schmetterling"
+    },
+    {
+      "id": "lex-v2-d0b7d0b0d18fd186",
+      "lemma": "заяц",
+      "lang": "en",
+      "text": "hare"
+    },
+    {
+      "id": "lex-v2-d0b7d0b0d18fd186",
+      "lemma": "заяц",
+      "lang": "de",
+      "text": "Hase"
+    },
+    {
+      "id": "lex-v2-d0b7d183d0b1",
+      "lemma": "зуб",
+      "lang": "en",
+      "text": "tooth"
+    },
+    {
+      "id": "lex-v2-d0b7d183d0b1",
+      "lemma": "зуб",
+      "lang": "fr",
+      "text": "dent"
+    },
+    {
+      "id": "lex-v2-d0b7d183d0b1",
+      "lemma": "зуб",
+      "lang": "de",
+      "text": "Zahn"
+    },
+    {
+      "id": "ru-home-20261105-259cc695",
+      "lemma": "тарелка",
+      "lang": "en",
+      "text": "plate"
+    },
+    {
+      "id": "ru-home-20261105-259cc695",
+      "lemma": "тарелка",
+      "lang": "fr",
+      "text": "assiette"
+    },
+    {
+      "id": "ru-home-20261105-259cc695",
+      "lemma": "тарелка",
+      "lang": "de",
+      "text": "Teller"
+    },
+    {
+      "id": "ru-noun-20261109-0077",
+      "lemma": "лодка",
+      "lang": "en",
+      "text": "boat"
+    },
+    {
+      "id": "ru-noun-20261109-0077",
+      "lemma": "лодка",
+      "lang": "fr",
+      "text": "barque"
+    },
+    {
+      "id": "ru-noun-20261109-0077",
+      "lemma": "лодка",
+      "lang": "es",
+      "text": "barca"
+    },
+    {
+      "id": "ru-noun-20261109-0077",
+      "lemma": "лодка",
+      "lang": "de",
+      "text": "Boot"
+    },
+    {
+      "id": "ru-home-20261105-515322e7",
+      "lemma": "коридор",
+      "lang": "en",
+      "text": "corridor"
+    },
+    {
+      "id": "ru-new-20261108-114d668efa",
+      "lemma": "куст",
+      "lang": "en",
+      "text": "bush"
+    },
+    {
+      "id": "ru-new-20261108-114d668efa",
+      "lemma": "куст",
+      "lang": "fr",
+      "text": "buisson"
+    },
+    {
+      "id": "ru-new-20261108-114d668efa",
+      "lemma": "куст",
+      "lang": "es",
+      "text": "arbusto"
+    },
+    {
+      "id": "ru-home-20261105-57fec3cd",
+      "lemma": "ванна",
+      "lang": "en",
+      "text": "bathtub"
+    },
+    {
+      "id": "ru-home-20261105-57fec3cd",
+      "lemma": "ванна",
+      "lang": "fr",
+      "text": "baignoire"
+    },
+    {
+      "id": "ru-home-20261105-57fec3cd",
+      "lemma": "ванна",
+      "lang": "es",
+      "text": "bañera"
+    },
+    {
+      "id": "ru-home-20261105-57fec3cd",
+      "lemma": "ванна",
+      "lang": "de",
+      "text": "Badewanne"
+    },
+    {
+      "id": "lex-v2-d0b1d18bd0ba",
+      "lemma": "бык",
+      "lang": "en",
+      "text": "bull"
+    },
+    {
+      "id": "lex-v2-d0b1d18bd0ba",
+      "lemma": "бык",
+      "lang": "de",
+      "text": "Stier"
+    },
+    {
+      "id": "lex-v2-d0bad183d180d0b8d186d0b0",
+      "lemma": "курица",
+      "lang": "en",
+      "text": "hen"
+    },
+    {
+      "id": "ru-r-033",
+      "lemma": "коробка",
+      "lang": "en",
+      "text": "box"
+    },
+    {
+      "id": "ru-r-033",
+      "lemma": "коробка",
+      "lang": "fr",
+      "text": "boîte"
+    },
+    {
+      "id": "ru-r-033",
+      "lemma": "коробка",
+      "lang": "de",
+      "text": "Schachtel"
+    },
+    {
+      "id": "ru-home-20261105-d3ee83c7",
+      "lemma": "лестница",
+      "lang": "en",
+      "text": "stairs"
+    },
+    {
+      "id": "ru-home-20261105-d3ee83c7",
+      "lemma": "лестница",
+      "lang": "fr",
+      "text": "escalier"
+    },
+    {
+      "id": "ru-r-043",
+      "lemma": "кружка",
+      "lang": "fr",
+      "text": "mug"
+    },
+    {
+      "id": "ru-r-043",
+      "lemma": "кружка",
+      "lang": "de",
+      "text": "Becher"
+    },
+    {
+      "id": "lex-v2-d181d0bbd0bed0bd",
+      "lemma": "слон",
+      "lang": "fr",
+      "text": "éléphant"
+    },
+    {
+      "id": "lex-v2-d181d0bbd0bed0bd",
+      "lemma": "слон",
+      "lang": "de",
+      "text": "Elefant"
+    },
+    {
+      "id": "ru-r-066",
+      "lemma": "роза",
+      "lang": "de",
+      "text": "Rose"
+    },
+    {
+      "id": "ru-noun-20261109-0029",
+      "lemma": "носок",
+      "lang": "en",
+      "text": "sock"
+    },
+    {
+      "id": "ru-noun-20261109-0029",
+      "lemma": "носок",
+      "lang": "fr",
+      "text": "chaussette"
+    },
+    {
+      "id": "ru-noun-20261109-0029",
+      "lemma": "носок",
+      "lang": "de",
+      "text": "Socke"
+    },
+    {
+      "id": "ru-r-057",
+      "lemma": "радио",
+      "lang": "es",
+      "text": "radio"
+    },
+    {
+      "id": "ru-r-add-d0bad0bed180d0b0d0b1d0bbd18c",
+      "lemma": "корабль",
+      "lang": "fr",
+      "text": "navire"
+    },
+    {
+      "id": "modular-noun-ec48302832eb7549d3466dc2",
+      "lemma": "воздушный змей",
+      "lang": "en",
+      "text": "kite"
+    },
+    {
+      "id": "modular-noun-ec48302832eb7549d3466dc2",
+      "lemma": "воздушный змей",
+      "lang": "fr",
+      "text": "cerf-volant"
+    },
+    {
+      "id": "modular-noun-ec48302832eb7549d3466dc2",
+      "lemma": "воздушный змей",
+      "lang": "es",
+      "text": "cometa"
+    },
+    {
+      "id": "modular-noun-ec48302832eb7549d3466dc2",
+      "lemma": "воздушный змей",
+      "lang": "de",
+      "text": "Drachen"
+    }
+  ],
+  "skipped": [
+    {
+      "id": "image-pack-20261114-08f02b56866a",
+      "lemma": "сладкая вата",
+      "reason": "part_of_speech"
+    },
+    {
+      "id": "lex-v2-d0b1d0bed0b6d18cd18f20d0bad0bed180d0bed0b2d0bad0b0",
+      "lemma": "божья коровка",
+      "reason": "part_of_speech"
+    },
+    {
+      "id": "lex-v2-d0b1d0b5d0bbd18bd0b920d0bcd0b5d0b4d0b2d0b5d0b4d18c",
+      "lemma": "белый медведь",
+      "reason": "part_of_speech"
+    }
+  ],
+  "stage": {
+    "changed": 65,
+    "status": "validated_candidate_not_approved",
+    "source_sha256": "19573726982229c7cf5af2aa3e73bbfaa181066f4f96df9ef4a8970f44d1d373",
+    "result_source_sha256": "94b81948c50da9539f4b11c8ef84f09d943bed630f670ab1d3c98c825fec6a68",
+    "delta": {
+      "added": [],
+      "removed": [],
+      "modified": [
+        "entry-order.json",
+        "entries/translations/00.json",
+        "entries/translations/01.json",
+        "entries/translations/02.json",
+        "entries/translations/04.json",
+        "entries/translations/05.json",
+        "entries/translations/07.json",
+        "entries/translations/08.json",
+        "entries/translations/09.json",
+        "entries/translations/0a.json",
+        "entries/translations/0d.json",
+        "entries/translations/0e.json",
+        "entries/translations/0f.json",
+        "entries/translations/10.json",
+        "entries/translations/11.json",
+        "entries/translations/13.json",
+        "entries/translations/14.json",
+        "entries/translations/15.json",
+        "entries/translations/16.json",
+        "entries/translations/17.json",
+        "entries/translations/18.json",
+        "entries/translations/19.json",
+        "entries/translations/1a.json",
+        "entries/translations/1b.json",
+        "entries/translations/1c.json",
+        "entries/translations/1d.json",
+        "entries/translations/1e.json",
+        "entries/translations/1f.json"
+      ]
+    }
+  }
+}
