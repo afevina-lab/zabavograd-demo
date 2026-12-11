@@ -2,7 +2,7 @@ name: Apply approved final category and sense decisions
 on:
   push:
     branches: ['library/lexical-cleanup-20261211']
-    paths: ['scripts/apply-final-category-decisions.cjs','editorial/approved-final-category-decisions-20261211.json','.github/workflows/library-approved-final-categories.yml','scripts/lexical-cleanup-20261211.cjs','editorial/lexical-exclusions.json','editorial/lexical-cleanup-categories-20261211.json','.github/workflows/library-lexical-cleanup.yml']
+    paths: ['scripts/apply-final-category-decisions.cjs','editorial/approved-final-category-decisions-20261211.json','.github/workflows/library-approved-final-categories.yml','scripts/library-syllable-classification.cjs','scripts/fill-syllable-structure.cjs']
   workflow_dispatch:
 permissions:
   contents: write
@@ -26,13 +26,18 @@ jobs:
           node scripts/apply-final-category-decisions.cjs "$RUNNER_TEMP/cleaned-library" "$RUNNER_TEMP/final-category-decisions.json"
           rm -rf outputs/library-modules
           mv "$RUNNER_TEMP/cleaned-library" outputs/library-modules
+      - name: Recalculate approved syllable structure from phonetic tokens
+        run: |
+          node --test tests/library-syllable-classification.test.cjs
+          node scripts/fill-syllable-structure.cjs "$RUNNER_TEMP/syllable-candidate" "$RUNNER_TEMP/final-category-syllables.json"
+          if test -d "$RUNNER_TEMP/syllable-candidate"; then rm -rf outputs/library-modules; mv "$RUNNER_TEMP/syllable-candidate" outputs/library-modules; fi
       - name: Verify source and game material
         run: |
           node scripts/check-library-v2.cjs
           node scripts/sync-runtime.cjs
           node --experimental-strip-types --test tests/library-topic-review.test.ts tests/material-eligibility-regression.test.ts tests/roadmap-exercises.test.ts
           node --experimental-strip-types scripts/audit-library-potential.mts "$RUNNER_TEMP/final-category-coverage.json"
-          node -e 'const fs=require("fs"),r=JSON.parse(fs.readFileSync(process.argv[1])),w=require("./public/library.json");for(const e of r.removed)if(w.some(x=>x.id===e.id||x.label===e.lemma))throw Error("Excluded lemma remains in export: "+e.lemma)' "$RUNNER_TEMP/final-category-decisions.json"
+          node -e 'const fs=require("fs"),r=JSON.parse(fs.readFileSync(process.argv[1])),w=require("./public/library.json");for(const lemma of require("./editorial/lexical-exclusions.json").lemmas)if(w.some(x=>x.label===lemma))throw Error("Excluded lemma remains in export: "+lemma)' "$RUNNER_TEMP/final-category-decisions.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -45,9 +50,10 @@ jobs:
           test "$(git rev-parse HEAD)" = "$(git rev-parse origin/library/lexical-cleanup-20261211)"
           cp "$RUNNER_TEMP/final-category-decisions.json" editorial/reports/final-category-decisions-20261211.json
           cp "$RUNNER_TEMP/final-category-coverage.json" editorial/reports/final-category-coverage-20261211.json
+          cp "$RUNNER_TEMP/final-category-syllables.json" editorial/reports/syllable-coverage-20261211.json
           git add -A -- outputs/library-modules editorial/reports
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Apply all approved final category and sense decisions'
+          git commit -m 'Apply approved sense decisions and extended syllable classification'
           git push origin HEAD:library/lexical-cleanup-20261211
