@@ -7,7 +7,7 @@ const noun=e=>e.part_of_speech==='noun';
 const language=(e,l)=>typeof e.translations?.[l]?.text==='string'&&e.translations[l].text.trim().length>0;
 const variants=e=>(e.illustrations?.senses||[]).flatMap(s=>(s.variants||[]).map(v=>({sense_id:s.id, ...v})));
 const state=(applicable,filled)=>!applicable?'na':filled?'filled':'missing';
-function build(db,sha){
+function build(db,sha,{assetHash}={}){
  const ids=new Map(db.entries.map(e=>[e.id,e])), links=new Map(),frames=new Map();
  function associate(map,id,value){if(!ids.has(id))return; if(!map.has(id))map.set(id,[]);map.get(id).push(value);}
  for(const r of db.relations||[]){const member=new Set(Object.values(r).filter(x=>x&&typeof x==='object'&&typeof x.id==='string'&&ids.has(x.id)).map(x=>x.id));for(const id of member)associate(links,id,r);}
@@ -27,14 +27,14 @@ function build(db,sha){
   const review=(e.semantic_review_proposals||[]).length+(e.external_linguistic_proposals||[]).length+Object.values(e.translation_candidates||{}).filter(x=>x?.status==='needs_review').length+(e.phonetic_tags?.review_proposal?1:0);
   const file=crypto.createHash('sha256').update(e.id).digest('hex')+'.json';
   rows.push({id:e.id,lemma:e.lemma,meaning:e.meaning??null,pos:e.part_of_speech??null,kind:e.kind,facet:e.part_of_speech==='adjective'?facet(e):null,alias:Boolean(e.same_lexical_meaning_as),weight:e.selection?.base_weight??null,categories:(e.categories||[]).map(x=>x.path),images:v.map(x=>({src:x.src,label:x.label??e.lemma})),status,review,relations:r.length,riddles:rr.length,translations:Object.fromEntries(['en','fr','es','de'].map(l=>[l,e.translations?.[l]?.text??null])),file});
-  details.push([file,{source_sha256:sha,entry:e,relations:r,frames:f}]);
+  details.push([file,{source_sha256:sha,entry:e,relations:r,frames:f,asset_hashes:assetHash?Object.fromEntries(v.map(x=>[x.sense_id+'|'+x.id,assetHash(x.src)])):{}}]);
  }
  assert.equal(new Set(rows.map(r=>r.file)).size,rows.length);
  return {catalog:{version:1,source_sha256:sha,labels,rows,review_queue:db.review_queue||[],generated_at:new Date().toISOString()},details};
 }
 if(require.main===module){
  const out=process.argv[2];if(!out)throw Error('Output directory required');
- const {db,sha256}=require('./library-source.cjs').readSource(),b=build(db,sha256);
+ const {db,sha256}=require('./library-source.cjs').readSource(),b=build(db,sha256,{assetHash:src=>{const base=require('./library-import.cjs').assetRoot(src,path.resolve(__dirname,'../public'));return crypto.createHash('sha256').update(fs.readFileSync(path.join(base,src))).digest('hex')}});
  fs.mkdirSync(path.join(out,'entries'),{recursive:true});
  for(const [file,row] of b.details)fs.writeFileSync(path.join(out,'entries',file),JSON.stringify(row));
  fs.writeFileSync(path.join(out,'catalog.json'),JSON.stringify(b.catalog));
