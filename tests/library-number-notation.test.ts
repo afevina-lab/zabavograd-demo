@@ -23,3 +23,11 @@ test('homographs are not guessed and arithmetic is independent of the lexicon',(
  assert.equal(numericValue({lemma:'ноль',part_of_speech:'numeral'}),0);
  assert(mathMaterial({target:10,add:true,subtract:false}).length>0);
 });
+
+test('Publication accepts archived digits only when the old identity and images are preserved',()=>{
+ const {verifyRetainedWords}=createRequire(import.meta.url)('../scripts/check-library-data-publish.cjs');
+ const old={id:'digit-2',label:'2',variants:[{id:'picture-2',src:'/assets/2.webp'}]};
+ assert.equal(verifyRetainedWords([old],[],undefined,[{...old,value:2}]),1);
+ assert.throws(()=>verifyRetainedWords([old],[],undefined,[{...old,value:3}]),/Invalid notation value/);
+ assert.throws(()=>verifyRetainedWords([old],[],undefined,[{...old,value:2,variants:[]}]),/Notation image lost/);
+});
