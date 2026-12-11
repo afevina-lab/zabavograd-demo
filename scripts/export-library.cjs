@@ -141,8 +141,6 @@ fs.writeFileSync('public/semantic-graph.json',JSON.stringify(publishedGraph)+'\n
 const grammarGame=require('./grammar-review.cjs').validateFrames(db);
 fs.writeFileSync('public/grammar-frames.json',JSON.stringify(grammarGame)+'\n');
 fs.writeFileSync(output,JSON.stringify(words)+'\n');
-// Graphic notation is not part of the lexical pool. Preserve its image IDs and paths.
-fs.writeFileSync('public/number-symbols.json',JSON.stringify((db.notation_symbols||[]).map(e=>({id:e.id,label:e.lemma,value:Number(e.lemma),variants:(e.illustrations?.senses||[]).flatMap(s=>(s.variants||[]).filter(v=>canReadImage(v.src)).map(exportVariant))})))+'\n');
 console.log(JSON.stringify({
  output,entries:db.entries.length,words:words.length,
  withSoundData:words.filter(x=>Object.keys(x.sounds).length).length,
