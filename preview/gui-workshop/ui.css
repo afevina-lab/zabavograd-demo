@@ -635,3 +635,12 @@ body:has(#setup:not([hidden])){background:linear-gradient(0deg,color-mix(in srgb
 .setup-material-head #setup-auto:not([hidden]){grid-column:1/-1;grid-row:3}
 .setup-word-chips{min-height:0}
 @media(max-height:550px) and (orientation:landscape){.setup-material-head{grid-template-columns:repeat(2,26px);grid-template-rows:13px 26px;gap:3px 6px;min-height:44px}.setup-material-head::before{font-size:11px;line-height:13px}.setup-material-head .material-icon{width:26px;height:26px;min-height:26px}.setup-material-head .material-icon>.material-glyph{width:15px;height:15px}}
+
+/* Keep the play action on the same baseline as the compact material block. */
+.setup-footer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
+.setup-footer .setup-material{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;min-width:0}
+.setup-footer .setup-material-head{flex:none}
+.setup-footer .setup-word-chips{min-width:0;gap:6px;align-content:center}
+.setup-footer .setup-play{margin:0;justify-self:end;align-self:center;min-width:0}
+.setup-footer .setup-material-head .material-icon>.material-glyph{width:17px;height:17px;max-width:17px;max-height:17px}
+@media(max-width:480px){.setup-footer{gap:8px}.setup-footer .setup-material{gap:6px}.setup-footer .setup-play{padding-inline:10px;font-size:13px}.setup-footer .setup-play .repo-icon{width:18px;height:18px}}
