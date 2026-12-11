@@ -59,6 +59,8 @@ function card(id,kind,p,motif,options={}){
 function renderFan(){
  if(!config)return;
  const setupVisible=!q('#setup').hidden;const themeId=document.documentElement.dataset.theme;const setupTheme=getTheme(themeId==='children-room'?'room':themeId)||getTheme('forest');const pal=setupVisible?setupTheme[2]:state[active];const motif=setupVisible?config.defaultMotif:selectedMotif;
+ const trigger=q('#setup-game-trigger');
+ if(trigger){trigger.querySelectorAll('.setup-title-corner').forEach(el=>el.remove());if(setupVisible&&motif!=='none'&&config.motifs[motif]){const [,slug]=config.motifs[motif];for(const side of ['start','end']){const img=document.createElement('img');img.className='setup-title-corner '+side;img.alt='';img.src=host+slug+'.png';trigger.append(img)}}}
  for(const item of document.querySelectorAll('.fan-item')){
   const face=item.querySelector('.face'),name=item.dataset.face,kind=item.dataset.renderKind||(name==='back'?'number':'picture');
   const old=face.querySelector('.fan-card-art');if(old)old.remove();
