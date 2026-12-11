@@ -1,8 +1,5 @@
 name: Audit game use of library data and enrich semantic coverage
 on:
-  push:
-    branches: ['library/game-coverage-audit-20261211']
-    paths: ['.github/workflows/library-game-coverage-audit.yml','scripts/export-library.cjs','src/exercise-generator.ts','editorial/priority-standard-relations.json']
   workflow_dispatch:
 permissions:
   contents: write

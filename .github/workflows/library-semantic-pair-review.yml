@@ -1,0 +1,26 @@
+name: Verify semantic pair ambiguity and approved terminology
+on:
+  push:
+    branches: ['library/game-coverage-audit-20261211']
+    paths: ['src/semantic-pair-policy.ts','src/exercise-generator.ts','scripts/semantic-pair-exclusions.cjs','editorial/semantic-pair-exclusions.json','.github/workflows/library-semantic-pair-review.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          node scripts/semantic-pair-exclusions.cjs
+          node scripts/check-library-v2.cjs
+          node scripts/sync-runtime.cjs
+          node --experimental-strip-types --test tests/semantic-pair-policy.test.ts tests/game-library-coverage.test.ts tests/material-eligibility-regression.test.ts tests/roadmap-exercises.test.ts
+          node --experimental-strip-types scripts/audit-library-potential.mts "$RUNNER_TEMP/semantic-pair-coverage.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: semantic-pair-coverage
+          path: ${{ runner.temp }}/semantic-pair-coverage.json

@@ -34,7 +34,7 @@ export const exerciseTasks:ExerciseTask[]=[
  task('made-of','Речь','Лексические отношения','Из чего сделано',[...pair,'sorting'],['made_of']),
  task('object-action','Речь','Лексические отношения','Кто что делает',[...pair,'sorting'],['typically_does']),
  task('tool-action','Речь','Лексические отношения','Чем выполняют действие',[...pair,'sorting'],['purpose_of']),
- task('cases','Речь','Словоизменение','Управление глаголов',['matching','transformations'],['government','inflections']),
+ task('cases','Речь','Словоизменение','Употребление падежных форм',['matching','transformations'],['government','inflections']),
  task('riddles','Речь','Лексические отношения','Загадки',['matching','transformations'],['riddles']),
  task('synonyms','Речь','Значения слов','Синонимы',pair,['synonym']),
  task('antonyms','Речь','Значения слов','Антонимы',pair,['antonym']),

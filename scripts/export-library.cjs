@@ -28,6 +28,7 @@ for(const r of semantic.relations){
  addEdge(r.subject_id,r.object_id,r.type,characteristicness);
  if(r.inverse_type)addEdge(r.object_id,r.subject_id,r.inverse_type,characteristicness);
 }
+const pairExclusionIndex=require('./semantic-pair-exclusions.cjs').resolve(db).byId;
 const grammarByVerb=new Map();
 for(const frame of require('./grammar-review.cjs').validateFrames(db).frames){
  const rows=grammarByVerb.get(frame.verb_id)||[];
@@ -90,6 +91,7 @@ const entries=db.entries.map(e=>{
   id:e.id,label:e.lemma,meaning:e.meaning||null,relations:relationIndex.get(e.id)||[],translations:e.translations,
   stressSyllable:editorial?.stress_syllable??null,stressedVowel:editorial?.stressed_vowel?.toLocaleLowerCase('ru')??null,syllableCount:editorial?.syllable_count??null,
   dataDisputed:generated.disputed,
+  ...(pairExclusionIndex.has(e.id)?{pairExclusions:pairExclusionIndex.get(e.id)}:{}),
   ...(grammarByVerb.has(e.id)?{government:grammarByVerb.get(e.id)}:{}),
   ...(e.riddles?.length?{riddles:e.riddles.filter(r=>r.status==='accepted'&&r.editorial_review?.status==='accepted'&&r.word_id===e.id&&typeof r.text==='string'&&r.text.trim()&&typeof r.answer==='string'&&r.answer.trim()).map(r=>({id:r.id,text:r.text,answer:r.answer,...(r.answer_illustration?{variantId:r.answer_illustration.variant_id}:{})}))}:{}),
   formMaterials:formMaterials(e),

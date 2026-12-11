@@ -1,5 +1,6 @@
 import type {Word} from './material-types.ts';
 import type {Learning} from './learning.ts';
+import {blockingTypes,pairsConflict} from './semantic-pair-policy.ts';
 import {eligibleMaterial,combineMaterial,formMaterial} from './material-eligibility.ts';
 import type {Display,ExerciseOptions} from './exercise-types.ts';
 import {compatibleTask,exerciseTasks,isBinaryGame,isTargetClassification} from './task-registry.ts';
@@ -65,17 +66,25 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
   for(const w of source){
    const types=relationType[o.task];
    const relations=(w.relations||[]).filter(r=>types.includes(r.type));
+   const blockers=blockingTypes(types);
+   const generalAll=new Set((w.relations||[]).filter(r=>blockers.has(r.type)).map(r=>r.targetId));
+   const variantBlockers=(v:NonNullable<Word['variants']>[number])=>{
+    const ids=(v.scopedRelations||[]).filter(r=>r.direction==='forward'&&blockers.has(r.type)).map(r=>r.target_id);
+    for(const r of v.lexicalContext||[])if((types.includes('part_of')&&r.role==='part_of'||types.includes('belongs_to')&&r.role==='belongs_to'&&w.label==='след')&&r.target_id)ids.push(r.target_id);
+    return ids;
+   };
+   const visibleBlockers=o.presentation==='image'?(w.variants?.[0]?variantBlockers(w.variants[0]):[]):(w.variants||[]).flatMap(variantBlockers);
    const permitted=(s:string|undefined,scoped=false)=>!materialDifficulty||!s||s==='characteristic'||s==='allowed'&&materialDifficulty>=3||s==='contextual'&&(scoped||materialDifficulty===5);
    const scoped=o.presentation==='image'?(w.variants||[]).flatMap(v=>{
     const edges=(v.scopedRelations||[]).filter(r=>r.direction==='forward'&&types.includes(r.type)).map(r=>({targetId:r.target_id,label:r.target_label,characteristicness:r.characteristicness}));
     for(const r of v.lexicalContext||[])if((types.includes('part_of')&&r.role==='part_of'||types.includes('belongs_to')&&r.role==='belongs_to'&&w.label==='след')&&r.target_id&&r.target_label)edges.push({targetId:r.target_id,label:r.target_label,characteristicness:'contextual'});
-    return [...new Map(edges.map(r=>[r.targetId,r])).values()].filter(r=>permitted(r.characteristicness,true)).map(r=>({word:{...w,variants:[v]},variantId:v.id,target:r.targetId,label:r.label,all:new Set([...relations.map(x=>x.targetId),...edges.map(x=>x.targetId)])}));
+    return [...new Map(edges.map(r=>[r.targetId,r])).values()].filter(r=>permitted(r.characteristicness,true)).map(r=>({word:{...w,variants:[v]},variantId:v.id,target:r.targetId,label:r.label,all:new Set([...generalAll,...variantBlockers(v),...edges.map(x=>x.targetId)])}));
    }):[];
    for(const r of relations){
     if(!permitted(r.characteristicness))continue;
     let label=r.label;
     if(o.task==='voice'){label=r.forms?.present_3sg||'';if(!label)continue;} if(o.task==='object-action'){label=r.forms?.present_3sg||r.label;}
-    candidates.push({word:w,target:r.targetId,label,all:new Set(relations.map(x=>x.targetId))});
+    candidates.push({word:w,target:r.targetId,label,all:new Set([...generalAll,...visibleBlockers])});
    }
    candidates.push(...scoped);
   }
@@ -92,7 +101,7 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
    if(!checked)continue;
    c.word=checked;
    if(['memory','matching'].includes(o.game)&&chosen.some(p=>p.word.id===c.word.id&&p.variantId===c.variantId))continue;
-   if(['memory','matching'].includes(o.game)&&chosen.some(p=>p.target===c.target||p.all.has(c.target)||c.all.has(p.target)))continue;
+   if(['memory','matching'].includes(o.game)&&chosen.some(p=>pairsConflict(p,c,relationType[o.task],byId)))continue;
    chosen.push(c);const p=wordDisplay(c.word,o),r=o.task==='tool-action'&&o.presentation==='image'&&target?.variants?.[0]?{kind:'image' as const,src:target.variants[0].src,label:target.label}:text(c.label),reverse=!!o.reverse!==(o.task==='property-object');
    if(o.game==='sorting'){const row=entry(o.task,reverse?c.target:c.word.id+(c.variantId?':'+c.variantId:''),reverse?r:p,reverse?p:r,c.word);row.exercise!.sourceId=reverse?c.target:c.word.id;result.push(row);}
    else add(c.word,reverse?r:p,reverse?p:r,':'+c.target+(c.variantId?':'+c.variantId:''));
