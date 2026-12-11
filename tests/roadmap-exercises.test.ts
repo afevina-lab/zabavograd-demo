@@ -22,7 +22,7 @@ test('reading filters are independent and do not reject iotated vowels or regula
 });
 test('task compatibility follows approved mechanics and unfinished tasks remain hidden',()=>{
  assert.equal(new Set(exerciseTasks.map(t=>t.id)).size,exerciseTasks.length);
- for(const id of ['sound-analysis','sound-count','syllable-count'])assert(!compatibleTask(id,'memory'));
+ for(const id of ['sound-analysis','sound-count','syllable-count','syllable-schema','gender','composition'])assert(!compatibleTask(id,'memory'));
  for(const id of ['one-many','diminutive'])for(const game of ['sorting','conveyor'] as const)assert(!compatibleTask(id,game));
  for(const id of ['neighbors','comparison','parity'])assert(!compatibleTask(id,'memory'));
  assert(!availableExerciseTasks([],'memory').some(t=>t.id==='translation'));
