@@ -25,6 +25,8 @@ const relationType:Record<string,string[]>={'part-whole':['part_of'],'whose-trac
 const figures:Record<string,string>={'круг':'circle','квадрат':'square','треугольник':'triangle','прямоугольник':'rectangle','овал':'oval','ромб':'rhombus','трапеция':'trapezoid','пятиугольник':'pentagon','шестиугольник':'hexagon'};
 export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDifficulty?:1|2|3|4|5,universe:Word[]=words,learning?:Learning):Word[]{
  if(!compatibleTask(o.task,o.game))return [];
+ // Sound identification and same-sound pairs must not require reading letters or words.
+ if(['first-sound','last-sound','same-first','same-last'].includes(o.task)&&o.presentation!=='image')o={...o,presentation:'image'};
  // A rule-based maze uses the same explicit true/false material contract as Conveyor.
  if(o.game==='maze')return generateExerciseWords(words,{...o,game:'conveyor'},materialDifficulty,universe,learning);
  const policy:Learning=learning??{mode:'exercise',sounds:[],rules:{},preferShared:false,materialDifficulty:materialDifficulty??6,exercise:o};
@@ -154,7 +156,7 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
  }
  if(o.task==='same-first'||o.task==='same-last'){
   const index=new Map<string,Word[]>();for(const w of source){const sound=o.task==='same-first'?w.phonemes?.[0]:w.phonemes?.at(-1);if(sound)(index.get(sound)||index.set(sound,[]).get(sound)!).push(w);}
-  for(const [sound,values]of index)if(values.length>=2)add(values[0],wordDisplay(values[0],o),wordDisplay(values[1],o),':'+sound,undefined,[values[1]]);
+  for(const [sound,values]of index){const a=values[0],b=values.find(w=>w.id!==a.id&&w.label!==a.label&&w.variants?.[0]?.src!==a.variants?.[0]?.src);if(b)add(a,wordDisplay(a,o),wordDisplay(b,o),':'+sound,undefined,[b]);}
  }
  const classified=isBinaryGame(o.game)&&isTargetClassification(o.task);
  const filtered=classified?result.map(w=>({...w,exercise:{...w.exercise!,expected:o.target===undefined?undefined:w.exercise!.group===o.target}})):result.filter(w=>!o.target||w.exercise!.group===o.target);
