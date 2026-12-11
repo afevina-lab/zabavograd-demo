@@ -591,3 +591,14 @@ body:has(#setup:not([hidden])){background:linear-gradient(0deg,color-mix(in srgb
 .setup-game-picker svg{position:absolute;right:5px;width:23px;height:23px;pointer-events:none;color:var(--deep)}
 @media(max-height:550px) and (orientation:landscape) and (min-width:700px){.studio:has(#setup:not([hidden])){--setup-head-height:52px}.setup-game-picker select{font-size:21px;padding-block:4px}}
 @media(max-width:699px){.studio:has(#setup:not([hidden])){--setup-head-height:104px}.studio:has(#setup:not([hidden]))>.bar{grid-template-rows:56px 44px}.setup-game-picker select{font-size:25px}}
+
+/* Framed game title and the same choice popup used by the workshop fields. */
+.setup-game-picker{display:block;position:relative;max-width:100%}
+.setup-game-picker .setup-title-card{display:flex;align-items:center;justify-content:center;gap:12px;min-width:clamp(180px,23vw,320px);padding:12px 38px 12px 24px;font-size:clamp(25px,3vw,40px);cursor:pointer;line-height:1.15;white-space:nowrap}
+.setup-game-picker .setup-title-card>svg{position:absolute;right:13px;width:23px;height:23px;color:var(--deep)}
+.setup-game-picker .setup-title-card:hover{filter:brightness(1.035)}
+.setup-game-picker .setup-title-card:focus-visible{outline:2px solid var(--deep);outline-offset:3px}
+.setup-game-picker .setup-game-options{position:absolute;top:calc(100% + 8px);left:0;right:0;width:100%;min-width:0;z-index:90}
+.studio:has(#setup:not([hidden]))>.bar:has(#setup-game-trigger[aria-expanded=true]){z-index:95}
+@media(max-height:550px) and (orientation:landscape) and (min-width:700px){.setup-game-picker .setup-title-card{font-size:23px;padding:7px 30px 7px 16px;min-width:160px}.setup-game-picker .setup-title-card>svg{width:18px;height:18px;right:8px}}
+@media(max-width:699px){.setup-game-picker .setup-title-card{font-size:25px;padding:8px 34px 8px 20px;min-width:180px}}
