@@ -1,4 +1,4 @@
-import type {ExerciseTask,Mechanic} from './exercise-types.ts';
+import type {ExerciseTask,Mechanic,ExerciseOptions} from './exercise-types.ts';
 const pair:Mechanic[]=['memory','matching','transformations'];
 const revealAndClassify:Mechanic[]=['memory','matching','sorting','transformations'];
 const binaryClassify:Mechanic[]=['matching','sorting','transformations','conveyor'];
@@ -51,3 +51,20 @@ export const isBinaryGame=(game:Mechanic)=>game==='conveyor'||game==='maze';
 export const isTargetClassification=(id:string)=>['sound-count','syllable-count','first-sound','last-sound','vowel-consonant','hard-soft','voiced-voiceless','gender','parity'].includes(id);
 export function compatibleTask(id:string,game:Mechanic){const task=taskById(id);return task?.status==='available'&&task.games.includes(game==='maze'?'conveyor':game);}
 export const learningModes=[['any','Без темы'],['lexical','Лексика'],['automation','Звуки'],['reading','Чтение'],['structure','Слоговая структура'],['math','Математика'],['exercise','Учебные упражнения'],['saved','Мои наборы']] as const;
+
+/** A yes/no game must state the condition that actually drives its check. */
+export function exerciseRuleTitle(o?:ExerciseOptions):string{
+ if(!o)return 'Упражнение';
+ const sound=o.sound?.toUpperCase();
+ if(o.task==='sound-presence'&&sound)return 'Есть ли звук ['+sound+']?';
+ if(o.task==='composition')return 'Состав числа '+(o.limit??7);
+ if(o.task==='comparison')return 'Верно ли сравнение?';
+ const title=taskById(o.task)?.title||'Упражнение';
+ if(!isTargetClassification(o.task)||!o.target)return title;
+ if(o.task==='first-sound')return 'Первый звук '+o.target;
+ if(o.task==='last-sound')return 'Последний звук '+o.target;
+ if(o.task==='sound-count')return 'Количество звуков: '+o.target;
+ if(o.task==='syllable-count')return 'Количество слогов: '+o.target;
+ if(['hard-soft','voiced-voiceless'].includes(o.task)&&sound)return 'Звук ['+sound+']: '+o.target;
+ return title+': '+o.target;
+}
