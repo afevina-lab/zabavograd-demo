@@ -112,6 +112,7 @@ const resetMaterial=()=>{manual=null;excluded.clear();shuffled=false};
 const navSlot=queryOne('#setup-nav-slot'),bar=queryOne('.bar'),themePicker=queryOne('.theme-picker'),topline=queryOne('.topline'),barLeft=queryOne('.bar-side'),barRight=queryOne('.bar-side.end');
 const themeSlot=queryOne('#setup-theme-slot');
 // Preserve parent rows while expanding descendants in the same workspace.
+let drawerHover;
 function renderDrawer(){
  const q=taskSearch.value.trim().toLocaleLowerCase('ru');
  queryOne('#setup-drawer-title').textContent='Учебная задача';
@@ -134,8 +135,8 @@ function renderDrawer(){
     const title=document.createElement('span');title.className='drawer-label';title.textContent=q?path.map(n=>n.name).join(' · '):node.name;b.append(art,title);
     if(node.children){
      const more=document.createElement('span');more.className='drawer-more';more.textContent='›';b.append(more);
-     const expand=()=>{if(drawerPath[depth]===node)return;drawerPath=path;renderDrawer()};
-     b.onpointerenter=e=>{if(e.pointerType==='mouse')expand()};b.onfocus=()=>{if(b.matches(':focus-visible'))expand()};b.onclick=expand;
+     const expand=()=>{clearTimeout(drawerHover);if(drawerPath[depth]===node)return;drawerPath=path;renderDrawer()};
+     b.onpointerenter=e=>{if(e.pointerType==='mouse'){clearTimeout(drawerHover);drawerHover=setTimeout(()=>{if(b.matches(':hover'))expand()},220)}};b.onpointerleave=()=>clearTimeout(drawerHover);b.onfocus=()=>{if(b.matches(':focus-visible'))expand()};b.onclick=expand;
     }else b.onclick=()=>{taskPath=path;resetMaterial();taskSearch.value='';closeDrawer();if(node.reading||node.math){faceValues.pair='word';if(node.math)faceValues.center='word';updateFaces()}else if(faceValues.center==='word'&&!node.reading){faceValues.center='image';updateFaces()}refreshMaterial(true)};
     grid.append(b)
    }
@@ -145,8 +146,8 @@ function renderDrawer(){
  }
  while(drawerList.children.length>groups.length)drawerList.lastElementChild.remove();
 }
-function openDrawer(){if(!setupActive)return;closeAll();closeMaterial();if(!setupMain.classList.contains('drawer-open')){drawerPath=[];setupMain.classList.add('drawer-open');drawer.inert=false;drawer.setAttribute('aria-hidden','false');drawerTrigger.setAttribute('aria-expanded','true')}renderDrawer()}
-function closeDrawer(){setupMain.classList.remove('drawer-open');drawer.inert=true;drawer.setAttribute('aria-hidden','true');drawerTrigger.setAttribute('aria-expanded','false')}
+function openDrawer(){if(!setupActive)return;closeAll();closeMaterial();if(!setupMain.classList.contains('drawer-open')){drawerPath=taskPath.slice(0,-1);setupMain.classList.add('drawer-open');drawer.inert=false;drawer.setAttribute('aria-hidden','false');drawerTrigger.setAttribute('aria-expanded','true')}renderDrawer()}
+function closeDrawer(){clearTimeout(drawerHover);setupMain.classList.remove('drawer-open');drawer.inert=true;drawer.setAttribute('aria-hidden','true');drawerTrigger.setAttribute('aria-expanded','false')}
 drawerTrigger.onclick=openDrawer;
 drawerTrigger.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')openDrawer()});
 taskSearch.onfocus=openDrawer;taskSearch.oninput=()=>{openDrawer();renderDrawer()};
