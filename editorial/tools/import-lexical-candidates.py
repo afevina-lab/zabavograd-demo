@@ -164,9 +164,12 @@ def main(src,csvpath,en,ru,dest,report):
            "editorial":{"source":"aoa-lexical-candidates-20261207","status":"machine_checked","candidate_rank":row["rank"],"note":"No invented sense, image, semantic category or phonetics. Dictionary morphology and own familiarity norms."}}
         db["entries"].append(e);index[lemma].append(e);folded_index[folded(lemma)].append(e);added.append(e)
         record(row,"added_lemma",id=id,part_of_speech=p,categories=paths,lexicalized=bool(lemma in KEEP_INDEPENDENT or ev["lexical"] and ev["dims"]))
+    excluded=set(json.loads((ROOT/'editorial/lexical-exclusions.json').read_text(encoding='utf-8'))['lemmas'])
     # Decide by explicit dictionary relations, never suffix alone.
     for row in candidates:
         lemma=row["lemma"];p=POS_CORRECTION.get(lemma,row["csv_pos"])
+        if lemma in excluded:
+            record(row,"excluded_editorial_register");continue
         if index[lemma]:
             record(row,"already_present",ids=[e["id"] for e in index[lemma]]);continue
         if folded_index[folded(lemma)]:
