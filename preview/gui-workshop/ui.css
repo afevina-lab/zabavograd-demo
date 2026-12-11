@@ -656,3 +656,19 @@ body:has(#setup:not([hidden])){background:linear-gradient(0deg,color-mix(in srgb
 .setup-footer .setup-material-head .material-icon{width:36px;height:36px;min-height:36px}
 .setup-footer .setup-material-head .material-icon>.material-glyph{width:21px;height:21px;max-width:21px;max-height:21px}
 @media(max-height:550px) and (orientation:landscape){.setup-game-picker .setup-title-card{font-size:23px;padding:7px 32px 7px 18px;min-width:165px}.setup-footer .setup-material-head{grid-template-columns:repeat(2,32px);grid-template-rows:13px 32px;min-height:48px}.setup-footer .setup-material-head .material-icon{width:32px;height:32px;min-height:32px}.setup-footer .setup-material-head .material-icon>.material-glyph{width:19px;height:19px;max-width:19px;max-height:19px}}
+
+/* Compact setup window with a title that shares the actual wooden window outline. */
+@media(min-width:1000px) and (min-height:650px){
+ .studio:has(#setup:not([hidden])){width:min(1320px,94vw);height:min(820px,90dvh);--setup-head-height:64px}
+ .studio:has(#setup:not([hidden])) .setup-main{grid-template-columns:minmax(205px,1fr) minmax(0,1.8fr) minmax(205px,1fr);gap:16px}
+ .studio:has(#setup:not([hidden])) .setup-fan-slot .fan{height:clamp(170px,32vh,300px)}
+ .studio:has(#setup:not([hidden])) .setup-center{justify-content:flex-start;padding-top:18px;gap:14px}
+ .studio:has(#setup:not([hidden])) .setup-right-bottom{margin-top:14px}
+}
+.studio[data-connected-frame]:has(#setup:not([hidden])) .setup-header-title{align-self:end;transform:translateY(12px);z-index:6}
+.studio[data-connected-frame]:has(#setup:not([hidden])) .setup-game-picker .setup-title-card{background:none;border:0;box-shadow:none;border-radius:16px;min-width:clamp(210px,25vw,340px);padding:10px 49px 17px;font-size:clamp(24px,2.7vw,37px)}
+.studio[data-connected-frame]:has(#setup:not([hidden])) .setup-game-picker .setup-title-card::before{display:none}
+.studio[data-connected-frame]:has(#setup:not([hidden])) .setup-game-picker .setup-title-card>svg{right:25px;top:50%;transform:translateY(-65%);width:18px;height:18px}
+.setup-title-corner{position:absolute;pointer-events:none;width:30px;height:30px;object-fit:contain;opacity:.65}
+.setup-title-corner.start{left:10px;top:8px}.setup-title-corner.end{right:9px;bottom:10px;transform:rotate(180deg)}
+@media(max-height:550px) and (orientation:landscape){.studio[data-connected-frame]:has(#setup:not([hidden])) .setup-game-picker .setup-title-card{min-width:175px;font-size:21px;padding:5px 35px 13px}.setup-title-corner{width:20px;height:20px}.setup-title-corner.start{left:6px;top:5px}.setup-title-corner.end{right:5px;bottom:6px}.studio[data-connected-frame]:has(#setup:not([hidden])) .setup-game-picker .setup-title-card>svg{right:18px;width:13px;height:13px}}
