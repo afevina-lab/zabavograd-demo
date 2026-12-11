@@ -71,7 +71,7 @@ const entries=db.entries.map(e=>{
     .map(v=>{const out=exportVariant(v);return {...out,...(require('./library-quantity-policy.cjs').probableUnit(e,v,generated.autoQuantity)?{quantityUnit:'inferred'}:{})};});
  const cat=category(e);
  return {
-  id:e.id,label:e.lemma,meaning:e.meaning||null,relations:relationIndex.get(e.id)||[],translations:e.translations,
+  id:e.id,label:e.lemma,meaning:e.meaning||null,...(Number.isSafeInteger(e.numeric_value)?{numericValue:e.numeric_value}:{}),relations:relationIndex.get(e.id)||[],translations:e.translations,
   stressSyllable:editorial?.stress_syllable??null,stressedVowel:editorial?.stressed_vowel?.toLocaleLowerCase('ru')??null,syllableCount:editorial?.syllable_count??null,
   dataDisputed:generated.disputed,
   formMaterials:formMaterials(e),
@@ -141,6 +141,8 @@ fs.writeFileSync('public/semantic-graph.json',JSON.stringify(publishedGraph)+'\n
 const grammarGame=require('./grammar-review.cjs').validateFrames(db);
 fs.writeFileSync('public/grammar-frames.json',JSON.stringify(grammarGame)+'\n');
 fs.writeFileSync(output,JSON.stringify(words)+'\n');
+// Graphic notation is not part of the lexical pool. Preserve its image IDs and paths.
+fs.writeFileSync('public/number-symbols.json',JSON.stringify((db.notation_symbols||[]).map(e=>({id:e.id,label:e.lemma,value:Number(e.lemma),variants:(e.illustrations?.senses||[]).flatMap(s=>(s.variants||[]).filter(v=>canReadImage(v.src)).map(exportVariant))})))+'\n');
 console.log(JSON.stringify({
  output,entries:db.entries.length,words:words.length,
  withSoundData:words.filter(x=>Object.keys(x.sounds).length).length,
