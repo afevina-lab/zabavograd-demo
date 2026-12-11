@@ -11,7 +11,7 @@ import {FitCopy} from './visual/primitives/FitCopy.tsx';
 import {CardArtwork} from './CardArtwork.tsx';
 import {ExerciseFace} from './ExerciseFace.tsx';
 import {MAZE_ACTORS} from './design-system/themes.ts';
-import {taskById} from './task-registry.ts';
+import {exerciseRuleTitle} from './task-registry.ts';
 import {contentKinds,readingOptions,readingLabel} from './reading.ts';
 import {starsForScore} from './result-score.ts';
 import {enterGameViewport} from './design-system/useGameViewport.ts';
@@ -23,7 +23,7 @@ export function Maze(){
  const position=(index:number)=>mazePosition(index,dim.columns,vertical);
  const actors=MAZE_ACTORS[c.theme],traveller=c.words.find(w=>w.label===actors[0]&&w.variants?.length),goal=c.words.find(w=>w.label===actors[1]&&w.variants?.length);
  const actor=(word:typeof traveller,label:string)=>word?.variants?.[0]?<CardArtwork image={word.variants[0]} label={label}/>:<span>{label}</span>;
- const ruleLabel=c.target?'Найди звук '+c.target.toUpperCase():c.learning.mode==='lexical'?[...new Set((c.learning.categoryPaths||[]).map(p=>p.split('/').at(-1)))].join(', '):c.learning.mode==='reading'&&contentKinds(c.learning).length===1&&contentKinds(c.learning).includes('letters')?'буквы: '+(readingOptions(c.learning).required.length?readingOptions(c.learning).required:readingOptions(c.learning).available).map(s=>s.toUpperCase()).join(', '):c.learning.mode==='math'?'верные равенства':c.learning.mode==='exercise'?taskById(c.learning.exercise?.task||'')?.title:c.learning.sounds.length?'Звуки: '+c.learning.sounds.map(s=>s.toUpperCase()).join(', '):'выбранное условие';
+ const ruleLabel=c.target?'Найди звук '+c.target.toUpperCase():c.learning.mode==='lexical'?[...new Set((c.learning.categoryPaths||[]).map(p=>p.split('/').at(-1)))].join(', '):c.learning.mode==='reading'&&contentKinds(c.learning).length===1&&contentKinds(c.learning).includes('letters')?'буквы: '+(readingOptions(c.learning).required.length?readingOptions(c.learning).required:readingOptions(c.learning).available).map(s=>s.toUpperCase()).join(', '):c.learning.mode==='math'?'верные равенства':c.learning.mode==='exercise'?exerciseRuleTitle(c.learning.exercise):c.learning.sounds.length?'Звуки: '+c.learning.sounds.map(s=>s.toUpperCase()).join(', '):'выбранное условие';
  useEffect(()=>{if(!c.trackRoute)return;const active=document.querySelector<HTMLElement>('.v-maze-commands [aria-current=step]'),list=active?.parentElement;if(!active||!list)return;const a=active.getBoundingClientRect(),l=list.getBoundingClientRect();if(a.left<l.left)list.scrollLeft+=a.left-l.left;else if(a.right>l.right)list.scrollLeft+=a.right-l.right;if(a.top<l.top)list.scrollTop+=a.top-l.top;else if(a.bottom>l.bottom)list.scrollTop+=a.bottom-l.bottom},[progress.command,board,c.trackRoute]);
  const blocked=paused||!!c.limits.lost||progress.finished||!!feedback,finish=board?(board.path.at(-1)??0):-1;
  return <GameScreen theme={c.theme} active={!!board}><main>{!board?<GameSettings game="maze" context={c}/>:<section className="v-play-area play-area" aria-label="Лабиринт"><GameToolbar task={c.mode==='rule'?'Пройди по правилу: '+ruleLabel:'Пройди по стрелкам'}
