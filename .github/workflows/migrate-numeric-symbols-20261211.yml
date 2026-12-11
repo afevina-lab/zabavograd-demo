@@ -1,0 +1,35 @@
+name: Numeric symbol library migration
+on:
+  push:
+    branches: [fix/numeric-symbols-20261211]
+    paths:
+      - '.github/workflows/migrate-numeric-symbols-20261211.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  candidate:
+    if: github.ref == 'refs/heads/fix/numeric-symbols-20261211'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build and verify canonical candidate
+        run: |
+          set -euo pipefail
+          node scripts/migrate-numeric-symbols.cjs "$RUNNER_TEMP/numeric-candidate"
+          rsync -a --delete "$RUNNER_TEMP/numeric-candidate/" outputs/library-modules/
+          node scripts/check-library-v2.cjs
+          node scripts/export-library.cjs
+          node --experimental-strip-types --test tests/roadmap-exercises.test.ts
+      - name: Commit only verified canonical modules
+        run: |
+          set -euo pipefail
+          git add outputs/library-modules
+          git diff --cached --stat
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Separate numeric notation from lexical entries; preserve symbol assets'
+          git push origin HEAD:refs/heads/fix/numeric-symbols-20261211
