@@ -63,6 +63,8 @@ jobs:
           const p=planChecks(paths,process.env.REQUESTED_MODE);
           p.source_commit=git('rev-parse','HEAD');p.base_commit=base;
           p.removedPublic=base?git('diff','--diff-filter=D','--name-only',base,'HEAD','--','public/').split('\n').filter(Boolean).map(p=>p.slice(7)):[];
+          // Retire the obsolete generated resource, even if it was never tracked in main.
+          try{git('cat-file','-e','origin/gh-pages:number-symbols.json');p.removedPublic.push('number-symbols.json');}catch{}
           if(process.env.LIBRARY_ONLY==='true'){
             if(!['data','docs'].includes(p.kind))throw Error('Unpublished UI changes require a UI release');
             let expected=process.env.EXPECTED_LIBRARY;
@@ -141,7 +143,7 @@ jobs:
         run: |
           case "${{ needs.plan.outputs.kind }}" in
             ui) node node_modules/vite/bin/vite.js build --base /zabavograd-demo/ ;;
-            data) mkdir dist; rsync -a --exclude=.git _published/ dist/; for f in library.json semantic-graph.json grammar-frames.json number-symbols.json library.json.gz semantic-graph.json.gz grammar-frames.json.gz; do cp "public/$f" "dist/$f"; done; mkdir -p dist/task-catalogs; rsync -a public/task-catalogs/ dist/task-catalogs/ ;;
+            data) mkdir dist; rsync -a --exclude=.git _published/ dist/; for f in library.json semantic-graph.json grammar-frames.json library.json.gz semantic-graph.json.gz grammar-frames.json.gz; do cp "public/$f" "dist/$f"; done; mkdir -p dist/task-catalogs; rsync -a public/task-catalogs/ dist/task-catalogs/ ;;
             static) mkdir dist; rsync -a --exclude=.git _published/ dist/; rsync -a public/ dist/ ;;
           esac
           if [ "${{ needs.plan.outputs.kind }}" != data ]; then python scripts/prepare-card-skins.py dist; fi
