@@ -1,0 +1,83 @@
+name: Stage workshop edits
+on:
+  push:
+    branches: ['library/workshop-edits']
+    paths: ['editorial/workshop-requests/*.json']
+  workflow_dispatch:
+    inputs:
+      request_id:
+        description: Filename without .json in library/workshop-edits
+        required: true
+        type: string
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: library-workshop-requests
+  cancel-in-progress: false
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Read the committed request
+        env:
+          REQUEST_ID: ${{ inputs.request_id }}
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_SHA: ${{ github.sha }}
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = push ]; then
+            git fetch --no-tags --depth=1 origin "$EVENT_SHA"
+            git fetch --no-tags --depth=1 origin "$BEFORE_SHA"
+            mapfile -t files < <(git diff --name-only --diff-filter=A "$BEFORE_SHA" "$EVENT_SHA" -- 'editorial/workshop-requests/*.json')
+            [ "${#files[@]}" -eq 1 ] || { echo "Commit exactly one new request file; use manual dispatch for existing requests."; exit 1; }
+            filename="${files[0]}"
+            request_id="${filename##*/}"
+            request_id="${request_id%.json}"
+            ref="$EVENT_SHA"
+          else
+            request_id="$REQUEST_ID"
+            git fetch --no-tags --depth=1 origin refs/heads/library/workshop-edits:refs/remotes/origin/workshop-edits
+            ref=refs/remotes/origin/workshop-edits
+          fi
+          [[ "$request_id" =~ ^[0-9A-Za-z_-]{1,100}$ ]] || { echo "Invalid request ID"; exit 1; }
+          git show "$ref:editorial/workshop-requests/$request_id.json" > "$RUNNER_TEMP/workshop-request.json"
+          node -e 'const p=require(process.env.RUNNER_TEMP+"/workshop-request.json"); if(p.request_id!==process.argv[1])throw Error("Request ID mismatch")' "$request_id"
+          echo "REQUEST_NAME=$request_id" >> "$GITHUB_ENV"
+      - name: Validate and stage canonical edits
+        run: |
+          set -euo pipefail
+          node --test tests/library-workshop.test.cjs
+          node scripts/apply-library-workshop.cjs "$RUNNER_TEMP/workshop-request.json" "$RUNNER_TEMP/workshop-modules"
+          if [ -d "$RUNNER_TEMP/workshop-modules" ]; then
+            rm -r outputs/library-modules
+            mv "$RUNNER_TEMP/workshop-modules" outputs/library-modules
+          fi
+          node scripts/check-library-v2.cjs
+          mkdir -p editorial/reviews/workshop-requests
+          cp "$RUNNER_TEMP/workshop-request.json" "editorial/reviews/workshop-requests/$REQUEST_NAME.json"
+      - name: Commit validated candidate for next publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          candidate="library/workshop-candidate/$REQUEST_NAME"
+          if [ -n "$(git ls-remote origin "refs/heads/$candidate")" ]; then
+            echo "Candidate already exists: $candidate" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add outputs/library-modules "editorial/reviews/workshop-requests/$REQUEST_NAME.json"
+          git commit -m "Stage workshop request $REQUEST_NAME"
+          git push origin "HEAD:refs/heads/$candidate"
+          echo "Candidate branch: $candidate. Not published automatically." >> "$GITHUB_STEP_SUMMARY"
+          gh pr create --base main --head "$candidate" --title "Library workshop: $REQUEST_NAME" --body "Validated structured picture and riddle edits. Free-text editorial decisions remain in the request file for human processing. Review before publishing." || echo "Open a pull request manually from the candidate branch." >> "$GITHUB_STEP_SUMMARY"
