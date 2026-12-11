@@ -45,7 +45,19 @@ const legal=learning.mode==='structure'&&condition==='material'?false:learning.m
 const preparation=useMemo(()=>{try{if(!legal)throw Error('Выберите совместимое задание.');const selectedPositive=manualIds?manualSuitable.filter(w=>manualIds.includes(w.id)):positives;const selectedNegative=manualIds?manualNegatives.filter(w=>manualIds.includes(w.id)):negatives;
    const selectionLearning=manualIds?{...learning,selectionMode:'approved' as const}:learning;
    let next:ConveyorCard[]=[];
-   if(learning.mode==='exercise'){if(selectedPositive.length<count)throw Error('Недостаточно заданий: уменьшите количество.');next=balancedPick(selectedPositive,count,selectionLearning).map(w=>({id:w.id,text:w.label,word:w,expected:w.exercise?.expected===true}));}
+   if(learning.mode==='exercise'){
+    const yes=selectedPositive.filter(w=>w.exercise?.expected===true),no=selectedPositive.filter(w=>w.exercise?.expected===false);
+    if(!yes.length||!no.length)throw Error('Недостаточно материала для правильных и неправильных ответов. Измените условие или сложность.');
+    const flags=conveyorConditions(count,true),badCount=flags.filter(v=>!v).length;
+    // Keep at most 40% incorrect answers; only repeat after distinct cards are exhausted.
+    const choose=(pool:typeof selectedPositive,n:number)=>{
+     const out:typeof selectedPositive=[];
+     while(out.length<n)out.push(...balancedPick(pool,Math.min(pool.length,n-out.length),selectionLearning));
+     return out;
+    };
+    const good=choose(yes,count-badCount),bad=choose(no,badCount);let gi=0,bi=0;
+    next=flags.map((expected,i)=>{const w=expected?good[gi++]:bad[bi++];return {id:w.id+':'+i,text:w.label,word:w,expected};});
+   }
    else if(material==='math'){const m=effectiveMathSettings(learning.math,learning.materialDifficulty??6);if(m.kind==='examples'&&!m.add&&!m.subtract&&!m.multiply&&!m.divide)throw Error('Выберите хотя бы одно арифметическое действие.');next=m.kind==='composition'?compositionDeck(count,m.target,m.includeZero):arithmeticDeck(count,m.target,condition==='math',Math.random,m,learning);}
    else if(condition==='material'){
     next=materialConveyorDeck(selectedPositive,selectedNegative,count,selectionLearning);
