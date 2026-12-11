@@ -64,9 +64,13 @@ function updateConnectedFrame(){
  const A=[a.left-s.left+1,a.top-s.top+1,a.right-s.left-1,a.bottom-s.top-1],T=[t.left-s.left+1,t.top-s.top+1,t.right-s.left-1],ar=parseFloat(style.borderTopLeftRadius),tr=parseFloat(getComputedStyle(active).borderTopLeftRadius);
  const innerA=[A[0]+rim-1,A[1]+rim-1,A[2]-rim+1,A[3]-rim+1],innerT=[T[0]+rim-1,T[1]+rim-1,T[2]-rim+1];
  const tabRadius=standalone?0:Math.min(tr,(A[1]-T[1])/2),innerRadius=Math.max(4,tabRadius-rim+1);
- const shell=standalone?roundedOutline(A,ar):joinedOutline(A,T,ar,tabRadius),inner=standalone?roundedOutline(innerA,Math.max(5,ar-rim)):joinedOutline(innerA,innerT,Math.max(5,ar-rim),innerRadius);
+ const gameRect=standalone?queryOne('#setup-game-trigger').getBoundingClientRect():null;
+ const G=gameRect?[gameRect.left-s.left+1,gameRect.top-s.top+1,gameRect.right-s.left-1]:null;
+ const joinedGame=G&&G[1]<A[1]-rim-3&&G[0]>A[0]+ar&&G[2]<A[2]-ar;
+ const gr=joinedGame?Math.min(18,(A[1]-G[1])/2):0;
+ const shell=standalone?(joinedGame?joinedOutline(A,G,ar,gr):roundedOutline(A,ar)):joinedOutline(A,T,ar,tabRadius),inner=standalone?(joinedGame?joinedOutline(innerA,[G[0]+rim-1,G[1]+rim-1,G[2]-rim+1],Math.max(5,ar-rim),Math.max(4,gr-rim+1)):roundedOutline(innerA,Math.max(5,ar-rim))):joinedOutline(innerA,innerT,Math.max(5,ar-rim),innerRadius);
  const inactive=standalone?'':queryAll('.tabs button').filter(b=>b!==active).map(b=>{const r=b.getBoundingClientRect(),l=r.left-s.left+1,y=r.top-s.top+1,rr=r.right-s.left-1,bt=A[1]+1;const d=openTabPath(l,y,rr,bt,tabRadius),inside=openTabPath(l+rim-1,y+rim-1,rr-rim+1,bt,innerRadius);return `<g class="inactive-tab" data-bookmark="${b.dataset.tab}" data-radius="${tabRadius}"><path d="${d}" class="tab-shell"/><path d="${d}" class="tab-wood"/><path d="${inside}" class="tab-paper"/><path d="${inside}" class="tab-paper-grain"/></g>`}).join('');
- const highlightA=[A[0]+2,A[1]+2,A[2]-2,A[3]-2];const hi=standalone?roundedOutline(highlightA,ar-2):joinedOutline(highlightA,[T[0]+2,T[1]+2,T[2]-2],ar-2,tr-2);
+ const highlightA=[A[0]+2,A[1]+2,A[2]-2,A[3]-2];const hi=standalone?(joinedGame?joinedOutline(highlightA,[G[0]+2,G[1]+2,G[2]-2],ar-2,Math.max(2,gr-2)):roundedOutline(highlightA,ar-2)):joinedOutline(highlightA,[T[0]+2,T[1]+2,T[2]-2],ar-2,tr-2);
  skin.dataset.activeTab=active.dataset.tab;skin.dataset.tabRadius=String(tabRadius);
  skin.setAttribute('viewBox',`0 0 ${s.width} ${s.height}`);
  skin.innerHTML=`<defs>
