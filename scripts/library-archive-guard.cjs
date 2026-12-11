@@ -1,7 +1,7 @@
 'use strict';
 const crypto=require('node:crypto'),assert=require('node:assert/strict');
 function snapshot(db){
- const rows=db.entries.filter(e=>e.legacy_source?.raw).map(e=>({id:e.id,archive:e.legacy_source}));
+ const rows=[...db.entries,...(db.notation_symbols||[])].filter(e=>e.legacy_source?.raw).map(e=>({id:e.id,archive:e.legacy_source}));
  rows.sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
  assert.equal(new Set(rows.map(r=>r.id)).size,rows.length,'Duplicate archived ID');
  return rows;
