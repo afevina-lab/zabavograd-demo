@@ -4081,5 +4081,1728 @@
       },
       "note": "Независимо составленная общеупотребительная модель; точные однозначные словарные идентификаторы."
     }
-  ]
+  ],
+  "notation_symbols": [
+    {
+      "id": "ru-new-20261102-0097",
+      "lemma": "0",
+      "language": "ru",
+      "meaning": null,
+      "kind": "digit",
+      "selection": {
+        "base_weight": 0,
+        "scope": "graphic_resource_only",
+        "legacy_weight": null,
+        "weight_source": "digit_is_not_lexeme"
+      },
+      "categories": [
+        {
+          "path": "Математические представления/Числа и счёт/Цифры",
+          "default_selection": true
+        }
+      ],
+      "phonetic_tags": {
+        "status": "pending_automatic_analysis",
+        "data": null,
+        "analysis": {
+          "source": "nsu-ai/russian_g2p",
+          "status": "unavailable",
+          "reason": "multiword_or_nonlexical"
+        }
+      },
+      "morphology": {
+        "status": "pending_automatic_analysis",
+        "data": {
+          "review_status": "pending_automatic_analysis",
+          "plural_nominative": null,
+          "diminutive": null,
+          "form_profiles": {
+            "base": {
+              "text": "0",
+              "hard_r_count": 0,
+              "soft_r_count": 0,
+              "markova_type": null,
+              "structure_pattern": null,
+              "opposition_sounds_for_r": []
+            }
+          },
+          "notes": []
+        }
+      },
+      "illustrations": {
+        "policy": "generated_vector",
+        "planned_variants": null,
+        "art_status": "not_created",
+        "senses": []
+      },
+      "metadata_completion": {
+        "speech": "pending_automatic_analysis",
+        "lexical": "editorial_draft",
+        "forms": "pending_automatic_analysis",
+        "prepositions": "pending",
+        "riddles": "pending",
+        "descriptions": "pending",
+        "antonym_attributes": "pending"
+      },
+      "legacy_source": {
+        "file": "outputs/library-r-draft.json",
+        "id": "ru-new-20261102-0097",
+        "raw": {
+          "id": "ru-new-20261102-0097",
+          "label": "0",
+          "display_label": "0",
+          "language": "ru",
+          "kind": "digit",
+          "topic": "Математика",
+          "subcategory": "Цифры",
+          "topic_suggestions": [
+            "Математика"
+          ],
+          "topic_status": "editorial_draft",
+          "category_reason": "Редакторская классификация (2 ноября); дополнительные уровни и связи будут согласованы позже.",
+          "source_files": [],
+          "source_variants": 0,
+          "planned_variants": null,
+          "art_status": "not_created",
+          "image_policy": "generated_vector",
+          "review_status": "editorial_review",
+          "part_of_speech": "symbol",
+          "selection_weight": null,
+          "selection_weight_source": "pending_author",
+          "frequency_group": "Требует веса",
+          "speech": {
+            "target": null,
+            "hard_r_count": null,
+            "soft_r_count": null,
+            "selection_position": null,
+            "occurrences": [],
+            "cluster_context": [],
+            "target_clusters": [],
+            "syllable_count": null,
+            "structure_pattern": null,
+            "markova_type": null,
+            "markova_status": "pending",
+            "markova_note": null,
+            "complex_sounds": [],
+            "additional_complex_sounds": [],
+            "opposition_sounds_for_r": [],
+            "sound_tokens": [],
+            "forms": [],
+            "stress_syllable": null,
+            "stressed_vowel": null,
+            "stressed_letter": null,
+            "analysis_status": "pending_automatic_analysis",
+            "stress_status": "pending"
+          },
+          "grammar": {
+            "review_status": "pending_automatic_analysis",
+            "plural_nominative": null,
+            "diminutive": null,
+            "form_profiles": {
+              "base": {
+                "text": "0",
+                "hard_r_count": 0,
+                "soft_r_count": 0,
+                "markova_type": null,
+                "structure_pattern": null,
+                "opposition_sounds_for_r": []
+              }
+            },
+            "notes": []
+          },
+          "prepositions_eligible": null,
+          "attributes": [],
+          "language_records": [],
+          "variant_brief": [],
+          "metadata_completion": {
+            "speech": "pending_automatic_analysis",
+            "lexical": "editorial_draft",
+            "forms": "pending_automatic_analysis",
+            "prepositions": "pending",
+            "riddles": "pending",
+            "descriptions": "pending",
+            "antonym_attributes": "pending"
+          },
+          "notes": [
+            "Новое понятие; фонетика, ударение, словоформы, загадки и описания ожидают дальнейшей проверки.",
+            "Цифра — графический символ, не готовая словесная форма."
+          ]
+        }
+      },
+      "editorial": null,
+      "usage_modes": [
+        "lexical",
+        "graphic_resource"
+      ],
+      "lexical_tasks": [
+        "number_recognition",
+        "number_word_matching"
+      ],
+      "lexical_eligible_by_default": false,
+      "machine_analysis": {
+        "historical_draft": {
+          "lemma": "0",
+          "meaning": null,
+          "had_sound_tokens": false,
+          "phonetic": {
+            "status": "needs_review",
+            "reason": "multiword_or_nonlexical"
+          },
+          "morphology": {
+            "status": "needs_review",
+            "reason": "nonlexical"
+          }
+        }
+      }
+    },
+    {
+      "id": "ru-new-20261102-0098",
+      "lemma": "1",
+      "language": "ru",
+      "meaning": null,
+      "kind": "digit",
+      "selection": {
+        "base_weight": 0,
+        "scope": "graphic_resource_only",
+        "legacy_weight": null,
+        "weight_source": "digit_is_not_lexeme"
+      },
+      "categories": [
+        {
+          "path": "Математические представления/Числа и счёт/Цифры",
+          "default_selection": true
+        }
+      ],
+      "phonetic_tags": {
+        "status": "pending_automatic_analysis",
+        "data": null,
+        "analysis": {
+          "source": "nsu-ai/russian_g2p",
+          "status": "unavailable",
+          "reason": "multiword_or_nonlexical"
+        }
+      },
+      "morphology": {
+        "status": "pending_automatic_analysis",
+        "data": {
+          "review_status": "pending_automatic_analysis",
+          "plural_nominative": null,
+          "diminutive": null,
+          "form_profiles": {
+            "base": {
+              "text": "1",
+              "hard_r_count": 0,
+              "soft_r_count": 0,
+              "markova_type": null,
+              "structure_pattern": null,
+              "opposition_sounds_for_r": []
+            }
+          },
+          "notes": []
+        }
+      },
+      "illustrations": {
+        "policy": "generated_vector",
+        "planned_variants": null,
+        "art_status": "not_created",
+        "senses": []
+      },
+      "metadata_completion": {
+        "speech": "pending_automatic_analysis",
+        "lexical": "editorial_draft",
+        "forms": "pending_automatic_analysis",
+        "prepositions": "pending",
+        "riddles": "pending",
+        "descriptions": "pending",
+        "antonym_attributes": "pending"
+      },
+      "legacy_source": {
+        "file": "outputs/library-r-draft.json",
+        "id": "ru-new-20261102-0098",
+        "raw": {
+          "id": "ru-new-20261102-0098",
+          "label": "1",
+          "display_label": "1",
+          "language": "ru",
+          "kind": "digit",
+          "topic": "Математика",
+          "subcategory": "Цифры",
+          "topic_suggestions": [
+            "Математика"
+          ],
+          "topic_status": "editorial_draft",
+          "category_reason": "Редакторская классификация (2 ноября); дополнительные уровни и связи будут согласованы позже.",
+          "source_files": [],
+          "source_variants": 0,
+          "planned_variants": null,
+          "art_status": "not_created",
+          "image_policy": "generated_vector",
+          "review_status": "editorial_review",
+          "part_of_speech": "symbol",
+          "selection_weight": null,
+          "selection_weight_source": "pending_author",
+          "frequency_group": "Требует веса",
+          "speech": {
+            "target": null,
+            "hard_r_count": null,
+            "soft_r_count": null,
+            "selection_position": null,
+            "occurrences": [],
+            "cluster_context": [],
+            "target_clusters": [],
+            "syllable_count": null,
+            "structure_pattern": null,
+            "markova_type": null,
+            "markova_status": "pending",
+            "markova_note": null,
+            "complex_sounds": [],
+            "additional_complex_sounds": [],
+            "opposition_sounds_for_r": [],
+            "sound_tokens": [],
+            "forms": [],
+            "stress_syllable": null,
+            "stressed_vowel": null,
+            "stressed_letter": null,
+            "analysis_status": "pending_automatic_analysis",
+            "stress_status": "pending"
+          },
+          "grammar": {
+            "review_status": "pending_automatic_analysis",
+            "plural_nominative": null,
+            "diminutive": null,
+            "form_profiles": {
+              "base": {
+                "text": "1",
+                "hard_r_count": 0,
+                "soft_r_count": 0,
+                "markova_type": null,
+                "structure_pattern": null,
+                "opposition_sounds_for_r": []
+              }
+            },
+            "notes": []
+          },
+          "prepositions_eligible": null,
+          "attributes": [],
+          "language_records": [],
+          "variant_brief": [],
+          "metadata_completion": {
+            "speech": "pending_automatic_analysis",
+            "lexical": "editorial_draft",
+            "forms": "pending_automatic_analysis",
+            "prepositions": "pending",
+            "riddles": "pending",
+            "descriptions": "pending",
+            "antonym_attributes": "pending"
+          },
+          "notes": [
+            "Новое понятие; фонетика, ударение, словоформы, загадки и описания ожидают дальнейшей проверки.",
+            "Цифра — графический символ, не готовая словесная форма."
+          ]
+        }
+      },
+      "editorial": null,
+      "usage_modes": [
+        "lexical",
+        "graphic_resource"
+      ],
+      "lexical_tasks": [
+        "number_recognition",
+        "number_word_matching"
+      ],
+      "lexical_eligible_by_default": false,
+      "machine_analysis": {
+        "historical_draft": {
+          "lemma": "1",
+          "meaning": null,
+          "had_sound_tokens": false,
+          "phonetic": {
+            "status": "needs_review",
+            "reason": "multiword_or_nonlexical"
+          },
+          "morphology": {
+            "status": "needs_review",
+            "reason": "nonlexical"
+          }
+        }
+      }
+    },
+    {
+      "id": "ru-new-20261102-0099",
+      "lemma": "2",
+      "language": "ru",
+      "meaning": null,
+      "kind": "digit",
+      "selection": {
+        "base_weight": 0,
+        "scope": "graphic_resource_only",
+        "legacy_weight": null,
+        "weight_source": "digit_is_not_lexeme"
+      },
+      "categories": [
+        {
+          "path": "Математические представления/Числа и счёт/Цифры",
+          "default_selection": true
+        }
+      ],
+      "phonetic_tags": {
+        "status": "pending_automatic_analysis",
+        "data": null,
+        "analysis": {
+          "source": "nsu-ai/russian_g2p",
+          "status": "unavailable",
+          "reason": "multiword_or_nonlexical"
+        }
+      },
+      "morphology": {
+        "status": "pending_automatic_analysis",
+        "data": {
+          "review_status": "pending_automatic_analysis",
+          "plural_nominative": null,
+          "diminutive": null,
+          "form_profiles": {
+            "base": {
+              "text": "2",
+              "hard_r_count": 0,
+              "soft_r_count": 0,
+              "markova_type": null,
+              "structure_pattern": null,
+              "opposition_sounds_for_r": []
+            }
+          },
+          "notes": []
+        }
+      },
+      "illustrations": {
+        "policy": "generated_vector",
+        "planned_variants": null,
+        "art_status": "not_created",
+        "senses": []
+      },
+      "metadata_completion": {
+        "speech": "pending_automatic_analysis",
+        "lexical": "editorial_draft",
+        "forms": "pending_automatic_analysis",
+        "prepositions": "pending",
+        "riddles": "pending",
+        "descriptions": "pending",
+        "antonym_attributes": "pending"
+      },
+      "legacy_source": {
+        "file": "outputs/library-r-draft.json",
+        "id": "ru-new-20261102-0099",
+        "raw": {
+          "id": "ru-new-20261102-0099",
+          "label": "2",
+          "display_label": "2",
+          "language": "ru",
+          "kind": "digit",
+          "topic": "Математика",
+          "subcategory": "Цифры",
+          "topic_suggestions": [
+            "Математика"
+          ],
+          "topic_status": "editorial_draft",
+          "category_reason": "Редакторская классификация (2 ноября); дополнительные уровни и связи будут согласованы позже.",
+          "source_files": [],
+          "source_variants": 0,
+          "planned_variants": null,
+          "art_status": "not_created",
+          "image_policy": "generated_vector",
+          "review_status": "editorial_review",
+          "part_of_speech": "symbol",
+          "selection_weight": null,
+          "selection_weight_source": "pending_author",
+          "frequency_group": "Требует веса",
+          "speech": {
+            "target": null,
+            "hard_r_count": null,
+            "soft_r_count": null,
+            "selection_position": null,
+            "occurrences": [],
+            "cluster_context": [],
+            "target_clusters": [],
+            "syllable_count": null,
+            "structure_pattern": null,
+            "markova_type": null,
+            "markova_status": "pending",
+            "markova_note": null,
+            "complex_sounds": [],
+            "additional_complex_sounds": [],
+            "opposition_sounds_for_r": [],
+            "sound_tokens": [],
+            "forms": [],
+            "stress_syllable": null,
+            "stressed_vowel": null,
+            "stressed_letter": null,
+            "analysis_status": "pending_automatic_analysis",
+            "stress_status": "pending"
+          },
+          "grammar": {
+            "review_status": "pending_automatic_analysis",
+            "plural_nominative": null,
+            "diminutive": null,
+            "form_profiles": {
+              "base": {
+                "text": "2",
+                "hard_r_count": 0,
+                "soft_r_count": 0,
+                "markova_type": null,
+                "structure_pattern": null,
+                "opposition_sounds_for_r": []
+              }
+            },
+            "notes": []
+          },
+          "prepositions_eligible": null,
+          "attributes": [],
+          "language_records": [],
+          "variant_brief": [],
+          "metadata_completion": {
+            "speech": "pending_automatic_analysis",
+            "lexical": "editorial_draft",
+            "forms": "pending_automatic_analysis",
+            "prepositions": "pending",
+            "riddles": "pending",
+            "descriptions": "pending",
+            "antonym_attributes": "pending"
+          },
+          "notes": [
+            "Новое понятие; фонетика, ударение, словоформы, загадки и описания ожидают дальнейшей проверки.",
+            "Цифра — графический символ, не готовая словесная форма."
+          ]
+        }
+      },
+      "editorial": null,
+      "usage_modes": [
+        "lexical",
+        "graphic_resource"
+      ],
+      "lexical_tasks": [
+        "number_recognition",
+        "number_word_matching"
+      ],
+      "lexical_eligible_by_default": false,
+      "machine_analysis": {
+        "historical_draft": {
+          "lemma": "2",
+          "meaning": null,
+          "had_sound_tokens": false,
+          "phonetic": {
+            "status": "needs_review",
+            "reason": "multiword_or_nonlexical"
+          },
+          "morphology": {
+            "status": "needs_review",
+            "reason": "nonlexical"
+          }
+        }
+      }
+    },
+    {
+      "id": "ru-new-20261102-0100",
+      "lemma": "3",
+      "language": "ru",
+      "meaning": null,
+      "kind": "digit",
+      "selection": {
+        "base_weight": 0,
+        "scope": "graphic_resource_only",
+        "legacy_weight": null,
+        "weight_source": "digit_is_not_lexeme"
+      },
+      "categories": [
+        {
+          "path": "Математические представления/Числа и счёт/Цифры",
+          "default_selection": true
+        }
+      ],
+      "phonetic_tags": {
+        "status": "pending_automatic_analysis",
+        "data": null,
+        "analysis": {
+          "source": "nsu-ai/russian_g2p",
+          "status": "unavailable",
+          "reason": "multiword_or_nonlexical"
+        }
+      },
+      "morphology": {
+        "status": "pending_automatic_analysis",
+        "data": {
+          "review_status": "pending_automatic_analysis",
+          "plural_nominative": null,
+          "diminutive": null,
+          "form_profiles": {
+            "base": {
+              "text": "3",
+              "hard_r_count": 0,
+              "soft_r_count": 0,
+              "markova_type": null,
+              "structure_pattern": null,
+              "opposition_sounds_for_r": []
+            }
+          },
+          "notes": []
+        }
+      },
+      "illustrations": {
+        "policy": "generated_vector",
+        "planned_variants": null,
+        "art_status": "not_created",
+        "senses": []
+      },
+      "metadata_completion": {
+        "speech": "pending_automatic_analysis",
+        "lexical": "editorial_draft",
+        "forms": "pending_automatic_analysis",
+        "prepositions": "pending",
+        "riddles": "pending",
+        "descriptions": "pending",
+        "antonym_attributes": "pending"
+      },
+      "legacy_source": {
+        "file": "outputs/library-r-draft.json",
+        "id": "ru-new-20261102-0100",
+        "raw": {
+          "id": "ru-new-20261102-0100",
+          "label": "3",
+          "display_label": "3",
+          "language": "ru",
+          "kind": "digit",
+          "topic": "Математика",
+          "subcategory": "Цифры",
+          "topic_suggestions": [
+            "Математика"
+          ],
+          "topic_status": "editorial_draft",
+          "category_reason": "Редакторская классификация (2 ноября); дополнительные уровни и связи будут согласованы позже.",
+          "source_files": [],
+          "source_variants": 0,
+          "planned_variants": null,
+          "art_status": "not_created",
+          "image_policy": "generated_vector",
+          "review_status": "editorial_review",
+          "part_of_speech": "symbol",
+          "selection_weight": null,
+          "selection_weight_source": "pending_author",
+          "frequency_group": "Требует веса",
+          "speech": {
+            "target": null,
+            "hard_r_count": null,
+            "soft_r_count": null,
+            "selection_position": null,
+            "occurrences": [],
+            "cluster_context": [],
+            "target_clusters": [],
+            "syllable_count": null,
+            "structure_pattern": null,
+            "markova_type": null,
+            "markova_status": "pending",
+            "markova_note": null,
+            "complex_sounds": [],
+            "additional_complex_sounds": [],
+            "opposition_sounds_for_r": [],
+            "sound_tokens": [],
+            "forms": [],
+            "stress_syllable": null,
+            "stressed_vowel": null,
+            "stressed_letter": null,
+            "analysis_status": "pending_automatic_analysis",
+            "stress_status": "pending"
+          },
+          "grammar": {
+            "review_status": "pending_automatic_analysis",
+            "plural_nominative": null,
+            "diminutive": null,
+            "form_profiles": {
+              "base": {
+                "text": "3",
+                "hard_r_count": 0,
+                "soft_r_count": 0,
+                "markova_type": null,
+                "structure_pattern": null,
+                "opposition_sounds_for_r": []
+              }
+            },
+            "notes": []
+          },
+          "prepositions_eligible": null,
+          "attributes": [],
+          "language_records": [],
+          "variant_brief": [],
+          "metadata_completion": {
+            "speech": "pending_automatic_analysis",
+            "lexical": "editorial_draft",
+            "forms": "pending_automatic_analysis",
+            "prepositions": "pending",
+            "riddles": "pending",
+            "descriptions": "pending",
+            "antonym_attributes": "pending"
+          },
+          "notes": [
+            "Новое понятие; фонетика, ударение, словоформы, загадки и описания ожидают дальнейшей проверки.",
+            "Цифра — графический символ, не готовая словесная форма."
+          ]
+        }
+      },
+      "editorial": null,
+      "usage_modes": [
+        "lexical",
+        "graphic_resource"
+      ],
+      "lexical_tasks": [
+        "number_recognition",
+        "number_word_matching"
+      ],
+      "lexical_eligible_by_default": false,
+      "machine_analysis": {
+        "historical_draft": {
+          "lemma": "3",
+          "meaning": null,
+          "had_sound_tokens": false,
+          "phonetic": {
+            "status": "needs_review",
+            "reason": "multiword_or_nonlexical"
+          },
+          "morphology": {
+            "status": "needs_review",
+            "reason": "nonlexical"
+          }
+        }
+      }
+    },
+    {
+      "id": "ru-new-20261102-0101",
+      "lemma": "4",
+      "language": "ru",
+      "meaning": null,
+      "kind": "digit",
+      "selection": {
+        "base_weight": 0,
+        "scope": "graphic_resource_only",
+        "legacy_weight": null,
+        "weight_source": "digit_is_not_lexeme"
+      },
+      "categories": [
+        {
+          "path": "Математические представления/Числа и счёт/Цифры",
+          "default_selection": true
+        }
+      ],
+      "phonetic_tags": {
+        "status": "pending_automatic_analysis",
+        "data": null,
+        "analysis": {
+          "source": "nsu-ai/russian_g2p",
+          "status": "unavailable",
+          "reason": "multiword_or_nonlexical"
+        }
+      },
+      "morphology": {
+        "status": "pending_automatic_analysis",
+        "data": {
+          "review_status": "pending_automatic_analysis",
+          "plural_nominative": null,
+          "diminutive": null,
+          "form_profiles": {
+            "base": {
+              "text": "4",
+              "hard_r_count": 0,
+              "soft_r_count": 0,
+              "markova_type": null,
+              "structure_pattern": null,
+              "opposition_sounds_for_r": []
+            }
+          },
+          "notes": []
+        }
+      },
+      "illustrations": {
+        "policy": "generated_vector",
+        "planned_variants": null,
+        "art_status": "not_created",
+        "senses": []
+      },
+      "metadata_completion": {
+        "speech": "pending_automatic_analysis",
+        "lexical": "editorial_draft",
+        "forms": "pending_automatic_analysis",
+        "prepositions": "pending",
+        "riddles": "pending",
+        "descriptions": "pending",
+        "antonym_attributes": "pending"
+      },
+      "legacy_source": {
+        "file": "outputs/library-r-draft.json",
+        "id": "ru-new-20261102-0101",
+        "raw": {
+          "id": "ru-new-20261102-0101",
+          "label": "4",
+          "display_label": "4",
+          "language": "ru",
+          "kind": "digit",
+          "topic": "Математика",
+          "subcategory": "Цифры",
+          "topic_suggestions": [
+            "Математика"
+          ],
+          "topic_status": "editorial_draft",
+          "category_reason": "Редакторская классификация (2 ноября); дополнительные уровни и связи будут согласованы позже.",
+          "source_files": [],
+          "source_variants": 0,
+          "planned_variants": null,
+          "art_status": "not_created",
+          "image_policy": "generated_vector",
+          "review_status": "editorial_review",
+          "part_of_speech": "symbol",
+          "selection_weight": null,
+          "selection_weight_source": "pending_author",
+          "frequency_group": "Требует веса",
+          "speech": {
+            "target": null,
+            "hard_r_count": null,
+            "soft_r_count": null,
+            "selection_position": null,
+            "occurrences": [],
+            "cluster_context": [],
+            "target_clusters": [],
+            "syllable_count": null,
+            "structure_pattern": null,
+            "markova_type": null,
+            "markova_status": "pending",
+            "markova_note": null,
+            "complex_sounds": [],
+            "additional_complex_sounds": [],
+            "opposition_sounds_for_r": [],
+            "sound_tokens": [],
+            "forms": [],
+            "stress_syllable": null,
+            "stressed_vowel": null,
+            "stressed_letter": null,
+            "analysis_status": "pending_automatic_analysis",
+            "stress_status": "pending"
+          },
+          "grammar": {
+            "review_status": "pending_automatic_analysis",
+            "plural_nominative": null,
+            "diminutive": null,
+            "form_profiles": {
+              "base": {
+                "text": "4",
+                "hard_r_count": 0,
+                "soft_r_count": 0,
+                "markova_type": null,
+                "structure_pattern": null,
+                "opposition_sounds_for_r": []
+              }
+            },
+            "notes": []
+          },
+          "prepositions_eligible": null,
+          "attributes": [],
+          "language_records": [],
+          "variant_brief": [],
+          "metadata_completion": {
+            "speech": "pending_automatic_analysis",
+            "lexical": "editorial_draft",
+            "forms": "pending_automatic_analysis",
+            "prepositions": "pending",
+            "riddles": "pending",
+            "descriptions": "pending",
+            "antonym_attributes": "pending"
+          },
+          "notes": [
+            "Новое понятие; фонетика, ударение, словоформы, загадки и описания ожидают дальнейшей проверки.",
+            "Цифра — графический символ, не готовая словесная форма."
+          ]
+        }
+      },
+      "editorial": null,
+      "usage_modes": [
+        "lexical",
+        "graphic_resource"
+      ],
+      "lexical_tasks": [
+        "number_recognition",
+        "number_word_matching"
+      ],
+      "lexical_eligible_by_default": false,
+      "machine_analysis": {
+        "historical_draft": {
+          "lemma": "4",
+          "meaning": null,
+          "had_sound_tokens": false,
+          "phonetic": {
+            "status": "needs_review",
+            "reason": "multiword_or_nonlexical"
+          },
+          "morphology": {
+            "status": "needs_review",
+            "reason": "nonlexical"
+          }
+        }
+      }
+    },
+    {
+      "id": "ru-new-20261102-0102",
+      "lemma": "5",
+      "language": "ru",
+      "meaning": null,
+      "kind": "digit",
+      "selection": {
+        "base_weight": 0,
+        "scope": "graphic_resource_only",
+        "legacy_weight": null,
+        "weight_source": "digit_is_not_lexeme"
+      },
+      "categories": [
+        {
+          "path": "Математические представления/Числа и счёт/Цифры",
+          "default_selection": true
+        }
+      ],
+      "phonetic_tags": {
+        "status": "pending_automatic_analysis",
+        "data": null,
+        "analysis": {
+          "source": "nsu-ai/russian_g2p",
+          "status": "unavailable",
+          "reason": "multiword_or_nonlexical"
+        }
+      },
+      "morphology": {
+        "status": "pending_automatic_analysis",
+        "data": {
+          "review_status": "pending_automatic_analysis",
+          "plural_nominative": null,
+          "diminutive": null,
+          "form_profiles": {
+            "base": {
+              "text": "5",
+              "hard_r_count": 0,
+              "soft_r_count": 0,
+              "markova_type": null,
+              "structure_pattern": null,
+              "opposition_sounds_for_r": []
+            }
+          },
+          "notes": []
+        }
+      },
+      "illustrations": {
+        "policy": "generated_vector",
+        "planned_variants": null,
+        "art_status": "not_created",
+        "senses": []
+      },
+      "metadata_completion": {
+        "speech": "pending_automatic_analysis",
+        "lexical": "editorial_draft",
+        "forms": "pending_automatic_analysis",
+        "prepositions": "pending",
+        "riddles": "pending",
+        "descriptions": "pending",
+        "antonym_attributes": "pending"
+      },
+      "legacy_source": {
+        "file": "outputs/library-r-draft.json",
+        "id": "ru-new-20261102-0102",
+        "raw": {
+          "id": "ru-new-20261102-0102",
+          "label": "5",
+          "display_label": "5",
+          "language": "ru",
+          "kind": "digit",
+          "topic": "Математика",
+          "subcategory": "Цифры",
+          "topic_suggestions": [
+            "Математика"
+          ],
+          "topic_status": "editorial_draft",
+          "category_reason": "Редакторская классификация (2 ноября); дополнительные уровни и связи будут согласованы позже.",
+          "source_files": [],
+          "source_variants": 0,
+          "planned_variants": null,
+          "art_status": "not_created",
+          "image_policy": "generated_vector",
+          "review_status": "editorial_review",
+          "part_of_speech": "symbol",
+          "selection_weight": null,
+          "selection_weight_source": "pending_author",
+          "frequency_group": "Требует веса",
+          "speech": {
+            "target": null,
+            "hard_r_count": null,
+            "soft_r_count": null,
+            "selection_position": null,
+            "occurrences": [],
+            "cluster_context": [],
+            "target_clusters": [],
+            "syllable_count": null,
+            "structure_pattern": null,
+            "markova_type": null,
+            "markova_status": "pending",
+            "markova_note": null,
+            "complex_sounds": [],
+            "additional_complex_sounds": [],
+            "opposition_sounds_for_r": [],
+            "sound_tokens": [],
+            "forms": [],
+            "stress_syllable": null,
+            "stressed_vowel": null,
+            "stressed_letter": null,
+            "analysis_status": "pending_automatic_analysis",
+            "stress_status": "pending"
+          },
+          "grammar": {
+            "review_status": "pending_automatic_analysis",
+            "plural_nominative": null,
+            "diminutive": null,
+            "form_profiles": {
+              "base": {
+                "text": "5",
+                "hard_r_count": 0,
+                "soft_r_count": 0,
+                "markova_type": null,
+                "structure_pattern": null,
+                "opposition_sounds_for_r": []
+              }
+            },
+            "notes": []
+          },
+          "prepositions_eligible": null,
+          "attributes": [],
+          "language_records": [],
+          "variant_brief": [],
+          "metadata_completion": {
+            "speech": "pending_automatic_analysis",
+            "lexical": "editorial_draft",
+            "forms": "pending_automatic_analysis",
+            "prepositions": "pending",
+            "riddles": "pending",
+            "descriptions": "pending",
+            "antonym_attributes": "pending"
+          },
+          "notes": [
+            "Новое понятие; фонетика, ударение, словоформы, загадки и описания ожидают дальнейшей проверки.",
+            "Цифра — графический символ, не готовая словесная форма."
+          ]
+        }
+      },
+      "editorial": null,
+      "usage_modes": [
+        "lexical",
+        "graphic_resource"
+      ],
+      "lexical_tasks": [
+        "number_recognition",
+        "number_word_matching"
+      ],
+      "lexical_eligible_by_default": false,
+      "machine_analysis": {
+        "historical_draft": {
+          "lemma": "5",
+          "meaning": null,
+          "had_sound_tokens": false,
+          "phonetic": {
+            "status": "needs_review",
+            "reason": "multiword_or_nonlexical"
+          },
+          "morphology": {
+            "status": "needs_review",
+            "reason": "nonlexical"
+          }
+        }
+      }
+    },
+    {
+      "id": "ru-new-20261102-0103",
+      "lemma": "6",
+      "language": "ru",
+      "meaning": null,
+      "kind": "digit",
+      "selection": {
+        "base_weight": 0,
+        "scope": "graphic_resource_only",
+        "legacy_weight": null,
+        "weight_source": "digit_is_not_lexeme"
+      },
+      "categories": [
+        {
+          "path": "Математические представления/Числа и счёт/Цифры",
+          "default_selection": true
+        }
+      ],
+      "phonetic_tags": {
+        "status": "pending_automatic_analysis",
+        "data": null,
+        "analysis": {
+          "source": "nsu-ai/russian_g2p",
+          "status": "unavailable",
+          "reason": "multiword_or_nonlexical"
+        }
+      },
+      "morphology": {
+        "status": "pending_automatic_analysis",
+        "data": {
+          "review_status": "pending_automatic_analysis",
+          "plural_nominative": null,
+          "diminutive": null,
+          "form_profiles": {
+            "base": {
+              "text": "6",
+              "hard_r_count": 0,
+              "soft_r_count": 0,
+              "markova_type": null,
+              "structure_pattern": null,
+              "opposition_sounds_for_r": []
+            }
+          },
+          "notes": []
+        }
+      },
+      "illustrations": {
+        "policy": "generated_vector",
+        "planned_variants": null,
+        "art_status": "not_created",
+        "senses": []
+      },
+      "metadata_completion": {
+        "speech": "pending_automatic_analysis",
+        "lexical": "editorial_draft",
+        "forms": "pending_automatic_analysis",
+        "prepositions": "pending",
+        "riddles": "pending",
+        "descriptions": "pending",
+        "antonym_attributes": "pending"
+      },
+      "legacy_source": {
+        "file": "outputs/library-r-draft.json",
+        "id": "ru-new-20261102-0103",
+        "raw": {
+          "id": "ru-new-20261102-0103",
+          "label": "6",
+          "display_label": "6",
+          "language": "ru",
+          "kind": "digit",
+          "topic": "Математика",
+          "subcategory": "Цифры",
+          "topic_suggestions": [
+            "Математика"
+          ],
+          "topic_status": "editorial_draft",
+          "category_reason": "Редакторская классификация (2 ноября); дополнительные уровни и связи будут согласованы позже.",
+          "source_files": [],
+          "source_variants": 0,
+          "planned_variants": null,
+          "art_status": "not_created",
+          "image_policy": "generated_vector",
+          "review_status": "editorial_review",
+          "part_of_speech": "symbol",
+          "selection_weight": null,
+          "selection_weight_source": "pending_author",
+          "frequency_group": "Требует веса",
+          "speech": {
+            "target": null,
+            "hard_r_count": null,
+            "soft_r_count": null,
+            "selection_position": null,
+            "occurrences": [],
+            "cluster_context": [],
+            "target_clusters": [],
+            "syllable_count": null,
+            "structure_pattern": null,
+            "markova_type": null,
+            "markova_status": "pending",
+            "markova_note": null,
+            "complex_sounds": [],
+            "additional_complex_sounds": [],
+            "opposition_sounds_for_r": [],
+            "sound_tokens": [],
+            "forms": [],
+            "stress_syllable": null,
+            "stressed_vowel": null,
+            "stressed_letter": null,
+            "analysis_status": "pending_automatic_analysis",
+            "stress_status": "pending"
+          },
+          "grammar": {
+            "review_status": "pending_automatic_analysis",
+            "plural_nominative": null,
+            "diminutive": null,
+            "form_profiles": {
+              "base": {
+                "text": "6",
+                "hard_r_count": 0,
+                "soft_r_count": 0,
+                "markova_type": null,
+                "structure_pattern": null,
+                "opposition_sounds_for_r": []
+              }
+            },
+            "notes": []
+          },
+          "prepositions_eligible": null,
+          "attributes": [],
+          "language_records": [],
+          "variant_brief": [],
+          "metadata_completion": {
+            "speech": "pending_automatic_analysis",
+            "lexical": "editorial_draft",
+            "forms": "pending_automatic_analysis",
+            "prepositions": "pending",
+            "riddles": "pending",
+            "descriptions": "pending",
+            "antonym_attributes": "pending"
+          },
+          "notes": [
+            "Новое понятие; фонетика, ударение, словоформы, загадки и описания ожидают дальнейшей проверки.",
+            "Цифра — графический символ, не готовая словесная форма."
+          ]
+        }
+      },
+      "editorial": null,
+      "usage_modes": [
+        "lexical",
+        "graphic_resource"
+      ],
+      "lexical_tasks": [
+        "number_recognition",
+        "number_word_matching"
+      ],
+      "lexical_eligible_by_default": false,
+      "machine_analysis": {
+        "historical_draft": {
+          "lemma": "6",
+          "meaning": null,
+          "had_sound_tokens": false,
+          "phonetic": {
+            "status": "needs_review",
+            "reason": "multiword_or_nonlexical"
+          },
+          "morphology": {
+            "status": "needs_review",
+            "reason": "nonlexical"
+          }
+        }
+      }
+    },
+    {
+      "id": "ru-new-20261102-0104",
+      "lemma": "7",
+      "language": "ru",
+      "meaning": null,
+      "kind": "digit",
+      "selection": {
+        "base_weight": 0,
+        "scope": "graphic_resource_only",
+        "legacy_weight": null,
+        "weight_source": "digit_is_not_lexeme"
+      },
+      "categories": [
+        {
+          "path": "Математические представления/Числа и счёт/Цифры",
+          "default_selection": true
+        }
+      ],
+      "phonetic_tags": {
+        "status": "pending_automatic_analysis",
+        "data": null,
+        "analysis": {
+          "source": "nsu-ai/russian_g2p",
+          "status": "unavailable",
+          "reason": "multiword_or_nonlexical"
+        }
+      },
+      "morphology": {
+        "status": "pending_automatic_analysis",
+        "data": {
+          "review_status": "pending_automatic_analysis",
+          "plural_nominative": null,
+          "diminutive": null,
+          "form_profiles": {
+            "base": {
+              "text": "7",
+              "hard_r_count": 0,
+              "soft_r_count": 0,
+              "markova_type": null,
+              "structure_pattern": null,
+              "opposition_sounds_for_r": []
+            }
+          },
+          "notes": []
+        }
+      },
+      "illustrations": {
+        "policy": "generated_vector",
+        "planned_variants": null,
+        "art_status": "not_created",
+        "senses": []
+      },
+      "metadata_completion": {
+        "speech": "pending_automatic_analysis",
+        "lexical": "editorial_draft",
+        "forms": "pending_automatic_analysis",
+        "prepositions": "pending",
+        "riddles": "pending",
+        "descriptions": "pending",
+        "antonym_attributes": "pending"
+      },
+      "legacy_source": {
+        "file": "outputs/library-r-draft.json",
+        "id": "ru-new-20261102-0104",
+        "raw": {
+          "id": "ru-new-20261102-0104",
+          "label": "7",
+          "display_label": "7",
+          "language": "ru",
+          "kind": "digit",
+          "topic": "Математика",
+          "subcategory": "Цифры",
+          "topic_suggestions": [
+            "Математика"
+          ],
+          "topic_status": "editorial_draft",
+          "category_reason": "Редакторская классификация (2 ноября); дополнительные уровни и связи будут согласованы позже.",
+          "source_files": [],
+          "source_variants": 0,
+          "planned_variants": null,
+          "art_status": "not_created",
+          "image_policy": "generated_vector",
+          "review_status": "editorial_review",
+          "part_of_speech": "symbol",
+          "selection_weight": null,
+          "selection_weight_source": "pending_author",
+          "frequency_group": "Требует веса",
+          "speech": {
+            "target": null,
+            "hard_r_count": null,
+            "soft_r_count": null,
+            "selection_position": null,
+            "occurrences": [],
+            "cluster_context": [],
+            "target_clusters": [],
+            "syllable_count": null,
+            "structure_pattern": null,
+            "markova_type": null,
+            "markova_status": "pending",
+            "markova_note": null,
+            "complex_sounds": [],
+            "additional_complex_sounds": [],
+            "opposition_sounds_for_r": [],
+            "sound_tokens": [],
+            "forms": [],
+            "stress_syllable": null,
+            "stressed_vowel": null,
+            "stressed_letter": null,
+            "analysis_status": "pending_automatic_analysis",
+            "stress_status": "pending"
+          },
+          "grammar": {
+            "review_status": "pending_automatic_analysis",
+            "plural_nominative": null,
+            "diminutive": null,
+            "form_profiles": {
+              "base": {
+                "text": "7",
+                "hard_r_count": 0,
+                "soft_r_count": 0,
+                "markova_type": null,
+                "structure_pattern": null,
+                "opposition_sounds_for_r": []
+              }
+            },
+            "notes": []
+          },
+          "prepositions_eligible": null,
+          "attributes": [],
+          "language_records": [],
+          "variant_brief": [],
+          "metadata_completion": {
+            "speech": "pending_automatic_analysis",
+            "lexical": "editorial_draft",
+            "forms": "pending_automatic_analysis",
+            "prepositions": "pending",
+            "riddles": "pending",
+            "descriptions": "pending",
+            "antonym_attributes": "pending"
+          },
+          "notes": [
+            "Новое понятие; фонетика, ударение, словоформы, загадки и описания ожидают дальнейшей проверки.",
+            "Цифра — графический символ, не готовая словесная форма."
+          ]
+        }
+      },
+      "editorial": null,
+      "usage_modes": [
+        "lexical",
+        "graphic_resource"
+      ],
+      "lexical_tasks": [
+        "number_recognition",
+        "number_word_matching"
+      ],
+      "lexical_eligible_by_default": false,
+      "machine_analysis": {
+        "historical_draft": {
+          "lemma": "7",
+          "meaning": null,
+          "had_sound_tokens": false,
+          "phonetic": {
+            "status": "needs_review",
+            "reason": "multiword_or_nonlexical"
+          },
+          "morphology": {
+            "status": "needs_review",
+            "reason": "nonlexical"
+          }
+        }
+      }
+    },
+    {
+      "id": "ru-new-20261102-0105",
+      "lemma": "8",
+      "language": "ru",
+      "meaning": null,
+      "kind": "digit",
+      "selection": {
+        "base_weight": 0,
+        "scope": "graphic_resource_only",
+        "legacy_weight": null,
+        "weight_source": "digit_is_not_lexeme"
+      },
+      "categories": [
+        {
+          "path": "Математические представления/Числа и счёт/Цифры",
+          "default_selection": true
+        }
+      ],
+      "phonetic_tags": {
+        "status": "pending_automatic_analysis",
+        "data": null,
+        "analysis": {
+          "source": "nsu-ai/russian_g2p",
+          "status": "unavailable",
+          "reason": "multiword_or_nonlexical"
+        }
+      },
+      "morphology": {
+        "status": "pending_automatic_analysis",
+        "data": {
+          "review_status": "pending_automatic_analysis",
+          "plural_nominative": null,
+          "diminutive": null,
+          "form_profiles": {
+            "base": {
+              "text": "8",
+              "hard_r_count": 0,
+              "soft_r_count": 0,
+              "markova_type": null,
+              "structure_pattern": null,
+              "opposition_sounds_for_r": []
+            }
+          },
+          "notes": []
+        }
+      },
+      "illustrations": {
+        "policy": "generated_vector",
+        "planned_variants": null,
+        "art_status": "not_created",
+        "senses": []
+      },
+      "metadata_completion": {
+        "speech": "pending_automatic_analysis",
+        "lexical": "editorial_draft",
+        "forms": "pending_automatic_analysis",
+        "prepositions": "pending",
+        "riddles": "pending",
+        "descriptions": "pending",
+        "antonym_attributes": "pending"
+      },
+      "legacy_source": {
+        "file": "outputs/library-r-draft.json",
+        "id": "ru-new-20261102-0105",
+        "raw": {
+          "id": "ru-new-20261102-0105",
+          "label": "8",
+          "display_label": "8",
+          "language": "ru",
+          "kind": "digit",
+          "topic": "Математика",
+          "subcategory": "Цифры",
+          "topic_suggestions": [
+            "Математика"
+          ],
+          "topic_status": "editorial_draft",
+          "category_reason": "Редакторская классификация (2 ноября); дополнительные уровни и связи будут согласованы позже.",
+          "source_files": [],
+          "source_variants": 0,
+          "planned_variants": null,
+          "art_status": "not_created",
+          "image_policy": "generated_vector",
+          "review_status": "editorial_review",
+          "part_of_speech": "symbol",
+          "selection_weight": null,
+          "selection_weight_source": "pending_author",
+          "frequency_group": "Требует веса",
+          "speech": {
+            "target": null,
+            "hard_r_count": null,
+            "soft_r_count": null,
+            "selection_position": null,
+            "occurrences": [],
+            "cluster_context": [],
+            "target_clusters": [],
+            "syllable_count": null,
+            "structure_pattern": null,
+            "markova_type": null,
+            "markova_status": "pending",
+            "markova_note": null,
+            "complex_sounds": [],
+            "additional_complex_sounds": [],
+            "opposition_sounds_for_r": [],
+            "sound_tokens": [],
+            "forms": [],
+            "stress_syllable": null,
+            "stressed_vowel": null,
+            "stressed_letter": null,
+            "analysis_status": "pending_automatic_analysis",
+            "stress_status": "pending"
+          },
+          "grammar": {
+            "review_status": "pending_automatic_analysis",
+            "plural_nominative": null,
+            "diminutive": null,
+            "form_profiles": {
+              "base": {
+                "text": "8",
+                "hard_r_count": 0,
+                "soft_r_count": 0,
+                "markova_type": null,
+                "structure_pattern": null,
+                "opposition_sounds_for_r": []
+              }
+            },
+            "notes": []
+          },
+          "prepositions_eligible": null,
+          "attributes": [],
+          "language_records": [],
+          "variant_brief": [],
+          "metadata_completion": {
+            "speech": "pending_automatic_analysis",
+            "lexical": "editorial_draft",
+            "forms": "pending_automatic_analysis",
+            "prepositions": "pending",
+            "riddles": "pending",
+            "descriptions": "pending",
+            "antonym_attributes": "pending"
+          },
+          "notes": [
+            "Новое понятие; фонетика, ударение, словоформы, загадки и описания ожидают дальнейшей проверки.",
+            "Цифра — графический символ, не готовая словесная форма."
+          ]
+        }
+      },
+      "editorial": null,
+      "usage_modes": [
+        "lexical",
+        "graphic_resource"
+      ],
+      "lexical_tasks": [
+        "number_recognition",
+        "number_word_matching"
+      ],
+      "lexical_eligible_by_default": false,
+      "machine_analysis": {
+        "historical_draft": {
+          "lemma": "8",
+          "meaning": null,
+          "had_sound_tokens": false,
+          "phonetic": {
+            "status": "needs_review",
+            "reason": "multiword_or_nonlexical"
+          },
+          "morphology": {
+            "status": "needs_review",
+            "reason": "nonlexical"
+          }
+        }
+      }
+    },
+    {
+      "id": "ru-new-20261102-0106",
+      "lemma": "9",
+      "language": "ru",
+      "meaning": null,
+      "kind": "digit",
+      "selection": {
+        "base_weight": 0,
+        "scope": "graphic_resource_only",
+        "legacy_weight": null,
+        "weight_source": "digit_is_not_lexeme"
+      },
+      "categories": [
+        {
+          "path": "Математические представления/Числа и счёт/Цифры",
+          "default_selection": true
+        }
+      ],
+      "phonetic_tags": {
+        "status": "pending_automatic_analysis",
+        "data": null,
+        "analysis": {
+          "source": "nsu-ai/russian_g2p",
+          "status": "unavailable",
+          "reason": "multiword_or_nonlexical"
+        }
+      },
+      "morphology": {
+        "status": "pending_automatic_analysis",
+        "data": {
+          "review_status": "pending_automatic_analysis",
+          "plural_nominative": null,
+          "diminutive": null,
+          "form_profiles": {
+            "base": {
+              "text": "9",
+              "hard_r_count": 0,
+              "soft_r_count": 0,
+              "markova_type": null,
+              "structure_pattern": null,
+              "opposition_sounds_for_r": []
+            }
+          },
+          "notes": []
+        }
+      },
+      "illustrations": {
+        "policy": "generated_vector",
+        "planned_variants": null,
+        "art_status": "not_created",
+        "senses": []
+      },
+      "metadata_completion": {
+        "speech": "pending_automatic_analysis",
+        "lexical": "editorial_draft",
+        "forms": "pending_automatic_analysis",
+        "prepositions": "pending",
+        "riddles": "pending",
+        "descriptions": "pending",
+        "antonym_attributes": "pending"
+      },
+      "legacy_source": {
+        "file": "outputs/library-r-draft.json",
+        "id": "ru-new-20261102-0106",
+        "raw": {
+          "id": "ru-new-20261102-0106",
+          "label": "9",
+          "display_label": "9",
+          "language": "ru",
+          "kind": "digit",
+          "topic": "Математика",
+          "subcategory": "Цифры",
+          "topic_suggestions": [
+            "Математика"
+          ],
+          "topic_status": "editorial_draft",
+          "category_reason": "Редакторская классификация (2 ноября); дополнительные уровни и связи будут согласованы позже.",
+          "source_files": [],
+          "source_variants": 0,
+          "planned_variants": null,
+          "art_status": "not_created",
+          "image_policy": "generated_vector",
+          "review_status": "editorial_review",
+          "part_of_speech": "symbol",
+          "selection_weight": null,
+          "selection_weight_source": "pending_author",
+          "frequency_group": "Требует веса",
+          "speech": {
+            "target": null,
+            "hard_r_count": null,
+            "soft_r_count": null,
+            "selection_position": null,
+            "occurrences": [],
+            "cluster_context": [],
+            "target_clusters": [],
+            "syllable_count": null,
+            "structure_pattern": null,
+            "markova_type": null,
+            "markova_status": "pending",
+            "markova_note": null,
+            "complex_sounds": [],
+            "additional_complex_sounds": [],
+            "opposition_sounds_for_r": [],
+            "sound_tokens": [],
+            "forms": [],
+            "stress_syllable": null,
+            "stressed_vowel": null,
+            "stressed_letter": null,
+            "analysis_status": "pending_automatic_analysis",
+            "stress_status": "pending"
+          },
+          "grammar": {
+            "review_status": "pending_automatic_analysis",
+            "plural_nominative": null,
+            "diminutive": null,
+            "form_profiles": {
+              "base": {
+                "text": "9",
+                "hard_r_count": 0,
+                "soft_r_count": 0,
+                "markova_type": null,
+                "structure_pattern": null,
+                "opposition_sounds_for_r": []
+              }
+            },
+            "notes": []
+          },
+          "prepositions_eligible": null,
+          "attributes": [],
+          "language_records": [],
+          "variant_brief": [],
+          "metadata_completion": {
+            "speech": "pending_automatic_analysis",
+            "lexical": "editorial_draft",
+            "forms": "pending_automatic_analysis",
+            "prepositions": "pending",
+            "riddles": "pending",
+            "descriptions": "pending",
+            "antonym_attributes": "pending"
+          },
+          "notes": [
+            "Новое понятие; фонетика, ударение, словоформы, загадки и описания ожидают дальнейшей проверки.",
+            "Цифра — графический символ, не готовая словесная форма."
+          ]
+        }
+      },
+      "editorial": null,
+      "usage_modes": [
+        "lexical",
+        "graphic_resource"
+      ],
+      "lexical_tasks": [
+        "number_recognition",
+        "number_word_matching"
+      ],
+      "lexical_eligible_by_default": false,
+      "machine_analysis": {
+        "historical_draft": {
+          "lemma": "9",
+          "meaning": null,
+          "had_sound_tokens": false,
+          "phonetic": {
+            "status": "needs_review",
+            "reason": "multiword_or_nonlexical"
+          },
+          "morphology": {
+            "status": "needs_review",
+            "reason": "nonlexical"
+          }
+        }
+      }
+    }
+  ],
+  "notation_relations": []
 }
