@@ -14,7 +14,7 @@ const examples:[string,string[]][]=[
  ['кот',['к','о','т']],['дом',['д','о','м']],['утка',['у','т','к','а']],['каша',['к','а','ш','а']],
  ['дуб',['д','у','п']],['лиса',["л'",'и','с','а']],['лампа',['л','а','м','п','а']]
 ];
-const words:Word[]=examples.map(([label,phonemes],i)=>({id:'phonetic-'+i,label,phonemes,syllableCount:phonemes.filter(s=>'аэоуыи'.includes(s)).length,topic:null,subcategory:null,position:'',type:1,opposition:[],weight:90,images:0}));
+const words:Word[]=examples.map(([label,phonemes],i)=>({id:'phonetic-'+i,label,phonemes,syllableCount:phonemes.filter(s=>'аэоуыи'.includes(s)).length,topic:null,subcategory:null,position:'',type:1,opposition:[],weight:90,images:1,variants:[{id:'v'+i,src:'image-'+i+'.webp'}]}));
 const find=(tree:CatalogNode,path:string[])=>path.reduce<CatalogNode|undefined>((node,title)=>node?.children.find(n=>n.title===title),tree);
 const games:Mechanic[]=['memory','matching','sorting','conveyor','transformations','maze'];
 
@@ -22,9 +22,9 @@ test('The registered phonetic navigation remains visible in every game; unsuppor
  for(const game of games){
   const presets=buildTaskPresets(words,game),tree=buildTaskCatalog(presets,words,game);
   const phonetics=['Развитие речи','Фонематические процессы','Звуковой анализ'];
-  assert(find(tree,[...phonetics,'Место звука в слове','Первый звук']),game);
+  assert(find(tree,[...phonetics,'Место звука в слове','Определение первого звука']),game);
   assert(find(tree,[...phonetics,'Характеристика звуков','Твёрдый или мягкий']),game);
-  const same=find(tree,[...phonetics,'Подбор слов по звуковому условию','Одинаковый первый звук']);
+  const same=find(tree,[...phonetics,'Подбор слов по звуковому условию','Подбор слов с одинаковым первым звуком']);
   assert(same,game);
   if(game==='maze'||game==='conveyor'||game==='sorting')assert.equal(same.unavailableReason,'Не подходит механике этой игры',game);
   else if(game==='memory'||game==='matching')assert(same.preset,game);
@@ -38,12 +38,28 @@ test('A phonetic preset searches for an available sound instead of rejecting a t
  assert(validExercisePool(generateExerciseWords(fixture,o),'sorting'));
 });
 
-test('First-sound cards use the existing pair and reveal generators in three games',()=>{
+test('Sound-to-letter pairing is excluded; same-sound pairs use two images and actual phonemes',()=>{
  for(const game of ['memory','matching','transformations'] as const){
-  const o=exercisePresetOptions(words,'first-sound',game);assert(o,game);
+  assert(!compatibleTask('first-sound',game));
+  assert(!compatibleTask('last-sound',game));
+  const o=exercisePresetOptions(words,'same-first',game);assert(o,game);
   const rows=generateExerciseWords(words,o);assert(validExercisePool(rows,game));
-  assert(rows.every(w=>w.exercise?.response.kind==='text'));
+  for(const row of rows){
+   const {prompt,response}=row.exercise!;
+   assert.equal(prompt.kind,'image');assert.equal(response.kind,'image');
+   if(prompt.kind==='image'&&response.kind==='image'){
+    const a=words.find(w=>w.variants?.[0].src===prompt.src)!;
+    const b=words.find(w=>w.variants?.[0].src===response.src)!;
+    assert.notEqual(a.id,b.id);assert.equal(a.phonemes?.[0],b.phonemes?.[0]);
+   }
+  }
  }
+});
+test('Pedagogically unsuitable game-task combinations are excluded from playable presets',()=>{
+ for(const id of ['sound-analysis','sound-count','syllable-count','syllable-schema','gender','composition','neighbors'])assert(!compatibleTask(id,'memory'),id);
+ assert(!compatibleTask('gender','matching'));
+ for(const game of ['matching','transformations'] as const)assert(!compatibleTask('parity',game));
+ for(const game of ['sorting','conveyor','maze'] as const)assert(compatibleTask('parity',game));
 });
 
 test('Conveyor and maze classify first sounds against the same explicit condition',()=>{
@@ -63,9 +79,9 @@ test('Conveyor and maze classify first sounds against the same explicit conditio
 });
 
 test('Moving an exercise to a different game replaces the old mechanism and obsolete group condition',()=>{
- const preset=buildTaskPresets(words,'matching').find(p=>p.id==='exercise:first-sound')!;
+ const preset=buildTaskPresets(words,'matching').find(p=>p.id==='exercise:sound-count')!;
  assert(preset);
- const previous={...initialLearning,mode:'exercise' as const,exercise:{task:'first-sound',game:'conveyor' as const,target:'[м]'},categoryPaths:['Животные']};
+ const previous={...initialLearning,mode:'exercise' as const,exercise:{task:'sound-count',game:'conveyor' as const,target:'3'},categoryPaths:['Животные']};
  const transferred=transferTaskPreset(preset,previous,defaultFilters);
  assert.equal(transferred.learning.exercise?.game,'matching');
  assert.equal(transferred.learning.exercise?.target,undefined);
