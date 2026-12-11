@@ -1,0 +1,53 @@
+name: Apply approved final category and sense decisions
+on:
+  push:
+    branches: ['library/lexical-cleanup-20261211']
+    paths: ['scripts/apply-final-category-decisions.cjs','editorial/approved-final-category-decisions-20261211.json','.github/workflows/library-approved-final-categories.yml','scripts/lexical-cleanup-20261211.cjs','editorial/lexical-exclusions.json','editorial/lexical-cleanup-categories-20261211.json','.github/workflows/library-lexical-cleanup.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: library-approved-final-categories-20261211
+  cancel-in-progress: false
+jobs:
+  cleanup:
+    if: github.ref_name == 'library/lexical-cleanup-20261211'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Apply exact exclusions and reviewed category assignments
+        run: |
+          node scripts/apply-final-category-decisions.cjs "$RUNNER_TEMP/cleaned-library" "$RUNNER_TEMP/final-category-decisions.json"
+          rm -rf outputs/library-modules
+          mv "$RUNNER_TEMP/cleaned-library" outputs/library-modules
+      - name: Verify source and game material
+        run: |
+          node scripts/check-library-v2.cjs
+          node scripts/sync-runtime.cjs
+          node --experimental-strip-types --test tests/library-topic-review.test.ts tests/material-eligibility-regression.test.ts tests/roadmap-exercises.test.ts
+          node --experimental-strip-types scripts/audit-library-potential.mts "$RUNNER_TEMP/final-category-coverage.json"
+          node -e 'const fs=require("fs"),r=JSON.parse(fs.readFileSync(process.argv[1])),w=require("./public/library.json");for(const e of r.removed)if(w.some(x=>x.id===e.id||x.label===e.lemma))throw Error("Excluded lemma remains in export: "+e.lemma)' "$RUNNER_TEMP/final-category-decisions.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-category-report
+          path: ${{ runner.temp }}/final-category*.json
+      - name: Commit only validated source
+        run: |
+          set -euo pipefail
+          git fetch origin
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/library/lexical-cleanup-20261211)"
+          cp "$RUNNER_TEMP/final-category-decisions.json" editorial/reports/final-category-decisions-20261211.json
+          cp "$RUNNER_TEMP/final-category-coverage.json" editorial/reports/final-category-coverage-20261211.json
+          git add -A -- outputs/library-modules editorial/reports
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Apply all approved final category and sense decisions'
+          git push origin HEAD:library/lexical-cleanup-20261211

@@ -2,7 +2,7 @@ name: Remove undesirable vocabulary and classify remaining lexical candidates
 on:
   push:
     branches: ['library/lexical-cleanup-20261211']
-    paths: ['scripts/lexical-cleanup-20261211.cjs','editorial/lexical-exclusions.json','editorial/lexical-cleanup-categories-20261211.json','.github/workflows/library-lexical-cleanup.yml']
+    paths: ['scripts/lexical-cleanup-20261211.cjs','editorial/lexical-cleanup-categories-20261211.json','.github/workflows/library-lexical-cleanup.yml']
   workflow_dispatch:
 permissions:
   contents: write
