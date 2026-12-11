@@ -1,4 +1,4 @@
-name: Migrate number notation out of lexical entries
+name: Archive numeric notation and enrich lexical numerals
 on:
   push:
     branches: [main]
@@ -28,6 +28,8 @@ jobs:
           node scripts/library-migrate-number-notation.cjs
           node scripts/check-library-v2.cjs
           node scripts/sync-runtime.cjs
+          test ! -f public/number-symbols.json
+          node -e "const w=require('./public/library.json');if(w.some(e=>/^[0-9]+$/.test(e.label)))throw Error('Numeric notation still in runtime');if(!w.some(e=>e.label==='два'&&e.numericValue===2))throw Error('Numeric value missing');"
           node --experimental-strip-types --test tests/*.test.ts tests/ci-plan.test.mjs
           cat editorial/number-notation-migration-20261211.json >> "$GITHUB_STEP_SUMMARY"
       - name: Commit validated canonical source (never force push)
