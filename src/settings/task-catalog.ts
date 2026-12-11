@@ -1,11 +1,12 @@
 import type {TaskPreset} from '../task-presets.ts';
 import type {Word,ImageVariant} from '../material-types.ts';
 import {worldTopic,vocabularyTopic,topicDisplayTitle,matchesTopicSelection} from './topic-navigation.ts';
-import {taskById} from '../task-registry.ts';
+import {taskById,exerciseTasks,compatibleTask,isBinaryGame} from '../task-registry.ts';
+import type {Mechanic} from '../exercise-types.ts';
 import {defaultPresentation} from '../task-material-policy.ts';
 import {generateExerciseWords} from '../exercise-generator.ts';
 import {learningDirections,lexicalSection,grammarSection,topicLearningTitle,isLexicalRelation} from './learning-directions.ts';
-export type CatalogNode={id:string;title:string;children:CatalogNode[];topic?:boolean;preset?:TaskPreset;picture?:{image:ImageVariant;label:string}};
+export type CatalogNode={id:string;title:string;children:CatalogNode[];topic?:boolean;preset?:TaskPreset;unavailableReason?:string;picture?:{image:ImageVariant;label:string}};
 export function presetPath(p:TaskPreset):string[]{
  const l=p.learning;
  if(p.id.startsWith('setup:automation')||p.id.startsWith('setup:differentiation'))return ['Развитие речи','Звукопроизношение',p.id.startsWith('setup:automation')?'Автоматизация':'Дифференциация',p.id.endsWith(':syllables')?'Слоги':'Слова'];
@@ -80,16 +81,16 @@ export function scopedTopicPresets(p:TaskPreset,presets:TaskPreset[],words:Word[
     const rows=generateExerciseWords(material,options);
     const groups=[...new Set(rows.map(w=>w.exercise!.group))];
     const bins=options.game==='sorting'?groups.filter(group=>rows.filter(w=>w.exercise!.group===group).length>=2).slice(0,4).map(group=>({name:group,learning:{...rel.learning,categoryPaths:topicPaths,categoryPathsExact:p.learning.categoryPathsExact,exercise:{...options,target:group}},count:Math.min(4,rows.filter(w=>w.exercise!.group===group).length),filters:rel.filters})):undefined;
-    const valid=options.game==='sorting'?(bins?.length||0)>=2:options.game==='conveyor'?rows.some(w=>w.exercise?.expected===true)&&rows.some(w=>w.exercise?.expected===false):rows.length>=(options.game==='memory'?3:options.game==='matching'?2:1);
+    const valid=options.game==='sorting'?(bins?.length||0)>=2:isBinaryGame(options.game)?rows.some(w=>w.exercise?.expected===true)&&rows.some(w=>w.exercise?.expected===false):rows.length>=(options.game==='memory'?3:options.game==='matching'?2:1);
     if(!valid)continue;
     const scoped:TaskPreset={...rel,learning:{...rel.learning,categoryPaths:topicPaths,categoryPathsExact:p.learning.categoryPathsExact},count:Math.min(rel.count,rows.length),sorting:bins};
     result.push(scoped);
    }
  return result;
 }
-export function buildTaskCatalog(presets:TaskPreset[],words:Word[]):CatalogNode{
+export function buildTaskCatalog(presets:TaskPreset[],words:Word[],game?:Mechanic):CatalogNode{
  const root:CatalogNode={id:'',title:'Учебные задачи',children:learningDirections.map(title=>({id:title,title,children:[]}))};
- const insert=(p:TaskPreset,path:string[],topic=false)=>{let node=root;for(let i=0;i<path.length;i++){const id=path.slice(0,i+1).join('/');let child=node.children.find(n=>n.id===id);if(!child){child={id,title:topicDisplayTitle(path[i]),children:[]};node.children.push(child)}if(topic&&i>= (path[0]==='Окружающий мир'?1:path[0]==='Грамота и чтение'?3:path[3]==='Предметный словарь'||path[3]==='Словарь действий'||path[3]==='Словарь признаков'?4:3)&&path[i]!=='Без темы')child.topic=true;node=child;}node.preset=p;};
+ const insert=(p:TaskPreset,path:string[],topic=false,reason?:string)=>{let node=root;for(let i=0;i<path.length;i++){const id=path.slice(0,i+1).join('/');let child=node.children.find(n=>n.id===id);if(!child){child={id,title:topicDisplayTitle(path[i]),children:[]};node.children.push(child)}if(topic&&i>= (path[0]==='Окружающий мир'?1:path[0]==='Грамота и чтение'?3:path[3]==='Предметный словарь'||path[3]==='Словарь действий'||path[3]==='Словарь признаков'?4:3)&&path[i]!=='Без темы')child.topic=true;node=child;}if(reason){if(!node.preset)node.unavailableReason=reason;}else {node.preset=p;delete node.unavailableReason;}};
  const displayed=presets.filter(p=>p.id.startsWith('setup:')||!['phonetic','structure','math'].includes(p.kind||''));
  for(const p of displayed){
   const path=presetPath(p);insert(p,path,p.kind==='topic');
@@ -112,6 +113,17 @@ export function buildTaskCatalog(presets:TaskPreset[],words:Word[]):CatalogNode{
     insert(p,['Познавательное развитие','Мышление','Распредели по группам',...p.id.slice('category:'.length).split('/')],true);
    }
 
+  }
+ }
+ // Navigation describes the same registered pedagogical tasks in every game.
+ // The generator/compatibility matrix determines whether a leaf can actually be launched.
+ if(game){
+  const included=new Set(presets.map(p=>p.learning.exercise?.task).filter(Boolean));
+  for(const task of exerciseTasks.filter(t=>t.status==='available'&&!included.has(t.id))){
+   const p:TaskPreset={id:'exercise:'+task.id,title:task.title,description:task.module+' · '+task.category,learning:{mode:'exercise',sounds:[],rules:{},preferShared:false,exercise:{task:task.id,game}},presentation:'words',count:0};
+   const reason=compatibleTask(task.id,game)?'Недостаточно подходящего материала':'Не подходит механике этой игры';
+   insert(p,presetPath(p),false,reason);
+   for(const path of additionalPresetPaths(p))insert(p,path,false,reason);
   }
  }
  const illustrated=words.filter(w=>w.variants?.length).sort((a,b)=>b.weight-a.weight||a.id.localeCompare(b.id));
@@ -143,4 +155,16 @@ export function combineTaskPresets(presets:TaskPreset[],title:string):TaskPreset
 }
 export function sharedTaskTitle(nodes:CatalogNode[],fallback='Учебные задачи'){
  if(nodes.length===1)return nodes[0].title;const paths=nodes.map(n=>n.id.split('/'));let i=0;while(paths[0]?.[i]&&paths.every(p=>p[i]===paths[0][i]))i++;const title=i?paths[0][i-1]:fallback;return topicDisplayTitle(title);
+}
+
+/** Transfer learning conditions, not the source game's answer-checking contract. */
+export function transferTaskPreset(preset:TaskPreset,previous:TaskPreset['learning'],filters:TaskPreset['filters']):TaskPreset{
+ const target=preset.learning.exercise,source=previous.exercise;
+ if(previous.mode!=='exercise'||!source||!target)return {...preset,learning:previous,filters};
+ const targetGame=target.game;
+ const {game:_game,target:_target,reverse:_reverse,...conditions}=source;
+ const exercise={...target,...conditions,game:targetGame,...(source.sound?{sound:source.sound}:{}),...(targetGame==='matching'&&source.reverse!==undefined?{reverse:source.reverse}:{})};
+ const learning={...previous,exercise};
+ const sorting=preset.sorting?.map(bin=>({...bin,learning:{...learning,exercise:{...exercise,target:bin.learning.exercise?.target}}}));
+ return {...preset,learning,filters,...(sorting?{sorting}:{})};
 }
