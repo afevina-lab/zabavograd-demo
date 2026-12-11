@@ -2,7 +2,7 @@ import type {Word} from './material-types.ts';
 import type {Learning} from './learning.ts';
 import {eligibleMaterial,combineMaterial,formMaterial} from './material-eligibility.ts';
 import type {Display,ExerciseOptions} from './exercise-types.ts';
-import {compatibleTask,exerciseTasks} from './task-registry.ts';
+import {compatibleTask,exerciseTasks,isBinaryGame,isTargetClassification} from './task-registry.ts';
 const vowels='аэоуыи',clean=(s:string)=>s.replace(/[’']/g,'');
 const text=(value:string):Display=>({kind:'text',text:value});
 export function displayText(d:Display):string{
@@ -25,6 +25,8 @@ const relationType:Record<string,string[]>={'part-whole':['part_of'],'whose-trac
 const figures:Record<string,string>={'круг':'circle','квадрат':'square','треугольник':'triangle','прямоугольник':'rectangle','овал':'oval','ромб':'rhombus','трапеция':'trapezoid','пятиугольник':'pentagon','шестиугольник':'hexagon'};
 export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDifficulty?:1|2|3|4|5,universe:Word[]=words,learning?:Learning):Word[]{
  if(!compatibleTask(o.task,o.game))return [];
+ // A rule-based maze uses the same explicit true/false material contract as Conveyor.
+ if(o.game==='maze')return generateExerciseWords(words,{...o,game:'conveyor'},materialDifficulty,universe,learning);
  const policy:Learning=learning??{mode:'exercise',sounds:[],rules:{},preferShared:false,materialDifficulty:materialDifficulty??6,exercise:o};
  const numeric=['composition','neighbors','comparison','parity','number-quantity'].includes(o.task);
  const needsPictures=o.task==='number-quantity'||o.task==='comparison'&&o.quantityPictures;
@@ -154,23 +156,54 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
   const index=new Map<string,Word[]>();for(const w of source){const sound=o.task==='same-first'?w.phonemes?.[0]:w.phonemes?.at(-1);if(sound)(index.get(sound)||index.set(sound,[]).get(sound)!).push(w);}
   for(const [sound,values]of index)if(values.length>=2)add(values[0],wordDisplay(values[0],o),wordDisplay(values[1],o),':'+sound,undefined,[values[1]]);
  }
- const filtered=result.filter(w=>!o.target||w.exercise!.group===o.target);
+ const classified=isBinaryGame(o.game)&&isTargetClassification(o.task);
+ const filtered=classified?result.map(w=>({...w,exercise:{...w.exercise!,expected:o.target===undefined?undefined:w.exercise!.group===o.target}})):result.filter(w=>!o.target||w.exercise!.group===o.target);
  if(o.game==='memory'||o.game==='matching'){
   const prompts=new Set<string>(),responses=new Set<string>();
   return filtered.filter(w=>{const p=visualKey(w.exercise!.prompt),r=visualKey(w.exercise!.response);if(prompts.has(p)||responses.has(r))return false;prompts.add(p);responses.add(r);return true;});
  }
  return filtered;
 }
+/** Validate a real playable pool rather than declaring a task unavailable for one arbitrary sound. */
+export function validExercisePool(rows:Word[],game:ExerciseOptions['game']){
+ if(game==='sorting'){const counts=new Map<string,number>();for(const w of rows)counts.set(w.exercise!.group,(counts.get(w.exercise!.group)||0)+1);return [...counts.values()].filter(n=>n>=2).length>=2;}
+ if(isBinaryGame(game))return rows.some(w=>w.exercise?.expected===true)&&rows.some(w=>w.exercise?.expected===false);
+ return rows.length>=(game==='memory'?3:game==='matching'?2:1);
+}
+export function classificationTargets(rows:Word[]):string[]{
+ const counts=new Map<string,number>();for(const row of rows){const group=row.exercise!.group;counts.set(group,(counts.get(group)||0)+1);}
+ return counts.size<2?[]:[...counts.keys()].sort((a,b)=>Math.min(counts.get(b)!,rows.length-counts.get(b)!)-Math.min(counts.get(a)!,rows.length-counts.get(a)!));
+}
+const presetOptionsCache=new WeakMap<Word[],Map<string,ExerciseOptions|null>>();
+export function exercisePresetOptions(words:Word[],id:string,game:ExerciseOptions['game']):ExerciseOptions|undefined{
+ let cache=presetOptionsCache.get(words);if(!cache){cache=new Map();presetOptionsCache.set(words,cache);}
+ const key=game+':'+id;if(cache.has(key))return cache.get(key)??undefined;
+ const task=exerciseTasks.find(t=>t.id===id);if(!task||!compatibleTask(id,game)){cache.set(key,null);return undefined;}
+ const sounds=id==='voiced-voiceless'?['б','в','г','д','ж','з']:id==='hard-soft'?['с',...'бвгдзклмнпртфх']:['sound-presence','sound-analysis'].includes(id)?['с',...new Set(words.flatMap(w=>w.phonemes||[]))]:['с'];
+ const levels:NonNullable<ExerciseOptions['level']>[]=id==='sound-analysis'?['positions','sounds']:['positions'];
+ // Forced image tasks must use image data for both availability and the actual preset.
+ const presentations=task.presentations.length===1?task.presentations:[undefined];
+ for(const presentation of presentations)for(const level of levels)for(const sound of new Set(sounds)){
+  let options:ExerciseOptions={task:id,game,level,sound,limit:7,limitManual:false,presentation};
+  let rows=generateExerciseWords(words,options);
+  if(isBinaryGame(game)&&isTargetClassification(id)){
+   const target=classificationTargets(rows)[0];if(!target)continue;
+   options={...options,target};rows=generateExerciseWords(words,options);
+  }
+  if(validExercisePool(rows,game)){cache.set(key,options);return options;}
+ }
+ cache.set(key,null);return undefined;
+}
 const availabilityCache=new WeakMap<Word[],Map<ExerciseOptions['game'],typeof exerciseTasks>>();
 export function availableExerciseTasks(words:Word[],game:ExerciseOptions['game']){
  let cached=availabilityCache.get(words);if(!cached){cached=new Map();availabilityCache.set(words,cached)}const previous=cached.get(game);if(previous)return previous;
- const tasks=exerciseTasks.filter(t=>{if(!compatibleTask(t.id,game))return false;const rows=generateExerciseWords(words,{task:t.id,game,presentation:t.presentations.length===1?t.presentations[0]:undefined,level:'positions',sound:t.id==='voiced-voiceless'?'б':'с',limit:7});if(game==='sorting'){const counts=new Map<string,number>();for(const w of rows)counts.set(w.exercise!.group,(counts.get(w.exercise!.group)||0)+1);return [...counts.values()].filter(n=>n>=2).length>=2;}if(game==='conveyor')return rows.some(w=>w.exercise?.expected===true)&&rows.some(w=>w.exercise?.expected===false);return rows.length>=(game==='memory'?3:game==='matching'?2:1);});
+ const tasks=exerciseTasks.filter(t=>Boolean(exercisePresetOptions(words,t.id,game)));
  cached.set(game,tasks);return tasks;
 }
 
 /** The catalog remains inspectable even when a task is hidden for lack of data. */
 export function exerciseCatalog(words:Word[],game:ExerciseOptions['game']){
  const available=new Set(availableExerciseTasks(words,game).map(t=>t.id));
- return exerciseTasks.map(t=>({...t,status:t.status==='disabled'?'disabled' as const:available.has(t.id)?'available' as const:'planned' as const,unavailableReason:t.status==='disabled'?'Резерв без подключения':!t.games.includes(game)?'Несовместимая механика':!available.has(t.id)?'Недостаточно подходящих данных':undefined}));
+ return exerciseTasks.map(t=>({...t,status:t.status==='disabled'?'disabled' as const:available.has(t.id)?'available' as const:'planned' as const,unavailableReason:t.status==='disabled'?'Резерв без подключения':!compatibleTask(t.id,game)?'Несовместимая механика':!available.has(t.id)?'Недостаточно подходящих данных':undefined}));
 }
 
