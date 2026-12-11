@@ -13,6 +13,8 @@ on:
       - 'library.json'
       - 'editorial/library-tasks.json'
       - 'scripts/build-library-index.cjs'
+      - 'scripts/build-library-workshop.cjs'
+      - 'tests/library-workshop.test.cjs'
       - 'scripts/build-library-v2-view.cjs'
       - 'scripts/check-library-preview.cjs'
       - 'outputs/Библиотека.html'
@@ -34,6 +36,8 @@ on:
       - 'library.json'
       - 'editorial/library-tasks.json'
       - 'scripts/build-library-index.cjs'
+      - 'scripts/build-library-workshop.cjs'
+      - 'tests/library-workshop.test.cjs'
       - 'scripts/build-library-v2-view.cjs'
       - 'scripts/check-library-preview.cjs'
       - 'outputs/Библиотека.html'
@@ -60,6 +64,11 @@ jobs:
         run: node --experimental-strip-types --test tests/library-toolkit.test.ts tests/library-index.test.ts
       - name: Generate compact index from checked-out source
         run: node scripts/build-library-index.cjs "$RUNNER_TEMP/library-index"
+      - name: Generate independent workshop data and run tests
+        run: |
+          node --test tests/library-workshop.test.cjs
+          node --check public/preview/library-workshop/workshop.mjs
+          node scripts/build-library-workshop.cjs "$RUNNER_TEMP/library-index/workshop"
       - name: Generate and verify downloadable catalogue preview
         run: |
           node scripts/build-library-v2-view.cjs
@@ -88,7 +97,7 @@ jobs:
         run: |
           set -euo pipefail
           git fetch origin main
-          git diff --quiet HEAD FETCH_HEAD -- outputs/library-syllable-structure.json library.json editorial/library-tasks.json scripts/build-library-index.cjs scripts/library-toolkit.cjs outputs/library-modules editorial/library-source-mode.json scripts/library-source.cjs scripts/library-store.cjs scripts/library-storage-codec.cjs scripts/library-semantic-proposals.cjs scripts/build-library-v2-view.cjs scripts/check-library-preview.cjs 'outputs/Проверка-смысловых-связей.html' .github/workflows/library-index.yml || { echo "Newer source; refusing stale index"; exit 1; }
+          git diff --quiet HEAD FETCH_HEAD -- outputs/library-syllable-structure.json library.json editorial/library-tasks.json scripts/build-library-index.cjs scripts/build-library-workshop.cjs tests/library-workshop.test.cjs scripts/library-toolkit.cjs outputs/library-modules editorial/library-source-mode.json scripts/library-source.cjs scripts/library-store.cjs scripts/library-storage-codec.cjs scripts/library-semantic-proposals.cjs scripts/build-library-v2-view.cjs scripts/check-library-preview.cjs 'outputs/Проверка-смысловых-связей.html' .github/workflows/library-index.yml || { echo "Newer source; refusing stale index"; exit 1; }
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           previous=$(git ls-remote origin refs/heads/library-index | cut -f1)
