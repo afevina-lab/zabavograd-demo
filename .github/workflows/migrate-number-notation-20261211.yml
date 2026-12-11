@@ -1,0 +1,44 @@
+name: Migrate number notation out of lexical entries
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/migrate-number-notation-20261211.yml']
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: number-notation-migration
+  cancel-in-progress: false
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validate migration logic
+        run: node --experimental-strip-types --test tests/library-number-notation.test.ts
+      - name: Migrate canonical source and verify all data
+        run: |
+          set -euo pipefail
+          node scripts/library-migrate-number-notation.cjs
+          node scripts/check-library-v2.cjs
+          node scripts/sync-runtime.cjs
+          node --experimental-strip-types --test tests/*.test.ts tests/ci-plan.test.mjs
+          cat editorial/number-notation-migration-20261211.json >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit validated canonical source (never force push)
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add outputs/library-modules editorial/number-notation-migration-20261211.json
+          git commit -m "Separate numeric notation from canonical lexical entries"
+          git push origin HEAD:main
+      - name: Start the standard main publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run visual-publish.yml --ref main -f mode=FULL
