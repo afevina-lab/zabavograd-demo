@@ -1,5 +1,20 @@
 [
   {
+    "id": "candidate-lex-fb7cc13bf1678f4f9ac2e40a",
+    "lemma": "теперь",
+    "weight": 76.5
+  },
+  {
+    "id": "lex-v2-d0bbd0b5d0b2",
+    "lemma": "лев",
+    "weight": 76.43
+  },
+  {
+    "id": "core-lex-352381a81d880e9342bfd8de",
+    "lemma": "даже",
+    "weight": 76.3
+  },
+  {
     "id": "lex-v2-d0b4d0b5d0b4d183d188d0bad0b0",
     "lemma": "дедушка",
     "weight": 76.3
@@ -183,20 +198,5 @@
     "id": "ru-gen-20261104-bird",
     "lemma": "птица",
     "weight": 75.11
-  },
-  {
-    "id": "candidate-lex-4c6bf6d0875ddcf318fbbab7",
-    "lemma": "дышать",
-    "weight": 75.1
-  },
-  {
-    "id": "candidate-lex-568bad40741f77f892f01a9a",
-    "lemma": "удар",
-    "weight": 75.1
-  },
-  {
-    "id": "ru-action-20261109-0092",
-    "lemma": "молчать",
-    "weight": 75.05
   }
 ]

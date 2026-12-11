@@ -1,5 +1,25 @@
 [
   {
+    "id": "candidate-lex-84a36b58a78b75dc1412569c",
+    "lemma": "важно",
+    "weight": 73.89
+  },
+  {
+    "id": "ru-action-20261109-0198",
+    "lemma": "слышать",
+    "weight": 73.85
+  },
+  {
+    "id": "lex-v2-d0bad0bed181d182d18c",
+    "lemma": "кость",
+    "weight": 73.82
+  },
+  {
+    "id": "candidate-lex-5b0be2dccc99557da9599b51",
+    "lemma": "конец",
+    "weight": 73.8
+  },
+  {
     "id": "lex-v2-d0b2d0bed0bbd0ba",
     "lemma": "волк",
     "weight": 73.8
@@ -170,33 +190,13 @@
     "weight": 72.9
   },
   {
+    "id": "ru-action-20261109-0128",
+    "lemma": "писать",
+    "weight": 72.86
+  },
+  {
     "id": "candidate-lex-6cca682e329573e410efa1a3",
     "lemma": "слишком",
     "weight": 72.8
-  },
-  {
-    "id": "candidate-lex-dacbfbf17b8674a7042e06d3",
-    "lemma": "мультфильм",
-    "weight": 72.8
-  },
-  {
-    "id": "ru-attr-20261109-155",
-    "lemma": "потом",
-    "weight": 72.8
-  },
-  {
-    "id": "candidate-lex-45a2b79363749057531b0b42",
-    "lemma": "где-нибудь",
-    "weight": 72.77
-  },
-  {
-    "id": "ru-action-20261109-0079",
-    "lemma": "кушать",
-    "weight": 72.75
-  },
-  {
-    "id": "candidate-lex-e6311bc90aa09e07e0b7221d",
-    "lemma": "внимание",
-    "weight": 72.71
   }
 ]

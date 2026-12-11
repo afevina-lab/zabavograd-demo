@@ -215,7 +215,9 @@
     "weight": 50.5,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Расширенный словарь/Абстрактные понятия"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -455,14 +457,15 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 10,
+      "total": 11,
       "by_type": {
         "is_a": 1,
         "possibly_does": 6,
         "typically_has_property": 2,
-        "eats": 1
+        "eats": 1,
+        "dwells_in": 1
       },
-      "verified": 9,
+      "verified": 10,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

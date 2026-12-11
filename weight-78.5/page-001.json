@@ -27,11 +27,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 1,
+      "total": 2,
       "by_type": {
-        "contrasts_with": 1
+        "contrasts_with": 1,
+        "antonym": 1
       },
-      "verified": 1,
+      "verified": 2,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

@@ -27,7 +27,7 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 15,
+      "total": 16,
       "by_type": {
         "animal_family": 1,
         "is_a": 1,
@@ -36,9 +36,10 @@
         "same_root": 2,
         "possibly_does": 6,
         "typically_has_property": 2,
-        "typically_does": 1
+        "typically_does": 1,
+        "part_of": 1
       },
-      "verified": 13,
+      "verified": 14,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

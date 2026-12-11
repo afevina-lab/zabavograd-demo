@@ -111,7 +111,9 @@
     "weight": 54.9,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Дом и быт/Посуда и кухонные принадлежности/Столовая посуда"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,

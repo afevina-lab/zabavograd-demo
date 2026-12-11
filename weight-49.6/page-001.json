@@ -39,7 +39,9 @@
     "weight": 49.6,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Человек/Люди/Общение и социальные роли"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -73,7 +75,9 @@
     "weight": 49.6,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Игры, творчество и увлечения/Музыкальные инструменты/Клавишные"
+    ],
     "phonetic": {
       "status": "pending_automatic_analysis",
       "stored_tokens": false,
@@ -175,7 +179,9 @@
     "weight": 49.6,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Еда и напитки/Готовые блюда"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -243,7 +249,9 @@
     "weight": 49.6,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Человек/Профессии/Спортсмены"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -281,8 +289,8 @@
       "Действия"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -292,7 +300,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,

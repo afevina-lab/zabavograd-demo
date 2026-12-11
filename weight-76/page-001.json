@@ -63,11 +63,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 2,
+      "total": 3,
       "by_type": {
-        "contrasts_with": 2
+        "contrasts_with": 2,
+        "antonym": 1
       },
-      "verified": 2,
+      "verified": 3,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

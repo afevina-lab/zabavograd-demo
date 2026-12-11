@@ -26,12 +26,13 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 3,
+      "total": 4,
       "by_type": {
         "is_a": 1,
-        "typically_does": 2
+        "typically_does": 2,
+        "needs_tool": 1
       },
-      "verified": 2,
+      "verified": 3,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

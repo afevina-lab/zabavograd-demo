@@ -106,14 +106,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 5,
+      "total": 6,
       "by_type": {
         "is_a": 2,
         "typically_does": 1,
         "typically_has_property": 1,
-        "eats": 1
+        "eats": 2
       },
-      "verified": 3,
+      "verified": 4,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

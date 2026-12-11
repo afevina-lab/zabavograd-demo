@@ -75,7 +75,9 @@
     "weight": 50.9,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Человек/Эмоции и состояния"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -289,7 +291,9 @@
     "weight": 50.9,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Игры, творчество и увлечения/Музыка и выступления"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,

@@ -25,14 +25,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 6,
+      "total": 7,
       "by_type": {
         "used_for": 1,
         "typically_has_property": 2,
         "possibly_has_property": 2,
-        "needs_tool": 1
+        "needs_tool": 2
       },
-      "verified": 6,
+      "verified": 7,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

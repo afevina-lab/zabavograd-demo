@@ -240,14 +240,15 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 5,
+      "total": 6,
       "by_type": {
         "is_a": 2,
         "dwells_in": 1,
         "produces": 1,
-        "typically_does": 1
+        "typically_does": 1,
+        "part_of": 1
       },
-      "verified": 3,
+      "verified": 4,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

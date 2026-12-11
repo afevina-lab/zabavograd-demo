@@ -1,5 +1,30 @@
 [
   {
+    "id": "candidate-lex-dacbfbf17b8674a7042e06d3",
+    "lemma": "мультфильм",
+    "weight": 72.8
+  },
+  {
+    "id": "ru-attr-20261109-155",
+    "lemma": "потом",
+    "weight": 72.8
+  },
+  {
+    "id": "candidate-lex-45a2b79363749057531b0b42",
+    "lemma": "где-нибудь",
+    "weight": 72.77
+  },
+  {
+    "id": "ru-action-20261109-0079",
+    "lemma": "кушать",
+    "weight": 72.75
+  },
+  {
+    "id": "candidate-lex-e6311bc90aa09e07e0b7221d",
+    "lemma": "внимание",
+    "weight": 72.71
+  },
+  {
     "id": "ru-action-20261109-0002",
     "lemma": "бежать",
     "weight": 72.7
@@ -173,30 +198,5 @@
     "id": "candidate-lex-3a2d8b1c6aed7edc1a203767",
     "lemma": "выбрать",
     "weight": 71.9
-  },
-  {
-    "id": "ru-home-20261105-5423908",
-    "lemma": "ложка",
-    "weight": 71.81
-  },
-  {
-    "id": "candidate-lex-df10246684a89357ff9d05e2",
-    "lemma": "горячо",
-    "weight": 71.8
-  },
-  {
-    "id": "core-lex-5bfb9ee51902cd9a4f8eef2f",
-    "lemma": "вниз",
-    "weight": 71.8
-  },
-  {
-    "id": "lex-v2-d0bbd0bed0b1",
-    "lemma": "лоб",
-    "weight": 71.8
-  },
-  {
-    "id": "ru-noun-20261109-0030",
-    "lemma": "кукла",
-    "weight": 71.77
   }
 ]

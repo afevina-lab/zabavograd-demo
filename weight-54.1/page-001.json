@@ -329,8 +329,8 @@
       "Действия"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -340,7 +340,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -379,12 +381,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 2,
+      "total": 3,
       "by_type": {
-        "used_for": 1,
+        "used_for": 2,
         "typically_does": 1
       },
-      "verified": 2,
+      "verified": 3,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

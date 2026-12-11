@@ -1,5 +1,20 @@
 [
   {
+    "id": "candidate-lex-4c6bf6d0875ddcf318fbbab7",
+    "lemma": "дышать",
+    "weight": 75.1
+  },
+  {
+    "id": "candidate-lex-568bad40741f77f892f01a9a",
+    "lemma": "удар",
+    "weight": 75.1
+  },
+  {
+    "id": "ru-action-20261109-0092",
+    "lemma": "молчать",
+    "weight": 75.05
+  },
+  {
     "id": "candidate-lex-ebac53416d04018f374f587f",
     "lemma": "вкусно",
     "weight": 75
@@ -48,6 +63,11 @@
     "id": "ru-noun-20261109-0061",
     "lemma": "суп",
     "weight": 74.61
+  },
+  {
+    "id": "candidate-lex-0832e3d19a111938a0a60c53",
+    "lemma": "начало",
+    "weight": 74.6
   },
   {
     "id": "lex-v2-d0b6d0b5d0bdd189d0b8d0bdd0b0",
@@ -178,25 +198,5 @@
     "id": "ru-home-20261105-6e538a00",
     "lemma": "туалет",
     "weight": 73.9
-  },
-  {
-    "id": "candidate-lex-84a36b58a78b75dc1412569c",
-    "lemma": "важно",
-    "weight": 73.89
-  },
-  {
-    "id": "ru-action-20261109-0198",
-    "lemma": "слышать",
-    "weight": 73.85
-  },
-  {
-    "id": "lex-v2-d0bad0bed181d182d18c",
-    "lemma": "кость",
-    "weight": 73.82
-  },
-  {
-    "id": "candidate-lex-5b0be2dccc99557da9599b51",
-    "lemma": "конец",
-    "weight": 73.8
   }
 ]

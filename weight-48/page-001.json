@@ -77,7 +77,9 @@
     "weight": 48,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Человек/Профессии"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -181,7 +183,9 @@
     "weight": 48,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Общество и окружающая среда/Город и село/Здания и учреждения"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -215,7 +219,9 @@
     "weight": 48,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Математические представления/Числа и счёт/Понятия"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -381,11 +387,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 1,
+      "total": 2,
       "by_type": {
-        "dwells_in": 1
+        "dwells_in": 2
       },
-      "verified": 1,
+      "verified": 2,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

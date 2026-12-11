@@ -171,8 +171,8 @@
       "Животный мир/Птицы/Другие"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": "needs_review",
       "draft_tokens": false
@@ -183,7 +183,7 @@
       "draft_status": "candidate_needs_review"
     },
     "metadata_status": {
-      "speech": "pending_automatic_analysis",
+      "speech": "automatic_candidate_needs_review",
       "forms": "automatic_candidate_needs_review"
     },
     "syllable_type": null,
@@ -210,8 +210,8 @@
       "Действия/Ремонт"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": "needs_review",
       "draft_tokens": false
@@ -222,7 +222,7 @@
       "draft_status": "candidate_needs_review"
     },
     "metadata_status": {
-      "speech": "pending_automatic_analysis",
+      "speech": "automatic_candidate_needs_review",
       "forms": "automatic_candidate_needs_review",
       "lexical": "editorial_draft"
     },
@@ -286,8 +286,8 @@
       "Дом и быт/Бытовая техника и электроника/Кухонная техника"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": "needs_review",
       "draft_tokens": false
@@ -298,7 +298,7 @@
       "draft_status": "candidate_needs_review"
     },
     "metadata_status": {
-      "speech": "pending_automatic_analysis",
+      "speech": "automatic_candidate_needs_review",
       "forms": "automatic_candidate_needs_review"
     },
     "syllable_type": null,

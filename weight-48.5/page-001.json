@@ -9,8 +9,8 @@
       "Действия"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -20,7 +20,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -39,7 +41,9 @@
     "weight": 48.5,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Животный мир/Вспомогательные/Покровы животных"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -145,7 +149,9 @@
     "weight": 48.5,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Человек/Части тела/Тело и конечности"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -179,7 +185,9 @@
     "weight": 48.5,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Общество и окружающая среда/Город и село/Улицы и общественные пространства"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -249,7 +257,9 @@
     "weight": 48.5,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Человек/Люди/Семья"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,

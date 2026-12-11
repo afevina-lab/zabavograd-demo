@@ -41,7 +41,9 @@
     "weight": 46.37,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Человек/Вспомогательные/Физиологические проявления"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,

@@ -9,8 +9,8 @@
       "Наречия"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -20,7 +20,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -145,7 +147,9 @@
     "weight": 45.8,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Животный мир/Вспомогательные/Части тела животных"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -317,11 +321,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 1,
+      "total": 2,
       "by_type": {
-        "used_for": 1
+        "used_for": 1,
+        "needs_tool": 1
       },
-      "verified": 1,
+      "verified": 2,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -442,14 +447,15 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 9,
+      "total": 11,
       "by_type": {
         "is_a": 1,
         "dwells_in": 1,
         "possibly_does": 6,
-        "typically_does": 1
+        "typically_does": 1,
+        "eats": 2
       },
-      "verified": 8,
+      "verified": 10,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

@@ -1,5 +1,70 @@
 [
   {
+    "id": "core-lex-86b7485b64af210e9db2f3cb",
+    "lemma": "откуда",
+    "weight": 69.3
+  },
+  {
+    "id": "modular-noun-f0dd6315c85b71c705f426c6",
+    "lemma": "колесо",
+    "weight": 69.3
+  },
+  {
+    "id": "ru-attr-20261109-115",
+    "lemma": "громко",
+    "weight": 69.3
+  },
+  {
+    "id": "ru-attr-20261109-137",
+    "lemma": "внизу",
+    "weight": 69.27
+  },
+  {
+    "id": "ru-attr-20261109-152",
+    "lemma": "высоко",
+    "weight": 69.25
+  },
+  {
+    "id": "candidate-lex-3203f0abb18b2e3099876d34",
+    "lemma": "падение",
+    "weight": 69.2
+  },
+  {
+    "id": "candidate-lex-6c72ce5a3a3eb1eaa6ba184f",
+    "lemma": "чуть",
+    "weight": 69.2
+  },
+  {
+    "id": "ru-noun-extra-20261109-025",
+    "lemma": "школа",
+    "weight": 69.2
+  },
+  {
+    "id": "ru-home-20261105-383c63b3",
+    "lemma": "мыло",
+    "weight": 69.19
+  },
+  {
+    "id": "ru-home-20261105-e096449e",
+    "lemma": "часы",
+    "weight": 69.18
+  },
+  {
+    "id": "candidate-lex-03fab265d37eb68b3b87ee99",
+    "lemma": "прийти",
+    "weight": 69.1
+  },
+  {
+    "id": "candidate-lex-70df7085b658d355ef7144fa",
+    "lemma": "выход",
+    "weight": 69.1
+  },
+  {
+    "id": "candidate-lex-bfdabfe0ebbdc6872f259db5",
+    "lemma": "отлично",
+    "weight": 69.1
+  },
+  {
     "id": "candidate-lex-eb214e4fc1ec80517312c345",
     "lemma": "кино",
     "weight": 69.1
@@ -133,70 +198,5 @@
     "id": "lex-v2-d183d0bbd18bd0b1d0bad0b0",
     "lemma": "улыбка",
     "weight": 68.53
-  },
-  {
-    "id": "candidate-lex-1c8cff367c69f64c6a40d016",
-    "lemma": "наверх",
-    "weight": 68.5
-  },
-  {
-    "id": "candidate-lex-bea00f21fa75f7e24ee2ae82",
-    "lemma": "покупать",
-    "weight": 68.5
-  },
-  {
-    "id": "candidate-lex-fbacf4e7ffb74408348167d7",
-    "lemma": "точно",
-    "weight": 68.5
-  },
-  {
-    "id": "ru-home-20261105-a7f282c0",
-    "lemma": "нож",
-    "weight": 68.5
-  },
-  {
-    "id": "ru-new-20261102-0049",
-    "lemma": "размер",
-    "weight": 68.5
-  },
-  {
-    "id": "ru-noun-extra-20261109-047",
-    "lemma": "бумага",
-    "weight": 68.5
-  },
-  {
-    "id": "ru-r-083",
-    "lemma": "торт",
-    "weight": 68.43
-  },
-  {
-    "id": "candidate-lex-7d8a62da2e08a543e53ddda4",
-    "lemma": "включить",
-    "weight": 68.41
-  },
-  {
-    "id": "candidate-lex-ee8761834c8036d499f5f58a",
-    "lemma": "история",
-    "weight": 68.41
-  },
-  {
-    "id": "ru-action-20261109-0106",
-    "lemma": "нести",
-    "weight": 68.41
-  },
-  {
-    "id": "candidate-lex-0a46f49ce0db7120a8d584d7",
-    "lemma": "зверь",
-    "weight": 68.4
-  },
-  {
-    "id": "candidate-lex-b6510610b5302a17549081c6",
-    "lemma": "обнять",
-    "weight": 68.4
-  },
-  {
-    "id": "ru-action-20261109-0135",
-    "lemma": "повторять",
-    "weight": 68.4
   }
 ]

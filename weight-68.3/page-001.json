@@ -62,14 +62,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 9,
+      "total": 10,
       "by_type": {
         "is_a": 2,
         "same_root": 4,
         "typically_does": 2,
-        "eats": 1
+        "eats": 2
       },
-      "verified": 7,
+      "verified": 8,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

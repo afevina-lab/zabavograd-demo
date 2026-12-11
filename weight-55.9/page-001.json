@@ -111,7 +111,9 @@
     "weight": 55.9,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Природа и окружающий мир/Звуки"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -181,7 +183,9 @@
     "weight": 55.9,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Расширенный словарь/Материалы и детали"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -215,7 +219,9 @@
     "weight": 55.9,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Общество и окружающая среда/Город и село/Сельская местность"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -427,13 +433,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 4,
+      "total": 5,
       "by_type": {
         "is_a": 1,
         "same_root": 1,
-        "typically_does": 2
+        "typically_does": 2,
+        "needs_tool": 1
       },
-      "verified": 3,
+      "verified": 4,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -493,8 +500,8 @@
       "Действия/Повседневные действия/Действия с предметами"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": "needs_review",
       "draft_tokens": false
@@ -505,7 +512,7 @@
       "draft_status": "candidate_needs_review"
     },
     "metadata_status": {
-      "speech": "pending_automatic_analysis",
+      "speech": "automatic_candidate_needs_review",
       "forms": "automatic_candidate_needs_review"
     },
     "syllable_type": null,

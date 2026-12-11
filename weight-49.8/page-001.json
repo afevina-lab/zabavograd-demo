@@ -41,7 +41,9 @@
     "weight": 49.8,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Общество и окружающая среда/Транспорт и специальная техника/Дорожные понятия"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -79,8 +81,8 @@
       "Действия"
     ],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -90,7 +92,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -109,7 +113,9 @@
     "weight": 49.8,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Математические представления/Величина"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -143,7 +149,9 @@
     "weight": 49.8,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Математические представления/Числа и счёт/Понятия"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,

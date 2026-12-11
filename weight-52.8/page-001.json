@@ -217,7 +217,9 @@
     "weight": 52.8,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Животный мир/Вспомогательные/Части тела животных"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -235,9 +237,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 6,
+      "by_type": {
+        "part_of": 6
+      },
+      "verified": 6,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

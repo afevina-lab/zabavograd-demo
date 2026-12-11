@@ -1,5 +1,20 @@
 [
   {
+    "id": "ru-attr-20261109-065",
+    "lemma": "добрый",
+    "weight": 79.5
+  },
+  {
+    "id": "ru-attr-20261109-109",
+    "lemma": "хороший",
+    "weight": 79.5
+  },
+  {
+    "id": "ru-attr-20261109-116",
+    "lemma": "тихо",
+    "weight": 79.5
+  },
+  {
     "id": "ru-attr-20261109-148",
     "lemma": "туда",
     "weight": 79.4
@@ -183,20 +198,5 @@
     "id": "core-lex-c0e4943ac58b9f29eeec3cfa",
     "lemma": "кто-то",
     "weight": 77.8
-  },
-  {
-    "id": "ru-r-add-d183d182d180d0be",
-    "lemma": "утро",
-    "weight": 77.8
-  },
-  {
-    "id": "ru-action-20261109-0214",
-    "lemma": "стоять",
-    "weight": 77.75
-  },
-  {
-    "id": "candidate-lex-e2f476cc55874597b5f96f3b",
-    "lemma": "дед",
-    "weight": 77.7
   }
 ]

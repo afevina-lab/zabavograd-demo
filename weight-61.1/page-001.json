@@ -95,9 +95,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 2,
+      "by_type": {
+        "dwells_in": 2
+      },
+      "verified": 2,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -176,11 +178,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 1,
+      "total": 2,
       "by_type": {
-        "is_a": 1
+        "is_a": 1,
+        "eats": 1
       },
-      "verified": 0,
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

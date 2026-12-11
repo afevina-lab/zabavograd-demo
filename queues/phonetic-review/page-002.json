@@ -60,6 +60,11 @@
     "weight": 85.04
   },
   {
+    "id": "candidate-lex-9debd972f5f67e9912ae9dba",
+    "lemma": "мало",
+    "weight": 85
+  },
+  {
     "id": "modular-noun-0933c980d18a1e578ec4cf10",
     "lemma": "шар",
     "weight": 85
@@ -108,6 +113,11 @@
     "id": "lex-v2-d181d18bd0bd",
     "lemma": "сын",
     "weight": 84.5
+  },
+  {
+    "id": "candidate-lex-ac50d4c9ac8cc5b86a69324d",
+    "lemma": "второй",
+    "weight": 84.3
   },
   {
     "id": "ru-new-20261102-0062",
@@ -188,15 +198,5 @@
     "id": "lex-v2-d0b1d0b0d0b1d183d188d0bad0b0",
     "lemma": "бабушка",
     "weight": 82.95
-  },
-  {
-    "id": "core-lex-dbb4382ac6ed2ff389263e68",
-    "lemma": "куда",
-    "weight": 82.9
-  },
-  {
-    "id": "ru-r-extra-025",
-    "lemma": "рот",
-    "weight": 82.9
   }
 ]

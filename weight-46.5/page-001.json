@@ -5,7 +5,9 @@
     "weight": 46.5,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Человек/Профессии/Музыканты"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -41,7 +43,9 @@
     "weight": 46.5,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Природа и окружающий мир/Природные объекты"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,

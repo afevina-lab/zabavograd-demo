@@ -1,5 +1,65 @@
 [
   {
+    "id": "ru-noun-20261109-0067",
+    "lemma": "автомобиль",
+    "weight": 69.8
+  },
+  {
+    "id": "ru-r-014",
+    "lemma": "горка",
+    "weight": 69.8
+  },
+  {
+    "id": "candidate-lex-7db7f26beff75b5583b76fc1",
+    "lemma": "смерть",
+    "weight": 69.79
+  },
+  {
+    "id": "candidate-lex-57a2a0052866038c347a0054",
+    "lemma": "команда",
+    "weight": 69.7
+  },
+  {
+    "id": "candidate-lex-711d7bb26ebc46b522f97023",
+    "lemma": "узнать",
+    "weight": 69.7
+  },
+  {
+    "id": "candidate-lex-8aca9585816b9d80e0c5a991",
+    "lemma": "постоянно",
+    "weight": 69.7
+  },
+  {
+    "id": "core-lex-1d5ef0395dfc52d997ed128b",
+    "lemma": "мимо",
+    "weight": 69.7
+  },
+  {
+    "id": "modular-noun-1c76dc1f7979ef34ee06294d",
+    "lemma": "зима",
+    "weight": 69.7
+  },
+  {
+    "id": "ru-action-20261109-0012",
+    "lemma": "вставать",
+    "weight": 69.7
+  },
+  {
+    "id": "ru-attr-20261109-139",
+    "lemma": "справа",
+    "weight": 69.7
+  },
+  {
+    "id": "ru-noun-20261109-0058",
+    "lemma": "чай",
+    "weight": 69.7
+  },
+  {
+    "id": "candidate-lex-ebb24bc123731620e21cd988",
+    "lemma": "обратно",
+    "weight": 69.63
+  },
+  {
     "id": "candidate-lex-be6731ccd51fc6b19c8936b3",
     "lemma": "пешком",
     "weight": 69.61
@@ -52,6 +112,11 @@
   {
     "id": "ru-action-20261109-0216",
     "lemma": "считать",
+    "weight": 69.5
+  },
+  {
+    "id": "ru-action-20261109-0217",
+    "lemma": "танцевать",
     "weight": 69.5
   },
   {
@@ -133,70 +198,5 @@
     "id": "candidate-lex-61cb45913c002f28fea3bd28",
     "lemma": "жалко",
     "weight": 69.3
-  },
-  {
-    "id": "core-lex-86b7485b64af210e9db2f3cb",
-    "lemma": "откуда",
-    "weight": 69.3
-  },
-  {
-    "id": "modular-noun-f0dd6315c85b71c705f426c6",
-    "lemma": "колесо",
-    "weight": 69.3
-  },
-  {
-    "id": "ru-attr-20261109-115",
-    "lemma": "громко",
-    "weight": 69.3
-  },
-  {
-    "id": "ru-attr-20261109-137",
-    "lemma": "внизу",
-    "weight": 69.27
-  },
-  {
-    "id": "ru-attr-20261109-152",
-    "lemma": "высоко",
-    "weight": 69.25
-  },
-  {
-    "id": "candidate-lex-3203f0abb18b2e3099876d34",
-    "lemma": "падение",
-    "weight": 69.2
-  },
-  {
-    "id": "candidate-lex-6c72ce5a3a3eb1eaa6ba184f",
-    "lemma": "чуть",
-    "weight": 69.2
-  },
-  {
-    "id": "ru-noun-extra-20261109-025",
-    "lemma": "школа",
-    "weight": 69.2
-  },
-  {
-    "id": "ru-home-20261105-383c63b3",
-    "lemma": "мыло",
-    "weight": 69.19
-  },
-  {
-    "id": "ru-home-20261105-e096449e",
-    "lemma": "часы",
-    "weight": 69.18
-  },
-  {
-    "id": "candidate-lex-03fab265d37eb68b3b87ee99",
-    "lemma": "прийти",
-    "weight": 69.1
-  },
-  {
-    "id": "candidate-lex-70df7085b658d355ef7144fa",
-    "lemma": "выход",
-    "weight": 69.1
-  },
-  {
-    "id": "candidate-lex-bfdabfe0ebbdc6872f259db5",
-    "lemma": "отлично",
-    "weight": 69.1
   }
 ]

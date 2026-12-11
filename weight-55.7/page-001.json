@@ -75,7 +75,9 @@
     "weight": 55.7,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Игры, творчество и увлечения/Спортивные занятия"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -238,13 +240,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 3,
+      "total": 4,
       "by_type": {
         "is_a": 1,
         "typically_does": 1,
-        "typically_has_property": 1
+        "typically_has_property": 1,
+        "eats": 1
       },
-      "verified": 2,
+      "verified": 3,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -361,12 +364,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 10,
+      "total": 11,
       "by_type": {
-        "made_from": 9,
+        "made_from": 10,
         "typically_has_property": 1
       },
-      "verified": 10,
+      "verified": 11,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

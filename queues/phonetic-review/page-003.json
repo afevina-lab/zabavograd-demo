@@ -1,5 +1,15 @@
 [
   {
+    "id": "core-lex-dbb4382ac6ed2ff389263e68",
+    "lemma": "куда",
+    "weight": 82.9
+  },
+  {
+    "id": "ru-r-extra-025",
+    "lemma": "рот",
+    "weight": 82.9
+  },
+  {
     "id": "candidate-lex-91723f4a781196bd1eacef40",
     "lemma": "место",
     "weight": 82.7
@@ -110,6 +120,11 @@
     "weight": 80.7
   },
   {
+    "id": "modular-noun-9f93793ced4e91e368f5703e",
+    "lemma": "деньги",
+    "weight": 80.7
+  },
+  {
     "id": "ru-r-add-d0bfd180d0bed0b4d183d0bad182d18b",
     "lemma": "продукты",
     "weight": 80.7
@@ -183,20 +198,5 @@
     "id": "ru-home-20261105-f31fd446",
     "lemma": "дверь",
     "weight": 79.56
-  },
-  {
-    "id": "ru-attr-20261109-065",
-    "lemma": "добрый",
-    "weight": 79.5
-  },
-  {
-    "id": "ru-attr-20261109-109",
-    "lemma": "хороший",
-    "weight": 79.5
-  },
-  {
-    "id": "ru-attr-20261109-116",
-    "lemma": "тихо",
-    "weight": 79.5
   }
 ]

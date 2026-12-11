@@ -77,8 +77,8 @@
     "pos": "noun",
     "categories": [],
     "phonetic": {
-      "status": "pending_automatic_analysis",
-      "stored_tokens": false,
+      "status": "automatic_candidate_needs_review",
+      "stored_tokens": true,
       "review_proposal": false,
       "draft_status": null,
       "draft_tokens": false
@@ -88,7 +88,9 @@
       "stored_candidate_forms": false,
       "draft_status": null
     },
-    "metadata_status": null,
+    "metadata_status": {
+      "speech": "automatic_candidate_needs_review"
+    },
     "syllable_type": null,
     "relation_counts": {
       "total": 0,
@@ -348,11 +350,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 1,
+      "total": 2,
       "by_type": {
-        "same_root": 1
+        "same_root": 1,
+        "antonym": 1
       },
-      "verified": 1,
+      "verified": 2,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -392,14 +395,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 5,
+      "total": 6,
       "by_type": {
-        "part_of": 1,
+        "part_of": 2,
         "typically_does": 1,
         "possibly_does": 2,
         "typically_has_property": 1
       },
-      "verified": 5,
+      "verified": 6,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

@@ -1,5 +1,110 @@
 [
   {
+    "id": "useful-20261113-d0b4d18bd0bc",
+    "lemma": "дым",
+    "weight": 64.3
+  },
+  {
+    "id": "ru-r-066",
+    "lemma": "роза",
+    "weight": 64.28
+  },
+  {
+    "id": "candidate-lex-21430ad0631149c83e1acafe",
+    "lemma": "ход",
+    "weight": 64.25
+  },
+  {
+    "id": "candidate-lex-1700ad65cd270666edc0d2a5",
+    "lemma": "вдруг",
+    "weight": 64.23
+  },
+  {
+    "id": "lex-v2-d0bfd0bed0bbd0b8d186d0b5d0b9d181d0bad0b8d0b9",
+    "lemma": "полицейский",
+    "weight": 64.23
+  },
+  {
+    "id": "lex-v2-d182d191d182d18f",
+    "lemma": "тётя",
+    "weight": 64.22
+  },
+  {
+    "id": "candidate-lex-03aeaf04a1f350acb81fc888",
+    "lemma": "нигде",
+    "weight": 64.2
+  },
+  {
+    "id": "ru-action-20261109-0065",
+    "lemma": "кататься",
+    "weight": 64.2
+  },
+  {
+    "id": "ru-noun-20261109-0029",
+    "lemma": "носок",
+    "weight": 64.2
+  },
+  {
+    "id": "ru-plant-20261104-d0b3d180d0b8d0b1",
+    "lemma": "гриб",
+    "weight": 64.2
+  },
+  {
+    "id": "ru-r-057",
+    "lemma": "радио",
+    "weight": 64.2
+  },
+  {
+    "id": "candidate-lex-1f801690907a28238d1f6401",
+    "lemma": "ночной",
+    "weight": 64.1
+  },
+  {
+    "id": "candidate-lex-7022c1586c0a4ee04d48d338",
+    "lemma": "мужик",
+    "weight": 64.1
+  },
+  {
+    "id": "candidate-lex-75a46f885b7b3ada71ada3b4",
+    "lemma": "чтение",
+    "weight": 64.1
+  },
+  {
+    "id": "candidate-lex-d750da1c8ac62e98f38034a7",
+    "lemma": "зачем-то",
+    "weight": 64.1
+  },
+  {
+    "id": "candidate-lex-fdd40e009cdc141f7d4fc508",
+    "lemma": "наказание",
+    "weight": 64.1
+  },
+  {
+    "id": "core-lex-875012e844d981dd060173a1",
+    "lemma": "среди",
+    "weight": 64.1
+  },
+  {
+    "id": "lex-v2-d0bad0bed0b6d0b0",
+    "lemma": "кожа",
+    "weight": 64.1
+  },
+  {
+    "id": "ru-attr-20261109-024",
+    "lemma": "широкий",
+    "weight": 64.1
+  },
+  {
+    "id": "ru-noun-20261109-0087",
+    "lemma": "больница",
+    "weight": 64.1
+  },
+  {
+    "id": "ru-noun-extra-20261109-015",
+    "lemma": "шоколад",
+    "weight": 64.1
+  },
+  {
     "id": "ru-pack77-20261125-roliki",
     "lemma": "ролики",
     "weight": 64.1
@@ -93,110 +198,5 @@
     "id": "ru-home-20261105-524ccbc8",
     "lemma": "чайник",
     "weight": 63.88
-  },
-  {
-    "id": "candidate-lex-7c088020da20fb0a60d1680a",
-    "lemma": "выключить",
-    "weight": 63.8
-  },
-  {
-    "id": "candidate-lex-83f7e2f18f49e23a94ce00ea",
-    "lemma": "природа",
-    "weight": 63.8
-  },
-  {
-    "id": "candidate-lex-ce6769bd7a0b8f50e32bc387",
-    "lemma": "задача",
-    "weight": 63.8
-  },
-  {
-    "id": "candidate-lex-df42fa3556f70af146272ea9",
-    "lemma": "разбить",
-    "weight": 63.8
-  },
-  {
-    "id": "lex-v2-d0bad0b8d182",
-    "lemma": "кит",
-    "weight": 63.8
-  },
-  {
-    "id": "lex-v2-d183d182d0bad0b0",
-    "lemma": "утка",
-    "weight": 63.8
-  },
-  {
-    "id": "ru-action-20261109-0136",
-    "lemma": "поднимать",
-    "weight": 63.8
-  },
-  {
-    "id": "ru-new-20261102-0046",
-    "lemma": "карта",
-    "weight": 63.8
-  },
-  {
-    "id": "ru-noun-20261109-0040",
-    "lemma": "пазл",
-    "weight": 63.8
-  },
-  {
-    "id": "ru-sem-20261105-f84f7551",
-    "lemma": "острый",
-    "weight": 63.8
-  },
-  {
-    "id": "candidate-lex-8c605c9e0accfff589bb77c2",
-    "lemma": "ряд",
-    "weight": 63.78
-  },
-  {
-    "id": "ru-action-20261109-0029",
-    "lemma": "дарить",
-    "weight": 63.74
-  },
-  {
-    "id": "ru-attr-20261109-153",
-    "lemma": "низко",
-    "weight": 63.74
-  },
-  {
-    "id": "ru-sem-20261105-b80cd8a9",
-    "lemma": "ломать",
-    "weight": 63.72
-  },
-  {
-    "id": "candidate-lex-22814de32ffc0c27dadbab86",
-    "lemma": "встретиться",
-    "weight": 63.71
-  },
-  {
-    "id": "candidate-lex-7c293461f25ce9808490976d",
-    "lemma": "ум",
-    "weight": 63.71
-  },
-  {
-    "id": "candidate-lex-36d8189b9f13cbd9c968c134",
-    "lemma": "наказать",
-    "weight": 63.7
-  },
-  {
-    "id": "candidate-lex-97192a147c8bf9e3247e76ae",
-    "lemma": "крепко",
-    "weight": 63.7
-  },
-  {
-    "id": "core-lex-4ad9ea719c4ab0872348fd9b",
-    "lemma": "никакой",
-    "weight": 63.7
-  },
-  {
-    "id": "ru-attr-20261109-060",
-    "lemma": "закрытый",
-    "weight": 63.7
-  },
-  {
-    "id": "ru-new-20261102-0059",
-    "lemma": "парковка",
-    "weight": 63.7
   }
 ]

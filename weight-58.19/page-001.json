@@ -26,12 +26,13 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 19,
+      "total": 20,
       "by_type": {
         "is_a": 17,
-        "made_from": 2
+        "made_from": 2,
+        "eats": 1
       },
-      "verified": 2,
+      "verified": 3,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

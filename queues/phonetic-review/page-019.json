@@ -1,5 +1,90 @@
 [
   {
+    "id": "candidate-lex-75c88b901bc50bc128fe3f15",
+    "lemma": "автор",
+    "weight": 66.44
+  },
+  {
+    "id": "candidate-lex-593623ccce0060db952eebce",
+    "lemma": "желание",
+    "weight": 66.41
+  },
+  {
+    "id": "candidate-lex-165eb15b00ac2ebb235716e3",
+    "lemma": "любимый",
+    "weight": 66.4
+  },
+  {
+    "id": "candidate-lex-1c57655a31e5deef67074215",
+    "lemma": "вернуть",
+    "weight": 66.4
+  },
+  {
+    "id": "candidate-lex-718b86fb9a5b0aaf925b30e3",
+    "lemma": "нарисовать",
+    "weight": 66.4
+  },
+  {
+    "id": "candidate-lex-b8022a64dffc675e3fdb3035",
+    "lemma": "забрать",
+    "weight": 66.4
+  },
+  {
+    "id": "candidate-lex-f375e5a0f8e53640b77c254f",
+    "lemma": "написать",
+    "weight": 66.4
+  },
+  {
+    "id": "lex-v2-d185d183d0b4d0bed0b6d0bdd0b8d0ba",
+    "lemma": "художник",
+    "weight": 66.4
+  },
+  {
+    "id": "ru-action-20261109-0014",
+    "lemma": "входить",
+    "weight": 66.4
+  },
+  {
+    "id": "ru-attr-20261109-006",
+    "lemma": "жёлтый",
+    "weight": 66.4
+  },
+  {
+    "id": "ru-new-20261102-0061",
+    "lemma": "подруга",
+    "weight": 66.4
+  },
+  {
+    "id": "ru-new-20261102-0107",
+    "lemma": "январь",
+    "weight": 66.4
+  },
+  {
+    "id": "ru-sense-20261105-kist-tool",
+    "lemma": "кисть",
+    "weight": 66.39
+  },
+  {
+    "id": "candidate-lex-71ea278c3616cc7a58b98ea6",
+    "lemma": "остаться",
+    "weight": 66.36
+  },
+  {
+    "id": "ru-attr-20261109-023",
+    "lemma": "короткий",
+    "weight": 66.33
+  },
+  {
+    "id": "ru-new-20261102-0009",
+    "lemma": "гроза",
+    "weight": 66.32
+  },
+  {
+    "id": "candidate-lex-96a5ac1e4f88f485df782255",
+    "lemma": "красота",
+    "weight": 66.31
+  },
+  {
     "id": "candidate-lex-54a747a5441209069ed7e7a6",
     "lemma": "придумать",
     "weight": 66.3
@@ -18,6 +103,11 @@
     "id": "ru-new-20261102-0067",
     "lemma": "страна",
     "weight": 66.28
+  },
+  {
+    "id": "candidate-lex-7515d0beb70ec60f3fef1102",
+    "lemma": "шоу",
+    "weight": 66.21
   },
   {
     "id": "candidate-lex-b8285b109fdc0e95aa318bd1",
@@ -108,95 +198,5 @@
     "id": "ru-sem-20261105-8678262e",
     "lemma": "гладить",
     "weight": 66.04
-  },
-  {
-    "id": "ru-new-20261102-0008",
-    "lemma": "прогулка",
-    "weight": 66.03
-  },
-  {
-    "id": "candidate-lex-88090f68dddb2cb9cfa52b0d",
-    "lemma": "сколько-нибудь",
-    "weight": 66.01
-  },
-  {
-    "id": "candidate-lex-9d372aac6b50fce41076cd49",
-    "lemma": "прекрасно",
-    "weight": 66.01
-  },
-  {
-    "id": "candidate-lex-54f7f69c2cda4a1b8553a9f8",
-    "lemma": "выехать",
-    "weight": 66
-  },
-  {
-    "id": "ru-action-20261109-0085",
-    "lemma": "ловить",
-    "weight": 66
-  },
-  {
-    "id": "candidate-lex-b0c31700206232cb786fcdbd",
-    "lemma": "пара",
-    "weight": 65.99
-  },
-  {
-    "id": "candidate-lex-b8721d4bcccfd3c89a111845",
-    "lemma": "жаловаться",
-    "weight": 65.99
-  },
-  {
-    "id": "ru-r-039",
-    "lemma": "кран",
-    "weight": 65.96
-  },
-  {
-    "id": "candidate-lex-fa1af36c8b42e808b51b26c3",
-    "lemma": "откуда-то",
-    "weight": 65.91
-  },
-  {
-    "id": "candidate-lex-3c9ea5696a9861a93ebcdfd4",
-    "lemma": "столько",
-    "weight": 65.9
-  },
-  {
-    "id": "candidate-lex-3f6fef2fa29f7b60565e96ae",
-    "lemma": "сложный",
-    "weight": 65.9
-  },
-  {
-    "id": "candidate-lex-79275d707a4b982b6e248520",
-    "lemma": "погулять",
-    "weight": 65.9
-  },
-  {
-    "id": "candidate-lex-8b8d91c9bbc660573a4bea41",
-    "lemma": "парень",
-    "weight": 65.9
-  },
-  {
-    "id": "ru-noun-extra-20261109-043",
-    "lemma": "альбом",
-    "weight": 65.9
-  },
-  {
-    "id": "candidate-lex-bbb0c979c535d2915e263aa4",
-    "lemma": "встретить",
-    "weight": 65.89
-  },
-  {
-    "id": "ru-action-20261109-0040",
-    "lemma": "ездить",
-    "weight": 65.89
-  },
-  {
-    "id": "ru-home-20261105-259cc695",
-    "lemma": "тарелка",
-    "weight": 65.89
-  },
-  {
-    "id": "candidate-lex-3e8c338612f32ca663dc5042",
-    "lemma": "количество",
-    "weight": 65.84
   }
 ]

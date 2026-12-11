@@ -55,16 +55,6 @@
     "weight": 85.71
   },
   {
-    "id": "candidate-lex-9debd972f5f67e9912ae9dba",
-    "lemma": "мало",
-    "weight": 85
-  },
-  {
-    "id": "candidate-lex-ac50d4c9ac8cc5b86a69324d",
-    "lemma": "второй",
-    "weight": 84.3
-  },
-  {
     "id": "core-lex-ab443dfb7bca7e4923c4b4c5",
     "lemma": "из",
     "weight": 83.04
@@ -88,11 +78,6 @@
     "id": "core-lex-c1231a749d1049fc4d7a5e93",
     "lemma": "бы",
     "weight": 81.14
-  },
-  {
-    "id": "modular-noun-9f93793ced4e91e368f5703e",
-    "lemma": "деньги",
-    "weight": 80.7
   },
   {
     "id": "core-lex-5fbec2d5f4c030efe327efd1",
@@ -185,18 +170,33 @@
     "weight": 74.68
   },
   {
-    "id": "candidate-lex-0832e3d19a111938a0a60c53",
-    "lemma": "начало",
-    "weight": 74.6
-  },
-  {
     "id": "core-lex-5a4aaa5a3655445b7b1ae9f2",
     "lemma": "через",
     "weight": 72.97
   },
   {
-    "id": "ru-action-20261109-0128",
-    "lemma": "писать",
-    "weight": 72.86
+    "id": "core-lex-4653e311c07a650893938610",
+    "lemma": "из-за",
+    "weight": 72.35
+  },
+  {
+    "id": "core-lex-008f5613ad830ae8e853d911",
+    "lemma": "же",
+    "weight": 71.88
+  },
+  {
+    "id": "image-pack-20261209-form-356c0a4b3c300711b559",
+    "lemma": "животные",
+    "weight": 71.3
+  },
+  {
+    "id": "candidate-lex-bd07067e9c84836c1778f576",
+    "lemma": "трусы",
+    "weight": 71.12
+  },
+  {
+    "id": "core-lex-47f9e86d2dff55265aeb348b",
+    "lemma": "про",
+    "weight": 70.92
   }
 ]

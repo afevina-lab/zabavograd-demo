@@ -31,12 +31,13 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 27,
+      "total": 32,
       "by_type": {
         "is_a": 24,
-        "same_root": 3
+        "same_root": 3,
+        "eats": 5
       },
-      "verified": 3,
+      "verified": 8,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

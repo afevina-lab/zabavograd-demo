@@ -248,11 +248,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 1,
+      "total": 2,
       "by_type": {
-        "part_of": 1
+        "part_of": 1,
+        "eats": 1
       },
-      "verified": 1,
+      "verified": 2,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -384,14 +385,15 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 10,
+      "total": 11,
       "by_type": {
         "is_a": 2,
         "typically_does": 2,
         "possibly_does": 5,
-        "typically_has_property": 1
+        "typically_has_property": 1,
+        "part_of": 1
       },
-      "verified": 8,
+      "verified": 9,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

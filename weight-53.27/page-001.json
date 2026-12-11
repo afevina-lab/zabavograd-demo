@@ -5,7 +5,9 @@
     "weight": 53.27,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Животный мир/Другие беспозвоночные"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -23,11 +25,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 2,
+      "total": 4,
       "by_type": {
-        "eats": 2
+        "eats": 4
       },
-      "verified": 2,
+      "verified": 4,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

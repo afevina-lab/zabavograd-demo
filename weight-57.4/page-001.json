@@ -41,7 +41,9 @@
     "weight": 57.4,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Общество и окружающая среда/Транспорт и специальная техника/Дорожные понятия"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -166,14 +168,15 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 9,
+      "total": 10,
       "by_type": {
         "is_a": 2,
         "typically_does": 1,
         "possibly_does": 5,
-        "eats": 1
+        "eats": 1,
+        "dwells_in": 1
       },
-      "verified": 7,
+      "verified": 8,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -290,9 +293,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 1,
+      "by_type": {
+        "antonym": 1
+      },
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

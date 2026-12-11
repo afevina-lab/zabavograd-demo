@@ -62,7 +62,7 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 13,
+      "total": 14,
       "by_type": {
         "animal_family": 1,
         "is_a": 2,
@@ -70,9 +70,10 @@
         "produces": 1,
         "possibly_does": 5,
         "typically_does": 1,
-        "eats": 2
+        "eats": 2,
+        "part_of": 1
       },
-      "verified": 10,
+      "verified": 11,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

@@ -5,7 +5,9 @@
     "weight": 45.42,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Человек/Здоровье/Лекарства и медицинские принадлежности"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,

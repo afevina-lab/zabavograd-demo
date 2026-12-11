@@ -1,5 +1,55 @@
 [
   {
+    "id": "ru-new-20261102-0081",
+    "lemma": "прыгать",
+    "weight": 71.16
+  },
+  {
+    "id": "lex-v2-d0b2d0bed0b4d0b8d182d0b5d0bbd18c",
+    "lemma": "водитель",
+    "weight": 71.15
+  },
+  {
+    "id": "candidate-lex-e39eff66d610eae99697847f",
+    "lemma": "крик",
+    "weight": 71.1
+  },
+  {
+    "id": "ru-attr-20261109-089",
+    "lemma": "детский",
+    "weight": 71.1
+  },
+  {
+    "id": "ru-noun-20261109-0085",
+    "lemma": "магазин",
+    "weight": 71.06
+  },
+  {
+    "id": "lex-v2-d0bfd180d0b8d0bdd186d0b5d181d181d0b0",
+    "lemma": "принцесса",
+    "weight": 71
+  },
+  {
+    "id": "lex-v2-d180d0b5d0b1d191d0bdd0bed0ba",
+    "lemma": "ребёнок",
+    "weight": 71
+  },
+  {
+    "id": "ru-action-20261109-0086",
+    "lemma": "ложиться",
+    "weight": 71
+  },
+  {
+    "id": "ru-action-20261109-0246",
+    "lemma": "читать",
+    "weight": 71
+  },
+  {
+    "id": "ru-attr-20261109-030",
+    "lemma": "круглый",
+    "weight": 71
+  },
+  {
     "id": "ru-home-20261105-c54e368a",
     "lemma": "диван",
     "weight": 71
@@ -140,63 +190,13 @@
     "weight": 70.4
   },
   {
+    "id": "candidate-lex-743179b735f3a4970ef36c44",
+    "lemma": "честно",
+    "weight": 70.4
+  },
+  {
     "id": "core-lex-95638aaf1961ca6457ae565b",
     "lemma": "вместо",
     "weight": 70.4
-  },
-  {
-    "id": "lex-v2-d0b3d183d0b1d18b",
-    "lemma": "губы",
-    "weight": 70.4
-  },
-  {
-    "id": "ru-home-20261105-769360c2",
-    "lemma": "детская",
-    "weight": 70.4
-  },
-  {
-    "id": "candidate-lex-6e9df6b20d8988025ae831dc",
-    "lemma": "бить",
-    "weight": 70.38
-  },
-  {
-    "id": "ru-attr-20261109-156",
-    "lemma": "раньше",
-    "weight": 70.32
-  },
-  {
-    "id": "candidate-lex-03a7d4afe8f1205a7a751d65",
-    "lemma": "уехать",
-    "weight": 70.3
-  },
-  {
-    "id": "candidate-lex-22fc5dcfb878280b43cb2e8b",
-    "lemma": "ясно",
-    "weight": 70.3
-  },
-  {
-    "id": "candidate-lex-4b742b296081bf4c0ef9ce0c",
-    "lemma": "рассказать",
-    "weight": 70.3
-  },
-  {
-    "id": "candidate-lex-9e8d8b4a9b5d07ecf254b7ee",
-    "lemma": "младший",
-    "weight": 70.3
-  },
-  {
-    "id": "core-lex-1d06737648ed8a0031c84f41",
-    "lemma": "вперёд",
-    "weight": 70.3
-  },
-  {
-    "id": "ru-action-20261109-0047",
-    "lemma": "забывать",
-    "weight": 70.3
-  },
-  {
-    "id": "ru-new-20261102-0118",
-    "lemma": "понедельник",
-    "weight": 70.3
   }
 ]

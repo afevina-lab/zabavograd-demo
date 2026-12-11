@@ -1,5 +1,95 @@
 [
   {
+    "id": "candidate-lex-2cf8215b1cbf2270ee0e5328",
+    "lemma": "тишина",
+    "weight": 65.6
+  },
+  {
+    "id": "lex-v2-d0bad0bed0bbd0b5d0bdd0be",
+    "lemma": "колено",
+    "weight": 65.6
+  },
+  {
+    "id": "ru-action-20261109-0202",
+    "lemma": "снимать",
+    "weight": 65.6
+  },
+  {
+    "id": "ru-noun-extra-20261109-005",
+    "lemma": "кофе",
+    "weight": 65.59
+  },
+  {
+    "id": "lex-v2-d0bbd0b0d0b4d0bed0bdd18c",
+    "lemma": "ладонь",
+    "weight": 65.57
+  },
+  {
+    "id": "lex-v2-d0bad0bed0b7d0b0",
+    "lemma": "коза",
+    "weight": 65.56
+  },
+  {
+    "id": "candidate-lex-a01edb8ebf02684b25fc8c05",
+    "lemma": "детство",
+    "weight": 65.55
+  },
+  {
+    "id": "core-lex-a4f180a137f5aaf325df7106",
+    "lemma": "возле",
+    "weight": 65.54
+  },
+  {
+    "id": "modular-noun-51cdccb8236d89f32d3da689",
+    "lemma": "класс",
+    "weight": 65.53
+  },
+  {
+    "id": "ru-home-20261105-515322e7",
+    "lemma": "коридор",
+    "weight": 65.51
+  },
+  {
+    "id": "candidate-lex-364089f466048c2d226ebc5c",
+    "lemma": "неделя",
+    "weight": 65.5
+  },
+  {
+    "id": "candidate-lex-46cb48fe917339e7517b8d78",
+    "lemma": "лечиться",
+    "weight": 65.5
+  },
+  {
+    "id": "candidate-lex-7b56e8c07f28e89ce494f182",
+    "lemma": "лечение",
+    "weight": 65.5
+  },
+  {
+    "id": "candidate-lex-ab59efec44496def916b569b",
+    "lemma": "обмен",
+    "weight": 65.5
+  },
+  {
+    "id": "ru-attr-20261109-022",
+    "lemma": "длинный",
+    "weight": 65.5
+  },
+  {
+    "id": "ru-r-051",
+    "lemma": "озеро",
+    "weight": 65.5
+  },
+  {
+    "id": "ru-new-20261108-114d668efa",
+    "lemma": "куст",
+    "weight": 65.43
+  },
+  {
+    "id": "candidate-lex-9d1209dae0483831ad44f7bf",
+    "lemma": "порядок",
+    "weight": 65.42
+  },
+  {
     "id": "candidate-lex-e9b334511b7012cb01566618",
     "lemma": "неплохо",
     "weight": 65.41
@@ -12,6 +102,11 @@
   {
     "id": "candidate-lex-a00cc084a9b46f8f96764b5a",
     "lemma": "рана",
+    "weight": 65.4
+  },
+  {
+    "id": "ru-action-20261109-0149",
+    "lemma": "приглашать",
     "weight": 65.4
   },
   {
@@ -103,100 +198,5 @@
     "id": "candidate-lex-23bc8573d4e6f6b03f55fbb1",
     "lemma": "движение",
     "weight": 65.1
-  },
-  {
-    "id": "candidate-lex-56bc9679daf166ea22ff7c56",
-    "lemma": "обидеть",
-    "weight": 65.1
-  },
-  {
-    "id": "ru-attr-20261109-059",
-    "lemma": "открытый",
-    "weight": 65.1
-  },
-  {
-    "id": "candidate-lex-b624b2da765a4ff898c1abd9",
-    "lemma": "качели",
-    "weight": 65.05
-  },
-  {
-    "id": "candidate-lex-10f61602fb9801949a043122",
-    "lemma": "запрет",
-    "weight": 65.02
-  },
-  {
-    "id": "candidate-lex-2a0eea1183c4f3cc62bc05be",
-    "lemma": "недолго",
-    "weight": 65
-  },
-  {
-    "id": "lex-v2-d183d0b6",
-    "lemma": "уж",
-    "weight": 65
-  },
-  {
-    "id": "ru-home-20261105-57fec3cd",
-    "lemma": "ванна",
-    "weight": 65
-  },
-  {
-    "id": "ru-noun-20261109-0022",
-    "lemma": "кеды",
-    "weight": 65
-  },
-  {
-    "id": "ru-action-20261109-0239",
-    "lemma": "учиться",
-    "weight": 64.95
-  },
-  {
-    "id": "candidate-lex-42f0d20bb617c3e5c0b6a5a4",
-    "lemma": "иметь",
-    "weight": 64.92
-  },
-  {
-    "id": "ru-new-20261102-0119",
-    "lemma": "вторник",
-    "weight": 64.92
-  },
-  {
-    "id": "candidate-lex-8d0d3863cef9cb1469f87938",
-    "lemma": "зайти",
-    "weight": 64.9
-  },
-  {
-    "id": "candidate-lex-bc92d3ff42cab9d6095d2c09",
-    "lemma": "край",
-    "weight": 64.9
-  },
-  {
-    "id": "lex-v2-d0b1d18bd0ba",
-    "lemma": "бык",
-    "weight": 64.9
-  },
-  {
-    "id": "ru-action-20261109-0153",
-    "lemma": "приходить",
-    "weight": 64.9
-  },
-  {
-    "id": "ru-noun-20261109-0095",
-    "lemma": "песок",
-    "weight": 64.9
-  },
-  {
-    "id": "ru-r-add-d0bcd0bed180d0bed0b7",
-    "lemma": "мороз",
-    "weight": 64.9
-  },
-  {
-    "id": "ru-attr-20261109-058",
-    "lemma": "больной",
-    "weight": 64.89
-  },
-  {
-    "id": "ru-attr-20261109-141",
-    "lemma": "сзади",
-    "weight": 64.89
   }
 ]

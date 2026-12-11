@@ -77,7 +77,9 @@
     "weight": 52.5,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Еда и напитки/Готовые блюда"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -111,7 +113,9 @@
     "weight": 52.5,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Человек/Эмоции и состояния"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -145,7 +149,9 @@
     "weight": 52.5,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Игры, творчество и увлечения/Сказочные персонажи и предметы"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,

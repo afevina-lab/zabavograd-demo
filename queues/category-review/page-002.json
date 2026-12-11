@@ -1,30 +1,5 @@
 [
   {
-    "id": "candidate-lex-0a46f49ce0db7120a8d584d7",
-    "lemma": "зверь",
-    "weight": 68.4
-  },
-  {
-    "id": "candidate-lex-27861cca9c668c874efc4307",
-    "lemma": "слух",
-    "weight": 68.35
-  },
-  {
-    "id": "candidate-lex-f680543211dc38cea1ec3c8f",
-    "lemma": "фото",
-    "weight": 68.2
-  },
-  {
-    "id": "candidate-lex-b966f7b49540307dc561d196",
-    "lemma": "вид",
-    "weight": 68.16
-  },
-  {
-    "id": "candidate-lex-e479f558898dd06973a189b4",
-    "lemma": "верх",
-    "weight": 68.1
-  },
-  {
     "id": "candidate-lex-c85465b189324480227655fd",
     "lemma": "здание",
     "weight": 68.04
@@ -72,11 +47,6 @@
   {
     "id": "candidate-lex-e7111d59ecc4abbdcd20752c",
     "lemma": "бог",
-    "weight": 66.5
-  },
-  {
-    "id": "candidate-lex-ec9ddc6b1bf4365308b1bae1",
-    "lemma": "название",
     "weight": 66.5
   },
   {
@@ -130,11 +100,6 @@
     "weight": 65.55
   },
   {
-    "id": "candidate-lex-7b56e8c07f28e89ce494f182",
-    "lemma": "лечение",
-    "weight": 65.5
-  },
-  {
     "id": "candidate-lex-ab59efec44496def916b569b",
     "lemma": "обмен",
     "weight": 65.5
@@ -143,11 +108,6 @@
     "id": "candidate-lex-39fee96e6dd305d5a56e1437",
     "lemma": "поездка",
     "weight": 65.3
-  },
-  {
-    "id": "candidate-lex-215e8469f3415aa653d6a83d",
-    "lemma": "отдых",
-    "weight": 65.2
   },
   {
     "id": "candidate-lex-80d418352d317e986308cd13",
@@ -198,5 +158,45 @@
     "id": "candidate-lex-c6271a90c0d2c1edd7c61c8e",
     "lemma": "запись",
     "weight": 64.5
+  },
+  {
+    "id": "candidate-lex-f84741415e802e5fa75a48e6",
+    "lemma": "список",
+    "weight": 64.4
+  },
+  {
+    "id": "candidate-lex-7e2a2f464aaf04ed8d4c0ff8",
+    "lemma": "очередь",
+    "weight": 64.3
+  },
+  {
+    "id": "candidate-lex-21430ad0631149c83e1acafe",
+    "lemma": "ход",
+    "weight": 64.25
+  },
+  {
+    "id": "candidate-lex-7022c1586c0a4ee04d48d338",
+    "lemma": "мужик",
+    "weight": 64.1
+  },
+  {
+    "id": "candidate-lex-83f7e2f18f49e23a94ce00ea",
+    "lemma": "природа",
+    "weight": 63.8
+  },
+  {
+    "id": "candidate-lex-ce6769bd7a0b8f50e32bc387",
+    "lemma": "задача",
+    "weight": 63.8
+  },
+  {
+    "id": "candidate-lex-8c605c9e0accfff589bb77c2",
+    "lemma": "ряд",
+    "weight": 63.78
+  },
+  {
+    "id": "candidate-lex-de8b1df519911598369f95fd",
+    "lemma": "баба",
+    "weight": 63.57
   }
 ]
