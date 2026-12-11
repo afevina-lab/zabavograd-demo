@@ -582,3 +582,12 @@ body:has(#setup:not([hidden])){background:linear-gradient(0deg,color-mix(in srgb
 .drawer-level-grid .drawer-label{font-size:clamp(12px,1.05vw,15px);line-height:1.2;max-width:100%;overflow-wrap:anywhere}
 .drawer-level+.drawer-level{animation:none}
 @media(max-height:550px) and (orientation:landscape){.drawer-level-grid .drawer-choice{min-height:76px;padding:5px;gap:3px}.drawer-level-grid .drawer-art{height:32px}.drawer-level-grid .drawer-label{font-size:11px}#setup-theme-slot .theme-current{height:48px}.setup-footer .setup-play{min-height:44px;padding:6px 15px;font-size:15px}}
+
+/* Game selector sits on the central header axis, without a second decorative frame. */
+.studio:has(#setup:not([hidden])) .setup-header-title{transform:none;pointer-events:auto;align-self:center;justify-self:center;gap:0;min-width:0}
+.setup-game-picker{position:relative;display:flex;align-items:center;justify-content:center;max-width:100%;color:var(--ink)}
+.setup-game-picker select{appearance:none;cursor:pointer;font:inherit;font-weight:900;font-size:clamp(23px,2.6vw,36px);line-height:1.2;color:var(--ink);background:transparent;border:0;border-bottom:2px solid var(--edge);border-radius:0;padding:7px 35px 7px 14px;text-align:center;max-width:100%;text-overflow:ellipsis}
+.setup-game-picker select:focus-visible{outline:2px solid var(--deep);outline-offset:3px;border-radius:8px}
+.setup-game-picker svg{position:absolute;right:5px;width:23px;height:23px;pointer-events:none;color:var(--deep)}
+@media(max-height:550px) and (orientation:landscape) and (min-width:700px){.studio:has(#setup:not([hidden])){--setup-head-height:52px}.setup-game-picker select{font-size:21px;padding-block:4px}}
+@media(max-width:699px){.studio:has(#setup:not([hidden])){--setup-head-height:104px}.studio:has(#setup:not([hidden]))>.bar{grid-template-rows:56px 44px}.setup-game-picker select{font-size:25px}}
