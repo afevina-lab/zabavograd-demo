@@ -22,8 +22,8 @@ function validateLibrary(db,{assetDir}={}){
  for(const category of db.categories)for(const parent of category.parent_paths||[])assert(categories.has(parent),`Missing category parent ${parent}`);
  const notation=db.notation_symbols||[],notationIds=new Set(notation.map(e=>e.id));
  assert.equal(notationIds.size,notation.length,'Duplicate notation ID');
- if(db.notation_symbols){assert(db.entries.every(e=>!/^\\d+$/.test(e.lemma)),'Numeric notation leaked into lexical library');}
- for(const entry of notation){validate(entry,schema.$defs.entry);assert(!ids.has(entry.id),'Notation ID still lexical');assert(/^\\d+$/.test(entry.lemma)&&Number.isSafeInteger(Number(entry.lemma)),'Invalid numeric notation');}
+ if(db.notation_symbols){assert(db.entries.every(e=>!/^\d+$/.test(e.lemma)),'Numeric notation leaked into lexical library');}
+ for(const entry of notation){validate(entry,schema.$defs.entry);assert(!ids.has(entry.id),'Notation ID still lexical');assert(/^\d+$/.test(entry.lemma)&&Number.isSafeInteger(Number(entry.lemma)),'Invalid numeric notation');}
  for(const relation of db.notation_relations||[])for(const [key,value]of Object.entries(relation))if(value&&typeof value==='object'&&!Array.isArray(value)&&typeof value.id==='string')assert(ids.has(value.id)||notationIds.has(value.id),'Dangling notation relation '+relation.id+'.'+key);
  for(const entry of [...db.entries,...notation]){if(entry.numeric_value!==undefined)assert(Number.isSafeInteger(entry.numeric_value),'Invalid numeric value '+entry.id);
   for(const category of entry.categories)assert(categories.has(category.path),`Unknown category ${entry.id}: ${category.path}`);
