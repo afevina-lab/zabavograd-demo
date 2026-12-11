@@ -14,7 +14,7 @@ const pictured=all.filter(w=>w.variants?.length),nouns=all.filter(w=>['noun','NO
 const has=(w:Word,k:string)=>Boolean(w.translations?.[k]?.text&&!w.translations[k].disputed);
 const langs=['en','fr','es','de'];
 const metrics:Record<string,(w:Word)=>boolean>={
- image:w=>!!w.variants?.length,partOfSpeech:w=>!!w.partOfSpeech,age:w=>Number.isFinite(w.acquisitionAge),phonemes:w=>!!w.phonemes?.length,stress:w=>!!w.stressSyllable&&!!w.stressedVowel,syllableType:w=>w.type!==null,category:w=>!!w.categories?.length,inflections:w=>!!Object.keys(w.inflections||{}).length,
+ image:w=>!!w.variants?.length,partOfSpeech:w=>!!w.partOfSpeech,age:w=>Number.isFinite(w.acquisitionAge),phonemes:w=>!!w.phonemes?.length,stress:w=>!!w.stressSyllable&&!!w.stressedVowel,syllableType:w=>!!w.syllableStructure?.code,legacySyllableType:w=>w.type!==null,category:w=>!!w.categories?.length,inflections:w=>!!Object.keys(w.inflections||{}).length,
  grammar:w=>!!Object.keys(w.grammar||{}).length,relations:w=>!!w.relations?.length,diminutive:w=>!!(w.verifiedForms?.diminutive||w.suggestedForms?.diminutive),plural:w=>!!(w.verifiedForms?.plural||w.suggestedForms?.plural||w.inflections?.nomn_plur),countForms:w=>!!w.countForms,gender:w=>!!w.gender,quantityImage:w=>!!countingImage(w),
  allFour:w=>langs.every(l=>has(w,l)),...Object.fromEntries(langs.map(l=>['translation_'+l,(w:Word)=>has(w,l)]))
 };

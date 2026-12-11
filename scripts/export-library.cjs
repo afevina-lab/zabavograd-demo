@@ -102,6 +102,7 @@ const entries=db.entries.map(e=>{
   genusAncestors:genusAncestors(e.id), // inferred transitive genus membership for exercises
   images:e.illustrations?.planned_variants??null,
   variants,soundTokens:tokens,sounds,letters:letterMap(e.lemma),
+  syllableStructure:editorial?.syllable_structure??null,
   phoneticStatus,kind:e.kind,scope:e.selection?.scope||'general',
   partOfSpeech:e.part_of_speech||e.legacy_source?.raw?.part_of_speech||e.morphology?.data?.lexical_consensus?.part_of_speech||null,
   grammar:e.morphology?.data?.lexical_consensus?.status==='machine_checked'?{...e.morphology.data.lexical_consensus.features,surface:e.morphology.data.lexical_consensus.surface_features}:undefined,
