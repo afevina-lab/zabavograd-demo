@@ -71,7 +71,7 @@ const entries=db.entries.map(e=>{
     .map(v=>{const out=exportVariant(v);return {...out,...(require('./library-quantity-policy.cjs').probableUnit(e,v,generated.autoQuantity)?{quantityUnit:'inferred'}:{})};});
  const cat=category(e);
  return {
-  id:e.id,label:e.lemma,meaning:e.meaning||null,relations:relationIndex.get(e.id)||[],translations:e.translations,
+  id:e.id,label:e.lemma,meaning:e.meaning||null,numericValue:e.numeric_value,relations:relationIndex.get(e.id)||[],translations:e.translations,
   stressSyllable:editorial?.stress_syllable??null,stressedVowel:editorial?.stressed_vowel?.toLocaleLowerCase('ru')??null,syllableCount:editorial?.syllable_count??null,
   dataDisputed:generated.disputed,
   formMaterials:formMaterials(e),
@@ -140,7 +140,10 @@ fs.mkdirSync('public',{recursive:true});
 fs.writeFileSync('public/semantic-graph.json',JSON.stringify(publishedGraph)+'\n');
 const grammarGame=require('./grammar-review.cjs').validateFrames(db);
 fs.writeFileSync('public/grammar-frames.json',JSON.stringify(grammarGame)+'\n');
+assert(!words.some(w=>/^\d+$/.test(w.label)),'Decimal notation must not be exported as lexical material');
 fs.writeFileSync(output,JSON.stringify(words)+'\n');
+const symbols=(db.numeric_symbols||[]).map(r=>({value:r.value,notation:r.notation,sourceId:r.source_id,variants:(r.illustrations?.senses||[]).flatMap(s=>s.variants||[]).map(v=>({id:v.id,src:v.src,bounds:v.bounds}))}));
+fs.writeFileSync('public/numeric-symbols.json',JSON.stringify(symbols)+'\n');
 console.log(JSON.stringify({
  output,entries:db.entries.length,words:words.length,
  withSoundData:words.filter(x=>Object.keys(x.sounds).length).length,
