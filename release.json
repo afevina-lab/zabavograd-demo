@@ -1,15 +1,13 @@
 {
-  "source_commit": "e716823847ebbafada62f887df38cb96d332b943",
+  "source_commit": "1aceddf9b0486706a7ab25eca60d121403d9f138",
   "kind": "ui",
   "builds": 1,
-  "library_checks": 1,
+  "library_checks": 0,
   "data_sha256": {
     "library.json": "6e990e9d21fc6b8201cee02c618efa8c5198e95dcf3bc53b6225229ebc89e15a",
     "semantic-graph.json": "9f82938c12b73e7e2db0732ad6686d36e129bb05000390528c1176bb6f021e1b",
     "grammar-frames.json": "de0eb48a9540e7da0eeae2528065acd66914b69fc564b0bbed23241a3081d41d"
   },
   "image_sha256": {},
-  "removed_public": [
-    "number-symbols.json"
-  ]
+  "removed_public": []
 }
