@@ -1,0 +1,201 @@
+{
+  "motifs": {
+    "oak": [
+      "Дубовые листья и жёлуди",
+      "ornamental-corner/woodland",
+      "tl"
+    ],
+    "sparkle": [
+      "Звёздная россыпь",
+      "sparkle/corner",
+      "tl"
+    ],
+    "confetti": [
+      "Конфетти",
+      "confetti/corner",
+      "tl"
+    ],
+    "snow": [
+      "Снежинки",
+      "ornamental-corner/snowflake",
+      "tl"
+    ],
+    "folk": [
+      "Тюльпаны",
+      "ornamental-corner/folk",
+      "tl"
+    ],
+    "wild": [
+      "Дикие цветы",
+      "wildflower/corner",
+      "auto"
+    ],
+    "engraving": [
+      "Резной завиток",
+      "scroll-engraving/corner",
+      "auto"
+    ],
+    "baroque": [
+      "Барочный завиток",
+      "ornamental-corner/baroque",
+      "tl"
+    ],
+    "gothic": [
+      "Готическая арка",
+      "ornamental-corner/gothic",
+      "tl"
+    ],
+    "western": [
+      "Канат и звезда",
+      "ornamental-corner/western",
+      "tl"
+    ],
+    "holly": [
+      "Остролист",
+      "ornamental-corner/holly",
+      "tl"
+    ],
+    "music": [
+      "Музыкальный уголок",
+      "ornamental-corner/music",
+      "tl"
+    ]
+  },
+  "themes": [
+    [
+      "forest",
+      "Лес",
+      [
+        "#d9a544",
+        "#4d893c",
+        "#ffe9b5",
+        "#fff5dc",
+        "#344527",
+        "#31512a",
+        "#a9c77b"
+      ]
+    ],
+    [
+      "space",
+      "Космос",
+      [
+        "#efcf75",
+        "#6355a2",
+        "#f5e6c9",
+        "#fff7eb",
+        "#362f61",
+        "#382b65",
+        "#9e8bd2"
+      ]
+    ],
+    [
+      "neutral",
+      "Нейтральная",
+      [
+        "#c7954b",
+        "#b99160",
+        "#fff0ce",
+        "#fffaf0",
+        "#554235",
+        "#79583a",
+        "#e4caa5"
+      ]
+    ],
+    [
+      "room",
+      "Детская комната",
+      [
+        "#e2a14a",
+        "#df852f",
+        "#f6e0b2",
+        "#fff7ea",
+        "#5b3920",
+        "#98501e",
+        "#efc27a"
+      ]
+    ],
+    [
+      "winter",
+      "Зима",
+      [
+        "#e0bb70",
+        "#4d8db7",
+        "#f8f3de",
+        "#fffdf5",
+        "#29475f",
+        "#345c7b",
+        "#b4d8e9"
+      ]
+    ],
+    [
+      "spring",
+      "Весна",
+      [
+        "#d989a0",
+        "#7db147",
+        "#fff1cf",
+        "#fff8e9",
+        "#3d5730",
+        "#4a7135",
+        "#c9dca0"
+      ]
+    ],
+    [
+      "summer",
+      "Лето",
+      [
+        "#f0bd45",
+        "#4c9f48",
+        "#fff0b5",
+        "#fff7df",
+        "#355331",
+        "#356c31",
+        "#b4d56e"
+      ]
+    ],
+    [
+      "autumn",
+      "Осень",
+      [
+        "#eab646",
+        "#d5752b",
+        "#ffedc0",
+        "#fff3db",
+        "#624027",
+        "#824925",
+        "#e5af65"
+      ]
+    ]
+  ],
+  "roles": [
+    [
+      "accent",
+      "Акцент"
+    ],
+    [
+      "frame",
+      "Рамка"
+    ],
+    [
+      "cant",
+      "Кант"
+    ],
+    [
+      "paper",
+      "Поле"
+    ],
+    [
+      "text",
+      "Текст"
+    ],
+    [
+      "outline",
+      "Обводка"
+    ],
+    [
+      "secondary",
+      "Доп. цвет"
+    ]
+  ],
+  "defaultMotif": "oak"
+}
