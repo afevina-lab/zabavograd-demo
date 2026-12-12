@@ -1,0 +1,28 @@
+.sudoku-play-area{display:flex;flex:1;flex-direction:column;min-width:0;min-height:0}
+.sudoku-stage{align-items:center;justify-content:center}
+.sudoku-play-content{position:relative;z-index:var(--v-layer-board);display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:var(--v-space-2);width:100%;min-width:0;min-height:0;padding:var(--v-space-2)}
+.sudoku-notice{display:flex;align-items:center;justify-content:center;min-height:28px;max-width:min(100%,760px);margin:0;padding:2px 12px;border-radius:12px;background:color-mix(in srgb,var(--ui-paper) 86%,transparent);color:var(--ui-text);font-size:clamp(12px,1.8vmin,16px);line-height:1.25;text-align:center}
+.sudoku-grid{--sudoku-size:3;display:grid;grid-template-columns:repeat(var(--sudoku-size),minmax(0,1fr));grid-template-rows:repeat(var(--sudoku-size),minmax(0,1fr));width:min(76vmin,680px,calc(100vw - 24px));max-height:calc(100% - 128px);aspect-ratio:1;border:2px solid var(--ui-outline);border-radius:16px;overflow:hidden;background:var(--ui-paper);box-shadow:0 10px 24px #26384a20}
+.sudoku-cell{position:relative;display:grid;place-items:center;min-width:0;min-height:0;padding:3px;border:0;border-inline-end:1px solid color-mix(in srgb,var(--ui-outline) 65%,transparent);border-block-end:1px solid color-mix(in srgb,var(--ui-outline) 65%,transparent);background:color-mix(in srgb,var(--ui-paper) 92%,transparent);color:var(--ui-text);cursor:pointer}
+.sudoku-cell:hover:not(:disabled){background:color-mix(in srgb,var(--ui-accent) 18%,var(--ui-paper))}
+.sudoku-cell.is-given{background:color-mix(in srgb,var(--ui-accent) 13%,var(--ui-paper));cursor:default}
+.sudoku-cell.is-selected{z-index:1;outline:3px solid var(--ui-accent);outline-offset:-3px;background:color-mix(in srgb,var(--ui-accent) 23%,var(--ui-paper))}
+.sudoku-cell.is-hinted{animation:sudoku-hint 1.1s ease-in-out infinite alternate}
+.sudoku-cell.has-conflict{background:#ffdddd;color:#9c1d1d}
+.sudoku-cell.ends-box-column{border-inline-end:3px solid var(--ui-outline)}
+.sudoku-cell.ends-box-row{border-block-end:3px solid var(--ui-outline)}
+.sudoku-cell .v-bounded-artwork{width:90%;height:90%}
+.sudoku-symbol-text{display:-webkit-box;max-width:100%;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:clamp(10px,2.1vmin,25px);font-weight:700;line-height:1.05;text-align:center;overflow-wrap:anywhere}
+.sudoku-cell-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sudoku-palette{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;max-width:min(100%,820px);max-height:96px;overflow:auto;padding:2px 4px}
+.sudoku-choice,.sudoku-clear{display:grid;place-items:center;flex:none;width:clamp(38px,7vmin,58px);height:clamp(38px,7vmin,58px);padding:4px;border:1px solid var(--ui-outline);border-radius:12px;background:var(--ui-paper);color:var(--ui-text);cursor:pointer}
+.sudoku-choice:hover:not(:disabled),.sudoku-clear:hover:not(:disabled){background:color-mix(in srgb,var(--ui-accent) 18%,var(--ui-paper))}
+.sudoku-choice:disabled,.sudoku-clear:disabled{opacity:.52;cursor:not-allowed}
+.sudoku-choice .v-bounded-artwork{width:100%;height:100%}
+.sudoku-choice .sudoku-symbol-text{font-size:clamp(11px,1.8vmin,15px)}
+.sudoku-clear{width:auto;min-width:76px;padding-inline:10px;font-size:13px;font-weight:650}
+.sudoku-check{flex:none}
+.sudoku-rules-copy{margin:0;color:var(--ui-muted-text);font-size:14px;line-height:1.4}
+@keyframes sudoku-hint{from{box-shadow:inset 0 0 0 2px #f0bf37}to{box-shadow:inset 0 0 0 5px #f0bf37}}
+@media(max-width:600px){.sudoku-play-content{gap:4px;padding:4px}.sudoku-grid{width:min(78vw,72vh);max-height:calc(100% - 112px);border-radius:10px}.sudoku-cell{padding:1px}.sudoku-palette{gap:4px;max-height:92px}.sudoku-choice{width:clamp(32px,9vw,46px);height:clamp(32px,9vw,46px);border-radius:8px}.sudoku-clear{min-width:58px;padding-inline:6px;font-size:11px}}
+@media(max-height:500px){.sudoku-play-content{gap:2px}.sudoku-grid{width:min(65vh,calc(100vw - 24px));max-height:calc(100% - 94px)}.sudoku-notice{min-height:20px}.sudoku-palette{max-height:70px}.sudoku-choice{width:36px;height:36px}}
