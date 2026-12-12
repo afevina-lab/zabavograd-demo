@@ -194,5 +194,35 @@ document.addEventListener('pointerdown',e=>{if(!setupActive)return;if(!e.target.
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();closeMaterial()}});
 queryOne('#setup-play').onclick=()=>{closeDrawer();closeMaterial();closeAll();const count=Math.min(+queryOne('#setup-pairs').value,selectedWords.length);document.dispatchEvent(new CustomEvent('workshop-demo-round',{detail:{words:selectedWords.slice(0,count),requested:+queryOne('#setup-pairs').value,peek:queryOne('#setup-peek').checked?3:0,rounds:+queryOne('#setup-rounds').value,math:!!taskPath.at(-1).math,syllables:queryOne('#syllables').checked,pair:faceValues.pair,center:faceValues.center,back:faceValues.back,caption:caption.getAttribute('aria-pressed')==='true'}}))};
 
+// Component-only previews; reuse the existing card editors and renderer.
+let previewGame=0;
+const gameModes=['memory','conveyor','sorting','matching','transformations','maze'];
+const gameExtra=document.createElement('div');gameExtra.className='setup-game-extra';gameExtra.hidden=true;
+queryOne('#setup-fan-slot').append(gameExtra);
+const speed=document.createElement('input');speed.type='range';speed.min=1;speed.max=5;speed.value=3;speed.setAttribute('aria-label','Скорость конвейера');
+const speedRow=document.createElement('label');speedRow.className='preview-speed';speedRow.append('Скорость ',speed);
+const pause=document.createElement('button');pause.type='button';pause.className='button';pause.textContent='Остановка';pause.setAttribute('aria-pressed','false');
+const control=document.createElement('div');control.className='preview-conveyor-controls';control.append(speedRow,pause);
+const group=document.createElement('span');group.className='preview-group-label';group.textContent='Группа';
+const route=document.createElement('span');route.className='preview-route-label';route.textContent='→';
+speed.oninput=()=>{rangeFill(speed);sharedFan.style.setProperty('--travel-duration',String(11-Number(speed.value)*1.6)+'s')};speed.oninput();
+pause.onclick=()=>{const on=pause.getAttribute('aria-pressed')!=='true';pause.setAttribute('aria-pressed',String(on));sharedFan.classList.toggle('travel-paused',on);pause.textContent=on?'Продолжить':'Остановка'};
+const pairRow=queryOne('#setup-pairs').closest('.range-row'),peekRow=queryOne('#setup-peek').closest('label');
+const pairLabel=pairRow.querySelector('label');
+function applyGamePreview(){
+ const mode=gameModes[previewGame];setup.dataset.previewGame=mode;sharedFan.dataset.previewGame=mode;
+ gameExtra.replaceChildren();gameExtra.hidden=mode==='memory'||mode==='matching'||mode==='transformations';
+ if(mode==='conveyor')gameExtra.append(control);
+ if(mode==='sorting')gameExtra.append(group);
+ if(mode==='maze')gameExtra.append(route);
+ pairLabel.textContent=mode==='memory'||mode==='matching'?'Количество пар':'Количество элементов';
+ peekRow.hidden=mode!=='memory';
+ if(mode!=='memory'){queryOne('#setup-play').disabled=true;queryOne('#setup-play').title='Предпросмотр компонентов; запуск этой игры пока не подключён'}
+ updateFaces();
+}
+for(const b of queryAll('[data-game-choice]'))b.addEventListener('click',()=>{previewGame=Number(b.dataset.gameChoice);closeDrawer();applyGamePreview()});
+document.addEventListener('workshop-tab',e=>{if(e.detail==='setup')applyGamePreview();else{delete sharedFan.dataset.previewGame;gameExtra.hidden=true}});
+const originalRefresh=refreshMaterial;
+refreshMaterial=function(...args){originalRefresh(...args);if(previewGame!==0){queryOne('#setup-play').disabled=true;queryOne('#setup-play').title='Предпросмотр компонентов; запуск этой игры пока не подключён'}};
 // Direct link to the actual interactive game preview, without changing the other workshop tabs.
 if(new URLSearchParams(location.search).get('tab')==='setup')queryOne('.tabs button[data-tab=setup]').click();
