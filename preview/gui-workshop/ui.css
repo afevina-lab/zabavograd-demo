@@ -706,3 +706,46 @@ body:has(#setup:not([hidden])){background:linear-gradient(0deg,color-mix(in srgb
 #setup .setup-column input[type=range]::-webkit-slider-runnable-track{box-shadow:inset 0 2px 3px #0003,inset 0 -2px 0 #fff6,0 1px 0 #fff9}
 @media(min-width:1000px) and (min-height:650px){.studio:has(#setup:not([hidden])){height:min(740px,88dvh)}}
 @media(prefers-reduced-motion:reduce){#setup .fan[data-preview-game=conveyor] .fan-item.center{animation:none}}
+
+/* Canonical game setup previews */
+#setup .setup-game-extra{display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.4vw,20px);position:relative;min-height:110px;margin:6px auto 0;padding:12px 16px;max-width:min(100%,560px);border:1px solid color-mix(in srgb,var(--frame-dark) 40%,transparent);border-radius:24px;background:linear-gradient(180deg,#fff9 0%,#fff2 100%);box-shadow:inset 0 2px 6px #fff8,0 5px 12px #50391f1a;flex-wrap:wrap}
+#setup .setup-game-extra[hidden]{display:none}
+#setup .fan[data-preview-game=conveyor]{position:relative;isolation:isolate;border-radius:22px;padding:14px 24px;background:linear-gradient(180deg,#fff2,#fff0),var(--setup-scene) center/cover;box-shadow:inset 0 0 0 3px #fff8,0 5px 14px #49351e24;overflow:hidden}
+#setup .fan[data-preview-game=conveyor]::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:50%;height:28px;transform:translateY(-50%);border-block:3px solid var(--frame-dark);background:repeating-linear-gradient(90deg,var(--frame-light) 0 30px,var(--frame-mid) 30px 60px);box-shadow:0 3px 8px #35271938}
+#setup .fan[data-preview-game=conveyor] .fan-item.center{transition:transform 1s cubic-bezier(.22,.7,.2,1);will-change:transform}
+#setup .fan.belt-enter .fan-item.center{transform:translateX(0);animation:beltArrive 1s cubic-bezier(.22,.7,.2,1) both}
+#setup .fan.belt-hold .fan-item.center{transform:translateX(0)}
+#setup .fan.belt-exit .fan-item.center{animation:beltLeave 1s cubic-bezier(.65,0,.8,.2) both}
+@keyframes beltArrive{from{transform:translateX(-145%);opacity:.2}to{transform:translateX(0);opacity:1}}
+@keyframes beltLeave{from{transform:translateX(0);opacity:1}to{transform:translateX(145%);opacity:.15}}
+#setup .conveyor-controls{display:flex;align-items:center;gap:10px;width:100%;justify-content:center}
+#setup .preview-choice{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:.86rem}
+#setup .preview-choice select{max-width:210px;border:1px solid var(--frame-dark);border-radius:12px;padding:7px 10px;background:var(--paper);color:inherit;font:inherit;box-shadow:inset 0 1px 3px #452b1918}
+#setup .preview-continue{min-height:38px}
+#setup .sorting-tray{display:grid;gap:4px;min-width:120px;padding:10px 16px;border:3px solid var(--frame-dark);border-radius:12px 12px 20px 20px;background:linear-gradient(#fff8,#fff4),var(--paper);text-align:center;box-shadow:0 4px 0 color-mix(in srgb,var(--frame-dark) 45%,transparent)}
+#setup .tray-label{font-weight:800;color:var(--ink)}
+#setup .tray-items{font-size:1.35rem;letter-spacing:2px}
+#setup .preview-arrow{font-size:2rem;font-weight:900;color:var(--frame-dark);text-shadow:0 1px #fff}
+#setup .sorting-card{display:grid;place-items:center;width:58px;height:76px;border:2px solid var(--frame-dark);border-radius:12px;background:var(--paper);font-size:2rem;box-shadow:0 5px 9px #40301e24;transform:rotate(5deg)}
+#setup .matching-pair,#setup .transformation-pair{display:flex;align-items:center;justify-content:center;gap:14px;width:100%}
+#setup .match-card,#setup .transform-card{position:relative;display:grid;place-items:center;width:72px;height:88px;border:2px solid var(--frame-dark);border-radius:14px;background:var(--paper);font-size:2.1rem;box-shadow:0 5px 10px #40301e24}
+#setup .match-card.reference{transform:rotate(-5deg);box-shadow:0 0 0 4px color-mix(in srgb,var(--frame-light) 70%,transparent),0 6px 12px #40301e24}
+#setup .match-card.movable{transform:rotate(5deg);border-style:dashed}
+#setup .card-pin,#setup .drag-grip{position:absolute;top:-8px;right:-7px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--frame-dark);color:#fff;font-size:14px}
+#setup .drag-grip{left:-8px;right:auto;background:var(--frame-mid);font-size:13px}
+#setup .transform-card:first-child{transform:rotate(-4deg)}
+#setup .transform-card:last-child{transform:rotate(4deg)}
+#setup .maze-board{--maze-cols:7;display:grid;grid-template-columns:repeat(var(--maze-cols),minmax(19px,30px));gap:3px;padding:7px;border:4px solid var(--frame-dark);border-radius:12px;background:var(--frame-mid);box-shadow:0 5px 10px #40301e24}
+#setup .maze-board i{display:grid;place-items:center;aspect-ratio:1;border-radius:3px;background:var(--paper);font-style:normal}
+#setup .maze-board i.path{background:color-mix(in srgb,var(--frame-light) 62%,var(--paper));box-shadow:inset 0 0 0 1px #fff7}
+#setup .setup-game-trigger,.setup-game-picker button{font-family:var(--display-font,inherit);font-weight:800;letter-spacing:.01em}
+#setup .setup-difficulties input[type=range],#setup .setup-rules-panel input[type=range]{height:18px;border-radius:99px;background:linear-gradient(90deg,var(--frame-dark) 0 var(--fill),color-mix(in srgb,var(--frame-mid) 55%,#fff) var(--fill) 100%);box-shadow:inset 0 2px 5px #34261835,inset 0 1px #fff9}
+#setup input[type=range]::-webkit-slider-thumb{width:26px;height:26px;border:3px solid var(--frame-dark);border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff 0 12%,var(--frame-light) 13% 48%,var(--frame-mid) 70%);box-shadow:0 2px 5px #34261860}
+#setup input[type=range]::-moz-range-thumb{width:20px;height:20px;border:3px solid var(--frame-dark);border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff 0 12%,var(--frame-light) 13% 48%,var(--frame-mid) 70%);box-shadow:0 2px 5px #34261860}
+@media(max-width:900px){#setup .setup-game-extra{min-height:88px;padding:9px 10px;gap:8px}#setup .preview-choice{font-size:.78rem}#setup .preview-choice select{max-width:170px}}
+@media(max-width:620px){#setup .setup-game-extra{gap:7px;margin-top:3px;border-radius:18px}#setup .matching-pair,#setup .transformation-pair{gap:7px}#setup .match-card,#setup .transform-card{width:58px;height:72px}#setup .maze-board{gap:2px;padding:5px}#setup .maze-board i{min-width:16px}}
+
+#setup .fan[data-preview-game=conveyor] .fan-item.center{left:35%!important;animation:none!important;transform:translateX(0)}
+#setup .fan[data-preview-game=conveyor].belt-enter .fan-item.center{animation:beltArrive 1s cubic-bezier(.22,.7,.2,1) both!important}
+#setup .fan[data-preview-game=conveyor].belt-hold .fan-item.center{animation:none!important;transform:translateX(0)}
+#setup .fan[data-preview-game=conveyor].belt-exit .fan-item.center{animation:beltLeave 1s cubic-bezier(.65,0,.8,.2) both!important}
