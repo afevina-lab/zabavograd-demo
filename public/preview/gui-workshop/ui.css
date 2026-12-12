@@ -744,3 +744,8 @@ body:has(#setup:not([hidden])){background:linear-gradient(0deg,color-mix(in srgb
 #setup input[type=range]::-moz-range-thumb{width:20px;height:20px;border:3px solid var(--frame-dark);border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff 0 12%,var(--frame-light) 13% 48%,var(--frame-mid) 70%);box-shadow:0 2px 5px #34261860}
 @media(max-width:900px){#setup .setup-game-extra{min-height:88px;padding:9px 10px;gap:8px}#setup .preview-choice{font-size:.78rem}#setup .preview-choice select{max-width:170px}}
 @media(max-width:620px){#setup .setup-game-extra{gap:7px;margin-top:3px;border-radius:18px}#setup .matching-pair,#setup .transformation-pair{gap:7px}#setup .match-card,#setup .transform-card{width:58px;height:72px}#setup .maze-board{gap:2px;padding:5px}#setup .maze-board i{min-width:16px}}
+
+#setup .fan[data-preview-game=conveyor] .fan-item.center{left:35%!important;animation:none!important;transform:translateX(0)}
+#setup .fan[data-preview-game=conveyor].belt-enter .fan-item.center{animation:beltArrive 1s cubic-bezier(.22,.7,.2,1) both!important}
+#setup .fan[data-preview-game=conveyor].belt-hold .fan-item.center{animation:none!important;transform:translateX(0)}
+#setup .fan[data-preview-game=conveyor].belt-exit .fan-item.center{animation:beltLeave 1s cubic-bezier(.65,0,.8,.2) both!important}
