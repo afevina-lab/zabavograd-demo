@@ -672,3 +672,37 @@ body:has(#setup:not([hidden])){background:linear-gradient(0deg,color-mix(in srgb
 .setup-title-corner{position:absolute;pointer-events:none;width:30px;height:30px;object-fit:contain;opacity:.65}
 .setup-title-corner.start{left:10px;top:8px}.setup-title-corner.end{right:9px;bottom:10px;transform:rotate(180deg)}
 @media(max-height:550px) and (orientation:landscape){.studio[data-connected-frame]:has(#setup:not([hidden])) .setup-game-picker .setup-title-card{min-width:175px;font-size:21px;padding:5px 35px 13px}.setup-title-corner{width:20px;height:20px}.setup-title-corner.start{left:6px;top:5px}.setup-title-corner.end{right:5px;bottom:6px}.studio[data-connected-frame]:has(#setup:not([hidden])) .setup-game-picker .setup-title-card>svg{right:18px;width:13px;height:13px}}
+
+/* Unified setup composition: only editable component samples, never a game board. */
+#setup .setup-game-extra{display:flex;justify-content:center;align-items:center;gap:12px;width:100%;min-width:0}
+#setup .setup-game-extra[hidden]{display:none}
+#setup .setup-fan-slot{position:relative;display:flex;flex-direction:column;align-items:center}
+#setup .fan[data-preview-game]:not([data-preview-game=memory]){width:100%;position:relative}
+#setup .fan[data-preview-game]:not([data-preview-game=memory]) .fan-item{transform:none;top:50%;margin:0;translate:0 -50%}
+#setup .fan[data-preview-game]:not([data-preview-game=memory]) .fan-item.back{display:none}
+#setup .fan[data-preview-game]:not([data-preview-game=memory]) .fan-item.center{left:10%;width:36%}
+#setup .fan[data-preview-game]:not([data-preview-game=memory]) .fan-item.pair{left:54%;width:36%}
+#setup .fan[data-preview-game=matching] .fan-item.pair{width:32%;left:58%}
+#setup .fan[data-preview-game=matching] .fan-item.pair .face{aspect-ratio:1.55}
+#setup .fan[data-preview-game=sorting] .fan-item.pair,
+#setup .fan[data-preview-game=maze] .fan-item.pair{display:none}
+#setup .fan[data-preview-game=sorting] .fan-item.center,
+#setup .fan[data-preview-game=maze] .fan-item.center{left:50%;translate:-50% -50%}
+#setup .fan[data-preview-game=conveyor] .fan-item.pair{display:none}
+#setup .fan[data-preview-game=conveyor]::before{content:'';position:absolute;left:4%;right:4%;bottom:9%;height:13%;border:2px solid var(--window-dark);border-radius:10px;background:repeating-linear-gradient(90deg,transparent 0 20px,#fff3 21px 23px),linear-gradient(180deg,var(--window-mid),var(--window-dark));box-shadow:inset 0 2px 3px #fff5,0 3px 4px var(--shade)}
+#setup .fan[data-preview-game=conveyor] .fan-item.center{width:29%;left:4%;top:44%;animation:preview-belt var(--travel-duration,6s) linear infinite alternate}
+#setup .fan[data-preview-game=conveyor].travel-paused .fan-item.center,
+#setup .fan[data-preview-game=conveyor] .fan-item.center:hover,
+#setup .fan[data-preview-game=conveyor] .fan-item.center.raised{animation-play-state:paused}
+@keyframes preview-belt{from{left:4%}to{left:67%}}
+.preview-conveyor-controls{display:flex;align-items:center;gap:10px;width:100%;justify-content:center}
+.preview-speed{display:flex;align-items:center;gap:8px;flex:1;min-width:0;font-size:12px}
+.preview-speed input{flex:1;min-width:0}.preview-conveyor-controls .button{font-size:12px;min-height:32px;padding:4px 10px}
+.preview-group-label,.preview-route-label{border:1px solid var(--edge);background:var(--field);border-radius:8px;padding:5px 16px;font-weight:750}
+#setup .setup-right-bottom{margin-top:12px}
+#setup-theme-slot .theme-current{height:48px}
+#setup .setup-right-bottom h2{font-size:clamp(13px,1.25vw,17px)}
+#setup .setup-column input[type=range]::-webkit-slider-thumb{background:radial-gradient(circle at 30% 20%,#fff9,transparent 45%),url('card-pencil.webp') center/80px,var(--accent);background-blend-mode:normal,multiply,normal;box-shadow:inset 0 0 0 1px #fff5,0 2px 0 var(--deep),0 3px 4px var(--shade)}
+#setup .setup-column input[type=range]::-webkit-slider-runnable-track{box-shadow:inset 0 2px 3px #0003,inset 0 -2px 0 #fff6,0 1px 0 #fff9}
+@media(min-width:1000px) and (min-height:650px){.studio:has(#setup:not([hidden])){height:min(740px,88dvh)}}
+@media(prefers-reduced-motion:reduce){#setup .fan[data-preview-game=conveyor] .fan-item.center{animation:none}}
