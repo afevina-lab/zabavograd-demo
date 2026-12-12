@@ -1,0 +1,188 @@
+{
+  "target": 2.2109361623811057,
+  "motifs": {
+    "oak": {
+      "width": 2000,
+      "height": 2000,
+      "bbox": [
+        38,
+        38,
+        1962,
+        1962
+      ],
+      "root": "tl",
+      "inset": 24,
+      "maximum": 7.49632857664233,
+      "size": 34.167,
+      "coverage": 2.2301
+    },
+    "sparkle": {
+      "width": 1877,
+      "height": 2000,
+      "bbox": [
+        38,
+        38,
+        1839,
+        1962
+      ],
+      "root": "tl",
+      "inset": 24,
+      "maximum": 2.2109361623811057,
+      "size": 61.83,
+      "coverage": 2.1987
+    },
+    "confetti": {
+      "width": 2000,
+      "height": 1979,
+      "bbox": [
+        38,
+        38,
+        1962,
+        1941
+      ],
+      "root": "tl",
+      "inset": 24,
+      "maximum": 4.152118718428596,
+      "size": 45.331,
+      "coverage": 2.2163
+    },
+    "snow": {
+      "width": 2000,
+      "height": 2000,
+      "bbox": [
+        38,
+        38,
+        1962,
+        1962
+      ],
+      "root": "tl",
+      "inset": 28,
+      "maximum": 5.391822162486038,
+      "size": 39.836,
+      "coverage": 2.245
+    },
+    "folk": {
+      "width": 2000,
+      "height": 2000,
+      "bbox": [
+        38,
+        38,
+        1962,
+        1962
+      ],
+      "root": "tl",
+      "inset": 24,
+      "maximum": 6.539677934470131,
+      "size": 36.831,
+      "coverage": 2.1943
+    },
+    "wild": {
+      "width": 2000,
+      "height": 1965,
+      "bbox": [
+        38,
+        38,
+        1962,
+        1926
+      ],
+      "root": "bl",
+      "inset": 24,
+      "maximum": 5.3501877528652235,
+      "size": 39.912,
+      "coverage": 2.1982
+    },
+    "engraving": {
+      "width": 2000,
+      "height": 2000,
+      "bbox": [
+        38,
+        38,
+        1962,
+        1962
+      ],
+      "root": "tl",
+      "inset": 24,
+      "maximum": 5.958013291629846,
+      "size": 37.83,
+      "coverage": 2.1889
+    },
+    "baroque": {
+      "width": 2000,
+      "height": 2000,
+      "bbox": [
+        38,
+        38,
+        1962,
+        1962
+      ],
+      "root": "tl",
+      "inset": 24,
+      "maximum": 6.34485771291665,
+      "size": 36.831,
+      "coverage": 2.2086
+    },
+    "gothic": {
+      "width": 2000,
+      "height": 2000,
+      "bbox": [
+        38,
+        38,
+        1962,
+        1962
+      ],
+      "root": "tl",
+      "inset": 24,
+      "maximum": 6.901604867183207,
+      "size": 36.165,
+      "coverage": 2.1957
+    },
+    "western": {
+      "width": 2000,
+      "height": 2000,
+      "bbox": [
+        38,
+        38,
+        1962,
+        1962
+      ],
+      "root": "tl",
+      "inset": 24,
+      "maximum": 4.317422817873553,
+      "size": 44.498,
+      "coverage": 2.181
+    },
+    "holly": {
+      "width": 2000,
+      "height": 2000,
+      "bbox": [
+        38,
+        38,
+        1962,
+        1962
+      ],
+      "root": "tl",
+      "inset": 24,
+      "maximum": 9.684916301086814,
+      "size": 30.164,
+      "coverage": 2.1792
+    },
+    "music": {
+      "width": 2000,
+      "height": 1842,
+      "bbox": [
+        38,
+        38,
+        1962,
+        1805
+      ],
+      "root": "tl",
+      "inset": 24,
+      "maximum": 5.129173741013051,
+      "size": 40.502,
+      "coverage": 2.2161
+    }
+  },
+  "complete": true,
+  "measured": 12,
+  "total": 12
+}
