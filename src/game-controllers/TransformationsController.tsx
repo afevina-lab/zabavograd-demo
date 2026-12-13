@@ -41,10 +41,11 @@ const pool=useMemo(()=>{
  if(learning.exercise?.task==='speech-count'){
   const sources=[...new Map(automaticCandidates.map(w=>[w.exercise!.sourceId,w])).values()];
   const chosen=balancedPick(sources,Math.min(1,sources.length),learning)[0]?.exercise?.sourceId;
-  return automaticCandidates.filter(w=>w.exercise?.sourceId===chosen);
+  return automaticCandidates.filter(w=>w.exercise?.sourceId===chosen).slice(0,count);
  }
  return balancedPick(automaticCandidates,Math.min(count,automaticCandidates.length),learning);
 },[manual,candidates,automaticCandidates,count,shuffleKey,learning]);
+useEffect(()=>{if(pool.length&&count>pool.length)setCount(pool.length)},[pool.length,count]);
 const activeWords=started?session:pool;
 const word=activeWords[index];
 useGameSoundOutcome(limits.lost?'lose':completed?'win':null);
