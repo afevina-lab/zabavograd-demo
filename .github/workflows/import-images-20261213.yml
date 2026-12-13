@@ -1,0 +1,142 @@
+name: Import December 13 illustrations
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-images-20261213.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: image-import-20261213
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Fetch and verify the exact uploaded ZIP
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin cdcd1d8bc71f9987fbdd3cf9ca1bbbc06f52b65d
+          git show cdcd1d8bc71f9987fbdd3cf9ca1bbbc06f52b65d:Zabavograd_kacheli_pantera_optimized.zip > "$RUNNER_TEMP/images.zip"
+          python -m pip install Pillow
+          python - "$RUNNER_TEMP/images.zip" "$RUNNER_TEMP/images" <<'PY'
+          import os, sys, zipfile, hashlib, io
+          from PIL import Image
+          archive, dest = sys.argv[1:]
+          assert hashlib.sha256(open(archive,'rb').read()).hexdigest() == 'a90a9fef5930c78a15481bd6c76123bc60629976c3d9e6776f29f83a6b0964d4'
+          os.mkdir(dest)
+          with zipfile.ZipFile(archive) as z:
+              assert len(z.infolist()) == 58
+              for f in z.infolist():
+                  parts=f.filename.split('/')
+                  assert len(parts)==2 and parts[0]=='Zabavograd_kacheli_pantera' and parts[1].endswith('.webp') and '\\' not in parts[1]
+                  assert 20 <= f.file_size <= 2*1024*1024
+                  raw=z.read(f)
+                  with Image.open(io.BytesIO(raw)) as im:
+                      assert im.format=='WEBP' and im.n_frames==1 and max(im.size)<=2048
+                      im.load()
+                      lo,hi=im.convert('RGBA').getchannel('A').getextrema()
+                      assert lo==0 and hi>0
+                  with open(os.path.join(dest,parts[1]),'xb') as out: out.write(raw)
+          PY
+      - name: Prepare and validate the canonical candidate
+        run: |
+          set -euo pipefail
+          test ! -f editorial/reports/image-import-20261213.json
+          cat > .import-images-20261213.cjs <<'NODE'
+          const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
+          const store=require('./scripts/library-store.cjs'),source=require('./scripts/library-source.cjs').readSource(),db=source.db;
+          const registry=JSON.parse(fs.readFileSync('outputs/image-library.json','utf8')),exceptions=JSON.parse(fs.readFileSync('editorial/library-image-exceptions.json','utf8'));
+          const input=process.argv[2],candidate=process.argv[3],report={source_sha256:source.sha256,linked:[],pending:[],service:[]};
+          const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+          const norm=s=>String(s??'').normalize('NFC').toLowerCase().replaceAll('ё','е').trim();
+          const specs=[
+          ['авокадо','avokado'],['азбука','azbuka'],['акварель','akvarel'],['баран','baran'],['башня','bashnya'],['блокнот','bloknot'],['богатырь','bogatyr'],['богомол','bogomol'],['бомба','bomba'],['бревно','brevno'],['бритва','britva'],['брови','brovi','бровь'],['брокколи','brokkoli'],['броненосец','bronenosets',null,/живот|звер|млекопит|панцир/i],['бубен','buben'],['будильник','budilnik'],['бурундук','burunduk'],['бусы','busy'],['бутон','buton'],['валенки','valenki','валенок'],['варенье','varenye'],['вата','vata'],['вафли','vafli','вафля'],['веснушки','vesnushki','веснушка'],['весы','vesy'],['джинсы','dzhinsy'],['звонок','zvonok',null,/школь|электр|дверн|сигнал|колоколь/i],['зерно','zerno'],['зонт','zont'],['иголка','igolka','игла',/швей|шить|шитье|металл|рукодел/i],['качели балансир','kacheli-balansir','качели'],['качели гнездо','kacheli-gnezdo','качели'],['качели садовые','kacheli-sadovye','качели'],['качели со спинкой','kacheli-so-spinkoy','качели'],['качели','kacheli'],['козёл','kozel'],['коляска','kolyaska',null,/детск|младен|ребен|прогул/i],['кулак','kulak',null,/рук|кист|пальц|сжат/i],['лампочка','lampochka',null,/электр|свет|накал/i],['орехи','orekhi','орех'],['пантера','pantera'],['пень','pen'],['пила','pila',null,/инструмент|пилить|зуб|дерев/i],['пирамидка','piramidka',null,/игруш|кольц|детск/i],['ремень','remen',null,/одежд|пояс|пряжк/i],['розетка','rozetka',null,/электр|вилк|стен|ток/i],['сало','salo'],['свеча','svecha',null,/воск|парафин|горен|огон|свет/i],['улитка','ulitka'],['фонтан','fontan'],['футбол','futbol'],['цветок','tsvetok'],['цепь','tsep'],['чучело','chuchelo',null,/пугал|огород|птиц|поле/i],['щётка','shchetka',null,/чист|щетин|одежд|уборк/i],['ящик','yashchik',null,/дерев|тар|короб|хран/i]];
+          const exercises=[['АГ лягушка или улыбка','ag-lyagushka-ulybka','Лягушка (Улыбка)'],['АГ лягушка трубач','ag-lyagushka-dudochka','Лягушка-дудочка']];
+          assert.equal(specs.length+exercises.length,58);
+          const files=fs.readdirSync(input).filter(x=>x.endsWith('.webp'));assert.deepEqual(files.sort(),[...specs,...exercises].map(x=>x[0]+'.webp').sort());
+          const ids=new Map(db.entries.map(e=>[e.id,e]));
+          const canonical=e=>{const seen=new Set();while(e?.same_lexical_meaning_as){assert(!seen.has(e.id));seen.add(e.id);e=ids.get(e.same_lexical_meaning_as);}return e;};
+          const matches=lemma=>db.entries.filter(e=>e.kind==='word'&&norm(e.lemma)===norm(lemma));
+          const meaning=e=>[e.meaning,...(e.categories||[]).map(c=>c.path),...(e.illustrations?.senses||[]).map(s=>s.meaning)].join(' ');
+          const existingHashes=new Set([...db.entries.flatMap(e=>(e.illustrations?.senses||[]).flatMap(s=>s.variants||[])),...registry.senses.flatMap(s=>s.variants||[])].map(v=>v.sha256).filter(Boolean));
+          const save=(name,slug,folder)=>{const bytes=fs.readFileSync(path.join(input,name+'.webp')),digest=sha(bytes),src='/assets/'+folder+'/batch-20261213-'+slug+'.webp';assert(!fs.existsSync('public'+src),'Asset collision '+src);assert(!existingHashes.has(digest),'Image already present '+name);existingHashes.add(digest);fs.mkdirSync(path.dirname('public'+src),{recursive:true});fs.writeFileSync('public'+src,bytes,{flag:'wx'});return {src,sha256:digest,format:'webp'};};
+          function select(name,alternate,pattern){
+           const exact=matches(name),fallback=alternate?matches(alternate):[];
+           // Keep consolidated plural/diminutive image on the actual form if present,
+           // rather than treating a plural picture as a singular quantity illustration.
+           let pool=exact.filter(e=>!e.same_lexical_meaning_as||e.consolidated_form?.role==='plural'||e.consolidated_form?.role==='diminutive');
+           if(!pool.length)pool=[...new Map([...exact,...fallback].map(canonical).filter(Boolean).map(e=>[e.id,e])).values()];
+           if(!pool.length)pool=fallback.filter(e=>!e.same_lexical_meaning_as);
+           if(pool.length>1&&pattern){const filtered=pool.filter(e=>pattern.test(meaning(e)));if(filtered.length)pool=filtered;}
+           if(pool.length!==1)return {pool};
+           return {entry:pool[0],pool};
+          }
+          const touched=new Set();
+          for(const [name,slug,alternate,pattern] of specs){
+           const a=save(name,slug,'words'),targetName=name.startsWith('качели')?'качели':name;
+           let {entry:e,pool}=select(targetName,alternate,pattern);
+           let reason='';
+           if(e){
+            const senses=e.illustrations?.senses||[];
+            let sense=senses.length===1?senses[0]:null;
+            if(senses.length>1&&pattern){const m=senses.filter(s=>pattern.test([s.label,s.meaning,s.topic,s.subcategory].join(' ')));if(m.length===1)sense=m[0];}
+            if(senses.length>1&&!sense)reason='Неоднозначное значение существующих иллюстраций';
+            else if(['брови','валенки','вафли','веснушки','орехи'].includes(name)&&norm(e.lemma)!==norm(name))reason='Требуется привязка к форме множественного числа';
+            else{
+             e.illustrations??={policy:'illustration_planned',planned_variants:1,art_status:'not_assigned',senses:[]};
+             if(!sense){sense={id:e.id+'-batch-20261213-sense',word_id:e.id,label:e.lemma,meaning:e.meaning??e.lemma,topic:null,subcategory:null,variants:[]};e.illustrations.senses.push(sense);}
+             const variant={id:'batch-20261213-'+slug,label:name,...a,source:'owner-image-batch-20261213',review_note:'Иллюстрация из предоставленного автором архива; визуальная сверка названия и изображения.'};
+             sense.variants.push(variant);e.illustrations.art_status='assigned';e.illustrations.planned_variants=Math.max(e.illustrations.planned_variants??0,sense.variants.length);
+             const reg=registry.senses.find(s=>s.id===sense.id);
+             if(reg){assert.equal(reg.word_id,e.id);reg.variants.push(structuredClone(variant));}else registry.senses.push(structuredClone(sense));
+             touched.add(e.id);report.linked.push({name,entry_id:e.id,lemma:e.lemma,meaning:e.meaning??null,sense_id:sense.id,...a});continue;
+            }
+           }else reason=pool.length?'Несколько возможных записей':'Нет точной записи';
+           exceptions.unlinked.push({src:a.src,reason:'Импорт 13.12.2026: '+reason+'; '+name});
+           report.pending.push({name,reason,candidates:pool.map(x=>({id:x.id,lemma:x.lemma,meaning:x.meaning})),...a});
+          }
+          const section=db.service_sections??={};assert(!section.articulation_gymnastics,'Articulation section already exists');
+          section.articulation_gymnastics={id:'articulation_gymnastics',title:'Артикуляционная гимнастика',lexical_eligible_by_default:false,exercises:[]};
+          for(const [name,slug,title] of exercises){const asset=save(name,slug,'articulation');const row={id:slug,title,images:[asset],instruction:null};section.articulation_gymnastics.exercises.push(row);report.service.push(row);}
+          const json=x=>JSON.stringify(x,null,2)+'\n';
+          fs.writeFileSync('outputs/image-library.json',json(registry));fs.writeFileSync('editorial/library-image-exceptions.json',json(exceptions));
+          fs.writeFileSync('public/articulation-gymnastics.json',json(section.articulation_gymnastics));
+          require('./scripts/check-library-v2.cjs').checkLibrary(db);
+          const manifest=store.create(candidate,db);report.result_source_sha256=manifest.source_sha256;report.changed_entries=touched.size;
+          fs.writeFileSync('editorial/reports/image-import-20261213.json',json(report));
+          console.log(JSON.stringify({linked:report.linked.length,pending:report.pending,service:report.service.length,changed_entries:touched.size,source_sha256:manifest.source_sha256},null,2));
+          NODE
+          node .import-images-20261213.cjs "$RUNNER_TEMP/images" "$RUNNER_TEMP/candidate"
+          rm .import-images-20261213.cjs
+          rm -rf outputs/library-modules
+          mv "$RUNNER_TEMP/candidate" outputs/library-modules
+          node scripts/check-library-v2.cjs
+          node scripts/sync-runtime.cjs
+      - name: Save import report
+        uses: actions/upload-artifact@v4
+        with:
+          name: image-import-20261213-report
+          path: editorial/reports/image-import-20261213.json
+      - name: Commit validated data and request the standard publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin main
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          git add -A -- outputs/library-modules outputs/image-library.json editorial/library-image-exceptions.json editorial/reports/image-import-20261213.json public/assets/words public/assets/articulation public/articulation-gymnastics.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Import reviewed WebP batch and articulation service section'
+          git push origin HEAD:main
+          gh workflow run visual-publish.yml --ref main
