@@ -905,3 +905,52 @@ body:has(#setup:not([hidden])){background:linear-gradient(0deg,color-mix(in srgb
  #setup .conveyor-controls{display:grid;grid-template-columns:1fr 1fr}
  #setup .conveyor-controls .preview-continue{grid-column:1/-1;justify-self:center}
 }
+
+/* Workshop refinements: popup task picker, integrated selection, cartouche, and faithful preview stages. */
+#setup .setup-main{position:relative}
+#setup .setup-main.drawer-open{grid-template-columns:var(--rail) minmax(0,0fr) minmax(0,2.1fr) minmax(150px,.9fr)}
+#setup .setup-drawer{position:absolute;z-index:30;top:clamp(72px,13vh,130px);left:clamp(160px,21vw,310px);width:min(620px,calc(100% - clamp(180px,23vw,340px) - 24px));max-height:min(70%,620px);min-height:0;overflow:auto;opacity:0;visibility:hidden;transform:translateY(8px) scale(.985);transition:opacity .18s ease,transform .2s ease,visibility .2s;pointer-events:none}
+#setup .drawer-open .setup-drawer{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+#setup .setup-drawer-inner{margin:0;padding:clamp(12px,1.5vw,20px);min-height:0;min-width:0;border:2px solid var(--frame-dark);border-radius:22px;background:linear-gradient(145deg,#fff9,transparent 55%),url('paper-grain.webp') center/340px,var(--paper);box-shadow:0 12px 30px var(--shade),inset 0 0 0 3px #fff8}
+#setup .drawer-head{gap:10px;font-size:clamp(15px,1.2vw,19px)}
+#setup .drawer-list{max-height:min(48vh,420px);overflow:auto;padding:2px 6px 6px 2px}
+#setup .drawer-level-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+#setup .drawer-choice-row{position:relative;display:block;min-width:0}
+#setup .drawer-choice{width:100%;min-height:86px;padding:12px 44px 12px 14px;border:1px solid var(--edge);border-radius:16px;box-shadow:0 3px 0 color-mix(in srgb,var(--frame-dark) 30%,transparent);transition:transform .18s var(--ease),box-shadow .18s,background .18s}
+#setup .drawer-choice:hover,#setup .drawer-choice[aria-pressed=true]{transform:translateY(-2px);box-shadow:0 5px 0 color-mix(in srgb,var(--frame-dark) 36%,transparent),0 8px 14px var(--shade)}
+#setup .drawer-choice-row:has(.drawer-select[aria-checked=true]) .drawer-choice{outline:2px solid var(--frame-dark);outline-offset:1px}
+#setup .drawer-select{position:absolute;z-index:2;right:9px;top:9px;width:28px;height:28px;border:2px solid var(--frame-dark);border-radius:9px;background:var(--paper);box-shadow:0 2px 4px var(--shade);cursor:pointer}
+#setup .drawer-select[aria-checked=true]{background:linear-gradient(145deg,var(--frame-light),var(--frame-mid))}
+#setup .drawer-select[aria-checked=mixed]{background:linear-gradient(145deg,var(--paper),var(--frame-light))}
+#setup .drawer-choice .drawer-more{position:absolute;right:14px;bottom:9px}
+.setup-title-card{clip-path:polygon(5% 0,95% 0,100% 14%,100% 82%,95% 100%,5% 100%,0 82%,0 14%);border-radius:0;padding:14px 44px;background:linear-gradient(150deg,var(--frame-light),var(--frame-mid) 42%,var(--deep));box-shadow:inset 0 0 0 2px #fff8,0 5px 0 var(--deep),0 8px 14px var(--shade)}
+.setup-title-card::before{inset:5px;clip-path:polygon(5% 0,95% 0,100% 16%,100% 80%,95% 100%,5% 100%,0 80%,0 16%);border-radius:0;background:linear-gradient(145deg,#fff7,transparent 70%),url('card-pencil.webp') center/240px,var(--paper)}
+.setup-title-card::after{content:'';position:absolute;inset:7px;background:var(--ornament) top left/28px 28px no-repeat,var(--ornament2) bottom right/28px 28px no-repeat;opacity:.82;pointer-events:none}
+#setup .preview-scene.is-conveyor{background:linear-gradient(180deg,#ffffff88 0 18%,transparent 18% 72%,#ffffff66 100%),url('../../assets/themes/forest/forest_leaf_oak.webp') 8% 12%/84px no-repeat,var(--setup-scene) center/cover;border-color:var(--frame-dark);box-shadow:inset 0 0 0 5px #fff8,inset 0 -18px 30px #fff8,0 7px 18px var(--shade)}
+#setup .preview-scene.is-conveyor>.fan{background:transparent!important;box-shadow:none!important;border:0!important}
+#setup .preview-scene.is-conveyor .fan-item.center{left:50%;top:50%;animation:none}
+#setup .preview-scene.is-sorting{grid-template-columns:minmax(0,1.15fr) auto minmax(100px,.7fr);align-items:center}
+#setup .sorting-tray{min-height:clamp(112px,17vh,170px);width:min(100%,320px);border-radius:18px 18px 28px 28px;background:linear-gradient(150deg,#fff9,transparent 45%),url('paper-relief.webp') center/230px,var(--paper);box-shadow:inset 0 0 0 3px var(--frame-light),0 6px 0 color-mix(in srgb,var(--frame-dark) 45%,transparent),0 10px 18px var(--shade)}
+#setup .preview-scene.is-sorting .fan{max-width:180px;min-height:180px}
+#setup .preview-scene.is-matching .preview-card-role{border-radius:99px;box-shadow:0 2px 5px var(--shade)}
+#setup .preview-scene.is-transformations{grid-template-columns:minmax(90px,1fr) auto minmax(90px,1fr);background:radial-gradient(ellipse at center,color-mix(in srgb,var(--frame-light) 25%,transparent),transparent 62%),linear-gradient(145deg,#fff9,transparent),url('paper-grain.webp') center/360px,var(--paper)}
+#setup .preview-scene.is-transformations .preview-arrow{font-size:clamp(30px,5vw,58px);animation:transformation-pulse 1.8s ease-in-out infinite}
+#setup .preview-scene.is-transformations .transform-card{position:relative;isolation:isolate;border-radius:22px 14px 22px 14px;box-shadow:inset 0 0 0 4px var(--frame-light),0 7px 0 var(--frame-dark),0 12px 20px var(--shade)}
+#setup .preview-scene.is-maze{grid-template-columns:minmax(0,1.35fr) minmax(100px,.65fr);align-items:center;background:linear-gradient(145deg,#fff8,transparent),url('../../assets/themes/forest/forest_leaf_birch.webp') 100% 0/90px no-repeat,url('paper-grain.webp') center/360px,var(--paper)}
+#setup .preview-scene.is-maze .maze-board{gap:4px;padding:9px;border-width:5px;border-radius:16px}
+#setup .preview-scene.is-maze .maze-board i.wall{background:var(--frame-dark)}
+#setup .preview-scene.is-maze .fan-item.center{width:min(32%,80cqh)}
+@keyframes transformation-pulse{50%{transform:scale(1.12);filter:drop-shadow(0 3px 5px var(--shade))}}
+@media(max-width:760px){
+ #setup .setup-drawer{top:72px;left:8px;width:calc(100% - 16px);max-height:72%;z-index:50}
+ #setup .setup-main.drawer-open{grid-template-columns:var(--rail) minmax(0,0fr) minmax(0,2.1fr) minmax(150px,.9fr)}
+ #setup .drawer-level-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr))}
+ #setup .preview-scene.is-conveyor{min-height:185px}
+ #setup .preview-scene.is-sorting,#setup .preview-scene.is-transformations{gap:8px}
+ #setup .preview-scene.is-maze{grid-template-columns:minmax(0,1fr);gap:8px}
+ #setup .preview-scene.is-maze .fan{display:none}
+}
+@media(prefers-reduced-motion:reduce){#setup .preview-scene.is-transformations .preview-arrow{animation:none}}
+
+#setup .preview-scene.is-maze .maze-board i.wall{background:linear-gradient(145deg,var(--frame-dark),color-mix(in srgb,var(--frame-dark) 72%,var(--ink)));box-shadow:inset 0 1px #ffffff38,0 1px 2px var(--shade)}
+#setup .preview-scene.is-maze .maze-board i.path{background:linear-gradient(145deg,var(--paper),color-mix(in srgb,var(--frame-light) 70%,var(--paper)));box-shadow:inset 0 0 0 2px #fff9,0 1px 2px var(--shade)}
