@@ -1,0 +1,31 @@
+{
+  "id": "articulation_gymnastics",
+  "title": "Артикуляционная гимнастика",
+  "lexical_eligible_by_default": false,
+  "exercises": [
+    {
+      "id": "ag-lyagushka-ulybka",
+      "title": "Лягушка (Улыбка)",
+      "images": [
+        {
+          "src": "/assets/articulation/batch-20261213-ag-lyagushka-ulybka.webp",
+          "sha256": "c4f06787636e283f8116800b818e777eee077b3fcf7781ceca0a1301d8cbf8e3",
+          "format": "webp"
+        }
+      ],
+      "instruction": null
+    },
+    {
+      "id": "ag-lyagushka-dudochka",
+      "title": "Лягушка-дудочка",
+      "images": [
+        {
+          "src": "/assets/articulation/batch-20261213-ag-lyagushka-dudochka.webp",
+          "sha256": "981eb588f2c6b71e5bf905e20a497fa3afbfe2533d285513aad7c2ef79e941d6",
+          "format": "webp"
+        }
+      ],
+      "instruction": null
+    }
+  ]
+}

@@ -1,0 +1,620 @@
+{
+  "source_sha256": "6346c1d446d00d37ce03f5ddf47d9e200324356f6ffc082a6bb4879d491d4d0a",
+  "linked": [
+    {
+      "name": "авокадо",
+      "entry_id": "ru-plant-20261104-d0b0d0b2d0bed0bad0b0d0b4d0be",
+      "lemma": "авокадо",
+      "meaning": null,
+      "sense_id": "ru-plant-20261104-d0b0d0b2d0bed0bad0b0d0b4d0be-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-avokado.webp",
+      "sha256": "2668a6bf82c24745f9420b804cecdcbe22a0101f107148e06c23969244489acc",
+      "format": "webp"
+    },
+    {
+      "name": "азбука",
+      "entry_id": "candidate-lex-c9fa598eaad9f5c4cb6cd607",
+      "lemma": "азбука",
+      "meaning": null,
+      "sense_id": "candidate-lex-c9fa598eaad9f5c4cb6cd607-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-azbuka.webp",
+      "sha256": "99e5593722b59a4a6e479de7f50631c031e72d4178e682d44dae1a528048e45f",
+      "format": "webp"
+    },
+    {
+      "name": "акварель",
+      "entry_id": "candidate-lex-c4e567da08500f2cfb27204c",
+      "lemma": "акварель",
+      "meaning": null,
+      "sense_id": "candidate-lex-c4e567da08500f2cfb27204c-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-akvarel.webp",
+      "sha256": "21c34e508a35079fc406a9a045b7fdcbfa6c5d343e5045328d9c2311c8cf4fc6",
+      "format": "webp"
+    },
+    {
+      "name": "баран",
+      "entry_id": "ru-r-004",
+      "lemma": "баран",
+      "meaning": null,
+      "sense_id": "ru-r-004-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-baran.webp",
+      "sha256": "7efd1b78e274eee49012de926cd22d55a6d50004e81a9de1d203c0debe016557",
+      "format": "webp"
+    },
+    {
+      "name": "башня",
+      "entry_id": "candidate-lex-82cce4d855d63d7eebf34deb",
+      "lemma": "башня",
+      "meaning": null,
+      "sense_id": "candidate-lex-82cce4d855d63d7eebf34deb-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-bashnya.webp",
+      "sha256": "d8ce04615db19bcf45e389a2885347e8692d40797354370fe6d2e083d4f9f807",
+      "format": "webp"
+    },
+    {
+      "name": "блокнот",
+      "entry_id": "candidate-lex-b035bb757e158613dab9cb91",
+      "lemma": "блокнот",
+      "meaning": null,
+      "sense_id": "candidate-lex-b035bb757e158613dab9cb91-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-bloknot.webp",
+      "sha256": "7bad4d95144eb022383798510b03f67b13849db7cdb89011d1dc2950507ae030",
+      "format": "webp"
+    },
+    {
+      "name": "богатырь",
+      "entry_id": "candidate-lex-0efcd378035fbc83943449cf",
+      "lemma": "богатырь",
+      "meaning": null,
+      "sense_id": "candidate-lex-0efcd378035fbc83943449cf-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-bogatyr.webp",
+      "sha256": "164fdee45cb6b3d65f3acca715cdf1a83627764c3cd64c80ef533dae4370b831",
+      "format": "webp"
+    },
+    {
+      "name": "богомол",
+      "entry_id": "lex-v2-d0b1d0bed0b3d0bed0bcd0bed0bb",
+      "lemma": "богомол",
+      "meaning": null,
+      "sense_id": "lex-v2-d0b1d0bed0b3d0bed0bcd0bed0bb-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-bogomol.webp",
+      "sha256": "74b76221dda7c4f185388f1ddb3f376141ee8320a3062c4c4b554f983286144d",
+      "format": "webp"
+    },
+    {
+      "name": "бомба",
+      "entry_id": "candidate-lex-363991036d378ca4fab042ce",
+      "lemma": "бомба",
+      "meaning": null,
+      "sense_id": "candidate-lex-363991036d378ca4fab042ce-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-bomba.webp",
+      "sha256": "4e7d39df2b077300696ccd01c0d808b81113b525d3f8b61037242b384b517e23",
+      "format": "webp"
+    },
+    {
+      "name": "бревно",
+      "entry_id": "candidate-lex-0f46ce178ba8c5f343a671aa",
+      "lemma": "бревно",
+      "meaning": null,
+      "sense_id": "candidate-lex-0f46ce178ba8c5f343a671aa-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-brevno.webp",
+      "sha256": "cf48207613180fdc5be2e80f3923d15e9b80fdf73cb36a9006a32cc410349cc7",
+      "format": "webp"
+    },
+    {
+      "name": "бритва",
+      "entry_id": "ru-home-20261105-856de104",
+      "lemma": "бритва",
+      "meaning": null,
+      "sense_id": "ru-home-20261105-856de104-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-britva.webp",
+      "sha256": "6d2c4893cd11a25f938805e363db550f066a51187679a4c96cb9202bd46563f2",
+      "format": "webp"
+    },
+    {
+      "name": "брокколи",
+      "entry_id": "ru-plant-20261104-d0b1d180d0bed0bad0bad0bed0bbd0b8",
+      "lemma": "брокколи",
+      "meaning": null,
+      "sense_id": "ru-plant-20261104-d0b1d180d0bed0bad0bad0bed0bbd0b8-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-brokkoli.webp",
+      "sha256": "8f3e3a0b19c9479feb03f085c2e036d42a25132daab81b32ba6141987f4d50ac",
+      "format": "webp"
+    },
+    {
+      "name": "броненосец",
+      "entry_id": "lex-v2-d0b1d180d0bed0bdd0b5d0bdd0bed181d0b5d186",
+      "lemma": "броненосец",
+      "meaning": null,
+      "sense_id": "lex-v2-d0b1d180d0bed0bdd0b5d0bdd0bed181d0b5d186-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-bronenosets.webp",
+      "sha256": "ff3404bffef98ba5764cb041860eb25f72d2eb45a4151d63cbfae4cb25a2dc6a",
+      "format": "webp"
+    },
+    {
+      "name": "бубен",
+      "entry_id": "ru-noun-20261109-0052",
+      "lemma": "бубен",
+      "meaning": null,
+      "sense_id": "ru-noun-20261109-0052-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-buben.webp",
+      "sha256": "cecc9f9e830905f4c89fdbc9c7b8888a2730be23d05052e2d754f98fd25ba54e",
+      "format": "webp"
+    },
+    {
+      "name": "будильник",
+      "entry_id": "ru-home-20261105-57e70cf5",
+      "lemma": "будильник",
+      "meaning": null,
+      "sense_id": "ru-home-20261105-57e70cf5-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-budilnik.webp",
+      "sha256": "74329b8c519b94ecd42d88d3857677263264d6a3da17528b09d490df30e2546c",
+      "format": "webp"
+    },
+    {
+      "name": "бурундук",
+      "entry_id": "ru-new-20261102-0020",
+      "lemma": "бурундук",
+      "meaning": null,
+      "sense_id": "ru-new-20261102-0020-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-burunduk.webp",
+      "sha256": "65a79c5e1c656cc25da8d00f0f8c149ba6fab356bc24198ca67e19c2a56e0a08",
+      "format": "webp"
+    },
+    {
+      "name": "бусы",
+      "entry_id": "useful-20261113-d0b1d183d181d18b",
+      "lemma": "бусы",
+      "meaning": "украшение из бусин",
+      "sense_id": "useful-20261113-d0b1d183d181d18b-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-busy.webp",
+      "sha256": "08ff4238c30f998d82dc349a1e177bbfadba20452805fa35862b4834fd87b77a",
+      "format": "webp"
+    },
+    {
+      "name": "бутон",
+      "entry_id": "ru-plant-20261104-d0b1d183d182d0bed0bd",
+      "lemma": "бутон",
+      "meaning": null,
+      "sense_id": "ru-plant-20261104-d0b1d183d182d0bed0bd-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-buton.webp",
+      "sha256": "b305bc030525c2023d6bbc6774efce38fa5ce8c3d8015c0dc64b1a9c2911693b",
+      "format": "webp"
+    },
+    {
+      "name": "варенье",
+      "entry_id": "ru-noun-extra-20261109-017",
+      "lemma": "варенье",
+      "meaning": null,
+      "sense_id": "ru-noun-extra-20261109-017-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-varenye.webp",
+      "sha256": "6f21534fca361b6a42a67311ef40cae11c5c783e39b4673bebb58052109f852d",
+      "format": "webp"
+    },
+    {
+      "name": "вата",
+      "entry_id": "useful-20261113-d0b2d0b0d182d0b0",
+      "lemma": "вата",
+      "meaning": "мягкая волокнистая вата",
+      "sense_id": "useful-20261113-d0b2d0b0d182d0b0-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-vata.webp",
+      "sha256": "5d51db92a307927d7a0c65a3374238e96860d0ed06d10b964383fbfeb24587ea",
+      "format": "webp"
+    },
+    {
+      "name": "веснушки",
+      "entry_id": "lex-v2-d0b2d0b5d181d0bdd183d188d0bad0b8",
+      "lemma": "веснушки",
+      "meaning": null,
+      "sense_id": "lex-v2-d0b2d0b5d181d0bdd183d188d0bad0b8-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-vesnushki.webp",
+      "sha256": "a6b4f4cd7cb1aba84e4f119e5a63729560675a260aefac910abf0f54d3d58c39",
+      "format": "webp"
+    },
+    {
+      "name": "весы",
+      "entry_id": "modular-noun-6466b4caa2fc7c3ded67d278",
+      "lemma": "весы",
+      "meaning": "Прибор для определения массы.",
+      "sense_id": "modular-noun-6466b4caa2fc7c3ded67d278-sense",
+      "src": "/assets/words/batch-20261213-vesy.webp",
+      "sha256": "9e09c5dcc3c2fb0e145f5fa2011c2a0820a4008234eae19d5202ed26f1df9d0d",
+      "format": "webp"
+    },
+    {
+      "name": "джинсы",
+      "entry_id": "ru-noun-20261109-0004",
+      "lemma": "джинсы",
+      "meaning": null,
+      "sense_id": "ru-noun-20261109-0004-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-dzhinsy.webp",
+      "sha256": "2e29b3f7a742854592c24faf9c374a8c71b02e03063a37e83866e252594690fb",
+      "format": "webp"
+    },
+    {
+      "name": "звонок",
+      "entry_id": "candidate-lex-78140a114a380eab77c80762",
+      "lemma": "звонок",
+      "meaning": null,
+      "sense_id": "candidate-lex-78140a114a380eab77c80762-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-zvonok.webp",
+      "sha256": "6a5c62933117e5cf52ae5e0f8116d4b18df0536bd37c86f816a4e904899ea2f4",
+      "format": "webp"
+    },
+    {
+      "name": "зерно",
+      "entry_id": "ru-r-add-d0b7d0b5d180d0bdd0be",
+      "lemma": "зерно",
+      "meaning": null,
+      "sense_id": "ru-r-add-d0b7d0b5d180d0bdd0be-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-zerno.webp",
+      "sha256": "f1b5bb414761ca2f1c45f0446f5c733c80d5b89e540d91f6307e8bf235a9884b",
+      "format": "webp"
+    },
+    {
+      "name": "зонт",
+      "entry_id": "ru-home-20261105-316192a1",
+      "lemma": "зонт",
+      "meaning": null,
+      "sense_id": "ru-home-20261105-316192a1-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-zont.webp",
+      "sha256": "6bcf5eca2401903bcb9a3cee1e2a34aff76df86659280d8346ee92d163b25608",
+      "format": "webp"
+    },
+    {
+      "name": "иголка",
+      "entry_id": "ru-home-20261105-e02fd2f5",
+      "lemma": "иголка",
+      "meaning": "швейная иголка",
+      "sense_id": "ru-home-20261105-e02fd2f5-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-igolka.webp",
+      "sha256": "707d5faa9dd4c1aee37f81f290f77f56b0d9f52118d1c1eca991f1655a2874e4",
+      "format": "webp"
+    },
+    {
+      "name": "качели балансир",
+      "entry_id": "candidate-lex-b624b2da765a4ff898c1abd9",
+      "lemma": "качели",
+      "meaning": null,
+      "sense_id": "candidate-lex-b624b2da765a4ff898c1abd9-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-kacheli-balansir.webp",
+      "sha256": "1d8d9d8163ce807137b38531d60f7be4e380246c92c0297949a037a2523fce26",
+      "format": "webp"
+    },
+    {
+      "name": "качели гнездо",
+      "entry_id": "candidate-lex-b624b2da765a4ff898c1abd9",
+      "lemma": "качели",
+      "meaning": null,
+      "sense_id": "candidate-lex-b624b2da765a4ff898c1abd9-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-kacheli-gnezdo.webp",
+      "sha256": "1813f44c2386b0bc29f941d2324499fb327ef4eb9051c76059debc71ade938c2",
+      "format": "webp"
+    },
+    {
+      "name": "качели садовые",
+      "entry_id": "candidate-lex-b624b2da765a4ff898c1abd9",
+      "lemma": "качели",
+      "meaning": null,
+      "sense_id": "candidate-lex-b624b2da765a4ff898c1abd9-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-kacheli-sadovye.webp",
+      "sha256": "c014513acc5d2a3c24d49f80df74908603975074cfed249c88fc476b500a68e5",
+      "format": "webp"
+    },
+    {
+      "name": "качели со спинкой",
+      "entry_id": "candidate-lex-b624b2da765a4ff898c1abd9",
+      "lemma": "качели",
+      "meaning": null,
+      "sense_id": "candidate-lex-b624b2da765a4ff898c1abd9-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-kacheli-so-spinkoy.webp",
+      "sha256": "bdb8a3473cd24c4ad419995836678c0c58cb9230c8f84fb253200361991c85d5",
+      "format": "webp"
+    },
+    {
+      "name": "качели",
+      "entry_id": "candidate-lex-b624b2da765a4ff898c1abd9",
+      "lemma": "качели",
+      "meaning": null,
+      "sense_id": "candidate-lex-b624b2da765a4ff898c1abd9-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-kacheli.webp",
+      "sha256": "89761d07dc9778d72969a5c6008a83ed5faba27ce9fc4394ac5a4be6d9415585",
+      "format": "webp"
+    },
+    {
+      "name": "козёл",
+      "entry_id": "lex-v2-d0bad0bed0b7d191d0bb",
+      "lemma": "козёл",
+      "meaning": null,
+      "sense_id": "lex-v2-d0bad0bed0b7d191d0bb-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-kozel.webp",
+      "sha256": "e1ebed5290155918a511ac9a42f50c07a06c6002bf0d304625cf61ddd6d46e86",
+      "format": "webp"
+    },
+    {
+      "name": "коляска",
+      "entry_id": "candidate-lex-69ce9a5b7f7e5b573d146b08",
+      "lemma": "коляска",
+      "meaning": null,
+      "sense_id": "candidate-lex-69ce9a5b7f7e5b573d146b08-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-kolyaska.webp",
+      "sha256": "b3d401222b51e510b5da1b0fb65c5e228d7f857e44768693555d90bfe73cc904",
+      "format": "webp"
+    },
+    {
+      "name": "кулак",
+      "entry_id": "lex-v2-d0bad183d0bbd0b0d0ba",
+      "lemma": "кулак",
+      "meaning": null,
+      "sense_id": "lex-v2-d0bad183d0bbd0b0d0ba-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-kulak.webp",
+      "sha256": "bbcf012a9db0448e1b6ec99af39c879b6cf0432603db59755b0ba439db4b51b4",
+      "format": "webp"
+    },
+    {
+      "name": "лампочка",
+      "entry_id": "ru-home-20261105-adca2d8a",
+      "lemma": "лампочка",
+      "meaning": null,
+      "sense_id": "ru-home-20261105-adca2d8a-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-lampochka.webp",
+      "sha256": "be9a586130849504c54fe4649cfbe7bb0067cc4c5c1300c2affacf60026da09b",
+      "format": "webp"
+    },
+    {
+      "name": "пантера",
+      "entry_id": "lex-v2-d0bfd0b0d0bdd182d0b5d180d0b0",
+      "lemma": "пантера",
+      "meaning": null,
+      "sense_id": "lex-v2-d0bfd0b0d0bdd182d0b5d180d0b0-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-pantera.webp",
+      "sha256": "41bfd701af0e78acd61ea8526ccde0494969e14664e377075a94d2ae86530068",
+      "format": "webp"
+    },
+    {
+      "name": "пень",
+      "entry_id": "candidate-lex-49c61db99d213050e1c51b14",
+      "lemma": "пень",
+      "meaning": null,
+      "sense_id": "candidate-lex-49c61db99d213050e1c51b14-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-pen.webp",
+      "sha256": "20929b0ef7ecfbceb68307490dd99f2f310f7bdc7be73fc47083993166a29201",
+      "format": "webp"
+    },
+    {
+      "name": "пила",
+      "entry_id": "ru-home-20261105-99b706d7",
+      "lemma": "пила",
+      "meaning": null,
+      "sense_id": "ru-home-20261105-99b706d7-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-pila.webp",
+      "sha256": "ee1b30c561aab281602bd765dac3db18cb8c1b415018d7a64132a9cea66a0f04",
+      "format": "webp"
+    },
+    {
+      "name": "пирамидка",
+      "entry_id": "ru-noun-20261109-0033",
+      "lemma": "пирамидка",
+      "meaning": null,
+      "sense_id": "ru-noun-20261109-0033-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-piramidka.webp",
+      "sha256": "db8d22d9381dc2cf1a773bdd3f80badb9cd7a76d8764f9b98f9ab31eed7855f8",
+      "format": "webp"
+    },
+    {
+      "name": "ремень",
+      "entry_id": "ru-noun-20261109-0024",
+      "lemma": "ремень",
+      "meaning": null,
+      "sense_id": "ru-noun-20261109-0024-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-remen.webp",
+      "sha256": "547d6f250ac21a9fc3400ec2278d04f063a63041f6751e9df6625359ef625a6b",
+      "format": "webp"
+    },
+    {
+      "name": "розетка",
+      "entry_id": "ru-new-20261102-0035",
+      "lemma": "розетка",
+      "meaning": null,
+      "sense_id": "ru-new-20261102-0035-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-rozetka.webp",
+      "sha256": "69e8acf8b6d7134817498c33cd9d9e85ac084d9799caea0d01321511543b2500",
+      "format": "webp"
+    },
+    {
+      "name": "сало",
+      "entry_id": "candidate-lex-43d61c82a1cb6c6174cdddb7",
+      "lemma": "сало",
+      "meaning": null,
+      "sense_id": "candidate-lex-43d61c82a1cb6c6174cdddb7-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-salo.webp",
+      "sha256": "d8e66256e7875e25e57c6ef84950f179d2bbd028b9f2c03ca35164a6b02203d0",
+      "format": "webp"
+    },
+    {
+      "name": "свеча",
+      "entry_id": "ru-home-20261105-9cb8ca12",
+      "lemma": "свеча",
+      "meaning": null,
+      "sense_id": "ru-home-20261105-9cb8ca12-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-svecha.webp",
+      "sha256": "52ca67cd4c167242158f89ea9241c2a91a4cfe04a69d6e49ed20f6122a0fb8d2",
+      "format": "webp"
+    },
+    {
+      "name": "улитка",
+      "entry_id": "lex-v2-d183d0bbd0b8d182d0bad0b0",
+      "lemma": "улитка",
+      "meaning": null,
+      "sense_id": "lex-v2-d183d0bbd0b8d182d0bad0b0-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-ulitka.webp",
+      "sha256": "1942995cc9c29fecfe49776a54c9653a23f61a98048825fdc2fc134ab3a178de",
+      "format": "webp"
+    },
+    {
+      "name": "фонтан",
+      "entry_id": "ru-noun-extra-20261109-028",
+      "lemma": "фонтан",
+      "meaning": null,
+      "sense_id": "ru-noun-extra-20261109-028-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-fontan.webp",
+      "sha256": "da4e80406c9d5bb2e3d28089945037904334a76a49c6a325cf0cfa8c09987c5f",
+      "format": "webp"
+    },
+    {
+      "name": "футбол",
+      "entry_id": "candidate-lex-dd91d683e0bdd3b102d48d26",
+      "lemma": "футбол",
+      "meaning": null,
+      "sense_id": "candidate-lex-dd91d683e0bdd3b102d48d26-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-futbol.webp",
+      "sha256": "348d7d5f2e9c9290af59ff5794546669828ac89ad6b5046cbcbf0e8739f0cdb7",
+      "format": "webp"
+    },
+    {
+      "name": "цепь",
+      "entry_id": "candidate-lex-b71fb03410e441f1c9e54da4",
+      "lemma": "цепь",
+      "meaning": null,
+      "sense_id": "candidate-lex-b71fb03410e441f1c9e54da4-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-tsep.webp",
+      "sha256": "c0db6cde3bc8c985e9ecf53558253cf4374898b63ce4a4cfaf1176db18e0e975",
+      "format": "webp"
+    },
+    {
+      "name": "чучело",
+      "entry_id": "candidate-lex-13132104d76c83d008301320",
+      "lemma": "чучело",
+      "meaning": null,
+      "sense_id": "candidate-lex-13132104d76c83d008301320-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-chuchelo.webp",
+      "sha256": "86596b1be6e359f833e1dae43ef779c3fe14a8d8e597c9963a330bd32f88006a",
+      "format": "webp"
+    },
+    {
+      "name": "щётка",
+      "entry_id": "ru-home-20261105-f150bd5b",
+      "lemma": "щётка",
+      "meaning": null,
+      "sense_id": "ru-home-20261105-f150bd5b-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-shchetka.webp",
+      "sha256": "703c0f43c36b0a588e28e4b93e873890490ee854bde8a2198a4d70540a3168e0",
+      "format": "webp"
+    },
+    {
+      "name": "ящик",
+      "entry_id": "ru-home-20261105-f7cfdfb1",
+      "lemma": "ящик",
+      "meaning": null,
+      "sense_id": "ru-home-20261105-f7cfdfb1-batch-20261213-sense",
+      "src": "/assets/words/batch-20261213-yashchik.webp",
+      "sha256": "b7c2462dcefb612e137f5d6b2c8074f208954f8d763a7e772f34e0a7383c5b10",
+      "format": "webp"
+    }
+  ],
+  "pending": [
+    {
+      "name": "брови",
+      "reason": "Требуется привязка к форме множественного числа",
+      "candidates": [
+        {
+          "id": "ru-r-add-d0b1d180d0bed0b2d18c",
+          "lemma": "бровь",
+          "meaning": null
+        }
+      ],
+      "src": "/assets/words/batch-20261213-brovi.webp",
+      "sha256": "dab63e3bf9fc8c16b56de9967bd74ec3d3573c41de58c23a3a0360a2a709c421",
+      "format": "webp"
+    },
+    {
+      "name": "валенки",
+      "reason": "Требуется привязка к форме множественного числа",
+      "candidates": [
+        {
+          "id": "ru-noun-20261109-0021",
+          "lemma": "валенок",
+          "meaning": null
+        }
+      ],
+      "src": "/assets/words/batch-20261213-valenki.webp",
+      "sha256": "433a00a0fd94a8b41fd913b619a81b6db5036db95a0ed9b2ddbb64f5d8d2aefa",
+      "format": "webp"
+    },
+    {
+      "name": "вафли",
+      "reason": "Требуется привязка к форме множественного числа",
+      "candidates": [
+        {
+          "id": "ru-noun-extra-20261109-013",
+          "lemma": "вафля",
+          "meaning": null
+        }
+      ],
+      "src": "/assets/words/batch-20261213-vafli.webp",
+      "sha256": "43ed7e1e3ac178d0126cec71d95c6489d968ec3837566dda70b4c4c6ff9278f9",
+      "format": "webp"
+    },
+    {
+      "name": "орехи",
+      "reason": "Требуется привязка к форме множественного числа",
+      "candidates": [
+        {
+          "id": "modular-noun-4b6d2590b82a05179869c582",
+          "lemma": "орех",
+          "meaning": "Плод или съедобное ядро в твёрдой скорлупе."
+        }
+      ],
+      "src": "/assets/words/batch-20261213-orekhi.webp",
+      "sha256": "c474c000fb22f9e98fa36f44311ba8e29dd44dd78f58f771351da12014147f72",
+      "format": "webp"
+    },
+    {
+      "name": "цветок",
+      "reason": "Несколько возможных записей",
+      "candidates": [
+        {
+          "id": "ru-plant-20261104-d186d0b2d0b5d182d0bed0ba",
+          "lemma": "цветок",
+          "meaning": null
+        },
+        {
+          "id": "ru-gen-20261104-flower-organ",
+          "lemma": "цветок",
+          "meaning": "часть растения — орган цветения"
+        }
+      ],
+      "src": "/assets/words/batch-20261213-tsvetok.webp",
+      "sha256": "27649bf5103752eb9f7915ba9a331605e1e3be872e5a8a4839e5502c8955b7b2",
+      "format": "webp"
+    }
+  ],
+  "service": [
+    {
+      "id": "ag-lyagushka-ulybka",
+      "title": "Лягушка (Улыбка)",
+      "images": [
+        {
+          "src": "/assets/articulation/batch-20261213-ag-lyagushka-ulybka.webp",
+          "sha256": "c4f06787636e283f8116800b818e777eee077b3fcf7781ceca0a1301d8cbf8e3",
+          "format": "webp"
+        }
+      ],
+      "instruction": null
+    },
+    {
+      "id": "ag-lyagushka-dudochka",
+      "title": "Лягушка-дудочка",
+      "images": [
+        {
+          "src": "/assets/articulation/batch-20261213-ag-lyagushka-dudochka.webp",
+          "sha256": "981eb588f2c6b71e5bf905e20a497fa3afbfe2533d285513aad7c2ef79e941d6",
+          "format": "webp"
+        }
+      ],
+      "instruction": null
+    }
+  ],
+  "result_source_sha256": "ab2fe7a58af0c604363305703210f72cc52a57df13b5684be442c353c2dfbcba",
+  "changed_entries": 47
+}
