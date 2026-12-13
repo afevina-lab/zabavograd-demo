@@ -830,3 +830,78 @@ body:has(#setup:not([hidden])){background:linear-gradient(0deg,color-mix(in srgb
  #setup .setup-fan-slot:has(.maze-board) .fan{height:clamp(125px,25vh,190px)}
  #setup .setup-game-extra:has(.maze-board){gap:5px;padding:4px}
 }
+
+/* Rebuilt game previews: a single contained scene with one scale of content. */
+#setup .setup-fan-slot{
+ display:flex;flex:1 1 0%;align-items:stretch;justify-content:stretch;
+ width:100%;min-width:0;min-height:0;overflow:visible;
+}
+#setup .setup-game-extra{
+ display:grid;flex:1 1 0%;grid-template-rows:minmax(0,1fr) auto;
+ align-content:stretch;align-items:stretch;justify-content:stretch;
+ gap:clamp(8px,1vh,12px);width:100%;height:100%;min-width:0;min-height:250px;
+ max-width:100%;margin:0;padding:0;background:transparent;border:0;box-shadow:none;
+}
+#setup .setup-game-extra[hidden]{display:none}
+#setup .preview-scene{
+ position:relative;display:grid;grid-template-columns:minmax(0,1fr);
+ place-items:center;gap:clamp(12px,2vw,24px);width:100%;min-width:0;min-height:0;
+ overflow:hidden;padding:clamp(12px,2vw,22px);border:1px solid color-mix(in srgb,var(--edge) 62%,transparent);
+ border-radius:24px;background:linear-gradient(145deg,#fff9 0%,#fff5 35%,#ffffff72 72%,#fff4 100%),url('paper-grain.webp') center/380px,color-mix(in srgb,var(--paper) 78%,var(--tab));
+ background-blend-mode:screen,soft-light,normal;box-shadow:inset 0 1px 0 #fff,0 5px 16px #40301e12;
+}
+#setup .preview-controls{
+ display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:clamp(8px,1vw,14px);
+ width:100%;min-width:0;padding:0 4px;
+}
+#setup .preview-controls>.preview-choice{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;font-size:clamp(11px,.9vw,14px)}
+#setup .preview-controls .preview-choice select{max-width:min(220px,32vw);min-width:0}
+#setup .setup-fan-slot>.fan{width:100%;height:100%;min-width:0;min-height:220px}
+#setup .preview-scene>.fan{width:100%;height:100%;min-width:0;min-height:170px;max-height:100%}
+#setup .preview-scene.is-sorting{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(8px,1vw,18px)}
+#setup .sorting-tray{width:min(100%,260px);min-width:0;min-height:130px;align-content:center;justify-self:center}
+#setup .preview-scene.is-sorting .fan-item.center{left:50%;width:min(62%,74cqh);translate:-50% -50%}
+#setup .preview-scene.is-matching{display:flex;justify-content:center}
+#setup .preview-scene.is-matching>.fan{max-width:520px}
+#setup .preview-scene.is-matching .fan-item.center{left:19%;width:min(31%,72cqh)}
+#setup .preview-scene.is-matching .fan-item.pair{left:54%;width:min(31%,72cqh);display:block}
+#setup .preview-card-role{
+ position:absolute;top:-7px;right:-5px;z-index:6;display:grid;place-items:center;
+ width:clamp(25px,2.4vw,34px);height:clamp(25px,2.4vw,34px);border:2px solid #fff;
+ border-radius:50%;background:var(--frame-dark);color:#fff;font-size:clamp(13px,1.2vw,18px);
+ box-shadow:0 2px 6px #30271955;
+}
+#setup .preview-scene.is-transformations{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(12px,2vw,26px)}
+#setup .preview-scene.is-transformations .transform-card{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+ width:clamp(110px,17vw,190px);height:auto;aspect-ratio:.78;border:3px solid var(--frame-dark);
+ border-radius:20px;background:linear-gradient(150deg,#fff8,transparent),url('paper-relief.webp') center/250px,var(--paper);
+ color:var(--ink);font-size:clamp(42px,6vw,78px);box-shadow:0 7px 0 color-mix(in srgb,var(--frame-dark) 45%,transparent),0 12px 20px #40301e24;
+}
+#setup .transform-card small{font-size:clamp(12px,1vw,16px);font-weight:800;color:var(--muted)}
+#setup .preview-scene.is-maze{grid-template-columns:minmax(0,1.3fr) minmax(120px,.8fr);gap:clamp(8px,1vw,16px)}
+#setup .preview-scene.is-maze .maze-board{
+ width:100%;max-width:100%;grid-template-columns:repeat(var(--maze-cols),minmax(0,1fr));
+ gap:clamp(2px,.3vw,4px);padding:clamp(4px,.5vw,7px);
+}
+#setup .preview-scene.is-maze .maze-board i{min-width:0}
+#setup .preview-scene.is-maze>.fan{height:min(100%,250px);min-height:145px}
+#setup .preview-scene.is-maze .fan-item.center{left:50%;width:min(78%,68cqh);translate:-50% -50%}
+#setup .preview-scene.is-conveyor{padding:10px}
+#setup .preview-scene.is-conveyor>.fan{height:100%;min-height:170px}
+#setup .preview-scene.is-conveyor .fan-item.center{left:4%;width:min(29%,70cqh);top:44%;animation:preview-belt var(--travel-duration,6s) linear infinite alternate}
+#setup .conveyor-controls{display:flex;align-items:center;justify-content:center;gap:clamp(8px,1vw,14px);width:100%;max-width:700px}
+@media(max-width:900px){
+ #setup .setup-game-extra{min-height:210px}
+ #setup .preview-scene.is-maze{grid-template-columns:minmax(0,1.2fr) minmax(100px,.8fr);gap:6px;padding:8px}
+ #setup .preview-controls>.preview-choice{flex-wrap:wrap}
+}
+@media(max-width:600px){
+ #setup .setup-game-extra{min-height:190px}
+ #setup .preview-scene{gap:7px;padding:8px;border-radius:16px}
+ #setup .preview-scene.is-maze{grid-template-columns:minmax(0,1.15fr) minmax(84px,.75fr)}
+ #setup .preview-scene.is-maze>.fan{min-height:110px}
+ #setup .preview-scene.is-transformations .transform-card{width:clamp(84px,24vw,125px);font-size:42px}
+ #setup .conveyor-controls{display:grid;grid-template-columns:1fr 1fr}
+ #setup .conveyor-controls .preview-continue{grid-column:1/-1;justify-self:center}
+}
