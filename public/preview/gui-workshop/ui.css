@@ -788,3 +788,45 @@ body:has(#setup:not([hidden])){background:linear-gradient(0deg,color-mix(in srgb
 #setup .preview-arrow{animation:arrowGlow 2.4s ease-in-out infinite alternate}
 @keyframes previewFloat{0%,100%{translate:0 0}50%{translate:0 -4px}}
 @keyframes arrowGlow{from{opacity:.68;filter:drop-shadow(0 0 0 transparent)}to{opacity:1;filter:drop-shadow(0 2px 6px color-mix(in srgb,var(--frame-light) 70%,transparent))}}
+
+/* Workshop fixes from visual review: keep every preview inside its own space. */
+#setup .setup-fan-slot:has(.maze-board){
+ display:grid;grid-template-columns:minmax(0,1.2fr) minmax(112px,.78fr);
+ align-items:center;gap:clamp(8px,1vw,16px);width:100%;min-height:0;
+}
+#setup .setup-game-extra:has(.maze-board){
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center;
+ align-items:center;gap:8px;padding:8px;
+}
+#setup .setup-game-extra:has(.maze-board) .maze-board{
+ grid-column:1/-1;width:100%;max-width:100%;
+ grid-template-columns:repeat(var(--maze-cols),minmax(0,1fr));
+ gap:clamp(2px,.3vw,4px);padding:clamp(4px,.5vw,7px);
+}
+#setup .setup-game-extra:has(.maze-board) .preview-choice{
+ display:grid;grid-template-columns:1fr;gap:4px;min-width:0;font-size:clamp(10px,.8vw,13px);
+}
+#setup .setup-game-extra:has(.maze-board) .preview-choice select{
+ width:100%;max-width:none;min-width:0;padding:6px 7px;font-size:inherit;
+}
+#setup .setup-fan-slot:has(.maze-board) .fan{width:100%;height:clamp(145px,28vh,245px)}
+#setup .fan[data-preview-game=maze] .fan-item.center{
+ left:50%;width:min(78%,68cqh);translate:-50% -50%;
+}
+#setup .setup-fan-slot:has(.conveyor-controls) .fan{height:clamp(155px,24vh,225px)}
+#setup .setup-drawer{display:flex;height:100%;min-height:0}
+#setup .setup-drawer-inner{
+ display:flex;flex:1 1 auto;flex-direction:column;height:auto;min-height:0;box-sizing:border-box;overflow:hidden;
+}
+#setup .drawer-list{
+ flex:1 1 auto;min-height:0;max-height:none;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;
+}
+#setup .drawer-level-grid{
+ grid-template-columns:repeat(auto-fill,minmax(min(100%,165px),1fr));max-height:none;overflow:visible;
+}
+#setup .drawer-choice{min-height:82px}
+@media(max-width:700px){
+ #setup .setup-fan-slot:has(.maze-board){grid-template-columns:minmax(0,1.15fr) minmax(104px,.75fr);gap:6px}
+ #setup .setup-fan-slot:has(.maze-board) .fan{height:clamp(125px,25vh,190px)}
+ #setup .setup-game-extra:has(.maze-board){gap:5px;padding:4px}
+}
