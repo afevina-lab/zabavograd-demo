@@ -816,7 +816,7 @@ body:has(#setup:not([hidden])){background:linear-gradient(0deg,color-mix(in srgb
 #setup .setup-fan-slot:has(.conveyor-controls) .fan{height:clamp(155px,24vh,225px)}
 #setup .setup-drawer{display:flex;height:100%;min-height:0}
 #setup .setup-drawer-inner{
- display:flex;flex:1 1 auto;flex-direction:column;height:100%;min-height:0;box-sizing:border-box;overflow:hidden;
+ display:flex;flex:1 1 auto;flex-direction:column;height:auto;min-height:0;box-sizing:border-box;overflow:hidden;
 }
 #setup .drawer-list{
  flex:1 1 auto;min-height:0;max-height:none;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;
