@@ -1,0 +1,110 @@
+name: Complete December 13 image bindings
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/complete-image-import-20261213.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: image-import-20261213
+  cancel-in-progress: false
+jobs:
+  complete:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Complete exact form and sense bindings
+        run: |
+          set -euo pipefail
+          cat > .complete-image-import.cjs <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+          const store=require('./scripts/library-store.cjs'),cur=require('./scripts/library-source.cjs').readSource(),db=cur.db;
+          const read=p=>JSON.parse(fs.readFileSync(p,'utf8')),write=(p,x)=>fs.writeFileSync(p,JSON.stringify(x,null,2)+'\n');
+          const reportPath='editorial/reports/image-import-20261213.json',report=read(reportPath),registry=read('outputs/image-library.json'),exceptions=read('editorial/library-image-exceptions.json');
+          assert.equal(cur.sha256,report.result_source_sha256,'Import source changed');
+          const by=new Map(db.entries.map(e=>[e.id,e])),categories=new Set(db.categories.map(c=>c.path)),norm=s=>String(s??'').normalize('NFC').toLowerCase().replaceAll('ё','е'),hash=b=>crypto.createHash('sha256').update(b).digest('hex');
+          const fixes={categories:[],forms:[],images:[]};
+          const categoryMap={'качели':'Общество и окружающая среда/Город и село/Улицы и общественные пространства','азбука':'Общество и окружающая среда/Учёба и образование/Школьные принадлежности','акварель':'Игры, творчество и увлечения/Материалы для творчества','башня':'Общество и окружающая среда/Город и село/Здания и учреждения','блокнот':'Общество и окружающая среда/Учёба и образование/Школьные принадлежности','богатырь':'Игры, творчество и увлечения/Сказочные персонажи и предметы','бомба':'Расширенный словарь','бревно':'Общество и окружающая среда/Строительство','звонок':'Общество и окружающая среда/Учёба и образование/Школьная жизнь','коляска':'Дом и быт/Предметы домашнего обихода','пень':'Растительный мир и грибы/Вспомогательные/Части растений','сало':'Еда и напитки/Мясные продукты','футбол':'Игры, творчество и увлечения/Спортивные занятия','цепь':'Дом и быт/Инструменты/Крепёжные и вспомогательные материалы','чучело':'Растительный мир и грибы/Сад и огород/Предметы и сооружения'};
+          for(const id of new Set(report.linked.map(x=>x.entry_id))){
+           const e=by.get(id);assert(e);
+           if(e.categories.length)continue;
+           const cat=categoryMap[e.lemma];assert(categories.has(cat),'Missing category for '+e.lemma);
+           e.categories=[{path:cat,default_selection:true}];
+           e.lexical_eligible_by_default=true;
+           if(e.lemma==='качели'){const p='Игры, творчество и увлечения';assert(categories.has(p));e.categories.push({path:p,default_selection:true});}
+           fixes.categories.push({id,lemma:e.lemma,categories:e.categories});
+          }
+          const targets={'брови':['ru-r-add-d0b1d180d0bed0b2d18c','бровь'],'валенки':['ru-noun-20261109-0021','валенок'],'вафли':['ru-noun-extra-20261109-013','вафля'],'орехи':['modular-noun-4b6d2590b82a05179869c582','орех']};
+          for(const item of report.pending){
+           const {name,src,sha256,format}=item;assert.equal(hash(fs.readFileSync('public'+src)),sha256);
+           let e;
+           if(name==='цветок'){e=by.get('ru-plant-20261104-d186d0b2d0b5d182d0bed0ba');assert.equal(e.lemma,'цветок');assert.equal(e.meaning??null,null);}
+           else{
+            const [id,lemma]=targets[name],base=by.get(id);assert.equal(base.lemma,lemma);assert(!base.same_lexical_meaning_as);
+            const old=db.entries.filter(x=>x.language==='ru'&&norm(x.lemma)===norm(name));
+            assert(old.length<=1,'Ambiguous form '+name);
+            if(old.length){
+             e=old[0];assert(e.same_lexical_meaning_as===id&&e.consolidated_form?.role==='plural','Existing distinct word needs review '+name);
+            }else{
+             const formId='image-form-'+hash(id+'\0'+name).slice(0,24);
+             assert(!by.has(formId));
+             e={id:formId,lemma:name,meaning:null,language:'ru',kind:'word',part_of_speech:'noun',selection:{base_weight:base.selection.base_weight,scope:base.selection.scope??'general',weight_source:'inherited_from_lemma_no_own_norm'},lexical_eligible_by_default:false,categories:structuredClone(base.categories),phonetic_tags:{status:'pending_automatic_analysis',data:{}},morphology:{status:'pending_automatic_analysis',data:{}},illustrations:{policy:'illustration_planned',planned_variants:1,art_status:'not_assigned',senses:[]},legacy_source:null,editorial:{source:'image-form-import-20261213',status:'verified',note:'Именительный падеж множественного числа; самостоятельный возрастной вес и фонетика пока не измерены.'},same_lexical_meaning_as:id,consolidated_form:{role:'plural',target_id:id,diminutive_image_allowed:false,decision:'image-form-import-20261213'}};
+             db.entries.push(e);by.set(e.id,e);
+            }
+            const m=base.morphology.data??={};assert(!m.plural_nominative||norm(m.plural_nominative)===norm(name),'Conflicting plural '+name);
+            m.plural_nominative=name;(m.form_reviews??={}).nomn_plur={status:'verified',source:'image-form-import-20261213'};
+            (m.consolidated_forms??={})[e.id]={label:name,role:'plural',diminutive_image_allowed:false,source_id:e.id};
+            fixes.forms.push({lemma,id,form:name,form_id:e.id,weight_source:'inherited_if_no_own_record'});
+           }
+           assert(e.illustrations.senses.length<=1,'Ambiguous existing sense '+name);
+           let sense=e.illustrations.senses[0];
+           if(!sense){sense={id:e.id+'-batch-20261213-sense',word_id:e.id,label:e.lemma,meaning:e.meaning??e.lemma,topic:null,subcategory:null,variants:[]};e.illustrations.senses.push(sense);}
+           const v={id:src.split('/').pop().replace('.webp',''),label:name,src,sha256,format,source:'owner-image-batch-20261213',review_note:name==='брови'?'Две брови, стрелка указывает на одну; без подтверждённого количественного наблюдения.':name==='цветок'?'Цветок целиком со стеблем и листьями, не отдельный орган растения.':'Иллюстрация формы множественного числа; не использовать как единичный предмет.',...(name==='цветок'?{}:{depiction:'plural'})};
+           assert(!sense.variants.some(x=>x.src===src));sense.variants.push(v);
+           e.illustrations.art_status='assigned';e.illustrations.planned_variants=Math.max(e.illustrations.planned_variants??0,sense.variants.length);
+           const s=registry.senses.find(s=>s.id===sense.id);if(s){assert.equal(s.word_id,e.id);s.variants.push(structuredClone(v));}else registry.senses.push(structuredClone(sense));
+           const oldCount=exceptions.unlinked.length;exceptions.unlinked=exceptions.unlinked.filter(x=>x.src!==src);assert.equal(exceptions.unlinked.length,oldCount-1);
+           const linked={name,entry_id:e.id,lemma:e.lemma,meaning:e.meaning??null,sense_id:sense.id,src,sha256,format};report.linked.push(linked);fixes.images.push(linked);
+          }
+          assert.equal(fixes.images.length,5);report.pending=[];report.changed_entries=new Set(report.linked.map(x=>x.entry_id)).size;
+          assert.equal(report.linked.length+report.service.length,58);
+          write('outputs/image-library.json',registry);write('editorial/library-image-exceptions.json',exceptions);
+          const audit=require('./scripts/library-image-audit.cjs').audit(db);assert.equal(audit.missing.length,0);assert.equal(audit.unexpected_unlinked.length,0);assert.equal(audit.unexpected_links.length,0);assert.equal(audit.unlinked.length,2);
+          require('./scripts/check-library-v2.cjs').checkLibrary(db);
+          const manifest=store.create(process.argv[2],db);
+          report.result_source_sha256=manifest.source_sha256;report.corrections=fixes;write(reportPath,report);
+          console.log(JSON.stringify({linked:report.linked.length,service:report.service.length,fixes,source_sha256:manifest.source_sha256},null,2));
+          NODE
+          node .complete-image-import.cjs "$RUNNER_TEMP/candidate"
+          rm .complete-image-import.cjs
+          rm -rf outputs/library-modules
+          mv "$RUNNER_TEMP/candidate" outputs/library-modules
+          node scripts/sync-runtime.cjs
+          node --experimental-strip-types --test tests/library-topic-review.test.ts tests/form-expansion.test.ts
+          node - <<'NODE'
+          const assert=require('node:assert/strict'),words=require('./public/library.json');
+          const report=require('./editorial/reports/image-import-20261213.json');
+          for(const row of report.corrections.forms){const base=words.find(w=>w.id===row.id);const material=base.formMaterials[row.form];assert(material?.variants?.length,'Form image missing '+row.form);assert(!base.variants.some(v=>material.variants.some(x=>x.src===v.src)),'Plural leaked into singular pool');}
+          NODE
+      - name: Commit and dispatch publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin main
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          git add -A -- outputs/library-modules outputs/image-library.json editorial/library-image-exceptions.json editorial/reports/image-import-20261213.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Complete plural form images and classify swings'
+          git push origin HEAD:main
+          gh workflow run visual-publish.yml --ref main
