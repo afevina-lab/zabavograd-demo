@@ -510,85 +510,59 @@
       "src": "/assets/words/batch-20261213-yashchik.webp",
       "sha256": "b7c2462dcefb612e137f5d6b2c8074f208954f8d763a7e772f34e0a7383c5b10",
       "format": "webp"
-    }
-  ],
-  "pending": [
+    },
     {
       "name": "брови",
-      "reason": "Требуется привязка к форме множественного числа",
-      "candidates": [
-        {
-          "id": "ru-r-add-d0b1d180d0bed0b2d18c",
-          "lemma": "бровь",
-          "meaning": null
-        }
-      ],
+      "entry_id": "image-form-bed35ae52270331aad473779",
+      "lemma": "брови",
+      "meaning": null,
+      "sense_id": "image-form-bed35ae52270331aad473779-batch-20261213-sense",
       "src": "/assets/words/batch-20261213-brovi.webp",
       "sha256": "dab63e3bf9fc8c16b56de9967bd74ec3d3573c41de58c23a3a0360a2a709c421",
       "format": "webp"
     },
     {
       "name": "валенки",
-      "reason": "Требуется привязка к форме множественного числа",
-      "candidates": [
-        {
-          "id": "ru-noun-20261109-0021",
-          "lemma": "валенок",
-          "meaning": null
-        }
-      ],
+      "entry_id": "image-form-28c5c4c823b151180fdd2dc3",
+      "lemma": "валенки",
+      "meaning": null,
+      "sense_id": "image-form-28c5c4c823b151180fdd2dc3-batch-20261213-sense",
       "src": "/assets/words/batch-20261213-valenki.webp",
       "sha256": "433a00a0fd94a8b41fd913b619a81b6db5036db95a0ed9b2ddbb64f5d8d2aefa",
       "format": "webp"
     },
     {
       "name": "вафли",
-      "reason": "Требуется привязка к форме множественного числа",
-      "candidates": [
-        {
-          "id": "ru-noun-extra-20261109-013",
-          "lemma": "вафля",
-          "meaning": null
-        }
-      ],
+      "entry_id": "image-form-ca3d3fd28d918c72132365e8",
+      "lemma": "вафли",
+      "meaning": null,
+      "sense_id": "image-form-ca3d3fd28d918c72132365e8-batch-20261213-sense",
       "src": "/assets/words/batch-20261213-vafli.webp",
       "sha256": "43ed7e1e3ac178d0126cec71d95c6489d968ec3837566dda70b4c4c6ff9278f9",
       "format": "webp"
     },
     {
       "name": "орехи",
-      "reason": "Требуется привязка к форме множественного числа",
-      "candidates": [
-        {
-          "id": "modular-noun-4b6d2590b82a05179869c582",
-          "lemma": "орех",
-          "meaning": "Плод или съедобное ядро в твёрдой скорлупе."
-        }
-      ],
+      "entry_id": "image-form-ee1dc3104ee7f8b888502ae0",
+      "lemma": "орехи",
+      "meaning": null,
+      "sense_id": "image-form-ee1dc3104ee7f8b888502ae0-batch-20261213-sense",
       "src": "/assets/words/batch-20261213-orekhi.webp",
       "sha256": "c474c000fb22f9e98fa36f44311ba8e29dd44dd78f58f771351da12014147f72",
       "format": "webp"
     },
     {
       "name": "цветок",
-      "reason": "Несколько возможных записей",
-      "candidates": [
-        {
-          "id": "ru-plant-20261104-d186d0b2d0b5d182d0bed0ba",
-          "lemma": "цветок",
-          "meaning": null
-        },
-        {
-          "id": "ru-gen-20261104-flower-organ",
-          "lemma": "цветок",
-          "meaning": "часть растения — орган цветения"
-        }
-      ],
+      "entry_id": "ru-plant-20261104-d186d0b2d0b5d182d0bed0ba",
+      "lemma": "цветок",
+      "meaning": null,
+      "sense_id": "ru-plant-20261104-d186d0b2d0b5d182d0bed0ba-batch-20261213-sense",
       "src": "/assets/words/batch-20261213-tsvetok.webp",
       "sha256": "27649bf5103752eb9f7915ba9a331605e1e3be872e5a8a4839e5502c8955b7b2",
       "format": "webp"
     }
   ],
+  "pending": [],
   "service": [
     {
       "id": "ag-lyagushka-ulybka",
@@ -615,6 +589,156 @@
       "instruction": null
     }
   ],
-  "result_source_sha256": "ab2fe7a58af0c604363305703210f72cc52a57df13b5684be442c353c2dfbcba",
-  "changed_entries": 47
+  "result_source_sha256": "6621efe8f84192c5c43ef6a9da4018ac2ededf8b509a866249a4e4c97547859a",
+  "changed_entries": 52,
+  "corrections": {
+    "categories": [
+      {
+        "id": "candidate-lex-c9fa598eaad9f5c4cb6cd607",
+        "lemma": "азбука",
+        "categories": [
+          {
+            "path": "Общество и окружающая среда/Учёба и образование/Школьные принадлежности",
+            "default_selection": true
+          }
+        ]
+      },
+      {
+        "id": "candidate-lex-363991036d378ca4fab042ce",
+        "lemma": "бомба",
+        "categories": [
+          {
+            "path": "Расширенный словарь",
+            "default_selection": true
+          }
+        ]
+      },
+      {
+        "id": "candidate-lex-78140a114a380eab77c80762",
+        "lemma": "звонок",
+        "categories": [
+          {
+            "path": "Общество и окружающая среда/Учёба и образование/Школьная жизнь",
+            "default_selection": true
+          }
+        ]
+      },
+      {
+        "id": "candidate-lex-b624b2da765a4ff898c1abd9",
+        "lemma": "качели",
+        "categories": [
+          {
+            "path": "Общество и окружающая среда/Город и село/Улицы и общественные пространства",
+            "default_selection": true
+          },
+          {
+            "path": "Игры, творчество и увлечения",
+            "default_selection": true
+          }
+        ]
+      },
+      {
+        "id": "candidate-lex-69ce9a5b7f7e5b573d146b08",
+        "lemma": "коляска",
+        "categories": [
+          {
+            "path": "Дом и быт/Предметы домашнего обихода",
+            "default_selection": true
+          }
+        ]
+      },
+      {
+        "id": "candidate-lex-13132104d76c83d008301320",
+        "lemma": "чучело",
+        "categories": [
+          {
+            "path": "Растительный мир и грибы/Сад и огород/Предметы и сооружения",
+            "default_selection": true
+          }
+        ]
+      }
+    ],
+    "forms": [
+      {
+        "lemma": "бровь",
+        "id": "ru-r-add-d0b1d180d0bed0b2d18c",
+        "form": "брови",
+        "form_id": "image-form-bed35ae52270331aad473779",
+        "weight_source": "inherited_if_no_own_record"
+      },
+      {
+        "lemma": "валенок",
+        "id": "ru-noun-20261109-0021",
+        "form": "валенки",
+        "form_id": "image-form-28c5c4c823b151180fdd2dc3",
+        "weight_source": "inherited_if_no_own_record"
+      },
+      {
+        "lemma": "вафля",
+        "id": "ru-noun-extra-20261109-013",
+        "form": "вафли",
+        "form_id": "image-form-ca3d3fd28d918c72132365e8",
+        "weight_source": "inherited_if_no_own_record"
+      },
+      {
+        "lemma": "орех",
+        "id": "modular-noun-4b6d2590b82a05179869c582",
+        "form": "орехи",
+        "form_id": "image-form-ee1dc3104ee7f8b888502ae0",
+        "weight_source": "inherited_if_no_own_record"
+      }
+    ],
+    "images": [
+      {
+        "name": "брови",
+        "entry_id": "image-form-bed35ae52270331aad473779",
+        "lemma": "брови",
+        "meaning": null,
+        "sense_id": "image-form-bed35ae52270331aad473779-batch-20261213-sense",
+        "src": "/assets/words/batch-20261213-brovi.webp",
+        "sha256": "dab63e3bf9fc8c16b56de9967bd74ec3d3573c41de58c23a3a0360a2a709c421",
+        "format": "webp"
+      },
+      {
+        "name": "валенки",
+        "entry_id": "image-form-28c5c4c823b151180fdd2dc3",
+        "lemma": "валенки",
+        "meaning": null,
+        "sense_id": "image-form-28c5c4c823b151180fdd2dc3-batch-20261213-sense",
+        "src": "/assets/words/batch-20261213-valenki.webp",
+        "sha256": "433a00a0fd94a8b41fd913b619a81b6db5036db95a0ed9b2ddbb64f5d8d2aefa",
+        "format": "webp"
+      },
+      {
+        "name": "вафли",
+        "entry_id": "image-form-ca3d3fd28d918c72132365e8",
+        "lemma": "вафли",
+        "meaning": null,
+        "sense_id": "image-form-ca3d3fd28d918c72132365e8-batch-20261213-sense",
+        "src": "/assets/words/batch-20261213-vafli.webp",
+        "sha256": "43ed7e1e3ac178d0126cec71d95c6489d968ec3837566dda70b4c4c6ff9278f9",
+        "format": "webp"
+      },
+      {
+        "name": "орехи",
+        "entry_id": "image-form-ee1dc3104ee7f8b888502ae0",
+        "lemma": "орехи",
+        "meaning": null,
+        "sense_id": "image-form-ee1dc3104ee7f8b888502ae0-batch-20261213-sense",
+        "src": "/assets/words/batch-20261213-orekhi.webp",
+        "sha256": "c474c000fb22f9e98fa36f44311ba8e29dd44dd78f58f771351da12014147f72",
+        "format": "webp"
+      },
+      {
+        "name": "цветок",
+        "entry_id": "ru-plant-20261104-d186d0b2d0b5d182d0bed0ba",
+        "lemma": "цветок",
+        "meaning": null,
+        "sense_id": "ru-plant-20261104-d186d0b2d0b5d182d0bed0ba-batch-20261213-sense",
+        "src": "/assets/words/batch-20261213-tsvetok.webp",
+        "sha256": "27649bf5103752eb9f7915ba9a331605e1e3be872e5a8a4839e5502c8955b7b2",
+        "format": "webp"
+      }
+    ]
+  }
 }
