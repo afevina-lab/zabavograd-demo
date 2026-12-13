@@ -145,7 +145,7 @@ function renderDrawer(){
     const b=document.createElement('button');b.type='button';b.className='drawer-choice';b.dataset.node=node.name;b.dataset.path=catalogKey(path);const art=document.createElement('span');art.className='drawer-art';
     if(node.image){const img=document.createElement('img');img.src='../../assets/words/'+node.image;img.alt='';art.append(img)}else{art.textContent=node.symbol||'✦';art.classList.add('drawer-symbol')}
     const title=document.createElement('span');title.className='drawer-label';title.textContent=q?path.map(n=>n.name).join(' · '):node.name;b.append(art,title);
-    if(node.children?.length){const more=document.createElement('span');more.className='drawer-more';more.textContent='›';b.append(more);b.onclick=()=>{drawerPath=path;taskSearch.value='';renderDrawer()}}
+    if(node.children?.length){const more=document.createElement('span');more.className='drawer-more';more.textContent='›';b.append(more);b.onclick=()=>{drawerPath=path;taskSearch.value='';renderDrawer();drawerList.scrollTop=0}}
     else {b.disabled=!!node.unavailableReason;b.title=node.unavailableReason||'';b.onclick=()=>{if(node.unavailableReason)return;taskPath=path;resetMaterial();if(node.preset?.presentation==='words'){faceValues.pair='word';faceValues.center='word';updateFaces()}else if(faceValues.center==='word'){faceValues.center='image';updateFaces()}if(node.image)setPreview({word:node.pictureLabel||node.name,syllables:node.name,image:node.image});refreshMaterial(true)}}
     item.append(check,b);grid.append(item)
    }
@@ -156,12 +156,12 @@ function renderDrawer(){
  while(drawerList.children.length>groups.length)drawerList.lastElementChild.remove();
  renderSelectedTaskSummary()
 }
-function openDrawer(){if(!setupActive)return;closeAll();closeMaterial();if(!setupMain.classList.contains('drawer-open')){drawerPath=taskPath.slice(0,-1);setupMain.classList.add('drawer-open');drawer.inert=false;drawer.setAttribute('aria-hidden','false');drawerTrigger.setAttribute('aria-expanded','true')}renderDrawer()}
+function openDrawer(){if(!setupActive)return;closeAll();closeMaterial();if(!setupMain.classList.contains('drawer-open')){drawerPath=taskPath.slice(0,-1);setupMain.classList.add('drawer-open');drawer.inert=false;drawer.setAttribute('aria-hidden','false');drawerTrigger.setAttribute('aria-expanded','true')}drawerList.scrollTop=0;renderDrawer()}
 function closeDrawer(){clearTimeout(drawerHover);setupMain.classList.remove('drawer-open');drawer.inert=true;drawer.setAttribute('aria-hidden','true');drawerTrigger.setAttribute('aria-expanded','false')}
 drawerTrigger.onclick=openDrawer;
 drawerTrigger.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')openDrawer()});
-taskSearch.onfocus=openDrawer;taskSearch.oninput=()=>{openDrawer();renderDrawer()};
-queryOne('#setup-drawer-back').onclick=()=>{drawerPath.pop();taskSearch.value='';renderDrawer()};
+taskSearch.onfocus=openDrawer;taskSearch.oninput=()=>{openDrawer();renderDrawer();drawerList.scrollTop=0};
+queryOne('#setup-drawer-back').onclick=()=>{drawerPath.pop();taskSearch.value='';renderDrawer();drawerList.scrollTop=0};
 queryOne('#setup-drawer-close').onclick=closeDrawer;
 const materialPop=queryOne('#setup-material-pop'),materialTrigger=queryOne('#setup-choose-material');
 function closeMaterial(){materialPop.hidden=true;materialTrigger.setAttribute('aria-expanded','false')}
