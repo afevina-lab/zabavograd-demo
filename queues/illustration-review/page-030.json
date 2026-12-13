@@ -1,55 +1,5 @@
 [
   {
-    "id": "candidate-lex-c92c743a924a2f02ec6aa9ca",
-    "lemma": "известный",
-    "weight": 60.4
-  },
-  {
-    "id": "candidate-lex-f485ab58bc85afd5c569a104",
-    "lemma": "неверно",
-    "weight": 60.4
-  },
-  {
-    "id": "ru-attr-20261129-cunning",
-    "lemma": "хитрый",
-    "weight": 60.4
-  },
-  {
-    "id": "candidate-lex-7cab1ce70c7380dc8dbfc7d8",
-    "lemma": "снизу",
-    "weight": 60.35
-  },
-  {
-    "id": "ru-attr-20261109-026",
-    "lemma": "толстый",
-    "weight": 60.35
-  },
-  {
-    "id": "candidate-lex-5744d22c65530b01ead1128c",
-    "lemma": "гараж",
-    "weight": 60.31
-  },
-  {
-    "id": "candidate-lex-ee2eaa4acf4406060ec4cfe9",
-    "lemma": "позвать",
-    "weight": 60.31
-  },
-  {
-    "id": "candidate-lex-1cac17505e4770ae23319fec",
-    "lemma": "заболеть",
-    "weight": 60.3
-  },
-  {
-    "id": "candidate-lex-32367bfd4a1fa92eddef92d7",
-    "lemma": "платок",
-    "weight": 60.3
-  },
-  {
-    "id": "candidate-lex-39547023a7a6dc923bf8e2ae",
-    "lemma": "вор",
-    "weight": 60.3
-  },
-  {
     "id": "candidate-lex-89eeb611021ef9ded2aa7ac4",
     "lemma": "забота",
     "weight": 60.3
@@ -198,5 +148,55 @@
     "id": "ru-attr-20261109-042",
     "lemma": "жаркий",
     "weight": 60.1
+  },
+  {
+    "id": "candidate-lex-1eebcd1d68928770238d3580",
+    "lemma": "никуда",
+    "weight": 60.07
+  },
+  {
+    "id": "candidate-lex-26cd431a1c3f2b1aa323016e",
+    "lemma": "вдвоём",
+    "weight": 60
+  },
+  {
+    "id": "candidate-lex-3ee4918bc9a5901a0da8998e",
+    "lemma": "ужинать",
+    "weight": 60
+  },
+  {
+    "id": "candidate-lex-9ff6c1716e069b99bfbfeb0c",
+    "lemma": "проводить",
+    "weight": 60
+  },
+  {
+    "id": "candidate-lex-ff7433dfc072c1278fbf8d86",
+    "lemma": "разрешать",
+    "weight": 60
+  },
+  {
+    "id": "ru-action-20261109-0091",
+    "lemma": "мешать",
+    "weight": 60
+  },
+  {
+    "id": "ru-attr-20261109-031",
+    "lemma": "квадратный",
+    "weight": 60
+  },
+  {
+    "id": "ru-home-20261105-b8a6519",
+    "lemma": "скотч",
+    "weight": 60
+  },
+  {
+    "id": "candidate-lex-403b2e8ea78adb980822f309",
+    "lemma": "яблочный",
+    "weight": 59.95
+  },
+  {
+    "id": "candidate-lex-3e1e0414335a3a395a955c7a",
+    "lemma": "сюрприз",
+    "weight": 59.9
   }
 ]

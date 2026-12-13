@@ -1,70 +1,5 @@
 [
   {
-    "id": "candidate-lex-e7a3da4379cbbb722348fe75",
-    "lemma": "глупо",
-    "weight": 59.08
-  },
-  {
-    "id": "ru-action-20261109-0043",
-    "lemma": "жалеть",
-    "weight": 59.06
-  },
-  {
-    "id": "candidate-lex-292fecd85081cd957aae6383",
-    "lemma": "самостоятельно",
-    "weight": 59.04
-  },
-  {
-    "id": "lex-v2-d0b2d0bed0bbd187d0bed0bdd0bed0ba",
-    "lemma": "волчонок",
-    "weight": 59.04
-  },
-  {
-    "id": "ru-attr-20261109-068",
-    "lemma": "грустный",
-    "weight": 59.04
-  },
-  {
-    "id": "candidate-lex-0aeadb7847482c657f195647",
-    "lemma": "понимание",
-    "weight": 59
-  },
-  {
-    "id": "candidate-lex-14c0d448fcc8fbf46f2f9657",
-    "lemma": "помешать",
-    "weight": 59
-  },
-  {
-    "id": "candidate-lex-29c7d8a44a1ba67c16982a92",
-    "lemma": "переходить",
-    "weight": 59
-  },
-  {
-    "id": "candidate-lex-5176b6061790f385be9cf091",
-    "lemma": "получение",
-    "weight": 59
-  },
-  {
-    "id": "candidate-lex-69968580790ae64102e4cc5d",
-    "lemma": "шутка",
-    "weight": 59
-  },
-  {
-    "id": "candidate-lex-6fe2106d9ba504e8d8d84eef",
-    "lemma": "родиться",
-    "weight": 59
-  },
-  {
-    "id": "candidate-lex-b71fb03410e441f1c9e54da4",
-    "lemma": "цепь",
-    "weight": 59
-  },
-  {
-    "id": "candidate-lex-c6958c51bb92de7799db3a19",
-    "lemma": "заглянуть",
-    "weight": 59
-  },
-  {
     "id": "candidate-lex-f613537774c75ae42984cfb3",
     "lemma": "спор",
     "weight": 59
@@ -198,5 +133,70 @@
     "id": "candidate-lex-2bdf7738a0064d7ac3936a09",
     "lemma": "успех",
     "weight": 58.8
+  },
+  {
+    "id": "candidate-lex-6cf9e090a4cf5377c66ca049",
+    "lemma": "налить",
+    "weight": 58.8
+  },
+  {
+    "id": "candidate-lex-9f552b7a59fb4560392631db",
+    "lemma": "крошка",
+    "weight": 58.8
+  },
+  {
+    "id": "ru-attr-20261109-036",
+    "lemma": "кривой",
+    "weight": 58.8
+  },
+  {
+    "id": "modular-noun-79a2b0fa18b77d1eac2311e4",
+    "lemma": "ученик",
+    "weight": 58.76
+  },
+  {
+    "id": "candidate-lex-e0f44a583247827ff641b722",
+    "lemma": "изображение",
+    "weight": 58.74
+  },
+  {
+    "id": "candidate-lex-0cc57c46e2751eb5b1abf517",
+    "lemma": "указать",
+    "weight": 58.7
+  },
+  {
+    "id": "candidate-lex-145d5331ff8ee72de407844e",
+    "lemma": "дотянуться",
+    "weight": 58.7
+  },
+  {
+    "id": "candidate-lex-1ee42f0ab9d8119bf95f335a",
+    "lemma": "спасти",
+    "weight": 58.7
+  },
+  {
+    "id": "candidate-lex-b21d34bba4b12a7601dc1eb1",
+    "lemma": "серьёзно",
+    "weight": 58.7
+  },
+  {
+    "id": "candidate-lex-be8b53ef4d6c77b2c7734664",
+    "lemma": "драться",
+    "weight": 58.7
+  },
+  {
+    "id": "candidate-lex-cf3e036e7866c7f144ceb16a",
+    "lemma": "нормальный",
+    "weight": 58.7
+  },
+  {
+    "id": "candidate-lex-d84cb45e1e39d4412f35d5ae",
+    "lemma": "захотеть",
+    "weight": 58.7
+  },
+  {
+    "id": "core-lex-a1d2a076045b4f8f229350c3",
+    "lemma": "либо",
+    "weight": 58.7
   }
 ]

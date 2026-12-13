@@ -1,75 +1,5 @@
 [
   {
-    "id": "candidate-lex-ef164e4887f68335ec31a999",
-    "lemma": "шоколадный",
-    "weight": 58.4
-  },
-  {
-    "id": "candidate-lex-fb85c47845f87cfe3e1e861d",
-    "lemma": "преступник",
-    "weight": 58.4
-  },
-  {
-    "id": "lex-v2-d181d0bfd0bed180d182d181d0bcd0b5d0bd",
-    "lemma": "спортсмен",
-    "weight": 58.4
-  },
-  {
-    "id": "ru-home-20261105-d63a138e",
-    "lemma": "подъезд",
-    "weight": 58.4
-  },
-  {
-    "id": "ru-noun-extra-20261109-039",
-    "lemma": "океан",
-    "weight": 58.4
-  },
-  {
-    "id": "candidate-lex-463632e2f0bc5f293086cc02",
-    "lemma": "удачно",
-    "weight": 58.39
-  },
-  {
-    "id": "candidate-lex-4dfc515ced2c2ed1407c5e11",
-    "lemma": "поздравить",
-    "weight": 58.39
-  },
-  {
-    "id": "candidate-lex-579abc1ec46d820fb6b96ad0",
-    "lemma": "бой",
-    "weight": 58.36
-  },
-  {
-    "id": "candidate-lex-d5fedb3340170005a9bb9720",
-    "lemma": "переехать",
-    "weight": 58.36
-  },
-  {
-    "id": "candidate-lex-f31aa0ca9496d22eb4ae9ba5",
-    "lemma": "середина",
-    "weight": 58.34
-  },
-  {
-    "id": "candidate-lex-2df5f11a9b8fd17e4a85c275",
-    "lemma": "свадьба",
-    "weight": 58.33
-  },
-  {
-    "id": "ru-attr-20261109-082",
-    "lemma": "свежий",
-    "weight": 58.33
-  },
-  {
-    "id": "candidate-lex-7642e5ef97449990919e6ef3",
-    "lemma": "сжечь",
-    "weight": 58.31
-  },
-  {
-    "id": "candidate-lex-eedf9ed7e448c10584cbdbf5",
-    "lemma": "чей-нибудь",
-    "weight": 58.31
-  },
-  {
     "id": "candidate-lex-0a42a596a53441f6909543ac",
     "lemma": "ручной",
     "weight": 58.3
@@ -107,11 +37,6 @@
   {
     "id": "candidate-lex-3350d9afd0a95b1d5b999744",
     "lemma": "успешно",
-    "weight": 58.26
-  },
-  {
-    "id": "candidate-lex-c9fa598eaad9f5c4cb6cd607",
-    "lemma": "азбука",
     "weight": 58.26
   },
   {
@@ -198,5 +123,80 @@
     "id": "candidate-lex-115b00c987e6a4046d054abe",
     "lemma": "футбольный",
     "weight": 58.1
+  },
+  {
+    "id": "candidate-lex-14b03e788e15517746722299",
+    "lemma": "страница",
+    "weight": 58.1
+  },
+  {
+    "id": "candidate-lex-28ce1a8daa6b8f9448cd3453",
+    "lemma": "помещение",
+    "weight": 58.1
+  },
+  {
+    "id": "candidate-lex-43aeb8731245a2e119b92ebf",
+    "lemma": "неинтересно",
+    "weight": 58.1
+  },
+  {
+    "id": "candidate-lex-565573ed1d21561a586f3c47",
+    "lemma": "скорость",
+    "weight": 58.1
+  },
+  {
+    "id": "candidate-lex-9e7acb66db1dd7cd65795747",
+    "lemma": "повесить",
+    "weight": 58.1
+  },
+  {
+    "id": "candidate-lex-e0408b1a68fd5537d2daa942",
+    "lemma": "свист",
+    "weight": 58.1
+  },
+  {
+    "id": "lex-v2-d0bad0bed181d0b8d187d0bad0b0",
+    "lemma": "косичка",
+    "weight": 58.1
+  },
+  {
+    "id": "ru-new-20261102-0041",
+    "lemma": "квадрат",
+    "weight": 58.1
+  },
+  {
+    "id": "candidate-lex-00cd5e8c68135d1323c786a2",
+    "lemma": "парад",
+    "weight": 58
+  },
+  {
+    "id": "candidate-lex-5db42acacb6eba0789a2e0a1",
+    "lemma": "покататься",
+    "weight": 58
+  },
+  {
+    "id": "candidate-lex-8ebd527acf2124af1916b6d3",
+    "lemma": "наступить",
+    "weight": 58
+  },
+  {
+    "id": "lex-v2-d0b7d0bbd0bed181d182d18c",
+    "lemma": "злость",
+    "weight": 58
+  },
+  {
+    "id": "candidate-lex-4bde650bd1517ba33c5a4abc",
+    "lemma": "помолчать",
+    "weight": 57.99
+  },
+  {
+    "id": "candidate-lex-20167dbd07428cc426700330",
+    "lemma": "проверка",
+    "weight": 57.97
+  },
+  {
+    "id": "candidate-lex-9cc6b2bf81ada04987a8353e",
+    "lemma": "нужный",
+    "weight": 57.97
   }
 ]

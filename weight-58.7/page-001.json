@@ -113,7 +113,9 @@
     "weight": 58.7,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Общество и окружающая среда/Учёба и образование/Школьная жизнь"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -139,7 +141,7 @@
     "semantic_review_proposals": 0,
     "external_review_proposals": 0,
     "ambiguous_external_proposals": 0,
-    "illustrations": 0
+    "illustrations": 1
   },
   {
     "id": "candidate-lex-b21d34bba4b12a7601dc1eb1",

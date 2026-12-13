@@ -1,15 +1,5 @@
 [
   {
-    "id": "lex-v2-d0bcd0b0d0bbd18bd188",
-    "lemma": "малыш",
-    "weight": 72.04
-  },
-  {
-    "id": "ru-action-20261109-0105",
-    "lemma": "начинать",
-    "weight": 72
-  },
-  {
     "id": "ru-attr-20261109-038",
     "lemma": "горячий",
     "weight": 71.91
@@ -198,5 +188,15 @@
     "id": "ru-new-20261102-0081",
     "lemma": "прыгать",
     "weight": 71.16
+  },
+  {
+    "id": "candidate-lex-bd07067e9c84836c1778f576",
+    "lemma": "трусы",
+    "weight": 71.12
+  },
+  {
+    "id": "candidate-lex-e39eff66d610eae99697847f",
+    "lemma": "крик",
+    "weight": 71.1
   }
 ]

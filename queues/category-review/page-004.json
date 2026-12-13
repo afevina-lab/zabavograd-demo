@@ -1,15 +1,5 @@
 [
   {
-    "id": "candidate-lex-ffaf6589951716000b3d83ef",
-    "lemma": "вдох",
-    "weight": 59.44
-  },
-  {
-    "id": "candidate-lex-72034a726d25972324a7b661",
-    "lemma": "техника",
-    "weight": 59.4
-  },
-  {
     "id": "candidate-lex-1dfe51d64b45c61cef5949fb",
     "lemma": "старуха",
     "weight": 59.3
@@ -50,11 +40,6 @@
     "weight": 58.74
   },
   {
-    "id": "candidate-lex-78140a114a380eab77c80762",
-    "lemma": "звонок",
-    "weight": 58.7
-  },
-  {
     "id": "candidate-lex-06f2ff0675ca5321d1d4ab48",
     "lemma": "кнопка",
     "weight": 58.6
@@ -83,11 +68,6 @@
     "id": "candidate-lex-f31aa0ca9496d22eb4ae9ba5",
     "lemma": "середина",
     "weight": 58.34
-  },
-  {
-    "id": "candidate-lex-c9fa598eaad9f5c4cb6cd607",
-    "lemma": "азбука",
-    "weight": 58.26
   },
   {
     "id": "candidate-lex-14b03e788e15517746722299",
@@ -198,5 +178,25 @@
     "id": "candidate-lex-19e7ff4c396a66858ab9215b",
     "lemma": "толпа",
     "weight": 57.31
+  },
+  {
+    "id": "candidate-lex-5aa3dcbbd921a7600192d38d",
+    "lemma": "счёт",
+    "weight": 57.1
+  },
+  {
+    "id": "candidate-lex-cd93f413098ca4b31d488f9c",
+    "lemma": "бал",
+    "weight": 57.1
+  },
+  {
+    "id": "candidate-lex-88d18a00e602ae044cc6ab11",
+    "lemma": "неправда",
+    "weight": 57.04
+  },
+  {
+    "id": "candidate-lex-b10bb509cb8f110416ea04ee",
+    "lemma": "королевство",
+    "weight": 57.01
   }
 ]

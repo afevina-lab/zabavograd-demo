@@ -1,5 +1,15 @@
 [
   {
+    "id": "core-lex-5b02ac2fe7d6cc196a157a54",
+    "lemma": "ль",
+    "weight": 50
+  },
+  {
+    "id": "core-lex-65bd11b562f7529d4a2b4d02",
+    "lemma": "так как",
+    "weight": 50
+  },
+  {
     "id": "core-lex-73eaa53b833294f48f340ad7",
     "lemma": "так что",
     "weight": 50
@@ -110,6 +120,11 @@
     "weight": 46.5
   },
   {
+    "id": "image-form-28c5c4c823b151180fdd2dc3",
+    "lemma": "валенки",
+    "weight": 45.7
+  },
+  {
     "id": "candidate-lex-358ab01a4c4d85b2d2a922e0",
     "lemma": "пообещать",
     "weight": 45.68
@@ -132,6 +147,11 @@
   {
     "id": "candidate-lex-dff16c1b9257a7c0d4c42b17",
     "lemma": "сообразить",
+    "weight": 44.4
+  },
+  {
+    "id": "image-form-ca3d3fd28d918c72132365e8",
+    "lemma": "вафли",
     "weight": 44.4
   },
   {
@@ -178,25 +198,5 @@
     "id": "ru-action-20261109-0119",
     "lemma": "отжимать",
     "weight": 39
-  },
-  {
-    "id": "modular-noun-d94e5d30943ddc81fc29dcd2",
-    "lemma": "джип",
-    "weight": 38.6
-  },
-  {
-    "id": "ru-plant-20261104-d0b8d180d0b8d181",
-    "lemma": "ирис",
-    "weight": 38.34
-  },
-  {
-    "id": "ru-plant-20261104-d185d0b2d0bed18f",
-    "lemma": "хвоя",
-    "weight": 36.6
-  },
-  {
-    "id": "ru-plant-20261104-d0bbd0b8d187d0b8",
-    "lemma": "личи",
-    "weight": 29.9
   }
 ]

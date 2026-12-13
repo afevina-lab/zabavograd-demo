@@ -1,60 +1,5 @@
 [
   {
-    "id": "ru-action-20261109-0151",
-    "lemma": "приносить",
-    "weight": 59.4
-  },
-  {
-    "id": "ru-plant-20261104-d181d0b5d0bcd0b5d187d0bad0be",
-    "lemma": "семечко",
-    "weight": 59.4
-  },
-  {
-    "id": "candidate-lex-08dc23cceb08fc0322290a8a",
-    "lemma": "полезно",
-    "weight": 59.35
-  },
-  {
-    "id": "lex-v2-d0bad0bed0bbd0bed180d0b0d0b4d181d0bad0b8d0b920d0b6d183d0ba",
-    "lemma": "колорадский жук",
-    "weight": 59.32
-  },
-  {
-    "id": "lex-v2-d0bcd0b0d0b9d181d0bad0b8d0b920d0b6d183d0ba",
-    "lemma": "майский жук",
-    "weight": 59.32
-  },
-  {
-    "id": "candidate-lex-6d21a5548d177ae7e55f3285",
-    "lemma": "сутки",
-    "weight": 59.31
-  },
-  {
-    "id": "candidate-lex-de04897a65b8681b972cea08",
-    "lemma": "навсегда",
-    "weight": 59.31
-  },
-  {
-    "id": "candidate-lex-0937af3f5b45425224dd563d",
-    "lemma": "завести",
-    "weight": 59.3
-  },
-  {
-    "id": "candidate-lex-1dfe51d64b45c61cef5949fb",
-    "lemma": "старуха",
-    "weight": 59.3
-  },
-  {
-    "id": "candidate-lex-20327119398c4c9b05361c46",
-    "lemma": "ангел",
-    "weight": 59.3
-  },
-  {
-    "id": "candidate-lex-3b3366a711f2b7c0e7a0df13",
-    "lemma": "побегать",
-    "weight": 59.3
-  },
-  {
     "id": "candidate-lex-77c50716eb65e78065ed6928",
     "lemma": "активно",
     "weight": 59.3
@@ -92,11 +37,6 @@
   {
     "id": "candidate-lex-8d0d9e7ee8351d7b1bfbedd6",
     "lemma": "развернуть",
-    "weight": 59.23
-  },
-  {
-    "id": "ru-noun-extra-20261109-017",
-    "lemma": "варенье",
     "weight": 59.23
   },
   {
@@ -198,5 +138,65 @@
     "id": "ru-action-20261109-0157",
     "lemma": "проверять",
     "weight": 59.09
+  },
+  {
+    "id": "candidate-lex-e7a3da4379cbbb722348fe75",
+    "lemma": "глупо",
+    "weight": 59.08
+  },
+  {
+    "id": "ru-action-20261109-0043",
+    "lemma": "жалеть",
+    "weight": 59.06
+  },
+  {
+    "id": "candidate-lex-292fecd85081cd957aae6383",
+    "lemma": "самостоятельно",
+    "weight": 59.04
+  },
+  {
+    "id": "lex-v2-d0b2d0bed0bbd187d0bed0bdd0bed0ba",
+    "lemma": "волчонок",
+    "weight": 59.04
+  },
+  {
+    "id": "ru-attr-20261109-068",
+    "lemma": "грустный",
+    "weight": 59.04
+  },
+  {
+    "id": "candidate-lex-0aeadb7847482c657f195647",
+    "lemma": "понимание",
+    "weight": 59
+  },
+  {
+    "id": "candidate-lex-14c0d448fcc8fbf46f2f9657",
+    "lemma": "помешать",
+    "weight": 59
+  },
+  {
+    "id": "candidate-lex-29c7d8a44a1ba67c16982a92",
+    "lemma": "переходить",
+    "weight": 59
+  },
+  {
+    "id": "candidate-lex-5176b6061790f385be9cf091",
+    "lemma": "получение",
+    "weight": 59
+  },
+  {
+    "id": "candidate-lex-69968580790ae64102e4cc5d",
+    "lemma": "шутка",
+    "weight": 59
+  },
+  {
+    "id": "candidate-lex-6fe2106d9ba504e8d8d84eef",
+    "lemma": "родиться",
+    "weight": 59
+  },
+  {
+    "id": "candidate-lex-c6958c51bb92de7799db3a19",
+    "lemma": "заглянуть",
+    "weight": 59
   }
 ]

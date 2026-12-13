@@ -1,35 +1,5 @@
 [
   {
-    "id": "candidate-lex-0e85458f4282fc27563cb9d2",
-    "lemma": "упаковка",
-    "weight": 49.3
-  },
-  {
-    "id": "candidate-lex-5757d27696eeb5b6ddbad008",
-    "lemma": "подъём",
-    "weight": 49.3
-  },
-  {
-    "id": "candidate-lex-785b14cb9e40f0bcff706554",
-    "lemma": "трещина",
-    "weight": 49.3
-  },
-  {
-    "id": "candidate-lex-5ccda38f7bc68eb68507de7d",
-    "lemma": "обрыв",
-    "weight": 49.14
-  },
-  {
-    "id": "candidate-lex-9f2ba14e24ae87279676066c",
-    "lemma": "урод",
-    "weight": 49
-  },
-  {
-    "id": "candidate-lex-c2a056fe42e8503dfab51e89",
-    "lemma": "мякоть",
-    "weight": 49
-  },
-  {
     "id": "candidate-lex-d026e33d3de5cd14d794a464",
     "lemma": "пуск",
     "weight": 48.89
@@ -198,5 +168,35 @@
     "id": "candidate-lex-ce1553d17423fd88bbbdad66",
     "lemma": "поговорка",
     "weight": 47.2
+  },
+  {
+    "id": "candidate-lex-4798db0f40e7cbbcef42537b",
+    "lemma": "вращение",
+    "weight": 47.17
+  },
+  {
+    "id": "candidate-lex-a42cf3d3eeb0c5742b70a7c8",
+    "lemma": "кинофильм",
+    "weight": 47.06
+  },
+  {
+    "id": "candidate-lex-b6e5966715e9c56fe6354327",
+    "lemma": "рвота",
+    "weight": 47
+  },
+  {
+    "id": "candidate-lex-7dad150b08589ef08ac098b4",
+    "lemma": "растительность",
+    "weight": 46.86
+  },
+  {
+    "id": "candidate-lex-c4e20af1dfa8ee7397c65447",
+    "lemma": "пьяница",
+    "weight": 46.86
+  },
+  {
+    "id": "candidate-lex-3268e6dfdff1b9cbe3d65849",
+    "lemma": "слог",
+    "weight": 46.8
   }
 ]

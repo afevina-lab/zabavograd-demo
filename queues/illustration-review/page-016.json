@@ -1,20 +1,5 @@
 [
   {
-    "id": "candidate-lex-ed499edc380f7de64b68bfa7",
-    "lemma": "спросить",
-    "weight": 67
-  },
-  {
-    "id": "ru-action-20261109-0182",
-    "lemma": "расти",
-    "weight": 67
-  },
-  {
-    "id": "ru-attr-20261109-103",
-    "lemma": "сильный",
-    "weight": 67
-  },
-  {
     "id": "ru-attr-20261109-135",
     "lemma": "красиво",
     "weight": 67
@@ -198,5 +183,20 @@
     "id": "ru-r-add-d180d0bed0b7d0bed0b2d18bd0b9",
     "lemma": "розовый",
     "weight": 66.5
+  },
+  {
+    "id": "candidate-lex-c84ce20ee4f3bc1e0f07a9e4",
+    "lemma": "наверху",
+    "weight": 66.45
+  },
+  {
+    "id": "candidate-lex-75c88b901bc50bc128fe3f15",
+    "lemma": "автор",
+    "weight": 66.44
+  },
+  {
+    "id": "candidate-lex-593623ccce0060db952eebce",
+    "lemma": "желание",
+    "weight": 66.41
   }
 ]

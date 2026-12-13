@@ -1,10 +1,5 @@
 [
   {
-    "id": "core-lex-ab443dfb7bca7e4923c4b4c5",
-    "lemma": "из",
-    "weight": 83.04
-  },
-  {
     "id": "ru-attr-20261109-128",
     "lemma": "хорошо",
     "weight": 83
@@ -198,5 +193,10 @@
     "id": "candidate-lex-6eda747421b6476f282a9812",
     "lemma": "песня",
     "weight": 79.69
+  },
+  {
+    "id": "candidate-lex-88dd675897fa5167963c0022",
+    "lemma": "давно",
+    "weight": 79.65
   }
 ]

@@ -1,100 +1,5 @@
 [
   {
-    "id": "ru-noun-20261109-0088",
-    "lemma": "библиотека",
-    "weight": 56.14
-  },
-  {
-    "id": "candidate-lex-5daeb224dad38cf424f93d28",
-    "lemma": "изменение",
-    "weight": 56.11
-  },
-  {
-    "id": "candidate-lex-0b4c467d1682f7374ac2ecb4",
-    "lemma": "почта",
-    "weight": 56.1
-  },
-  {
-    "id": "candidate-lex-b647028acf35db7cd10b4ac1",
-    "lemma": "зараза",
-    "weight": 56.1
-  },
-  {
-    "id": "candidate-lex-d377b62c063dfd10b9fc0c06",
-    "lemma": "кафе",
-    "weight": 56.1
-  },
-  {
-    "id": "candidate-lex-e49c2408901b6e806004cc52",
-    "lemma": "ошибаться",
-    "weight": 56.1
-  },
-  {
-    "id": "candidate-lex-e91d9920ce3e1f4215cd6ffd",
-    "lemma": "заговорить",
-    "weight": 56.1
-  },
-  {
-    "id": "modular-noun-03cf8634624472a060488428",
-    "lemma": "маска",
-    "weight": 56.1
-  },
-  {
-    "id": "candidate-lex-514399db7f08bc3c7bb6b4d6",
-    "lemma": "нежный",
-    "weight": 56.09
-  },
-  {
-    "id": "ru-noun-extra-20261109-033",
-    "lemma": "метель",
-    "weight": 56.06
-  },
-  {
-    "id": "lex-v2-d0b1d0b5d0bbd18cd187d0bed0bdd0bed0ba",
-    "lemma": "бельчонок",
-    "weight": 56.03
-  },
-  {
-    "id": "candidate-lex-d95a2651638c832fa043cac6",
-    "lemma": "пацан",
-    "weight": 56.02
-  },
-  {
-    "id": "candidate-lex-d3fafc1a0197d929ad250593",
-    "lemma": "ступень",
-    "weight": 56.01
-  },
-  {
-    "id": "candidate-lex-96fe3a2f7961a757c2946245",
-    "lemma": "спуск",
-    "weight": 56
-  },
-  {
-    "id": "candidate-lex-a444813ec915e97bf8b0208a",
-    "lemma": "босиком",
-    "weight": 56
-  },
-  {
-    "id": "candidate-lex-c2bc49948a10aaadb798091c",
-    "lemma": "вытаскивать",
-    "weight": 56
-  },
-  {
-    "id": "candidate-lex-eafb47ec4b039312c00f8b92",
-    "lemma": "север",
-    "weight": 56
-  },
-  {
-    "id": "ru-action-20261109-0050",
-    "lemma": "замерзать",
-    "weight": 56
-  },
-  {
-    "id": "ru-action-20261109-0176",
-    "lemma": "разуваться",
-    "weight": 56
-  },
-  {
     "id": "ru-home-20261105-298f060d",
     "lemma": "пылесос",
     "weight": 56
@@ -198,5 +103,100 @@
     "id": "candidate-lex-54702fce3ce03f38e590739d",
     "lemma": "прощание",
     "weight": 55.86
+  },
+  {
+    "id": "ru-home-20261105-9d374cdb",
+    "lemma": "светильник",
+    "weight": 55.86
+  },
+  {
+    "id": "candidate-lex-8c842570307ecdd4d236d090",
+    "lemma": "битва",
+    "weight": 55.85
+  },
+  {
+    "id": "ru-sem-20261105-cc0abd",
+    "lemma": "доставать",
+    "weight": 55.85
+  },
+  {
+    "id": "candidate-lex-2787fcc64aa59b58c2482649",
+    "lemma": "свисток",
+    "weight": 55.83
+  },
+  {
+    "id": "candidate-lex-2b47d8d60846c4b6c11947ae",
+    "lemma": "слепой",
+    "weight": 55.8
+  },
+  {
+    "id": "candidate-lex-681c2986e183459836e69283",
+    "lemma": "сказочный",
+    "weight": 55.8
+  },
+  {
+    "id": "candidate-lex-68ae7a28b1c0a42117060824",
+    "lemma": "укусить",
+    "weight": 55.8
+  },
+  {
+    "id": "candidate-lex-9a67a160adcd272f3f9bb2fe",
+    "lemma": "подобрать",
+    "weight": 55.8
+  },
+  {
+    "id": "candidate-lex-a60c0d7250ddb885b6633337",
+    "lemma": "знакомый",
+    "weight": 55.8
+  },
+  {
+    "id": "candidate-lex-b5202b8a6cbf11e0f0c1a48e",
+    "lemma": "спрыгнуть",
+    "weight": 55.8
+  },
+  {
+    "id": "ru-r-add-d0b3d180d0b0d0b4",
+    "lemma": "град",
+    "weight": 55.8
+  },
+  {
+    "id": "ru-sem-20261105-c012eb6b",
+    "lemma": "бумажный",
+    "weight": 55.8
+  },
+  {
+    "id": "candidate-lex-04256248d102cd78392c0d0b",
+    "lemma": "запуск",
+    "weight": 55.79
+  },
+  {
+    "id": "candidate-lex-b4cd653dba7488a0bacc66a1",
+    "lemma": "управлять",
+    "weight": 55.77
+  },
+  {
+    "id": "candidate-lex-3ecc459ccce3484ddae9f51e",
+    "lemma": "потерпеть",
+    "weight": 55.76
+  },
+  {
+    "id": "candidate-lex-51585dae4fd07c6731a48aa0",
+    "lemma": "сбежать",
+    "weight": 55.76
+  },
+  {
+    "id": "ru-new-20261102-0072",
+    "lemma": "сокровище",
+    "weight": 55.76
+  },
+  {
+    "id": "candidate-lex-4a064e5f85d4d275dfead496",
+    "lemma": "вешать",
+    "weight": 55.74
+  },
+  {
+    "id": "candidate-lex-e02584ed5bba17179df0820b",
+    "lemma": "баскетбол",
+    "weight": 55.72
   }
 ]

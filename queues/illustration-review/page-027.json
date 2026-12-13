@@ -1,45 +1,5 @@
 [
   {
-    "id": "candidate-lex-a4f4e23b67bf5e11e1f6f648",
-    "lemma": "музыкальный",
-    "weight": 61.6
-  },
-  {
-    "id": "candidate-lex-ba451ae28fd172d54a425f9a",
-    "lemma": "выступление",
-    "weight": 61.6
-  },
-  {
-    "id": "candidate-lex-ca8ffa362c98ee245d70ba03",
-    "lemma": "забыть",
-    "weight": 61.6
-  },
-  {
-    "id": "candidate-lex-e5936c240207d6c4e98397eb",
-    "lemma": "общаться",
-    "weight": 61.6
-  },
-  {
-    "id": "ru-action-20261109-0144",
-    "lemma": "помнить",
-    "weight": 61.6
-  },
-  {
-    "id": "ru-attr-20261109-105",
-    "lemma": "трудный",
-    "weight": 61.6
-  },
-  {
-    "id": "candidate-lex-04cfbdb1d88e6b8734f9ff2e",
-    "lemma": "приехать",
-    "weight": 61.59
-  },
-  {
-    "id": "candidate-lex-82ff77e3d0bc171a1dc149e0",
-    "lemma": "обманывать",
-    "weight": 61.59
-  },
-  {
     "id": "candidate-lex-9a679475315db18c14bffdfe",
     "lemma": "туда-то",
     "weight": 61.59
@@ -155,16 +115,6 @@
     "weight": 61.3
   },
   {
-    "id": "candidate-lex-69ce9a5b7f7e5b573d146b08",
-    "lemma": "коляска",
-    "weight": 61.3
-  },
-  {
-    "id": "candidate-lex-82cce4d855d63d7eebf34deb",
-    "lemma": "башня",
-    "weight": 61.3
-  },
-  {
     "id": "candidate-lex-f197cb14df825ccc7e3352cc",
     "lemma": "противно",
     "weight": 61.3
@@ -198,5 +148,55 @@
     "id": "candidate-lex-83db7965390f8ac8a827f8a3",
     "lemma": "заплакать",
     "weight": 61.2
+  },
+  {
+    "id": "candidate-lex-c3a572d0449c2c45c985aa9b",
+    "lemma": "предложение",
+    "weight": 61.2
+  },
+  {
+    "id": "candidate-lex-c99caf45ed8da797165a88da",
+    "lemma": "прошлый",
+    "weight": 61.2
+  },
+  {
+    "id": "candidate-lex-cdf832310808fd1c489459cf",
+    "lemma": "солнечный",
+    "weight": 61.2
+  },
+  {
+    "id": "candidate-lex-d5dcc6e25fdc59f3f411c32b",
+    "lemma": "разбудить",
+    "weight": 61.2
+  },
+  {
+    "id": "lex-v2-d0bfd187d0b5d0bbd0b0",
+    "lemma": "пчела",
+    "weight": 61.2
+  },
+  {
+    "id": "lex-v2-d180d0b5d181d0bdd0b8d186d18b",
+    "lemma": "ресницы",
+    "weight": 61.2
+  },
+  {
+    "id": "ru-action-20261109-0110",
+    "lemma": "обижаться",
+    "weight": 61.2
+  },
+  {
+    "id": "ru-action-20261109-0159",
+    "lemma": "продолжать",
+    "weight": 61.2
+  },
+  {
+    "id": "candidate-lex-db8cdb9e60a7e836ce756ac6",
+    "lemma": "молчание",
+    "weight": 61.15
+  },
+  {
+    "id": "ru-action-20261109-0003",
+    "lemma": "благодарить",
+    "weight": 61.14
   }
 ]

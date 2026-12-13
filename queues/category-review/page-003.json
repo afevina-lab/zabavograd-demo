@@ -1,10 +1,5 @@
 [
   {
-    "id": "candidate-lex-79f9f8ff8e54d55544384407",
-    "lemma": "победитель",
-    "weight": 63.4
-  },
-  {
     "id": "candidate-lex-81c97bca6cd039c79ce07b5f",
     "lemma": "приз",
     "weight": 63.3
@@ -82,11 +77,6 @@
   {
     "id": "candidate-lex-5a1c998ce5a33f25608c5999",
     "lemma": "крест",
-    "weight": 61.3
-  },
-  {
-    "id": "candidate-lex-69ce9a5b7f7e5b573d146b08",
-    "lemma": "коляска",
     "weight": 61.3
   },
   {
@@ -198,5 +188,15 @@
     "id": "candidate-lex-ee81a10181a3cfa481e73bc2",
     "lemma": "надпись",
     "weight": 59.5
+  },
+  {
+    "id": "candidate-lex-ffaf6589951716000b3d83ef",
+    "lemma": "вдох",
+    "weight": 59.44
+  },
+  {
+    "id": "candidate-lex-72034a726d25972324a7b661",
+    "lemma": "техника",
+    "weight": 59.4
   }
 ]

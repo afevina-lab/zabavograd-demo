@@ -1,20 +1,5 @@
 [
   {
-    "id": "candidate-lex-c84ce20ee4f3bc1e0f07a9e4",
-    "lemma": "наверху",
-    "weight": 66.45
-  },
-  {
-    "id": "candidate-lex-75c88b901bc50bc128fe3f15",
-    "lemma": "автор",
-    "weight": 66.44
-  },
-  {
-    "id": "candidate-lex-593623ccce0060db952eebce",
-    "lemma": "желание",
-    "weight": 66.41
-  },
-  {
     "id": "candidate-lex-165eb15b00ac2ebb235716e3",
     "lemma": "любимый",
     "weight": 66.4
@@ -198,5 +183,20 @@
     "id": "ru-action-20261109-0085",
     "lemma": "ловить",
     "weight": 66
+  },
+  {
+    "id": "candidate-lex-b0c31700206232cb786fcdbd",
+    "lemma": "пара",
+    "weight": 65.99
+  },
+  {
+    "id": "candidate-lex-b8721d4bcccfd3c89a111845",
+    "lemma": "жаловаться",
+    "weight": 65.99
+  },
+  {
+    "id": "candidate-lex-fa1af36c8b42e808b51b26c3",
+    "lemma": "откуда-то",
+    "weight": 65.91
   }
 ]

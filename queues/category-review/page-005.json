@@ -1,25 +1,5 @@
 [
   {
-    "id": "candidate-lex-5aa3dcbbd921a7600192d38d",
-    "lemma": "счёт",
-    "weight": 57.1
-  },
-  {
-    "id": "candidate-lex-cd93f413098ca4b31d488f9c",
-    "lemma": "бал",
-    "weight": 57.1
-  },
-  {
-    "id": "candidate-lex-88d18a00e602ae044cc6ab11",
-    "lemma": "неправда",
-    "weight": 57.04
-  },
-  {
-    "id": "candidate-lex-b10bb509cb8f110416ea04ee",
-    "lemma": "королевство",
-    "weight": 57.01
-  },
-  {
     "id": "candidate-lex-843dd1ca67cde07f17c4b87b",
     "lemma": "дно",
     "weight": 57
@@ -198,5 +178,25 @@
     "id": "candidate-lex-ba15840ce47728d7c06f8470",
     "lemma": "порог",
     "weight": 55.4
+  },
+  {
+    "id": "candidate-lex-11137903f241a223761d3954",
+    "lemma": "скандал",
+    "weight": 55.3
+  },
+  {
+    "id": "candidate-lex-8a9dab851274ba713028b141",
+    "lemma": "орган",
+    "weight": 54.97
+  },
+  {
+    "id": "candidate-lex-a28bafc5b25d30d8b6e7eeed",
+    "lemma": "пламя",
+    "weight": 54.9
+  },
+  {
+    "id": "candidate-lex-7954f813a3f1b94b81dd00a1",
+    "lemma": "бросок",
+    "weight": 54.88
   }
 ]

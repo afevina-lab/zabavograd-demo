@@ -1,45 +1,5 @@
 [
   {
-    "id": "candidate-lex-5492dfbabbb03d64921b7fa5",
-    "lemma": "директор",
-    "weight": 62
-  },
-  {
-    "id": "candidate-lex-5e4692bc04581614a20c73e6",
-    "lemma": "спрятать",
-    "weight": 62
-  },
-  {
-    "id": "candidate-lex-e095f8da3e2c420f8205743c",
-    "lemma": "интересный",
-    "weight": 62
-  },
-  {
-    "id": "ru-noun-extra-20261109-034",
-    "lemma": "туча",
-    "weight": 62
-  },
-  {
-    "id": "ru-plant-20261104-d0b2d0b5d182d0bad0b0",
-    "lemma": "ветка",
-    "weight": 62
-  },
-  {
-    "id": "ru-r-004",
-    "lemma": "баран",
-    "weight": 62
-  },
-  {
-    "id": "ru-r-add-d0b1d180d0bed0b2d18c",
-    "lemma": "бровь",
-    "weight": 62
-  },
-  {
-    "id": "lex-v2-d0bfd0bed0b4d0b1d0bed180d0bed0b4d0bed0ba",
-    "lemma": "подбородок",
-    "weight": 61.99
-  },
-  {
     "id": "ru-sem-20261105-32bf7ba6",
     "lemma": "пустой",
     "weight": 61.98
@@ -198,5 +158,45 @@
     "id": "candidate-lex-a38102a8df0ec79575f1872f",
     "lemma": "интернет",
     "weight": 61.6
+  },
+  {
+    "id": "candidate-lex-a4f4e23b67bf5e11e1f6f648",
+    "lemma": "музыкальный",
+    "weight": 61.6
+  },
+  {
+    "id": "candidate-lex-ba451ae28fd172d54a425f9a",
+    "lemma": "выступление",
+    "weight": 61.6
+  },
+  {
+    "id": "candidate-lex-ca8ffa362c98ee245d70ba03",
+    "lemma": "забыть",
+    "weight": 61.6
+  },
+  {
+    "id": "candidate-lex-e5936c240207d6c4e98397eb",
+    "lemma": "общаться",
+    "weight": 61.6
+  },
+  {
+    "id": "ru-action-20261109-0144",
+    "lemma": "помнить",
+    "weight": 61.6
+  },
+  {
+    "id": "ru-attr-20261109-105",
+    "lemma": "трудный",
+    "weight": 61.6
+  },
+  {
+    "id": "candidate-lex-04cfbdb1d88e6b8734f9ff2e",
+    "lemma": "приехать",
+    "weight": 61.59
+  },
+  {
+    "id": "candidate-lex-82ff77e3d0bc171a1dc149e0",
+    "lemma": "обманывать",
+    "weight": 61.59
   }
 ]

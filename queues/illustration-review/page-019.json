@@ -1,25 +1,5 @@
 [
   {
-    "id": "candidate-lex-ab59efec44496def916b569b",
-    "lemma": "обмен",
-    "weight": 65.5
-  },
-  {
-    "id": "ru-attr-20261109-022",
-    "lemma": "длинный",
-    "weight": 65.5
-  },
-  {
-    "id": "candidate-lex-9d1209dae0483831ad44f7bf",
-    "lemma": "порядок",
-    "weight": 65.42
-  },
-  {
-    "id": "candidate-lex-e9b334511b7012cb01566618",
-    "lemma": "неплохо",
-    "weight": 65.41
-  },
-  {
     "id": "candidate-lex-6c8cc51bd529780ef68116e3",
     "lemma": "платить",
     "weight": 65.4
@@ -125,11 +105,6 @@
     "weight": 65.1
   },
   {
-    "id": "candidate-lex-b624b2da765a4ff898c1abd9",
-    "lemma": "качели",
-    "weight": 65.05
-  },
-  {
     "id": "candidate-lex-10f61602fb9801949a043122",
     "lemma": "запрет",
     "weight": 65.02
@@ -198,5 +173,30 @@
     "id": "ru-attr-20261109-141",
     "lemma": "сзади",
     "weight": 64.89
+  },
+  {
+    "id": "ru-action-20261109-0057",
+    "lemma": "звать",
+    "weight": 64.86
+  },
+  {
+    "id": "ru-new-20261102-0011",
+    "lemma": "жара",
+    "weight": 64.82
+  },
+  {
+    "id": "candidate-lex-133e22d5ec42a5813f625554",
+    "lemma": "знак",
+    "weight": 64.8
+  },
+  {
+    "id": "candidate-lex-22a5580f469f8d63f8f5f24b",
+    "lemma": "заняться",
+    "weight": 64.8
+  },
+  {
+    "id": "candidate-lex-279e0de0e4980d01edd9a389",
+    "lemma": "настоящее",
+    "weight": 64.8
   }
 ]

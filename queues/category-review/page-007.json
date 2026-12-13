@@ -1,25 +1,5 @@
 [
   {
-    "id": "candidate-lex-ffe8566fb461c9fc7dfb6d70",
-    "lemma": "освещение",
-    "weight": 53.06
-  },
-  {
-    "id": "candidate-lex-1ffba7c44f126c5ca8886ba3",
-    "lemma": "вонь",
-    "weight": 53
-  },
-  {
-    "id": "candidate-lex-9d7106e302e8fd7bede06fb1",
-    "lemma": "профессия",
-    "weight": 52.97
-  },
-  {
-    "id": "candidate-lex-9de6f7ba2ec53115264915f6",
-    "lemma": "остаток",
-    "weight": 52.96
-  },
-  {
     "id": "candidate-lex-ace5ad241813d3edb028025b",
     "lemma": "враньё",
     "weight": 52.9
@@ -160,11 +140,6 @@
     "weight": 51.6
   },
   {
-    "id": "candidate-lex-363991036d378ca4fab042ce",
-    "lemma": "бомба",
-    "weight": 51.5
-  },
-  {
     "id": "candidate-lex-6dd3789ca6c81850e7849abc",
     "lemma": "предупреждение",
     "weight": 51.5
@@ -198,5 +173,30 @@
     "id": "candidate-lex-ff1cf3e544995a49460d129f",
     "lemma": "уголь",
     "weight": 51.3
+  },
+  {
+    "id": "candidate-lex-2260026f307b30374726cbd3",
+    "lemma": "ходьба",
+    "weight": 51.1
+  },
+  {
+    "id": "candidate-lex-91676db4fb4b0bce78ce31f7",
+    "lemma": "разбойник",
+    "weight": 51.1
+  },
+  {
+    "id": "candidate-lex-d70d5de53a98164f2eca32b2",
+    "lemma": "порода",
+    "weight": 51.02
+  },
+  {
+    "id": "candidate-lex-88861ed0c9fab4095d9ca244",
+    "lemma": "закрытие",
+    "weight": 50.95
+  },
+  {
+    "id": "candidate-lex-afa01cfedb7a7e9f358fc3d8",
+    "lemma": "ветеран",
+    "weight": 50.95
   }
 ]

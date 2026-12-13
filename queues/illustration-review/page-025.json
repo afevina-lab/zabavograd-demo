@@ -1,40 +1,5 @@
 [
   {
-    "id": "ru-home-20261105-cdcc6283",
-    "lemma": "подушка",
-    "weight": 62.5
-  },
-  {
-    "id": "ru-attr-20261109-014",
-    "lemma": "светлый",
-    "weight": 62.49
-  },
-  {
-    "id": "candidate-lex-7805c2078d0d044e4cc00c12",
-    "lemma": "верить",
-    "weight": 62.48
-  },
-  {
-    "id": "candidate-lex-5bad77e52983003f623feeb2",
-    "lemma": "выкинуть",
-    "weight": 62.47
-  },
-  {
-    "id": "ru-action-20261109-0113",
-    "lemma": "объяснять",
-    "weight": 62.46
-  },
-  {
-    "id": "candidate-lex-387271d070ba0e4ed582d4c1",
-    "lemma": "сани",
-    "weight": 62.43
-  },
-  {
-    "id": "candidate-lex-76ff5d17eb7082f77aadd28f",
-    "lemma": "обедать",
-    "weight": 62.42
-  },
-  {
     "id": "candidate-lex-47fd99dd4a387b800650a971",
     "lemma": "причина",
     "weight": 62.4
@@ -198,5 +163,40 @@
     "id": "candidate-lex-2d1009247aae5496ea176713",
     "lemma": "пропустить",
     "weight": 62
+  },
+  {
+    "id": "candidate-lex-5492dfbabbb03d64921b7fa5",
+    "lemma": "директор",
+    "weight": 62
+  },
+  {
+    "id": "candidate-lex-5e4692bc04581614a20c73e6",
+    "lemma": "спрятать",
+    "weight": 62
+  },
+  {
+    "id": "candidate-lex-e095f8da3e2c420f8205743c",
+    "lemma": "интересный",
+    "weight": 62
+  },
+  {
+    "id": "ru-noun-extra-20261109-034",
+    "lemma": "туча",
+    "weight": 62
+  },
+  {
+    "id": "ru-plant-20261104-d0b2d0b5d182d0bad0b0",
+    "lemma": "ветка",
+    "weight": 62
+  },
+  {
+    "id": "ru-r-add-d0b1d180d0bed0b2d18c",
+    "lemma": "бровь",
+    "weight": 62
+  },
+  {
+    "id": "lex-v2-d0bfd0bed0b4d0b1d0bed180d0bed0b4d0bed0ba",
+    "lemma": "подбородок",
+    "weight": 61.99
   }
 ]

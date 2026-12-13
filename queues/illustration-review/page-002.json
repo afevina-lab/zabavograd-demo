@@ -145,11 +145,6 @@
     "weight": 84.17
   },
   {
-    "id": "ru-plant-20261104-d186d0b2d0b5d182d0bed0ba",
-    "lemma": "цветок",
-    "weight": 84.09
-  },
-  {
     "id": "candidate-lex-ede3fa28ee9400826ca0eb40",
     "lemma": "потому",
     "weight": 84
@@ -198,5 +193,10 @@
     "id": "ru-action-20261109-0031",
     "lemma": "делать",
     "weight": 83.1
+  },
+  {
+    "id": "core-lex-ab443dfb7bca7e4923c4b4c5",
+    "lemma": "из",
+    "weight": 83.04
   }
 ]

@@ -1,5 +1,10 @@
 [
   {
+    "id": "lex-v2-d180d18bd0b1d0b02dd0bcd0b5d187",
+    "lemma": "рыба-меч",
+    "weight": 59
+  },
+  {
     "id": "modular-noun-16453926b0a24669c5bc84b9",
     "lemma": "замочная скважина",
     "weight": 59
@@ -100,6 +105,11 @@
     "weight": 52.6
   },
   {
+    "id": "image-form-ee1dc3104ee7f8b888502ae0",
+    "lemma": "орехи",
+    "weight": 52.58
+  },
+  {
     "id": "ru-r-add-d0bfd180d0bed0b2d0bed0b4",
     "lemma": "провод",
     "weight": 52.5
@@ -187,16 +197,6 @@
   {
     "id": "core-lex-463ba53507b1381b43c100ed",
     "lemma": "во",
-    "weight": 50
-  },
-  {
-    "id": "core-lex-5b02ac2fe7d6cc196a157a54",
-    "lemma": "ль",
-    "weight": 50
-  },
-  {
-    "id": "core-lex-65bd11b562f7529d4a2b4d02",
-    "lemma": "так как",
     "weight": 50
   }
 ]

@@ -1,60 +1,5 @@
 [
   {
-    "id": "candidate-lex-f2e9bc72d6a3337ee4dfa849",
-    "lemma": "прятки",
-    "weight": 59.68
-  },
-  {
-    "id": "lex-v2-d0b7d0bed0bbd0bed182d0b0d18f20d180d18bd0b1d0bad0b0",
-    "lemma": "золотая рыбка",
-    "weight": 59.68
-  },
-  {
-    "id": "candidate-lex-541571c4e3c647e91f0e5dc9",
-    "lemma": "обмануть",
-    "weight": 59.66
-  },
-  {
-    "id": "ru-noun-20261109-0024",
-    "lemma": "ремень",
-    "weight": 59.65
-  },
-  {
-    "id": "candidate-lex-173be53d3a1322f52be8d0e1",
-    "lemma": "узел",
-    "weight": 59.6
-  },
-  {
-    "id": "candidate-lex-20d8c5ec49da74b39460cdb4",
-    "lemma": "результат",
-    "weight": 59.6
-  },
-  {
-    "id": "candidate-lex-4a487b74fa13376f0cbe8f98",
-    "lemma": "смысл",
-    "weight": 59.6
-  },
-  {
-    "id": "ru-new-20261102-0085",
-    "lemma": "треугольник",
-    "weight": 59.6
-  },
-  {
-    "id": "ru-noun-20261109-0097",
-    "lemma": "холм",
-    "weight": 59.6
-  },
-  {
-    "id": "useful-20261113-d18fd0bcd0b0",
-    "lemma": "яма",
-    "weight": 59.6
-  },
-  {
-    "id": "candidate-lex-37fc6c1583d15ed549fcbeaf",
-    "lemma": "хоккей",
-    "weight": 59.55
-  },
-  {
     "id": "ru-sem-20261105-f4d50744",
     "lemma": "сухой",
     "weight": 59.53
@@ -198,5 +143,60 @@
     "id": "ru-action-20261109-0023",
     "lemma": "глотать",
     "weight": 59.4
+  },
+  {
+    "id": "ru-action-20261109-0151",
+    "lemma": "приносить",
+    "weight": 59.4
+  },
+  {
+    "id": "ru-plant-20261104-d181d0b5d0bcd0b5d187d0bad0be",
+    "lemma": "семечко",
+    "weight": 59.4
+  },
+  {
+    "id": "candidate-lex-08dc23cceb08fc0322290a8a",
+    "lemma": "полезно",
+    "weight": 59.35
+  },
+  {
+    "id": "lex-v2-d0bad0bed0bbd0bed180d0b0d0b4d181d0bad0b8d0b920d0b6d183d0ba",
+    "lemma": "колорадский жук",
+    "weight": 59.32
+  },
+  {
+    "id": "lex-v2-d0bcd0b0d0b9d181d0bad0b8d0b920d0b6d183d0ba",
+    "lemma": "майский жук",
+    "weight": 59.32
+  },
+  {
+    "id": "candidate-lex-6d21a5548d177ae7e55f3285",
+    "lemma": "сутки",
+    "weight": 59.31
+  },
+  {
+    "id": "candidate-lex-de04897a65b8681b972cea08",
+    "lemma": "навсегда",
+    "weight": 59.31
+  },
+  {
+    "id": "candidate-lex-0937af3f5b45425224dd563d",
+    "lemma": "завести",
+    "weight": 59.3
+  },
+  {
+    "id": "candidate-lex-1dfe51d64b45c61cef5949fb",
+    "lemma": "старуха",
+    "weight": 59.3
+  },
+  {
+    "id": "candidate-lex-20327119398c4c9b05361c46",
+    "lemma": "ангел",
+    "weight": 59.3
+  },
+  {
+    "id": "candidate-lex-3b3366a711f2b7c0e7a0df13",
+    "lemma": "побегать",
+    "weight": 59.3
   }
 ]

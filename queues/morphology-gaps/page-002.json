@@ -1,5 +1,10 @@
 [
   {
+    "id": "modular-noun-683ac6a96f662a5b2135ddb9",
+    "lemma": "гнездо",
+    "weight": 61.1
+  },
+  {
     "id": "ru-attr-20261129-cunning",
     "lemma": "хитрый",
     "weight": 60.4
@@ -145,6 +150,11 @@
     "weight": 52.64
   },
   {
+    "id": "image-form-ee1dc3104ee7f8b888502ae0",
+    "lemma": "орехи",
+    "weight": 52.58
+  },
+  {
     "id": "modular-noun-4b6d2590b82a05179869c582",
     "lemma": "орех",
     "weight": 52.58
@@ -188,15 +198,5 @@
     "id": "modular-noun-505e427d8c9bcc1902a8c275",
     "lemma": "гречка",
     "weight": 49.56
-  },
-  {
-    "id": "modular-noun-604102caafe6b54355e70b46",
-    "lemma": "клетка",
-    "weight": 49.2
-  },
-  {
-    "id": "modular-noun-f97043d789e79243b4d9570c",
-    "lemma": "пластырь",
-    "weight": 48.91
   }
 ]

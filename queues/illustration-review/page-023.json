@@ -1,40 +1,5 @@
 [
   {
-    "id": "lex-v2-d0b3d180d183d181d182d18c",
-    "lemma": "грусть",
-    "weight": 63.34
-  },
-  {
-    "id": "candidate-lex-2a5fbdfb94c832109f76662e",
-    "lemma": "светло",
-    "weight": 63.32
-  },
-  {
-    "id": "ru-action-20261109-0073",
-    "lemma": "копать",
-    "weight": 63.31
-  },
-  {
-    "id": "candidate-lex-81c97bca6cd039c79ce07b5f",
-    "lemma": "приз",
-    "weight": 63.3
-  },
-  {
-    "id": "candidate-lex-beebc7c21b7bd2c5b5f253bf",
-    "lemma": "лечить",
-    "weight": 63.3
-  },
-  {
-    "id": "candidate-lex-e9ea9111d001dba2a41abc36",
-    "lemma": "подготовка",
-    "weight": 63.3
-  },
-  {
-    "id": "candidate-lex-f58779464af462c0228252b5",
-    "lemma": "бок",
-    "weight": 63.3
-  },
-  {
     "id": "candidate-lex-fad811fe01304333fc332539",
     "lemma": "поцеловать",
     "weight": 63.3
@@ -198,5 +163,40 @@
     "id": "ru-action-20261109-0084",
     "lemma": "лететь",
     "weight": 62.83
+  },
+  {
+    "id": "ru-action-20261109-0161",
+    "lemma": "просыпаться",
+    "weight": 62.81
+  },
+  {
+    "id": "candidate-lex-11905a0a9cfea2f2e569763f",
+    "lemma": "вынести",
+    "weight": 62.8
+  },
+  {
+    "id": "candidate-lex-72cd3be84608e2b2a6ab2242",
+    "lemma": "упасть",
+    "weight": 62.8
+  },
+  {
+    "id": "candidate-lex-948c970fd88171a290db834d",
+    "lemma": "покушать",
+    "weight": 62.8
+  },
+  {
+    "id": "candidate-lex-aa545efcb5706b851f38a17f",
+    "lemma": "достать",
+    "weight": 62.8
+  },
+  {
+    "id": "ru-action-20261109-0238",
+    "lemma": "учить",
+    "weight": 62.8
+  },
+  {
+    "id": "ru-new-20261102-0112",
+    "lemma": "июль",
+    "weight": 62.8
   }
 ]

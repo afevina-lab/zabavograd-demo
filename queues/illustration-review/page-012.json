@@ -1,15 +1,5 @@
 [
   {
-    "id": "ru-attr-20261109-144",
-    "lemma": "близко",
-    "weight": 69.61
-  },
-  {
-    "id": "candidate-lex-53e3d6097bd162ea399b2130",
-    "lemma": "услышать",
-    "weight": 69.6
-  },
-  {
     "id": "candidate-lex-720680590861e1dd60787d3e",
     "lemma": "мусор",
     "weight": 69.6
@@ -198,5 +188,15 @@
     "id": "ru-action-20261109-0074",
     "lemma": "кричать",
     "weight": 69.09
+  },
+  {
+    "id": "candidate-lex-f498a6927c4c878ca6dfcf3d",
+    "lemma": "воздух",
+    "weight": 69.05
+  },
+  {
+    "id": "candidate-lex-360b4382fffe819d49800d07",
+    "lemma": "сила",
+    "weight": 69.04
   }
 ]

@@ -1,95 +1,5 @@
 [
   {
-    "id": "candidate-lex-0981034a48fd8c82b6bae4e7",
-    "lemma": "сбоку",
-    "weight": 56.5
-  },
-  {
-    "id": "candidate-lex-d32605cab3d97f87198ff126",
-    "lemma": "разрешение",
-    "weight": 56.5
-  },
-  {
-    "id": "candidate-lex-e168dc12b88bb99fb211ee22",
-    "lemma": "общение",
-    "weight": 56.5
-  },
-  {
-    "id": "candidate-lex-fcfb482c703760014cc2cdff",
-    "lemma": "замечание",
-    "weight": 56.5
-  },
-  {
-    "id": "ru-action-20261109-0134",
-    "lemma": "поворачиваться",
-    "weight": 56.5
-  },
-  {
-    "id": "candidate-lex-1a5bed87361215a6a19836eb",
-    "lemma": "представлять",
-    "weight": 56.49
-  },
-  {
-    "id": "candidate-lex-6ef5a4da08337a7b8c720c2c",
-    "lemma": "убить",
-    "weight": 56.49
-  },
-  {
-    "id": "candidate-lex-314f68887dc19fd4de80ebfd",
-    "lemma": "глупый",
-    "weight": 56.45
-  },
-  {
-    "id": "candidate-lex-7b418f82e7bd8cf319dad32a",
-    "lemma": "жадный",
-    "weight": 56.45
-  },
-  {
-    "id": "candidate-lex-812aa1877f1166930a3b84a1",
-    "lemma": "пошутить",
-    "weight": 56.44
-  },
-  {
-    "id": "candidate-lex-e767f7dea3b389cd750ef259",
-    "lemma": "простуда",
-    "weight": 56.43
-  },
-  {
-    "id": "candidate-lex-fe8ca2d6e6a0bcab52306531",
-    "lemma": "непонятно",
-    "weight": 56.43
-  },
-  {
-    "id": "candidate-lex-52744b14e25b22a437441445",
-    "lemma": "мясной",
-    "weight": 56.41
-  },
-  {
-    "id": "candidate-lex-2e7fd4ab4479a217011cbf44",
-    "lemma": "голод",
-    "weight": 56.4
-  },
-  {
-    "id": "candidate-lex-41aafe904af228fd05711960",
-    "lemma": "извиниться",
-    "weight": 56.4
-  },
-  {
-    "id": "candidate-lex-41d8a4dd029cea51c39d467b",
-    "lemma": "низ",
-    "weight": 56.4
-  },
-  {
-    "id": "candidate-lex-aa1abcfc514b03a3ef47e54e",
-    "lemma": "дорого",
-    "weight": 56.4
-  },
-  {
-    "id": "candidate-lex-d3916733f751e3f29e957999",
-    "lemma": "прощать",
-    "weight": 56.4
-  },
-  {
     "id": "lex-v2-d189d0b5d0bad0b0",
     "lemma": "щека",
     "weight": 56.39
@@ -190,13 +100,103 @@
     "weight": 56.2
   },
   {
-    "id": "lex-v2-d0b2d0b5d181d0bdd183d188d0bad0b8",
-    "lemma": "веснушки",
-    "weight": 56.2
-  },
-  {
     "id": "candidate-lex-db04398e35ff4457e1ba0f4d",
     "lemma": "неплохой",
     "weight": 56.15
+  },
+  {
+    "id": "ru-noun-20261109-0088",
+    "lemma": "библиотека",
+    "weight": 56.14
+  },
+  {
+    "id": "candidate-lex-5daeb224dad38cf424f93d28",
+    "lemma": "изменение",
+    "weight": 56.11
+  },
+  {
+    "id": "candidate-lex-0b4c467d1682f7374ac2ecb4",
+    "lemma": "почта",
+    "weight": 56.1
+  },
+  {
+    "id": "candidate-lex-b647028acf35db7cd10b4ac1",
+    "lemma": "зараза",
+    "weight": 56.1
+  },
+  {
+    "id": "candidate-lex-d377b62c063dfd10b9fc0c06",
+    "lemma": "кафе",
+    "weight": 56.1
+  },
+  {
+    "id": "candidate-lex-e49c2408901b6e806004cc52",
+    "lemma": "ошибаться",
+    "weight": 56.1
+  },
+  {
+    "id": "candidate-lex-e91d9920ce3e1f4215cd6ffd",
+    "lemma": "заговорить",
+    "weight": 56.1
+  },
+  {
+    "id": "modular-noun-03cf8634624472a060488428",
+    "lemma": "маска",
+    "weight": 56.1
+  },
+  {
+    "id": "candidate-lex-514399db7f08bc3c7bb6b4d6",
+    "lemma": "нежный",
+    "weight": 56.09
+  },
+  {
+    "id": "ru-noun-extra-20261109-033",
+    "lemma": "метель",
+    "weight": 56.06
+  },
+  {
+    "id": "lex-v2-d0b1d0b5d0bbd18cd187d0bed0bdd0bed0ba",
+    "lemma": "бельчонок",
+    "weight": 56.03
+  },
+  {
+    "id": "candidate-lex-d95a2651638c832fa043cac6",
+    "lemma": "пацан",
+    "weight": 56.02
+  },
+  {
+    "id": "candidate-lex-d3fafc1a0197d929ad250593",
+    "lemma": "ступень",
+    "weight": 56.01
+  },
+  {
+    "id": "candidate-lex-96fe3a2f7961a757c2946245",
+    "lemma": "спуск",
+    "weight": 56
+  },
+  {
+    "id": "candidate-lex-a444813ec915e97bf8b0208a",
+    "lemma": "босиком",
+    "weight": 56
+  },
+  {
+    "id": "candidate-lex-c2bc49948a10aaadb798091c",
+    "lemma": "вытаскивать",
+    "weight": 56
+  },
+  {
+    "id": "candidate-lex-eafb47ec4b039312c00f8b92",
+    "lemma": "север",
+    "weight": 56
+  },
+  {
+    "id": "ru-action-20261109-0050",
+    "lemma": "замерзать",
+    "weight": 56
+  },
+  {
+    "id": "ru-action-20261109-0176",
+    "lemma": "разуваться",
+    "weight": 56
   }
 ]

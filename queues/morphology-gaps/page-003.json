@@ -1,5 +1,15 @@
 [
   {
+    "id": "modular-noun-604102caafe6b54355e70b46",
+    "lemma": "клетка",
+    "weight": 49.2
+  },
+  {
+    "id": "modular-noun-f97043d789e79243b4d9570c",
+    "lemma": "пластырь",
+    "weight": 48.91
+  },
+  {
     "id": "modular-noun-f7a0b3860459ad011e348a6a",
     "lemma": "аквариум",
     "weight": 48.8
@@ -55,6 +65,11 @@
     "weight": 46.26
   },
   {
+    "id": "image-form-28c5c4c823b151180fdd2dc3",
+    "lemma": "валенки",
+    "weight": 45.7
+  },
+  {
     "id": "modular-noun-62c5896dd1317b211206a3ec",
     "lemma": "поводок",
     "weight": 45.4
@@ -73,6 +88,11 @@
     "id": "modular-noun-419d46dd1fbed78e187b8515",
     "lemma": "чек",
     "weight": 44.44
+  },
+  {
+    "id": "image-form-ca3d3fd28d918c72132365e8",
+    "lemma": "вафли",
+    "weight": 44.4
   },
   {
     "id": "modular-noun-228a01b156d507f13e7d632d",
@@ -178,25 +198,5 @@
     "id": "modular-noun-8ff85ede1dcfddd9d933193d",
     "lemma": "лежанка",
     "weight": 18.6
-  },
-  {
-    "id": "modular-noun-f575b2da80a798b9cc83e367",
-    "lemma": "манжета",
-    "weight": 1.7
-  },
-  {
-    "id": "image-pack-20261204-faraon",
-    "lemma": "фараон",
-    "weight": 0
-  },
-  {
-    "id": "image-pack-20261204-mumiya",
-    "lemma": "мумия",
-    "weight": 0
-  },
-  {
-    "id": "image-pack-20261204-prividenie",
-    "lemma": "привидение",
-    "weight": 0
   }
 ]
