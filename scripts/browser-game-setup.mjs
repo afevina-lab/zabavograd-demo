@@ -1,25 +1,27 @@
 import assert from 'node:assert/strict';
 // Shared real-UI setup for CI probes; no application state injection.
-export async function openAlbumTab({evaluate},name){await evaluate('[...document.querySelectorAll(\'[role=tab]\')].find(e=>e.textContent==='+JSON.stringify(name)+')?.click()');await evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');}
-export async function setThemeChoice(api,index){const before=await api.evaluate("document.querySelector('[role=tab][aria-selected=true]')?.textContent");if(await api.evaluate("[...document.querySelectorAll('[role=tab]')].some(e=>e.textContent==='Оформление')"))await openAlbumTab(api,'Оформление');await api.evaluate("document.querySelectorAll('.v-theme-choice button')["+index+"]?.click()");if(before)await openAlbumTab(api,before);}
-export async function setDifficulty(api,label,level){const before=await api.evaluate("document.querySelector('[role=tab][aria-selected=true]')?.textContent");if(await api.evaluate("[...document.querySelectorAll('[role=tab]')].some(e=>e.textContent==='Предпросмотр')"))await openAlbumTab(api,'Предпросмотр');await api.evaluate('document.querySelector('+JSON.stringify('input[aria-label="'+label+'"]')+').focus()');for(const key of ['Home',...Array(level-1).fill('ArrowRight')]){await api.cmd('Input.dispatchKeyEvent',{type:'keyDown',key});await api.cmd('Input.dispatchKeyEvent',{type:'keyUp',key});}if(before)await openAlbumTab(api,before);}
+export async function showSettingsSection({evaluate},name){
+ await evaluate("(()=>{const e=document.querySelector('.v-sample-editor');if(e.open!=="+(name==='Задание')+")e.querySelector('summary').click()})()");
+ await evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
+}
+export async function setThemeChoice(api,index){await api.evaluate("document.querySelector('.v-theme-trigger').click()");await api.evaluate("document.querySelectorAll('.v-theme-choice button')["+index+"]?.click()");}
+export async function setDifficulty(api,label,level){await api.evaluate('document.querySelector('+JSON.stringify('input[aria-label="'+label+'"]')+').focus()');for(const key of ['Home',...Array(level-1).fill('ArrowRight')]){await api.cmd('Input.dispatchKeyEvent',{type:'keyDown',key});await api.cmd('Input.dispatchKeyEvent',{type:'keyUp',key});}}
 export function createGameSetup({cmd,evaluate,until,origin,themeIndex,screenshot}){
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function pickTask(title){await evaluate("document.querySelector('input[aria-label=\"Поиск задачи\"]').focus()");await cmd('Input.insertText',{text:title});await until("[...document.querySelectorAll('.v-task-suggestions button')].some(e=>e.querySelector('strong')?.textContent==="+JSON.stringify(title)+")");await evaluate("[...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent==="+JSON.stringify(title)+").click()");await sleep(100)}
 async function choose(selector,value){await evaluate("(()=>{const e=document.querySelector("+JSON.stringify(selector)+");if(!e)throw Error('Missing select');e.value="+JSON.stringify(value)+";e.dispatchEvent(new Event('change',{bubbles:true}))})()");await sleep(100)}
 async function setup(game,{timed=false,rounds=1,lives=5,maxMaterial=false,exerciseTask,captionMatching=false,mazeMode='rule',mazeLevel=3}={}){
- await cmd('Page.navigate',{url:origin+'?game='+game});await until("!!document.querySelector('.v-task-tile')");
+ await cmd('Page.navigate',{url:origin+'?game='+game});await until("!!document.querySelector('.v-task-trigger')");await evaluate("document.querySelector('.v-task-trigger').click()");await until("!!document.querySelector('.v-task-tile')");
  await setThemeChoice({cmd,evaluate},themeIndex);
- assert(await evaluate("!!document.querySelector('.v-task-catalog')"),'Menu must start at task catalog');
+ assert(await evaluate("!!document.querySelector('.v-task-catalog')"),'Task trigger opens the catalog');
  assert(await evaluate("[...document.querySelectorAll('.v-task-tile')].every(e=>e.querySelector('img,svg image'))"),'Every task category needs a library picture');
- if(screenshot)await screenshot('menu-'+game+'-'+await evaluate('innerWidth'));
- if(await evaluate("[...document.querySelectorAll('[role=tab]')].some(e=>e.textContent==='Предпросмотр')"))await openAlbumTab({evaluate},'Предпросмотр');
+ await evaluate("document.querySelector('.v-task-path button:last-child').click()");if(screenshot)await screenshot('menu-'+game+'-'+await evaluate('innerWidth'));
  assert.equal(await evaluate("document.querySelectorAll('.v-difficulty.is-required').length"),game==='maze'?0:1);
  assert.deepEqual(await evaluate("(()=>{const e=document.querySelector('input[aria-label=\"Сложность материала\"]');return [e.value,e.max]})()"),['6','6']);
  await setDifficulty({cmd,evaluate},'Сложность материала',3);
  assert.equal(await evaluate("document.querySelector('input[aria-label=\"Сложность материала\"]').value"),'3');
  assert.equal(await evaluate("document.querySelectorAll('.v-difficulty.is-required').length"),game==='maze'?0:1,'Game difficulty remains the only required selection');
- if(game!=='maze')await setDifficulty({cmd,evaluate},'Сложность игры',3);await openAlbumTab({evaluate},'Материал');await evaluate("document.querySelector('input[aria-label=\"Поиск задачи\"]').focus()");const setupTask=game==='sorting'?'Чётные и нечётные':'Грибы';await cmd('Input.insertText',{text:setupTask});await until("[...document.querySelectorAll('.v-task-suggestions button')].some(e=>e.querySelector('strong')?.textContent==="+JSON.stringify(setupTask)+")");await evaluate("[...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent==="+JSON.stringify(setupTask)+").click()");
+ if(game!=='maze')await setDifficulty({cmd,evaluate},'Сложность игры',3);await showSettingsSection({evaluate},'Материал');await evaluate("document.querySelector('input[aria-label=\"Поиск задачи\"]').focus()");const setupTask=game==='sorting'?'Чётные и нечётные':'Грибы';await cmd('Input.insertText',{text:setupTask});await until("[...document.querySelectorAll('.v-task-suggestions button')].some(e=>e.querySelector('strong')?.textContent==="+JSON.stringify(setupTask)+")");await evaluate("[...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent==="+JSON.stringify(setupTask)+").click()");
  assert.equal(await evaluate("document.querySelectorAll('.v-difficulty.is-required').length"),0);
  if(!exerciseTask&&!captionMatching&&['memory','conveyor','transformations'].includes(game)){
  await evaluate("document.querySelector('input[aria-label=\"Поиск задачи\"]').focus()");await cmd('Input.insertText',{text:'грибы'});await until("[...document.querySelectorAll('.v-task-suggestions button')].some(e=>e.querySelector('strong')?.textContent==='Грибы')");await evaluate("[...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent==='Грибы').click()");
@@ -31,12 +33,12 @@ async function setup(game,{timed=false,rounds=1,lives=5,maxMaterial=false,exerci
  await evaluate("document.querySelector('input[aria-label=\"Поиск задачи\"]').focus()");await cmd('Input.insertText',{text:'грибы'});
  await until("[...document.querySelectorAll('.v-task-suggestions button')].some(e=>e.querySelector('strong')?.textContent==='Грибы')");
  await evaluate("[...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent==='Грибы').click()");
- await evaluate("[...document.querySelectorAll('[role=tab]')].find(e=>e.textContent==='Задание')?.click()");await choose('select[aria-label="Режим карточек"]','word-image');}
- await evaluate("[...document.querySelectorAll('[role=tab]')].find(e=>e.textContent==='Задание')?.click()");
+ await showSettingsSection({evaluate},'Задание');await choose('select[aria-label="Режим карточек"]','word-image');}
+ await showSettingsSection({evaluate},'Задание');
  if(game==='maze'){await choose('select[aria-label="Режим лабиринта"]',mazeMode);await choose('select[aria-label="Размер поля"]',['4x3','4x4','7x4','5x5','9x5'][mazeLevel-1]);}
  if(maxMaterial&&game==='sorting')await evaluate("(()=>{for(const e of document.querySelectorAll('select')){if([...e.options].some(o=>o.value==='all')){e.value='all';e.dispatchEvent(new Event('change',{bubbles:true}));}if([...e.options].some(o=>o.value==='finish')){e.value='finish';e.dispatchEvent(new Event('change',{bubbles:true}));}}})()");
  if(maxMaterial)await evaluate("(async()=>{for(const q of document.querySelectorAll('.v-quantity')){if(!/^(Количество пар|Количество групп|Элементов)$/.test(q.querySelector('label')?.textContent||''))continue;for(let n=0;n<40;n++){const plus=q.querySelector('button[aria-label^=Увеличить]');if(!plus||plus.disabled)break;plus.click();await new Promise(r=>setTimeout(r,10));}}})()");
- await evaluate("[...document.querySelectorAll('[role=tab]')].find(e=>e.textContent==='Правила')?.click()");
+ await showSettingsSection({evaluate},'Правила');
  await evaluate("(()=>{const d=document.querySelector('.challenge');const label=[...d.querySelectorAll('label')].find(e=>e.textContent==='Жизни');const e=label.querySelector('input');if(!e.checked)e.click()})()");
  for(let value=5;value<lives;value++)await evaluate("document.querySelector('button[aria-label=\"Увеличить: Количество жизней\"]').click()");
  if(timed)await evaluate("(()=>{const d=document.querySelector('.challenge');const label=[...d.querySelectorAll('label')].find(e=>e.textContent.startsWith('На время'));if(!label)throw Error('Missing timer toggle');const e=label.querySelector('input');if(!e.checked)e.click()})()");

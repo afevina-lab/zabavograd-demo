@@ -1,9 +1,8 @@
-import {Children,cloneElement,isValidElement,useEffect,useId,useMemo,useState,type ComponentProps,type ReactElement,type ReactNode} from 'react';
-import {SettingsTitle} from './SettingsTitle.tsx';
+import {Children,cloneElement,isValidElement,useEffect,useId,useRef,useMemo,useState,type ComponentProps,type ReactElement,type ReactNode} from 'react';
+import {SettingsTitle,PanelTitle} from './SettingsTitle.tsx';
 import {QuantitySlider} from '../../QuantitySlider.tsx';
 import {SelectControl} from '../../design-system/SelectControl.tsx';
 import {Button,IconButton} from '../primitives/Buttons.tsx';
-import {AlbumTabs,type AlbumTab} from './AlbumTabs.tsx';
 import {TaskTiles} from './TaskTiles.tsx';
 import {TaskSearch} from '../../TaskSearch.tsx';
 import type {TaskPreset} from '../../task-presets.ts';
@@ -19,7 +18,7 @@ import {topicLearningTitle} from '../../settings/learning-directions.ts';
 import {useSettingsAlbum,MaterialEditorContext} from '../../settings/SettingsAlbumContext.tsx';
 import type {MaterialDifficulty} from '../../material-difficulty-profile.ts';
 import {MATERIAL_DIFFICULTY_LABELS,DIFFICULTY_LABELS,type Difficulty} from '../../settings/difficulty.ts';
-export type SettingsSlots={title:string;taskSearch?:ReactNode;headerActions?:ReactNode;headerLeading?:ReactNode;leading?:ReactNode;body?:ReactNode;primary?:ReactNode;material?:ReactNode;exclusions?:ReactNode;task?:ReactNode;rules?:ReactNode;secondary?:ReactNode;appearance?:ReactNode;footer:ReactNode;supplementary?:ReactNode};
+export type SettingsSlots={title:string;clearTask?:()=>void;sample?:ReactNode;taskSearch?:ReactNode;headerActions?:ReactNode;headerLeading?:ReactNode;leading?:ReactNode;body?:ReactNode;primary?:ReactNode;material?:ReactNode;exclusions?:ReactNode;task?:ReactNode;rules?:ReactNode;secondary?:ReactNode;appearance?:ReactNode;footer:ReactNode;supplementary?:ReactNode};
 export type SettingsClasses={backdrop:string;frame:string;heading:string;actions:string;workspace:string;content:string;columns:string;column:string;notes:string;appearance:string;toggle:string;appearanceScroll:string;expanded:string;footer:string};
 export type SettingsLayoutProps=SettingsSlots&{classNames?:SettingsClasses;heading?:ReactNode;contentAs?:'main'|'div'|'aside'|'section';contentClassName?:string;overlay?:ReactNode};
 type NodeProps={children?:ReactNode;className?:string;disabled?:boolean;'data-setup-section'?:string;'data-size'?:string;size?:string};
@@ -30,15 +29,12 @@ function DifficultyField({label,value,onChange}:{label:string;value:Difficulty|n
 
 // The controller survives the settings screen unmount, but not a fresh page navigation.
 // Keep its task metadata in the same lifetime; session storage is only for explicit game transfers.
-const taskMetadata=new Map<string,{id:string;title:string;labels:string[];topic?:TaskPreset}>();
+const taskMetadata=new Map<string,{id:string;title:string;labels:string[];parts:TaskPreset[];topic?:TaskPreset}>();
 const gameNames:Record<string,string>={maze:'Лабиринт',memory:'Мемори',sorting:'Сортировка',matching:'Соотнесение',conveyor:'Конвейер',transformations:'Превращения'};
-const instructions:Record<string,string>={maze:'Пройди к цели по правилу или стрелкам.',memory:'Открывай карточки и находи пары.',sorting:'Разложи карточки по подходящим группам.',matching:'Подбери к каждому заданию ответ.',conveyor:'Рассмотри карточку и выбери ответ.',transformations:'Рассмотри задание и назови ответ.'};
-export function SettingsLayout({title,taskSearch,headerActions,headerLeading,leading,body,primary,secondary,material,task,rules,exclusions,appearance,footer,supplementary,contentAs:Content='div',contentClassName='',overlay}:SettingsLayoutProps){
- const album=useSettingsAlbum(),titleId=useId(),[tab,setTab]=useState<AlbumTab>('material'),[catalog,setCatalog]=useState(()=>!album||!taskMetadata.has(album.game)),[editor,setEditor]=useState<'main'|'additional'|'exclusions'>('main'),[chosen,setChosen]=useState(()=>album?taskMetadata.get(album.game)?.title||'':''),[note,setNote]=useState('');
- const [compact,setCompact]=useState(()=>matchMedia('(max-width:780px)').matches);
- useEffect(()=>{const media=matchMedia('(max-width:780px)'),change=()=>{setCompact(media.matches);if(!media.matches&&(tab==='preview'||tab==='appearance'))setTab('material')};media.addEventListener('change',change);return()=>media.removeEventListener('change',change)},[tab]);
+export function SettingsLayout({title,clearTask,sample,taskSearch,headerActions,headerLeading,leading,body,primary,secondary,material,task,rules,exclusions,appearance,footer,supplementary,contentAs:Content='div',contentClassName='',overlay}:SettingsLayoutProps){
+ const album=useSettingsAlbum(),titleId=useId(),[catalog,setCatalog]=useState(false),[parts,setParts]=useState<TaskPreset[]>(()=>taskMetadata.get(album?.game||'sudoku')?.parts||[]),[editor,setEditor]=useState<'main'|'additional'|'exclusions'>('main'),[chosen,setChosen]=useState(()=>taskMetadata.get(album?.game||'sudoku')?.title||''),[note,setNote]=useState('');
  const [topicContext,setTopicContext]=useState<TaskPreset|undefined>(()=>album?taskMetadata.get(album.game)?.topic:undefined);
- const [step,setStep]=useState<{nodes:CatalogNode[];selected:string[];picked:TaskPreset[];title:string;topicLabels?:string[]}|null>(null),[history,setHistory]=useState<NonNullable<typeof step>[]>([]),[selectedLabels,setSelectedLabels]=useState<string[]>(()=>album?taskMetadata.get(album.game)?.labels||[]:[]),[chosenId,setChosenId]=useState(()=>album?taskMetadata.get(album.game)?.id||'':''),[gameChange,setGameChange]=useState<{game:string;targetId:string|null;compatible:boolean;removed:string[]}|null>(null);
+ const [step,setStep]=useState<{nodes:CatalogNode[];selected:string[];picked:TaskPreset[];title:string;topicLabels?:string[]}|null>(null),[history,setHistory]=useState<NonNullable<typeof step>[]>([]),[selectedLabels,setSelectedLabels]=useState<string[]>(()=>album?taskMetadata.get(album.game)?.labels||[]:[]),[chosenId,setChosenId]=useState(()=>taskMetadata.get(album?.game||'sudoku')?.id||''),[gameChange,setGameChange]=useState<{game:string;targetId:string|null;compatible:boolean;removed:string[]}|null>(null);
  const search=isValidElement(taskSearch)?taskSearch as ReactElement<ComponentProps<typeof TaskSearch>>:null;
  const words=album?.words||search?.props.words||[];
  const game=album?.game||search?.props.game||'memory',catalogData=useTaskCatalog(game);
@@ -53,10 +49,9 @@ export function SettingsLayout({title,taskSearch,headerActions,headerLeading,lea
  const requiresLibrary=game==='sorting'||libraryNeededForLearning(learning),waitingLibrary=hasTask&&requiresLibrary&&!words.length;
  useEffect(()=>{if(hasTask&&requiresLibrary)requestLibrary()},[hasTask,requiresLibrary]);
  const manualWords=album?.manualSelection||learning?.selectionMode==='approved'&&!!learning.approvedWordIds?.length;const ready=hasTask&&!waitingLibrary&&(!album||(manualWords||album.material!==null||!!learning?.materialDifficulty)&&(album.game==='maze'||album.play!==null||!!learning?.gameDifficulty));
- useEffect(()=>{if(album&&chosenId)taskMetadata.set(album.game,{id:chosenId,title:chosen,labels:selectedLabels,topic:topicContext})},[album?.game,chosenId,chosen,selectedLabels,topicContext]);
+ useEffect(()=>{if(chosenId)taskMetadata.set(album?.game||'sudoku',{id:chosenId,title:chosen,labels:selectedLabels,parts,topic:topicContext})},[album?.game,chosenId,chosen,selectedLabels,topicContext,parts]);
  const materialSections=material??body??primary,taskSections=task??secondary,ruleSections=rules;
- const openEditor=(next:'main'|'additional'|'exclusions'='main')=>{setTab('material');setCatalog(false);setEditor(next)};
- const choose=(p:TaskPreset)=>{if(game==='sorting'||libraryNeededForLearning(p.learning))requestLibrary();setTopicContext(p.kind==='topic'&&p.learning.mode==='lexical'&&worldTopic(p.id.slice('category:'.length))?p:undefined);search?.props.onPick(structuredClone(p));album?.taskSelected();setChosen(p.title);setChosenId(p.id);setSelectedLabels([]);setNote('');setCatalog(false);setEditor('main');setTab('material')};
+ const choose=(p:TaskPreset,list=[p])=>{clearTimeout(backTimer.current);setParts(list);setStep(null);setHistory([]);if(game==='sorting'||libraryNeededForLearning(p.learning))requestLibrary();setTopicContext(p.kind==='topic'&&p.learning.mode==='lexical'&&worldTopic(p.id.slice('category:'.length))?p:undefined);search?.props.onPick(structuredClone(p));album?.taskSelected();setChosen(p.title);setChosenId(p.id);setSelectedLabels([]);setNote('');setCatalog(false);setEditor('main');};
 
  const topicActions=useScopedTopicPresets(topicContext,presets,words,!catalog&&editor==='main');
  const activeTopicAction=topicContext&&topicActions.find(p=>p.learning.exercise?.task===learning?.exercise?.task);
@@ -66,72 +61,101 @@ export function SettingsLayout({title,taskSearch,headerActions,headerLeading,lea
  const picked=[...state.picked,...nodes.filter(n=>!n.children.length&&n.preset).map(n=>n.preset!)],children=nodes.flatMap(n=>n.children);
  if(children.length){const next={nodes:children,selected:[],picked,title:sharedTaskTitle(nodes,state.title)};setHistory(h=>[...h,state]);setStep(next);const active=children.filter(n=>n.preset||n.children.length);if(children.length===1&&active.length===1&&active[0].topic)advanceCatalog(active,next);return;}
  const label=picked.length===1&&nodes.length===1?nodes[0].title:sharedTaskTitle(picked.map(p=>({id:presetPath(p).join('/'),title:p.title,children:[]})),current.title),preset=combineTaskPresets(picked,label);
- if(preset){choose(preset);setChosen(label);setSelectedLabels(state.topicLabels||picked.map(p=>p.title));return;}
+ if(preset){choose(preset,picked);setChosen(label);setSelectedLabels(state.topicLabels||picked.map(p=>p.title));return;}
  setHistory(h=>[...h,current]);setStep({nodes:picked.map(p=>({id:p.id,title:p.title,preset:p,children:[],picture:current.nodes.find(n=>n.preset?.id===p.id)?.picture||tree.picture})),selected:[],picked:[],title:'Выберите учебную задачу'});
  };
- const selectAllTopics=()=>{const found:TaskPreset[]=[];const visit=(nodes:CatalogNode[])=>nodes.forEach(n=>{if(isDefaultOffTopic(n.id))return;if(n.preset)found.push(n.preset);else visit(n.children)});visit(current.nodes.filter(n=>n.topic));const unique=[...new Map(found.map(p=>[p.id,p])).values()];if(!unique.length)return;const label=sharedTaskTitle(unique.map(p=>({id:presetPath(p).join('/'),title:p.title,children:[]})),current.title),preset=combineTaskPresets(unique,label);if(preset){choose({...preset,title:label});setChosen(label);setSelectedLabels(unique.map(p=>p.title));}};
- useEffect(()=>{const raw=sessionStorage.getItem('zg-settings-task-transfer');if(!raw||!search||!album||!catalogData.data)return;sessionStorage.removeItem('zg-settings-task-transfer');try{const data=JSON.parse(raw) as {game?:string;id:string;learning:TaskPreset['learning'];filters:TaskPreset['filters'];material:MaterialDifficulty|null;play:Difficulty|null;title?:string;labels?:string[]};if(data.game&&data.game!==album.game)return;const preset=presets.find(p=>p.id===data.id);if(!preset){setCatalog(true);if(data.play)album.choosePlay(data.play);setNote('Для этой игры выберите совместимую учебную задачу.');return;}search.props.onPick(transferTaskPreset(preset,data.learning,data.filters));album.taskSelected();setChosen(data.title||preset.title);setChosenId(preset.id);setSelectedLabels(data.labels||[]);setCatalog(false);setNote('Учебная задача сохранена при смене игры.');if(data.material)album.chooseMaterial(data.material);if(data.play)album.choosePlay(data.play);}catch{setNote('Выберите учебную задачу для этой игры.');}},[Boolean(search),Boolean(album),Boolean(catalogData.data)]);
+ const selectAllTopics=()=>{const found:TaskPreset[]=[];const visit=(nodes:CatalogNode[])=>nodes.forEach(n=>{if(isDefaultOffTopic(n.id))return;if(n.preset)found.push(n.preset);else visit(n.children)});visit(current.nodes.filter(n=>n.topic));const unique=[...new Map(found.map(p=>[p.id,p])).values()];if(!unique.length)return;const label=sharedTaskTitle(unique.map(p=>({id:presetPath(p).join('/'),title:p.title,children:[]})),current.title),preset=combineTaskPresets(unique,label);if(preset){choose({...preset,title:label},unique);setChosen(label);setSelectedLabels(unique.map(p=>p.title));}};
+ useEffect(()=>{const raw=sessionStorage.getItem('zg-settings-task-transfer');if(!raw||!search||!album||!catalogData.data)return;sessionStorage.removeItem('zg-settings-task-transfer');try{const data=JSON.parse(raw) as {game?:string;id:string;learning:TaskPreset['learning'];filters:TaskPreset['filters'];material:MaterialDifficulty|null;play:Difficulty|null;title?:string;labels?:string[]};if(data.game&&data.game!==album.game)return;const preset=presets.find(p=>p.id===data.id);if(!preset){setCatalog(true);if(data.play)album.choosePlay(data.play);setNote('Для этой игры выберите совместимую учебную задачу.');return;}search.props.onPick(transferTaskPreset(preset,data.learning,data.filters));album.taskSelected();setChosen(data.title||preset.title);setChosenId(preset.id);setParts([preset]);setSelectedLabels(data.labels||[]);setCatalog(false);setNote('Учебная задача сохранена при смене игры.');if(data.material)album.chooseMaterial(data.material);if(data.play)album.choosePlay(data.play);}catch{setNote('Выберите учебную задачу для этой игры.');}},[Boolean(search),Boolean(album),Boolean(catalogData.data)]);
  const finishGameChange=(change:NonNullable<typeof gameChange>)=>{if(album)sessionStorage.setItem('zg-settings-task-transfer',JSON.stringify({game:change.game,id:change.targetId||'',title:change.compatible?chosen:'',labels:change.compatible?selectedLabels:[],learning:change.compatible?learning:{mode:'any',sounds:[],rules:{},preferShared:false},filters:change.compatible?album.filters:{},material:change.compatible?album.material:null,play:album.play}));const url=new URL(location.href);url.searchParams.set('game',change.game);location.assign(url)};
  const changeGame=async(game:string)=>{if(game===album?.game)return;let candidates:TaskPreset[];try{candidates=(await loadTaskCatalog(game as Mechanic)).presets}catch{setNote('Не удалось загрузить задачи выбранной игры. Повторите попытку.');return}const target=candidates.find(p=>p.id===chosenId)||candidates.find(p=>p.learning.mode==='exercise'&&p.learning.exercise?.task===learning?.exercise?.task&&learning?.mode==='exercise')||candidates.find(p=>p.learning.mode===learning?.mode&&p.learning.mode!=='exercise'&&(p.learning.mode!=='lexical'||p.learning.categoryPaths?.some(t=>learning?.categoryPaths?.includes(t))))||null,compatible=!hasTask||!!target,removed:string[]=[];if(hasTask&&!target){removed.push('Учебная задача: '+taskTitle);if(selectedLabels.length)removed.push('Подтемы: '+selectedLabels.join(', '));if(learning?.sounds.length)removed.push('Звуки: '+learning.sounds.map(s=>s.toUpperCase()).join(', '));const positions=[...new Set((learning?.sounds||[]).flatMap(s=>learning?.rules?.[s]?.positions||[]))];if(positions.length)removed.push('Позиции звуков: '+positions.join(', '));if(album&&album.filters.types.length<15)removed.push('Слоговые типы: '+album.filters.types.join(', '));if(learning?.excludedSounds?.length)removed.push('Исключённые звуки: '+learning.excludedSounds.join(', '));if(learning?.categoryPaths?.length)removed.push('Тематические ограничения: '+learning.categoryPaths.map(p=>p.split('/').at(-1)).join(', '));}const change={game,targetId:target?.id||null,compatible,removed};if(removed.length)setGameChange(change);else finishGameChange(change)};
 
- const finishMissing=()=>{if(!hasTask){setTab('material');setCatalog(true);return;}if(compact)setTab('preview');requestAnimationFrame(()=>document.querySelector<HTMLInputElement>(!manualWords&&album?.material===null?'input[aria-label="Сложность материала"]':'input[aria-label="Сложность игры"]')?.focus())};
- const lesson=(<div className="v-lesson-details">
-      <div className="v-lesson-scroll">
-      <label className="v-game-switch">Игра<SelectControl icon="match" aria-label="Игра" value={album?.game||'memory'} onChange={e=>changeGame(e.target.value)}>{Object.entries(gameNames).map(([id,label])=><option key={id} value={id}>{label}</option>)}</SelectControl></label>
-      <Button tone="quiet" type="button" className="v-lesson-task" onClick={()=>{setTab('material');setStep(null);setHistory([]);setCatalog(true)}}><small>Учебная задача</small><strong>{taskTitle}</strong>{selectedLabels.length>0&&<span className="v-selected-subtopics">{selectedLabels.join(' · ')}</span>}</Button>
-      {album&&<>{!manualWords&&<fieldset className="v-difficulty" style={{position:"relative"}}>{album.materialFallback&&<div role="status" className="v-material-difficulty-notice" style={{position:"absolute",bottom:"100%",left:0,right:0,zIndex:10,padding:"8px 10px",borderRadius:8,background:"#fff4d8",color:"#594516",fontSize:12,boxShadow:"0 2px 8px #0002",pointerEvents:"none"}}>Из-за недостатка материала добавлены слова более высокой сложности</div>}<QuantitySlider sliderOnly label="Сложность материала" value={album.material} min={1} max={6} valueText={MATERIAL_DIFFICULTY_LABELS[album.material-1]} onChange={n=>album.chooseMaterial(n as MaterialDifficulty)}/></fieldset>}<DifficultyField label="Сложность игры" value={album.play} onChange={album.choosePlay}/></>}
-      <section className="v-lesson-parameters"><h3>Основные параметры</h3>
-       {!!learning?.sounds.length&&<Button tone="quiet" type="button" onClick={()=>openEditor()}>Звуки: {learning.sounds.map(s=>s.toUpperCase()).join(', ')} ›</Button>}
-       {!!learning?.sounds.length&&<Button tone="quiet" type="button" onClick={()=>openEditor()}>Позиция звука: {new Set(learning.sounds.flatMap(s=>learning.rules[s]?.positions||[])).size>=5?'Все позиции':[...new Set(learning.sounds.flatMap(s=>learning.rules[s]?.positions||[]))].join(', ')||'любая'} ›</Button>}
-       {album&&album.filters.types.length<14&&<Button tone="quiet" type="button" onClick={()=>openEditor()}>Слоговые типы: {album.filters.types.join(', ')||'не выбраны'} ›</Button>}
-       {!!album?.filters.topic&&<Button tone="quiet" type="button" onClick={()=>openEditor()}>Тема материала: {album.filters.topic} ›</Button>}
-       {!!album?.filters.subcategory&&<Button tone="quiet" type="button" onClick={()=>openEditor()}>Подтема материала: {album.filters.subcategory} ›</Button>}
-       {!!album?.filters.position&&<Button tone="quiet" type="button" onClick={()=>openEditor()}>Позиция в слове: {album.filters.position} ›</Button>}
-       {album?.filters.noOpposition&&<Button tone="quiet" type="button" onClick={()=>openEditor()}>Без чередования ›</Button>}
-       {!!learning?.excludedSounds?.length&&<Button tone="quiet" type="button" onClick={()=>openEditor('exclusions')}>Исключения: {learning.excludedSounds.join(', ')} ›</Button>}
-       {album&&<Button tone="quiet" type="button" onClick={()=>setTab('task')}>Количество: {album.quantity} ›</Button>}
-      </section>
-      </div>
-      <section className="v-lesson-instruction"><h3>Задание</h3><p>{instructions[album?.game||'memory']}</p></section>
-      <Button tone="quiet" type="button" className="v-lesson-status" onClick={()=>setTab('rules')}><span className={album?.lives?'is-on':'is-off'}>♥ {album?.lives?album.lifeCount:'выкл.'}</span><span className={album?.timed?'is-on':'is-off'}>◷ {album?.timed?Math.floor(album.seconds/60)+':'+String(album.seconds%60).padStart(2,'0'):'выкл.'}</span></Button>
-     </div>);
- return <div className="v-settings-backdrop">
-  <section className="v-settings v-settings-album" role="dialog" aria-modal="true" aria-labelledby={titleId} data-settings-game={album?.game}>
-   <header className="v-settings-heading"><div className="v-settings-heading-start"><div id={titleId} className="v-settings-label"><SettingsTitle title="Настройки"/></div>{headerLeading}</div><div className="v-action-row">{headerActions}<IconButton size="heading" label="Полный экран" icon="Sight" onClick={()=>{if(document.fullscreenElement)void document.exitFullscreen();else void document.documentElement.requestFullscreen().catch(()=>setNote('Полный экран недоступен'))}}/></div></header>
-   <div className="v-settings-workspace">
-    {!compact&&<aside className="v-lesson-card v-surface--panel" aria-label="Карточка занятия">{lesson}</aside>}
-    <div className="v-album-editor">
-     <AlbumTabs value={tab} onChange={setTab} compact={compact} id={titleId}/>
-     <div className="v-album-page v-surface--panel">
-     <Content id={titleId+'-page'} className={'v-settings-scroll '+contentClassName} role="tabpanel" aria-labelledby={titleId+'-'+tab}>
-      <div className="v-settings-body" onClickCapture={e=>{const node=(e.target as HTMLElement).closest('.v-quantity');if(node&&tab==='task'&&!node.querySelector('label')?.textContent?.includes('раунд'))album?.markManualGame('quantity')}} onChangeCapture={e=>{const node=e.target as HTMLElement;if(tab==='task'&&node.closest('.v-quantity')&&!node.closest('.v-quantity')?.querySelector('label')?.textContent?.includes('раунд'))album?.markManualGame('quantity');if(tab==='rules'&&node.closest('label')?.textContent?.includes('Скорость конвейера'))album?.markManualGame('speed')}}>
-       {tab==='material'&&<>
-        <div className="v-album-page-heading"><h2>{catalog?current.title:editor==='main'?'Учебная задача':editor==='additional'?'Дополнительные условия':'Исключения'}</h2>{search&&cloneElement(search,{onPick:choose,presets})}</div>
-        {catalog?<section className="v-task-catalog" aria-label="Выбор учебной задачи">
-         {history.length>0&&<nav className="v-task-path" aria-label="Путь учебных задач"><div className="v-task-breadcrumbs"><Button tone="quiet" onClick={()=>{setStep(null);setHistory([])}}>Все задачи</Button>{history.slice(1).map((h,i)=><Button tone="quiet" key={i} onClick={()=>{setStep(h);setHistory(history.slice(0,i+1))}}>{h.title}</Button>)}</div>{multipleTopics&&<Button tone="secondary" className="v-select-all-topics" onClick={selectAllTopics}>Выбрать всё</Button>}</nav>}
-         <TaskTiles nodes={current.nodes} selected={current.selected} onToggle={toggle}/>
-         {!!current.selected.length&&<p className="v-topic-selection" role="status">{current.nodes.filter(n=>current.selected.includes(n.id)).map(n=>n.title).join(' · ')}</p>}
-        </section>:<>
-         <nav className="v-album-subnav"><Button tone="quiet" type="button" onClick={()=>editor==='main'?setCatalog(true):setEditor('main')}>‹ {editor==='main'?'К выбору задачи':'К параметрам материала'}</Button></nav>
-         {editor==='main'&&topicContext&&<label>Задача по теме<SelectControl aria-label="Задача по теме" value={activeTopicAction?.id||'overview'} onChange={e=>{const p=e.target.value==='overview'?topicContext:topicActions.find(x=>x.id===e.target.value);if(!p)return;search?.props.onPick(structuredClone(p));album?.taskSelected();setChosen(e.target.value==='overview'?topicContext.title:topicContext.title+' · '+p.title);setChosenId(p.id);}}><option value="overview">{topicLearningTitle}</option>{topicActions.map(p=><option key={p.id} value={p.id}>{p.title}</option>)}</SelectControl></label>}
+ const trigger=useRef<HTMLButtonElement>(null),closeTimer=useRef(0),backTimer=useRef(0);
+ const cancelClose=()=>clearTimeout(closeTimer.current);
+ const dismiss=()=>{cancelClose();clearTimeout(backTimer.current);setCatalog(false)};
+ const open=()=>{
+  cancelClose();
+  const button=trigger.current,frame=button?.closest<HTMLElement>('.v-settings');
+  if(button&&frame)frame.style.setProperty('--catalog-left',button.getBoundingClientRect().right-frame.getBoundingClientRect().left+'px');
+  setCatalog(true)
+ };
+ useEffect(()=>{
+  if(!catalog)return;
+  const dialog=document.querySelector<HTMLElement>('.v-task-catalog');
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches||document.activeElement===trigger.current)dialog?.querySelector('button')?.focus();
+  const outside=(e:PointerEvent)=>{if(!dialog?.contains(e.target as Node)&&!trigger.current?.contains(e.target as Node))dismiss()};
+  document.addEventListener('pointerdown',outside);return()=>document.removeEventListener('pointerdown',outside)
+ },[catalog]);
+ const leave=()=>{if(matchMedia('(min-width:781px) and (hover:hover) and (pointer:fine)').matches)closeTimer.current=window.setTimeout(dismiss,260)};
+ useEffect(()=>()=>{clearTimeout(closeTimer.current);clearTimeout(backTimer.current)},[]);
+ const goBack=(i:number)=>{if(!history[i])return;clearTimeout(backTimer.current);setStep(history[i]);setHistory(history.slice(0,i))};
+ const rootTitle=useMemo(()=>{
+  const preset=parts[0];
+  if(!preset)return taskTitle;
+  const contains=(node:CatalogNode):boolean=>node.preset?.id===preset.id&&node.title===chosen||node.children.some(contains);
+  return tree.children.find(contains)?.title||presetPath(preset)[0];
+ },[parts,chosen,tree,taskTitle]);
+ const remove=(index:number)=>{
+  const left=parts.filter((_,i)=>i!==index);
+  if(!left.length){
+   clearTask?.();taskMetadata.delete(album?.game||'sudoku');
+   setChosen('');setChosenId('');setParts([]);setTopicContext(undefined);setSelectedLabels([]);
+   setStep(null);setHistory([]);setEditor('main');setNote('');return
+  }
+  const label=left.length===1?left[0].title:sharedTaskTitle(left.map(p=>({id:presetPath(p).join('/'),title:p.title,children:[]})),chosen);
+  const preset=combineTaskPresets(left,label);
+  if(preset){choose(preset,left);setSelectedLabels(left.map(p=>p.title))}
+ };
+ const mark=(node:HTMLElement)=>{const q=node.closest('.v-quantity');if(q&&!q.querySelector('label')?.textContent?.includes('раунд'))album?.markManualGame('quantity')};
+ return <div className="v-settings-backdrop" onKeyDown={e=>{if(e.key==='Escape'&&catalog){dismiss();trigger.current?.focus()}}}>
+ <section className="v-settings" role="dialog" aria-modal="true" aria-labelledby={titleId} data-settings-game={album?.game||'sudoku'}>
+ <header className="v-settings-heading">
+ <div className="v-settings-heading-start">{headerActions}{headerLeading}</div>
+ <div id={titleId}><SettingsTitle title={title}><select aria-label="Игра" value={album?.game||'sudoku'} onChange={e=>{
+ const id=e.target.value;if(id==='sudoku'||!album){const url=new URL(location.href);url.searchParams.set('game',id);location.assign(url)}else void changeGame(id)
+ }}>{Object.entries({...gameNames,sudoku:'Судоку'}).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></SettingsTitle></div>
+ <div className="v-action-row"><IconButton size="heading" label="Полный экран" icon="Sight" onClick={()=>{if(document.fullscreenElement)void document.exitFullscreen();else void document.documentElement.requestFullscreen().catch(()=>setNote('Полный экран недоступен'))}}/></div></header>
+ <div className="v-settings-workspace">
+ <section className="v-panel"><PanelTitle>Учебный материал</PanelTitle>
+ <Content className={'v-settings-scroll '+contentClassName}>
+ <Button ref={trigger} tone="quiet" className="v-task-trigger" aria-expanded={catalog} onPointerEnter={e=>{if(e.pointerType==='mouse'&&innerWidth>780)open()}} onPointerLeave={leave} onClick={open}><strong>{rootTitle}</strong> ▾</Button>
+ {hasTask&&<div className="v-selected-subtopics">{parts.length?parts.map((p,i)=><button key={p.id} aria-label={"Убрать "+p.title} onClick={()=>remove(i)}><span>{parts.length===1?taskTitle:p.title}</span> <b>×</b></button>):<span>{taskTitle}</span>}</div>}
+ {search&&cloneElement(search,{key:chosenId,onPick:p=>choose(p),presets})}
+ {editor!=='main'&&<Button tone="quiet" onClick={()=>setEditor('main')}>‹ К параметрам материала</Button>}
+ {editor==='main'&&topicContext&&<label>Задача по теме<SelectControl aria-label="Задача по теме" value={activeTopicAction?.id||'overview'} onChange={e=>{const p=e.target.value==='overview'?topicContext:topicActions.find(x=>x.id===e.target.value);if(!p)return;search?.props.onPick(structuredClone(p));album?.taskSelected();setChosen(e.target.value==='overview'?topicContext.title:topicContext.title+' · '+p.title);setChosenId(p.id);}}><option value="overview">{topicLearningTitle}</option>{topicActions.map(p=><option key={p.id} value={p.id}>{p.title}</option>)}</SelectControl></label>}
          <MaterialEditorContext.Provider value={editor}>{leading}{materialSections}{editor==='exclusions'&&exclusions}</MaterialEditorContext.Provider>
-         {editor==='main'&&!['math','exercise'].includes(learning?.mode||'')&&<div className="v-material-editor-links"><Button tone="secondary" type="button" onClick={()=>setEditor('additional')}>＋ Дополнительные условия</Button><Button tone="secondary" type="button" onClick={()=>setEditor('exclusions')}>− Исключения</Button></div>}
-         {supplementary&&<div className="v-settings-notes">{supplementary}</div>}
-        </>}
-       </>}
-       {tab==='task'&&taskSections}
-       {tab==='rules'&&ruleSections}
-       {tab==='preview'&&lesson}
-       {tab==='appearance'&&appearance}
-      </div>
-     </Content>
-     <footer className="v-settings-footer" onClickCapture={e=>{const label=(e.target as HTMLElement).closest("button")?.getAttribute("aria-label");if(label?.includes("вручную")||label?.includes("Выбрать слова"))requestLibrary()}}>{lockLaunch(footer,!ready)}{(catalog||!ready)&&<Button tone="primary" size="launch" className="v-album-next" disabled={catalog&&!current.selected.length} onClick={()=>catalog?advanceCatalog():finishMissing()}>Далее</Button>}</footer>
-     <div className="v-album-notice" role="status">{waitingLibrary?"Загружаем материал выбранной задачи…":note}</div>
-     </div>
-    </div>
-    {appearance&&!compact&&<aside className="v-settings-appearance v-surface--panel" aria-label="Оформление игры"><div className="v-appearance-scroll">{appearance}</div></aside>}
-   </div>
-  </section>{overlay}{gameChange&&<div className="v-settings-confirm-backdrop"><section className="v-settings-confirm v-surface--panel" role="dialog" aria-modal="true" aria-labelledby={titleId+'-game-change'}><h2 id={titleId+'-game-change'}>При смене игры будут удалены настройки</h2><ul>{gameChange.removed.map((item,i)=><li key={i}>{item}</li>)}</ul><p>Совместимая учебная задача и выбранные уровни сложности сохранятся.</p><div className="v-settings-confirm-actions"><Button tone="quiet" onClick={()=>setGameChange(null)}>Назад</Button><Button tone="primary" onClick={()=>finishGameChange(gameChange)}>ОК</Button></div></section></div>}
+         {editor==='main'&&!['math','exercise'].includes(learning?.mode||'')&&<div className="v-material-editor-links"><strong>Дополнительные условия</strong><Button tone="secondary" type="button" onClick={()=>setEditor('additional')}>＋ Дополнительные правила</Button><Button tone="secondary" type="button" onClick={()=>setEditor('exclusions')}>＋ Исключения</Button></div>}
+                  {supplementary&&<div className="v-settings-notes">{supplementary}</div>}
+ </Content></section>
+ <section className="v-stage-panel" aria-label="Предпросмотр">
+ <div className="v-settings-scroll v-center">
+       {album&&<>{!manualWords&&<fieldset className="v-difficulty">{album.materialFallback&&<div role="status" className="v-material-difficulty-notice">Из-за недостатка материала добавлены слова более высокой сложности</div>}<QuantitySlider sliderOnly label="Сложность материала" value={album.material} min={1} max={6} valueText={MATERIAL_DIFFICULTY_LABELS[album.material-1]} onChange={n=>album.chooseMaterial(n as MaterialDifficulty)}/></fieldset>}<DifficultyField label="Сложность игры" value={album.play} onChange={album.choosePlay}/></>}
+ {game==='sorting'&&<div className="v-sort-preview" onClickCapture={e=>mark(e.target as HTMLElement)} onChangeCapture={e=>mark(e.target as HTMLElement)}>{sample}</div>}
+ <details className="v-sample-editor" onClickCapture={e=>mark(e.target as HTMLElement)} onChangeCapture={e=>mark(e.target as HTMLElement)}>
+ <summary>{game!=='sorting'&&sample}<span className="v-sample-hint">Настроить задание ▾</span></summary>
+ <div className="v-settings-body">{taskSections}</div></details>
+
+ </div></section>
+ <aside className="v-settings-appearance">
+ <section className="v-panel"><PanelTitle>Правила игры</PanelTitle>
+ <div className="v-settings-scroll" onClickCapture={e=>{const node=e.target as HTMLElement;if(!node.closest('.challenge'))mark(node)}} onChangeCapture={e=>{const node=e.target as HTMLElement;if(!node.closest('.challenge'))mark(node);if((e.target as HTMLElement).closest('label')?.textContent?.includes('Скорость конвейера'))album?.markManualGame('speed')}}>
+ {ruleSections}</div></section>
+ <section className="v-panel"><PanelTitle>Оформление</PanelTitle>{appearance}</section>
+ </aside>
+ </div>
+      <footer className="v-settings-footer" onClickCapture={e=>{const label=(e.target as HTMLElement).closest("button")?.getAttribute("aria-label");if(label?.includes("вручную")||label?.includes("Выбрать слова"))requestLibrary()}}>{lockLaunch(footer,!ready)}</footer>     <div className="v-settings-notice" role="status">{waitingLibrary?"Загружаем материал выбранной задачи…":note}</div>
+ {catalog&&<section className="v-task-catalog" role="dialog" aria-label="Выбор учебной задачи" onPointerEnter={cancelClose} onPointerLeave={leave} onKeyDown={e=>{if(e.key==="Tab"){const list=e.currentTarget.querySelectorAll<HTMLButtonElement>("button:enabled");if(e.shiftKey&&e.target===list[0]){e.preventDefault();list[list.length-1]?.focus()}else if(!e.shiftKey&&e.target===list[list.length-1]){e.preventDefault();list[0]?.focus()}}}}>
+ <nav className="v-task-path" aria-label="Путь учебных задач"><Button tone="quiet" onClick={()=>{setStep(null);setHistory([])}}>Все задачи</Button>
+ {history.slice(1).map((h,i)=><Button tone="quiet" key={i} onClick={()=>goBack(i+1)}>{h.title}</Button>)}
+ <strong>{current.title}</strong>
+ {multipleTopics&&<Button tone="secondary" className="v-select-all-topics" onClick={selectAllTopics}>Выбрать всё</Button>}
+ <Button onClick={()=>{if(current.selected.length)advanceCatalog();else{dismiss();trigger.current?.focus()}}}>✓ Готово</Button></nav>
+ {!!current.selected.length&&<p className="v-topic-selection" role="status">{current.nodes.filter(n=>current.selected.includes(n.id)).map(n=>n.title).join(' · ')}</p>}
+ <div className="v-cascade">
+ {!!history.length&&<div className="v-parent">{history.at(-1)?.nodes.map(n=><button key={n.id} onPointerEnter={()=>{if(n.children===current.nodes||n.children.some(c=>current.nodes.includes(c)))clearTimeout(backTimer.current)}} onClick={()=>goBack(history.length-1)}>{n.title}</button>)}</div>}
+ <div className="v-current" onPointerEnter={()=>clearTimeout(backTimer.current)} onPointerLeave={e=>{clearTimeout(backTimer.current);if(e.pointerType==='mouse'&&innerWidth>780&&history.length)backTimer.current=window.setTimeout(()=>goBack(history.length-1),440)}}>
+ <TaskTiles key={history.length} nodes={current.nodes} selected={current.selected} onToggle={toggle} onExplore={n=>{if(!current.selected.length)advanceCatalog([n])}}/>
+ </div></div></section>}
+ </section>{overlay}{gameChange&&<div className="v-settings-confirm-backdrop"><section className="v-settings-confirm v-surface--panel" role="dialog" aria-modal="true" aria-labelledby={titleId+'-game-change'}><h2 id={titleId+'-game-change'}>При смене игры будут удалены настройки</h2><ul>{gameChange.removed.map((item,i)=><li key={i}>{item}</li>)}</ul><p>Совместимая учебная задача и выбранные уровни сложности сохранятся.</p><div className="v-settings-confirm-actions"><Button tone="quiet" onClick={()=>setGameChange(null)}>Назад</Button><Button tone="primary" onClick={()=>finishGameChange(gameChange)}>ОК</Button></div></section></div>}
  </div>;
 }
 

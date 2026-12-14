@@ -16,7 +16,7 @@ export function WordPicker({words,selected,onConfirm,max=100,eligibleIds}:{words
  const close=()=>{dialog.current?.close();trigger.current?.focus()};
  const confirm=()=>{onConfirm(draft);window.dispatchEvent(new CustomEvent('zg:manual-word-selection',{detail:{ids:draft}}));close()};
  return <>
-  <IconButton className="icon-button" label="Выбрать слова вручную" icon="Settings" ref={trigger} onClick={()=>{setDraft([...selected]);setSearch('');dialog.current?.showModal()}}/>
+  <IconButton className="icon-button" label="Выбрать слова вручную" icon="Pencil" ref={trigger} onClick={()=>{setDraft([...selected]);setSearch('');dialog.current?.showModal()}}/>
   <PickerDialog className="word-selection-dialog" ref={dialog} label="Карточки" onDismiss={()=>trigger.current?.focus()} onConfirm={confirm} onCancel={close} confirmDisabled={!draft.length||draft.length>max}>
    <h2>Карточки</h2><p>Выбрано: {draft.length}</p>
    <WordChoices words={words} selected={draft} onChange={setDraft} search={search} setSearch={setSearch} max={max} eligibleIds={eligibleIds}/>

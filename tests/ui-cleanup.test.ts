@@ -23,8 +23,8 @@ test('All five games use the shared settings, toolbar, preview with rounds only 
 test('Settings album receives explicit material, task and rules slots',()=>{
  const layout=visual('compositions/SettingsLayout.tsx');assert.doesNotMatch(layout,/function section\(|function counts\(|removeCounts/);for(const slot of ['material','task','rules','appearance','footer'])assert.ok(read('src/design-system/SettingsWindow.tsx').includes('layout.'+slot));
 });
-test('Settings album uses responsive columns and scrolling page and theme rail',()=>{
- const css=visual('compositions/settings.css');assert.match(css,/\.v-settings-workspace\{[^}]*grid-template-columns/);assert.match(css,/\.v-appearance-scroll\{[^}]*overflow:auto/);assert.match(css,/\.v-settings-scroll\{[^}]*min-height:0[^}]*overflow:auto/);assert.match(css,/grid-template-areas:"actions words start"/);
+test('Settings album uses responsive columns and scrolling panels and shared footer',()=>{
+ const css=visual('compositions/settings.css');assert.match(css,/\.v-settings-workspace\{[^}]*grid-template-columns/);assert.match(css,/\.v-settings-scroll\{[^}]*overflow:auto/);assert.match(css,/\.v-settings-scroll,\.v-settings-body\{[^}]*min-height:0/);assert.match(css,/grid-template-areas:"actions words start"/);
 });
 
 test('Only themes are sent to the appearance rail in sorting',()=>{

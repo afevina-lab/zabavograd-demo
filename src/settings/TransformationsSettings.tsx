@@ -1,3 +1,6 @@
+import {initialLearning} from '../learning.ts';
+import {transformationAnswer} from "../transformations.ts";
+import {GameSample} from '../visual/compositions/GameSample.tsx';
 import { TaskSearch } from "../TaskSearch.tsx";
 import { SettingsWindow } from "../design-system/SettingsWindow.tsx";
 import { SetupPreview } from "../design-system/SetupPreview.tsx";
@@ -14,16 +17,18 @@ import type {useTransformationsController} from '../game-controllers/Transformat
 export default function TransformationsSettings({context}:{context:ReturnType<typeof useTransformationsController>}){
  const {theme,setTheme,mode,setMode,phase,setPhase,library,error,words,paused,setPaused,completed,setCompleted,errors,index,setIndex,started,setStarted,limits,learning,setLearning,filters,setFilters,count,setCount,manual,setManual,random,setRandom,session,setSession,candidates,shuffleKey,setShuffleKey,pool,activeWords,word,reset,loadRound,start,reveal}=context;
  return <SettingsWindow game="Превращения" layout={{
+  clearTask:()=>{setLearning(initialLearning);setFilters(defaultFilters);setManual(null)},
+  sample:<GameSample game="transformations" words={pool} mode={mode==="reading"?"word-image":"image-word"} answer={pool[0]&&mode!=="reading"&&learning.mode!=="math"?transformationAnswer(pool[0],mode):undefined}/>,
  taskSearch:<TaskSearch game="transformations" words={library} onPick={preset=>{setLearning(preset.learning);setFilters({...preset.filters||defaultFilters});setMode('reading');setManual(null);setCount(preset.count)}}/>,
  contentAs:'main',contentClassName:'transformation-setup settings',
  material:<><section className="v-settings-section settings-block" data-setup-section="material"><MaterialSettings game="transformations" textDisplayProvided words={library} f={filters} setF={part=>setFilters(f=>({...f,...part}))} l={learning} setL={next=>{setLearning(next);if(next.mode==='reading')setMode('reading')}}/></section></>,
- task:<><section className="v-settings-section settings-block" data-setup-section="task"><h2>Задание</h2>{learning.mode!=='math'&&learning.mode!=='exercise'&&<GameSelect label="Задание" hideLabel value={mode} onChange={value=>setMode(value as TransformationMode)}><option value="small">Назови ласково</option><option value="many">Один — много</option><option value="reading">Чтение: слово — картинка</option></GameSelect>}{learning.mode!=='math'&&learning.mode!=='exercise'&&<TextDisplaySettings l={learning} setL={setLearning}/>}<QuantitySlider label="Количество заданий" value={count} min={1} max={Math.max(1,Math.min(20,candidates.length))} onChange={setCount}/></section></>,
- rules:<><section className="v-settings-section settings-block" data-setup-section="rules"><h2>Правила игры</h2>{learning.exercise?.task!=='speech-count'&&<label className="v-choice check"><input type="checkbox" role="switch" checked={random} onChange={e=>setRandom(e.target.checked)}/>Перемешивать карточки</label>}{limits.settings}</section></>,
+ task:<><section className="v-settings-section settings-block" data-setup-section="task"><h2>Задание</h2>{learning.mode!=='math'&&learning.mode!=='exercise'&&<GameSelect label="Задание" hideLabel value={mode} onChange={value=>setMode(value as TransformationMode)}><option value="small">Назови ласково</option><option value="many">Один — много</option><option value="reading">Чтение: слово — картинка</option></GameSelect>}{learning.mode!=='math'&&learning.mode!=='exercise'&&<TextDisplaySettings l={learning} setL={setLearning}/>}</section></>,
+ rules:<><section className="v-settings-section settings-block" data-setup-section="rules"><h2>Правила игры</h2><QuantitySlider label="Количество заданий" value={count} min={1} max={Math.max(1,Math.min(20,candidates.length))} onChange={setCount}/>{learning.exercise?.task!=='speech-count'&&<label className="v-choice check"><input type="checkbox" role="switch" checked={random} onChange={e=>setRandom(e.target.checked)}/>Перемешивать карточки</label>}{limits.settings}</section></>,
  
  appearance:<section className="v-settings-section settings-block" data-setup-section="appearance"><h2>Оформление</h2><ThemePicker theme={theme} setTheme={setTheme}/></section>,
- footer:<><SetupPreview actions={<>{learning.exercise?.task!=='speech-count'&&<WordPicker words={candidates} selected={pool.map(w=>w.id)} onConfirm={ids=>{setManual({source:candidates,ids});setCount(ids.length)}}/>}{learning.exercise?.task!=='speech-count'&&<button type="button" className="v-control-button v-icon-button icon-button" onClick={()=>{setManual(null);setShuffleKey(k=>k+1)}} aria-label="Перемешать состав" title="Перемешать состав"><Icon name="Return1"/></button>}</>}
+ footer:<><SetupPreview actions={<>{learning.exercise?.task!=='speech-count'&&<WordPicker words={candidates} selected={pool.map(w=>w.id)} onConfirm={ids=>{setManual({source:candidates,ids});setCount(ids.length)}}/>}{learning.exercise?.task!=='speech-count'&&<button type="button" className="v-control-button v-icon-button icon-button" onClick={()=>{setManual(null);setShuffleKey(k=>k+1)}} aria-label="Перемешать состав" title="Перемешать состав"><Icon name="Shuffle"/></button>}</>}
  message={error||(!words.length?'Загружаем библиотеку…':!pool.length?'Нет подходящего материала. Измените учебную задачу или условия.':undefined)}>
- <p>{pool.map(w=>w.label).join(', ')}</p>
+ <p>{pool.map(w=>w.label).map((label,i)=><span key={i} className="v-word-chip">{label}</span>)}</p>
  </SetupPreview><button className="v-control-button v-button v-button--primary primary" disabled={!pool.length||pool.length!==count} data-size="launch" onClick={start}>Начать игру</button></>
  }}/>;
 }
