@@ -1394,3 +1394,9 @@ body:has(#setup:not([hidden])){background:linear-gradient(0deg,color-mix(in srgb
 #setup .setup-rules-panel>.zg-divider+.zg-divider{display:none}
 #setup .setup-rules-panel>.zg-divider:first-of-type{margin:0 auto}
 #setup .zg-pop-dialog>.zg-choice-pop,#setup .zg-pop-dialog>.zg-preview-options{max-width:none;min-width:0}
+
+#setup .setup-right .zg-choice-pop{left:auto;right:0}
+#setup .zg-choice-hint{font-size:11px;color:var(--muted);padding:5px}
+#setup .zg-advanced-fields{display:grid;gap:6px;min-width:0}
+#setup .zg-advanced-row{align-items:start}
+#setup .zg-advanced-row>.zg-rule-remove{margin-top:22px}

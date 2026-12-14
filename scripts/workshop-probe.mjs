@@ -16,6 +16,11 @@ export async function verifyWorkshop(api,width,height){
  assert.equal(await evaluate("document.querySelector('.zg-material-content').getBoundingClientRect().height"),slotBefore,'Material slot changed size while filtering');
  await until("document.querySelector('#setup-fan-slot').getAttribute('aria-busy')==='false'",45000);
  assert.equal(await evaluate("document.querySelector('.zg-material-content').getBoundingClientRect().height"),slotBefore,'Material slot changed size after filtering');
+ assert(await evaluate("Array.from(document.querySelectorAll('#zg-advanced-material .zg-add-group')).some(e=>e.textContent.includes('Исключение'))"),'Missing additional material rules');
+ await evaluate("Array.from(document.querySelectorAll('#zg-advanced-material .zg-add-group')).find(e=>e.textContent.includes('Дополнительное правило')).click()");
+ assert(await evaluate("!!document.querySelector('#zg-advanced-material .zg-advanced-row .zg-select-trigger')"),'Additional rule editor missing');
+ await evaluate("document.querySelector('#zg-advanced-material .zg-rule-remove').click()");
+ await until("document.querySelector('#setup-fan-slot').getAttribute('aria-busy')==='false'",45000);
  await evaluate("document.querySelector('#setup-task-trigger').click()");
  await until("document.querySelectorAll('#setup-drawer-list .drawer-choice').length>=1");
  const narrow=width<=950||height<=480;
@@ -35,6 +40,11 @@ export async function verifyWorkshop(api,width,height){
  await until("!document.querySelector('#setup-game-options').hidden");
  await evaluate("document.querySelector('[data-game-choice=\"6\"]').click()");
  await until("!!document.querySelector('.zg-scene-sudoku .zg-approved-art')");
+ await evaluate("document.querySelector('.zg-scene-sudoku .zg-preview-trigger').click()");
+ await until("!document.querySelector('.zg-scene-sudoku .zg-preview-options').hidden");
+ assert(await evaluate("document.querySelectorAll('.zg-scene-sudoku .zg-preview-options .zg-face-option').length===4"),'Missing board size options');
+ await evaluate("document.querySelector('.zg-scene-sudoku .zg-preview-trigger').click()");
+ await until("document.querySelector('.zg-scene-sudoku .zg-preview-options').hidden");
  const size=await evaluate("document.querySelector('.zg-scene-sudoku .zg-grid').getAttribute('aria-label')");
  await until("!document.querySelector('#setup-fan-slot').getAttribute('aria-busy')||document.querySelector('#setup-fan-slot').getAttribute('aria-busy')==='false'",45000);
  const blank=await evaluate("document.querySelectorAll('.zg-scene-sudoku .zg-grid-cell:empty').length");
