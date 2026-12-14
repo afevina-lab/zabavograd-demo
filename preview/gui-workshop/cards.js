@@ -19,7 +19,7 @@ function fittedText(value,cy,maxSize,fill,weight=700,maxWidth=166,extra=''){
  return `<text class="card-content-text" x="120" y="${y}" font-family="Akt, sans-serif" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="middle" ${extra}>${esc(label)}</text>`;
 }
 function card(id,kind,p,motif,options={}){
- const [accent,base,themeCant,paper,ink,edge,secondary]=p,col=kind==='color'||kind==='light',front=['picture','word','outline','silhouette'].includes(kind),color=kind==='color'?'#c95140':kind==='light'?'#fff5dc':base;
+ const [accent,base,themeCant,paper,ink,edge,secondary]=p,col=kind==='color'||kind==='light',front=['picture','word','outline','silhouette','blank'].includes(kind),color=kind==='color'?'#c95140':kind==='light'?'#fff5dc':base;
  const deep=mix(color,edge,.32),bright=mix(color,'#fff1c8',.17),cant=col?(lum(color)<.55?themeCant:mix(color,edge,.48)):themeCant,cantShadow=mix(cant,'#302319',.39),cantLight=mix(cant,'#fff9e5',.25);
  const cornerColor=front?mix(cant,edge,.57):(contrast(cant,color)>=2?cant:mix(cant,edge,.55));
  const fill='url(#'+id+(front?'paper':'fill')+')',rim='url(#'+id+'rim)',symbol=contrast('#fff1c8',color)>=contrast('#33261a',color)?'#fff1c8':'#33261a';
@@ -113,3 +113,16 @@ document.addEventListener('workshop-demo-round',async e=>{
  status.textContent='Раунд '+roundIndex+' из '+rounds+' · '+words.length+' пар'+(requested>words.length?' (доступные слова)':'')+(peek?' · запомните карточки':'');if(!round.open)round.showModal();
  if(peek){locked=true;roundTimer=setTimeout(()=>{buttons.forEach((b,i)=>draw(b,items[i],i,false));locked=false;status.textContent='Найдите одинаковые пары'},peek*1000)}
 });
+
+let previewId=0;
+window.zgPaintPreviewCard=(face,kind,w)=>{
+ if(!config||!metrics)return;
+ const t=document.documentElement.dataset.theme,theme=getTheme(t==='children-room'?'room':t)||getTheme('forest'),pal=theme[2],motif=config.defaultMotif;
+ const text=w?.word||'…',d=w?.prompt,custom=d&&['quantity','shape'].includes(d.kind)&&!['word','syllables'].includes(kind);
+ const image=!!w?.image&&['image','caption'].includes(kind)&&!custom;
+ const options={word:kind==='syllables'||kind==='syllable'?w?.syllables||text:kind==='letter'?text[0]?.toUpperCase():kind==='number'?String(w?.answer??w?.number??text):text,image:w?.image,caption:kind==='caption'};
+ face.querySelector('.zg-approved-art')?.remove();
+ const layer=document.createElement('span');layer.className='zg-approved-art';layer.setAttribute('aria-hidden','true');layer.innerHTML=card('zgshared'+(++previewId),custom?'blank':image?'picture':'word',pal,motif,options);face.prepend(layer);face.classList.toggle('zg-approved-custom',!!custom);face.classList.add('zg-approved-card');
+};
+document.addEventListener('workshop-tab',e=>{if(e.detail==='setup')Promise.resolve(start()).then(()=>document.dispatchEvent(new Event('zg-card-renderer-ready')))});
+if(!q('#setup').hidden)Promise.resolve(start()).then(()=>document.dispatchEvent(new Event('zg-card-renderer-ready')));
