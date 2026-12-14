@@ -32,6 +32,7 @@ export async function verifyWorkshop(api,width,height){
  if(!narrow){
   assert(await evaluate("document.querySelector('#setup-drawer-list').classList.contains('zg-cascade')"),'Desktop cascade missing');
   await evaluate("document.querySelector('.zg-crumb-button').click()");
+  assert(await evaluate("(()=>{const a=document.querySelector('#setup-drawer-list').getBoundingClientRect(),b=document.querySelector('.zg-level-current').getBoundingClientRect();return b.width>=a.width*.94&&b.height>=a.height*.94})()"),'Root task grid must use available dialog space');
   await evaluate("document.querySelector('.zg-level-current .drawer-choice:has(.drawer-more)').click()");
   await until("document.querySelectorAll('#setup-drawer-list>.drawer-level').length>=2");
   assert(await evaluate("(()=>{const p=document.querySelector('.zg-level-parent'),c=document.querySelector('.zg-level-current'),a=p.getBoundingClientRect(),b=c.getBoundingClientRect();return getComputedStyle(p.querySelector('.drawer-level-grid')).visibility==='visible'&&b.left<a.right&&b.right>a.left&&b.top<a.bottom&&b.bottom>a.top})()"),'Active panel must overlap visible parent cards');
@@ -66,6 +67,13 @@ export async function verifyWorkshop(api,width,height){
  await evaluate("document.querySelector('[data-game-choice=\"6\"]').click()");
  await until("!!document.querySelector('.zg-scene-sudoku .zg-simple-cell')");
  assert(await evaluate("!document.querySelector('.zg-scene-sudoku .zg-approved-art')"),'Sudoku cell preview must use the simple grid style');
+ await until("document.querySelector('#setup-fan-slot').getAttribute('aria-busy')==='false'",45000);
+ if(await evaluate("!!document.querySelector('.zg-scene-sudoku .zg-cell-caption-toggle:not([hidden])')")){
+  await evaluate("document.querySelector('.zg-scene-sudoku .zg-cell-caption-toggle').click()");
+  assert(await evaluate("document.querySelector('.zg-scene-sudoku .zg-cell-caption-toggle').getAttribute('aria-pressed')==='true'"),'Caption toggle did not enable caption');
+  await evaluate("document.querySelector('.zg-scene-sudoku .zg-cell-caption-toggle').click()");
+  assert(await evaluate("document.querySelector('.zg-scene-sudoku .zg-cell-caption-toggle').getAttribute('aria-pressed')==='false'"),'Caption toggle did not remove caption');
+ }
  await evaluate("(()=>{const b=document.querySelector('.zg-scene-sudoku .zg-preview-trigger');if(b.getAttribute('aria-expanded')!=='true')b.click()})()");
  await until("!document.querySelector('.zg-scene-sudoku .zg-preview-options').hidden");
  // Material computation and face updates must not dismiss the active field editor.
