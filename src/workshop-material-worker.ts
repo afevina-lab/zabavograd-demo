@@ -14,7 +14,7 @@ const filename=(src:string|undefined)=>src?.split('/').pop();
 function row(w:Word):Row{
  const prompt=w.exercise?.prompt,response=w.exercise?.response;
  const label=prompt?.kind==='text'?prompt.text:prompt?.kind==='image'?prompt.label:w.label;
- const src=prompt?.kind==='image'?prompt.src:w.variants?.[0]?.src;
+ const src=prompt?.kind==='image'?prompt.src:prompt?undefined:w.variants?.[0]?.src;
  return {id:w.id,word:label,syllables:divideIntoSyllables(label),image:filename(src),answer:response?.kind==='text'?response.text:w.answer,prompt,response,band:w.selectionProfile?.band,number:w.numericValue};
 }
 scope.onmessage=e=>{const m=e.data;void(async()=>{try{

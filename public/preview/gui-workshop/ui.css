@@ -1039,3 +1039,11 @@ body:has(#setup:not([hidden])){background:linear-gradient(0deg,color-mix(in srgb
  .album:has(#setup:not([hidden])) .setup-word-wrap{flex:0 0 auto;max-width:100%}
  .album:has(#setup:not([hidden])) .setup-footer .setup-play{align-self:stretch;width:100%;margin:0;min-height:48px}
 }
+
+#setup .zg-quantity-preview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;width:100%;height:auto;max-height:100%}
+#setup .zg-quantity-preview img{width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+#setup .zg-shape-preview{width:68%;aspect-ratio:1;background:var(--shape-color);border:1px solid var(--frame-dark)}
+#setup .zg-shape-preview[data-shape=circle]{border-radius:50%}
+#setup .zg-shape-preview[data-shape=triangle]{clip-path:polygon(50% 0,100% 100%,0 100%)}
+#setup .zg-shape-preview[data-shape=rectangle]{aspect-ratio:1.55}
+#setup .zg-shape-preview[data-shape=oval]{border-radius:50%;aspect-ratio:1.55}

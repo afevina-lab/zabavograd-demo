@@ -65,7 +65,7 @@ function renderFan(){
   const face=item.querySelector('.face'),name=item.dataset.face,kind=item.dataset.renderKind||(name==='back'?'number':'picture');
   const old=face.querySelector('.fan-card-art');if(old)old.remove();
   const layer=document.createElement('span');layer.className='fan-card-art';layer.setAttribute('aria-hidden','true');
-  layer.innerHTML=card('fan-'+name,kind,pal,motif,{caption:false,footer:name==='center'&&kind==='picture'&&!q('.caption-toggle').hidden,word:document.querySelector('#syllables').checked?(item.closest('.fan').dataset.syllables||'ли-са'):(item.closest('.fan').dataset.word||'лиса'),image:item.closest('.fan').dataset.image,number:1});
+  layer.innerHTML=card('fan-'+name,kind,pal,motif,{caption:false,footer:name==='center'&&kind==='picture'&&!q('.caption-toggle').hidden,word:document.querySelector('#syllables').checked?(item.closest('.fan').dataset[name==='pair'?'pairSyllables':'syllables']??item.closest('.fan').dataset.syllables??'ли-са'):(item.closest('.fan').dataset[name==='pair'?'pairWord':'word']??item.closest('.fan').dataset.word??'лиса'),image:name==='pair'?item.closest('.fan').dataset.pairImage??item.closest('.fan').dataset.image:item.closest('.fan').dataset.image,number:1});
   face.prepend(layer);face.classList.add('shared-card-render');
  }
 }
