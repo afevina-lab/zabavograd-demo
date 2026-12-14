@@ -208,8 +208,8 @@ function layoutTaskLayers(groups,layered){
  }
  function place(row,r){r=normalize(r);row._zgPlacement=r;for(const [key,val] of Object.entries({left:r.x,top:r.y,width:r.w,height:r.h}))row.style.setProperty(key,val+'px');return r}
  if(last===0){const d=dimensions(0);place(rows[0],rect(4,4,d.w,d.h));taskAnchorRect=null;return}
- const parent=rows[last-1],pd=dimensions(last-1);let p=parent._zgPlacement||rect(4,4,pd.w,pd.h);p=place(parent,p);
- const active=parent.querySelector('.drawer-choice[aria-pressed=true]'),lr=drawerList.getBoundingClientRect();
+ const parent=rows[last-1],pd=dimensions(last-1),hadParent=!!parent._zgPlacement;let p=parent._zgPlacement||rect(4,4,pd.w,pd.h);p=place(parent,p);
+ const active=parent.querySelector('.drawer-choice[aria-pressed=true]'),lr=drawerList.getBoundingClientRect();if(active&&!hadParent){const grid=active.closest('.drawer-level-grid'),g=grid.getBoundingClientRect(),a=active.getBoundingClientRect();if(a.bottom>g.bottom)grid.scrollTop+=a.bottom-g.bottom+6;else if(a.top<g.top)grid.scrollTop-=g.top-a.top+6}
  const ar=taskAnchorRect||(active?(()=>{const b=active.getBoundingClientRect();return rect(b.left-lr.left,b.top-lr.top,b.width,b.height)})():rect(p.x+12,p.y+28,110,80));
  const current=rows[last],d=dimensions(last);
  // Retain a visible strip of real parent cards even when the child is large.
@@ -258,10 +258,9 @@ function renderDrawer(){
    }
    row.append(grid);if(existing[depth])drawerList.replaceChild(row,existing[depth]);else drawerList.append(row);
   }
-  for(const item of row.querySelectorAll('.drawer-choice-row')){const b=item.querySelector('.drawer-choice'),check=item.querySelector('.drawer-select'),match=group.nodes.find(x=>catalogKey(x.path)===b.dataset.path);if(match){const state=selectedState(match.node,match.path);check.setAttribute('aria-checked',state);check.textContent=state==='true'?'✓':state==='mixed'?'−':'';b.setAttribute('aria-pressed',String(match.node.children?.length?drawerPath[group.prefix.length]===match.node:taskPath.includes(match.node)))}}
+  for(const item of row.querySelectorAll('.drawer-choice-row')){const b=item.querySelector('.drawer-choice'),check=item.querySelector('.drawer-select'),match=group.nodes.find(x=>catalogKey(x.path)===b.dataset.path);if(match){const state=selectedState(match.node,match.path);check.setAttribute('aria-checked',state);check.textContent=state==='true'?'✓':state==='mixed'?'−':'';b.setAttribute('aria-pressed',String(match.node.children?.length?drawerPath[group.prefix.length]===match.node:state==='true'))}}
  }
  while(drawerList.children.length>groups.length)drawerList.lastElementChild.remove();
- const depthCount=groups.length-1;
  layoutTaskLayers(groups,layered);
  renderSelectedTaskSummary()
 }

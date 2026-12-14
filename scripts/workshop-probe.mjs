@@ -40,6 +40,10 @@ export async function verifyWorkshop(api,width,height){
  await screenshot('workshop-task-'+width);
  await evaluate("document.querySelector('#zg-task-confirm').click()");
  await until("!document.querySelector('.zg-task-dialog[open]')&&!document.querySelector('#setup-main').classList.contains('drawer-open')");
+ assert(await evaluate("document.querySelectorAll('#zg-main-task-chips .zg-main-task-chip').length>=1"),'Missing selected task chips in main menu');
+ await evaluate("document.querySelector('#zg-main-task-chips .setup-word-remove').click()");
+ assert(await evaluate("document.querySelector('#zg-main-task-chips').hidden&&document.querySelector('#setup-play').disabled&&document.querySelector('#zg-material-status').dataset.state==='task'"),'Removing the last selected task must not silently restore it');
+
  await evaluate("document.querySelector('#setup-game-trigger').click();");
  await until("!document.querySelector('#setup-game-options').hidden");
  await evaluate("document.querySelector('[data-game-choice=\"2\"]').click()");

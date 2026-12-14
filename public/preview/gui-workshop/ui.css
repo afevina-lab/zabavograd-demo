@@ -1544,3 +1544,13 @@ body:has(#setup:not([hidden])){background:linear-gradient(0deg,color-mix(in srgb
  #setup .zg-task-dialog .zg-task-actions{padding-top:7px}
  #setup .zg-task-dialog .zg-task-confirm{width:100%}
 }
+
+#setup .zg-task-toolbar{display:grid;gap:5px;flex:none;min-width:0}
+@media(min-width:951px) and (min-height:481px){
+ #setup .zg-desktop-task-dialog{border:0;background:transparent;box-shadow:none}
+ #setup .zg-desktop-task-dialog .setup-drawer-inner{background:transparent;border:0;box-shadow:none;padding:7px;gap:7px}
+ #setup .zg-desktop-task-dialog .zg-task-toolbar{width:100%;padding:11px 15px;border:1.5px solid var(--window-mid);border-radius:14px;background:var(--paper);box-shadow:0 3px 12px var(--shade)}
+ #setup .zg-desktop-task-dialog .drawer-list:not(.zg-cascade){border:1.5px solid var(--window-mid);border-radius:13px;background:var(--paper);padding:10px}
+ #setup .zg-desktop-task-dialog .zg-task-actions{border:0;padding:2px 6px 6px}
+ #setup .zg-desktop-task-dialog .drawer-list.zg-cascade>.drawer-level{box-shadow:0 3px 8px #0003}
+}
