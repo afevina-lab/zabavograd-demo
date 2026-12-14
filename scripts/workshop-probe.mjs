@@ -32,6 +32,8 @@ export async function verifyWorkshop(api,width,height){
  if(!narrow){
   assert(await evaluate("document.querySelector('#setup-drawer-list').classList.contains('zg-cascade')"),'Desktop cascade missing');
   await evaluate("document.querySelector('.zg-crumb-button').click()");
+  assert(await evaluate("(()=>{const a=document.querySelector('.album').getBoundingClientRect(),b=document.querySelector('.zg-desktop-task-dialog').getBoundingClientRect();return b.left>=a.left+1&&b.right<=a.right-1&&b.top>=a.top+1&&b.bottom<=a.bottom-1})()"),'Task overlay extends beyond menu frame');
+  assert(await evaluate("(()=>{const g=document.querySelector('.zg-level-current .drawer-level-grid');if(g.clientHeight<220)return true;return g.scrollHeight<=g.clientHeight+1&&[...g.querySelectorAll('.drawer-choice')].every(e=>e.getBoundingClientRect().bottom<=g.getBoundingClientRect().bottom+1)})()"),'Root categories should fit without scrolling when space permits');
   assert(await evaluate("(()=>{const a=document.querySelector('#setup-drawer-list').getBoundingClientRect(),b=document.querySelector('.zg-level-current').getBoundingClientRect();return b.width>=a.width*.94&&b.height>=a.height*.94})()"),'Root task grid must use available dialog space');
   await evaluate("document.querySelector('.zg-level-current .drawer-choice:has(.drawer-more)').click()");
   await until("document.querySelectorAll('#setup-drawer-list>.drawer-level').length>=2");
@@ -43,6 +45,18 @@ export async function verifyWorkshop(api,width,height){
  await screenshot('workshop-task-'+width);
  await evaluate("document.querySelector('#zg-task-confirm').click()");
  await until("!document.querySelector('.zg-task-dialog[open]')&&!document.querySelector('#setup-main').classList.contains('drawer-open')");
+
+ if(!narrow){
+  await evaluate("document.querySelector('#setup-task-trigger').click()");
+  await until("document.querySelector('.zg-task-dialog').open");
+  const points=await evaluate("(()=>{const d=document.querySelector('.zg-task-dialog').getBoundingClientRect(),t=document.querySelector('#setup-task-trigger').getBoundingClientRect();return {inside:{x:Math.round(d.left+d.width/2),y:Math.round(d.top+15)},trigger:{x:Math.round(t.left+t.width/2),y:Math.round(t.top+t.height/2)},outside:{x:1,y:1}}})()");
+  await cmd('Input.dispatchMouseEvent',{type:'mouseMoved',...points.inside});
+  await cmd('Input.dispatchMouseEvent',{type:'mouseMoved',...points.trigger});
+  await new Promise(resolve=>setTimeout(resolve,320));
+  assert(await evaluate("document.querySelector('.zg-task-dialog').open"),'Returning to task trigger must keep picker open');
+  await cmd('Input.dispatchMouseEvent',{type:'mouseMoved',...points.outside});
+  await until("!document.querySelector('.zg-task-dialog').open");
+ }
  assert(await evaluate("document.querySelectorAll('#zg-main-task-chips .zg-main-task-chip').length>=1"),'Missing selected task chips in main menu');
  await evaluate("document.querySelector('#zg-main-task-chips .setup-word-remove').click()");
  assert(await evaluate("document.querySelector('#zg-main-task-chips').hidden&&document.querySelector('#setup-play').disabled&&document.querySelector('#zg-material-status').dataset.state==='task'"),'Removing the last selected task must not silently restore it');
