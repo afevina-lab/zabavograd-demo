@@ -977,3 +977,28 @@ body:has(#setup:not([hidden])){background:linear-gradient(0deg,color-mix(in srgb
 #setup .zg-scenes{background:none;border:0;box-shadow:none;max-width:none;flex-wrap:nowrap}
 @media(max-height:550px) and (orientation:landscape){#setup .setup-column>h2.zg-cartouche-title,#setup .setup-rules-panel>h2.zg-cartouche-title,#setup .setup-right-bottom>h2.zg-cartouche-title{min-height:24px;padding:4px 14px;font-size:12px}#setup .zg-tray .zg-range{font-size:9px}}
 @media(prefers-reduced-motion:reduce){#setup .zg-scene-transformations>.zg-edit-card{animation:none}}
+
+/* Approved option B: fairy-tale medallion, centered across the upper window rim.
+   The paths are identical to the approved standalone SVG. */
+:root{--medallion-mid:#78915c;--medallion-deep:#36583b;--medallion-gold:#dcc38c;--medallion-field:#fff9ed}
+:root[data-theme=neutral]{--medallion-mid:#b79c72;--medallion-deep:#7d6248;--medallion-gold:#ddc397;--medallion-field:#fffdf6}
+:root[data-theme=space]{--medallion-mid:#8294bd;--medallion-deep:#43527d;--medallion-gold:#d8d1b9;--medallion-field:#fafbff}
+:root[data-theme=children-room]{--medallion-mid:#cca16e;--medallion-deep:#8a603e;--medallion-gold:#f3d9a5;--medallion-field:#fff9ed}
+.studio[data-connected-frame]:has(#setup:not([hidden])) .setup-header-title{position:absolute;left:50%;bottom:0;top:auto;transform:translate(-50%,50%);width:clamp(240px,36vw,390px);max-width:96%;z-index:6;pointer-events:auto}
+.studio[data-connected-frame]:has(#setup:not([hidden])) .setup-game-picker{width:100%;max-width:100%}
+.studio[data-connected-frame]:has(#setup:not([hidden])) .setup-game-picker .setup-title-card{position:relative;display:grid;place-items:center;isolation:isolate;width:100%;min-width:0;height:70px;padding:0 12%;background:none;border:0;border-radius:20px;box-shadow:none;color:var(--medallion-field);text-shadow:none;font-size:clamp(20px,2.4vw,27px);font-weight:800;line-height:1.1;letter-spacing:.1px}
+.studio[data-connected-frame]:has(#setup:not([hidden])) .setup-game-picker .setup-title-card::before,.studio[data-connected-frame]:has(#setup:not([hidden])) .setup-game-picker .setup-title-card::after{display:none;content:none}
+.studio[data-connected-frame]:has(#setup:not([hidden])) .setup-game-picker .setup-title-card>svg.zg-game-medallion{position:absolute;inset:0;transform:none;width:100%;height:100%;overflow:visible;z-index:-1;pointer-events:none;filter:drop-shadow(0 3px 1px #392d2540)}
+.zg-medallion-outer{fill:var(--medallion-mid);stroke:var(--medallion-deep);stroke-width:1.25}
+.zg-medallion-inner{fill:var(--medallion-deep);stroke:var(--medallion-gold);stroke-width:1.5}
+.zg-medallion-motif{fill:none;stroke:var(--medallion-gold);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.zg-medallion-dot{fill:var(--medallion-gold)}
+.zg-medallion-caption{display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;max-width:100%}
+.setup-game-picker .zg-medallion-caption svg.zg-medallion-down{position:static;transform:none;width:13px;height:13px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:inherit;opacity:.75}
+.studio[data-connected-frame]:has(#setup:not([hidden])) .album{padding-top:43px}
+.studio:has(#setup:not([hidden]))>.bar{z-index:6}
+#setup .setup-column>h2.zg-medallion-section,#setup .setup-rules-panel>h2.zg-medallion-section,#setup .setup-right-bottom>h2.zg-medallion-section{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;min-height:26px;margin:0;padding:4px 0;border:0;border-radius:0;background:none;box-shadow:none;clip-path:none;font-size:clamp(12px,1.35vw,19px);font-weight:800;line-height:1.15;text-align:center}
+#setup .zg-medallion-section::before,#setup .zg-medallion-section::after{content:'';flex:0 1 17px;width:17px;height:7px;background:var(--edge);clip-path:polygon(0 50%,78% 50%,90% 0,100% 50%,90% 100%,78% 50%)}
+#setup .zg-medallion-section::after{transform:rotate(180deg)}
+@media(max-height:550px) and (orientation:landscape){.studio[data-connected-frame]:has(#setup:not([hidden])) .setup-header-title{width:clamp(225px,34vw,310px)}.studio[data-connected-frame]:has(#setup:not([hidden])) .setup-game-picker .setup-title-card{height:48px;font-size:20px}.studio[data-connected-frame]:has(#setup:not([hidden])) .album{padding-top:29px}#setup .setup-column>h2.zg-medallion-section,#setup .setup-rules-panel>h2.zg-medallion-section,#setup .setup-right-bottom>h2.zg-medallion-section{font-size:12px;min-height:21px;padding:2px 0}}
+@media(max-width:699px) and (orientation:portrait){.studio[data-connected-frame]:has(#setup:not([hidden])) .setup-header-title{width:min(310px,90%)}.studio[data-connected-frame]:has(#setup:not([hidden])) .setup-game-picker .setup-title-card{height:60px;font-size:22px}.studio[data-connected-frame]:has(#setup:not([hidden])) .album{padding-top:38px}}

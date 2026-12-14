@@ -66,7 +66,7 @@ function updateConnectedFrame(){
  const tabRadius=standalone?0:Math.min(tr,(A[1]-T[1])/2),innerRadius=Math.max(4,tabRadius-rim+1);
  const gameRect=standalone?queryOne('#setup-game-trigger').getBoundingClientRect():null;
  const G=gameRect?[gameRect.left-s.left+1,gameRect.top-s.top+1,gameRect.right-s.left-1]:null;
- const joinedGame=G&&G[1]<A[1]-rim-3&&G[0]>A[0]+ar&&G[2]<A[2]-ar;
+ const joinedGame=false; // Approved medallion overlaps a continuous window rim.
  const gr=joinedGame?Math.min(18,(A[1]-G[1])/2):0;
  const shell=standalone?(joinedGame?joinedOutline(A,G,ar,gr):roundedOutline(A,ar)):joinedOutline(A,T,ar,tabRadius),inner=standalone?(joinedGame?joinedOutline(innerA,[G[0]+rim-1,G[1]+rim-1,G[2]-rim+1],Math.max(5,ar-rim),Math.max(4,gr-rim+1)):roundedOutline(innerA,Math.max(5,ar-rim))):joinedOutline(innerA,innerT,Math.max(5,ar-rim),innerRadius);
  const inactive=standalone?'':queryAll('.tabs button').filter(b=>b!==active).map(b=>{const r=b.getBoundingClientRect(),l=r.left-s.left+1,y=r.top-s.top+1,rr=r.right-s.left-1,bt=A[1]+1;const d=openTabPath(l,y,rr,bt,tabRadius),inside=openTabPath(l+rim-1,y+rim-1,rr-rim+1,bt,innerRadius);return `<g class="inactive-tab" data-bookmark="${b.dataset.tab}" data-radius="${tabRadius}"><path d="${d}" class="tab-shell"/><path d="${d}" class="tab-wood"/><path d="${inside}" class="tab-paper"/><path d="${inside}" class="tab-paper-grain"/></g>`}).join('');
