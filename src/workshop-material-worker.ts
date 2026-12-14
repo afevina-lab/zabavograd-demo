@@ -43,7 +43,7 @@ scope.onmessage=e=>{const m=e.data;void(async()=>{try{
   const filters=g.filters||defaultFilters;
   const fullMatch=new Set(learningPool(words,filters,condition,false).map(w=>w.id));
   const excluded=new Set((condition.exclusions||[]).flatMap(r=>learningPool(words,r.filters,r.learning,false).map(w=>w.id)));
-  const base=learningPool(words,filters,{...initialLearning,materialDifficulty:m.level,contentKinds:condition.contentKinds});
+  const base=learningPool(words,filters,{...initialLearning,materialDifficulty:m.level,contentKinds:condition.contentKinds,additional:rules(m.additional),exclusions:rules(m.exclusions)});
   const positiveLabels=new Set(sorted.map(w=>w.label.toLocaleLowerCase('ru')));
   const negative=distinctCaptions(base.filter(w=>!fullMatch.has(w.id)&&!excluded.has(w.id)&&!positiveLabels.has(w.label.toLocaleLowerCase('ru'))&&validConveyorNegative(w,condition)&&validDistractor(w,condition)&&(condition.mode!=='lexical'||!!w.categories?.length)&&(!['automation','differentiation','search'].includes(condition.mode)||condition.searchTarget==='letter'||!!w.phonemes)&&(condition.mode!=='structure'||w.type!=null)&&(m.presentation!=='pictures'||!!w.variants?.length)&&w.label.length>=m.min&&w.label.length<=m.max&&(w.syllableCount??(w.label.match(/[аеёиоуыэюя]/gi)||[]).length)>=m.syllMin&&(w.syllableCount??(w.label.match(/[аеёиоуыэюя]/gi)||[]).length)<=m.syllMax).map(w=>eligibleMaterial(w,condition)).filter((w):w is Word=>!!w)).sort((a,b)=>distractorRank(a,condition)-distractorRank(b,condition)||b.weight-a.weight);
   if(!['lexical','automation','differentiation','search','structure'].includes(condition.mode)){scope.postMessage({id:m.id,error:'Для этого условия пока не настроен подбор неподходящих карточек.',rows:[]});return;}
