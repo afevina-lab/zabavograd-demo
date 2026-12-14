@@ -1,0 +1,37 @@
+import type {Word,Display} from './material-types.ts';
+import type {TaskPreset} from './task-presets.ts';
+import {learningPool,defaultSoundRule,confirmSoundSelection,type Learning} from './learning.ts';
+import {loadRuntimeLibrary} from './library-loader.ts';
+import {divideIntoSyllables} from './reading.ts';
+import {defaultFilters} from './model.ts';
+import {distinctCaptions} from './material-policy.ts';
+type Input={id:number;url:string;presets:TaskPreset[];level:1|2|3|4|5|6;min:number;max:number;syllMin:number;syllMax:number;from:number;to:number;pos:number;sounds:string;presentation:'pictures'|'words'};
+type Row={id:string;word:string;syllables:string;image?:string;answer?:string;response?:Display;prompt?:Display;band?:number;number?:number};
+const scope=globalThis as unknown as {onmessage:((event:MessageEvent<Input>)=>void)|null;postMessage:(data:unknown)=>void};
+let library:Promise<Word[]>|undefined;
+const get=(url:string)=>library??=(loadRuntimeLibrary(url).catch(e=>{library=undefined;throw e}));
+const filename=(src:string|undefined)=>src?.split('/').pop();
+function row(w:Word):Row{
+ const prompt=w.exercise?.prompt,response=w.exercise?.response;
+ const label=prompt?.kind==='text'?prompt.text:prompt?.kind==='image'?prompt.label:w.label;
+ const src=prompt?.kind==='image'?prompt.src:w.variants?.[0]?.src;
+ return {id:w.id,word:label,syllables:divideIntoSyllables(label),image:filename(src),answer:response?.kind==='text'?response.text:w.answer,prompt,response,band:w.selectionProfile?.band,number:w.numericValue};
+}
+scope.onmessage=e=>{const m=e.data;void(async()=>{try{
+ const words=await get(m.url),first=m.presets[0];if(!first)throw Error('Учебная задача не выбрана');
+ let l:Learning={...structuredClone(first.learning),materialDifficulty:m.level};
+ if(m.presets.length>1)l={...l,categoryPaths:[...new Set(m.presets.flatMap(p=>p.learning.categoryPaths||[]))]};
+ if(l.mode==='math')l={...l,math:{...l.math,from:m.from,target:m.to}};
+ if(['automation','differentiation'].includes(l.mode)&&m.sounds){
+  const pos=['','начало','середина','конец'][m.pos],rule={...defaultSoundRule(l.mode),...(pos?{positions:[pos]}:{})};
+  const targets=l.mode==='differentiation'&&l.sounds.length>1?[m.sounds,...l.sounds.slice(1).filter(s=>s!==m.sounds)]:[m.sounds];
+  l=confirmSoundSelection({...l,sounds:targets,rules:{...l.rules,[m.sounds]:rule}});
+ }
+ const pool=learningPool(words,first.filters||defaultFilters,l);
+ const speech=l.mode!=='math'&&l.mode!=='exercise'&&!l.contentKinds?.includes('letters');
+ const candidates=pool.filter(w=>{if(!speech)return true;const n=w.label.length,s=w.syllableCount??(w.label.match(/[аеёиоуыэюя]/gi)||[]).length;return n>=m.min&&n<=m.max&&s>=m.syllMin&&s<=m.syllMax});
+ const picture=m.presentation==='pictures'&&l.mode!=='math'&&l.mode!=='exercise';
+ const eligible=distinctCaptions(picture?candidates.filter(w=>w.variants?.length):candidates);
+ const sorted=eligible.sort((a,b)=>(a.selectionProfile?.band??6)-(b.selectionProfile?.band??6)||b.weight-a.weight);
+ scope.postMessage({id:m.id,rows:sorted.map(row)});
+ }catch(err){scope.postMessage({id:m.id,error:err instanceof Error?err.message:String(err),rows:[]})}})()};
