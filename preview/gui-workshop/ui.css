@@ -1620,3 +1620,14 @@ body:has(#setup:not([hidden])){background:linear-gradient(0deg,color-mix(in srgb
 #setup .zg-grid-cell.zg-grid-captioned{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:0;padding:1px}
 #setup .zg-grid-cell.zg-grid-captioned img{height:75%;width:100%;min-height:0;flex:1 1 auto}
 #setup .zg-grid-caption{font-size:clamp(5px,.55vw,10px);line-height:1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:none}
+
+/* Desktop overlay stays inside its owning menu. Fit rows to measured content height. */
+@media(min-width:951px) and (min-height:481px){
+ #setup .zg-desktop-task-dialog{box-sizing:border-box;max-width:none;max-height:none}
+ #setup .zg-desktop-task-dialog .drawer-list.zg-cascade>.drawer-level{box-sizing:border-box}
+ #setup .zg-desktop-task-dialog .drawer-list.zg-cascade :is(.zg-level-parent,.zg-level-current) .drawer-level-grid{grid-auto-rows:var(--zg-layer-card-h,120px);scrollbar-gutter:auto}
+ #setup .zg-desktop-task-dialog .drawer-list.zg-cascade .drawer-choice-row{min-height:0;box-sizing:border-box}
+ #setup .zg-desktop-task-dialog .drawer-list.zg-cascade .drawer-choice{box-sizing:border-box;min-height:0;height:100%;grid-template-rows:minmax(0,1fr) auto;gap:4px;padding:8px 8px 7px}
+ #setup .zg-desktop-task-dialog .drawer-list.zg-cascade .drawer-art{height:clamp(25px,calc(var(--zg-layer-card-h,120px) - 65px),92px);min-height:0;max-height:100%}
+ #setup .zg-desktop-task-dialog .drawer-list.zg-cascade .drawer-label{font-size:clamp(12px,1vw,16px);line-height:1.15;overflow-wrap:normal;hyphens:auto}
+}
