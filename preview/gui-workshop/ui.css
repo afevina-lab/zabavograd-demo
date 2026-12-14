@@ -1444,3 +1444,63 @@ body:has(#setup:not([hidden])){background:linear-gradient(0deg,color-mix(in srgb
  #setup .setup-right{gap:26px}
  .studio[data-connected-frame]:has(#setup:not([hidden])) .album{padding-top:55px}
 }
+
+/* Flat paper-toned secondary cartouches; retain the approved shape and main title. */
+#setup .zg-section-inner{fill:color-mix(in srgb,var(--zg-tint) 75%,var(--paper))}
+#setup .zg-section-light,#setup .zg-section-tint{stop-color:color-mix(in srgb,var(--zg-tint) 75%,var(--paper))}
+#setup .zg-scene-conveyor .zg-belt{height:clamp(170px,18vw,220px)}
+#setup .zg-scene-conveyor .zg-belt>.zg-edit-card{width:clamp(136px,15vw,184px);max-width:42%}
+#setup .zg-scene-conveyor .zg-belt-menu{top:calc(50% + 76px)}
+#setup .zg-scene-sudoku>.zg-board-wrap{flex:0 1 235px;width:min(56%,235px)}
+#setup .zg-scene-sudoku .zg-preview-trigger>.zg-sudoku{width:100%;max-width:235px;gap:1px}
+#setup .zg-scene-sudoku>.zg-cell-example{flex:0 1 145px}
+#setup .zg-scene-sudoku>.zg-cell-example>.zg-edit-card{max-width:135px}
+#setup .zg-tray{padding:7px;isolation:auto}
+#setup .zg-tray-head{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 24px;align-items:center;gap:3px;padding:0 20px 4px 3px;border-bottom:1px solid var(--edge);min-height:31px}
+#setup .zg-tray-picker{min-width:0;gap:0}
+#setup .zg-tray-picker .zg-select-trigger{background:none;border:0;box-shadow:none;padding:3px 4px;justify-content:center;min-height:28px;gap:4px;font-weight:800;text-align:center}
+#setup .zg-tray-picker .zg-select-value{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+#setup .zg-tray-picker .zg-select-caret{font-size:11px;opacity:.65}
+#setup .zg-tray-picker .zg-choice-pop{left:50%;right:auto;transform:translateX(-50%);min-width:min(270px,75vw);max-width:min(320px,80vw);z-index:70}
+#setup .zg-tray:has(.zg-choice-pop:not([hidden])){position:relative;z-index:55}
+#setup .zg-tray-picker .zg-select-trigger:is(:hover,:focus-visible,[aria-expanded=true]){background:color-mix(in srgb,var(--zg-tint-strong) 55%,transparent)}
+#setup .zg-tray-head .zg-tray-name{padding:3px 4px;min-height:27px;border:1px solid var(--edge);border-radius:5px;text-align:center;font-size:13px;background:var(--field)}
+#setup .zg-rename-group{width:24px;height:24px;display:grid;place-items:center;flex:none;border:0;border-radius:6px;background:none;color:var(--zg-ink-accent);font-size:19px;cursor:pointer;padding:0;line-height:1}
+#setup .zg-rename-group:hover{background:var(--zg-tint-strong)}
+#setup .zg-remove-group{top:5px;right:4px;width:20px;height:20px}
+#setup .zg-remove-group:hover{background:#e8c3b9;color:#8e3b32}
+#setup .zg-tray-cells{gap:4px;grid-template-columns:repeat(4,minmax(0,1fr));align-content:start}
+#setup .zg-add-preview-group{min-width:155px;padding:5px 14px;max-width:100%}
+#setup .zg-reject-zone{min-height:96px;display:grid;align-content:center;justify-items:center;gap:8px;border:1px dashed color-mix(in srgb,var(--zg-ink-accent) 40%,var(--edge));border-radius:12px;background:color-mix(in srgb,var(--paper) 80%,var(--zg-tint));color:var(--muted);font-size:13px;text-align:center;padding:8px}
+#setup .zg-reject-zone[hidden],#setup .zg-tray-head [hidden],#setup .zg-remove-group[hidden]{display:none!important}
+#setup .zg-reject-mark{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--edge);border-radius:50%;font-size:26px;line-height:1}
+@media(min-width:951px) and (min-height:551px){
+ #setup .setup-right{align-self:stretch}
+ #setup .setup-right-bottom{flex:1 1 auto;max-height:305px}
+ #setup #setup-theme-slot{display:flex;flex:1 1 auto;align-items:stretch;min-height:70px}
+ #setup #setup-theme-slot .theme-picker{display:flex;flex-direction:column;align-items:stretch;flex:1 1 auto;min-height:70px}
+ #setup #setup-theme-slot .theme-current{height:auto;min-height:70px;max-height:240px!important;flex:1 1 auto;width:100%}
+ #setup #setup-theme-slot .theme-current img{height:100%;max-height:none!important;object-fit:cover}
+}
+@media(max-width:950px) and (orientation:portrait){
+ .studio[data-connected-frame]:has(#setup:not([hidden])){--setup-head-height:112px}
+ .studio:has(#setup:not([hidden]))>.bar{min-height:112px;flex-basis:112px}
+ .studio[data-connected-frame]:has(#setup:not([hidden])) .album{padding-top:86px}
+ #setup .setup-main,#setup .setup-main.drawer-open{gap:39px}
+ #setup .setup-right{gap:39px}
+ #setup .zg-scene-conveyor .zg-belt{height:175px}
+ #setup .zg-scene-conveyor .zg-belt>.zg-edit-card{width:145px;max-width:44%}
+ #setup .zg-tray-head{grid-template-columns:minmax(0,1fr) 20px;padding:0 0 3px}
+ #setup .zg-tray{padding-top:26px}
+ #setup .zg-tray-picker .zg-select-trigger{padding:2px;font-size:12px}
+ #setup .zg-tray-cells{gap:3px}
+ #setup .zg-scene-sudoku>.zg-board-wrap{flex:0 1 195px;width:min(56%,195px)}
+ #setup .zg-scene-sudoku .zg-preview-trigger>.zg-sudoku{max-width:195px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .studio[data-connected-frame]:has(#setup:not([hidden])) .album{padding-top:68px}
+ #setup .zg-scene-conveyor .zg-belt{height:154px}
+ #setup .zg-scene-conveyor .zg-belt>.zg-edit-card{width:122px}
+ #setup .zg-scene-sudoku>.zg-board-wrap{flex-basis:170px;width:min(55%,170px)}
+ #setup .zg-scene-sudoku .zg-preview-trigger>.zg-sudoku{max-width:170px}
+}
