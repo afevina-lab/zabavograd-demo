@@ -1,3 +1,4 @@
+import {verifyWorkshop} from './workshop-probe.mjs';
 import {verifyMaze} from './maze-probe.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
@@ -141,6 +142,7 @@ await runBrowserProbe({theme,outputDirectory:'ui-smoke/critical/'+theme},async a
    report.push({game,theme,width,height,started:true,pauseResume:true,action:true});
   }
   if(theme===plan.themes[0]&&plan.games.includes('memory'))report.push(await verifyPhaserPilot(api,width,height));
+  if(theme===plan.themes[0]&&plan.paths.some(p=>p.startsWith('public/preview/gui-workshop/')||p==='src/workshop-material-worker.ts'))report.push(await verifyWorkshop(api,width,height));
  }
 });
 writeFileSync('ui-smoke/critical/'+theme+'/report.json',JSON.stringify(report,null,2));
