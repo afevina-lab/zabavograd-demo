@@ -206,23 +206,25 @@ function layoutTaskLayers(groups,layered){
   // Use the available menu area first; small branches need only a few large cards.
   const available=root?W-8:Math.max(300,W-100);
   const targetWidth=Math.max(150,Math.min(235,Math.floor((W-32)/4)));
-  const cols=Math.min(5,count,Math.max(1,Math.floor((available-24+10)/(targetWidth+10))));
+  const dense=count>=9;
+  const cols=Math.min(dense?7:5,count,Math.max(1,Math.floor((available-24+10)/((dense?130:targetWidth)+10))));
   const rootCols=Math.min(count,Math.max(2,Math.min(count===8?4:5,Math.floor((W-24)/138),Math.ceil(Math.sqrt(count*W/Math.max(H,1))))));
   const n=root?rootCols:cols,rowsNeeded=Math.ceil(count/n);
-  const w=root?W-8:Math.min(available,Math.max(300,n*(targetWidth+10)+24));
-  const cardH=root?Math.max(112,Math.min(210,Math.floor((H-48-10*(rowsNeeded-1))/rowsNeeded))):Math.max(112,Math.min(175,Math.floor((H-70-10*(rowsNeeded-1))/rowsNeeded)));
+  const w=root?W-8:Math.min(available,Math.max(300,n*((dense?140:targetWidth)+10)+24));
+  const cardH=root?Math.max(112,Math.min(210,Math.floor((H-48-10*(rowsNeeded-1))/rowsNeeded))):Math.max(dense?88:112,Math.min(dense?125:175,Math.floor((H-70-10*(rowsNeeded-1))/rowsNeeded)));
   const h=root?H-8:Math.min(H-50,Math.max(154,rowsNeeded*cardH+10*(rowsNeeded-1)+44));
-  return {w,h,cols:n,cardH}
+  return {w,h,cols:n,cardH,dense}
  }
  function place(row,r){
  r=normalize(r);row._zgPlacement=r;const i=rows.indexOf(row),d=dimensions(i);
- row.style.setProperty('--zg-layer-cols',d.cols);row.classList.toggle('zg-root-layer',i===0);
+ row.style.setProperty('--zg-layer-cols',d.cols);row.classList.toggle('zg-root-layer',i===0);row.classList.toggle('zg-dense-layer',d.dense);
  for(const [key,val] of Object.entries({left:r.x,top:r.y,width:r.w,height:r.h}))row.style.setProperty(key,val+'px');
  const grid=row.querySelector('.drawer-level-grid'),style=getComputedStyle(grid),n=Math.max(1,Math.ceil(groups[i].nodes.length/d.cols));
  const pad=parseFloat(style.paddingTop)+parseFloat(style.paddingBottom),gap=parseFloat(style.rowGap)||0;
  const fit=Math.floor((grid.clientHeight-pad-gap*(n-1)-5)/n);
- row.style.setProperty('--zg-layer-card-h',Math.max(98,Math.min(i===0?210:175,fit))+'px');
- row.classList.toggle('zg-grid-fits',fit>=98);
+ const minimum=d.dense?88:98,maximum=i===0?210:d.dense?125:175;
+ row.style.setProperty('--zg-layer-card-h',Math.max(minimum,Math.min(maximum,fit))+'px');
+ row.classList.toggle('zg-grid-fits',fit>=minimum);
  return r
  }
  if(last===0){const d=dimensions(0);place(rows[0],rect(4,4,d.w,d.h));taskAnchorRect=null;return}
@@ -258,7 +260,7 @@ function renderDrawer(){
   if(!row||row.dataset.key!==key){
    row=document.createElement('section');row.className='drawer-level';row.dataset.key=key;
    const grid=document.createElement('div');grid.className='drawer-level-grid';grid.style.setProperty('--choices',String(Math.max(1,Math.min(5,group.nodes.length))));
-   if(layered||group.prefix.length&&!q){const label=document.createElement('button');label.type='button';label.className='drawer-level-title zg-level-tab';label.textContent=group.prefix.at(-1)?.name||'Все категории';label.onclick=()=>{drawerPath=group.prefix;taskSearch.value='';renderDrawer()};row.append(label)}
+   if(layered||group.prefix.length&&!q){const label=document.createElement('button');label.type='button';label.className='drawer-level-title zg-level-tab';label.textContent=group.prefix.at(-1)?.name||'Все категории';label.onclick=()=>{drawerPath=[...group.prefix];taskSearch.value='';renderDrawer()};row.append(label)}
    if(!group.nodes.length){const p=document.createElement('p');p.className='hint';p.textContent=catalogPending?'Загружаем учебные задачи…':'Ничего не найдено';grid.append(p)}
    for(const {node,path} of group.nodes){
     const item=document.createElement('div');item.className='drawer-choice-row';
@@ -267,7 +269,7 @@ function renderDrawer(){
     const b=document.createElement('button');b.type='button';b.className='drawer-choice';b.dataset.node=node.name;b.dataset.path=catalogKey(path);const art=document.createElement('span');art.className='drawer-art';
     if(node.image){const img=document.createElement('img');img.src='../../assets/words/'+node.image;img.alt='';img.loading='lazy';img.decoding='async';art.append(img)}else{art.textContent=node.symbol||'✦';art.classList.add('drawer-symbol')}
     const title=document.createElement('span');title.className='drawer-label';title.textContent=q?path.map(n=>n.name).join(' · '):node.name;b.append(art,title);
-    if(node.children?.length&&!q){const more=document.createElement('span');more.className='drawer-more';more.textContent='›';b.append(more);const expand=()=>{clearTimeout(drawerHover);if(catalogKey(drawerPath)===catalogKey(path))return;drawerHoverLock=performance.now()+220;const a=b.getBoundingClientRect(),l=drawerList.getBoundingClientRect();taskAnchorRect={x:a.left-l.left,y:a.top-l.top,w:a.width,h:a.height};drawerPath=path;taskSearch.value='';renderDrawer();if(narrowTaskWindow())drawerList.scrollTop=0};b.onclick=expand;
+    if(node.children?.length&&!q){const more=document.createElement('span');more.className='drawer-more';more.textContent='›';b.append(more);const expand=()=>{clearTimeout(drawerHover);cancelBranchExit();branchPointer=null;if(catalogKey(drawerPath)===catalogKey(path))return;drawerHoverLock=performance.now()+220;const a=b.getBoundingClientRect(),l=drawerList.getBoundingClientRect();taskAnchorRect={x:a.left-l.left,y:a.top-l.top,w:a.width,h:a.height};drawerPath=[...path];taskSearch.value='';renderDrawer();if(narrowTaskWindow())drawerList.scrollTop=0};b.onclick=expand;
      // Whole-card hover, but require a physical pointer move after opening a layer.
      // A new card appearing under a stationary cursor cannot trigger the next level.
      b.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||narrowTaskWindow()||performance.now()<drawerHoverLock||!row.matches('.zg-level-current,.zg-level-parent'))return;const point=[e.clientX,e.clientY];if(drawerHoverPoint&&Math.hypot(point[0]-drawerHoverPoint[0],point[1]-drawerHoverPoint[1])<3)return;drawerHoverPoint=point;clearTimeout(drawerHover);drawerHover=setTimeout(()=>{if(b.isConnected&&b.matches(':hover'))expand()},360)});
@@ -305,28 +307,51 @@ function syncTaskWindow(){
  }
  if(drawer.parentNode!==taskDialog)taskDialog.append(drawer);if(!taskDialog.open)taskDialog.showModal()
 }
-function openDrawer(fromSearch=false){if(!setupActive||drawerClosing)return;cancelDrawerExit();clearTimeout(drawerHover);closeChoice();closeAll();closeMaterial();if(!setupMain.classList.contains('drawer-open')){drawerPath=taskPath.slice(0,-1);if(!fromSearch&&!taskSearch.value.trim())taskSearch.value='';taskAnchorRect=null;drawerList.replaceChildren();setupMain.classList.add('drawer-open');drawer.inert=false;drawer.setAttribute('aria-hidden','false');drawerTrigger.setAttribute('aria-expanded','true')}syncTaskWindow();drawerList.scrollTop=0;renderDrawer();}
-let drawerExitTimer=0;
+function openDrawer(fromSearch=false){if(!setupActive||drawerClosing)return;cancelDrawerExit();cancelBranchExit();branchPointer=null;clearTimeout(drawerHover);closeChoice();closeAll();closeMaterial();if(!setupMain.classList.contains('drawer-open')){drawerPath=taskPath.slice(0,-1);if(!fromSearch&&!taskSearch.value.trim())taskSearch.value='';taskAnchorRect=null;drawerList.replaceChildren();setupMain.classList.add('drawer-open');drawer.inert=false;drawer.setAttribute('aria-hidden','false');drawerTrigger.setAttribute('aria-expanded','true')}syncTaskWindow();drawerList.scrollTop=0;renderDrawer();}
+let drawerExitTimer=0,branchExitTimer=0,branchPointer=null,lastDrawerPointer=null;
 function cancelDrawerExit(){clearTimeout(drawerExitTimer);drawerExitTimer=0}
+function cancelBranchExit(){clearTimeout(branchExitTimer);branchExitTimer=0}
 function scheduleDrawerExit(){
  if(drawerExitTimer||!taskDialog.open||narrowTaskWindow())return;
  drawerExitTimer=setTimeout(()=>{drawerExitTimer=0;closeDrawer()},260);
 }
 function pointerInside(r,x,y){return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom}
+function insideActiveBranch(x,y){
+ const current=drawerList.querySelector('.zg-level-current'),parent=drawerList.querySelector('.zg-level-parent');
+ const anchor=parent&&[...parent.querySelectorAll('.drawer-choice')].find(b=>b.dataset.path===catalogKey(drawerPath));
+ return !!(current&&pointerInside(current.getBoundingClientRect(),x,y)||anchor&&pointerInside(anchor.getBoundingClientRect(),x,y));
+}
+function trackBranchExit(x,y){
+ branchPointer={x,y};
+ if(!drawerPath.length||!drawerList.classList.contains('zg-cascade')||insideActiveBranch(x,y)){cancelBranchExit();return}
+ if(branchExitTimer)return;
+ const path=catalogKey(drawerPath);
+ branchExitTimer=setTimeout(()=>{
+  branchExitTimer=0;
+  if(!taskDialog.open||narrowTaskWindow()||catalogKey(drawerPath)!==path||!branchPointer||insideActiveBranch(branchPointer.x,branchPointer.y))return;
+  clearTimeout(drawerHover);drawerHoverPoint=null;drawerHoverLock=performance.now()+220;
+  drawerPath=drawerPath.slice(0,-1);taskAnchorRect=null;renderDrawer();
+  // Collapse one level at a time until the pointer is over a surviving panel or anchor.
+  if(branchPointer)trackBranchExit(branchPointer.x,branchPointer.y);
+ },440)
+}
 document.addEventListener('pointermove',e=>{
  if(e.pointerType!=='mouse'||!taskDialog.open||narrowTaskWindow())return;
+ // A layout update or a stationary pointer must not re-arm branch dismissal.
+ if(lastDrawerPointer&&lastDrawerPointer.x===e.clientX&&lastDrawerPointer.y===e.clientY)return;
+ lastDrawerPointer={x:e.clientX,y:e.clientY};
  const inside=pointerInside(drawerTrigger.getBoundingClientRect(),e.clientX,e.clientY)||pointerInside(taskDialog.getBoundingClientRect(),e.clientX,e.clientY);
- if(inside)cancelDrawerExit();else scheduleDrawerExit();
+ if(inside){cancelDrawerExit();trackBranchExit(e.clientX,e.clientY)}else{cancelBranchExit();scheduleDrawerExit()}
 },true);
 document.addEventListener('pointerout',e=>{if(e.pointerType==='mouse'&&!e.relatedTarget)scheduleDrawerExit()},true);
 taskDialog.addEventListener('cancel',e=>{e.preventDefault();closeDrawer()});taskDialog.addEventListener('click',e=>{if(e.target===taskDialog)closeDrawer()});
 window.addEventListener('resize',()=>{if(setupMain.classList.contains('drawer-open')){taskAnchorRect=null;drawerList.replaceChildren();syncTaskWindow();renderDrawer()}});
 
-let drawerClosing=false;function closeDrawer(){cancelDrawerExit();clearTimeout(drawerHover);if(!setupMain.classList.contains('drawer-open')&&!taskDialog.open)return;drawerClosing=true;setupMain.classList.remove('drawer-open','zg-modal-open');if(taskDialog.open)taskDialog.close();if(drawer.parentNode!==drawerAnchor.parentNode)drawerAnchor.after(drawer);drawer.inert=true;drawer.setAttribute('aria-hidden','true');drawerTrigger.setAttribute('aria-expanded','false');queueMicrotask(()=>drawerClosing=false)}
+let drawerClosing=false;function closeDrawer(){cancelDrawerExit();cancelBranchExit();branchPointer=null;lastDrawerPointer=null;clearTimeout(drawerHover);if(!setupMain.classList.contains('drawer-open')&&!taskDialog.open)return;drawerClosing=true;setupMain.classList.remove('drawer-open','zg-modal-open');if(taskDialog.open)taskDialog.close();if(drawer.parentNode!==drawerAnchor.parentNode)drawerAnchor.after(drawer);drawer.inert=true;drawer.setAttribute('aria-hidden','true');drawerTrigger.setAttribute('aria-expanded','false');queueMicrotask(()=>drawerClosing=false)}
 drawerTrigger.onclick=()=>openDrawer();
 drawerTrigger.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!narrowTaskWindow()&&!taskDialog.open){clearTimeout(drawerHover);drawerHover=setTimeout(()=>openDrawer(),420)}});drawerTrigger.addEventListener('pointerleave',()=>{if(!taskDialog.open)clearTimeout(drawerHover)});
 taskSearch.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();openDrawer(true)}};queryOne('#zg-task-search-submit').onclick=()=>openDrawer(true);taskSearch.oninput=()=>{if(taskDialog.open)renderDrawer()};
-queryOne('#setup-drawer-back').onclick=()=>{drawerPath.pop();taskAnchorRect=null;taskSearch.value='';renderDrawer();drawerList.scrollTop=0};
+queryOne('#setup-drawer-back').onclick=()=>{drawerPath=drawerPath.slice(0,-1);taskAnchorRect=null;taskSearch.value='';renderDrawer();drawerList.scrollTop=0};
 queryOne('#setup-drawer-close').onclick=closeDrawer;queryOne('#zg-task-confirm').onclick=closeDrawer;
 const materialPop=queryOne('#setup-material-pop'),materialTrigger=queryOne('#setup-choose-material');
 function closeMaterial(){materialPop.hidden=true;materialTrigger.setAttribute('aria-expanded','false');dismissPanelWindow(materialPop)}
@@ -343,7 +368,7 @@ function refreshMaterial(changePreview=false){
  if(!taskPath.length)return;
  renderAdvancedMaterial();
  const leaf=taskPath.at(-1),[lo,hi]=readDual('setup-length'),[sl,sh]=readDual('setup-syll'),pos=Number(queryOne('#setup-pos').value);
- queryOne('#setup-task-name').textContent=taskPath[0].name;queryOne('#setup-task-path').textContent=selectedCatalogTasks.size>1?'Выбрано задач: '+selectedCatalogTasks.size:taskPath.slice(1,-1).map(n=>n.name).join(' · ');renderSelectedTaskSummary();
+ queryOne('#setup-task-name').textContent=taskPath[0].name;queryOne('#setup-task-path').textContent='';renderSelectedTaskSummary();
  const lm=leaf.preset?.learning;const needsSound=['automation','differentiation'].includes(lm?.mode);const soundRow=queryOne('#workshop-sound-row');soundRow.hidden=!needsSound;if(needsSound&&soundRow.dataset.task!==leaf.id){soundRow.dataset.task=leaf.id;const select=queryOne('#workshop-sound');select.replaceChildren(...[...new Set(catalogPresets.filter(p=>p.kind==='phonetic'&&p.learning.mode==='automation').flatMap(p=>p.learning.sounds||[]))].map(s=>new Option(s.toUpperCase(),s)));select.value=lm.sounds?.[0]||select.options[0]?.value||''}queryOne('#setup-position').hidden=!needsSound;queryOne('#setup-word-filters').hidden=!!leaf.math||lm?.contentKinds?.includes('letters')||lm?.mode==='exercise';queryOne('#setup-math-filters').hidden=!leaf.math;requestMaterial();
  const auto=taskPool();
  const available=auto.filter(w=>!excluded.has(w.word));const requested=gameModes[previewGame]==='sudoku'?getState('sudoku').sudokuSize:+queryOne('#setup-pairs').value;const target=Math.min(requested,available.length);
