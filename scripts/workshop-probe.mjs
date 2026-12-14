@@ -5,6 +5,8 @@ export async function verifyWorkshop(api,width,height){
  await cmd('Page.navigate',{url:origin+'preview/gui-workshop/index.html?tab=setup'});
  await until("!document.querySelector('#setup')?.hidden&&document.querySelectorAll('#setup-word-chips .setup-word').length>=3",45000);
  await until("!!document.querySelector('#setup-fan-slot .shared-card-svg')",20000);
+ assert.equal(await evaluate("document.querySelectorAll('#setup .zg-section-medallion').length"),3,'Approved section medallions missing');
+ assert(await evaluate("!!document.querySelector('.zg-game-medallion .zg-medallion-window-rim')"),'Main cartouche window frame missing');
  await evaluate("document.querySelector('#setup-task-trigger').click()");
  await until("document.querySelectorAll('#setup-drawer-list .drawer-choice').length>=6");
  const narrow=width<=950||height<=480;
