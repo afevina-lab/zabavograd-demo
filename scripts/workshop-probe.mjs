@@ -78,10 +78,18 @@ export async function verifyWorkshop(api,width,height){
  const size=await evaluate("document.querySelector('.zg-scene-sudoku .zg-grid').getAttribute('aria-label')");
  await until("!document.querySelector('#setup-fan-slot').getAttribute('aria-busy')||document.querySelector('#setup-fan-slot').getAttribute('aria-busy')==='false'",45000);
  assert(await evaluate("document.querySelector('.zg-scene-sudoku .zg-sudoku').getBoundingClientRect().width<=236"),'Sudoku preview too large');
- const blank=await evaluate("document.querySelectorAll('.zg-scene-sudoku .zg-grid-cell:empty').length");
+ // Count logical blanks, not temporary empty/ghost cells from the resize animation.
+ const logicalBlanks="document.querySelectorAll('.zg-scene-sudoku .zg-grid-cell[data-blank=true]:not([data-exiting=true])').length";
+ const activeCells="document.querySelectorAll('.zg-scene-sudoku .zg-grid-cell:not([data-exiting=true])').length";
+ await evaluate("(()=>{const e=document.querySelector('#setup-game-level');e.value='1';e.dispatchEvent(new Event('input'))})()");
+ await until(logicalBlanks+"===1");
+ assert.equal(await evaluate(activeCells),9,'Unexpected cell count at easy difficulty');
  await evaluate("(()=>{const e=document.querySelector('#setup-game-level');e.value='5';e.dispatchEvent(new Event('input'))})()");
  assert.equal(await evaluate("document.querySelector('.zg-scene-sudoku .zg-grid').getAttribute('aria-label')"),size,'Sudoku difficulty changed field size');
- await until("document.querySelectorAll('.zg-scene-sudoku .zg-grid-cell:empty').length>="+blank);
+ await until(logicalBlanks+"===3");
+ assert.equal(await evaluate(activeCells),9,'Unexpected cell count at hard difficulty');
+ await until("!document.querySelector('.zg-scene-sudoku [data-exiting=true],.zg-scene-sudoku .zg-cell-ghost')");
+ assert.equal(await evaluate("document.querySelectorAll('.zg-scene-sudoku .zg-grid-cell:empty').length"),3,'Rendered blanks differ from logical blanks after animations');
  assert(await evaluate("document.documentElement.scrollWidth<=innerWidth+2"),'Workshop horizontal overflow');
  const overlap=await evaluate("(()=>{const a=document.querySelector('#setup-fan-slot').getBoundingClientRect(),b=document.querySelector('.setup-difficulties').getBoundingClientRect();return a.bottom>b.top+2})()");
  assert(!overlap,'Workshop preview overlaps difficulty controls');
