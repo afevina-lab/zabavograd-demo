@@ -63,10 +63,17 @@ export async function verifyWorkshop(api,width,height){
  await until("!document.querySelector('#setup-game-options').hidden");
  await evaluate("document.querySelector('[data-game-choice=\"6\"]').click()");
  await until("!!document.querySelector('.zg-scene-sudoku .zg-approved-art')");
- await evaluate("document.querySelector('.zg-scene-sudoku .zg-preview-trigger').click()");
+ await evaluate("(()=>{const b=document.querySelector('.zg-scene-sudoku .zg-preview-trigger');if(b.getAttribute('aria-expanded')!=='true')b.click()})()");
  await until("!document.querySelector('.zg-scene-sudoku .zg-preview-options').hidden");
+ // Material computation and face updates must not dismiss the active field editor.
+ await until("document.querySelector('#setup-fan-slot').getAttribute('aria-busy')==='false'",45000);
+ await evaluate("document.dispatchEvent(new CustomEvent('workshop-face-change'))");
+ await evaluate("new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))");
+ assert(await evaluate("document.querySelector('.zg-scene-sudoku .zg-preview-trigger').getAttribute('aria-expanded')==='true'&&!document.querySelector('.zg-scene-sudoku .zg-preview-options').hidden"),'Material refresh dismissed the open Sudoku editor');
  assert(await evaluate("document.querySelectorAll('.zg-scene-sudoku .zg-preview-options .zg-face-option').length===4"),'Missing board size options');
- await evaluate("document.querySelector('.zg-scene-sudoku .zg-preview-trigger').click()");
+ await evaluate("document.querySelector('.zg-scene-sudoku .zg-preview-options .zg-face-option').click()");
+ assert(await evaluate("document.querySelector('.zg-scene-sudoku .zg-grid-cell')&&document.querySelectorAll('.zg-scene-sudoku .zg-grid-cell:not([data-exiting=true])').length===9"),'Sudoku size option did not apply');
+ await evaluate("document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))");
  await until("document.querySelector('.zg-scene-sudoku .zg-preview-options').hidden");
  const size=await evaluate("document.querySelector('.zg-scene-sudoku .zg-grid').getAttribute('aria-label')");
  await until("!document.querySelector('#setup-fan-slot').getAttribute('aria-busy')||document.querySelector('#setup-fan-slot').getAttribute('aria-busy')==='false'",45000);
