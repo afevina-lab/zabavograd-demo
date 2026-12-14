@@ -1240,3 +1240,7 @@ body:has(#setup:not([hidden])){background:linear-gradient(0deg,color-mix(in srgb
 #setup .zg-tray-cell{transition:background .18s}
 @keyframes zg-loading{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#setup .zg-status-icon{animation:none!important}#setup .zg-grid-cell{transition:none}}
+
+#setup .zg-tray[data-exiting=true],#setup .zg-grid-cell[data-exiting=true],.setup-word-wrap[data-exiting=true]{pointer-events:none}
+#setup .zg-cell-ghost>img{width:88%;height:88%;object-fit:contain}
+#setup .zg-cell-ghost{font:inherit;color:inherit}
