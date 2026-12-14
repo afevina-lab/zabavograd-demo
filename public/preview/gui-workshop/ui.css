@@ -1631,3 +1631,15 @@ body:has(#setup:not([hidden])){background:linear-gradient(0deg,color-mix(in srgb
  #setup .zg-desktop-task-dialog .drawer-list.zg-cascade .drawer-art{height:clamp(25px,calc(var(--zg-layer-card-h,120px) - 65px),92px);min-height:0;max-height:100%}
  #setup .zg-desktop-task-dialog .drawer-list.zg-cascade .drawer-label{font-size:clamp(12px,1vw,16px);line-height:1.15;overflow-wrap:normal;hyphens:auto}
 }
+
+/* The trigger names the main domain; individual selections live in the chips below. */
+#setup .setup-task-trigger:has(#setup-task-path:empty){min-height:40px;padding-block:6px}
+#setup #setup-task-path:empty{display:none}
+@media(min-width:951px) and (min-height:481px){
+ #setup .zg-desktop-task-dialog .drawer-list.zg-cascade .zg-dense-layer .drawer-level-grid{gap:7px;align-content:start}
+ #setup .zg-desktop-task-dialog .drawer-list.zg-cascade .zg-dense-layer .drawer-choice{padding:7px 5px 5px;gap:3px}
+ #setup .zg-desktop-task-dialog .drawer-list.zg-cascade .zg-dense-layer .drawer-art{height:clamp(23px,calc(var(--zg-layer-card-h,100px) - 53px),53px)}
+ #setup .zg-desktop-task-dialog .drawer-list.zg-cascade .zg-dense-layer .drawer-label{font-size:clamp(11px,.9vw,14px);line-height:1.13}
+ #setup .zg-desktop-task-dialog .drawer-list.zg-cascade .zg-dense-layer .drawer-select{width:20px;height:20px;top:5px;left:5px}
+ #setup .zg-desktop-task-dialog .drawer-list.zg-cascade .zg-dense-layer .drawer-more{width:21px;height:21px;right:3px;top:3px}
+}

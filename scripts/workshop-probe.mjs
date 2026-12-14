@@ -38,6 +38,13 @@ export async function verifyWorkshop(api,width,height){
   await evaluate("document.querySelector('.zg-level-current .drawer-choice:has(.drawer-more)').click()");
   await until("document.querySelectorAll('#setup-drawer-list>.drawer-level').length>=2");
   assert(await evaluate("(()=>{const p=document.querySelector('.zg-level-parent'),c=document.querySelector('.zg-level-current'),a=p.getBoundingClientRect(),b=c.getBoundingClientRect();return getComputedStyle(p.querySelector('.drawer-level-grid')).visibility==='visible'&&b.left<a.right&&b.right>a.left&&b.top<a.bottom&&b.bottom>a.top})()"),'Active panel must overlap visible parent cards');
+  const branchPoints=await evaluate("(()=>{const c=document.querySelector('.zg-level-current').getBoundingClientRect(),t=document.querySelector('.zg-task-toolbar').getBoundingClientRect();return {child:{x:Math.round(c.left+c.width/2),y:Math.round(c.top+c.height/2)},toolbar:{x:Math.round(t.left+t.width/2),y:Math.round(t.top+12)}}})()");
+  await cmd('Input.dispatchMouseEvent',{type:'mouseMoved',...branchPoints.child});
+  await cmd('Input.dispatchMouseEvent',{type:'mouseMoved',...branchPoints.toolbar});
+  await until("document.querySelectorAll('#setup-drawer-list>.drawer-level').length===1&&document.querySelector('.zg-task-dialog').open");
+  await evaluate("document.querySelector('.zg-level-current .drawer-choice:has(.drawer-more)').click()");
+  await until("document.querySelectorAll('#setup-drawer-list>.drawer-level').length>=2");
+
  }
 
 
@@ -58,6 +65,7 @@ export async function verifyWorkshop(api,width,height){
   await until("!document.querySelector('.zg-task-dialog').open");
  }
  assert(await evaluate("document.querySelectorAll('#zg-main-task-chips .zg-main-task-chip').length>=1"),'Missing selected task chips in main menu');
+ assert(await evaluate("document.querySelector('#setup-task-path').textContent===''&&getComputedStyle(document.querySelector('#setup-task-path')).display==='none'"),'Main task trigger must not duplicate the category path');
  await evaluate("document.querySelector('#zg-main-task-chips .setup-word-remove').click()");
  assert(await evaluate("document.querySelector('#zg-main-task-chips').hidden&&document.querySelector('#setup-play').disabled&&document.querySelector('#zg-material-status').dataset.state==='task'"),'Removing the last selected task must not silently restore it');
 
