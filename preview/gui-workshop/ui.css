@@ -1554,3 +1554,46 @@ body:has(#setup:not([hidden])){background:linear-gradient(0deg,color-mix(in srgb
  #setup .zg-desktop-task-dialog .zg-task-actions{border:0;padding:2px 6px 6px}
  #setup .zg-desktop-task-dialog .drawer-list.zg-cascade>.drawer-level{box-shadow:0 3px 8px #0003}
 }
+
+/* One compact task window; navigation and selected tasks belong to its own header. */
+#setup .setup-search #zg-task-search-submit{display:grid;place-items:center;flex:none;width:24px;height:24px;padding:3px;border:0;border-radius:6px;background:none;color:var(--zg-ink-accent);cursor:pointer}
+#setup .setup-search #zg-task-search-submit:hover{background:var(--zg-tint)}
+#setup .setup-search #zg-task-search-submit svg{width:17px;height:17px}
+#setup .zg-task-dialog .setup-drawer-inner{gap:7px;padding:12px 14px;min-height:0}
+#setup .zg-task-dialog .zg-task-toolbar{border:0;border-radius:0;background:none;box-shadow:none;padding:0 2px 6px;gap:4px;border-bottom:1px solid var(--edge)}
+#setup .zg-task-dialog .drawer-head button{min-width:28px;min-height:28px;font-size:23px}
+#setup .zg-task-dialog .drawer-head strong{font-size:16px;text-align:left}
+#setup .zg-task-dialog .drawer-crumb{min-height:18px;gap:3px}
+#setup .zg-task-dialog .selected-task-summary{display:flex;flex-flow:row wrap;align-items:center;gap:8px 10px;padding:5px 5px 3px;max-height:62px;overflow:auto;min-height:0}
+#setup .zg-selected-task-chip{display:inline-flex;position:relative;max-width:100%;margin:2px 3px 2px 0}
+#setup .zg-selected-task-chip .setup-word{font-size:13px;font-weight:650;padding:4px 9px;border:1px solid var(--edge);background:var(--zg-tint);color:var(--zg-ink-accent)}
+#setup .zg-selected-task-chip .setup-word-remove,#setup .zg-main-task-chip .setup-word-remove{opacity:1;pointer-events:auto;transform:none;width:15px;height:15px;top:-5px;right:-5px;padding:2px}
+#setup .zg-task-dialog .zg-task-actions{border-top:1px solid var(--edge);padding:7px 0 0}
+#setup .zg-task-dialog .zg-task-confirm{min-height:43px;padding:8px 22px}
+@media(min-width:951px) and (min-height:481px){
+ #setup .zg-desktop-task-dialog{border:1.5px solid var(--window-mid);border-radius:16px;background:linear-gradient(145deg,#fff3,transparent),var(--paper);box-shadow:0 8px 32px #242b2244}
+ #setup .zg-desktop-task-dialog .setup-drawer-inner{background:none;border:0;box-shadow:none;margin:0;padding:12px 14px;gap:7px}
+ #setup .zg-desktop-task-dialog .drawer-list:not(.zg-cascade){border:0;background:none;padding:3px}
+ #setup .zg-desktop-task-dialog .drawer-list.zg-cascade>.drawer-level{box-shadow:0 3px 8px #0002}
+}
+@media(min-width:951px) and (min-height:551px){
+ .studio[data-connected-frame]:has(#setup:not([hidden])) .album{padding-top:57px}
+ #setup .setup-right{gap:34px}
+}
+.studio:has(#setup:not([hidden])) .setup-footer .zg-material-content>.setup-word-chips{align-content:center;align-items:center;gap:6px 8px}
+#setup .zg-tray-head{grid-template-columns:minmax(0,1fr) 22px;gap:4px;padding-right:25px;min-width:0}
+#setup .zg-tray-picker .zg-select-trigger{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px;min-width:0;padding:3px 2px}
+#setup .zg-tray-picker .zg-select-value{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#setup .zg-tray-picker .zg-select-caret{justify-self:end}
+#setup .zg-rename-group{width:22px;height:22px}
+#setup .zg-remove-group{right:4px;top:6px}
+#setup .zg-tray-head .zg-tray-name{width:100%;min-width:0}
+#setup .zg-card.zg-simple-cell{border:1px solid color-mix(in srgb,var(--frame-dark) 40%,transparent);border-radius:4px;background:color-mix(in srgb,var(--paper) 88%,white);box-shadow:none;padding:9%;gap:3px}
+#setup .zg-scene-sudoku .zg-card.zg-simple-cell{border-radius:0}
+#setup .zg-simple-cell:hover,#setup .zg-simple-cell:focus-visible,#setup .zg-simple-cell[aria-expanded=true]{outline:none;box-shadow:0 0 0 2px var(--zg-signal)}
+#setup .zg-simple-cell .zg-card-art{max-height:100%;max-width:100%}
+@media(max-width:950px) and (orientation:portrait){
+ #setup .zg-task-dialog .setup-drawer-inner{padding:10px}
+ #setup .zg-tray-head{padding-right:0;grid-template-columns:minmax(0,1fr) 22px}
+ #setup .zg-tray-picker .zg-select-trigger{font-size:12px}
+}
