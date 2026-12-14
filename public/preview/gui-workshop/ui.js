@@ -260,7 +260,7 @@ function renderDrawer(){
   if(!row||row.dataset.key!==key){
    row=document.createElement('section');row.className='drawer-level';row.dataset.key=key;
    const grid=document.createElement('div');grid.className='drawer-level-grid';grid.style.setProperty('--choices',String(Math.max(1,Math.min(5,group.nodes.length))));
-   if(layered||group.prefix.length&&!q){const label=document.createElement('button');label.type='button';label.className='drawer-level-title zg-level-tab';label.textContent=group.prefix.at(-1)?.name||'Все категории';label.onclick=()=>{drawerPath=group.prefix;taskSearch.value='';renderDrawer()};row.append(label)}
+   if(layered||group.prefix.length&&!q){const label=document.createElement('button');label.type='button';label.className='drawer-level-title zg-level-tab';label.textContent=group.prefix.at(-1)?.name||'Все категории';label.onclick=()=>{drawerPath=[...group.prefix];taskSearch.value='';renderDrawer()};row.append(label)}
    if(!group.nodes.length){const p=document.createElement('p');p.className='hint';p.textContent=catalogPending?'Загружаем учебные задачи…':'Ничего не найдено';grid.append(p)}
    for(const {node,path} of group.nodes){
     const item=document.createElement('div');item.className='drawer-choice-row';
@@ -269,7 +269,7 @@ function renderDrawer(){
     const b=document.createElement('button');b.type='button';b.className='drawer-choice';b.dataset.node=node.name;b.dataset.path=catalogKey(path);const art=document.createElement('span');art.className='drawer-art';
     if(node.image){const img=document.createElement('img');img.src='../../assets/words/'+node.image;img.alt='';img.loading='lazy';img.decoding='async';art.append(img)}else{art.textContent=node.symbol||'✦';art.classList.add('drawer-symbol')}
     const title=document.createElement('span');title.className='drawer-label';title.textContent=q?path.map(n=>n.name).join(' · '):node.name;b.append(art,title);
-    if(node.children?.length&&!q){const more=document.createElement('span');more.className='drawer-more';more.textContent='›';b.append(more);const expand=()=>{clearTimeout(drawerHover);cancelBranchExit();branchPointer=null;if(catalogKey(drawerPath)===catalogKey(path))return;drawerHoverLock=performance.now()+220;const a=b.getBoundingClientRect(),l=drawerList.getBoundingClientRect();taskAnchorRect={x:a.left-l.left,y:a.top-l.top,w:a.width,h:a.height};drawerPath=path;taskSearch.value='';renderDrawer();if(narrowTaskWindow())drawerList.scrollTop=0};b.onclick=expand;
+    if(node.children?.length&&!q){const more=document.createElement('span');more.className='drawer-more';more.textContent='›';b.append(more);const expand=()=>{clearTimeout(drawerHover);cancelBranchExit();branchPointer=null;if(catalogKey(drawerPath)===catalogKey(path))return;drawerHoverLock=performance.now()+220;const a=b.getBoundingClientRect(),l=drawerList.getBoundingClientRect();taskAnchorRect={x:a.left-l.left,y:a.top-l.top,w:a.width,h:a.height};drawerPath=[...path];taskSearch.value='';renderDrawer();if(narrowTaskWindow())drawerList.scrollTop=0};b.onclick=expand;
      // Whole-card hover, but require a physical pointer move after opening a layer.
      // A new card appearing under a stationary cursor cannot trigger the next level.
      b.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||narrowTaskWindow()||performance.now()<drawerHoverLock||!row.matches('.zg-level-current,.zg-level-parent'))return;const point=[e.clientX,e.clientY];if(drawerHoverPoint&&Math.hypot(point[0]-drawerHoverPoint[0],point[1]-drawerHoverPoint[1])<3)return;drawerHoverPoint=point;clearTimeout(drawerHover);drawerHover=setTimeout(()=>{if(b.isConnected&&b.matches(':hover'))expand()},360)});
@@ -330,7 +330,7 @@ function trackBranchExit(x,y){
   branchExitTimer=0;
   if(!taskDialog.open||narrowTaskWindow()||catalogKey(drawerPath)!==path||!branchPointer||insideActiveBranch(branchPointer.x,branchPointer.y))return;
   clearTimeout(drawerHover);drawerHoverPoint=null;drawerHoverLock=performance.now()+220;
-  drawerPath.pop();taskAnchorRect=null;renderDrawer();
+  drawerPath=drawerPath.slice(0,-1);taskAnchorRect=null;renderDrawer();
   // Collapse one level at a time until the pointer is over a surviving panel or anchor.
   if(branchPointer)trackBranchExit(branchPointer.x,branchPointer.y);
  },440)
@@ -351,7 +351,7 @@ let drawerClosing=false;function closeDrawer(){cancelDrawerExit();cancelBranchEx
 drawerTrigger.onclick=()=>openDrawer();
 drawerTrigger.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!narrowTaskWindow()&&!taskDialog.open){clearTimeout(drawerHover);drawerHover=setTimeout(()=>openDrawer(),420)}});drawerTrigger.addEventListener('pointerleave',()=>{if(!taskDialog.open)clearTimeout(drawerHover)});
 taskSearch.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();openDrawer(true)}};queryOne('#zg-task-search-submit').onclick=()=>openDrawer(true);taskSearch.oninput=()=>{if(taskDialog.open)renderDrawer()};
-queryOne('#setup-drawer-back').onclick=()=>{drawerPath.pop();taskAnchorRect=null;taskSearch.value='';renderDrawer();drawerList.scrollTop=0};
+queryOne('#setup-drawer-back').onclick=()=>{drawerPath=drawerPath.slice(0,-1);taskAnchorRect=null;taskSearch.value='';renderDrawer();drawerList.scrollTop=0};
 queryOne('#setup-drawer-close').onclick=closeDrawer;queryOne('#zg-task-confirm').onclick=closeDrawer;
 const materialPop=queryOne('#setup-material-pop'),materialTrigger=queryOne('#setup-choose-material');
 function closeMaterial(){materialPop.hidden=true;materialTrigger.setAttribute('aria-expanded','false');dismissPanelWindow(materialPop)}

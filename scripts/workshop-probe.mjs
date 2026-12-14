@@ -52,6 +52,15 @@ export async function verifyWorkshop(api,width,height){
   await cmd('Input.dispatchMouseEvent',{type:'mouseMoved',...childHeader});
   await new Promise(resolve=>setTimeout(resolve,520));
   assert(await evaluate("document.querySelectorAll('#setup-drawer-list>.drawer-level').length>=2&&document.querySelector('.zg-task-dialog').open"),'Reopened branch must stay open while pointer is inside');
+  // A collapsed branch must still know its original path on every subsequent click.
+  const key=await evaluate("document.querySelector('.zg-level-parent .drawer-choice[aria-pressed=true]').dataset.path");
+  for(let i=0;i<2;i++){
+   await evaluate("document.querySelector('#setup-drawer-back').click()");
+   await until("document.querySelectorAll('#setup-drawer-list>.drawer-level').length===1");
+   await evaluate("(()=>{const b=[...document.querySelectorAll('.zg-level-current .drawer-choice')].find(e=>e.dataset.path==="+JSON.stringify(key)+");b.click()})()");
+   await until("document.querySelectorAll('#setup-drawer-list>.drawer-level').length===2");
+   assert.equal(await evaluate("document.querySelector('.zg-level-parent .drawer-choice[aria-pressed=true]').dataset.path"),key,'Reopening must retain the original branch identity');
+  }
 
 
  }
