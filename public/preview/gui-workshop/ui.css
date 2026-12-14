@@ -1326,7 +1326,7 @@ body:has(#setup:not([hidden])){background:linear-gradient(0deg,color-mix(in srgb
 #setup .zg-task-dialog .drawer-level{overflow:visible;height:auto}
 #setup .selected-task-summary{max-height:54px}
 @media(min-width:951px) and (min-height:481px){
- #setup .setup-drawer{width:auto;max-width:none;min-height:min(480px,65dvh);height:100%;max-height:min(650px,77dvh)}
+ #setup .setup-drawer{width:auto;max-width:none;min-height:0;height:100%;max-height:min(650px,77dvh)}
  #setup .setup-drawer-inner{min-height:0;overflow:hidden}
 }
 @media(max-width:950px) and (orientation:portrait){
@@ -1343,3 +1343,5 @@ body:has(#setup:not([hidden])){background:linear-gradient(0deg,color-mix(in srgb
  #setup .setup-column>h2.zg-medallion-section,#setup .setup-rules-panel>h2.zg-medallion-section,#setup .setup-right-bottom>h2.zg-medallion-section{min-height:32px;padding:4px 12%;font-size:12px}
  .setup-footer .zg-material-content,.studio:has(#setup:not([hidden])) .setup-footer .zg-material-content>.setup-word-chips{height:56px;min-height:56px;max-height:56px}
 }
+
+.studio:has(#setup:not([hidden])) .setup-footer .zg-material-content>.setup-word-chips{align-content:flex-start}

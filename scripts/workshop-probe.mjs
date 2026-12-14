@@ -7,10 +7,26 @@ export async function verifyWorkshop(api,width,height){
  await until("!!document.querySelector('#setup-fan-slot .shared-card-svg')",20000);
  assert.equal(await evaluate("document.querySelectorAll('#setup .zg-section-medallion').length"),3,'Approved section medallions missing');
  assert(await evaluate("!!document.querySelector('.zg-game-medallion .zg-medallion-window-rim')"),'Main cartouche window frame missing');
+ await until("(()=>{const a=document.querySelector('.album').getBoundingClientRect(),b=document.querySelector('#setup-game-trigger').getBoundingClientRect();return Math.abs(a.left+a.width/2-b.left-b.width/2)<2&&Math.abs(a.top-b.top-b.height/2)<2})()");
+ assert(await evaluate("Array.from(document.querySelectorAll('#setup .zg-section-medallion')).every(e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>60&&r.height>20&&s.display!=='none'&&s.visibility==='visible'&&s.opacity==='1'})"),'Section medallions not visibly rendered');
+ const slotBefore=await evaluate("document.querySelector('.zg-material-content').getBoundingClientRect().height");
+ assert(await evaluate("!!document.querySelector('.zg-material-content>#zg-material-status')"),'Material status outside footer slot');
+ await evaluate("(()=>{const e=document.querySelector('#setup-material-level');e.value=e.value==='4'?'3':'4';e.dispatchEvent(new Event('input'))})()");
+ await until("document.querySelector('#zg-material-status').dataset.state==='loading'||document.querySelector('#setup-fan-slot').getAttribute('aria-busy')==='false'");
+ assert.equal(await evaluate("document.querySelector('.zg-material-content').getBoundingClientRect().height"),slotBefore,'Material slot changed size while filtering');
+ await until("document.querySelector('#setup-fan-slot').getAttribute('aria-busy')==='false'",45000);
+ assert.equal(await evaluate("document.querySelector('.zg-material-content').getBoundingClientRect().height"),slotBefore,'Material slot changed size after filtering');
  await evaluate("document.querySelector('#setup-task-trigger').click()");
- await until("document.querySelectorAll('#setup-drawer-list .drawer-choice').length>=6");
+ await until("document.querySelectorAll('#setup-drawer-list .drawer-choice').length>=1");
  const narrow=width<=950||height<=480;
  assert.equal(await evaluate("!!document.querySelector('.zg-task-dialog[open]')"),narrow,'Wrong task picker presentation');
+ if(!narrow){
+  assert(await evaluate("document.querySelector('#setup-drawer-list').classList.contains('zg-cascade')"),'Desktop cascade missing');
+  await evaluate("(()=>{const root=document.querySelector('#setup-drawer-list>.drawer-level');const branch=[...root.querySelectorAll('.drawer-choice')].find(e=>e.querySelector('.drawer-more')&&e.getAttribute('aria-pressed')!=='true')||[...root.querySelectorAll('.drawer-choice')].find(e=>e.querySelector('.drawer-more'));branch?.click()})()");
+  await until("document.querySelectorAll('#setup-drawer-list>.drawer-level').length>=2");
+  assert(await evaluate("(()=>{const [a,b]=document.querySelectorAll('#setup-drawer-list>.drawer-level');const x=a.getBoundingClientRect(),y=b.getBoundingClientRect();return Math.abs(x.top-y.top)<10&&y.left>x.left})()"),'Subcategories are not arranged in a horizontal cascade');
+ }
+
  assert(await evaluate("(()=>[...document.querySelectorAll('#setup-drawer-list .drawer-choice-row')].filter(e=>e.getBoundingClientRect().width>0).every(e=>{const a=e.querySelector('.drawer-choice').getBoundingClientRect(),b=e.querySelector('.drawer-select').getBoundingClientRect();return b.left>=a.left-1&&b.right<=a.right+1&&b.top>=a.top-1&&b.bottom<=a.bottom+1}))()"),'Task selection outside card');
  await screenshot('workshop-task-'+width);
  await evaluate("document.querySelector('#setup-drawer-close').click()");
