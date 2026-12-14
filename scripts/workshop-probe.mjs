@@ -42,8 +42,17 @@ export async function verifyWorkshop(api,width,height){
   await cmd('Input.dispatchMouseEvent',{type:'mouseMoved',...branchPoints.child});
   await cmd('Input.dispatchMouseEvent',{type:'mouseMoved',...branchPoints.toolbar});
   await until("document.querySelectorAll('#setup-drawer-list>.drawer-level').length===1&&document.querySelector('.zg-task-dialog').open");
-  await evaluate("document.querySelector('.zg-level-current .drawer-choice:has(.drawer-more)').click()");
+  // Move the real pointer back to the root category before reopening it.
+  // DOM click() alone leaves the mouse over the toolbar and is not a real hover interaction.
+  await new Promise(resolve=>setTimeout(resolve,250));
+  const anchor=await evaluate("(()=>{const b=document.querySelector('.zg-level-current .drawer-choice:has(.drawer-more)'),r=b.getBoundingClientRect();return {x:Math.round(r.left+r.width/2),y:Math.round(r.top+r.height/2)}})()");
+  await cmd('Input.dispatchMouseEvent',{type:'mouseMoved',...anchor});
   await until("document.querySelectorAll('#setup-drawer-list>.drawer-level').length>=2");
+  const childHeader=await evaluate("(()=>{const c=document.querySelector('.zg-level-current .zg-level-tab').getBoundingClientRect();return {x:Math.round(c.left+c.width/2),y:Math.round(c.top+c.height/2)}})()");
+  await cmd('Input.dispatchMouseEvent',{type:'mouseMoved',...childHeader});
+  await new Promise(resolve=>setTimeout(resolve,520));
+  assert(await evaluate("document.querySelectorAll('#setup-drawer-list>.drawer-level').length>=2&&document.querySelector('.zg-task-dialog').open"),'Reopened branch must stay open while pointer is inside');
+
 
  }
 

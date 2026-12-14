@@ -269,7 +269,7 @@ function renderDrawer(){
     const b=document.createElement('button');b.type='button';b.className='drawer-choice';b.dataset.node=node.name;b.dataset.path=catalogKey(path);const art=document.createElement('span');art.className='drawer-art';
     if(node.image){const img=document.createElement('img');img.src='../../assets/words/'+node.image;img.alt='';img.loading='lazy';img.decoding='async';art.append(img)}else{art.textContent=node.symbol||'✦';art.classList.add('drawer-symbol')}
     const title=document.createElement('span');title.className='drawer-label';title.textContent=q?path.map(n=>n.name).join(' · '):node.name;b.append(art,title);
-    if(node.children?.length&&!q){const more=document.createElement('span');more.className='drawer-more';more.textContent='›';b.append(more);const expand=()=>{clearTimeout(drawerHover);cancelBranchExit();if(catalogKey(drawerPath)===catalogKey(path))return;drawerHoverLock=performance.now()+220;const a=b.getBoundingClientRect(),l=drawerList.getBoundingClientRect();taskAnchorRect={x:a.left-l.left,y:a.top-l.top,w:a.width,h:a.height};drawerPath=path;taskSearch.value='';renderDrawer();if(narrowTaskWindow())drawerList.scrollTop=0};b.onclick=expand;
+    if(node.children?.length&&!q){const more=document.createElement('span');more.className='drawer-more';more.textContent='›';b.append(more);const expand=()=>{clearTimeout(drawerHover);cancelBranchExit();branchPointer=null;if(catalogKey(drawerPath)===catalogKey(path))return;drawerHoverLock=performance.now()+220;const a=b.getBoundingClientRect(),l=drawerList.getBoundingClientRect();taskAnchorRect={x:a.left-l.left,y:a.top-l.top,w:a.width,h:a.height};drawerPath=path;taskSearch.value='';renderDrawer();if(narrowTaskWindow())drawerList.scrollTop=0};b.onclick=expand;
      // Whole-card hover, but require a physical pointer move after opening a layer.
      // A new card appearing under a stationary cursor cannot trigger the next level.
      b.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||narrowTaskWindow()||performance.now()<drawerHoverLock||!row.matches('.zg-level-current,.zg-level-parent'))return;const point=[e.clientX,e.clientY];if(drawerHoverPoint&&Math.hypot(point[0]-drawerHoverPoint[0],point[1]-drawerHoverPoint[1])<3)return;drawerHoverPoint=point;clearTimeout(drawerHover);drawerHover=setTimeout(()=>{if(b.isConnected&&b.matches(':hover'))expand()},360)});
@@ -307,8 +307,8 @@ function syncTaskWindow(){
  }
  if(drawer.parentNode!==taskDialog)taskDialog.append(drawer);if(!taskDialog.open)taskDialog.showModal()
 }
-function openDrawer(fromSearch=false){if(!setupActive||drawerClosing)return;cancelDrawerExit();cancelBranchExit();clearTimeout(drawerHover);closeChoice();closeAll();closeMaterial();if(!setupMain.classList.contains('drawer-open')){drawerPath=taskPath.slice(0,-1);if(!fromSearch&&!taskSearch.value.trim())taskSearch.value='';taskAnchorRect=null;drawerList.replaceChildren();setupMain.classList.add('drawer-open');drawer.inert=false;drawer.setAttribute('aria-hidden','false');drawerTrigger.setAttribute('aria-expanded','true')}syncTaskWindow();drawerList.scrollTop=0;renderDrawer();}
-let drawerExitTimer=0,branchExitTimer=0,branchPointer=null;
+function openDrawer(fromSearch=false){if(!setupActive||drawerClosing)return;cancelDrawerExit();cancelBranchExit();branchPointer=null;clearTimeout(drawerHover);closeChoice();closeAll();closeMaterial();if(!setupMain.classList.contains('drawer-open')){drawerPath=taskPath.slice(0,-1);if(!fromSearch&&!taskSearch.value.trim())taskSearch.value='';taskAnchorRect=null;drawerList.replaceChildren();setupMain.classList.add('drawer-open');drawer.inert=false;drawer.setAttribute('aria-hidden','false');drawerTrigger.setAttribute('aria-expanded','true')}syncTaskWindow();drawerList.scrollTop=0;renderDrawer();}
+let drawerExitTimer=0,branchExitTimer=0,branchPointer=null,lastDrawerPointer=null;
 function cancelDrawerExit(){clearTimeout(drawerExitTimer);drawerExitTimer=0}
 function cancelBranchExit(){clearTimeout(branchExitTimer);branchExitTimer=0}
 function scheduleDrawerExit(){
@@ -337,6 +337,9 @@ function trackBranchExit(x,y){
 }
 document.addEventListener('pointermove',e=>{
  if(e.pointerType!=='mouse'||!taskDialog.open||narrowTaskWindow())return;
+ // A layout update or a stationary pointer must not re-arm branch dismissal.
+ if(lastDrawerPointer&&lastDrawerPointer.x===e.clientX&&lastDrawerPointer.y===e.clientY)return;
+ lastDrawerPointer={x:e.clientX,y:e.clientY};
  const inside=pointerInside(drawerTrigger.getBoundingClientRect(),e.clientX,e.clientY)||pointerInside(taskDialog.getBoundingClientRect(),e.clientX,e.clientY);
  if(inside){cancelDrawerExit();trackBranchExit(e.clientX,e.clientY)}else{cancelBranchExit();scheduleDrawerExit()}
 },true);
@@ -344,7 +347,7 @@ document.addEventListener('pointerout',e=>{if(e.pointerType==='mouse'&&!e.relate
 taskDialog.addEventListener('cancel',e=>{e.preventDefault();closeDrawer()});taskDialog.addEventListener('click',e=>{if(e.target===taskDialog)closeDrawer()});
 window.addEventListener('resize',()=>{if(setupMain.classList.contains('drawer-open')){taskAnchorRect=null;drawerList.replaceChildren();syncTaskWindow();renderDrawer()}});
 
-let drawerClosing=false;function closeDrawer(){cancelDrawerExit();cancelBranchExit();branchPointer=null;clearTimeout(drawerHover);if(!setupMain.classList.contains('drawer-open')&&!taskDialog.open)return;drawerClosing=true;setupMain.classList.remove('drawer-open','zg-modal-open');if(taskDialog.open)taskDialog.close();if(drawer.parentNode!==drawerAnchor.parentNode)drawerAnchor.after(drawer);drawer.inert=true;drawer.setAttribute('aria-hidden','true');drawerTrigger.setAttribute('aria-expanded','false');queueMicrotask(()=>drawerClosing=false)}
+let drawerClosing=false;function closeDrawer(){cancelDrawerExit();cancelBranchExit();branchPointer=null;lastDrawerPointer=null;clearTimeout(drawerHover);if(!setupMain.classList.contains('drawer-open')&&!taskDialog.open)return;drawerClosing=true;setupMain.classList.remove('drawer-open','zg-modal-open');if(taskDialog.open)taskDialog.close();if(drawer.parentNode!==drawerAnchor.parentNode)drawerAnchor.after(drawer);drawer.inert=true;drawer.setAttribute('aria-hidden','true');drawerTrigger.setAttribute('aria-expanded','false');queueMicrotask(()=>drawerClosing=false)}
 drawerTrigger.onclick=()=>openDrawer();
 drawerTrigger.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!narrowTaskWindow()&&!taskDialog.open){clearTimeout(drawerHover);drawerHover=setTimeout(()=>openDrawer(),420)}});drawerTrigger.addEventListener('pointerleave',()=>{if(!taskDialog.open)clearTimeout(drawerHover)});
 taskSearch.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();openDrawer(true)}};queryOne('#zg-task-search-submit').onclick=()=>openDrawer(true);taskSearch.oninput=()=>{if(taskDialog.open)renderDrawer()};
