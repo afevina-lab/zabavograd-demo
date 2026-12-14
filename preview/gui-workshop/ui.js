@@ -64,6 +64,7 @@ function updateConnectedFrame(){
  const A=[a.left-s.left+1,a.top-s.top+1,a.right-s.left-1,a.bottom-s.top-1],T=[t.left-s.left+1,t.top-s.top+1,t.right-s.left-1],ar=parseFloat(style.borderTopLeftRadius),tr=parseFloat(getComputedStyle(active).borderTopLeftRadius);
  const innerA=[A[0]+rim-1,A[1]+rim-1,A[2]-rim+1,A[3]-rim+1],innerT=[T[0]+rim-1,T[1]+rim-1,T[2]-rim+1];
  const tabRadius=standalone?0:Math.min(tr,(A[1]-T[1])/2),innerRadius=Math.max(4,tabRadius-rim+1);
+ if(standalone){const barRect=queryOne('.studio>.bar').getBoundingClientRect(),title=queryOne('.setup-header-title');title.style.setProperty('--zg-title-x',(a.left+a.width/2-barRect.left)+'px');title.style.setProperty('--zg-title-y',(a.top-barRect.top)+'px')}
  const gameRect=standalone?queryOne('#setup-game-trigger').getBoundingClientRect():null;
  const G=gameRect?[gameRect.left-s.left+1,gameRect.top-s.top+1,gameRect.right-s.left-1]:null;
  const joinedGame=false; // Approved medallion overlaps a continuous window rim.
@@ -165,6 +166,7 @@ function renderDrawer(){
  queryOne('#setup-drawer-back').disabled=!drawerPath.length;
  queryOne('#setup-drawer-crumb').textContent=drawerPath.map(x=>x.name).join(' › ')||'Все категории';
  const flat=(arr,path=[])=>arr.flatMap(n=>[...(n.preset?[{node:n,path:[...path,n]}]:[]),...flat(n.children||[],[...path,n])]);
+ drawerList.classList.toggle('zg-cascade',!narrowTaskWindow()&&!q);drawerList.classList.toggle('zg-cascade-expanded',!narrowTaskWindow()&&!q&&drawerPath.length>0);
  const groups=q?[{nodes:flat(setupTree).filter(x=>x.path.some(n=>n.name.toLocaleLowerCase('ru').includes(q))).slice(0,80),prefix:[],search:q}]:Array.from({length:narrowTaskWindow()?1:drawerPath.length+1},(_,i)=>{const prefix=narrowTaskWindow()?drawerPath:drawerPath.slice(0,i);return {prefix,search:'',nodes:(prefix.at(-1)?.children||setupTree).map(node=>({node,path:[...prefix,node]}))}});
  const existing=[...drawerList.children];
  for(let depth=0;depth<groups.length;depth++){
@@ -173,7 +175,7 @@ function renderDrawer(){
   if(!row||row.dataset.key!==key){
    row=document.createElement('section');row.className='drawer-level';row.dataset.key=key;
    const grid=document.createElement('div');grid.className='drawer-level-grid';grid.style.setProperty('--choices',String(Math.max(1,Math.min(5,group.nodes.length))));
-   if(depth&&!q){const label=document.createElement('div');label.className='drawer-level-title';label.textContent=group.prefix.at(-1).name;row.append(label)}
+   if(group.prefix.length&&!q){const label=document.createElement('div');label.className='drawer-level-title';label.textContent=group.prefix.at(-1).name;row.append(label)}
    if(!group.nodes.length){const p=document.createElement('p');p.className='hint';p.textContent=catalogPending?'Загружаем учебные задачи…':'Ничего не найдено';grid.append(p)}
    for(const {node,path} of group.nodes){
     const item=document.createElement('div');item.className='drawer-choice-row';
@@ -191,6 +193,8 @@ function renderDrawer(){
   for(const item of row.querySelectorAll('.drawer-choice-row')){const b=item.querySelector('.drawer-choice'),check=item.querySelector('.drawer-select'),match=group.nodes.find(x=>catalogKey(x.path)===b.dataset.path);if(match){const state=selectedState(match.node,match.path);check.setAttribute('aria-checked',state);check.textContent=state==='true'?'✓':state==='mixed'?'−':'';b.setAttribute('aria-pressed',String(match.node.children?.length?drawerPath[group.prefix.length]===match.node:taskPath.includes(match.node)))}}
  }
  while(drawerList.children.length>groups.length)drawerList.lastElementChild.remove();
+ for(const [i,row] of [...drawerList.children].entries()){row.classList.toggle('zg-level-current',i===groups.length-1);row.classList.toggle('zg-level-parent',i<groups.length-1);const active=row.querySelector('.drawer-choice[aria-pressed=true]');if(active&&!narrowTaskWindow()){const grid=active.closest('.drawer-level-grid');const item=active.closest('.drawer-choice-row');if(grid&&item){const g=grid.getBoundingClientRect(),r=item.getBoundingClientRect();if(r.bottom>g.bottom)grid.scrollTop+=r.bottom-g.bottom+6;else if(r.top<g.top)grid.scrollTop-=g.top-r.top+6}}}
+ if(!narrowTaskWindow()&&!q){const pathKey=drawerPath.map(n=>n.id).join('/');if(drawerList.dataset.cascadePath!==pathKey){drawerList.dataset.cascadePath=pathKey;requestAnimationFrame(()=>{if(drawerList.classList.contains('zg-cascade'))drawerList.scrollLeft=Math.max(0,drawerList.scrollWidth-drawerList.clientWidth)})}}
  renderSelectedTaskSummary()
 }
 function applyTaskPresentation(){const p=taskPath.at(-1)?.preset;if(!p)return;faceValues.center=p.presentation==='words'?'word':'image';faceValues.pair=p.presentation==='words'?'word':'image';updateFaces()}
@@ -203,7 +207,7 @@ const taskDialog=document.createElement('dialog');taskDialog.className='zg-task-
 const modalSearch=document.createElement('input');modalSearch.type='search';modalSearch.className='zg-modal-search';modalSearch.placeholder='Найти учебную задачу';modalSearch.setAttribute('aria-label','Поиск учебной задачи');modalSearch.hidden=true;queryOne('#setup-drawer-crumb').before(modalSearch);
 modalSearch.oninput=()=>{taskSearch.value=modalSearch.value;renderDrawer();drawerList.scrollTop=0};
 function syncTaskWindow(){if(!setupMain.classList.contains('drawer-open'))return;setupMain.classList.toggle('zg-modal-open',narrowTaskWindow());if(narrowTaskWindow()){if(drawer.parentNode!==taskDialog)taskDialog.append(drawer);modalSearch.hidden=false;modalSearch.value=taskSearch.value;if(!taskDialog.open)taskDialog.showModal()}else{if(taskDialog.open)taskDialog.close();drawerAnchor.after(drawer);modalSearch.hidden=true}}
-function openDrawer(){if(!setupActive||drawerClosing)return;closeAll();closeMaterial();if(!setupMain.classList.contains('drawer-open')){drawerPath=[];setupMain.classList.add('drawer-open');drawer.inert=false;drawer.setAttribute('aria-hidden','false');drawerTrigger.setAttribute('aria-expanded','true')}syncTaskWindow();drawerList.scrollTop=0;renderDrawer()}
+function openDrawer(){if(!setupActive||drawerClosing)return;closeAll();closeMaterial();if(!setupMain.classList.contains('drawer-open')){drawerPath=taskPath.slice(0,-1);taskSearch.value='';setupMain.classList.add('drawer-open');drawer.inert=false;drawer.setAttribute('aria-hidden','false');drawerTrigger.setAttribute('aria-expanded','true')}syncTaskWindow();drawerList.scrollTop=0;renderDrawer()}
 taskDialog.addEventListener('cancel',e=>{e.preventDefault();closeDrawer()});taskDialog.addEventListener('click',e=>{if(e.target===taskDialog)closeDrawer()});
 window.addEventListener('resize',()=>{if(setupMain.classList.contains('drawer-open')){syncTaskWindow();renderDrawer()}});
 
@@ -219,10 +223,10 @@ function setPreview(w){previewWord=w||{word:'',syllables:''};if(setupActive){sha
 function readDual(id){return queryAll('#'+id+' input').map(x=>Number(x.value))}
 function setMaterialStatus(kind,detail='',count=0,needed=0){
  const box=queryOne('#zg-material-status'),title=queryOne('#zg-material-title'),sub=queryOne('#zg-material-detail'),retry=queryOne('#zg-material-retry');
- box.dataset.state=kind;box.hidden=kind==='ready';retry.hidden=kind!=='error';
+ box.dataset.state=kind;box.hidden=kind==='ready';box.parentElement.classList.toggle('zg-has-status',kind!=='ready');retry.hidden=kind!=='error';
  title.textContent=({catalog:'Загружаем учебные задачи',loading:'Подбираем материал',empty:'Нет подходящего материала',short:'Выбрано '+count+' из '+needed,error:'Не удалось загрузить материал',incompatible:'Не удалось объединить задания'})[kind]||'';
- sub.textContent=detail||({catalog:'Подключаем актуальный каталог.',loading:'Проверяем условия и сложность. Это может занять несколько секунд.',empty:'Измените учебную задачу или расширьте условия отбора.',short:'Увеличьте допустимую длину слова, измените сложность или уменьшите количество элементов.',incompatible:'В мастерской пока можно объединить только совместимые темы одного типа. Выберите одну задачу или измените набор.'})[kind]||'';
- queryOne('#setup-fan-slot').setAttribute('aria-busy',String(kind==='catalog'||kind==='loading'));
+ sub.textContent=detail||({catalog:'Подключаем актуальный каталог.',loading:'Проверяем условия отбора…',empty:'Измените учебную задачу или расширьте условия отбора.',short:'Увеличьте допустимую длину слова, измените сложность или уменьшите количество элементов.',incompatible:'В мастерской пока можно объединить только совместимые темы одного типа. Выберите одну задачу или измените набор.'})[kind]||'';
+ queryOne('#setup-fan-slot').setAttribute('aria-busy',String(kind==='catalog'||kind==='loading'));queryOne('#setup-word-chips').setAttribute('aria-hidden',String(kind!=='ready'));
 }
 function refreshMaterial(changePreview=false){
  if(!taskPath.length)return;
@@ -241,11 +245,11 @@ function refreshMaterial(changePreview=false){
  const incompatible=selectedCatalogTasks.size>1&&activePresets().length!==selectedCatalogTasks.size;
  if(materialPending)setMaterialStatus('loading');else if(materialError)setMaterialStatus('error',materialError);else if(incompatible)setMaterialStatus('incompatible');else if(!auto.length)setMaterialStatus('empty');else if(selectedWords.length<needed&&modeNow!=='maze')setMaterialStatus('short','',selectedWords.length,needed);else setMaterialStatus('ready');
  queryOne('#setup-play').disabled=materialPending||!!materialError||incompatible||selectedWords.length<3||['exercise','math'].includes(leaf.preset?.learning.mode)||!!(leaf.relation&&leaf.relation!=='learn');queryOne('#setup-play').title=leaf.relation&&leaf.relation!=='learn'?'Для этого вида задания пока доступен только макет':'';
- if(changePreview||!sharedFan.dataset.word||!selectedWords.some(w=>w.word===previewWord.word)){const first=selectedWords[0]||auto[0];setPreview(first||{word:materialPending?'…':'—',syllables:materialPending?'…':'—'})}
+ if(!materialPending&&(changePreview||!sharedFan.dataset.word||!selectedWords.some(w=>w.word===previewWord.word))){const first=selectedWords[0]||auto[0];setPreview(first||{word:materialPending?'…':'—',syllables:materialPending?'…':'—'})}
  fitMaterialChips();if(!materialPop.hidden)renderWordList();
 }
 const materialChipObserver=new ResizeObserver(()=>fitMaterialChips());materialChipObserver.observe(queryOne('#setup-word-chips'));
-function fitMaterialChips(){const box=queryOne('#setup-word-chips');if(!box||!box.clientWidth)return;box.querySelector('.zg-more-words')?.remove();const items=[...box.querySelectorAll('.setup-word-wrap')].filter(n=>n.dataset.exiting!=='true');for(const item of items)item.hidden=false;if(!matchMedia('(max-width: 950px)').matches||!items.length)return;const more=document.createElement('button');more.type='button';more.className='chip zg-more-words';more.textContent='…';more.onclick=()=>materialTrigger.click();more.setAttribute('aria-label','Показать весь материал');box.append(more);let i=items.length-1;while(i>=0&&more.offsetTop+more.offsetHeight>box.clientHeight+1)items[i--].hidden=true;if(i===items.length-1)more.remove();else more.title='Ещё '+(items.length-i-1)}
+function fitMaterialChips(){const box=queryOne('#setup-word-chips');if(!box||!box.clientWidth)return;box.querySelector('.zg-more-words')?.remove();const items=[...box.querySelectorAll('.setup-word-wrap')].filter(n=>n.dataset.exiting!=='true');for(const item of items)item.hidden=false;if(!items.length||box.closest('.zg-material-content')?.classList.contains('zg-has-status'))return;const more=document.createElement('button');more.type='button';more.className='chip zg-more-words';more.textContent='…';more.onclick=()=>materialTrigger.click();more.setAttribute('aria-label','Показать весь материал');box.append(more);let i=items.length-1;while(i>=0&&more.offsetTop+more.offsetHeight>box.clientHeight+1)items[i--].hidden=true;if(i===items.length-1)more.remove();else more.title='Ещё '+(items.length-i-1)}
 function renderWordList(){const list=queryOne('#setup-word-list'),q=queryOne('#setup-word-search').value.trim().toLocaleLowerCase('ru');list.replaceChildren();for(const w of taskPool().filter(w=>w.word.includes(q)).sort((a,b)=>Number(selectedWords.some(v=>v.word===b.word))-Number(selectedWords.some(v=>v.word===a.word)))){const label=document.createElement('label');label.className='check';const check=document.createElement('input');check.type='checkbox';check.checked=selectedWords.some(v=>v.word===w.word);check.onchange=()=>{if(manual===null)manual=new Set(selectedWords.map(x=>x.word));check.checked?manual.add(w.word):manual.delete(w.word);refreshMaterial()};label.append(check,document.createTextNode(w.word));list.append(label)}}
 materialTrigger.onclick=()=>{if(!materialPop.hidden){closeMaterial();return}closeDrawer();closeAll();materialPop.hidden=false;materialTrigger.setAttribute('aria-expanded','true');queryOne('#setup-word-search').value='';renderWordList();presentPanelWindow(materialPop,closeMaterial,'Выбор материала')};
 queryOne('#setup-material-done').onclick=closeMaterial;queryOne('#setup-word-search').oninput=renderWordList;queryOne('#setup-auto').onclick=()=>{resetMaterial();refreshMaterial()};queryOne('#setup-shuffle').onclick=()=>{resetMaterial();shuffled=true;refreshMaterial();queryOne('#setup-word-chips').animate([{opacity:.4,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:220})};
@@ -346,7 +350,7 @@ function renderScene(mode){
  previewControls.hidden=!previewControls.children.length;queryOne('#setup-limits').hidden=false;queryOne('#setup-play').disabled=mode!=='memory'||selectedWords.length<3||selectedCatalogTasks.size>1&&activePresets().length!==selectedCatalogTasks.size||materialPending||!!materialError||['exercise','math'].includes(taskPath.at(-1)?.preset?.learning.mode);if(mode!=='memory')queryOne('#setup-play').title='Предпросмотр: запуск с этими настройками пока не подключён';
 }
 const previousRefresh=refreshMaterial;
-refreshMaterial=function(...args){if(!taskPath.length)return;previousRefresh(...args);const mode=gameModes[previewGame];if(mode!=='memory'){queryOne('#setup-play').disabled=true;queryOne('#setup-play').title='Предпросмотр компонентов; запуск пока не подключён';if(setupActive&&args[0])renderScene(mode)}};
+refreshMaterial=function(...args){if(!taskPath.length)return;previousRefresh(...args);const mode=gameModes[previewGame];if(mode!=='memory'){queryOne('#setup-play').disabled=true;queryOne('#setup-play').title='Предпросмотр компонентов; запуск пока не подключён';if(setupActive&&args[0]&&!materialPending)renderScene(mode)}};
 for(const b of queryAll('[data-game-choice]'))b.addEventListener('click',()=>{previewGame=+b.dataset.gameChoice;closeDrawer();const mode=gameModes[previewGame];loadTaskCatalog(mode);renderScene(mode)});
 queryOne('#setup-game-level').addEventListener('input',()=>{const mode=gameModes[previewGame],s=getState(mode),n=+queryOne('#setup-game-level').value,k=n===6?Math.floor(Math.random()*5):n-1;if(mode==='sudoku'){s.sudokuLevel=k+1;const board=queryOne('.zg-sudoku',previewScene);if(board)updateBoard(board,s.sudokuSize,s.sudokuSize,true);return}
  if(mode==='maze')s.mazeSize=['4x3','5x3','7x4','8x5','9x5'][k];else if(mode==='sorting'){const controls=queryAll('.zg-tray input[type=range]',previewScene);if(controls.length){for(const input of controls){input.value=[2,3,4,6,8][k];input.dispatchEvent(new Event('input'))}return}s.groups.forEach(g=>g.count=[2,3,4,6,8][k])}else if(mode==='conveyor')s.speed=k+1;if(mode!=='memory')renderScene(mode);glowPreview(mode==='memory'?sharedFan:previewScene)});
