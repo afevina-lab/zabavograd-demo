@@ -64,7 +64,7 @@ function updateConnectedFrame(){
  const A=[a.left-s.left+1,a.top-s.top+1,a.right-s.left-1,a.bottom-s.top-1],T=[t.left-s.left+1,t.top-s.top+1,t.right-s.left-1],ar=parseFloat(style.borderTopLeftRadius),tr=parseFloat(getComputedStyle(active).borderTopLeftRadius);
  const innerA=[A[0]+rim-1,A[1]+rim-1,A[2]-rim+1,A[3]-rim+1],innerT=[T[0]+rim-1,T[1]+rim-1,T[2]-rim+1];
  const tabRadius=standalone?0:Math.min(tr,(A[1]-T[1])/2),innerRadius=Math.max(4,tabRadius-rim+1);
- if(standalone){const barRect=queryOne('.studio>.bar').getBoundingClientRect(),title=queryOne('.setup-header-title');title.style.setProperty('--zg-title-x',(a.left+a.width/2-barRect.left)+'px');title.style.setProperty('--zg-title-y',(a.top-barRect.top)+'px')}
+ if(standalone){const barRect=queryOne('.studio>.bar').getBoundingClientRect(),title=queryOne('.setup-header-title');title.style.setProperty('--zg-title-x',(a.left+a.width/2-barRect.left)+'px');title.style.setProperty('--zg-title-y',(a.top+1+(rim-1)/2-barRect.top)+'px')}
  const gameRect=standalone?queryOne('#setup-game-trigger').getBoundingClientRect():null;
  const G=gameRect?[gameRect.left-s.left+1,gameRect.top-s.top+1,gameRect.right-s.left-1]:null;
  const joinedGame=false; // Approved medallion overlaps a continuous window rim.
@@ -166,16 +166,16 @@ function renderDrawer(){
  queryOne('#setup-drawer-back').disabled=!drawerPath.length;
  queryOne('#setup-drawer-crumb').textContent=drawerPath.map(x=>x.name).join(' › ')||'Все категории';
  const flat=(arr,path=[])=>arr.flatMap(n=>[...(n.preset?[{node:n,path:[...path,n]}]:[]),...flat(n.children||[],[...path,n])]);
- drawerList.classList.toggle('zg-cascade',!narrowTaskWindow()&&!q);drawerList.classList.toggle('zg-cascade-expanded',!narrowTaskWindow()&&!q&&drawerPath.length>0);
+ const layered=!narrowTaskWindow()&&!q;drawerList.classList.toggle('zg-cascade',layered);drawerList.classList.toggle('zg-cascade-expanded',layered&&drawerPath.length>0);
  const groups=q?[{nodes:flat(setupTree).filter(x=>x.path.some(n=>n.name.toLocaleLowerCase('ru').includes(q))).slice(0,80),prefix:[],search:q}]:Array.from({length:narrowTaskWindow()?1:drawerPath.length+1},(_,i)=>{const prefix=narrowTaskWindow()?drawerPath:drawerPath.slice(0,i);return {prefix,search:'',nodes:(prefix.at(-1)?.children||setupTree).map(node=>({node,path:[...prefix,node]}))}});
  const existing=[...drawerList.children];
  for(let depth=0;depth<groups.length;depth++){
-  const group=groups[depth],key=JSON.stringify([catalogRequest,catalogLoadedFor,group.search,group.prefix.map(n=>n.id),group.nodes.map(x=>x.node.id)]);
+  const group=groups[depth],key=JSON.stringify([catalogRequest,catalogLoadedFor,layered,group.search,group.prefix.map(n=>n.id),group.nodes.map(x=>x.node.id)]);
   let row=existing[depth];
   if(!row||row.dataset.key!==key){
    row=document.createElement('section');row.className='drawer-level';row.dataset.key=key;
    const grid=document.createElement('div');grid.className='drawer-level-grid';grid.style.setProperty('--choices',String(Math.max(1,Math.min(5,group.nodes.length))));
-   if(group.prefix.length&&!q){const label=document.createElement('div');label.className='drawer-level-title';label.textContent=group.prefix.at(-1).name;row.append(label)}
+   if(layered||group.prefix.length&&!q){const label=document.createElement('button');label.type='button';label.className='drawer-level-title zg-level-tab';label.textContent=group.prefix.at(-1)?.name||'Все категории';label.onclick=()=>{drawerPath=group.prefix;taskSearch.value='';modalSearch.value='';renderDrawer()};row.append(label)}
    if(!group.nodes.length){const p=document.createElement('p');p.className='hint';p.textContent=catalogPending?'Загружаем учебные задачи…':'Ничего не найдено';grid.append(p)}
    for(const {node,path} of group.nodes){
     const item=document.createElement('div');item.className='drawer-choice-row';
@@ -184,7 +184,7 @@ function renderDrawer(){
     const b=document.createElement('button');b.type='button';b.className='drawer-choice';b.dataset.node=node.name;b.dataset.path=catalogKey(path);const art=document.createElement('span');art.className='drawer-art';
     if(node.image){const img=document.createElement('img');img.src='../../assets/words/'+node.image;img.alt='';img.loading='lazy';img.decoding='async';art.append(img)}else{art.textContent=node.symbol||'✦';art.classList.add('drawer-symbol')}
     const title=document.createElement('span');title.className='drawer-label';title.textContent=q?path.map(n=>n.name).join(' · '):node.name;b.append(art,title);
-    if(node.children?.length&&!q){const more=document.createElement('span');more.className='drawer-more';more.textContent='›';b.append(more);const expand=()=>{if(catalogKey(drawerPath)===catalogKey(path))return;drawerPath=path;taskSearch.value='';modalSearch.value='';renderDrawer();if(narrowTaskWindow())drawerList.scrollTop=0;else if(matchMedia('(hover:none)').matches)drawerList.lastElementChild?.scrollIntoView({block:'nearest',behavior:'smooth'})};b.onclick=expand;b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!narrowTaskWindow()){clearTimeout(drawerHover);drawerHover=setTimeout(expand,180)}});b.addEventListener('pointerleave',()=>clearTimeout(drawerHover))}
+    if(node.children?.length&&!q){const more=document.createElement('span');more.className='drawer-more';more.textContent='›';b.append(more);const expand=()=>{if(catalogKey(drawerPath)===catalogKey(path))return;drawerPath=path;taskSearch.value='';modalSearch.value='';renderDrawer();if(narrowTaskWindow())drawerList.scrollTop=0};b.onclick=expand;b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!narrowTaskWindow()){clearTimeout(drawerHover);drawerHover=setTimeout(expand,180)}});b.addEventListener('pointerleave',()=>clearTimeout(drawerHover))}
     else {b.disabled=!!node.unavailableReason||!node.preset;b.title=node.unavailableReason||'';b.onclick=()=>{if(node.unavailableReason||!node.preset)return;selectedCatalogTasks.clear();taskPath=path;resetMaterial();applyTaskPresentation();materialKey='';refreshMaterial(true);closeDrawer()}}
     item.append(check,b);grid.append(item)
    }
@@ -193,8 +193,15 @@ function renderDrawer(){
   for(const item of row.querySelectorAll('.drawer-choice-row')){const b=item.querySelector('.drawer-choice'),check=item.querySelector('.drawer-select'),match=group.nodes.find(x=>catalogKey(x.path)===b.dataset.path);if(match){const state=selectedState(match.node,match.path);check.setAttribute('aria-checked',state);check.textContent=state==='true'?'✓':state==='mixed'?'−':'';b.setAttribute('aria-pressed',String(match.node.children?.length?drawerPath[group.prefix.length]===match.node:taskPath.includes(match.node)))}}
  }
  while(drawerList.children.length>groups.length)drawerList.lastElementChild.remove();
- for(const [i,row] of [...drawerList.children].entries()){row.classList.toggle('zg-level-current',i===groups.length-1);row.classList.toggle('zg-level-parent',i<groups.length-1);const active=row.querySelector('.drawer-choice[aria-pressed=true]');if(active&&!narrowTaskWindow()){const grid=active.closest('.drawer-level-grid');const item=active.closest('.drawer-choice-row');if(grid&&item){const g=grid.getBoundingClientRect(),r=item.getBoundingClientRect();if(r.bottom>g.bottom)grid.scrollTop+=r.bottom-g.bottom+6;else if(r.top<g.top)grid.scrollTop-=g.top-r.top+6}}}
- if(!narrowTaskWindow()&&!q){const pathKey=drawerPath.map(n=>n.id).join('/');if(drawerList.dataset.cascadePath!==pathKey){drawerList.dataset.cascadePath=pathKey;requestAnimationFrame(()=>{if(drawerList.classList.contains('zg-cascade'))drawerList.scrollLeft=Math.max(0,drawerList.scrollWidth-drawerList.clientWidth)})}}
+ const depthCount=groups.length-1,stackStep=Math.min(31,Math.max(15,Math.floor((drawerList.clientHeight-190)/Math.max(1,depthCount))||31));drawerList.style.setProperty('--zg-stack-step',stackStep+'px');
+ for(const [i,row] of [...drawerList.children].entries()){
+  const current=i===depthCount;row.classList.toggle('zg-level-current',current);row.classList.toggle('zg-level-parent',!current);row.style.setProperty('--zg-depth',i);row.style.zIndex=String(i+1);
+  const grid=row.querySelector('.drawer-level-grid'),tab=row.querySelector('.zg-level-tab');
+  if(grid){grid.inert=layered&&!current;grid.setAttribute('aria-hidden',String(layered&&!current))}
+  if(tab){const selected=drawerPath[i]?.name;tab.textContent=(groups[i].prefix.at(-1)?.name||'Все категории')+(!current&&selected?'  ›  '+selected:'');tab.disabled=current;tab.setAttribute('aria-label',current?tab.textContent:'Вернуться: '+(groups[i].prefix.at(-1)?.name||'Все категории'))}
+ }
+ drawerList.scrollLeft=0;
+ if(layered){const current=drawerList.lastElementChild,active=current?.querySelector('.drawer-choice[aria-pressed=true]'),grid=current?.querySelector('.drawer-level-grid');if(active&&grid){const g=grid.getBoundingClientRect(),r=active.getBoundingClientRect();if(r.bottom>g.bottom)grid.scrollTop+=r.bottom-g.bottom+6;else if(r.top<g.top)grid.scrollTop-=g.top-r.top+6}}
  renderSelectedTaskSummary()
 }
 function applyTaskPresentation(){const p=taskPath.at(-1)?.preset;if(!p)return;faceValues.center=p.presentation==='words'?'word':'image';faceValues.pair=p.presentation==='words'?'word':'image';updateFaces()}
@@ -274,7 +281,7 @@ const previewControls=document.createElement('div');previewControls.className='z
 gameExtra.append(previewScene,previewControls);
 const pairInput=queryOne('#setup-pairs'),pairRow=pairInput.closest('.range-row'),roundRow=queryOne('#setup-rounds').closest('.range-row'),peekRow=queryOne('#setup-peek').closest('label'),pairLabel=pairRow.querySelector('label');
 const rules=queryOne('.setup-rules-panel'),extraRules=document.createElement('div');extraRules.className='zg-extra-rules';rules.insertBefore(extraRules,queryOne('#setup-limits'));
-const groupMeaning=document.createElement('section');groupMeaning.className='zg-group-meaning';groupMeaning.hidden=true;queryOne('.setup-right').prepend(groupMeaning);
+const groupMeaning=document.createElement('section');groupMeaning.className='zg-group-meaning';groupMeaning.hidden=true;queryOne('#zg-advanced-material').before(groupMeaning);
 const settings={};const getState=mode=>settings[mode]||(settings[mode]={count:mode==='sorting'?2:6,view:'image',groups:[],mazeSize:'7x4',mazeMode:'arrows',navigation:'sequential',direction:'arrows',sudokuSize:4,sudokuLevel:3,speed:3,stop:true,check:'instant',display:'all',transformation:'small',pairView:'word',pairCount:4});
 let animation=null,animationEpoch=0,sceneSignature='',lastPreset='';
 const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};

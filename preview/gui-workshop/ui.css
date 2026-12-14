@@ -1400,3 +1400,47 @@ body:has(#setup:not([hidden])){background:linear-gradient(0deg,color-mix(in srgb
 #setup .zg-advanced-fields{display:grid;gap:6px;min-width:0}
 #setup .zg-advanced-row{align-items:start}
 #setup .zg-advanced-row>.zg-rule-remove{margin-top:22px}
+
+/* Stacked task windows: every level overlays the previous one; only its header remains exposed.
+   One active scrollable grid, never parallel scrolling rails. */
+@media(min-width:951px) and (min-height:481px){
+ #setup .setup-drawer{height:min(620px,calc(100dvh - 105px));max-height:none;bottom:auto;overflow:visible}
+ #setup .setup-drawer-inner{height:100%;min-height:0;overflow:hidden}
+ #setup .drawer-list.zg-cascade{position:relative;display:block;flex:1 1 0;min-height:0;padding:0;overflow:hidden;isolation:isolate}
+ #setup .drawer-list.zg-cascade>.drawer-level,
+ #setup .drawer-list.zg-cascade-expanded>.drawer-level{position:absolute;inset:calc(var(--zg-depth)*var(--zg-stack-step,31px)) 1px 5px calc(var(--zg-depth)*10px + 1px);width:auto;height:auto;min-width:0;min-height:0;display:flex;flex-direction:column;gap:4px;padding:5px 8px 8px;margin:0;border:1px solid var(--window-mid);border-radius:13px;background:linear-gradient(145deg,#fff5,transparent 65%),url('paper-relief.webp') center/390px,var(--paper);background-blend-mode:normal,multiply,normal;box-shadow:0 3px 7px var(--shade);overflow:hidden}
+ #setup .drawer-list.zg-cascade>.zg-level-parent{background:color-mix(in srgb,var(--zg-tint) 62%,var(--paper))}
+ #setup .drawer-list.zg-cascade>.zg-level-parent .drawer-level-grid{visibility:hidden;overflow:hidden;pointer-events:none}
+ #setup .drawer-list.zg-cascade>.zg-level-current .drawer-level-grid{visibility:visible;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));align-content:start;flex:1 1 0;min-height:0;max-height:none;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:auto;gap:9px;padding:4px}
+ #setup .drawer-list.zg-cascade .zg-level-tab{display:flex;align-items:center;justify-content:flex-start;gap:8px;flex:none;width:100%;height:calc(var(--zg-stack-step,31px) - 6px);min-height:0;padding:0 4px;line-height:1.05;font-size:13px;font-weight:750;color:var(--zg-ink-accent);background:none;border:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+ #setup .drawer-list.zg-cascade .zg-level-tab::after{content:'';flex:1;min-width:7px;height:1px;background:linear-gradient(90deg,var(--edge),transparent)}
+ #setup .drawer-list.zg-cascade .zg-level-parent .zg-level-tab:hover{color:var(--deep);text-decoration:underline}
+ #setup .drawer-list.zg-cascade .zg-level-current .zg-level-tab{cursor:default}
+ #setup .drawer-list.zg-cascade .zg-level-current .drawer-choice{min-height:100px}
+ #setup .drawer-list.zg-cascade .zg-level-current{animation:zg-task-layer-in .16s ease-out}
+}
+@keyframes zg-task-layer-in{from{opacity:.7;transform:translateY(-3px)}to{opacity:1;transform:none}}
+#setup .zg-task-dialog .zg-level-tab{border:0;background:none;text-align:left;padding:4px;color:var(--zg-ink-accent);font-weight:750}
+@media(prefers-reduced-motion:reduce){#setup .drawer-list.zg-cascade .zg-level-current{animation:none}}
+/* Every section medallion straddles the top edge of its own panel. */
+#setup .setup-left,#setup .setup-rules-panel,#setup .setup-right-bottom{position:relative;--zg-section-title-height:44px;padding-top:calc(var(--zg-section-title-height)/2 + 11px);overflow:visible}
+#setup .setup-left>h2.zg-medallion-section,#setup .setup-rules-panel>h2.zg-medallion-section,#setup .setup-right-bottom>h2.zg-medallion-section{position:absolute;inset:auto;left:50%;top:-.5px;transform:translate(-50%,-50%);width:calc(100% - 24px);max-width:320px;height:var(--zg-section-title-height);min-height:0;margin:0;padding:5px 12%;z-index:3;box-sizing:border-box}
+#setup .setup-right{gap:calc(22px + 14px)}
+#setup .setup-right-bottom{margin-top:0}
+.studio[data-connected-frame]:has(#setup:not([hidden])) .album{padding-top:76px}
+#setup .setup-left>.zg-group-meaning{padding:9px 0 0;border:0;border-top:1px solid var(--edge);background:none;border-radius:0}
+#setup .setup-left>.zg-group-meaning>strong{font-size:14px}
+#setup .zg-nav-example .zg-preview-trigger{position:relative;padding:5px 21px 5px 9px;border:1px solid color-mix(in srgb,var(--zg-ink-accent) 42%,var(--edge));border-radius:12px;background:linear-gradient(145deg,#fff7,transparent),var(--zg-tint);box-shadow:inset 0 0 0 1px #fff5,0 2px 3px var(--shade);transition:box-shadow .16s,background .16s}
+#setup .zg-nav-example .zg-preview-trigger::after{content:'▾';position:absolute;right:8px;top:50%;transform:translateY(-50%);color:var(--zg-ink-accent);font-size:12px}
+#setup .zg-nav-example .zg-preview-trigger:is(:hover,:focus-visible,[aria-expanded=true]){background:var(--zg-tint-strong);box-shadow:0 0 0 2px var(--zg-signal)}
+#setup .zg-nav-example .zg-preview-trigger>.zg-navigation{border:0;padding:0;font-size:clamp(12px,1.7vw,21px)}
+@media(max-width:950px) and (orientation:portrait){
+ .studio[data-connected-frame]:has(#setup:not([hidden])) .album{padding-top:68px}
+ #setup .setup-main,#setup .setup-main.drawer-open{gap:32px}
+ #setup .setup-right{gap:34px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #setup .setup-left,#setup .setup-rules-panel,#setup .setup-right-bottom{--zg-section-title-height:32px;padding-top:24px}
+ #setup .setup-right{gap:26px}
+ .studio[data-connected-frame]:has(#setup:not([hidden])) .album{padding-top:55px}
+}
