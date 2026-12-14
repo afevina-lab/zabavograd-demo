@@ -25,17 +25,20 @@ export async function verifyWorkshop(api,width,height){
  await evaluate("document.querySelector('#setup-task-trigger').click()");
  await until("document.querySelectorAll('#setup-drawer-list .drawer-choice').length>=1");
  const narrow=width<=950||height<=480;
- assert.equal(await evaluate("!!document.querySelector('.zg-task-dialog[open]')"),narrow,'Wrong task picker presentation');
+ assert(await evaluate("document.querySelector('.zg-task-dialog')?.matches(':modal')"),'Task picker must be in the browser top layer');
+ assert.equal(await evaluate("!!document.querySelector('.zg-desktop-task-dialog[open]')"),!narrow,'Wrong task picker presentation');
  if(!narrow){
   assert(await evaluate("document.querySelector('#setup-drawer-list').classList.contains('zg-cascade')"),'Desktop cascade missing');
-  await evaluate("(()=>{const root=document.querySelector('#setup-drawer-list>.drawer-level');const branch=[...root.querySelectorAll('.drawer-choice')].find(e=>e.querySelector('.drawer-more')&&e.getAttribute('aria-pressed')!=='true')||[...root.querySelectorAll('.drawer-choice')].find(e=>e.querySelector('.drawer-more'));branch?.click()})()");
+  await evaluate("document.querySelector('.zg-crumb-button').click()");
+  await evaluate("document.querySelector('.zg-level-current .drawer-choice:has(.drawer-more)').click()");
   await until("document.querySelectorAll('#setup-drawer-list>.drawer-level').length>=2");
-  assert(await evaluate("(()=>{const [a,b]=document.querySelectorAll('#setup-drawer-list>.drawer-level');const x=a.getBoundingClientRect(),y=b.getBoundingClientRect();return y.top>x.top&&y.left>x.left&&y.left<x.right&&y.top<x.bottom&&y.width>x.width*.75})()"),'Subcategories do not overlay their parent');
+  assert(await evaluate("(()=>{const p=document.querySelector('.zg-level-parent'),c=document.querySelector('.zg-level-current'),a=p.getBoundingClientRect(),b=c.getBoundingClientRect();return getComputedStyle(p.querySelector('.drawer-level-grid')).visibility==='visible'&&b.left<a.right&&b.right>a.left&&b.top<a.bottom&&b.bottom>a.top})()"),'Active panel must overlap visible parent cards');
  }
+
 
  assert(await evaluate("(()=>[...document.querySelectorAll('#setup-drawer-list .drawer-choice-row')].filter(e=>e.getBoundingClientRect().width>0&&getComputedStyle(e).visibility==='visible').every(e=>{const a=e.querySelector('.drawer-choice').getBoundingClientRect(),b=e.querySelector('.drawer-select').getBoundingClientRect();return b.left>=a.left-1&&b.right<=a.right+1&&b.top>=a.top-1&&b.bottom<=a.bottom+1}))()"),'Task selection outside card');
  await screenshot('workshop-task-'+width);
- await evaluate("document.querySelector('#setup-drawer-close').click()");
+ await evaluate("document.querySelector('#zg-task-confirm').click()");
  await until("!document.querySelector('.zg-task-dialog[open]')&&!document.querySelector('#setup-main').classList.contains('drawer-open')");
  await evaluate("document.querySelector('#setup-game-trigger').click();");
  await until("!document.querySelector('#setup-game-options').hidden");

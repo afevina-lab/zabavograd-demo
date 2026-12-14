@@ -1504,3 +1504,43 @@ body:has(#setup:not([hidden])){background:linear-gradient(0deg,color-mix(in srgb
  #setup .zg-scene-sudoku>.zg-board-wrap{flex-basis:170px;width:min(55%,170px)}
  #setup .zg-scene-sudoku .zg-preview-trigger>.zg-sudoku{max-width:170px}
 }
+
+/* Top-layer task picker with anchored child panel and one visible parent. */
+#setup .zg-main-task-chips{display:flex;flex-flow:row wrap;gap:6px 8px;padding:5px 3px 2px;min-width:0}
+#setup .zg-main-task-chip .setup-word{max-width:100%;padding:4px 8px;background:var(--zg-tint);color:var(--zg-ink-accent);border:1px solid var(--edge);font-size:13px;overflow-wrap:anywhere}
+#setup .zg-main-task-chip{max-width:100%}
+#setup .zg-task-dialog{padding:0;overflow:hidden}
+#setup .zg-task-dialog .setup-drawer{opacity:1;pointer-events:auto}
+#setup .zg-task-dialog .setup-drawer-inner{min-height:0;box-sizing:border-box;gap:6px}
+#setup .zg-task-dialog::backdrop{background:#242b2238}
+#setup .zg-desktop-task-dialog{position:fixed;inset:auto;left:var(--zg-dialog-x,16px);top:var(--zg-dialog-y,16px);width:var(--zg-dialog-w,900px);height:var(--zg-dialog-h,580px);max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);margin:0;box-shadow:0 12px 45px #242b2266}
+#setup .zg-task-dialog .drawer-head{margin:0;flex:none}
+#setup .zg-task-dialog .zg-modal-search{margin:1px 0;min-height:36px;flex:none}
+#setup .zg-task-dialog .drawer-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-height:22px;flex:none;margin:0}
+#setup .zg-crumb-button{border:0;background:none;color:var(--zg-ink-accent);font-size:13px;padding:2px 3px;border-radius:4px}
+#setup .zg-crumb-button:not(:disabled):hover{background:var(--zg-tint-strong);text-decoration:underline}
+#setup .zg-crumb-button:disabled{font-weight:800;opacity:1}
+#setup .zg-crumb-sep{color:var(--muted)}
+#setup .zg-task-dialog .selected-task-summary{flex:none;padding:3px 0;max-height:60px}
+#setup .zg-task-actions{display:flex;justify-content:flex-end;align-items:center;flex:none;padding:6px 2px 0;border-top:1px solid var(--edge)}
+#setup .zg-task-confirm{display:flex;align-items:center;justify-content:center;gap:9px;min-height:40px;padding:7px 21px;color:#fffaf0;background:linear-gradient(180deg,var(--accent),var(--deep));border:1px solid var(--deep);border-radius:11px;box-shadow:inset 0 0 0 1px #fff5,0 2px 0 var(--deep);font-size:16px;font-weight:800}
+#setup .zg-task-confirm span{font-size:20px;line-height:1}
+@media(min-width:951px) and (min-height:481px){
+ #setup .zg-desktop-task-dialog .drawer-list.zg-cascade{position:relative;display:block;flex:1 1 0;min-height:0;overflow:hidden;padding:0;isolation:isolate}
+ #setup .zg-desktop-task-dialog .drawer-list.zg-cascade>.drawer-level{position:absolute;inset:auto;margin:0;min-width:0;min-height:0;display:flex;gap:4px;flex-direction:column;padding:8px;overflow:hidden;background:var(--paper);border:1.5px solid var(--window-mid);border-radius:13px;box-shadow:0 4px 12px var(--shade);animation:none}
+ #setup .zg-desktop-task-dialog .drawer-list.zg-cascade>.zg-level-older{display:none!important}
+ #setup .zg-desktop-task-dialog .drawer-list.zg-cascade>.zg-level-parent{background:color-mix(in srgb,var(--zg-tint) 48%,var(--paper))}
+ #setup .zg-desktop-task-dialog .drawer-list.zg-cascade :is(.zg-level-parent,.zg-level-current) .drawer-level-grid{visibility:visible;pointer-events:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));align-content:start;flex:1 1 0;min-height:0;max-height:none;overflow-y:auto;overflow-x:hidden;gap:8px;padding:4px;scrollbar-gutter:stable}
+ #setup .zg-desktop-task-dialog .drawer-list.zg-cascade .drawer-choice{min-height:100px;height:100%;grid-template-rows:42px auto;padding:10px 8px;gap:5px}
+ #setup .zg-desktop-task-dialog .drawer-list.zg-cascade .drawer-art{height:42px;width:100%}
+ #setup .zg-desktop-task-dialog .drawer-list.zg-cascade .drawer-label{font-size:13px;line-height:1.15}
+ #setup .zg-desktop-task-dialog .drawer-list.zg-cascade .drawer-select{width:23px;height:23px;top:7px;left:7px}
+ #setup .zg-desktop-task-dialog .drawer-list.zg-cascade .drawer-more{width:25px;height:25px;display:grid;place-items:center;top:4px;right:4px;border-radius:6px;font-size:19px;line-height:1}
+ #setup .zg-desktop-task-dialog .drawer-more:hover{background:var(--zg-tint-strong)}
+ #setup .zg-desktop-task-dialog .drawer-list.zg-cascade .zg-level-tab{height:22px;padding:2px 4px;margin:0;font-size:13px}
+}
+@media(max-width:950px),(max-height:480px){
+ #setup .zg-task-dialog .drawer-list{min-height:0;flex:1 1 0;overflow:auto}
+ #setup .zg-task-dialog .zg-task-actions{padding-top:7px}
+ #setup .zg-task-dialog .zg-task-confirm{width:100%}
+}
