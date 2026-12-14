@@ -1002,3 +1002,48 @@ body:has(#setup:not([hidden])){background:linear-gradient(0deg,color-mix(in srgb
 #setup .zg-medallion-section::after{transform:rotate(180deg)}
 @media(max-height:550px) and (orientation:landscape){.studio[data-connected-frame]:has(#setup:not([hidden])) .setup-header-title{width:clamp(225px,34vw,310px)}.studio[data-connected-frame]:has(#setup:not([hidden])) .setup-game-picker .setup-title-card{height:48px;font-size:20px}.studio[data-connected-frame]:has(#setup:not([hidden])) .album{padding-top:29px}#setup .setup-column>h2.zg-medallion-section,#setup .setup-rules-panel>h2.zg-medallion-section,#setup .setup-right-bottom>h2.zg-medallion-section{font-size:12px;min-height:21px;padding:2px 0}}
 @media(max-width:699px) and (orientation:portrait){.studio[data-connected-frame]:has(#setup:not([hidden])) .setup-header-title{width:min(310px,90%)}.studio[data-connected-frame]:has(#setup:not([hidden])) .setup-game-picker .setup-title-card{height:60px;font-size:22px}.studio[data-connected-frame]:has(#setup:not([hidden])) .album{padding-top:38px}}
+
+/* Narrow portrait: use intrinsic document flow, not a viewport-height desktop grid. */
+@media(max-width:900px) and (orientation:portrait){
+ .studio[data-connected-frame]:has(#setup:not([hidden])){display:flex;flex-direction:column;position:relative;height:auto;min-height:100dvh;width:100%;max-width:100%;padding:8px 8px 14px;overflow:visible;--setup-head-height:90px}
+ .studio:has(#setup:not([hidden]))>.bar{display:block;position:relative;flex:0 0 90px;min-height:90px;width:100%;margin:0}
+ .studio[data-connected-frame]:has(#setup:not([hidden]))>.tabs{top:26px;right:13px;left:auto;transform:none}
+ .studio:has(#setup:not([hidden])) #setup-nav-slot{top:26px;left:8px;transform:none}
+ .studio[data-connected-frame]:has(#setup:not([hidden])) .setup-header-title{bottom:0;left:50%;transform:translate(-50%,50%);width:min(310px,92%)}
+ .studio[data-connected-frame]:has(#setup:not([hidden])) .album{display:flex;flex-direction:column;flex:0 0 auto;min-height:0;height:auto;overflow:visible;padding:40px 18px 22px;gap:14px}
+ .album:has(#setup:not([hidden]))>.topline{display:none}
+ #setup.setup-page{display:block;flex:none;height:auto;min-height:0;overflow:visible}
+ #setup .setup-main,#setup .setup-main.drawer-open{display:flex;flex-direction:column;flex:none;gap:16px;height:auto;min-height:0;overflow:visible}
+ #setup .setup-column{flex:none;position:relative;width:100%;max-width:100%;min-height:0;height:auto;gap:12px;visibility:visible}
+ #setup .setup-left{order:0;padding:10px 12px 12px}
+ #setup .setup-center{order:2;padding:0;justify-content:flex-start;align-items:stretch}
+ #setup .setup-right{order:3;gap:12px;padding:0}
+ #setup .setup-main:not(.drawer-open) .setup-drawer{display:none}
+ #setup .setup-main.drawer-open .setup-drawer{display:block;position:relative;inset:auto;order:1;width:100%;height:auto;max-height:none;min-height:0;max-width:none;overflow:visible;visibility:visible}
+ #setup .setup-drawer-inner{height:auto;min-height:0;max-height:none;overflow:visible;padding:12px}
+ #setup .drawer-list{display:flex;flex-direction:column;max-height:none;height:auto;overflow:visible;flex:none}
+ #setup .drawer-level-grid{grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));max-height:none;overflow:visible}
+ #setup .drawer-level-grid .drawer-choice{min-height:80px}
+ #setup .setup-main.drawer-open .setup-center,#setup .setup-main.drawer-open .setup-right{display:none}
+ #setup .setup-fan-slot{flex:none;display:flex;min-height:0;height:auto;overflow:visible}
+ #setup .setup-fan-slot>.fan{height:clamp(170px,62vw,270px);min-height:170px;max-height:none;flex:none;width:100%;overflow:visible}
+ #setup .zg-scenes{height:auto;flex:none;min-height:190px}
+ #setup .zg-scene{flex:none;min-height:160px;height:auto}
+ #setup .setup-difficulties{flex:none;margin:0;padding:8px 0;gap:12px}
+ #setup .setup-rules-panel,#setup .setup-right-bottom{height:auto;min-height:0;margin:0;padding:10px 12px 12px}
+ .album:has(#setup:not([hidden]))>footer{display:block;position:relative;inset:auto;flex:none;height:auto;min-height:0;width:100%;padding:12px 0 0;margin:0;overflow:visible;z-index:5}
+ .album:has(#setup:not([hidden])) .setup-footer{display:flex;flex-direction:column;align-items:stretch;gap:14px;width:100%;height:auto;min-height:0}
+ .album:has(#setup:not([hidden])) .setup-footer .setup-material{display:flex;flex-direction:column;align-items:stretch;flex:none;gap:8px;min-height:0;width:100%}
+ .album:has(#setup:not([hidden])) .setup-material-head{display:flex;flex-wrap:wrap;justify-content:flex-start;min-height:0;width:100%}
+ .album:has(#setup:not([hidden])) .setup-word-chips{display:flex;flex-flow:row wrap;flex:none;align-items:center;justify-content:flex-start;width:100%;min-height:0;gap:10px 9px;padding:6px 3px}
+ .album:has(#setup:not([hidden])) .setup-word-wrap{flex:0 0 auto;max-width:100%}
+ .album:has(#setup:not([hidden])) .setup-footer .setup-play{align-self:stretch;width:100%;margin:0;min-height:48px}
+}
+
+#setup .zg-quantity-preview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;width:100%;height:auto;max-height:100%}
+#setup .zg-quantity-preview img{width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+#setup .zg-shape-preview{width:68%;aspect-ratio:1;background:var(--shape-color);border:1px solid var(--frame-dark)}
+#setup .zg-shape-preview[data-shape=circle]{border-radius:50%}
+#setup .zg-shape-preview[data-shape=triangle]{clip-path:polygon(50% 0,100% 100%,0 100%)}
+#setup .zg-shape-preview[data-shape=rectangle]{aspect-ratio:1.55}
+#setup .zg-shape-preview[data-shape=oval]{border-radius:50%;aspect-ratio:1.55}
