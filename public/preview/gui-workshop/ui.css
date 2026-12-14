@@ -949,3 +949,31 @@ body:has(#setup:not([hidden])){background:linear-gradient(0deg,color-mix(in srgb
 #setup .setup-column .field-trigger{border-color:color-mix(in srgb,var(--frame-dark) 45%,transparent);box-shadow:inset 0 1px 0 #fff7,0 2px 3px #30201312}
 @media(max-width:700px){#setup .zg-scenes{min-height:170px}#setup .zg-scene{gap:7px;min-height:115px}#setup .zg-trays{gap:4px}#setup .zg-tray{padding:4px}#setup .zg-tray-cells{gap:2px}#setup .zg-edit-card{width:clamp(60px,16vw,100px)}#setup .zg-grid{width:60%}}
 @media(prefers-reduced-motion:reduce){#setup .zg-transform-arrow{animation:none}}
+
+/* Continuous paper sheet, shallow relief and programmatic cartouches. */
+#connected-frame .menu-paper-sheet{opacity:.42;mix-blend-mode:multiply;pointer-events:none}
+#setup .setup-main{background-image:none;background-color:transparent}
+#setup .setup-drawer-inner{background-image:linear-gradient(145deg,#fff5,transparent 70%),url('paper-relief.webp');background-size:cover;background-blend-mode:normal,soft-light}
+#setup .setup-column>h2.zg-cartouche-title,#setup .setup-rules-panel>h2.zg-cartouche-title,#setup .setup-right-bottom>h2.zg-cartouche-title{position:relative;display:grid;place-items:center;isolation:isolate;width:100%;margin:0 auto;padding:7px 17px;min-height:32px;max-width:320px;clip-path:none;box-shadow:none;background:none;border:0;border-radius:0;font-size:clamp(12px,1.35vw,19px);font-weight:800;line-height:1.15}
+#setup .zg-cartouche{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;filter:drop-shadow(0 2px 1px #30201314)}
+#setup .zg-cartouche-body{fill:color-mix(in srgb,var(--paper) 78%,var(--frame-mid));stroke:color-mix(in srgb,var(--frame-dark) 69%,var(--paper));stroke-width:1.25;vector-effect:non-scaling-stroke}
+#setup .zg-cartouche-inner{fill:none;stroke:color-mix(in srgb,var(--paper) 85%,white);stroke-width:1;vector-effect:non-scaling-stroke}
+#setup .zg-card-art{display:flex;align-items:center;justify-content:center;max-width:100%;width:100%;height:75%;min-height:0}
+#setup .zg-card-art img{height:100%;width:100%;max-height:100%;object-fit:contain}
+#setup .zg-card-art.is-small{width:64%;height:54%}
+#setup .zg-card-art.is-plural img{width:32%;height:auto;max-height:100%}
+#setup .zg-scene-sorting{display:grid;grid-template-columns:minmax(0,1fr) minmax(55px,.8fr) minmax(0,1fr);align-items:center;gap:6px}
+#setup .zg-scene-sorting>.zg-edit-card{width:100%;max-width:132px;justify-self:center}
+#setup .zg-tray-side{display:grid;gap:5px;min-width:0}
+#setup .zg-tray{padding:4px}
+#setup .zg-tray .zg-range{font-size:10px}
+#setup .zg-tray input[type=range]{height:19px}
+#setup .zg-tray-cells{gap:2px;max-width:100%;padding:4px 0}
+#setup .zg-grid-cell.is-placeholder{color:color-mix(in srgb,var(--frame-dark) 45%,transparent)}
+#setup .zg-scene-transformations>.zg-edit-card{animation:previewFloat 3.8s ease-in-out infinite}
+#setup .zg-scene-transformations>.zg-edit-card:last-child{animation-delay:-1.9s}
+#setup .zg-scene-transformations>.zg-edit-card:hover,#setup .zg-scene-transformations>.zg-edit-card:focus-within{animation-play-state:paused}
+#setup .zg-belt-menu{top:calc(50% + 45px);left:50%;bottom:auto;transform:translateX(-50%);z-index:60}
+#setup .zg-scenes{background:none;border:0;box-shadow:none;max-width:none;flex-wrap:nowrap}
+@media(max-height:550px) and (orientation:landscape){#setup .setup-column>h2.zg-cartouche-title,#setup .setup-rules-panel>h2.zg-cartouche-title,#setup .setup-right-bottom>h2.zg-cartouche-title{min-height:24px;padding:4px 14px;font-size:12px}#setup .zg-tray .zg-range{font-size:9px}}
+@media(prefers-reduced-motion:reduce){#setup .zg-scene-transformations>.zg-edit-card{animation:none}}
