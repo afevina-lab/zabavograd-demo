@@ -25,6 +25,8 @@ export async function verifyWorkshop(api,width,height){
  await evaluate("document.querySelector('#setup-task-trigger').click()");
  await until("document.querySelectorAll('#setup-drawer-list .drawer-choice').length>=1");
  const narrow=width<=950||height<=480;
+ assert(await evaluate("!document.querySelector('.zg-task-dialog input[type=search]')&&!!document.querySelector('#zg-task-search-submit')"),'Task search must not be duplicated in the picker');
+ assert(await evaluate("!!document.querySelector('.zg-task-toolbar #setup-selected-tasks .zg-selected-task-chip .setup-word-remove')&&getComputedStyle(document.querySelector('.zg-selected-task-chip .setup-word-remove')).opacity==='1'"),'Selected task removal must always be visible');
  assert(await evaluate("document.querySelector('.zg-task-dialog')?.matches(':modal')"),'Task picker must be in the browser top layer');
  assert.equal(await evaluate("!!document.querySelector('.zg-desktop-task-dialog[open]')"),!narrow,'Wrong task picker presentation');
  if(!narrow){
@@ -62,7 +64,8 @@ export async function verifyWorkshop(api,width,height){
  await evaluate("document.querySelector('#setup-game-trigger').click()");
  await until("!document.querySelector('#setup-game-options').hidden");
  await evaluate("document.querySelector('[data-game-choice=\"6\"]').click()");
- await until("!!document.querySelector('.zg-scene-sudoku .zg-approved-art')");
+ await until("!!document.querySelector('.zg-scene-sudoku .zg-simple-cell')");
+ assert(await evaluate("!document.querySelector('.zg-scene-sudoku .zg-approved-art')"),'Sudoku cell preview must use the simple grid style');
  await evaluate("(()=>{const b=document.querySelector('.zg-scene-sudoku .zg-preview-trigger');if(b.getAttribute('aria-expanded')!=='true')b.click()})()");
  await until("!document.querySelector('.zg-scene-sudoku .zg-preview-options').hidden");
  // Material computation and face updates must not dismiss the active field editor.
