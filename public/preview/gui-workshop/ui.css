@@ -1198,3 +1198,45 @@ body:has(#setup:not([hidden])){background:linear-gradient(0deg,color-mix(in srgb
  .studio[data-connected-frame]:has(#setup:not([hidden])) .album{grid-template-rows:auto auto auto}
  #setup .setup-main,#setup .setup-main.drawer-open{grid-template-rows:auto;align-items:start}
 }
+
+/* Theme tones have distinct roles: surface, selection, interactive accent and feedback. */
+:root{--zg-tint:#dce7c9;--zg-tint-strong:#b5cc90;--zg-ink-accent:#315732;--zg-signal:#a1bb65;--zg-warm:#bd8644}
+:root[data-theme=space]{--zg-tint:#e1e3f7;--zg-tint-strong:#b9c3ed;--zg-ink-accent:#40518b;--zg-signal:#a4a6ee;--zg-warm:#bb8c51}
+:root[data-theme=neutral]{--zg-tint:#f3e7d4;--zg-tint-strong:#dec9a8;--zg-ink-accent:#775331;--zg-signal:#d3ad69;--zg-warm:#a56f3c}
+:root[data-theme=children-room]{--zg-tint:#f5ddbf;--zg-tint-strong:#efbf8d;--zg-ink-accent:#92592f;--zg-signal:#e9a365;--zg-warm:#ab7645}
+#setup .setup-left,#setup .setup-rules-panel,#setup .setup-right-bottom{background:linear-gradient(155deg,color-mix(in srgb,var(--zg-tint) 75%,transparent),transparent 90%),url('paper-relief.webp') center/390px,var(--paper);background-blend-mode:normal,multiply,normal;border-color:color-mix(in srgb,var(--zg-ink-accent) 26%,var(--edge));box-shadow:inset 0 0 0 1px #fff6,0 2px 6px var(--shade)}
+#setup .zg-medallion-section{color:var(--zg-ink-accent)}
+#setup .setup-task-trigger{color:var(--zg-ink-accent);background:linear-gradient(150deg,#fff6,transparent),var(--zg-tint);border-color:color-mix(in srgb,var(--zg-ink-accent) 48%,var(--edge))}
+#setup .setup-task-trigger small{color:var(--zg-ink-accent);opacity:.85}
+#setup .setup-task-trigger[aria-expanded=true]{background:var(--zg-tint-strong)}
+#setup .drawer-choice{background:linear-gradient(145deg,#fff7,transparent),color-mix(in srgb,var(--zg-tint) 46%,var(--paper));border-color:color-mix(in srgb,var(--zg-ink-accent) 28%,var(--edge))}
+#setup .drawer-choice[aria-pressed=true],#setup .drawer-choice-row:has(.drawer-select[aria-checked=true]) .drawer-choice{background:linear-gradient(160deg,#fff4,transparent),var(--zg-tint-strong);border-color:var(--zg-ink-accent)}
+#setup .drawer-select[aria-checked=true]{background:var(--zg-ink-accent);color:#fffdf3}
+#setup .zg-choice select{appearance:none;min-height:34px;background:linear-gradient(160deg,#fff6,transparent),var(--zg-tint);border-color:color-mix(in srgb,var(--zg-ink-accent) 30%,var(--edge));color:var(--zg-ink-accent);padding:6px 26px 6px 9px;background-image:linear-gradient(45deg,transparent 50%,var(--zg-ink-accent) 50%),linear-gradient(135deg,var(--zg-ink-accent) 50%,transparent 50%),linear-gradient(160deg,#fff5,transparent);background-position:calc(100% - 13px) 50%,calc(100% - 8px) 50%,center;background-size:5px 5px,5px 5px,100% 100%;background-repeat:no-repeat}
+#setup .range-row output,#setup .zg-range output{color:var(--zg-ink-accent);font-weight:750}
+#setup .zg-tray{background:color-mix(in srgb,var(--zg-tint) 70%,var(--paper));border-color:color-mix(in srgb,var(--zg-ink-accent) 42%,var(--edge))}
+#setup .zg-grid{background:var(--zg-tint);border-color:color-mix(in srgb,var(--zg-ink-accent) 42%,var(--edge))}
+#setup .zg-navigation,#setup .zg-arrow{color:var(--zg-ink-accent)}
+.setup-footer .setup-word{background:color-mix(in srgb,var(--zg-tint) 65%,var(--paper));border-color:color-mix(in srgb,var(--zg-ink-accent) 34%,var(--edge));color:var(--zg-ink-accent);-webkit-text-stroke:0}
+#setup .zg-divider{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:10px;flex:none;margin:0 auto;color:var(--zg-ink-accent)}
+#setup .zg-divider::before,#setup .zg-divider::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--zg-ink-accent) 46%,var(--edge)))}
+#setup .zg-divider::after{transform:rotate(180deg)}
+#setup .zg-divider i{width:5px;height:5px;flex:none;transform:rotate(45deg);background:var(--zg-warm);border:.6px solid color-mix(in srgb,var(--zg-warm) 70%,var(--zg-ink-accent))}
+#setup .setup-center>.zg-divider{width:min(190px,66%)}
+#setup .zg-material-status{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--zg-ink-accent) 28%,var(--edge));border-radius:11px;background:var(--zg-tint);color:var(--zg-ink-accent);font-size:14px;line-height:1.3}
+#setup .zg-material-status strong,#setup .zg-material-status small{display:block}
+#setup .zg-material-status small{font-size:12px;margin-top:3px;color:var(--ink)}
+#setup .zg-status-icon{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;font-size:14px;font-weight:800}
+#setup .zg-status-icon::before{content:'i'}
+#setup .zg-material-status:is([data-state=loading],[data-state=catalog]) .zg-status-icon{border-color:color-mix(in srgb,var(--zg-ink-accent) 22%,transparent);border-top-color:var(--zg-ink-accent);animation:zg-loading .85s linear infinite}
+#setup .zg-material-status:is([data-state=loading],[data-state=catalog]) .zg-status-icon::before{content:''}
+#setup .zg-material-status:is([data-state=short],[data-state=empty],[data-state=incompatible]){background:color-mix(in srgb,#ecd1a3 45%,var(--paper));color:#795024;border-color:#c49d66}
+#setup .zg-material-status[data-state=error]{background:color-mix(in srgb,#eabeb5 48%,var(--paper));color:#873f35;border-color:#bf897d}
+#setup .zg-material-status:is([data-state=short],[data-state=error],[data-state=incompatible]) .zg-status-icon::before{content:'!'}
+#setup .zg-retry{border:0;background:none;color:inherit;text-decoration:underline;font-weight:750;padding:4px 0}
+#setup .zg-grid-cell{position:relative;overflow:hidden;transition:background .18s,border-color .18s;font-size:clamp(7px,.85vw,13px);line-height:1.05;overflow-wrap:anywhere;text-align:center}
+#setup .zg-grid-cell img{width:88%;height:88%;object-fit:contain}
+#setup .zg-cell-ghost{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+#setup .zg-tray-cell{transition:background .18s}
+@keyframes zg-loading{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#setup .zg-status-icon{animation:none!important}#setup .zg-grid-cell{transition:none}}

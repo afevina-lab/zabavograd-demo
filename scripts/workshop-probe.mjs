@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 export async function verifyWorkshop(api,width,height){
  const {cmd,evaluate,until,screenshot,origin}=api;
- await cmd('Page.navigate',{url:origin+'preview/gui-workshop/?tab=setup'});
+ await cmd('Page.navigate',{url:origin+'preview/gui-workshop/index.html?tab=setup'});
  await until("!document.querySelector('#setup')?.hidden&&document.querySelectorAll('#setup-word-chips .setup-word').length>=3",45000);
  await until("!!document.querySelector('#setup-fan-slot .shared-card-svg')",20000);
  await evaluate("document.querySelector('#setup-task-trigger').click()");
@@ -18,10 +18,11 @@ export async function verifyWorkshop(api,width,height){
  await evaluate("document.querySelector('[data-game-choice=\"6\"]').click()");
  await until("!!document.querySelector('.zg-scene-sudoku .zg-approved-art')");
  const size=await evaluate("document.querySelector('.zg-scene-sudoku .zg-board-wrap select').value");
+ await until("!document.querySelector('#setup-fan-slot').getAttribute('aria-busy')||document.querySelector('#setup-fan-slot').getAttribute('aria-busy')==='false'",45000);
  const blank=await evaluate("document.querySelectorAll('.zg-scene-sudoku .zg-grid-cell:empty').length");
  await evaluate("(()=>{const e=document.querySelector('#setup-game-level');e.value='5';e.dispatchEvent(new Event('input'))})()");
  assert.equal(await evaluate("document.querySelector('.zg-scene-sudoku .zg-board-wrap select').value"),size,'Sudoku difficulty changed field size');
- assert(await evaluate("document.querySelectorAll('.zg-scene-sudoku .zg-grid-cell:empty').length")>=blank,'Sudoku difficulty did not change blanks');
+ await until("document.querySelectorAll('.zg-scene-sudoku .zg-grid-cell:empty').length>="+blank);
  assert(await evaluate("document.documentElement.scrollWidth<=innerWidth+2"),'Workshop horizontal overflow');
  const overlap=await evaluate("(()=>{const a=document.querySelector('#setup-fan-slot').getBoundingClientRect(),b=document.querySelector('.setup-difficulties').getBoundingClientRect();return a.bottom>b.top+2})()");
  assert(!overlap,'Workshop preview overlaps difficulty controls');
