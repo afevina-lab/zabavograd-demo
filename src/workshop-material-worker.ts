@@ -5,7 +5,7 @@ import {loadRuntimeLibrary} from './library-loader.ts';
 import {divideIntoSyllables} from './reading.ts';
 import {defaultFilters} from './model.ts';
 import {distinctCaptions} from './material-policy.ts';
-type Input={id:number;url:string;presets:TaskPreset[];level:1|2|3|4|5|6;min:number;max:number;syllMin:number;syllMax:number;from:number;to:number;pos:number;sounds:string;presentation:'pictures'|'words'};
+type Input={id:number;url:string;presets:TaskPreset[];level:1|2|3|4|5|6;min:number;max:number;syllMin:number;syllMax:number;from:number;to:number;pos:number;sounds:string;presentation:'pictures'|'words';additional?:TaskPreset[];exclusions?:TaskPreset[];groupRules?:{learning:Learning;filters?:TaskPreset['filters']}[]};
 type Row={id:string;word:string;syllables:string;image?:string;answer?:string;response?:Display;prompt?:Display;band?:number;number?:number};
 const scope=globalThis as unknown as {onmessage:((event:MessageEvent<Input>)=>void)|null;postMessage:(data:unknown)=>void};
 let library:Promise<Word[]>|undefined;
@@ -27,7 +27,9 @@ scope.onmessage=e=>{const m=e.data;void(async()=>{try{
   const targets=l.mode==='differentiation'&&l.sounds.length>1?[m.sounds,...l.sounds.slice(1).filter(s=>s!==m.sounds)]:[m.sounds];
   l=confirmSoundSelection({...l,sounds:targets,rules:{...l.rules,[m.sounds]:rule}});
  }
- const pool=learningPool(words,first.filters||defaultFilters,l);
+ const rules=(items:TaskPreset[]|undefined)=> (items||[]).map(p=>({learning:p.learning,filters:p.filters||defaultFilters}));
+ l={...l,additional:[...(l.additional||[]),...rules(m.additional)],exclusions:[...(l.exclusions||[]),...rules(m.exclusions)]};
+ const pool=m.groupRules?.length?[...new Map(m.groupRules.flatMap(g=>learningPool(words,g.filters||defaultFilters,{...g.learning,materialDifficulty:m.level,additional:[...(g.learning.additional||[]),...rules(m.additional)],exclusions:[...(g.learning.exclusions||[]),...rules(m.exclusions)]})).map(w=>[w.id,w])).values()]:learningPool(words,first.filters||defaultFilters,l);
  const speech=l.mode!=='math'&&l.mode!=='exercise'&&!l.contentKinds?.includes('letters');
  const candidates=pool.filter(w=>{if(!speech)return true;const n=w.label.length,s=w.syllableCount??(w.label.match(/[аеёиоуыэюя]/gi)||[]).length;return n>=m.min&&n<=m.max&&s>=m.syllMin&&s<=m.syllMax});
  const picture=m.presentation==='pictures'&&l.mode!=='math'&&l.mode!=='exercise';

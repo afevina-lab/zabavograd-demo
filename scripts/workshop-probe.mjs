@@ -35,11 +35,11 @@ export async function verifyWorkshop(api,width,height){
  await until("!document.querySelector('#setup-game-options').hidden");
  await evaluate("document.querySelector('[data-game-choice=\"6\"]').click()");
  await until("!!document.querySelector('.zg-scene-sudoku .zg-approved-art')");
- const size=await evaluate("document.querySelector('.zg-scene-sudoku .zg-board-wrap select').value");
+ const size=await evaluate("document.querySelector('.zg-scene-sudoku .zg-grid').getAttribute('aria-label')");
  await until("!document.querySelector('#setup-fan-slot').getAttribute('aria-busy')||document.querySelector('#setup-fan-slot').getAttribute('aria-busy')==='false'",45000);
  const blank=await evaluate("document.querySelectorAll('.zg-scene-sudoku .zg-grid-cell:empty').length");
  await evaluate("(()=>{const e=document.querySelector('#setup-game-level');e.value='5';e.dispatchEvent(new Event('input'))})()");
- assert.equal(await evaluate("document.querySelector('.zg-scene-sudoku .zg-board-wrap select').value"),size,'Sudoku difficulty changed field size');
+ assert.equal(await evaluate("document.querySelector('.zg-scene-sudoku .zg-grid').getAttribute('aria-label')"),size,'Sudoku difficulty changed field size');
  await until("document.querySelectorAll('.zg-scene-sudoku .zg-grid-cell:empty').length>="+blank);
  assert(await evaluate("document.documentElement.scrollWidth<=innerWidth+2"),'Workshop horizontal overflow');
  const overlap=await evaluate("(()=>{const a=document.querySelector('#setup-fan-slot').getBoundingClientRect(),b=document.querySelector('.setup-difficulties').getBoundingClientRect();return a.bottom>b.top+2})()");
