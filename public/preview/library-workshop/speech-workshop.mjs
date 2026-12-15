@@ -2,14 +2,14 @@ const el=id=>document.getElementById(id);
 const mk=(tag,text,parent)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(parent)parent.append(n);return n};
 const letters=[...'абвгдеёжзийклмнопрстуфхцчшщъыьэюя'];
 const roleLabels={agent:'кто / что действует',verb:'действие',patient:'объект действия',instrument:'инструмент',recipient:'получатель',location:'место',destination:'куда',source:'откуда',companion:'с кем',food:'пища',theme:'объект',material:'материал',attribute:'признак',noun:'предмет',part:'часть',whole:'целое',preposition:'предлог'};
-const modelLabels={frame:'грамматическая рамка',attribute:'признак + предмет','part-whole':'часть + целое',voice:'голос животного',food:'питание животного'};
+const modelLabels={frame:'грамматическая рамка',attribute:'признак + предмет','part-whole':'часть + целое',voice:'голос животного',food:'питание животного',material:'материал предмета',classification:'род — вид',description:'описание'};
 const clean=s=>String(s??'').toLocaleLowerCase('ru').replace(/\u0301/g,'');
 export function initSpeechWorkshop({openEntry}){
  let catalog=null,info=null,worker=null,serial=0,active=false,busy=false,items=[],lastOptions=null,lastMode=null,lastSeed=0,readyPromise=null,request=null;
  const groups={speechSounds:new Set(),speechExcludeSounds:new Set(),speechLetters:new Set(),speechExcludeLetters:new Set()};
  function chips(id,values){const parent=el(id),set=groups[id];parent.replaceChildren();for(const value of values){const b=mk('button',value,parent);b.type='button';b.setAttribute('aria-pressed',String(set.has(value)));b.onclick=()=>{set.has(value)?set.delete(value):set.add(value);b.setAttribute('aria-pressed',String(set.has(value)));changed()};}}
  function choices(id,rows,first){const select=el(id),old=select.value;select.replaceChildren();const initial=mk('option',first,select);initial.value='';for(const [v,label]of rows){const o=mk('option',label,select);o.value=v;}if([...select.options].some(o=>o.value===old))select.value=old;}
- function controls(){el('speechGenerate').disabled=busy||!info;el('speechMore').disabled=busy||!lastOptions||!items.length;el('speechCopy').disabled=!items.length;el('speechDownload').disabled=!items.length;}
+ function controls(){el('speechGenerate').disabled=busy||!info;el('speechReset').disabled=busy;el('speechReload').disabled=busy;el('speechMore').disabled=busy||!lastOptions||!items.length;el('speechCopy').disabled=!items.length;el('speechDownload').disabled=!items.length;}
  function changed(){lastOptions=null;controls();}
  function ranges(changedId){let min=+el('speechMin').value,max=+el('speechMax').value;if(min>max){if(changedId==='speechMin')el('speechMax').value=String(max=min);else el('speechMin').value=String(min=max);}el('speechMinOut').value=String(min);el('speechMaxOut').value=String(max);changed();}
  function source(){if(!info)return;const mode=el('speechMode').value,c=info.candidate;
@@ -33,6 +33,7 @@ export function initSpeechWorkshop({openEntry}){
  function render(){const root=el('speechResults');root.replaceChildren();const same=catalog&&info&&catalog.source_sha256===info.source;
   items.forEach((item,i)=>{const d=mk('details',undefined,root);d.className='speechRow';const s=mk('summary',undefined,d);mk('span',String(i+1),s).className='num';mk('span',item.text,s).className='utterance';mk('span',item.tokens.length+' сл. · '+(item.kind==='phrase'?'словосочетание':'предложение'),s).className='meta';
    d.addEventListener('toggle',()=>{if(!d.open||d.querySelector('.speechWords'))return;const w=mk('div',undefined,d);w.className='speechWords';for(const t of item.tokens){const b=mk('button',undefined,w);b.type='button';b.disabled=!same||!t.entryId;b.onclick=()=>openEntry(t.entryId);if(t.image&&t.image.startsWith('/assets/')&&!t.image.includes('..')){const im=mk('img',undefined,b);im.src=new URL('../../'+t.image.slice(1),location.href).href;im.alt='';im.loading='lazy';}mk('b',t.label,b);mk('small',roleLabels[t.role]||t.role,b);if(t.lemma&&t.lemma!==t.label)mk('small',t.lemma,b);mk('small',t.phonemes?.length?'['+t.phonemes.join(' ')+']':'фонетика не размечена',b);}
+   if(item.evidence?.length){const list=mk('ul',undefined,d);for(const e of item.evidence)mk('li',e.subject+' → '+e.type+' → '+e.object+(e.inherit?' (наследуемая связь)':''),list);}
    const p=mk('p',undefined,d);p.className='speechHint';p.textContent=(modelLabels[item.model]||'Модель')+(item.frameId?' · '+item.frameId:'')+(item.relationIds?.length?' · связи '+item.relationIds.join(', '):'')+' · '+(item.mode==='candidate'?'редакторский кандидат':'опубликованные данные');
    });
   });controls();
@@ -58,7 +59,7 @@ export function initSpeechWorkshop({openEntry}){
   readyPromise=send({type:'init',mode:'canonical',reload}).catch(e=>{readyPromise=null;el('speechStatus').textContent=e.message;});
   return readyPromise;
  }
- function options(){return {kind:el('speechKind').value,minWords:+el('speechMin').value,maxWords:+el('speechMax').value,limit:+el('speechLimit').value,maxAttempts:20000,anchorIds:el('speechWord').value?[el('speechWord').value]:[],targetSounds:[...groups.speechSounds],excludeSounds:[...groups.speechExcludeSounds],targetLetters:[...groups.speechLetters],excludeLetters:[...groups.speechExcludeLetters],soundPosition:el('speechPosition').value||undefined,allTargets:el('speechAllTargets').checked,maxAge:el('speechAge').value?+el('speechAge').value:undefined,category:el('speechCategory').value||undefined,categoryScope:el('speechScope').value,frameIds:el('speechFrame').value?[el('speechFrame').value]:[],expandAttributes:el('speechExpand').checked,includeGraphModels:true};}
+ function options(){return {kind:el('speechKind').value,minWords:+el('speechMin').value,maxWords:+el('speechMax').value,limit:+el('speechLimit').value,maxAttempts:20000,anchorIds:el('speechWord').value?[el('speechWord').value]:[],targetSounds:[...groups.speechSounds],excludeSounds:[...groups.speechExcludeSounds],targetLetters:[...groups.speechLetters],excludeLetters:[...groups.speechExcludeLetters],soundPosition:el('speechPosition').value||undefined,allTargets:el('speechAllTargets').checked,maxAge:el('speechAge').value?+el('speechAge').value:undefined,category:el('speechCategory').value||undefined,categoryScope:el('speechScope').value,frameIds:el('speechFrame').value?[el('speechFrame').value]:[],modelIds:el('speechModel').value?[el('speechModel').value]:[],expandAttributes:el('speechExpand').checked,includeGraphModels:true};}
  async function generate(more=false){
   if(busy||!info)return;
   const opt=more?lastOptions:options(),mode=more?lastMode:el('speechMode').value;if(!opt||!mode)return;
@@ -73,11 +74,11 @@ export function initSpeechWorkshop({openEntry}){
  }
  for(const id of ['speechMin','speechMax'])el(id).oninput=()=>ranges(id);
  for(const id of ['speechKind','speechMode'])el(id).onchange=()=>{frames();source();changed();};
- for(const id of ['speechCategory','speechScope','speechWord','speechFrame','speechAge','speechPosition','speechAllTargets','speechExpand','speechLimit'])el(id).onchange=changed;
- el('speechWordSearch').oninput=()=>{words();changed();};el('speechAuditQuery').oninput=audit;el('speechAuditStatus').onchange=audit;
+ for(const id of ['speechCategory','speechScope','speechWord','speechFrame','speechModel','speechAge','speechPosition','speechAllTargets','speechExpand','speechLimit'])el(id).onchange=changed;
+ el('speechModel').onchange=()=>{if(el('speechModel').value&&el('speechModel').value!=='frame')el('speechFrame').value='';changed();};el('speechFrame').onchange=()=>{if(el('speechFrame').value)el('speechModel').value='frame';changed();};el('speechWordSearch').oninput=()=>{words();changed();};el('speechAuditQuery').oninput=audit;el('speechAuditStatus').onchange=audit;
  el('speechReload').onclick=()=>{if(!busy){items=[];render();start(true);}};el('speechGenerate').onclick=()=>generate();el('speechMore').onclick=()=>generate(true);
  el('speechReset').onclick=()=>{for(const set of Object.values(groups))set.clear();if(info){chips('speechSounds',info.sounds);chips('speechExcludeSounds',info.sounds);chips('speechLetters',letters);chips('speechExcludeLetters',letters);}
-  for(const id of ['speechCategory','speechWord','speechWordSearch','speechAge','speechPosition','speechFrame'])el(id).value='';el('speechKind').value='sentence';el('speechScope').value='any';el('speechAllTargets').checked=false;el('speechExpand').checked=true;el('speechMin').value='2';el('speechMax').value='8';ranges('speechMin');frames();words();items=[];render();el('speechStatus').textContent='Условия сброшены.';};
+  for(const id of ['speechCategory','speechWord','speechWordSearch','speechAge','speechPosition','speechFrame','speechModel'])el(id).value='';el('speechKind').value='sentence';el('speechScope').value='any';el('speechAllTargets').checked=false;el('speechExpand').checked=true;el('speechMin').value='2';el('speechMax').value='8';ranges('speechMin');frames();words();items=[];render();el('speechStatus').textContent='Условия сброшены.';};
  el('speechCopy').onclick=async()=>{try{await navigator.clipboard.writeText(items.map(x=>x.text).join('\n'));el('speechStatus').textContent='Текст скопирован.';}catch{el('speechStatus').textContent='Копирование недоступно; используйте скачивание JSON.';}};
  el('speechDownload').onclick=()=>{const a=mk('a',undefined,document.body),url=URL.createObjectURL(new Blob([JSON.stringify({source_sha256:info.source,mode:lastMode,options:lastOptions,items},null,2)],{type:'application/json'}));a.href=url;a.download='zabavograd-speech.json';a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},1000);};
  return {activate(){if(!active){active=true;start();}else if(!info&&!busy)start();},setCatalog};
