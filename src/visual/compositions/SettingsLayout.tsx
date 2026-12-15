@@ -88,7 +88,10 @@ export function SettingsLayout({title,clearTask,sample,taskSearch,headerActions,
   const outside=(e:PointerEvent)=>{if(!dialog?.contains(e.target as Node)&&!trigger.current?.contains(e.target as Node))dismiss()};
   document.addEventListener('pointerdown',outside);return()=>document.removeEventListener('pointerdown',outside)
  },[catalog]);
- const leave=()=>{if(matchMedia('(min-width:781px) and (hover:hover) and (pointer:fine)').matches)closeTimer.current=window.setTimeout(dismiss,260)};
+ const leave=({pointerType}:{pointerType:string})=>{
+  if(pointerType!=='mouse'||innerWidth<=780)return;
+  cancelClose();closeTimer.current=window.setTimeout(dismiss,260);
+ };
  useEffect(()=>()=>{clearTimeout(closeTimer.current);clearTimeout(backTimer.current)},[]);
  const goBack=(i:number)=>{if(!history[i])return;clearTimeout(backTimer.current);setStep(history[i]);setHistory(history.slice(0,i))};
  const rootTitle=useMemo(()=>{

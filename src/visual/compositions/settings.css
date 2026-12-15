@@ -54,7 +54,7 @@
 .v-center{text-align:center}
 .v-sample-editor{order:-2}
 .v-sample-editor summary{cursor:pointer;list-style:none;color:var(--setup-ink);position:relative}
-.v-sample-hint{position:absolute;inset:auto 0 0;opacity:0;font-size:13px;color:var(--setup-accent)}
+.v-sample-hint{position:absolute;inset:auto 0 0;pointer-events:none;opacity:0;font-size:13px;color:var(--setup-accent)}
 .v-sample-editor summary:is(:hover,:focus-visible) .v-sample-hint{opacity:1}
 .v-sample-editor[open] .v-settings-body{margin:10px 0;text-align:left}
 .v-sample{position:relative;height:clamp(150px,32dvh,350px);container-type:size;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;color:var(--setup-type);isolation:isolate}
@@ -65,8 +65,10 @@
 .v-sample .v-card-surface:has(small,.v-sample-caption)>:is(img,svg:not(.v-sample-skin),.v-bounded-artwork){height:57%;margin-top:-10%}
 .v-sample .v-card-surface>strong{max-width:71%;max-height:70%;overflow:auto}
 .v-sample .v-card-surface>small,.v-sample-caption{position:absolute;bottom:13%;max-width:74%;font:700 clamp(11px,2.4cqw,17px)/1.1 Nunito,sans-serif}
-.v-sample-caption{background:#8882;border:1px dashed var(--setup-edge);border-radius:5px;color:#625f59;padding:3px 6px}
-.v-sample-caption[aria-pressed=true]{bottom:2%;font-size:11px;background:var(--setup-paper)}
+.v-sample-caption{cursor:pointer;background:#7772;border:1px dashed #8888;border-radius:6px;color:#625f59;padding:2px 5px;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;z-index:2}
+.v-sample-caption:hover,.v-sample-caption:focus-visible{background:var(--setup-tint);color:var(--setup-ink)}
+.v-sort-scene .v-sample-caption{font-size:clamp(10px,10cqw,14px);padding-inline:1px}
+.v-sample-caption[aria-pressed=true]{border:0;background:transparent;color:var(--setup-ink)}
 .v-sample[data-sample=memory] .v-card-surface{position:absolute;width:min(34%,76cqh);top:46%;left:50%;transform:translate(-50%,-50%) translate(var(--x,0%),var(--y,0%)) rotate(var(--angle,0deg));z-index:2}
 .v-sample[data-sample=memory] .v-card-surface:first-child{--x:-77%;--y:9%;--angle:-13deg;--lift:-94%;z-index:1}
 .v-sample[data-sample=memory] .v-sample-back{--x:77%;--y:9%;--angle:13deg;--lift:94%;z-index:1;font-size:min(15cqw,38cqh);color:#fff1c8}

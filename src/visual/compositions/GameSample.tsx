@@ -15,7 +15,12 @@ export function GameSample({cells,game,words,mode,caption,toggle,navigation,colu
   if(w.exercise)return <div className="v-sample-exercise"><ExerciseFace word={w} answer={second&&game!=='matching'}/></div>;
   if(!image||kind==='word'||kind==='words'||kind==='math')return <strong>{second&&game!=='matching'?answer||w.answer||label(w):label(w)}</strong>;
   if(kind==='outline'||kind==='silhouette')return <DerivedArtwork image={image} outline={kind==='outline'}/>;
-  return <><CardArtwork image={image} label={w.label}/>{caption&&(!toggle||!second)&&<small>{label(w)}</small>}</>;
+  const editable=toggle&&(game!=='memory'||!second);
+  return <><CardArtwork image={image} label={w.label}/>
+   {editable?<button type="button" className="v-sample-caption" aria-pressed={!!caption}
+    aria-label={caption?'Убрать подпись':'Добавить подпись'} title={caption?label(w):'Добавить подпись'}
+    onClick={e=>{e.preventDefault();e.stopPropagation();toggle()}}>{caption?label(w):'+ подпись'}</button>
+    :caption&&game!=='memory'&&<small>{label(w)}</small>}</>;
  }
  if(!first&&!cells?.length&&!columns)return <div className="v-sample">{text||'Выберите учебный материал'}</div>;
  const example=cells?.slice(1).find(item=>item.word)??cells?.[1];
@@ -27,13 +32,12 @@ export function GameSample({cells,game,words,mode,caption,toggle,navigation,colu
   return face(words[(column+row%block*(columns/block)+Math.floor(row/block))%columns],mode);
  }
  const [a,b]=mode.split('-'),memory=game==='memory';
- const captionControl=toggle&&<button type="button" className="v-sample-caption" aria-pressed={caption} onClick={e=>{e.preventDefault();toggle()}}>{caption?'− подпись':'+ подпись'}</button>;
  return <div className="v-sample" data-sample={game} data-speed={speed}>
  {columns&&rows?<><div className="v-cell-grid" style={{gridTemplateColumns:'repeat('+columns+',1fr)',aspectRatio:columns+'/'+rows}}>
  {Array.from({length:columns*rows},(_,i)=><div key={i}>{clue(i)}</div>)}</div><div className="v-cell-example">{example?.word?face(example.word,mode):example?.text||(first?face(first,mode):null)}{navigation&&<span className="v-route-example">{navigation}</span>}</div></>:
  <><SampleFrame>{face(first,memory&&a==='image'?b:a,memory&&a==='image')}</SampleFrame>
  {!memory&&!['sorting','conveyor'].includes(game)&&<span className="v-pair-arrow">{game==='matching'?'↔':'→'}</span>}
- {!['sorting','conveyor'].includes(game)&&<SampleFrame>{face(game==='matching'?words[1]||first:first,memory&&a==='image'?a:b,!memory||mode==='word-word')}{captionControl}</SampleFrame>}
+ {!['sorting','conveyor'].includes(game)&&<SampleFrame>{face(game==='matching'?words[1]||first:first,memory&&a==='image'?a:b,!memory||mode==='word-word')}</SampleFrame>}
  {memory&&<SampleFrame back>1</SampleFrame>}</>}
 
  </div>
