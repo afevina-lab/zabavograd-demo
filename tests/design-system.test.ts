@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {THEMES,THEME_IDS,assetUrl,asThemeId,themeAttributes,themeVars,soundFile} from '../src/design-system/themes.ts';
+import {CARD_CORNERS,THEMES,THEME_IDS,assetUrl,asThemeId,themeAttributes,themeVars,soundFile} from '../src/design-system/themes.ts';
 import {MOTION} from '../src/design-system/motion.ts';
 test('Every theme has one complete, validated visual configuration',()=>{
  assert.deepEqual([...THEME_IDS],['neutral','forest','space','children-room']);
@@ -12,6 +12,8 @@ test('Every theme has one complete, validated visual configuration',()=>{
   assert.equal(a['data-scene-motion'],t.scene.motion);
   assert.equal(a['data-toolbar-art'],t.toolbarArt?'illustrated':'kit');
   assert.equal(vars['--ui-accent'],t.palette.accent);
+  assert.equal(vars['--v-card-corner'],'url("/demo/assets/card-corners/'+CARD_CORNERS[id].file+'")');
+  assert.equal(vars['--v-corner-size'],CARD_CORNERS[id].size+'px');
   assert.equal(vars['--zg-match-duration'],`${MOTION.matchMs}ms`);
   assert.match(String(vars['--zg-award-stars-image']),/\/demo\/assets\/rewards\/star\.webp/);
   assert.match(String(vars['--skin-panel']),/\/demo\/assets\/theme-ui\/panels\//);
@@ -61,3 +63,8 @@ test('BASE_URL and audio are independent of game templates',()=>{
 });
 
 test('space retains both planets and independent floating and rotation',()=>{const blue=THEMES.space.scene.sprites.find(s=>s.id==='planet-blue')!;const rings=THEMES.space.scene.sprites.find(s=>s.id==='planet-rings')!;assert(rings.src.endsWith('/planet.webp'));assert.equal(rings.motion,'float');assert.equal(blue.motion,'float');assert(blue.spinMs!>0);assert.equal(THEMES.space.scene.motion,'drift');});
+
+test('Each theme has a distinct local corner and shared preview timing',()=>{
+ assert.equal(new Set(THEME_IDS.map(id=>CARD_CORNERS[id].file)).size,THEME_IDS.length);
+ assert(MOTION.previewTravelMs>MOTION.previewFastTravelMs&&MOTION.previewFastTravelMs>0);
+});

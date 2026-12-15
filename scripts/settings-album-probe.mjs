@@ -51,8 +51,8 @@ export async function verifySettingsAlbum(api){
  await evaluate("document.querySelector('input[aria-label=\"Поиск задачи\"]').focus()");await cmd('Input.insertText',{text:'грибы'});await until("[...document.querySelectorAll('.v-task-suggestions button')].some(e=>e.querySelector('strong')?.textContent==='Грибы')");await evaluate("[...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent==='Грибы').click()");
  await until("!!document.querySelector('.v-sample-caption')",40000);
  assert.equal(await evaluate("document.querySelectorAll('.v-sample .v-card-surface').length"),3);
- assert.equal(await evaluate("document.querySelectorAll('.v-sample-skin use').length"),12);
- assert(await evaluate("!!document.querySelector('.v-sample-face .v-sample-caption')&&!!document.querySelector('.v-sample-back .v-sample-skin')"));
+ assert.equal(await evaluate("document.querySelectorAll('.v-sample .v-card-skin use').length"),12);
+ assert(await evaluate("!!document.querySelector('.v-sample-face .v-sample-caption')&&!!document.querySelector('.v-sample-back .v-card-skin')"));
  assert(await evaluate("Array.from(document.querySelectorAll('.v-sample-caption')).every(e=>e.offsetWidth>0&&(e.ariaPressed==='true'||e.textContent==='+ подпись'))"));
  const caption=await evaluate("document.querySelector('.v-sample-caption').ariaPressed");
  await evaluate("document.querySelector('.v-sample-caption').click()");

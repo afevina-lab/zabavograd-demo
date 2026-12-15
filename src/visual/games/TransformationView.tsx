@@ -1,3 +1,4 @@
+import {CardSkin} from '../primitives/CardSkin.tsx';
 import {CardSurface} from '../primitives/Card.tsx';
 import {visualClasses} from '../primitives/classNames.ts';
 import type {ReactNode} from 'react';
@@ -10,7 +11,7 @@ export function TransformationView({scene,phase,count,small,children,programmati
  return <div className={classNames.root} data-scene={programmatic?'flip':scene.kind} data-programmatic={programmatic} data-phase={phase}>
   {scene.background&&<img className={classNames.background} src={scene.background} alt=""/>}
   <div className={classNames.chamber}>
-   {!programmatic&&(scene.kind==='flip'?<><img className={classNames.back+' '+classNames.flipBack} src={scene.back} alt=""/><img className={classNames.back+' '+classNames.flipFront} src={scene.frame} alt=""/></>:scene.back&&<img className={classNames.back} src={scene.back} alt=""/>)}
+   {!programmatic&&(scene.kind==='flip'?<><CardSkin back className={classNames.back+' '+classNames.flipBack}/><CardSkin className={classNames.back+' '+classNames.flipFront}/></>:scene.back&&<img className={classNames.back} src={scene.back} alt=""/>)}
    <div className={classNames.content} data-count={count} data-small={small} aria-live="polite">{programmatic?<CardSurface surface="programmatic" className="v-transformation-programmatic">{children}</CardSurface>:children}</div>
    {!programmatic&&scene.kind==='rays'&&<div className={classNames.rays} aria-hidden="true"/>}
    {!programmatic&&scene.glass&&<img className={classNames.glass} src={scene.glass} alt=""/>}
