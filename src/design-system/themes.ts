@@ -125,11 +125,19 @@ const settingsPalette:Record<ThemeId,string[]>={
 };
 const settingsTokens='paper light mid dark accent tint rim gold edge ink thumb deep card cant sheet type line track stroke'.split(' ');
 
+// Plotcaster vectors, measured on the workshop's 240-unit canvas.
+export const CARD_CORNERS:Record<ThemeId,{file:string;size:number}>={
+ forest:{file:'plotcaster-oak.svg',size:34.167},
+ space:{file:'plotcaster-sparkle.svg',size:61.83},
+ neutral:{file:'plotcaster-engraving.svg',size:37.83},
+ 'children-room':{file:'plotcaster-confetti.svg',size:45.331}
+};
 export function themeVars(id:ThemeId,base='/'):CSSProperties{
  const t=THEMES[id],p=t.palette,c=t.skin,frame=CARD_FRAMES[id==='children-room'?'neutral':id];
  const kit=(dir:string,name:string)=>url(`assets/theme-ui/${dir}/${name}.webp`,base);
  return {
   ...Object.fromEntries(settingsTokens.map((key,i)=>['--setup-'+key,settingsPalette[id][i]])),
+  '--v-card-corner':url('assets/card-corners/'+CARD_CORNERS[id].file,base),'--v-corner-size':CARD_CORNERS[id].size+'px',
   '--v-card-slice-percent':frame.slice*100+'%','--v-card-slice-ratio':String(frame.slice),'--v-card-safe-ratio':String(frame.safe),
   '--ui-accent':p.accent,'--ui-deep':p.deep,'--ui-pale':p.pale,
   ...setupSurfaces[id],'--ui-positive':'#38852f','--ui-positive-soft':'#6fc85e35','--ui-required':'#c63b32','--ui-required-dark':'#86281f','--ui-outline':p.outline,'--ui-text':p.text,'--ui-paper':p.paper,

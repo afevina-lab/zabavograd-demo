@@ -59,10 +59,8 @@
 .v-sample-editor[open] .v-settings-body{margin:10px 0;text-align:left}
 .v-sample{position:relative;height:clamp(150px,32dvh,350px);container-type:size;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;color:var(--setup-type);isolation:isolate}
 .v-sample .v-card-surface{width:min(37%,85cqh);height:auto;aspect-ratio:1;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:0;overflow-wrap:anywhere;filter:drop-shadow(0 5px 5px #34230744);font:750 clamp(14px,4cqw,26px)/1.1 Akt,sans-serif}
-.v-sample .v-card-surface::before{content:none}
-.v-sample .v-sample-skin{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.v-sample .v-card-surface>:is(img,svg:not(.v-sample-skin),canvas,.v-bounded-artwork){flex:none;width:73%;height:73%;object-fit:contain}
-.v-sample .v-card-surface:has(small,.v-sample-caption)>:is(img,svg:not(.v-sample-skin),.v-bounded-artwork){height:57%;margin-top:-10%}
+.v-sample .v-card-surface>:is(img,svg:not(.v-card-skin),canvas,.v-bounded-artwork){flex:none;width:73%;height:73%;object-fit:contain}
+.v-sample .v-card-surface:has(small,.v-sample-caption)>:is(img,svg:not(.v-card-skin),.v-bounded-artwork){height:57%;margin-top:-10%}
 .v-sample .v-card-surface>strong{max-width:71%;max-height:70%;overflow:auto}
 .v-sample .v-card-surface>small,.v-sample-caption{position:absolute;bottom:13%;max-width:74%;font:700 clamp(11px,2.4cqw,17px)/1.1 Nunito,sans-serif}
 .v-sample-caption{cursor:pointer;background:#7772;border:1px dashed #8888;border-radius:6px;color:#625f59;padding:2px 5px;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;z-index:2}

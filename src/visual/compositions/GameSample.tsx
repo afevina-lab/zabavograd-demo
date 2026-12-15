@@ -1,7 +1,7 @@
 import {readingLabel} from '../../reading.ts';
 import {useSettingsAlbum} from '../../settings/SettingsAlbumContext.tsx';
 import type {Word} from '../../material-types.ts';
-import {SampleFrame} from './SampleFrame.tsx';
+import {CardSurface} from '../primitives/Card.tsx';
 import {CardArtwork} from '../../CardArtwork.tsx';
 import {DerivedArtwork} from '../../design-system/DerivedArtwork.tsx';
 import {ExerciseFace} from '../../ExerciseFace.tsx';
@@ -35,10 +35,10 @@ export function GameSample({cells,game,words,mode,caption,toggle,navigation,colu
  return <div className="v-sample" data-sample={game} data-speed={speed}>
  {columns&&rows?<><div className="v-cell-grid" style={{gridTemplateColumns:'repeat('+columns+',1fr)',aspectRatio:columns+'/'+rows}}>
  {Array.from({length:columns*rows},(_,i)=><div key={i}>{clue(i)}</div>)}</div><div className="v-cell-example">{example?.word?face(example.word,mode):example?.text||(first?face(first,mode):null)}{navigation&&<span className="v-route-example">{navigation}</span>}</div></>:
- <><SampleFrame>{face(first,memory&&a==='image'?b:a,memory&&a==='image')}</SampleFrame>
+ <><CardSurface className="v-sample-face">{face(first,memory&&a==='image'?b:a,memory&&a==='image')}</CardSurface>
  {!memory&&!['sorting','conveyor'].includes(game)&&<span className="v-pair-arrow">{game==='matching'?'↔':'→'}</span>}
- {!['sorting','conveyor'].includes(game)&&<SampleFrame>{face(game==='matching'?words[1]||first:first,memory&&a==='image'?a:b,!memory||mode==='word-word')}</SampleFrame>}
- {memory&&<SampleFrame back>1</SampleFrame>}</>}
+ {!['sorting','conveyor'].includes(game)&&<CardSurface className="v-sample-face">{face(game==='matching'?words[1]||first:first,memory&&a==='image'?a:b,!memory||mode==='word-word')}</CardSurface>}
+ {memory&&<CardSurface className="v-sample-back" back>1</CardSurface>}</>}
 
  </div>
 }
