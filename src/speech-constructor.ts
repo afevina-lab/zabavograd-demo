@@ -54,30 +54,49 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames)
   for(const frame of shuffled(data.frames,seed)){
    const v=index.get(frame.verb_id);if(!verb(v))continue;
    const agent=frame.roles.find(r=>r.role==='agent');
-   const required=frame.roles.filter(r=>r.required&&r.role!=='agent');
-   // v1 supports one dependent role at a time; it never drops required roles
-   // of a multi-role frame or combines separate frames for the same verb.
-   if(required.length>1)continue;
    if(kind==='sentence'&&(!agent||agent.case!=='nom'||agent.preposition))continue;
-   if(kind==='phrase'&&required.length!==1)continue;
-   const role=required[0];
+   const dependents=frame.roles.filter(r=>r.role!=='agent');
+   // The reviewed situation is the unit of compatibility. Never merge roles
+   // of independent frames. Optional slots may be omitted, required ones may not.
+   if(kind==='phrase'&&!dependents.length)continue;
+   const action=token(v,kind==='sentence'?v.inflections?.present_3sg:v.label,'verb');
+   if(!action)continue;
    const subjects=kind==='sentence'?shuffled(agent!.allowed_entry_ids,seed):[null];
-   const objects=role?shuffled(role.allowed_entry_ids,seed):[null];
-   for(const subjectId of subjects)for(const objectId of objects){
-    const subject=subjectId?index.get(subjectId):undefined,object=objectId?index.get(objectId):undefined;
+   function* expand(at:number,tokens:SpeechToken[],used:Set<string>,n:number):Generator<SpeechItem|null>{
+    if(at===dependents.length){
+     if(kind==='phrase'&&!n){yield null;return;}
+     yield {kind,text:format(tokens,kind),tokens,frameId:frame.id};return;
+    }
+    const role=dependents[at];
+    if(!role.required)yield* expand(at+1,tokens,used,n);
+    for(const id of shuffled(role.allowed_entry_ids,seed+at)){
+     if(used.has(id)){yield null;continue;}
+     const object=index.get(id);
+     const t=noun(object)?nominal(object,role.case,role.role):undefined;
+     if(!t){yield null;continue;}
+     const p=preposition(role.preposition);
+     if(role.preposition&&!p){yield null;continue;}
+     // Check the known food graph when a reviewed food role supplies a recipient.
+     // A positive but non-typical relation does not enter ordinary generation.
+     // Absence of a relation is not proof of impossibility: the explicit
+     // independently reviewed situation can still authorize its own participants.
+     const eater=tokens.find(x=>x.role==='recipient'||x.role==='patient');
+     if(role.role==='food'&&eater){
+      const links=index.get(eater.entryId)?.relations?.filter(x=>x.type==='eats')||[];
+      if(links.length&&!links.some(x=>x.targetId===id&&x.characteristicness==='characteristic')){yield null;continue;}
+     }
+     yield* expand(at+1,[...tokens,...(p?[p]:[]),t],new Set([...used,id]),n+1);
+    }
+   }
+   for(const subjectId of subjects){
     const tokens:SpeechToken[]=[];
     if(kind==='sentence'){
-     if(!noun(subject)){yield null;continue;}
-     const t=nominal(subject,'nom','agent');if(!t){yield null;continue;}tokens.push(t);
+     const subject=subjectId?index.get(subjectId):undefined;
+     const t=noun(subject)?nominal(subject,'nom','agent'):undefined;
+     if(!t){yield null;continue;}tokens.push(t);
     }
-    const action=token(v,kind==='sentence'?v.inflections?.present_3sg:v.label,'verb');
-    if(!action){yield null;continue;}tokens.push(action);
-    if(role){
-     if(!noun(object)){yield null;continue;}
-     const t=nominal(object,role.case,role.role);if(!t){yield null;continue;}
-     const p=preposition(role.preposition);if(p)tokens.push(p);tokens.push(t);
-    }
-    yield {kind,text:format(tokens,kind),tokens,frameId:frame.id};
+    tokens.push(action);
+    yield* expand(0,tokens,new Set(subjectId?[subjectId]:[]),0);
    }
   }
   if(kind==='phrase')for(const w of shuffled(attrs,seed)){
