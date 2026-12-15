@@ -18,7 +18,7 @@
 <fieldset class="speechBox"><legend>Речевой материал</legend>
 <label>Тип<select id="speechKind"><option value="sentence">Предложения</option><option value="phrase">Словосочетания</option><option value="both">И то и другое</option></select></label>
 <div>Длина, включая предлоги</div><div class="speechRange"><label for="speechMin">От</label><input id="speechMin" type="range" min="2" max="16" value="2"><output id="speechMinOut" for="speechMin">2</output></div><div class="speechRange"><label for="speechMax">До</label><input id="speechMax" type="range" min="2" max="16" value="8"><output id="speechMaxOut" for="speechMax">8</output></div>
-<label>Грамматическая модель<select id="speechFrame"><option value="">Все модели</option></select></label>
+<label>Вид конструкции<select id="speechModel"><option value="">Любой</option><option value="frame">Действие и его участники</option><option value="attribute">Предмет и признак</option><option value="part-whole">Часть и целое</option><option value="material">Материал предмета</option><option value="classification">Род и вид</option><option value="description">Описание</option><option value="voice">Голоса животных</option><option value="food">Питание животных</option></select></label><label>Грамматическая модель<select id="speechFrame"><option value="">Все модели</option></select></label>
 <label class="check"><input id="speechExpand" type="checkbox" checked> Распространять типичными признаками</label>
 <label>Сложность лексики<select id="speechAge"><option value="">Без ограничений</option><option value="3">Очень простая (до 3 лет)</option><option value="5">Простая (до 5 лет)</option><option value="7">Средняя (до 7 лет)</option><option value="12">Сложная (до 12 лет)</option></select></label>
 </fieldset>
@@ -29,7 +29,7 @@
 </fieldset>
 <fieldset class="speechBox"><legend>Звуки</legend><div class="speechHint">Целевые звуки</div><div id="speechSounds" class="speechChips"></div>
 <label>Позиция звука в слове<select id="speechPosition"><option value="">Любая</option><option value="начало">Начало</option><option value="середина">Середина</option><option value="конец">Конец</option></select></label>
-<details><summary>Исключить звуки</summary><div id="speechExcludeSounds" class="speechChips exclude"></div></details><p class="speechHint">Мягкость обозначена апострофом. Поиск идёт по фонетике реальной словоформы.</p></fieldset>
+<details><summary>Исключить звуки</summary><div id="speechExcludeSounds" class="speechChips exclude"></div></details><p class="speechHint">Мягкость обозначена апострофом. Целевой звук должен быть размечен в реальной словоформе. При исключениях нужна фонетика всех слов.</p></fieldset>
 <fieldset class="speechBox"><legend>Буквы</legend><div class="speechHint">Целевые буквы</div><div id="speechLetters" class="speechChips"></div>
 <details><summary>Исключить буквы</summary><div id="speechExcludeLetters" class="speechChips exclude"></div></details><label class="check"><input id="speechAllTargets" type="checkbox"> Все выбранные звуки / буквы должны встречаться</label><p class="speechHint">Звуковые, буквенные и лексические условия можно сочетать.</p></fieldset>
 </div>
