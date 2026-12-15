@@ -7,7 +7,7 @@ import type {Word} from '../src/material-types.ts';
 const require=createRequire(import.meta.url);
 const {readSource}=require('../scripts/library-source.cjs');
 const store=require('../scripts/library-store.cjs');
-const {stage,plan}=require('../scripts/grammar-stage-reviewed-situations.cjs');
+const {stage}=require('../scripts/grammar-stage-reviewed-situations.cjs');
 const {validateFrames}=require('../scripts/grammar-review.cjs');
 
 test('stage reviewed situations against the actual canonical source; preserve all entries and relations',()=>{
@@ -15,9 +15,9 @@ test('stage reviewed situations against the actual canonical source; preserve al
  const report=stage(current);
  assert(report.reviewed>=10);
  assert(report.added>=0);
- const projected=plan(current.db);
+ const projected={...current.db,speech_frames:[...current.db.speech_frames,...report.added_frames]};
  const words=JSON.parse(fs.readFileSync('public/library.json','utf8')) as Word[];
- const g=createSpeechConstructor(words,validateFrames(projected.db));
+ const g=createSpeechConstructor(words,validateFrames(projected));
  const sample=g.generate({kind:'sentence',limit:200,maxAttempts:20000,seed:3});
  assert(sample.items.length>0,'Expected at least one sentence with real word forms');
  assert(sample.items.every(x=>!(/хлеб.*ножницами|бумагу.*ножом|кошку.*утюгом|рубашку.*гладит.*рукой/.test(x.text))));
