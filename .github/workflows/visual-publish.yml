@@ -143,7 +143,7 @@ jobs:
         run: |
           case "${{ needs.plan.outputs.kind }}" in
             ui) node node_modules/vite/bin/vite.js build --base /zabavograd-demo/ ;;
-            data) mkdir dist; rsync -a --exclude=.git _published/ dist/; for f in library.json semantic-graph.json grammar-frames.json library.json.gz semantic-graph.json.gz grammar-frames.json.gz; do cp "public/$f" "dist/$f"; done; mkdir -p dist/task-catalogs; rsync -a public/task-catalogs/ dist/task-catalogs/ ;;
+            data) mkdir dist; rsync -a --exclude=.git _published/ dist/; for f in library.json semantic-graph.json grammar-frames.json library.json.gz semantic-graph.json.gz grammar-frames.json.gz; do cp "public/$f" "dist/$f"; done; mkdir -p dist/task-catalogs dist/preview/library-workshop; rsync -a public/task-catalogs/ dist/task-catalogs/; cp public/preview/library-workshop/speech-preview.json{,.gz} dist/preview/library-workshop/ ;;
             static) mkdir dist; rsync -a --exclude=.git _published/ dist/; rsync -a public/ dist/ ;;
           esac
           if [ "${{ needs.plan.outputs.kind }}" != data ]; then python scripts/prepare-card-skins.py dist; fi
@@ -151,7 +151,7 @@ jobs:
           import fs from 'node:fs';import {createHash} from 'node:crypto';
           const p=JSON.parse(fs.readFileSync('ci-plan.json'));
           if(p.build){const f='dist/index.html';fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace('</head>','<meta name="zabavograd-ui-release" content="'+p.source_commit+'"></head>'))}
-          const hashes=Object.fromEntries(['library.json','semantic-graph.json','grammar-frames.json'].map(f=>[f,createHash('sha256').update(fs.readFileSync('dist/'+f)).digest('hex')]));
+          const hashes=Object.fromEntries(['library.json','semantic-graph.json','grammar-frames.json','preview/library-workshop/speech-preview.json','preview/library-workshop/index.html','preview/library-workshop/workshop.mjs','preview/library-workshop/speech-workshop.mjs','preview/library-workshop/speech-worker.js'].map(f=>[f,createHash('sha256').update(fs.readFileSync('dist/'+f)).digest('hex')]));
           const images=p.paths.filter(f=>f.startsWith('public/assets/words/')&&f.endsWith('.webp')&&fs.existsSync('dist/'+f.slice(7)));
           for(const batch of p.paths.filter(f=>/^editorial\/image-batches\/[^/]+\.json$/.test(f)&&fs.existsSync(f))){
             const library=JSON.parse(fs.readFileSync('dist/library.json'));
