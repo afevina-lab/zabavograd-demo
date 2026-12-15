@@ -31,7 +31,8 @@ export async function verifySettingsAlbum(api){
  await move('.v-task-tile:nth-child(2)');await until("!!document.querySelector('.v-parent')");
  await new Promise(resolve=>setTimeout(resolve,510));
  assert(await evaluate("document.querySelector('.v-task-path strong').textContent==='Окружающий мир'"));
- await move('.v-parent button:first-child');await until("!document.querySelector('.v-parent')");
+ assert(await evaluate("(()=>{const p=document.querySelector('.v-parent'),c=document.querySelector('.v-current'),g=c.querySelector('.v-task-tiles'),r=p.getBoundingClientRect(),b=c.getBoundingClientRect(),a=p.querySelector('[data-anchor]').getBoundingClientRect();return b.left<r.right&&b.top<r.bottom&&b.right>r.left&&b.bottom>r.top&&(a.top<b.top||a.left<b.left||a.right>b.right||a.bottom>b.bottom)&&g.scrollHeight<=g.clientHeight+1&&g.scrollWidth<=g.clientWidth+1})()"),'The child overlaps the parent, keeps its anchor visible and fits the world categories');
+ await move('.v-parent .v-level-title');await until("!document.querySelector('.v-parent')");
  }
  await cmd('Input.dispatchMouseEvent',{type:'mouseMoved',x:2,y:2});await until("!document.querySelector('.v-task-catalog')");
   await evaluate("document.querySelector('.v-task-trigger').click()");

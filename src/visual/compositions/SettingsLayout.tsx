@@ -1,4 +1,3 @@
-import {CardArtwork} from '../../CardArtwork.tsx';
 import {SavedPickerContext} from '../../settings/SettingsAlbumContext.tsx';
 import {Children,cloneElement,isValidElement,useEffect,useId,useRef,useMemo,useState,type ComponentProps,type ReactElement,type ReactNode} from 'react';
 import {SettingsTitle,PanelTitle} from './SettingsTitle.tsx';
@@ -37,7 +36,7 @@ export function SettingsLayout({title,clearTask,sample,taskSearch,headerActions,
  const [supportsSaved,setSupportsSaved]=useState(false),[savedOpen,setSavedOpen]=useState(false);
  const album=useSettingsAlbum(),titleId=useId(),[catalog,setCatalog]=useState(false),[parts,setParts]=useState<TaskPreset[]>(()=>taskMetadata.get(album?.game||'sudoku')?.parts||[]),[editor,setEditor]=useState<'main'|'additional'|'exclusions'>('main'),[chosen,setChosen]=useState(()=>taskMetadata.get(album?.game||'sudoku')?.title||''),[note,setNote]=useState('');
  const [topicContext,setTopicContext]=useState<TaskPreset|undefined>(()=>album?taskMetadata.get(album.game)?.topic:undefined);
- const [step,setStep]=useState<{nodes:CatalogNode[];selected:string[];picked:TaskPreset[];title:string;topicLabels?:string[]}|null>(null),[history,setHistory]=useState<NonNullable<typeof step>[]>([]),[selectedLabels,setSelectedLabels]=useState<string[]>(()=>album?taskMetadata.get(album.game)?.labels||[]:[]),[chosenId,setChosenId]=useState(()=>taskMetadata.get(album?.game||'sudoku')?.id||''),[gameChange,setGameChange]=useState<{game:string;targetId:string|null;compatible:boolean;removed:string[]}|null>(null);
+ const [step,setStep]=useState<{nodes:CatalogNode[];selected:string[];picked:TaskPreset[];title:string;anchor?:string;topicLabels?:string[]}|null>(null),[history,setHistory]=useState<NonNullable<typeof step>[]>([]),[selectedLabels,setSelectedLabels]=useState<string[]>(()=>album?taskMetadata.get(album.game)?.labels||[]:[]),[chosenId,setChosenId]=useState(()=>taskMetadata.get(album?.game||'sudoku')?.id||''),[gameChange,setGameChange]=useState<{game:string;targetId:string|null;compatible:boolean;removed:string[]}|null>(null);
  const search=isValidElement(taskSearch)?taskSearch as ReactElement<ComponentProps<typeof TaskSearch>>:null;
  const words=album?.words||search?.props.words||[];
  const game=album?.game||search?.props.game||'memory',catalogData=useTaskCatalog(game);
@@ -54,7 +53,7 @@ export function SettingsLayout({title,clearTask,sample,taskSearch,headerActions,
  const manualWords=album?.manualSelection||learning?.selectionMode==='approved'&&!!learning.approvedWordIds?.length;const ready=hasTask&&!waitingLibrary&&(!album||(manualWords||album.material!==null||!!learning?.materialDifficulty)&&(album.game==='maze'||album.play!==null||!!learning?.gameDifficulty));
  useEffect(()=>{if(chosenId)taskMetadata.set(album?.game||'sudoku',{id:chosenId,title:chosen,labels:selectedLabels,parts,topic:topicContext})},[album?.game,chosenId,chosen,selectedLabels,topicContext,parts]);
  const materialSections=material??body??primary,taskSections=task??secondary,ruleSections=rules;
- const choose=(p:TaskPreset,list=[p])=>{clearTimeout(backTimer.current);setParts(list);setStep(null);setHistory([]);if(game==='sorting'||libraryNeededForLearning(p.learning))requestLibrary();setTopicContext(p.kind==='topic'&&p.learning.mode==='lexical'&&worldTopic(p.id.slice('category:'.length))?p:undefined);search?.props.onPick(structuredClone(p));album?.taskSelected();setChosen(p.title);setChosenId(p.id);setSelectedLabels([]);setNote('');setCatalog(false);setEditor('main');};
+ const choose=(p:TaskPreset,list=[p])=>{setParts(list);setStep(null);setHistory([]);if(game==='sorting'||libraryNeededForLearning(p.learning))requestLibrary();setTopicContext(p.kind==='topic'&&p.learning.mode==='lexical'&&worldTopic(p.id.slice('category:'.length))?p:undefined);search?.props.onPick(structuredClone(p));album?.taskSelected();setChosen(p.title);setChosenId(p.id);setSelectedLabels([]);setNote('');setCatalog(false);setEditor('main');};
 
  const topicActions=useScopedTopicPresets(topicContext,presets,words,!catalog&&editor==='main');
  const activeTopicAction=topicContext&&topicActions.find(p=>p.learning.exercise?.task===learning?.exercise?.task);
@@ -62,7 +61,7 @@ export function SettingsLayout({title,clearTask,sample,taskSearch,headerActions,
  const advanceCatalog=(nodes=current.nodes.filter(n=>current.selected.includes(n.id)),state=current)=>{if(!nodes.length)return;
 
  const picked=[...state.picked,...nodes.filter(n=>!n.children.length&&n.preset).map(n=>n.preset!)],children=nodes.flatMap(n=>n.children);
- if(children.length){const next={nodes:children,selected:[],picked,title:sharedTaskTitle(nodes,state.title)};setHistory(h=>[...h,state]);setStep(next);const active=children.filter(n=>n.preset||n.children.length);if(children.length===1&&active.length===1&&active[0].topic)advanceCatalog(active,next);return;}
+ if(children.length){const next={nodes:children,selected:[],picked,title:sharedTaskTitle(nodes,state.title)};setHistory(h=>[...h,{...state,anchor:nodes[0].id}]);setStep(next);const active=children.filter(n=>n.preset||n.children.length);if(children.length===1&&active.length===1&&active[0].topic)advanceCatalog(active,next);return;}
  const label=picked.length===1&&nodes.length===1?nodes[0].title:sharedTaskTitle(picked.map(p=>({id:presetPath(p).join('/'),title:p.title,children:[]})),current.title),preset=combineTaskPresets(picked,label);
  if(preset){choose(preset,picked);setChosen(label);setSelectedLabels(state.topicLabels||picked.map(p=>p.title));return;}
  setHistory(h=>[...h,current]);setStep({nodes:picked.map(p=>({id:p.id,title:p.title,preset:p,children:[],picture:current.nodes.find(n=>n.preset?.id===p.id)?.picture||tree.picture})),selected:[],picked:[],title:'Выберите учебную задачу'});
@@ -72,9 +71,9 @@ export function SettingsLayout({title,clearTask,sample,taskSearch,headerActions,
  const finishGameChange=(change:NonNullable<typeof gameChange>)=>{if(album)sessionStorage.setItem('zg-settings-task-transfer',JSON.stringify({game:change.game,id:change.targetId||'',title:change.compatible?chosen:'',labels:change.compatible?selectedLabels:[],learning:change.compatible?learning:{mode:'any',sounds:[],rules:{},preferShared:false},filters:change.compatible?album.filters:{},material:change.compatible?album.material:null,play:album.play}));const url=new URL(location.href);url.searchParams.set('game',change.game);location.assign(url)};
  const changeGame=async(game:string)=>{if(game===album?.game)return;let candidates:TaskPreset[];try{candidates=(await loadTaskCatalog(game as Mechanic)).presets}catch{setNote('Не удалось загрузить задачи выбранной игры. Повторите попытку.');return}const target=candidates.find(p=>p.id===chosenId)||candidates.find(p=>p.learning.mode==='exercise'&&p.learning.exercise?.task===learning?.exercise?.task&&learning?.mode==='exercise')||candidates.find(p=>p.learning.mode===learning?.mode&&p.learning.mode!=='exercise'&&(p.learning.mode!=='lexical'||p.learning.categoryPaths?.some(t=>learning?.categoryPaths?.includes(t))))||null,compatible=!hasTask||!!target,removed:string[]=[];if(hasTask&&!target){removed.push('Учебная задача: '+taskTitle);if(selectedLabels.length)removed.push('Подтемы: '+selectedLabels.join(', '));if(learning?.sounds.length)removed.push('Звуки: '+learning.sounds.map(s=>s.toUpperCase()).join(', '));const positions=[...new Set((learning?.sounds||[]).flatMap(s=>learning?.rules?.[s]?.positions||[]))];if(positions.length)removed.push('Позиции звуков: '+positions.join(', '));if(album&&album.filters.types.length<15)removed.push('Слоговые типы: '+album.filters.types.join(', '));if(learning?.excludedSounds?.length)removed.push('Исключённые звуки: '+learning.excludedSounds.join(', '));if(learning?.categoryPaths?.length)removed.push('Тематические ограничения: '+learning.categoryPaths.map(p=>p.split('/').at(-1)).join(', '));}const change={game,targetId:target?.id||null,compatible,removed};if(removed.length)setGameChange(change);else finishGameChange(change)};
 
- const trigger=useRef<HTMLButtonElement>(null),closeTimer=useRef(0),backTimer=useRef(0);
+ const trigger=useRef<HTMLButtonElement>(null),closeTimer=useRef(0);
  const cancelClose=()=>clearTimeout(closeTimer.current);
- const dismiss=()=>{cancelClose();clearTimeout(backTimer.current);setCatalog(false)};
+ const dismiss=()=>{cancelClose();setCatalog(false)};
  const open=()=>{
   cancelClose();
   const button=trigger.current,frame=button?.closest<HTMLElement>('.v-settings');
@@ -92,8 +91,8 @@ export function SettingsLayout({title,clearTask,sample,taskSearch,headerActions,
   if(pointerType!=='mouse'||innerWidth<=780)return;
   cancelClose();closeTimer.current=window.setTimeout(dismiss,260);
  };
- useEffect(()=>()=>{clearTimeout(closeTimer.current);clearTimeout(backTimer.current)},[]);
- const goBack=(i:number)=>{if(!history[i])return;clearTimeout(backTimer.current);setStep(history[i]);setHistory(history.slice(0,i))};
+ useEffect(()=>()=>{clearTimeout(closeTimer.current);},[]);
+ const goBack=(i:number)=>{if(!history[i])return;setStep(history[i]);setHistory(history.slice(0,i))};
  const rootTitle=useMemo(()=>{
   const preset=parts[0];
   if(!preset)return taskTitle;
@@ -166,11 +165,7 @@ export function SettingsLayout({title,clearTask,sample,taskSearch,headerActions,
  {multipleTopics&&<Button tone="secondary" className="v-select-all-topics" onClick={selectAllTopics}>Выбрать всё</Button>}
  </nav>
  {!!current.selected.length&&<p className="v-topic-selection" role="status">{current.nodes.filter(n=>current.selected.includes(n.id)).map(n=>n.title).join(' · ')}</p>}
- <div className="v-cascade">
- {!!history.length&&<div className="v-parent">{history.at(-1)?.nodes.map(n=><button key={n.id} onPointerEnter={()=>{if(n.children===current.nodes||n.children.some(c=>current.nodes.includes(c)))clearTimeout(backTimer.current)}} onClick={()=>goBack(history.length-1)}>{n.picture&&<span className="v-task-tile-picture"><CardArtwork image={n.picture.image} label=""/></span>}{n.title}</button>)}</div>}
- <div className="v-current" onPointerEnter={()=>clearTimeout(backTimer.current)} onPointerLeave={e=>{clearTimeout(backTimer.current);if(e.pointerType==='mouse'&&innerWidth>780&&history.length)backTimer.current=window.setTimeout(()=>goBack(history.length-1),440)}}>
- <TaskTiles key={history.length} nodes={current.nodes} selected={current.selected} onToggle={toggle} onExplore={n=>{if(!current.selected.length)advanceCatalog([n])}}/>
- </div></div>
+ <TaskTiles levels={[...history,current]} onBack={goBack} onToggle={toggle} onExplore={n=>{if(!current.selected.length)advanceCatalog([n])}}/>
  <div className="v-catalog-actions"><Button onClick={()=>{if(current.selected.length)advanceCatalog();else{dismiss();trigger.current?.focus()}}}>✓ Готово</Button></div></section>}
  </section>{overlay}{gameChange&&<div className="v-settings-confirm-backdrop"><section className="v-settings-confirm v-surface--panel" role="dialog" aria-modal="true" aria-labelledby={titleId+'-game-change'}><h2 id={titleId+'-game-change'}>При смене игры будут удалены настройки</h2><ul>{gameChange.removed.map((item,i)=><li key={i}>{item}</li>)}</ul><p>Совместимая учебная задача и выбранные уровни сложности сохранятся.</p><div className="v-settings-confirm-actions"><Button tone="quiet" onClick={()=>setGameChange(null)}>Назад</Button><Button tone="primary" onClick={()=>finishGameChange(gameChange)}>ОК</Button></div></section></div>}
  </div>;
