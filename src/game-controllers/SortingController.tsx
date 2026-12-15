@@ -26,7 +26,7 @@ const [theme,setTheme]=useTheme();
 const [categoryStep,setCategoryStep]=useState<number|null>(null);
 const [pictures,setPictures]=useState(true),[checkingMode,setCheckingMode]=useState('instant'),[display,setDisplay]=useState('row');
 const [lifeCount,setLifeCount]=useState(5);
-const [timed,setTimed]=useState(false),[seconds,setSeconds]=useState(120),[withLives,setWithLives]=useState(false),[remaining,setRemaining]=useState(120),[lives,setLives]=useState(5);
+const [timed,setTimed]=useState(false),[seconds,setSeconds]=useState(120),[configuredLives,setWithLives]=useState(false),[free,setFree]=useState(false),[remaining,setRemaining]=useState(120),[lives,setLives]=useState(5);
 const [items,setItems]=useState<SortItem[]>([]),[placements,setPlacements]=useState<Record<string,number>>({}),[selected,setSelected]=useState<string|null>(null),[wrong,setWrong]=useState<string[]>([]);
 const [running,setRunning]=useState(false),[paused,setPaused]=useState(false),[result,setResult]=useState(''),[sound,setSound]=useState(true);
 const [lifeMode,setLifeMode]=useState<LifeMode>('mistakes');
@@ -43,6 +43,7 @@ useEffect(()=>()=>{if(checkTimer.current)clearTimeout(checkTimer.current)},[]);
 const root=useRef<HTMLDivElement>(null),tray=useRef<HTMLDivElement>(null),undo=useRef<number|null>(null);
 useCardMotion(root,'[data-motion-id]',drag.suppressClick);
 useEffect(()=>setGameSound(sound),[sound]);
+const withLives=configuredLives&&(!running||!free);
 useGameSoundOutcome(result&&(roundPlan.isLast||withLives&&lives===0||timed&&remaining===0)?(stars>0?'win':'lose'):null);
 const clock=useElapsedTime(running&&!result,paused||checking);
 useEffect(()=>{if(!running||paused||result||checking||!timed)return;const t=setInterval(()=>setRemaining(v=>Math.max(0,v-1)),1000);return()=>clearInterval(t)},[running,paused,result,timed,checking]);
@@ -59,7 +60,7 @@ function applyManual(){
   try{const picked=makeSorting(manualPools.map(p=>p.filter(w=>chosen.includes(w.id))),groups.map(g=>g.count));setPreviewOverride({source:preparation,items:picked,manual:true});window.dispatchEvent(new CustomEvent('zg:manual-word-selection',{detail:{ids:chosen}}));setPicker(false);setError('');}catch(e){setError((e as Error).message)}
  }
 function audio(name:string){playGameSound(name,theme,sound)}
-function loadRound(next:SortItem[]){seenErrors.current.clear();errorIds.current.clear();clock.reset();enterGameViewport();setItems(shuffled(next));setStars(0);setScore('');setVerdict({});setChecking(false);setPlacements({});setSelected(null);setWrong([]);setResult('');setPaused(false);setRemaining(seconds);setLives(lifeCount);undo.current=null;setRunning(true);audio('deal')}
+function loadRound(next:SortItem[]){seenErrors.current.clear();errorIds.current.clear();clock.reset();enterGameViewport();setItems(shuffled(next));setStars(0);setScore('');setVerdict({});setChecking(false);setPlacements({});setSelected(null);setWrong([]);setResult('');setPaused(false);setRemaining(seconds);setFree(false);setLives(lifeCount);undo.current=null;setRunning(true);audio('deal')}
 function start(){if(preparation.error&&previewOverride?.source!==preparation)return;roundPlan.request(previewItems,loadRound,{text:!pictures,maxRounds:Math.max(1,Math.min(...groups.map(g=>g.count))),key:item=>String(item.accepted[0])});}
 useEffect(()=>{if(!result||timed&&remaining===0||withLives&&lives===0)return;const next=roundPlan.advance(stars);if(next)loadRound(next);},[result]);
 function place(id:string,g:number){if(paused||result||checking)return;const item=items.find(i=>i.word.id===id);if(!item)return;if(instant&&!item.accepted.includes(g)){errorIds.current.add(id);const fresh=recordErrors(seenErrors.current,[id+':'+g]);if(fresh&&withLives&&automaticLives(lifeMode)){undo.current=lives;setLives(spendLives(lives));}setWrong([id]);setSelected(null);audio('wrong');setTimeout(()=>setWrong([]),MOTION.sortRetryMs);return;}const next={...placements,[id]:g};setWrong(old=>old.filter(v=>v!==id));setPlacements(next);setSelected(null);audio(instant?'match':'click');if(instant&&items.every(i=>next[i.word.id]!==undefined)){setStars(starsForScore(items.length-errorIds.current.size,items.length));setResult('Все карточки на своих местах!');}}
@@ -82,6 +83,6 @@ const rowCapacity=Math.max(1,Math.floor((fieldSize.width-24+8)/(geometry.card+8)
 const visible=display==='all'?remainingItems:remainingItems.slice(0,display==='row'?rowCapacity:+display);
 const bankLayout=fittedGrid(visible.length,fieldSize.width-40,fieldSize.height*(fieldSize.height<400?.28:.45)-24);
 useGameViewport(running);
-return {roundPlan,words,loadError,actionError,setError,error,groups,setGroups,exclusions,setExclusions,theme,setTheme,categoryStep,setCategoryStep,pictures,setPictures,checkingMode,setCheckingMode,display,setDisplay,lifeCount,setLifeCount,timed,setTimed,seconds,setSeconds,withLives,setWithLives,remaining,setRemaining,lives,setLives,items,setItems,placements,setPlacements,selected,setSelected,wrong,setWrong,running,setRunning,paused,setPaused,result,setResult,sound,setSound,lifeMode,setLifeMode,instant,field,fieldSize,setFieldSize,captions,setCaptions,hoverGroup,setHoverGroup,previewOverride,setPreviewOverride,picker,setPicker,chosen,setChosen,search,setSearch,editName,setEditName,checking,setChecking,verdict,setVerdict,stars,setStars,score,setScore,drag,checkTimer,root,tray,undo,clock,pools,preparation,selectionError,previewItems,candidates,applyManual,audio,loadRound,start,place,check,remainingItems,geometry,rowCapacity,visible,bankLayout};
+return {roundPlan,words,loadError,actionError,setError,error,groups,setGroups,exclusions,setExclusions,theme,setTheme,categoryStep,setCategoryStep,pictures,setPictures,checkingMode,setCheckingMode,display,setDisplay,lifeCount,setLifeCount,timed,setTimed,seconds,setSeconds,configuredLives,free,setFree,withLives,setWithLives,remaining,setRemaining,lives,setLives,items,setItems,placements,setPlacements,selected,setSelected,wrong,setWrong,running,setRunning,paused,setPaused,result,setResult,sound,setSound,lifeMode,setLifeMode,instant,field,fieldSize,setFieldSize,captions,setCaptions,hoverGroup,setHoverGroup,previewOverride,setPreviewOverride,picker,setPicker,chosen,setChosen,search,setSearch,editName,setEditName,checking,setChecking,verdict,setVerdict,stars,setStars,score,setScore,drag,checkTimer,root,tray,undo,clock,pools,preparation,selectionError,previewItems,candidates,applyManual,audio,loadRound,start,place,check,remainingItems,geometry,rowCapacity,visible,bankLayout};
 }
 

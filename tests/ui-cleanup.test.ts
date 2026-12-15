@@ -93,7 +93,7 @@ test('Discarded previous-card and replay-card actions cannot return',()=>{
 
 test('Touch fullscreen keeps orientation lock and failure fallback',()=>{
  const viewport=read('src/design-system/useGameViewport.ts');assert.match(viewport,/root\.requestFullscreen\(\)\.then\(lock\)\.catch/);assert.match(viewport,/orientation\?\.lock\?\.\('landscape'\)/);assert.match(viewport,/pointer:coarse/);
- for(const game of ['main','Sorting'])assert.match(read('src/'+game+'.tsx'),/toolbar-timer/);
- assert.match(read('src/design-system/GameLimits.tsx'),/toolbar-timer/);
+ for(const game of ['main','Sorting','design-system/GameLimits'])assert.match(read('src/'+game+'.tsx'),/<RoundTimer remaining=/);
+ assert.match(read('src/visual/compositions/RoundStatus.tsx'),/toolbar-timer/);
 });
 

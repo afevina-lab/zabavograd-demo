@@ -1,5 +1,5 @@
 .v-sort-group{display:flex;flex-direction:column;gap:var(--v-space-2);min-width:0;min-height:0;border:1px solid var(--ui-field-edge);border-radius:16px;background:color-mix(in srgb,var(--ui-paper) 45%,transparent);padding:var(--v-space-2);overflow:hidden}
-.v-sort-target{display:flex;align-items:center;justify-content:center;width:100%;height:clamp(44px,10vh,84px);min-height:var(--v-target);flex:none;padding:var(--v-space-2);border:0;background:none;color:var(--ui-text);font:inherit;opacity:1}
+.v-sort-target{display:flex;align-items:center;justify-content:center;width:100%;height:clamp(44px,10vh,84px);min-height:var(--v-target);flex:none;padding:var(--v-space-2);border:0;background:none;color:var(--setup-accent);--v-copy-weight:var(--v-title-weight);--v-copy-shadow:0 .025em 0 var(--setup-paper),0 .055em .045em #4732164d;font:inherit;opacity:1}
 .v-sort-target>.v-sort-heading{width:100%;height:100%;min-width:0;min-height:0}
 .v-sort-placed{display:flex;flex:1;min-width:0;min-height:0;overflow:hidden}
 .v-sort-group.drop-ready{border-color:var(--ui-deep)}

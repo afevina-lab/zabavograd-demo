@@ -3,18 +3,24 @@ import type {CSSProperties} from 'react';
 import {MOTION} from './motion.ts';
 
 /** Themes are visual configuration, never game rules. */
-export const THEME_IDS=['neutral','forest','space','children-room'] as const;
+export const THEME_IDS=['neutral','forest','space','children-room','winter','spring','summer','autumn'] as const;
 export type ThemeId=typeof THEME_IDS[number];
-export const MAZE_ACTORS:Record<ThemeId,readonly [string,string]>={neutral:['бабочка','дерево'],forest:['белка','дерево'],space:['ракета','планета'],'children-room':['мяч','корзина']};
+export const MAZE_ACTORS:Record<ThemeId,readonly [string,string]>={winter:['белка','дерево'],spring:['бабочка','дерево'],summer:['белка','дерево'],autumn:['белка','дерево'],neutral:['бабочка','дерево'],forest:['белка','дерево'],space:['ракета','планета'],'children-room':['мяч','корзина']};
 type Palette={accent:string;deep:string;pale:string;outline:string;text:string;paper:string;page:string;stageText:string};
 export type SceneLayout={minimumAspect:number;minimumScale:number;scaleHeightRatio:number};
 export type SceneSprite={id:string;src:string;motion:'none'|'float'|'breathe'|'twinkle'|'sway'|'fall'|'cloud';width:string;left?:string;right?:string;top?:string;bottom?:string;opacity?:number;durationMs?:number;delayMs?:number;origin?:string;spinMs?:number;layer?:number};
+export type ForestSeason='winter'|'spring'|'summer'|'autumn';
 type ThemeConfig={
  label:string;palette:Palette;skin:'blue'|'sage'|'lavender';toolbarArt:string|null;
- scene:{background:string|null;fill:string;motion:'drift'|'static';layout?:SceneLayout;location?:string;sprites:SceneSprite[];effects:{stars:number;comets:number}};
+ scene:{season?:ForestSeason;background:string|null;fill:string;motion:'drift'|'static';layout?:SceneLayout;location?:string;sprites:SceneSprite[];effects:{stars:number;comets:number}};
  cards:{kind:'watercolor'|'procedural';back:string|null;front:string|null};
  sounds:Partial<Record<'flip'|'match',string>>;
 };
+function seasonalTheme(season:ForestSeason,label:string,skin:ThemeConfig['skin'],accent:string,deep:string,pale:string,paper:string):ThemeConfig{
+ return {label,skin,toolbarArt:null,palette:{accent,deep,pale,outline:deep,text:deep,paper,page:pale,stageText:deep},
+  scene:{season,background:'assets/themes/seasonal/'+season+'/background.webp',fill:pale,motion:'static',sprites:[],effects:{stars:0,comets:0}},
+  cards:{kind:'procedural',back:null,front:null},sounds:{}};
+}
 export const THEMES:Record<ThemeId,ThemeConfig>={
  neutral:{
   label:'Нейтральное',
@@ -73,7 +79,11 @@ export const THEMES:Record<ThemeId,ThemeConfig>={
  skin:'blue',toolbarArt:null,
  scene:{background:'assets/locations/children-room/room.webp',fill:'#f1d3a7',location:'children-room',motion:'static',sprites:[],effects:{stars:0,comets:0}},
  cards:{kind:'watercolor',back:'assets/themes/neutral/back.webp',front:'assets/themes/neutral/front.webp'},sounds:{}
- }
+ },
+ winter:seasonalTheme('winter','Зима','blue','#467da8','#224365','#b8e5f7','#f4fcff'),
+ spring:seasonalTheme('spring','Весна','lavender','#996184','#58314e','#edbdd0','#fff3f7'),
+ summer:seasonalTheme('summer','Лето','sage','#248479','#104843','#f1d375','#fffbdc'),
+ autumn:seasonalTheme('autumn','Осень','sage','#ae562e','#612b24','#efb768','#fff1d7'),
 };
 export const asThemeId=(x:unknown):ThemeId=>typeof x==='string'&&(THEME_IDS as readonly string[]).includes(x)?x as ThemeId:'space';
 export const assetUrl=(p:string,base='/')=>base.replace(/\/?$/,'/')+p.replace(/^\//,'');
@@ -101,7 +111,7 @@ const setupSurfaces:Record<ThemeId,typeof warmSurface>={
  '--ui-surface-glint':'#fffdf6','--ui-field-glint':'#ffffff','--ui-surface-edge':'#d5ccb9','--ui-field-edge':'#d4cbb7','--ui-tray-edge':'#d5ccb9','--ui-tray-shadow':'#ded5c3',
  '--ui-muted-text':'#687064','--ui-button-inset':'#53617118','--ui-button-inset-strong':'#33485e30','--ui-soft-shadow':'#514b3e10','--ui-icon-shadow':'#514b3e18','--ui-empty-edge':'#c4bba7',
  '--ui-thumb-edge':'#b7a173','--ui-thumb-base':'#ad986d','--ui-highlight':'#e4c996','--ui-icon-surface':'#e4e9ee','--ui-setup-paper':'#f6f0e3','--ui-setup-field':'#fffdf6'
- },forest:warmSurface,
+ },forest:warmSurface,winter:warmSurface,spring:warmSurface,summer:warmSurface,autumn:warmSurface,
  space:{
  '--ui-control-face':'linear-gradient(180deg,#ffffff 0%,#f2f6ff 38%,#d9e3f4 100%)','--ui-control-bottom':'#9aaccc','--ui-control-shadow':'#1b30502d','--ui-control-ambient':'#1b30501e','--ui-frame-inset':'13px','--ui-surface-texture':'none',
  '--ui-frame-base':'#8397b1','--ui-frame-light':'#e8f2ff','--ui-frame-dark':'#273c56',
@@ -118,6 +128,10 @@ const setupSurfaces:Record<ThemeId,typeof warmSurface>={
 
 // Approved settings paper, frame, medallions and card colours.
 const settingsPalette:Record<ThemeId,string[]>={
+ winter:["#f4fcff","#b8e5f7","#92bfd9","#224365","#244969","#f4fcff","#92bfd9","#b8e5f7","#92bfd9","#224365","#467da8","#224365","#467da8","#b8e5f7","#f4fcff","#244969","#224365","#92bfd9","#224365"],
+ spring:["#fff3f7","#edbdd0","#e2abc3","#58314e","#71375c","#fff3f7","#e2abc3","#edbdd0","#e2abc3","#58314e","#996184","#58314e","#996184","#edbdd0","#fff3f7","#71375c","#58314e","#e2abc3","#58314e"],
+ summer:["#fffbdc","#f1d375","#dbc26b","#104843","#145750","#fffbdc","#dbc26b","#f1d375","#dbc26b","#104843","#248479","#104843","#248479","#f1d375","#fffbdc","#145750","#104843","#dbc26b","#104843"],
+ autumn:["#fff1d7","#efb768","#e6a259","#612b24","#78331e","#fff1d7","#e6a259","#efb768","#e6a259","#612b24","#ae562e","#612b24","#ae562e","#efb768","#fff1d7","#78331e","#612b24","#e6a259","#612b24"],
  'forest': ['#fff6e2', '#c9a477', '#a77949', '#654426', '#315732', '#dce7c9', '#78915c', '#dcc38c', '#b4a07a', '#354a36', '#759b56', '#36583b', '#4d893c', '#ffe9b5', '#fff5dc', '#344527', '#31512a', '#83a45f', '#436639'],
  'space': ['#f0f3ff', '#dce7ff', '#8e9fc9', '#52618e', '#40518b', '#e1e3f7', '#8294bd', '#d8d1b9', '#929ec1', '#303b64', '#8499d8', '#43527d', '#6355a2', '#f5e6c9', '#fff7eb', '#362f61', '#382b65', '#8e9fc9', '#4c5c9b'],
  'neutral': ['#fffdf6', '#f4ead7', '#c9b89a', '#938061', '#775331', '#f3e7d4', '#b79c72', '#ddc397', '#c9bba2', '#51483b', '#b5a17b', '#7d6248', '#b99160', '#fff0ce', '#fffaf0', '#554235', '#79583a', '#c9b89a', '#79674b'],
@@ -127,15 +141,30 @@ const settingsTokens='paper light mid dark accent tint rim gold edge ink thumb d
 
 // Plotcaster vectors, measured on the workshop's 240-unit canvas.
 export const CARD_CORNERS:Record<ThemeId,{file:string;size:number}>={
+ winter:{file:'plotcaster-snowflake.svg',size:38},
+ spring:{file:'plotcaster-folk.svg',size:38},
+ summer:{file:'plotcaster-rose.svg',size:38},
+ autumn:{file:'plotcaster-sprig.svg',size:38},
  forest:{file:'plotcaster-oak.svg',size:34.167},
  space:{file:'plotcaster-sparkle.svg',size:61.83},
  neutral:{file:'plotcaster-engraving.svg',size:37.83},
  'children-room':{file:'plotcaster-confetti.svg',size:45.331}
 };
+const toolbarColors:Record<ThemeId,string>={
+ forest:'35664e 143c33 e5c27e fff9dd daba7e 224939 bbef87',
+ space:'343769 161935 9faafa f5f6ff a6a8e7 333577 77ebff',
+ neutral:'80583e 4d3323 efce91 fff6db dfbc86 633f2c ffd570',
+ 'children-room':'42768b 234859 f4c18b fff3dc eba576 623f37 ffb485',
+ winter:'467da8 224365 b8e5f7 f4fcff 92bfd9 244969 94edff',
+ spring:'996184 58314e edbdd0 fff3f7 e2abc3 71375c bfee90',
+ summer:'248479 104843 f1d375 fffbdc dbc26b 145750 fbe45d',
+ autumn:'ae562e 612b24 efb768 fff1d7 e6a259 78331e ffcd6b',
+};
 export function themeVars(id:ThemeId,base='/'):CSSProperties{
- const t=THEMES[id],p=t.palette,c=t.skin,frame=CARD_FRAMES[id==='children-room'?'neutral':id];
+ const t=THEMES[id],p=t.palette,c=t.skin,frame=CARD_FRAMES[id==='space'?'space':id==='neutral'||id==='children-room'?'neutral':'forest'];
  const kit=(dir:string,name:string)=>url(`assets/theme-ui/${dir}/${name}.webp`,base);
  return {
+  ...Object.fromEntries(toolbarColors[id].split(' ').map((color,i)=>['--bar-'+['top','bottom','rim','key','shade','ink','fill'][i],'#'+color])),
   ...Object.fromEntries(settingsTokens.map((key,i)=>['--setup-'+key,settingsPalette[id][i]])),
   '--v-card-corner':url('assets/card-corners/'+CARD_CORNERS[id].file,base),'--v-corner-size':CARD_CORNERS[id].size+'px',
   '--v-card-slice-percent':frame.slice*100+'%','--v-card-slice-ratio':String(frame.slice),'--v-card-safe-ratio':String(frame.safe),
@@ -189,6 +218,10 @@ export function soundFile(id:ThemeId,event:string):string{
 export const TRANSFORMATION_SCENES:Record<ThemeId,{kind:'flip'|'depth'|'rays';background?:string;back?:string;glass?:string;frame?:string}>={
  'children-room':{kind:'flip',back:'assets/themes/neutral/back.webp',frame:'assets/themes/neutral/front.webp'},
  neutral:{kind:'flip',back:'assets/themes/neutral/back.webp',frame:'assets/themes/neutral/front.webp'},
+ winter:{kind:'depth',frame:'assets/flashcards/tree-hollow.webp'},
+ spring:{kind:'depth',frame:'assets/flashcards/tree-hollow.webp'},
+ summer:{kind:'depth',frame:'assets/flashcards/tree-hollow.webp'},
+ autumn:{kind:'depth',frame:'assets/flashcards/tree-hollow.webp'},
  forest:{kind:'depth',frame:'assets/flashcards/tree-hollow.webp'},
  space:{kind:'rays',background:'assets/flashcards/space-laboratory.webp',back:'assets/flashcards/camera-back.webp',glass:'assets/flashcards/camera-glass.webp',frame:'assets/flashcards/camera-frame.webp'}
 };
