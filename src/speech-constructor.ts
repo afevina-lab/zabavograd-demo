@@ -7,7 +7,7 @@ export type SpeechFrame={id:string;verb_id:string;semantic_intent:string;roles:S
 export type SpeechFrames={schema:'speech_frames_game_v1';frames:SpeechFrame[]};
 export type SpeechToken={entryId:string;label:string;role:string;phonemes?:readonly string[]|null;eligibleSounds?:readonly string[];sounds?:Record<string,SoundOccurrence[]>;gramCase?:SpeechRole['case']};
 export type SpeechItem={kind:'phrase'|'sentence';text:string;tokens:SpeechToken[];frameId?:string;model?:string;relationIds?:string[]};
-export type SpeechOptions={kind:'phrase'|'sentence';limit?:number;maxAttempts?:number;anchorIds?:readonly string[];targetSound?:string;excludeSounds?:readonly string[];seed?:number;minWords?:number;maxWords?:number;targetSounds?:readonly string[];soundPosition?:string;targetLetters?:readonly string[];excludeLetters?:readonly string[];allTargets?:boolean;maxAge?:number;category?:string;categoryScope?:'any'|'all';frameIds?:readonly string[];expandAttributes?:boolean;includeGraphModels?:boolean;modelIds?:readonly string[]};
+export type SpeechOptions={kind:'phrase'|'sentence';limit?:number;maxAttempts?:number;anchorIds?:readonly string[];targetSound?:string;excludeSounds?:readonly string[];seed?:number;minWords?:number;maxWords?:number;targetSounds?:readonly string[];soundPosition?:string;targetLetters?:readonly string[];excludeLetters?:readonly string[];allTargets?:boolean;maxAge?:number;category?:string;categoryScope?:'any'|'all';frameIds?:readonly string[];expandAttributes?:boolean;includeGraphModels?:boolean;modelIds?:readonly string[];allowedLetters?:readonly string[];diverse?:boolean};
 const cases={nom:'nomn',gen:'gent',dat:'datv',acc:'accs',ins:'ablt',prep:'loct'} as const;
 const genders:Record<string,string>={'м':'masc','ж':'femn','ср':'neut',masc:'masc',femn:'femn',neut:'neut'};
 const norm=(s:string)=>s.normalize('NFC').toLocaleLowerCase('ru').replace(/\u0301/g,'');
@@ -186,8 +186,9 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,
    const budget=Math.max(0,Math.min(20000,Math.floor(options.maxAttempts??Math.max(500,limit*50))));
    const anchors=new Set(options.anchorIds||[]),excluded=new Set(options.excludeSounds||[]);
    const targets=[...new Set([...(options.targetSounds||[]),...(options.targetSound?[options.targetSound]:[])])];
-   const letters=(options.targetLetters||[]).map(norm),excludedLetters=(options.excludeLetters||[]).map(norm);
-   const items:SpeechItem[]=[],seen=new Set<string>();let attempts=0;
+   const letters=(options.targetLetters||[]).map(norm),excludedLetters=(options.excludeLetters||[]).map(norm),alphabet=new Set((options.allowedLetters||[]).map(norm));
+   const items:SpeechItem[]=[],seen=new Set<string>(),groups=new Map<string,{items:SpeechItem[];count:number}>();let attempts=0,random=(options.seed??0)|0;
+   const rand=()=>{random=(Math.imul(random,1664525)+1013904223)|0;return (random>>>0)/4294967296;};
    const min=Math.max(2,options.minWords??2),max=Math.max(min,options.maxWords??12);
    const matchTargets=(values:readonly string[],match:(v:string)=>boolean)=>!values.length||(options.allTargets?values.every(match):values.some(match));
    if(!limit||!budget)return {items,attempts,shortfall:limit};
@@ -200,15 +201,16 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,
      const known=excluded.size===0||item.tokens.every(t=>t.phonemes?.length);
      const soundOK=known&&item.tokens.every(t=>!t.phonemes?.some(s=>excluded.has(s)));
      const targetOK=matchTargets(targets,s=>item.tokens.some(t=>t.phonemes?.includes(s)&&t.eligibleSounds?.includes(s)&&(!options.soundPosition||t.sounds?.[s]?.some(o=>o.eligibility==='eligible'&&o.position===options.soundPosition))));
-     const letterOK=matchTargets(letters,l=>item.tokens.some(t=>norm(t.label).includes(l)))&&!excludedLetters.some(l=>item.tokens.some(t=>norm(t.label).includes(l)));
+     const letterOK=matchTargets(letters,l=>item.tokens.some(t=>norm(t.label).includes(l)))&&!excludedLetters.some(l=>item.tokens.some(t=>norm(t.label).includes(l)))&&(!alphabet.size||item.tokens.every(t=>[...norm(t.label)].filter(c=>/[а-яё]/u.test(c)).every(c=>alphabet.has(c))));
      const content=item.tokens.filter(t=>!['preposition','verb','attribute'].includes(t.role)).map(t=>index.get(t.entryId));
      const categoryMatch=(w:Word|undefined)=>!!w?.categories?.some(p=>p===options.category||p.startsWith(options.category+'/'));
      const catOK=!options.category||(options.categoryScope==='all'?content.length>0&&content.every(categoryMatch):content.some(categoryMatch));
      const ageOK=options.maxAge===undefined||item.tokens.filter(t=>t.role!=='preposition').every(t=>{const w=index.get(t.entryId),age=w?.formMaterials?.[t.label]?.acquisitionAge??w?.acquisitionAge;return typeof age==='number'&&age<=options.maxAge!;});
-     if((!options.modelIds?.length||options.modelIds.includes(item.model||'frame'))&&length>=min&&length<=max&&anchorOK&&soundOK&&targetOK&&letterOK&&catOK&&ageOK&&!seen.has(key)){seen.add(key);items.push(item);}
-     if(items.length>=limit||attempts>=budget)break outer;
+     if((!options.modelIds?.length||options.modelIds.includes(item.model||'frame'))&&length>=min&&length<=max&&anchorOK&&soundOK&&targetOK&&letterOK&&catOK&&ageOK&&!seen.has(key)){seen.add(key);if(!options.diverse)items.push(item);else{const groupKey=item.frameId||item.model||'other',group=groups.get(groupKey)||{items:[],count:0};group.count++;if(group.items.length<limit)group.items.push(item);else{const at=Math.floor(rand()*group.count);if(at<limit)group.items[at]=item;}groups.set(groupKey,group);}}
+     if(!options.diverse&&items.length>=limit||attempts>=budget)break outer;
     }
    }
+   if(options.diverse){const streams=shuffled([...groups.values()],options.seed??0).map(g=>shuffled(g.items,options.seed??0));for(let i=0;items.length<limit&&streams.some(s=>i<s.length);i++)for(const s of streams){if(i<s.length)items.push(s[i]);if(items.length>=limit)break;}}
    return {items,attempts,shortfall:limit-items.length};
   }
  };
