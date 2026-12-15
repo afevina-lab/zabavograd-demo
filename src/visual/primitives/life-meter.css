@@ -1,7 +1,11 @@
-.v-life-meter{display:inline-flex;align-items:center;min-width:0}
-.v-life-button{display:inline-flex;align-items:center;justify-content:center;gap:2px;border:0;padding:0;background:none;color:inherit;min-height:var(--v-target);line-height:1;opacity:1}
+.v-life-meter{display:inline-flex;align-items:center;padding:0 10px;border:1px solid var(--bar-rim);border-radius:24px;box-shadow:0 0 0 1px #16090766,0 2px 1px #fff3,inset 0 2px 4px #0005;background:#120d173d}
+.v-life-button{display:inline-flex;align-items:center;justify-content:center;gap:2px;border:0;padding:0;background:none;color:inherit;min-height:40px;line-height:1;opacity:1}
 .v-life-heart{position:relative;display:block;width:22px;height:24px;flex:none}
 .v-life-heart>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .v-life-compact{display:none;align-items:center;gap:var(--v-space-1);white-space:nowrap}
 .v-life-compact>img{width:18px;height:20px;object-fit:contain}
-@media(max-width:400px){.v-life-meter[data-high-count=true] .v-life-heart{display:none}.v-life-meter[data-high-count=true] .v-life-compact{display:inline-flex}}
+
+.v-life-meter[data-high-count=true] .v-life-heart{display:none}
+.v-life-meter[data-high-count=true] .v-life-compact{display:inline-flex}
+@media(max-width:700px){.v-life-meter{padding:0 6px}.v-life-button{min-height:32px}.v-life-heart{width:17px}}
+@media(max-width:500px){.v-life-heart{display:none}.v-life-compact{display:inline-flex;font-size:15px;gap:3px}}

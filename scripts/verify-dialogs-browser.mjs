@@ -7,21 +7,24 @@ import {join,resolve,extname,sep} from 'node:path';
 import {createServer} from 'node:http';
 
 const selectedTheme=process.env.UI_THEME||'forest';
-assert(['neutral','forest','space','children-room'].includes(selectedTheme),'Unknown UI_THEME');
-const themeIndex=['neutral','forest','space','children-room'].indexOf(selectedTheme);
+assert(['neutral','forest','space','children-room','winter','spring','summer','autumn'].includes(selectedTheme),'Unknown UI_THEME');
+const themeIndex=['neutral','forest','space','children-room','winter','spring','summer','autumn'].indexOf(selectedTheme);
 const root=resolve(process.env.UI_DIST_ROOT||'dist');
 const output=resolve(selectedTheme==='forest'?'ui-smoke/dialogs':'ui-smoke/'+selectedTheme+'/dialogs');
 mkdirSync(output,{recursive:true});
+const entryScript=readFileSync(join(root,'index.html'),'utf8').match(/<script[^>]+src="([^"]+)"/)?.[1]||'/assets/';
+const scriptPath=new URL(entryScript,'http://probe/').pathname,basePath=scriptPath.slice(0,scriptPath.indexOf('/assets/')+1)||'/';
 const contentTypes={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.json':'application/json'};
 const server=createServer((req,res)=>{
   const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
-  const file=resolve(root,'.'+pathname);
+  if(!pathname.startsWith(basePath)){res.writeHead(404).end();return;}
+  const file=resolve(root,pathname.slice(basePath.length)||'index.html');
   if(file!==root&&!file.startsWith(root+sep)){res.writeHead(403).end();return;}
-  const path=pathname==='/'?join(root,'index.html'):file;
+  const path=file;
   try{const content=readFileSync(path);res.writeHead(200,{'Content-Type':contentTypes[extname(path)]||'application/octet-stream','Cache-Control':'no-store'}).end(content)}catch{res.writeHead(404).end('Not found')}
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
-const origin=`http://127.0.0.1:${server.address().port}/`;
+const origin=`http://127.0.0.1:${server.address().port}${basePath}`;
 const chrome=process.env.CHROME_BIN||['/usr/bin/google-chrome','/usr/bin/chromium','/usr/bin/chromium-browser'].find(existsSync);
 if(!chrome)throw Error('Chrome/Chromium not available');
 const profile=mkdtempSync(join(tmpdir(),'zabavograd-ui-'));
@@ -84,7 +87,8 @@ for(const [width,height] of [[1440,900],[390,844],[844,390]]){
  if(width<=844){
   const compact=await evaluate("(()=>{const bar=document.querySelector(':is(.v-toolbar,.play-toolbar):is(.v-toolbar,.shared-toolbar)'),left=[...bar.querySelectorAll(':is(.v-toolbar-navigation,.toolbar-left)>button,:is(.v-toolbar-navigation,.toolbar-left)>a')],right=[...bar.querySelectorAll(':is(.v-toolbar-view,.toolbar-right)>button,:is(.v-toolbar-view,.toolbar-right)>a')],shown=e=>getComputedStyle(e).display!=='none'&&e.getBoundingClientRect().width>0,counters=bar.querySelector(':is(.v-toolbar-status,.toolbar-centre)>:is(.v-toolbar-counters,.counters)'),lives=counters.querySelector(':is(.v-life-meter,.life-controls)'),pause=left.filter(shown),view=right.filter(shown),b=bar.getBoundingClientRect();return {pause:pause.map(e=>e.getAttribute('aria-label')),view:view.map(e=>e.getAttribute('aria-label')),hasLives:!!lives&&shown(lives),hasTimer:!!counters.querySelector('.toolbar-timer'),row:getComputedStyle(counters).flexDirection,scroll:getComputedStyle(bar.querySelector(':is(.v-toolbar-navigation,.toolbar-left)')).overflowX,within:b.left>=0&&b.right<=innerWidth+1,overlap:(()=>{const p=pause[0]?.getBoundingClientRect(),v=view[0]?.getBoundingClientRect(),l=lives?.getBoundingClientRect();return !!p&&!!v&&!!l&&(p.right>l.left+1||l.right>v.left+1||p.right>v.left+1)})()}})()");
   assert(width<=700?compact.pause.length===2:compact.pause.length>=2&&compact.pause.length<=3,'Shared toolbar must keep responsive actions: '+game+' '+width);assert.equal(compact.pause[0],'Пауза');assert(/звук/i.test(compact.pause[1]));if(compact.pause.length>2)assert(/подпис/i.test(compact.pause[2]));
-  assert.deepEqual(compact.view,width<=700?[]:['Полный экран'],'Fullscreen visibility must follow available width: '+game+' '+width);
+  assert.deepEqual(compact.view,['Полный экран'],'Fullscreen visibility must follow available width: '+game+' '+width);
+  assert(await evaluate("['.toolbar-pause','.v-toolbar-view button','.v-quick-hint,.v-quick-only'].every(s=>document.querySelector(s)?.querySelector('.garden-icon')?.getBoundingClientRect().width>0)"),'Pause, hint and fullscreen icons must remain visible: '+game+' '+width);
   assert(compact.hasLives&&!compact.hasTimer,'Only enabled lives should appear: '+game+' '+width);
   assert.equal(compact.row,'row','Mobile counter layout must remain horizontal: '+game+' '+width);
   assert.notEqual(compact.scroll,'auto','No toolbar scrolling: '+game+' '+width);

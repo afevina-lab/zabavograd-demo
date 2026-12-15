@@ -8,7 +8,7 @@
 .v-game-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:var(--v-viewport-gap);background:#15202266;z-index:var(--v-layer-dialog);overflow:visible;overscroll-behavior:contain}
 .v-game-overlay>.v-dialog-content{width:min(var(--v-dialog-width),100%);max-height:100%;overflow:visible;flex:none}
 
-.v-dialog-panel{flex:0 1 auto;min-height:0;overflow:auto}
+.v-dialog-panel{position:relative;padding:var(--v-space-3);color:var(--setup-ink);font-family:var(--v-font-display);flex:0 1 auto;min-height:0;overflow:auto}
 
 .v-dialog-content[data-awarded=true]>.v-dialog-panel{padding-top:calc(var(--v-award-size)*.5 + var(--v-frame-inset))}
 @media(max-height:450px){.v-dialog-content{--v-award-size:64px}}

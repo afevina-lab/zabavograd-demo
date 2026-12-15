@@ -7,8 +7,8 @@ import {join,resolve,extname,sep} from 'node:path';
 import {createServer} from 'node:http';
 
 const selectedTheme=process.env.UI_THEME||'forest';
-assert(['neutral','forest','space','children-room'].includes(selectedTheme),'Unknown UI_THEME');
-const themeIndex=['neutral','forest','space','children-room'].indexOf(selectedTheme);
+assert(['neutral','forest','space','children-room','winter','spring','summer','autumn'].includes(selectedTheme),'Unknown UI_THEME');
+const themeIndex=['neutral','forest','space','children-room','winter','spring','summer','autumn'].indexOf(selectedTheme);
 const root=resolve(process.env.UI_DIST_ROOT||'dist');
 const output=resolve(selectedTheme==='forest'?'ui-smoke':'ui-smoke/'+selectedTheme);
 mkdirSync(output,{recursive:true});
@@ -76,7 +76,7 @@ const responsiveLayout=await evaluate('('+inspectSettingsLayout.toString()+')()'
 assert(Object.values(responsiveLayout).every(Boolean),'Responsive settings layout: '+game+' '+width+' '+JSON.stringify(responsiveLayout));
 if(game==='sorting'){
  const appearanceSplit=await evaluate("(()=>({railHasPresentation:!!document.querySelector(':is(.v-settings-appearance,.setup-theme-rail) .card-presentation'),bodyHasPresentation:!!document.querySelector(':is(.v-settings-scroll,.unified-settings-content) .setup-presentation-options .card-presentation'),railThemeCount:document.querySelectorAll(':is(.v-settings-appearance,.setup-theme-rail) :is(.v-theme-choice,.themes) button').length}))()");
- assert(!appearanceSplit.railHasPresentation&&appearanceSplit.bodyHasPresentation&&appearanceSplit.railThemeCount>=3,'Non-theme presentation controls leaked into theme rail: '+width+' '+JSON.stringify(appearanceSplit));
+ assert(!appearanceSplit.railHasPresentation&&appearanceSplit.bodyHasPresentation&&appearanceSplit.railThemeCount===8,'Non-theme presentation controls leaked into theme rail: '+width+' '+JSON.stringify(appearanceSplit));
 
  const headings=await evaluate("(()=>{const groups=[...document.querySelectorAll('.sort-group-settings>:is(.v-settings-section,.settings-block)')],presentation=document.querySelector('.setup-presentation-options .card-presentation'),picker=presentation?.querySelector(':is(.v-field,.game-choice)'),label=picker?.querySelector(':is(.v-field-label,.field-label)');return {singleGroupTitles:groups.length>=2&&groups.every(g=>g.querySelector('.group-title-edit strong')&&!g.querySelector('h3')),oneVisiblePresentationLabel:!!presentation?.querySelector('h3')&&!!label&&getComputedStyle(label).display==='none'}})()");
  assert(headings.singleGroupTitles&&headings.oneVisiblePresentationLabel,'Sorting repeats a group or card-type heading: '+width+' '+JSON.stringify(headings));

@@ -39,6 +39,12 @@ async function run(){
  assert.equal(forest['--ui-frame-base'],'#c28a48','Approved forest wood changed');
  assert.equal(forest['--ui-required'],space['--ui-required'],'Required state must remain semantic');
  for(const id of THEME_IDS){const theme=THEMES[id];
+  if(theme.scene.season){
+   assert.equal(theme.scene.season,id);
+   const layers=['background','tree_1','tree_2','tree_3','tree_4'];
+   if(id==='summer'||id==='autumn')layers.push('leaf_birch','leaf_oak','leaf_maple');
+   for(const layer of layers)assert(fs.existsSync(path.join(root,'public/assets/themes/seasonal',id,layer+'.webp')),'Missing seasonal layer: '+id+'/'+layer);
+  }
   for(const asset of [theme.scene.background,theme.toolbarArt,theme.cards.back,theme.cards.front,...theme.scene.sprites.map(sprite=>sprite.src)].filter(Boolean))assert(fs.existsSync(path.join(root,'public',asset)),'Missing artwork: '+asset);
   for(const [name,value] of Object.entries(themeVars(id,'/'))){if(!name.startsWith('--skin-'))continue;
    const match=String(value).match(/^url\("\/(assets\/[^"]+)"\)$/);assert(match,'Malformed skin path: '+name);assert(fs.existsSync(path.join(root,'public',match[1])),'Missing skin: '+match[1]);
