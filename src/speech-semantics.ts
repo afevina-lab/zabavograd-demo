@@ -16,7 +16,7 @@ const ordinary=(e:SpeechEdge)=>e.characteristicness===undefined||e.characteristi
  * never a substitute for genus membership. */
 export function createSpeechSemantics(words:readonly Word[],graph?:SpeechGraph){
  if(graph&&(graph.schema!=='semantic_game_graph_v1'||!Array.isArray(graph.relations)))throw Error('Некорректный семантический граф');
- const usable=new Set(words.filter(w=>w.partOfSpeech==='noun'&&!w.aliasOf&&!w.dataDisputed).map(w=>w.id));
+ const usable=new Set(words.filter(w=>w.partOfSpeech==='noun'&&w.weight>0&&!w.aliasOf&&!w.dataDisputed).map(w=>w.id));
  const children=new Map<string,Set<string>>(),parents=new Map<string,Set<string>>();
  const incoming=new Map<string,SpeechEdge[]>(),outgoing=new Map<string,SpeechEdge[]>();
  for(const e of graph?.relations||[]){
@@ -53,13 +53,26 @@ export function createSpeechSemantics(words:readonly Word[],graph?:SpeechGraph){
   }
   return [...result];
  }
+ function constraintEdges(verbId:string,c:RoleConstraint,from:string,to:string){
+  return (outgoing.get(c.relation+'|'+from)||[]).filter(e=>ordinary(e)&&(!c.action_scoped||e.action_ids?.includes(verbId))&&(e.object_id===to||c.inherit_target&&e.inherit_to_subtypes&&up(to).has(e.object_id)&&inheritedAllowed(e,to)));
+ }
  function compatible(verbId:string,constraints:readonly RoleConstraint[],selected:ReadonlyMap<string,string>){
   for(const c of constraints){
    const from=selected.get(c.from_role),to=selected.get(c.to_role);
    if(!from||!to)continue;
-   if(!graph||!(outgoing.get(c.relation+'|'+from)||[]).some(e=>ordinary(e)&&(!c.action_scoped||e.action_ids?.includes(verbId))&&(e.object_id===to||c.inherit_target&&e.inherit_to_subtypes&&up(to).has(e.object_id)&&inheritedAllowed(e,to))))return false;
+   if(!graph||!constraintEdges(verbId,c,from,to).length)return false;
   }
   return true;
  }
- return {resolve,compatible};
+ function explain(verbId:string,roles:readonly IndexedRole[],constraints:readonly RoleConstraint[],selected:ReadonlyMap<string,string>){
+  const result=new Set<string>();
+  for(const role of roles){const id=selected.get(role.role);if(!id||!role.selector)continue;
+   for(const type of role.selector.relations)for(const e of incoming.get(type+'|'+verbId)||[]){
+    if(ordinary(e)&&inheritedAllowed(e,id)&&(e.subject_id===id||role.selector.inherit&&e.inherit_to_subtypes&&up(id).has(e.subject_id)))result.add(e.id);
+   }
+  }
+  for(const c of constraints){const from=selected.get(c.from_role),to=selected.get(c.to_role);if(from&&to)for(const e of constraintEdges(verbId,c,from,to))result.add(e.id);}
+  return [...result];
+ }
+ return {resolve,compatible,explain};
 }
