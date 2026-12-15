@@ -19,6 +19,7 @@ export function initSpeechWorkshop({openEntry}){
   el('speechSource').classList.toggle('candidate',mode==='candidate');
  }
  function frames(){if(!info)return;const list=info.frames[el('speechMode').value]||[],kind=el('speechKind').value;
+  for(const opt of el('speechModel').options)opt.disabled=kind==='sentence'?['attribute','part-whole','material'].includes(opt.value):kind==='phrase'?['classification','description','voice','food'].includes(opt.value):false;if(el('speechModel').selectedOptions[0]?.disabled)el('speechModel').value='';
   choices('speechFrame',list.filter(f=>kind==='sentence'?f.hasAgent:kind==='phrase'?f.roles.some(r=>r!=='agent'):true).map(f=>[f.id,f.label]),'Все модели');}
  function words(){const input=clean(el('speechWordSearch').value.trim()),rows=catalog?.rows||[];
   const previous=el('speechWord').value;
@@ -59,10 +60,11 @@ export function initSpeechWorkshop({openEntry}){
   readyPromise=send({type:'init',mode:'canonical',reload}).catch(e=>{readyPromise=null;el('speechStatus').textContent=e.message;});
   return readyPromise;
  }
- function options(){return {kind:el('speechKind').value,minWords:+el('speechMin').value,maxWords:+el('speechMax').value,limit:+el('speechLimit').value,maxAttempts:20000,anchorIds:el('speechWord').value?[el('speechWord').value]:[],targetSounds:[...groups.speechSounds],excludeSounds:[...groups.speechExcludeSounds],targetLetters:[...groups.speechLetters],excludeLetters:[...groups.speechExcludeLetters],soundPosition:el('speechPosition').value||undefined,allTargets:el('speechAllTargets').checked,maxAge:el('speechAge').value?+el('speechAge').value:undefined,category:el('speechCategory').value||undefined,categoryScope:el('speechScope').value,frameIds:el('speechFrame').value?[el('speechFrame').value]:[],modelIds:el('speechModel').value?[el('speechModel').value]:[],expandAttributes:el('speechExpand').checked,includeGraphModels:true};}
+ function options(){return {kind:el('speechKind').value,minWords:+el('speechMin').value,maxWords:+el('speechMax').value,limit:+el('speechLimit').value,maxAttempts:20000,anchorIds:el('speechWord').value?[el('speechWord').value]:[],targetSounds:[...groups.speechSounds],excludeSounds:[...groups.speechExcludeSounds],targetLetters:el('speechLetterMode').value==='contains'?[...groups.speechLetters]:[],allowedLetters:el('speechLetterMode').value==='alphabet'?[...groups.speechLetters]:[],diverse:true,excludeLetters:[...groups.speechExcludeLetters],soundPosition:el('speechPosition').value||undefined,allTargets:el('speechAllTargets').checked,maxAge:el('speechAge').value?+el('speechAge').value:undefined,category:el('speechCategory').value||undefined,categoryScope:el('speechScope').value,frameIds:el('speechFrame').value?[el('speechFrame').value]:[],modelIds:el('speechModel').value?[el('speechModel').value]:[],expandAttributes:el('speechExpand').checked,includeGraphModels:true};}
  async function generate(more=false){
   if(busy||!info)return;
   const opt=more?lastOptions:options(),mode=more?lastMode:el('speechMode').value;if(!opt||!mode)return;
+  if(el('speechLetterMode').value==='alphabet'&&!groups.speechLetters.size){el('speechStatus').textContent='Выберите разрешённые буквы.';return;}
   if(!more){items=[];lastSeed=(Date.now()|0);render();}else lastSeed=(lastSeed+7919)|0;
   lastOptions=opt;lastMode=mode;busy=true;controls();el('speechStatus').textContent='Подбираем материал…';
   let attempts=0,shortfall=0,added=0;const kinds=opt.kind==='both'?['sentence','phrase']:[opt.kind],seen=new Set(items.map(x=>clean(x.text)));
@@ -74,11 +76,11 @@ export function initSpeechWorkshop({openEntry}){
  }
  for(const id of ['speechMin','speechMax'])el(id).oninput=()=>ranges(id);
  for(const id of ['speechKind','speechMode'])el(id).onchange=()=>{frames();source();changed();};
- for(const id of ['speechCategory','speechScope','speechWord','speechFrame','speechModel','speechAge','speechPosition','speechAllTargets','speechExpand','speechLimit'])el(id).onchange=changed;
+ for(const id of ['speechCategory','speechScope','speechWord','speechFrame','speechModel','speechAge','speechPosition','speechAllTargets','speechExpand','speechLimit','speechLetterMode'])el(id).onchange=changed;
  el('speechModel').onchange=()=>{if(el('speechModel').value&&el('speechModel').value!=='frame')el('speechFrame').value='';changed();};el('speechFrame').onchange=()=>{if(el('speechFrame').value)el('speechModel').value='frame';changed();};el('speechWordSearch').oninput=()=>{words();changed();};el('speechAuditQuery').oninput=audit;el('speechAuditStatus').onchange=audit;
  el('speechReload').onclick=()=>{if(!busy){items=[];render();start(true);}};el('speechGenerate').onclick=()=>generate();el('speechMore').onclick=()=>generate(true);
  el('speechReset').onclick=()=>{for(const set of Object.values(groups))set.clear();if(info){chips('speechSounds',info.sounds);chips('speechExcludeSounds',info.sounds);chips('speechLetters',letters);chips('speechExcludeLetters',letters);}
-  for(const id of ['speechCategory','speechWord','speechWordSearch','speechAge','speechPosition','speechFrame','speechModel'])el(id).value='';el('speechKind').value='sentence';el('speechScope').value='any';el('speechAllTargets').checked=false;el('speechExpand').checked=true;el('speechMin').value='2';el('speechMax').value='8';ranges('speechMin');frames();words();items=[];render();el('speechStatus').textContent='Условия сброшены.';};
+  for(const id of ['speechCategory','speechWord','speechWordSearch','speechAge','speechPosition','speechFrame','speechModel'])el(id).value='';el('speechKind').value='sentence';el('speechScope').value='any';el('speechLetterMode').value='contains';el('speechAllTargets').checked=false;el('speechExpand').checked=true;el('speechMin').value='2';el('speechMax').value='8';ranges('speechMin');frames();words();items=[];render();el('speechStatus').textContent='Условия сброшены.';};
  el('speechCopy').onclick=async()=>{try{await navigator.clipboard.writeText(items.map(x=>x.text).join('\n'));el('speechStatus').textContent='Текст скопирован.';}catch{el('speechStatus').textContent='Копирование недоступно; используйте скачивание JSON.';}};
  el('speechDownload').onclick=()=>{const a=mk('a',undefined,document.body),url=URL.createObjectURL(new Blob([JSON.stringify({source_sha256:info.source,mode:lastMode,options:lastOptions,items},null,2)],{type:'application/json'}));a.href=url;a.download='zabavograd-speech.json';a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},1000);};
  return {activate(){if(!active){active=true;start();}else if(!info&&!busy)start();},setCatalog};
