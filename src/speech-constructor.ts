@@ -1,7 +1,9 @@
 import type {Word} from './material-types.ts';
+import {createSpeechSemantics} from './speech-semantics.ts';
+import type {SpeechGraph,RoleSelector,RoleConstraint} from './speech-semantics.ts';
 
-export type SpeechRole={role:string;case:'nom'|'gen'|'dat'|'acc'|'ins'|'prep'|'none';preposition:string;required:boolean;allowed_entry_ids:string[]};
-export type SpeechFrame={id:string;verb_id:string;semantic_intent:string;roles:SpeechRole[]};
+export type SpeechRole={role:string;case:'nom'|'gen'|'dat'|'acc'|'ins'|'prep'|'none';preposition:string;required:boolean;allowed_entry_ids?:string[];selector?:RoleSelector};
+export type SpeechFrame={id:string;verb_id:string;semantic_intent:string;roles:SpeechRole[];constraints?:RoleConstraint[]};
 export type SpeechFrames={schema:'speech_frames_game_v1';frames:SpeechFrame[]};
 export type SpeechToken={entryId:string;label:string;role:string;phonemes?:readonly string[]|null;eligibleSounds?:readonly string[]};
 export type SpeechItem={kind:'phrase'|'sentence';text:string;tokens:SpeechToken[];frameId?:string};
@@ -38,9 +40,11 @@ function shuffled<T>(arr:readonly T[],seed:number):T[]{
 /** Index once per library revision. Only runtime-exported frames and typical
  * lexical facts participate. Drafts, unlisted participants and guessed forms
  * never substitute for unavailable data. No implicit subject inference. */
-export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames){
+export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,graph?:SpeechGraph){
  if(data.schema!=='speech_frames_game_v1'||!Array.isArray(data.frames))throw Error('Некорректные грамматические рамки');
  const index=new Map(words.map(w=>[w.id,w]));
+ const semantic=createSpeechSemantics(words,graph);
+ const pools=new Map(data.frames.map(f=>[f.id,new Map(f.roles.map(r=>[r.role,semantic.resolve(f.verb_id,r)]))]));
  const preps=new Map<string,Word[]>();
  for(const w of words)if(usable(w)&&w.partOfSpeech==='preposition'){
   const key=norm(w.label);preps.set(key,[...(preps.get(key)||[]),w]);
@@ -60,22 +64,26 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames)
    // The reviewed situation is the unit of compatibility. Never merge roles
    // of independent frames. Optional slots may be omitted, required ones may not.
    if(kind==='phrase'&&!dependents.length)continue;
-   const subjects=kind==='sentence'?shuffled(agent!.allowed_entry_ids,seed):[null];
+   const pool=pools.get(frame.id)!;
+   const subjects=kind==='sentence'?shuffled(pool.get('agent')||[],seed):[null];
    function* expand(at:number,tokens:SpeechToken[],used:Set<string>,n:number):Generator<SpeechItem|null>{
     if(at===dependents.length){
      if(kind==='phrase'&&!n){yield null;return;}
+     if(!semantic.compatible(frame.verb_id,frame.constraints||[],new Map(tokens.filter(t=>t.role!=='preposition').map(t=>[t.role,t.entryId])))){yield null;return;}
      yield {kind,text:format(tokens,kind),tokens,frameId:frame.id};return;
     }
     const role=dependents[at];
     if(!role.required)yield* expand(at+1,tokens,used,n);
-    for(const id of shuffled(role.allowed_entry_ids,seed+at)){
+    for(const id of shuffled(pool.get(role.role)||[],seed+at)){
      if(used.has(id)){yield null;continue;}
      const object=index.get(id);
      const t=noun(object)?nominal(object,role.case,role.role):undefined;
      if(!t){yield null;continue;}
      const p=preposition(role.preposition);
      if(role.preposition&&!p){yield null;continue;}
-     yield* expand(at+1,[...tokens,...(p?[p]:[]),t],new Set([...used,id]),n+1);
+     const next=[...tokens,...(p?[p]:[]),t];
+     if(!semantic.compatible(frame.verb_id,frame.constraints||[],new Map(next.filter(x=>x.role!=='preposition').map(x=>[x.role,x.entryId])))){yield null;continue;}
+     yield* expand(at+1,next,new Set([...used,id]),n+1);
     }
    }
    for(const subjectId of subjects){
