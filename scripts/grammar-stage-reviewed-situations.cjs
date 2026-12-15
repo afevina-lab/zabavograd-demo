@@ -68,6 +68,25 @@ function plan(db){
   expected(verbId,lemma,'verb');
   frame(verbId,lemma,[role('agent','nom','',true,['typical_voice'])]);
  }
+ // Independently checked grammatical patterns: these verb senses permit
+ // absolute usage without an expressed complement. Participants come only
+ // from the existing verified typically_does graph, never a repeated list.
+ const absolute=[
+ ['ru-action-20261109-0123','пастись'],['ru-action-20261109-0045','жевать'],
+ ['ru-action-20261109-0042','ехать'],['ru-action-20261109-0083','летать'],
+ ['ru-action-20261109-0133','плыть'],['ru-action-20261109-0001','бегать'],
+ ['ru-new-20261102-0081','прыгать'],['ru-action-20261109-0073','копать'],
+ ['ru-action-20261109-0131','плавать'],['ru-action-20261109-0233','умываться'],
+ ['ru-action-20261109-0208','спать'],['ru-action-20261109-0071','клевать'],
+ ['ru-action-20261109-0139','ползать'],['ru-action-20261109-0132','плакать'],
+ ['ru-action-20261109-0040','ездить'],['ru-action-20261109-0168','работать'],
+ ['ru-action-20261109-0127','петь'],['ru-action-20261109-0217','танцевать'],
+ ['ru-action-20261109-0182','расти'],['ru-action-20261109-0243','цвести'],
+ ['ru-action-20261109-0218','таять'],['ru-action-20261109-0122','падать'],
+ ['ru-action-20261109-0220','течь'],['ru-action-20261109-0025','гореть'],
+ ['ru-action-20261109-0191','светить']
+ ];
+ for(const [id,lemma] of absolute){expected(id,lemma,'verb');frame(id,lemma,[role('agent','nom','',true,['typically_does'])]);}
  const cut=expected('ru-sem-20261105-8e48d4c','резать','verb');
  const knife=expected('ru-home-20261105-a7f282c0','нож','noun'),scissors=expected('ru-home-20261105-62ced432','ножницы','noun');
  const veg=expected('ru-plant-20261104-d0bed0b2d0bed189','овощ','noun'),fruit=expected('ru-r-add-d184d180d183d0bad182','фрукт','noun');
