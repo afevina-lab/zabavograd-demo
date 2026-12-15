@@ -39,3 +39,10 @@ export async function loadPackedJson(url:string,signal?:AbortSignal):Promise<unk
 export async function loadRuntimeLibrary(url:string,signal?:AbortSignal):Promise<Word[]>{
  return validateRuntimeLibrary(await loadPackedJson(url,signal));
 }
+
+/** Load only when a speech task is selected; keep the canonical packed export. */
+export async function loadSpeechFrames(url:string,signal?:AbortSignal):Promise<import('./speech-constructor.ts').SpeechFrames>{
+ const value=await loadPackedJson(url,signal) as import('./speech-constructor.ts').SpeechFrames;
+ if(value?.schema!=='speech_frames_game_v1'||!Array.isArray(value.frames))throw Error('Некорректные грамматические рамки.');
+ return value;
+}
