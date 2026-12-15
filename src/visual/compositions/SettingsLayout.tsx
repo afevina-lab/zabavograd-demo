@@ -108,7 +108,7 @@ export function SettingsLayout({title,clearTask,sample,taskSearch,headerActions,
   const preset=combineTaskPresets(left,label);
   if(preset){choose(preset,left);setSelectedLabels(left.map(p=>p.title))}
  };
- const mark=(node:HTMLElement)=>{const q=node.closest('.v-quantity');if(q&&!q.querySelector('label')?.textContent?.includes('раунд'))album?.markManualGame('quantity')};
+ const mark=(node:HTMLElement)=>{if(node.closest('.v-conveyor-speed')){album?.markManualGame('speed');return}const q=node.closest('.v-quantity');if(q&&!q.querySelector('label')?.textContent?.includes('раунд'))album?.markManualGame('quantity')};
  const finishSaved=(name?:string)=>{
   setSavedOpen(false);trigger.current?.focus();
   if(!name)return;
@@ -147,7 +147,7 @@ export function SettingsLayout({title,clearTask,sample,taskSearch,headerActions,
  </div></section>
  <aside className="v-settings-appearance">
  <section className="v-panel"><PanelTitle>Правила игры</PanelTitle>
- <div className="v-settings-scroll" onClickCapture={e=>{const node=e.target as HTMLElement;if(!node.closest('.challenge'))mark(node)}} onChangeCapture={e=>{const node=e.target as HTMLElement;if(!node.closest('.challenge'))mark(node);if((e.target as HTMLElement).closest('label')?.textContent?.includes('Скорость конвейера'))album?.markManualGame('speed')}}>
+ <div className="v-settings-scroll" onClickCapture={e=>{const node=e.target as HTMLElement;if(!node.closest('.challenge'))mark(node)}} onChangeCapture={e=>{const node=e.target as HTMLElement;if(!node.closest('.challenge'))mark(node);}}>
  {ruleSections}</div></section>
  <section className="v-panel"><PanelTitle>Оформление</PanelTitle>{appearance}</section>
  </aside>
