@@ -3,7 +3,7 @@ import type {Word} from './material-types.ts';
 export type SpeechRole={role:string;case:'nom'|'gen'|'dat'|'acc'|'ins'|'prep'|'none';preposition:string;required:boolean;allowed_entry_ids:string[]};
 export type SpeechFrame={id:string;verb_id:string;semantic_intent:string;roles:SpeechRole[]};
 export type SpeechFrames={schema:'speech_frames_game_v1';frames:SpeechFrame[]};
-export type SpeechToken={entryId:string;label:string;role:string;phonemes?:readonly string[]|null};
+export type SpeechToken={entryId:string;label:string;role:string;phonemes?:readonly string[]|null;eligibleSounds?:readonly string[]};
 export type SpeechItem={kind:'phrase'|'sentence';text:string;tokens:SpeechToken[];frameId?:string};
 export type SpeechOptions={kind:'phrase'|'sentence';limit?:number;maxAttempts?:number;anchorIds?:readonly string[];targetSound?:string;excludeSounds?:readonly string[];seed?:number};
 const cases={nom:'nomn',gen:'gent',dat:'datv',acc:'accs',ins:'ablt',prep:'loct'} as const;
@@ -17,7 +17,9 @@ function token(w:Word,label:string|undefined,role:string):SpeechToken|undefined{
  if(!label||!label.trim()||/\s/.test(label.trim()))return;
  const form=w.formMaterials?.[label];
  if(form?.dataDisputed)return;
- return {entryId:w.id,label,role,phonemes:norm(label)===norm(w.label)?w.phonemes:form?.phonemes};
+ const base=norm(label)===norm(w.label),sounds=base?w.sounds:form?.sounds;
+ const eligibleSounds=Object.entries(sounds||{}).filter(([,occurrences])=>occurrences.some(o=>o.eligibility==='eligible')).map(([sound])=>sound);
+ return {entryId:w.id,label,role,phonemes:base?w.phonemes:form?.phonemes,eligibleSounds};
 }
 function nominal(w:Word,r:SpeechRole['case'],role:string){
  if(r==='none')return;
@@ -103,7 +105,7 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames)
      const anchorOK=!anchors.size||item.tokens.some(t=>anchors.has(t.entryId));
      const known=!phonetic||item.tokens.every(t=>t.phonemes?.length);
      const soundOK=known&&item.tokens.every(t=>!t.phonemes?.some(s=>excluded.has(s)));
-     const targetOK=!options.targetSound||item.tokens.some(t=>t.phonemes?.includes(options.targetSound!));
+     const targetOK=!options.targetSound||item.tokens.some(t=>t.phonemes?.includes(options.targetSound!)&&t.eligibleSounds?.includes(options.targetSound!));
      if(anchorOK&&soundOK&&targetOK&&!seen.has(key)){seen.add(key);items.push(item);}
     }
     if(items.length>=limit||attempts>=budget)break;
