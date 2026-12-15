@@ -24,11 +24,11 @@ export async function verifySpeechWorkshop(api,width,height){
   await evaluate("(()=>{const e=document.querySelector('#speechMax');e.value='2';e.dispatchEvent(new Event('input'));document.querySelector('#speechLimit').value='20';document.querySelector('#speechGenerate').click()})()");
   await until("!document.querySelector('#speechGenerate').disabled&&document.querySelectorAll('.speechRow').length>0",30000);
   const two=await evaluate("[...document.querySelectorAll('.speechRow .utterance')].map(e=>e.textContent)");
-  assert(two.every(x=>x.trim().split(/\\s+/).filter(w=>w!=='—').length===2),'Length slider ignored');
+  assert(two.every(x=>x.trim().split(/\s+/).filter(w=>w!=='—').length===2),'Length slider ignored: '+JSON.stringify(two));
   await evaluate("(()=>{const e=document.querySelector('#speechMin');e.value='3';e.dispatchEvent(new Event('input'));const m=document.querySelector('#speechMax');m.value='5';m.dispatchEvent(new Event('input'));[...document.querySelectorAll('#speechLetters button')].find(x=>x.textContent==='м').click();document.querySelector('#speechGenerate').click()})()");
   await until("!document.querySelector('#speechGenerate').disabled&&document.querySelectorAll('.speechRow').length>0",30000);
   const filtered=await evaluate("[...document.querySelectorAll('.speechRow .utterance')].map(e=>e.textContent)");
-  assert(filtered.every(x=>x.toLowerCase().includes('м')&&x.trim().split(/\\s+/).filter(w=>w!=='—').length>=3),'Letter and length filters not combined');
+  assert(filtered.every(x=>x.toLowerCase().includes('м')&&x.trim().split(/\s+/).filter(w=>w!=='—').length>=3),'Letter and length filters not combined: '+JSON.stringify(filtered));
   await evaluate("document.querySelector('.speechRow').open=true");
   await until("!!document.querySelector('.speechRow .speechWords button')");
   assert(await evaluate("document.documentElement.scrollWidth<=innerWidth+2"),'Speech workshop horizontal overflow');
