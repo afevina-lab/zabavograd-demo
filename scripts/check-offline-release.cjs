@@ -76,10 +76,12 @@ if(fs.existsSync(grammarFile)){
   assert(Array.isArray(frame.roles)&&frame.roles.length,'Missing grammar roles');
   for(const role of frame.roles){
    assert(['nom','gen','dat','acc','ins','prep','none'].includes(role.case),'Invalid published case');
-   assert(Array.isArray(role.allowed_entry_ids)&&role.allowed_entry_ids.every(id=>semanticIds.has(id)),'Unpublished role participant ID');
+   if(role.selector){assert(role.allowed_entry_ids===undefined&&Array.isArray(role.selector.relations)&&role.selector.relations.length,'Invalid published role selector');for(const id of [...(role.selector.category_ids||[]),...(role.selector.exclude_ids||[])])assert(semanticIds.has(id),'Unknown selector scope');}else assert(Array.isArray(role.allowed_entry_ids)&&role.allowed_entry_ids.every(id=>semanticIds.has(id)),'Unpublished role participant ID');
   }
   assert(!JSON.stringify(frame).includes('source_record_id'),'External corpus record leaked into public grammar');
  }
  frameCount=grammar.frames.length;
 }
+const previewPath='preview/library-workshop/speech-preview.json';
+if(fs.existsSync(path.join(root,previewPath))){const data=JSON.parse(read(previewPath));assert(data.version===1&&/^[a-f0-9]{64}$/.test(data.source_sha256),'Invalid speech preview');assert(zlib.gunzipSync(fs.readFileSync(path.join(root,previewPath+'.gz'))).equals(fs.readFileSync(path.join(root,previewPath))),'Packed speech preview differs');for(const f of ['speech-worker.js','speech-workshop.mjs','index.html'])assert(fs.existsSync(path.join(root,'preview/library-workshop',f)),'Missing speech workshop asset '+f);}
 console.log(JSON.stringify({ok:true,public_words:words.length,semantic_relations:graphCount,grammar_frames:frameCount,js_files_checked:jsFiles(assets).length,external_linguistic_runtime_dependencies:false},null,2));
