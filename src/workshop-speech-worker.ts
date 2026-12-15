@@ -11,7 +11,7 @@ async function load(base:string){
  const [words,frames,graph,preview]=await Promise.all([
   loadRuntimeLibrary(url('../../library.json')),loadSpeechFrames(url('../../grammar-frames.json')),
   loadPackedJson(url('../../semantic-graph.json')) as Promise<SpeechGraph>,
-  fetch(url('speech-preview.json'),{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Не удалось загрузить версию генератора: '+r.status);return r.json() as Promise<Preview>})
+  loadPackedJson(url('speech-preview.json')) as Promise<Preview>
  ]);
  if(preview.version!==1||!/^[a-f0-9]{64}$/.test(preview.source_sha256)||graph.schema!=='semantic_game_graph_v1')throw Error('Некорректная версия речевого материала');
  const constructors={canonical:createSpeechConstructor(words,frames,graph),candidate:null as ReturnType<typeof createSpeechConstructor>|null};
