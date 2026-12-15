@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+// The catalogue is served from a different branch in production. Substitute
+// only its metadata in CI, while exercising the real compiled worker, packed
+// runtime library, semantic graph and frames from the tested dist artifact.
+export async function verifySpeechWorkshop(api,width,height){
+ const {cmd,evaluate,until,screenshot,origin}=api;
+ const patch=await cmd('Page.addScriptToEvaluateOnNewDocument',{source:`{
+  const original=globalThis.fetch.bind(globalThis);
+  globalThis.fetch=async (input,init)=>{
+   const u=String(typeof input==='string'?input:input?.url||input);
+   if(u.startsWith('https://raw.githubusercontent.com/afevina-lab/zabavograd-demo/library-index/workshop/')&&u.endsWith('catalog.json')){
+    const p=await (await original(new URL('speech-preview.json',location.href))).json();
+    return new Response(JSON.stringify({version:1,source_sha256:p.source_sha256,labels:{},rows:[],review_queue:[],generated_at:'test'}),{headers:{'Content-Type':'application/json'}});
+   }
+   return original(input,init);
+  };
+ }`});
+ try{
+  await cmd('Page.navigate',{url:origin+'preview/library-workshop/index.html'});
+  await until("!!document.querySelector('[data-tab=speech]')&&document.querySelector('#source').textContent.includes('записей')",30000);
+  await evaluate("document.querySelector('[data-tab=speech]').click()");
+  await until("!document.querySelector('#speechGenerate').disabled&&document.querySelector('#speechSounds button')",30000);
+  assert(await evaluate("document.querySelector('#speechSource').textContent.includes('Редакторский кандидат')"),'Expanded candidate failed to load');
+  await evaluate("(()=>{const e=document.querySelector('#speechMax');e.value='2';e.dispatchEvent(new Event('input'));document.querySelector('#speechLimit').value='20';document.querySelector('#speechGenerate').click()})()");
+  await until("!document.querySelector('#speechGenerate').disabled&&document.querySelectorAll('.speechRow').length>0",30000);
+  const two=await evaluate("[...document.querySelectorAll('.speechRow .utterance')].map(e=>e.textContent)");
+  assert(two.every(x=>x.trim().split(/\\s+/).filter(w=>w!=='—').length===2),'Length slider ignored');
+  await evaluate("(()=>{const e=document.querySelector('#speechMin');e.value='3';e.dispatchEvent(new Event('input'));const m=document.querySelector('#speechMax');m.value='5';m.dispatchEvent(new Event('input'));[...document.querySelectorAll('#speechLetters button')].find(x=>x.textContent==='м').click();document.querySelector('#speechGenerate').click()})()");
+  await until("!document.querySelector('#speechGenerate').disabled&&document.querySelectorAll('.speechRow').length>0",30000);
+  const filtered=await evaluate("[...document.querySelectorAll('.speechRow .utterance')].map(e=>e.textContent)");
+  assert(filtered.every(x=>x.toLowerCase().includes('м')&&x.trim().split(/\\s+/).filter(w=>w!=='—').length>=3),'Letter and length filters not combined');
+  await evaluate("document.querySelector('.speechRow').open=true");
+  await until("!!document.querySelector('.speechRow .speechWords button')");
+  assert(await evaluate("document.documentElement.scrollWidth<=innerWidth+2"),'Speech workshop horizontal overflow');
+  await screenshot('speech-workshop-'+width);
+  return {game:'speech-workshop',width,height,actualWorker:true,filtered:filtered.length};
+ }finally{await cmd('Page.removeScriptToEvaluateOnNewDocument',{identifier:patch.identifier});}
+}
