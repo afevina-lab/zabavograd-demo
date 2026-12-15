@@ -1,3 +1,5 @@
+import {CardArtwork} from '../../CardArtwork.tsx';
+import {SavedPickerContext} from '../../settings/SettingsAlbumContext.tsx';
 import {Children,cloneElement,isValidElement,useEffect,useId,useRef,useMemo,useState,type ComponentProps,type ReactElement,type ReactNode} from 'react';
 import {SettingsTitle,PanelTitle} from './SettingsTitle.tsx';
 import {QuantitySlider} from '../../QuantitySlider.tsx';
@@ -32,6 +34,7 @@ function DifficultyField({label,value,onChange}:{label:string;value:Difficulty|n
 const taskMetadata=new Map<string,{id:string;title:string;labels:string[];parts:TaskPreset[];topic?:TaskPreset}>();
 const gameNames:Record<string,string>={maze:'Лабиринт',memory:'Мемори',sorting:'Сортировка',matching:'Соотнесение',conveyor:'Конвейер',transformations:'Превращения'};
 export function SettingsLayout({title,clearTask,sample,taskSearch,headerActions,headerLeading,leading,body,primary,secondary,material,task,rules,exclusions,appearance,footer,supplementary,contentAs:Content='div',contentClassName='',overlay}:SettingsLayoutProps){
+ const [supportsSaved,setSupportsSaved]=useState(false),[savedOpen,setSavedOpen]=useState(false);
  const album=useSettingsAlbum(),titleId=useId(),[catalog,setCatalog]=useState(false),[parts,setParts]=useState<TaskPreset[]>(()=>taskMetadata.get(album?.game||'sudoku')?.parts||[]),[editor,setEditor]=useState<'main'|'additional'|'exclusions'>('main'),[chosen,setChosen]=useState(()=>taskMetadata.get(album?.game||'sudoku')?.title||''),[note,setNote]=useState('');
  const [topicContext,setTopicContext]=useState<TaskPreset|undefined>(()=>album?taskMetadata.get(album.game)?.topic:undefined);
  const [step,setStep]=useState<{nodes:CatalogNode[];selected:string[];picked:TaskPreset[];title:string;topicLabels?:string[]}|null>(null),[history,setHistory]=useState<NonNullable<typeof step>[]>([]),[selectedLabels,setSelectedLabels]=useState<string[]>(()=>album?taskMetadata.get(album.game)?.labels||[]:[]),[chosenId,setChosenId]=useState(()=>taskMetadata.get(album?.game||'sudoku')?.id||''),[gameChange,setGameChange]=useState<{game:string;targetId:string|null;compatible:boolean;removed:string[]}|null>(null);
@@ -81,7 +84,7 @@ export function SettingsLayout({title,clearTask,sample,taskSearch,headerActions,
  useEffect(()=>{
   if(!catalog)return;
   const dialog=document.querySelector<HTMLElement>('.v-task-catalog');
-  if(!matchMedia('(hover:hover) and (pointer:fine)').matches||document.activeElement===trigger.current)dialog?.querySelector('button')?.focus();
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches||document.activeElement===trigger.current)dialog?.querySelector<HTMLButtonElement>('.v-task-path button')?.focus();
   const outside=(e:PointerEvent)=>{if(!dialog?.contains(e.target as Node)&&!trigger.current?.contains(e.target as Node))dismiss()};
   document.addEventListener('pointerdown',outside);return()=>document.removeEventListener('pointerdown',outside)
  },[catalog]);
@@ -106,6 +109,13 @@ export function SettingsLayout({title,clearTask,sample,taskSearch,headerActions,
   if(preset){choose(preset,left);setSelectedLabels(left.map(p=>p.title))}
  };
  const mark=(node:HTMLElement)=>{const q=node.closest('.v-quantity');if(q&&!q.querySelector('label')?.textContent?.includes('раунд'))album?.markManualGame('quantity')};
+ const finishSaved=(name?:string)=>{
+  setSavedOpen(false);trigger.current?.focus();
+  if(!name)return;
+  requestLibrary();
+  setParts([]);setTopicContext(undefined);setSelectedLabels([]);setStep(null);setHistory([]);
+  setChosen(name);setChosenId('saved:'+name);setNote('');setEditor('main');
+ };
  return <div className="v-settings-backdrop" onKeyDown={e=>{if(e.key==='Escape'&&catalog){dismiss();trigger.current?.focus()}}}>
  <section className="v-settings" role="dialog" aria-modal="true" aria-labelledby={titleId} data-settings-game={album?.game||'sudoku'}>
  <header className="v-settings-heading">
@@ -118,11 +128,11 @@ export function SettingsLayout({title,clearTask,sample,taskSearch,headerActions,
  <section className="v-panel"><PanelTitle>Учебный материал</PanelTitle>
  <Content className={'v-settings-scroll '+contentClassName}>
  <Button ref={trigger} tone="quiet" className="v-task-trigger" aria-expanded={catalog} onPointerEnter={e=>{if(e.pointerType==='mouse'&&innerWidth>780)open()}} onPointerLeave={leave} onClick={open}><strong>{rootTitle}</strong> ▾</Button>
- {hasTask&&<div className="v-selected-subtopics">{parts.length?parts.map((p,i)=><button key={p.id} aria-label={"Убрать "+p.title} onClick={()=>remove(i)}><span>{parts.length===1?taskTitle:p.title}</span> <b>×</b></button>):<span>{taskTitle}</span>}</div>}
+ {hasTask&&<div className="v-selected-subtopics">{chosenId.startsWith("saved:")?<button aria-label={"Убрать "+chosen} onClick={()=>remove(0)}>{chosen} ×</button>:parts.length?parts.map((p,i)=><button key={p.id} aria-label={"Убрать "+p.title} onClick={()=>remove(i)}><span>{parts.length===1?taskTitle:p.title}</span> <b>×</b></button>):<span>{taskTitle}</span>}</div>}
  {search&&cloneElement(search,{key:chosenId,onPick:p=>choose(p),presets})}
  {editor!=='main'&&<Button tone="quiet" onClick={()=>setEditor('main')}>‹ К параметрам материала</Button>}
  {editor==='main'&&topicContext&&<label>Задача по теме<SelectControl aria-label="Задача по теме" value={activeTopicAction?.id||'overview'} onChange={e=>{const p=e.target.value==='overview'?topicContext:topicActions.find(x=>x.id===e.target.value);if(!p)return;search?.props.onPick(structuredClone(p));album?.taskSelected();setChosen(e.target.value==='overview'?topicContext.title:topicContext.title+' · '+p.title);setChosenId(p.id);}}><option value="overview">{topicLearningTitle}</option>{topicActions.map(p=><option key={p.id} value={p.id}>{p.title}</option>)}</SelectControl></label>}
-         <MaterialEditorContext.Provider value={editor}>{leading}{materialSections}{editor==='exclusions'&&exclusions}</MaterialEditorContext.Provider>
+         <MaterialEditorContext.Provider value={editor}>{leading}<SavedPickerContext.Provider value={{available:setSupportsSaved,open:savedOpen,finish:finishSaved}}>{materialSections}</SavedPickerContext.Provider>{editor==='exclusions'&&exclusions}</MaterialEditorContext.Provider>
          {editor==='main'&&!['math','exercise'].includes(learning?.mode||'')&&<div className="v-material-editor-links"><strong>Дополнительные условия</strong><Button tone="secondary" type="button" onClick={()=>setEditor('additional')}>＋ Дополнительные правила</Button><Button tone="secondary" type="button" onClick={()=>setEditor('exclusions')}>＋ Исключения</Button></div>}
                   {supplementary&&<div className="v-settings-notes">{supplementary}</div>}
  </Content></section>
@@ -144,17 +154,21 @@ export function SettingsLayout({title,clearTask,sample,taskSearch,headerActions,
  </div>
       <footer className="v-settings-footer" onClickCapture={e=>{const label=(e.target as HTMLElement).closest("button")?.getAttribute("aria-label");if(label?.includes("вручную")||label?.includes("Выбрать слова"))requestLibrary()}}>{lockLaunch(footer,!ready)}</footer>     <div className="v-settings-notice" role="status">{waitingLibrary?"Загружаем материал выбранной задачи…":note}</div>
  {catalog&&<section className="v-task-catalog" role="dialog" aria-label="Выбор учебной задачи" onPointerEnter={cancelClose} onPointerLeave={leave} onKeyDown={e=>{if(e.key==="Tab"){const list=e.currentTarget.querySelectorAll<HTMLButtonElement>("button:enabled");if(e.shiftKey&&e.target===list[0]){e.preventDefault();list[list.length-1]?.focus()}else if(!e.shiftKey&&e.target===list[list.length-1]){e.preventDefault();list[0]?.focus()}}}}>
- <nav className="v-task-path" aria-label="Путь учебных задач"><Button tone="quiet" onClick={()=>{setStep(null);setHistory([])}}>Все задачи</Button>
+ <header className="v-catalog-heading"><strong>Учебная задача</strong><button type="button" aria-label="Закрыть выбор задачи" onClick={()=>{dismiss();trigger.current?.focus()}}>×</button></header>
+ <nav className="v-task-path" aria-label="Путь учебных задач">
+ {supportsSaved&&<Button className="v-task-saved" type="button" aria-haspopup="dialog" onClick={()=>{dismiss();setSavedOpen(true)}}>Мои наборы</Button>}
+ <Button tone="quiet" onClick={()=>{setStep(null);setHistory([])}}>Все задачи</Button>
  {history.slice(1).map((h,i)=><Button tone="quiet" key={i} onClick={()=>goBack(i+1)}>{h.title}</Button>)}
  <strong>{current.title}</strong>
  {multipleTopics&&<Button tone="secondary" className="v-select-all-topics" onClick={selectAllTopics}>Выбрать всё</Button>}
- <Button onClick={()=>{if(current.selected.length)advanceCatalog();else{dismiss();trigger.current?.focus()}}}>✓ Готово</Button></nav>
+ </nav>
  {!!current.selected.length&&<p className="v-topic-selection" role="status">{current.nodes.filter(n=>current.selected.includes(n.id)).map(n=>n.title).join(' · ')}</p>}
  <div className="v-cascade">
- {!!history.length&&<div className="v-parent">{history.at(-1)?.nodes.map(n=><button key={n.id} onPointerEnter={()=>{if(n.children===current.nodes||n.children.some(c=>current.nodes.includes(c)))clearTimeout(backTimer.current)}} onClick={()=>goBack(history.length-1)}>{n.title}</button>)}</div>}
+ {!!history.length&&<div className="v-parent">{history.at(-1)?.nodes.map(n=><button key={n.id} onPointerEnter={()=>{if(n.children===current.nodes||n.children.some(c=>current.nodes.includes(c)))clearTimeout(backTimer.current)}} onClick={()=>goBack(history.length-1)}>{n.picture&&<span className="v-task-tile-picture"><CardArtwork image={n.picture.image} label=""/></span>}{n.title}</button>)}</div>}
  <div className="v-current" onPointerEnter={()=>clearTimeout(backTimer.current)} onPointerLeave={e=>{clearTimeout(backTimer.current);if(e.pointerType==='mouse'&&innerWidth>780&&history.length)backTimer.current=window.setTimeout(()=>goBack(history.length-1),440)}}>
  <TaskTiles key={history.length} nodes={current.nodes} selected={current.selected} onToggle={toggle} onExplore={n=>{if(!current.selected.length)advanceCatalog([n])}}/>
- </div></div></section>}
+ </div></div>
+ <div className="v-catalog-actions"><Button onClick={()=>{if(current.selected.length)advanceCatalog();else{dismiss();trigger.current?.focus()}}}>✓ Готово</Button></div></section>}
  </section>{overlay}{gameChange&&<div className="v-settings-confirm-backdrop"><section className="v-settings-confirm v-surface--panel" role="dialog" aria-modal="true" aria-labelledby={titleId+'-game-change'}><h2 id={titleId+'-game-change'}>При смене игры будут удалены настройки</h2><ul>{gameChange.removed.map((item,i)=><li key={i}>{item}</li>)}</ul><p>Совместимая учебная задача и выбранные уровни сложности сохранятся.</p><div className="v-settings-confirm-actions"><Button tone="quiet" onClick={()=>setGameChange(null)}>Назад</Button><Button tone="primary" onClick={()=>finishGameChange(gameChange)}>ОК</Button></div></section></div>}
  </div>;
 }

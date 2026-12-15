@@ -15,7 +15,7 @@ async function setup(game,{timed=false,rounds=1,lives=5,maxMaterial=false,exerci
  await setThemeChoice({cmd,evaluate},themeIndex);
  assert(await evaluate("!!document.querySelector('.v-task-catalog')"),'Task trigger opens the catalog');
  assert(await evaluate("[...document.querySelectorAll('.v-task-tile')].every(e=>e.querySelector('img,svg image'))"),'Every task category needs a library picture');
- await evaluate("document.querySelector('.v-task-path button:last-child').click()");if(screenshot)await screenshot('menu-'+game+'-'+await evaluate('innerWidth'));
+ await evaluate("document.querySelector('.v-catalog-actions button').click()");if(screenshot)await screenshot('menu-'+game+'-'+await evaluate('innerWidth'));
  assert.equal(await evaluate("document.querySelectorAll('.v-difficulty.is-required').length"),game==='maze'?0:1);
  assert.deepEqual(await evaluate("(()=>{const e=document.querySelector('input[aria-label=\"Сложность материала\"]');return [e.value,e.max]})()"),['6','6']);
  await setDifficulty({cmd,evaluate},'Сложность материала',3);

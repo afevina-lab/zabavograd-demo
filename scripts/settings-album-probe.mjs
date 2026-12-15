@@ -3,7 +3,15 @@ import {setDifficulty,setThemeChoice,showSettingsSection} from './browser-game-s
 export async function verifySettingsAlbum(api){
  const {cmd,evaluate,until,origin,themeIndex,screenshot}=api;
  const click=async text=>{await evaluate(`[...document.querySelectorAll('button')].find(e=>e.textContent.trim()===${JSON.stringify(text)})?.click()`)};
- await cmd('Page.navigate',{url:origin+'?game=memory'});await until("!!document.querySelector('.v-task-trigger')");await evaluate("document.querySelector('.v-task-trigger').click()");await until("document.querySelectorAll('.v-task-tile').length===8");await setThemeChoice(api,themeIndex);
+ await cmd('Page.navigate',{url:origin+'?game=memory'});await until("!!document.querySelector('.v-task-trigger')");await evaluate("document.querySelector('.v-task-trigger').click()");await until("document.querySelectorAll('.v-task-tile').length===8");
+ assert(await evaluate("document.querySelector('.v-task-path button:first-child')?.textContent==='Мои наборы'&& !document.querySelector('.v-material-fields .saved-set-trigger')"));
+ await click('Мои наборы');
+ await until("!!document.querySelector('.saved-set-dialog[open]')&&!document.querySelector('.v-task-catalog')");
+ await evaluate("document.querySelector('.saved-set-dialog .v-picker-actions button:enabled:last-child').click()");
+ await until("!document.querySelector('.saved-set-dialog[open]')&&document.activeElement===document.querySelector('.v-task-trigger')");
+ await evaluate("document.querySelector('.v-task-trigger').click()");
+ await until("document.querySelectorAll('.v-task-tile').length===8");
+ await setThemeChoice(api,themeIndex);
  assert.deepEqual(await evaluate("[...document.querySelectorAll('.v-task-tile strong')].map(e=>e.textContent)"),['Раннее развитие','Окружающий мир','Развитие речи','Грамота и чтение','Математика','Познавательное развитие','Русский язык','Иностранные языки']);
  assert(await evaluate("!document.body.innerText.includes('Настроить параметры вручную')"));
  if(await evaluate('innerWidth>780'))assert(await evaluate("!!document.querySelector('.v-settings-appearance .v-theme-choice')&&[...document.querySelectorAll('.v-theme-choice button')].every(e=>e.classList.contains('v-button--quiet'))"),'Appearance shares the settings frame; individual choices have no backing');
@@ -16,7 +24,7 @@ export async function verifySettingsAlbum(api){
  assert.equal(await evaluate("document.querySelectorAll('.v-task-search input').length"),1);
  if(await evaluate('innerWidth>=1200')){
   assert(await evaluate("document.querySelector('.v-task-tile-viewport').scrollHeight<=document.querySelector('.v-task-tile-viewport').clientHeight+1"));
-  await evaluate("document.querySelector('.v-task-path button:last-child').click()");
+  await evaluate("document.querySelector('.v-catalog-actions button').click()");
   const move=async selector=>{const [x,y]=await evaluate("(()=>{const r=document.querySelector("+JSON.stringify(selector)+").getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]})()");await cmd('Input.dispatchMouseEvent',{type:'mouseMoved',x,y})};
  await move('.v-task-trigger');await until("document.querySelectorAll('.v-task-tile').length===8");
  for(let i=0;i<2;i++){
