@@ -1,13 +1,13 @@
-import type {Word} from './material-types.ts';
+import type {Word,SoundOccurrence} from './material-types.ts';
 import {createSpeechSemantics} from './speech-semantics.ts';
 import type {SpeechGraph,RoleSelector,RoleConstraint} from './speech-semantics.ts';
 
 export type SpeechRole={role:string;case:'nom'|'gen'|'dat'|'acc'|'ins'|'prep'|'none';preposition:string;required:boolean;allowed_entry_ids?:string[];selector?:RoleSelector};
 export type SpeechFrame={id:string;verb_id:string;semantic_intent:string;roles:SpeechRole[];constraints?:RoleConstraint[]};
 export type SpeechFrames={schema:'speech_frames_game_v1';frames:SpeechFrame[]};
-export type SpeechToken={entryId:string;label:string;role:string;phonemes?:readonly string[]|null;eligibleSounds?:readonly string[]};
-export type SpeechItem={kind:'phrase'|'sentence';text:string;tokens:SpeechToken[];frameId?:string};
-export type SpeechOptions={kind:'phrase'|'sentence';limit?:number;maxAttempts?:number;anchorIds?:readonly string[];targetSound?:string;excludeSounds?:readonly string[];seed?:number};
+export type SpeechToken={entryId:string;label:string;role:string;phonemes?:readonly string[]|null;eligibleSounds?:readonly string[];sounds?:Record<string,SoundOccurrence[]>;gramCase?:SpeechRole['case']};
+export type SpeechItem={kind:'phrase'|'sentence';text:string;tokens:SpeechToken[];frameId?:string;model?:string;relationIds?:string[]};
+export type SpeechOptions={kind:'phrase'|'sentence';limit?:number;maxAttempts?:number;anchorIds?:readonly string[];targetSound?:string;excludeSounds?:readonly string[];seed?:number;minWords?:number;maxWords?:number;targetSounds?:readonly string[];soundPosition?:string;targetLetters?:readonly string[];excludeLetters?:readonly string[];allTargets?:boolean;maxAge?:number;category?:string;categoryScope?:'any'|'all';frameIds?:readonly string[];expandAttributes?:boolean;includeGraphModels?:boolean};
 const cases={nom:'nomn',gen:'gent',dat:'datv',acc:'accs',ins:'ablt',prep:'loct'} as const;
 const genders:Record<string,string>={'м':'masc','ж':'femn','ср':'neut',masc:'masc',femn:'femn',neut:'neut'};
 const norm=(s:string)=>s.normalize('NFC').toLocaleLowerCase('ru').replace(/\u0301/g,'');
@@ -21,12 +21,12 @@ function token(w:Word,label:string|undefined,role:string):SpeechToken|undefined{
  if(form?.dataDisputed)return;
  const base=norm(label)===norm(w.label),sounds=base?w.sounds:form?.sounds;
  const eligibleSounds=Object.entries(sounds||{}).filter(([,occurrences])=>occurrences.some(o=>o.eligibility==='eligible')).map(([sound])=>sound);
- return {entryId:w.id,label,role,phonemes:base?w.phonemes:form?.phonemes,eligibleSounds};
+ return {entryId:w.id,label,role,phonemes:base?w.phonemes:form?.phonemes,eligibleSounds,sounds};
 }
 function nominal(w:Word,r:SpeechRole['case'],role:string){
  if(r==='none')return;
  const number=(w.grammar?.surface as {number?:string}|undefined)?.number==='plur'?'plur':'sing';
- return token(w,w.inflections?.[cases[r]+'_'+number],role);
+ const t=token(w,w.inflections?.[cases[r]+'_'+number],role);return t?{...t,gramCase:r}:undefined;
 }
 function format(tokens:SpeechToken[],kind:SpeechOptions['kind']){
  const text=tokens.map(t=>t.label).join(' ');
@@ -55,8 +55,9 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,
   const matches=preps.get(norm(label));
   return matches?.length===1?token(matches[0],label,'preposition'):{entryId:'',label,role:'preposition'};
  }
- function* candidates(kind:SpeechOptions['kind'],seed:number):Generator<SpeechItem|null>{
+ function* candidates(kind:SpeechOptions['kind'],seed:number,options:SpeechOptions):Generator<SpeechItem|null>{
   for(const frame of shuffled(data.frames,seed)){
+   if(options.frameIds?.length&&!options.frameIds.includes(frame.id))continue;
    const v=index.get(frame.verb_id);if(!verb(v))continue;
    const agent=frame.roles.find(r=>r.role==='agent');
    if(kind==='sentence'&&(!agent||agent.case!=='nom'||agent.preposition))continue;
@@ -70,7 +71,7 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,
     if(at===dependents.length){
      if(kind==='phrase'&&!n){yield null;return;}
      if(!semantic.compatible(frame.verb_id,frame.constraints||[],new Map(tokens.filter(t=>t.role!=='preposition').map(t=>[t.role,t.entryId])))){yield null;return;}
-     yield {kind,text:format(tokens,kind),tokens,frameId:frame.id};return;
+     yield {kind,text:format(tokens,kind),tokens,frameId:frame.id,model:'frame'};return;
     }
     const role=dependents[at];
     if(!role.required)yield* expand(at+1,tokens,used,n);
@@ -100,6 +101,7 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,
     yield* expand(0,tokens,new Set(subjectId?[subjectId]:[]),0);
    }
   }
+  if(options.frameIds?.length)return;
   if(kind==='phrase')for(const w of shuffled(attrs,seed)){
    for(const fact of w.semanticFacts?.typicalAttributes||[]){
     const a=index.get(fact.id),gender=genders[w.gender||'']||genders[String(w.grammar?.gender||'')];
@@ -107,29 +109,89 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,
     const plural=(w.grammar?.surface as {number?:string}|undefined)?.number==='plur';
     const t=adj(a)&&(gender||plural)?token(a,a.inflections?.[plural?'nomn_plur':gender+'_nomn_sing'],'attribute'):undefined;
     if(!n||!t){yield null;continue;}
-    const tokens=[t,n];yield {kind,text:format(tokens,kind),tokens};
+    const tokens=[t,n];yield {kind,text:format(tokens,kind),tokens,model:'attribute'};
+   }
+  }
+  if(options.includeGraphModels&&graph){
+   // Productive constructions based solely on verified lexical relations.
+   // No unverified agent inference for a transitive verb or preposition.
+   const eating=data.frames.map(f=>index.get(f.verb_id)).find(w=>verb(w)&&w.label==='есть'&&w.inflections?.present_3sg==='ест');
+   for(const e of shuffled(graph.relations,seed)){
+    if(e.characteristicness&&e.characteristicness!=='characteristic')continue;
+    const a=index.get(e.subject_id),b=index.get(e.object_id);
+    if(!noun(a))continue;
+    if(kind==='phrase'&&e.type==='part_of'&&noun(b)){
+     const x=nominal(a,'nom','part'),y=nominal(b,'gen','whole');if(!x||!y){yield null;continue;}
+     const tokens=[x,y];yield {kind,text:format(tokens,kind),tokens,model:'part-whole',relationIds:[e.id]};
+    }
+    if(kind==='sentence'&&e.type==='typical_voice'&&verb(b)){
+     const x=nominal(a,'nom','agent'),plural=(a.grammar?.surface as {number?:string}|undefined)?.number==='plur',y=token(b,b.inflections?.[plural?'present_3pl':'present_3sg'],'verb');
+     if(!x||!y){yield null;continue;}
+     const tokens=[x,y];yield {kind,text:format(tokens,kind),tokens,model:'voice',relationIds:[e.id]};
+    }
+    if(kind==='sentence'&&e.type==='eats'&&noun(b)&&verb(eating)){
+     const x=nominal(a,'nom','agent'),plural=(a.grammar?.surface as {number?:string}|undefined)?.number==='plur',y=token(eating,eating.inflections?.[plural?'present_3pl':'present_3sg'],'verb'),z=nominal(b,'acc','food');
+     if(!x||!y||!z){yield null;continue;}
+     const tokens=[x,y,z];yield {kind,text:format(tokens,kind),tokens,model:'food',relationIds:[e.id]};
+    }
    }
   }
  }
+ function* variants(item:SpeechItem,options:SpeechOptions):Generator<SpeechItem>{
+  yield item;
+  if(!options.expandAttributes||item.model==='attribute')return;
+  const max=options.maxWords??12;
+  function* expand(at:number,tokens:SpeechToken[],changed:boolean):Generator<SpeechItem>{
+   if(tokens.length+item.tokens.length-at>max)return;
+   if(at===item.tokens.length){if(changed)yield {...item,tokens,text:format(tokens,item.kind)};return;}
+   const t=item.tokens[at],w=index.get(t.entryId);
+   yield* expand(at+1,[...tokens,t],changed);
+   if(!noun(w)||!t.gramCase||t.gramCase==='none')return;
+   const plural=(w.grammar?.surface as {number?:string}|undefined)?.number==='plur',gender=genders[w.gender||'']||genders[String(w.grammar?.gender||'')],animacy=w.grammar?.animacy;
+   if(!plural&&!gender)return;
+   const base=cases[t.gramCase];
+   let key=plural?base+'_plur':gender+'_'+base+'_sing';
+   if(t.gramCase==='acc'&&(plural||gender==='masc')){
+    if(animacy!=='anim'&&animacy!=='inan')return;
+    key+='_'+animacy;
+   }
+   for(const fact of w.semanticFacts?.typicalAttributes||[]){
+    const a=index.get(fact.id),attribute=adj(a)?token(a,a.inflections?.[key],'attribute'):undefined;
+    if(attribute)yield* expand(at+1,[...tokens,attribute,t],true);
+   }
+  }
+  yield* expand(0,[],false);
+ }
+
  return {
   generate(options:SpeechOptions):{items:SpeechItem[];attempts:number;shortfall:number}{
    const limit=Math.max(0,Math.min(200,Math.floor(options.limit??20)));
    const budget=Math.max(0,Math.min(20000,Math.floor(options.maxAttempts??Math.max(500,limit*50))));
    const anchors=new Set(options.anchorIds||[]),excluded=new Set(options.excludeSounds||[]);
-   const phonetic=!!options.targetSound||excluded.size>0;
+   const targets=[...new Set([...(options.targetSounds||[]),...(options.targetSound?[options.targetSound]:[])])];
+   const letters=(options.targetLetters||[]).map(norm),excludedLetters=(options.excludeLetters||[]).map(norm);
+   const phonetic=targets.length>0||excluded.size>0;
    const items:SpeechItem[]=[],seen=new Set<string>();let attempts=0;
+   const min=Math.max(2,options.minWords??2),max=Math.max(min,options.maxWords??12);
+   const matchTargets=(values:readonly string[],match:(v:string)=>boolean)=>!values.length||(options.allTargets?values.every(match):values.some(match));
    if(!limit||!budget)return {items,attempts,shortfall:limit};
-   for(const item of candidates(options.kind,options.seed??0)){
-    attempts++;
-    if(item){
-     const key=norm(item.text);
+   outer:for(const candidate of candidates(options.kind,options.seed??0,options)){
+    if(!candidate){if(++attempts>=budget)break;continue;}
+    for(const item of variants(candidate,options)){
+     attempts++;
+     const key=norm(item.text),length=item.tokens.length;
      const anchorOK=!anchors.size||item.tokens.some(t=>anchors.has(t.entryId));
      const known=!phonetic||item.tokens.every(t=>t.phonemes?.length);
      const soundOK=known&&item.tokens.every(t=>!t.phonemes?.some(s=>excluded.has(s)));
-     const targetOK=!options.targetSound||item.tokens.some(t=>t.phonemes?.includes(options.targetSound!)&&t.eligibleSounds?.includes(options.targetSound!));
-     if(anchorOK&&soundOK&&targetOK&&!seen.has(key)){seen.add(key);items.push(item);}
+     const targetOK=matchTargets(targets,s=>item.tokens.some(t=>t.phonemes?.includes(s)&&t.eligibleSounds?.includes(s)&&(!options.soundPosition||t.sounds?.[s]?.some(o=>o.eligibility==='eligible'&&o.position===options.soundPosition))));
+     const letterOK=matchTargets(letters,l=>item.tokens.some(t=>norm(t.label).includes(l)))&&!excludedLetters.some(l=>item.tokens.some(t=>norm(t.label).includes(l)));
+     const content=item.tokens.filter(t=>!['preposition','verb','attribute'].includes(t.role)).map(t=>index.get(t.entryId));
+     const categoryMatch=(w:Word|undefined)=>!!w?.categories?.some(p=>p===options.category||p.startsWith(options.category+'/'));
+     const catOK=!options.category||(options.categoryScope==='all'?content.length>0&&content.every(categoryMatch):content.some(categoryMatch));
+     const ageOK=options.maxAge===undefined||item.tokens.filter(t=>t.role!=='preposition').every(t=>{const w=index.get(t.entryId),age=w?.formMaterials?.[t.label]?.acquisitionAge??w?.acquisitionAge;return typeof age==='number'&&age<=options.maxAge!;});
+     if(length>=min&&length<=max&&anchorOK&&soundOK&&targetOK&&letterOK&&catOK&&ageOK&&!seen.has(key)){seen.add(key);items.push(item);}
+     if(items.length>=limit||attempts>=budget)break outer;
     }
-    if(items.length>=limit||attempts>=budget)break;
    }
    return {items,attempts,shortfall:limit-items.length};
   }
