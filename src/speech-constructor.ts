@@ -23,7 +23,8 @@ function token(w:Word,label:string|undefined,role:string):SpeechToken|undefined{
 }
 function nominal(w:Word,r:SpeechRole['case'],role:string){
  if(r==='none')return;
- return token(w,w.inflections?.[cases[r]+'_sing'],role);
+ const number=(w.grammar?.surface as {number?:string}|undefined)?.number==='plur'?'plur':'sing';
+ return token(w,w.inflections?.[cases[r]+'_'+number],role);
 }
 function format(tokens:SpeechToken[],kind:SpeechOptions['kind']){
  const text=tokens.map(t=>t.label).join(' ');
@@ -59,8 +60,6 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames)
    // The reviewed situation is the unit of compatibility. Never merge roles
    // of independent frames. Optional slots may be omitted, required ones may not.
    if(kind==='phrase'&&!dependents.length)continue;
-   const action=token(v,kind==='sentence'?v.inflections?.present_3sg:v.label,'verb');
-   if(!action)continue;
    const subjects=kind==='sentence'?shuffled(agent!.allowed_entry_ids,seed):[null];
    function* expand(at:number,tokens:SpeechToken[],used:Set<string>,n:number):Generator<SpeechItem|null>{
     if(at===dependents.length){
@@ -90,11 +89,14 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames)
    }
    for(const subjectId of subjects){
     const tokens:SpeechToken[]=[];
+    const subject=subjectId?index.get(subjectId):undefined;
     if(kind==='sentence'){
-     const subject=subjectId?index.get(subjectId):undefined;
      const t=noun(subject)?nominal(subject,'nom','agent'):undefined;
      if(!t){yield null;continue;}tokens.push(t);
     }
+    const plural=(subject?.grammar?.surface as {number?:string}|undefined)?.number==='plur';
+    const action=token(v,kind==='sentence'?v.inflections?.[plural?'present_3pl':'present_3sg']:v.label,'verb');
+    if(!action){yield null;continue;}
     tokens.push(action);
     yield* expand(0,tokens,new Set(subjectId?[subjectId]:[]),0);
    }
@@ -103,7 +105,8 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames)
    for(const fact of w.semanticFacts?.typicalAttributes||[]){
     const a=index.get(fact.id),gender=genders[w.gender||'']||genders[String(w.grammar?.gender||'')];
     const n=nominal(w,'nom','noun');
-    const t=adj(a)&&gender?token(a,a.inflections?.[gender+'_nomn_sing'],'attribute'):undefined;
+    const plural=(w.grammar?.surface as {number?:string}|undefined)?.number==='plur';
+    const t=adj(a)&&(gender||plural)?token(a,a.inflections?.[plural?'nomn_plur':gender+'_nomn_sing'],'attribute'):undefined;
     if(!n||!t){yield null;continue;}
     const tokens=[t,n];yield {kind,text:format(tokens,kind),tokens};
    }
