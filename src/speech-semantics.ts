@@ -1,6 +1,6 @@
 import type {Word} from './material-types.ts';
 
-export type SpeechEdge={id:string;type:string;subject_id:string;object_id:string;action_ids?:string[];characteristicness?:string;inherit_to_subtypes?:boolean};
+export type SpeechEdge={id:string;type:string;subject_id:string;object_id:string;action_ids?:string[];characteristicness?:string;inherit_to_subtypes?:boolean;inherit_exclude_ids?:string[]};
 export type SpeechGraph={schema:'semantic_game_graph_v1';relations:SpeechEdge[]};
 export type RoleSelector={relations:string[];inherit?:boolean;category_ids?:string[];exclude_ids?:string[]};
 export type RoleConstraint={from_role:string;to_role:string;relation:string;action_scoped?:boolean;inherit_target?:boolean};
@@ -36,6 +36,7 @@ export function createSpeechSemantics(words:readonly Word[],graph?:SpeechGraph){
  }
  const down=(id:string)=>closure(id,children,descendants);
  const up=(id:string)=>closure(id,parents,ancestors);
+ const inheritedAllowed=(e:SpeechEdge,id:string)=>!(e.inherit_exclude_ids||[]).some(block=>up(id).has(block));
  function resolve(verbId:string,role:IndexedRole):string[]{
   const selector=role.selector;
   if(!selector)return (role.allowed_entry_ids||[]).filter(id=>usable.has(id));
@@ -47,7 +48,7 @@ export function createSpeechSemantics(words:readonly Word[],graph?:SpeechGraph){
    for(const e of incoming.get(type+'|'+verbId)||[]){
     if(!ordinary(e))continue;
     const ids=selector.inherit&&e.inherit_to_subtypes?down(e.subject_id):[e.subject_id];
-    for(const id of ids)if(usable.has(id)&&!excluded.has(id)&&(!selector.category_ids?.length||selector.category_ids.some(cat=>up(id).has(cat))))result.add(id);
+    for(const id of ids)if(usable.has(id)&&!excluded.has(id)&&inheritedAllowed(e,id)&&(!selector.category_ids?.length||selector.category_ids.some(cat=>up(id).has(cat))))result.add(id);
    }
   }
   return [...result];
@@ -56,7 +57,7 @@ export function createSpeechSemantics(words:readonly Word[],graph?:SpeechGraph){
   for(const c of constraints){
    const from=selected.get(c.from_role),to=selected.get(c.to_role);
    if(!from||!to)continue;
-   if(!graph||!(outgoing.get(c.relation+'|'+from)||[]).some(e=>ordinary(e)&&(!c.action_scoped||e.action_ids?.includes(verbId))&&(e.object_id===to||c.inherit_target&&e.inherit_to_subtypes&&up(to).has(e.object_id))))return false;
+   if(!graph||!(outgoing.get(c.relation+'|'+from)||[]).some(e=>ordinary(e)&&(!c.action_scoped||e.action_ids?.includes(verbId))&&(e.object_id===to||c.inherit_target&&e.inherit_to_subtypes&&up(to).has(e.object_id)&&inheritedAllowed(e,to))))return false;
   }
   return true;
  }
