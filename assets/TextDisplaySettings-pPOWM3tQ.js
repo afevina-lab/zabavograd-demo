@@ -1,0 +1,1 @@
+import{Ct as e,dn as t}from"./difficulty-BHLSzXvb.js";import{j as n}from"./index-zK4_-V7E.js";var r=t();function i({l:t,setL:i}){return(0,r.jsx)(n,{className:`v-choice v-text-display-setting check text-display-setting`,kind:`switch`,label:`Разделить на слоги`,checked:!!e(t).splitSyllables,onChange:e=>i({...t,reading:{...t.reading,splitSyllables:e}})})}export{i as t};
