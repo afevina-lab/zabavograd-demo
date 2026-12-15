@@ -116,10 +116,20 @@ const setupSurfaces:Record<ThemeId,typeof warmSurface>={
  }
 };
 
+// Approved settings paper, frame, medallions and card colours.
+const settingsPalette:Record<ThemeId,string[]>={
+ 'forest': ['#fff6e2', '#c9a477', '#a77949', '#654426', '#315732', '#dce7c9', '#78915c', '#dcc38c', '#b4a07a', '#354a36', '#759b56', '#36583b', '#4d893c', '#ffe9b5', '#fff5dc', '#344527', '#31512a', '#83a45f', '#436639'],
+ 'space': ['#f0f3ff', '#dce7ff', '#8e9fc9', '#52618e', '#40518b', '#e1e3f7', '#8294bd', '#d8d1b9', '#929ec1', '#303b64', '#8499d8', '#43527d', '#6355a2', '#f5e6c9', '#fff7eb', '#362f61', '#382b65', '#8e9fc9', '#4c5c9b'],
+ 'neutral': ['#fffdf6', '#f4ead7', '#c9b89a', '#938061', '#775331', '#f3e7d4', '#b79c72', '#ddc397', '#c9bba2', '#51483b', '#b5a17b', '#7d6248', '#b99160', '#fff0ce', '#fffaf0', '#554235', '#79583a', '#c9b89a', '#79674b'],
+ 'children-room': ['#fff4de', '#ffe7b9', '#cba774', '#987044', '#92592f', '#f5ddbf', '#cca16e', '#f3d9a5', '#c4a683', '#654d35', '#d1a878', '#8a603e', '#df852f', '#f6e0b2', '#fff7ea', '#5b3920', '#98501e', '#cba774', '#93673c']
+};
+const settingsTokens='paper light mid dark accent tint rim gold edge ink thumb deep card cant sheet type line track stroke'.split(' ');
+
 export function themeVars(id:ThemeId,base='/'):CSSProperties{
  const t=THEMES[id],p=t.palette,c=t.skin,frame=CARD_FRAMES[id==='children-room'?'neutral':id];
  const kit=(dir:string,name:string)=>url(`assets/theme-ui/${dir}/${name}.webp`,base);
  return {
+  ...Object.fromEntries(settingsTokens.map((key,i)=>['--setup-'+key,settingsPalette[id][i]])),
   '--v-card-slice-percent':frame.slice*100+'%','--v-card-slice-ratio':String(frame.slice),'--v-card-safe-ratio':String(frame.safe),
   '--ui-accent':p.accent,'--ui-deep':p.deep,'--ui-pale':p.pale,
   ...setupSurfaces[id],'--ui-positive':'#38852f','--ui-positive-soft':'#6fc85e35','--ui-required':'#c63b32','--ui-required-dark':'#86281f','--ui-outline':p.outline,'--ui-text':p.text,'--ui-paper':p.paper,

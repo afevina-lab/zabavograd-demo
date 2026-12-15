@@ -2,7 +2,7 @@
 const iconFiles:Record<string,string> = {
  Play:'play.svg',Settings:'settings.svg',Save:'save.svg',Trash:'trash.svg',Pause:'pause.svg',RightArrow1:'arrow-right.svg',
  Home1:'house.svg',Question:'question-mark.svg',Star:'star.svg',
- X:'cross.svg',Check:'tick.svg',Sight:'expand.svg',Return1:'refresh.svg',
+ X:'cross.svg',Check:'tick.svg',Sight:'expand.svg',Return1:'refresh.svg',Shuffle:'shuffle.svg',Pencil:'pencil.svg',
  Sound:'volume.svg',SoundOff:'mute.svg',Heart:'heart.svg'
 };
 export function Icon({name}:{name:string}){

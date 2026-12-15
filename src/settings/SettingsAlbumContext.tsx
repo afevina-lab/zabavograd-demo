@@ -32,3 +32,5 @@ export function SettingsAlbumProvider({port,children}:{port:AlbumPort;children:R
  },[estimate,port.seconds]);
  return <Context.Provider value={{...port,...levels,material:actualLevel,materialFallback:materialFallback&&!!fallbackKey,taskSelected:()=>setTaskRevision(n=>n+1),markManualGame:field=>{manualGame.current[field]=true},chooseMaterial:n=>{setLevels(v=>({...v,material:n}));port.setMaterialLevel(n)},choosePlay:n=>{const resolved=resolveGameDifficulty(n);setLevels(v=>({...v,play:n,playResolved:resolved}));port.setGameProfile(gameRecommendations(port.game,n,resolved),manualGame.current)}}}>{children}</Context.Provider>;
 }
+
+export const SavedPickerContext=createContext<{available:(yes:boolean)=>void;open:boolean;finish:(title?:string)=>void}|null>(null);

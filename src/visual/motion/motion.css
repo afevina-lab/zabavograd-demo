@@ -94,3 +94,10 @@
 .v-maze-map[data-arrival=true]{transform:scale(1.15);opacity:0;pointer-events:none}
 .v-maze-arrival{animation:v-maze-arrive var(--zg-match-duration) var(--v-layout-easing) both}
 @keyframes v-maze-arrive{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
+
+@media(prefers-reduced-motion:no-preference){
+ .v-sample[data-speed=medium] .v-card-surface,.v-sample[data-speed=hard] .v-card-surface{animation:sample-travel 6s ease-in-out infinite alternate}
+ .v-sample[data-speed=hard] .v-card-surface{animation-duration:3s}
+ .v-sample .v-card-surface{transition:transform .22s ease,filter .18s}
+}
+@keyframes sample-travel{from{transform:translateX(-55%)}to{transform:translateX(55%)}}
