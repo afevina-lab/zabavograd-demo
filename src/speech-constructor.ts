@@ -75,15 +75,6 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames)
      if(!t){yield null;continue;}
      const p=preposition(role.preposition);
      if(role.preposition&&!p){yield null;continue;}
-     // Check the known food graph when a reviewed food role supplies a recipient.
-     // A positive but non-typical relation does not enter ordinary generation.
-     // Absence of a relation is not proof of impossibility: the explicit
-     // independently reviewed situation can still authorize its own participants.
-     const eater=tokens.find(x=>x.role==='recipient'||x.role==='patient');
-     if(role.role==='food'&&eater){
-      const links=index.get(eater.entryId)?.relations?.filter(x=>x.type==='eats')||[];
-      if(links.length&&!links.some(x=>x.targetId===id&&x.characteristicness==='characteristic')){yield null;continue;}
-     }
      yield* expand(at+1,[...tokens,...(p?[p]:[]),t],new Set([...used,id]),n+1);
     }
    }
