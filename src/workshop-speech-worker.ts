@@ -24,10 +24,11 @@ async function load(base:string){
   constructors.candidate=createSpeechConstructor(words,{schema:'speech_frames_game_v1',frames:[...mergedFrames.values()]},{schema:'semantic_game_graph_v1',relations:[...mergedGraph.values()]});
  }
  const byId=new Map(words.map(w=>[w.id,w]));
+ const evidence={canonical:new Map(graph.relations.map(r=>[r.id,r])),candidate:mergedGraph};
  const categories=[...new Set(words.flatMap(w=>w.categories||[]).flatMap(p=>p.split('/').map((_,i,a)=>a.slice(0,i+1).join('/'))))].filter(p=>!['Действия','Признаки','Абстрактные понятия','Вспомогательные'].includes(p.split('/')[0])).sort((a,b)=>a.localeCompare(b,'ru'));
  const sounds=[...new Set(words.flatMap(w=>[...Object.keys(w.sounds||{}),...Object.values(w.formMaterials||{}).flatMap(f=>Object.keys(f.sounds||{}))]))].filter(s=>s.trim()&&s!=='V').sort((a,b)=>a.localeCompare(b,'ru'));
  const list=(f:SpeechFrames['frames'])=>f.map(x=>({id:x.id,verb:x.verb_id,label:(byId.get(x.verb_id)?.label||x.verb_id)+' · '+x.semantic_intent,hasAgent:x.roles.some(r=>r.role==='agent'),roles:x.roles.map(r=>r.role)})).sort((a,b)=>a.label.localeCompare(b.label,'ru'));
- return {constructors,preview,categories,sounds,frames:{canonical:list(frames.frames),candidate:list([...mergedFrames.values()])},byId,words:words.length};
+ return {constructors,preview,categories,sounds,evidence,frames:{canonical:list(frames.frames),candidate:list([...mergedFrames.values()])},byId,words:words.length};
 }
 scope.onmessage=e=>{const m=e.data;void(async()=>{try{
  if(!cached||cachedBase!==m.base||m.reload){cachedBase=m.base;cached=load(m.base).catch(err=>{cached=undefined;throw err;});}
@@ -40,6 +41,6 @@ scope.onmessage=e=>{const m=e.data;void(async()=>{try{
  const generator=data.constructors[m.mode];
  if(!generator||!m.options)throw Error('Выбранный источник недоступен');
  const result=generator.generate(m.options);
- const rows=result.items.map(item=>({...item,tokens:item.tokens.map(t=>{const w=data.byId.get(t.entryId);return {entryId:t.entryId,label:t.label,role:t.role,lemma:w?.label,phonemes:t.phonemes,eligibleSounds:t.eligibleSounds,category:w?.categories?.[0],image:w?.formMaterials?.[t.label]?.variants?.[0]?.src??(t.label===w?.label?w?.variants?.[0]?.src:undefined)};})}));
+ const rows=result.items.map(item=>({...item,evidence:(item.relationIds||[]).flatMap(id=>{const e=data.evidence[m.mode].get(id);return e?[{id,type:e.type,subject:data.byId.get(e.subject_id)?.label||e.subject_id,object:data.byId.get(e.object_id)?.label||e.object_id,inherit:e.inherit_to_subtypes===true}]:[]}),tokens:item.tokens.map(t=>{const w=data.byId.get(t.entryId);return {entryId:t.entryId,label:t.label,role:t.role,lemma:w?.label,phonemes:t.phonemes,eligibleSounds:t.eligibleSounds,category:w?.categories?.[0],image:w?.formMaterials?.[t.label]?.variants?.[0]?.src??(t.label===w?.label?w?.variants?.[0]?.src:undefined)};})}));
  scope.postMessage({id:m.id,...result,items:rows,source:data.preview.source_sha256,mode:m.mode});
  }catch(err){scope.postMessage({id:m.id,error:err instanceof Error?err.message:String(err)});}})();};
