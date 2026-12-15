@@ -82,11 +82,12 @@ function validateExport(db){
    const clearedExternal=r.provenance?.source==='wikidata'&&r.provenance.license==='CC0';
    if(!editorial&&!clearedExternal)throw Error('Non-cleared external relation');
    if(r.inherit_to_subtypes!==undefined&&typeof r.inherit_to_subtypes!=='boolean')throw Error('Invalid inheritance flag '+r.id);
+   if(r.inherit_exclude_ids!==undefined&&(!r.inherit_to_subtypes||!Array.isArray(r.inherit_exclude_ids)||new Set(r.inherit_exclude_ids).size!==r.inherit_exclude_ids.length||r.inherit_exclude_ids.some(id=>!entries.has(id))))throw Error('Invalid inheritance exclusions '+r.id);
    if(r.type==='typical_patient_of'&&(entries.get(r.subject.id).part_of_speech!=='noun'||entries.get(r.object.id).part_of_speech!=='verb'))throw Error('Invalid patient endpoints '+r.id);
    if(r.type==='tool_applies_to'){
     if(entries.get(r.subject.id).part_of_speech!=='noun'||entries.get(r.object.id).part_of_speech!=='noun'||!Array.isArray(r.action_ids)||!r.action_ids.length||new Set(r.action_ids).size!==r.action_ids.length||r.action_ids.some(id=>entries.get(id)?.part_of_speech!=='verb'))throw Error('Tool compatibility requires exact action IDs '+r.id);
    }
-   relations.push({id:r.id,type:r.type,subject_id:r.subject.id,object_id:r.object.id,inverse_type:inverse[r.type],provenance:r.provenance,...(r.characteristicness?{characteristicness:r.characteristicness}:{}),...(r.inherit_to_subtypes===true?{inherit_to_subtypes:true}:{}),...(r.type==='tool_applies_to'?{action_ids:r.action_ids}:{})});
+   relations.push({id:r.id,type:r.type,subject_id:r.subject.id,object_id:r.object.id,inverse_type:inverse[r.type],provenance:r.provenance,...(r.characteristicness?{characteristicness:r.characteristicness}:{}),...(r.inherit_to_subtypes===true?{inherit_to_subtypes:true,...(r.inherit_exclude_ids?{inherit_exclude_ids:r.inherit_exclude_ids}:{})}:{}),...(r.type==='tool_applies_to'?{action_ids:r.action_ids}:{})});
   }else{
    for(const field of ['male','female','adult','offspring'])if(r[field]?.id&&!entries.has(r[field].id))throw Error('Broken family reference');
    families.push({id:r.id,type:r.type,male_id:r.male?.id||null,female_id:r.female?.id||null,adult_id:r.adult?.id||null,offspring_id:r.offspring?.id||null,provenance:{source:'zabavograd_editorial'}});
