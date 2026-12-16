@@ -1,4 +1,4 @@
-name: Semantic expansion and linguistic source research
+name: Mass semantic expansion and source triage
 on:
   push:
     branches: ['semantic/expansion-20261216']
@@ -17,14 +17,17 @@ jobs:
           node-version: '24'
       - name: Expand independent semantic graph and prepare frame review queue
         run: node scripts/semantic-expansion-20261216.cjs "$RUNNER_TEMP/semantic-candidate" "$RUNNER_TEMP/semantic-report.json"
-      - name: Validate staged library
-        run: node scripts/check-library-v2.cjs --candidate-dir "$RUNNER_TEMP/semantic-candidate"
+      - name: Validate staged library and measure coverage across every lexical entry
+        run: |
+          node scripts/check-library-v2.cjs --candidate-dir "$RUNNER_TEMP/semantic-candidate"
+          SEMANTIC_CANDIDATE="$RUNNER_TEMP/semantic-candidate" node scripts/semantic-bulk-triage.cjs coverage "$RUNNER_TEMP/coverage.json"
       - uses: actions/upload-artifact@v4
         with:
           name: independent-semantic-candidate
           path: |
             ${{ runner.temp }}/semantic-candidate
             ${{ runner.temp }}/semantic-report.json
+            ${{ runner.temp }}/coverage.json
           retention-days: 14
   constructicon:
     runs-on: ubuntu-latest
@@ -35,11 +38,13 @@ jobs:
         with:
           node-version: '24'
       - name: Collect licensed construction candidates (review only)
-        run: node scripts/linguistic-sources.cjs --source constructicon --fetch
+        run: |
+          node scripts/linguistic-sources.cjs --source constructicon --fetch
+          node scripts/semantic-bulk-triage.cjs constructicon .local/linguistic-sources/constructicon-suggestions.json "$RUNNER_TEMP/constructicon-triage.json"
       - uses: actions/upload-artifact@v4
         with:
           name: constructicon-review-proposals
-          path: .local/linguistic-sources/constructicon-suggestions.json
+          path: ${{ runner.temp }}/constructicon-triage.json
           include-hidden-files: true
           retention-days: 14
   framebank-research:
@@ -54,6 +59,7 @@ jobs:
         run: |
           trap 'rm -rf .cache/linguistic-sources .local/linguistic-sources' EXIT
           node scripts/linguistic-sources.cjs --source framebank --fetch --accept-gpl-review-only
+          node scripts/semantic-bulk-triage.cjs framebank .local/linguistic-sources/framebank-suggestions.json
   ruwordnet-research:
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -70,4 +76,4 @@ jobs:
         run: |
           trap 'rm -f "$RUNNER_TEMP/ruwordnet-proposals.json"' EXIT
           python scripts/ruwordnet-relations.py "$RUNNER_TEMP/ruwordnet-proposals.json"
-          python -c 'import json,sys,collections; x=json.load(open(sys.argv[1])); print(json.dumps({"records":len(x["records"]),"types":dict(collections.Counter(r["relation_type"] for r in x["records"])),"match_status":dict(collections.Counter(r["match_status"] for r in x["records"])),"published":False},ensure_ascii=False))' "$RUNNER_TEMP/ruwordnet-proposals.json"
+          node scripts/semantic-bulk-triage.cjs ruwordnet "$RUNNER_TEMP/ruwordnet-proposals.json"
