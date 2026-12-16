@@ -1,3 +1,4 @@
+import {useMaterialOmissions} from '../design-system/useMaterialOmissions.ts';
 import { usePairCamera } from "../design-system/usePairCamera.ts";
 import { useRoundPlan } from "../design-system/useRoundPlan.tsx";
 import { playGameSound, useGameSoundOutcome, setGameSound } from "../design-system/game-audio.ts";
@@ -23,6 +24,8 @@ const stageRef=useRef<HTMLDivElement>(null);
 const cameraRef=useRef<HTMLDivElement>(null);
 const [board,setBoard]=useState({width:800,height:560});
 useEffect(()=>{const el=stageRef.current;if(!el)return;const observer=new ResizeObserver(([entry])=>setBoard({width:entry.contentRect.width,height:entry.contentRect.height}));observer.observe(el);return()=>observer.disconnect()},[]);
+const [backStyle,setBackStyle]=useState<'numbers'|'colors'|'shapes'>('numbers');
+const [wordOnLeft,setWordOnLeft]=useState(true);
 const [requestedMode,setMode]=useState<MemoryMode>('image-image'),[captions,setCaptions]=useState(false);
 const [learning,setLearning]=useState(initialLearning),[settingsOpen,setSettingsOpen]=useState(true);
 const mode=compatibleMemoryMode(requestedMode,learning);
@@ -35,7 +38,8 @@ const {rounds,setRounds}=roundPlan;
 const sessionStats=useRef({matched:0,turns:0,elapsed:0,excess:0,manual:0});
 function playSound(name:string){playGameSound(name,theme,soundOn)}
 function nextRound(){const next=roundPlan.advance(memoryStars(round?.matched.length||0,round?round.deck.length/2:0,round?.excess,round?.manualPenalties));if(!next)return;if(round){sessionStats.current.matched+=round.matched.length;sessionStats.current.turns+=round.turns;sessionStats.current.elapsed+=round.elapsed;sessionStats.current.excess+=round.excess||0;sessionStats.current.manual+=round.manualPenalties||0;}playSound('deal');setPaused(false);undo.current=null;setMessage('');setRound(newRound(next,preview,timed?seconds:null,withLives?lifeCount:null,mode,{openingLimit:memoryOpeningLimit(next.length,learning.gameDifficulty,preview,learning.materialDifficulty,mode),automaticLives:automaticLives(lifeMode)}));setPreviewLeft(20);setDeal(n=>n+1);}
-const {words,error:loadError}=useLibrary(true);
+const {words:allWords,error:loadError}=useLibrary(true);
+const {words,omit,restore}=useMaterialOmissions(allWords,learning);
 const [filters,setFilters]=useState<Filters>(defaultFilters),[pairs,setPairs]=useState<number>(typeof prefs.pairs==='number'&&Number.isInteger(prefs.pairs)&&prefs.pairs>=3&&prefs.pairs<=10?prefs.pairs:6);
 const [theme,setTheme]=useTheme();
 const [preview,setPreview]=useState(prefs.preview===true),[timed,setTimed]=useState(false),[seconds,setSeconds]=useState(120),[withLives,setWithLives]=useState(false);
@@ -75,6 +79,6 @@ function start(chosenWords:Word[]=selection){const permittedIds=new Set((manual?
 function shuffle(){if(derivedKind){prepared.shuffle();return;}if(pool.length<pairs*rounds)return;setSelectionOverride({pool,pairs,rounds,words:balancedPick(pool,pairs*rounds,learning),manual:false});}
 function openPicker(){setChosen(selection.map(w=>w.id));setSearch('');setShowPicker(true);}
 useGameViewport(!!round&&!settingsOpen);
-return {readPrefs,prefs,formatTime,lifeCount,setLifeCount,lifeMode,setLifeMode,stageRef,cameraRef,board,setBoard,requestedMode,setMode,captions,setCaptions,learning,setLearning,settingsOpen,setSettingsOpen,mode,derivedKind,gameRoot,deal,setDeal,soundOn,setSoundOn,roundPlan,rounds,setRounds,sessionStats,playSound,nextRound,words,loadError,filters,setFilters,pairs,setPairs,theme,setTheme,preview,setPreview,timed,setTimed,seconds,setSeconds,withLives,setWithLives,selectionOverride,setSelectionOverride,round,setRound,paused,setPaused,previewLeft,setPreviewLeft,showPicker,setShowPicker,chosen,setChosen,search,setSearch,message,setMessage,pairAnimating,setPairAnimating,matchedKey,undo,pausedRef,rawPool,rawManualPool,prepared,manualPool,pool,automaticSelection,overrideCurrent,selection,manual,cardCount,best,active,setFilter,launchMemory,start,shuffle,openPicker};
+return {backStyle,setBackStyle,wordOnLeft,setWordOnLeft,omit,restore,readPrefs,prefs,formatTime,lifeCount,setLifeCount,lifeMode,setLifeMode,stageRef,cameraRef,board,setBoard,requestedMode,setMode,captions,setCaptions,learning,setLearning,settingsOpen,setSettingsOpen,mode,derivedKind,gameRoot,deal,setDeal,soundOn,setSoundOn,roundPlan,rounds,setRounds,sessionStats,playSound,nextRound,words,loadError,filters,setFilters,pairs,setPairs,theme,setTheme,preview,setPreview,timed,setTimed,seconds,setSeconds,withLives,setWithLives,selectionOverride,setSelectionOverride,round,setRound,paused,setPaused,previewLeft,setPreviewLeft,showPicker,setShowPicker,chosen,setChosen,search,setSearch,message,setMessage,pairAnimating,setPairAnimating,matchedKey,undo,pausedRef,rawPool,rawManualPool,prepared,manualPool,pool,automaticSelection,overrideCurrent,selection,manual,cardCount,best,active,setFilter,launchMemory,start,shuffle,openPicker};
 }
 

@@ -1,3 +1,4 @@
+import {viewOption} from '../visual/compositions/SamplePicker.tsx';
 import {mazeDirectionLabel} from '../maze.ts';
 import {initialLearning} from '../learning.ts';
 import {GameSample} from '../visual/compositions/GameSample.tsx';
@@ -21,7 +22,7 @@ export default function MazeSettings({context:c}:{context:ReturnType<typeof useM
  const chosen=c.learning.selectionMode==='approved'?(c.learning.approvedWordIds||[]):[];
  return <SettingsWindow game="Лабиринт" layout={{
   clearTask:()=>{c.setLearning(initialLearning);c.setFilters(defaultFilters);c.setMaterialOverride(null)},
-  sample:<GameSample game="maze" words={c.pools.yes.slice(0,1).flatMap(item=>item.word?[item.word]:[])} navigation={c.mode==='arrows'?c.preparation.round?.board.commands.slice(0,4).map(command=>mazeDirectionLabel(command.direction,c.directionDisplay)+(c.arrowPresentation==='sequential'?'':command.steps)).join(' '):undefined} cells={c.preparation.round?.board.cells.map(cell=>cell.item)} mode={c.material} columns={c.dimensions.columns} rows={c.dimensions.rows}/>,
+  sample:<GameSample options={c.learning.mode!=='math'&&c.learning.mode!=='exercise'?(['pictures','words'] as const).map((value,i)=>viewOption(['Картинки','Слова'][i],c.material===value,()=>c.setMaterial(value))):undefined} game="maze" words={c.pools.yes.slice(0,1).flatMap(item=>item.word?[item.word]:[])} navigation={c.mode==='arrows'?c.preparation.round?.board.commands.slice(0,4).map(command=>mazeDirectionLabel(command.direction,c.directionDisplay)+(c.arrowPresentation==='sequential'?'':command.steps)).join(' '):undefined} cells={c.preparation.round?.board.cells.map(cell=>cell.item)} mode={c.material} columns={c.dimensions.columns} rows={c.dimensions.rows}/>,
   taskSearch:<TaskSearch game="maze" words={c.words} onPick={p=>{c.setLearning(p.learning);c.setFilters(p.filters||defaultFilters);c.setMaterialOverride(null)}}/>,
   material:<><MaterialSettings game="maze" words={c.words} f={c.filters} setF={p=>c.setFilters(f=>({...f,...p}))} l={c.learning} setL={l=>{c.setLearning(l);if(l.mode!==c.learning.mode)c.setMaterialOverride(null)}}/>{c.learning.mode!=='math'&&<p className="v-help-copy">Подходит материала: {c.pools.yes.length}{c.mode==='rule'&&c.learning.mode!=='differentiation'?' · Нецелевых вариантов: '+c.pools.no.length:''}</p>}</>,
   task:<section className="v-settings-section settings-block">
@@ -37,6 +38,6 @@ export default function MazeSettings({context:c}:{context:ReturnType<typeof useM
   </section>,
   rules:<section className="v-settings-section settings-block"><label>Режим<SelectControl aria-label="Режим лабиринта" value={c.mode} onChange={e=>c.setMode(e.target.value as MazeMode)}><option value="rule" disabled={c.learning.mode==='structure'}>По правилу</option><option value="arrows">По стрелкам</option></SelectControl></label>{c.roundPlan.settings()}{c.limits.settings}</section>,
   appearance:<section className="v-settings-section settings-block"><h2>Оформление</h2><ThemePicker theme={c.theme} setTheme={c.setTheme}/></section>,
-  footer:<><SetupPreview message={c.error||c.preparation.error||c.launchError} actions={<><WordPicker words={c.words} selected={chosen} max={50} onConfirm={ids=>{c.setLearning(l=>({...l,selectionMode:'approved',approvedWordIds:ids}))}}/><IconButton label="Перемешать состав" icon="Shuffle" onClick={()=>c.setShuffleKey(n=>n+1)}/></>}><MaterialSummary items={c.materialPreview.slice(0,8).map(x=>({label:x.text}))}/></SetupPreview><Button size="launch" data-size="launch" disabled={!c.preparation.round||!!c.error} onClick={c.start}>Начать игру</Button></>
+  footer:<><SetupPreview restore={c.restore} message={c.error||c.preparation.error||c.launchError} actions={<><WordPicker words={c.words} selected={chosen} max={50} onConfirm={ids=>{c.setLearning(l=>({...l,selectionMode:'approved',approvedWordIds:ids}))}}/><IconButton label="Перемешать состав" icon="Shuffle" onClick={()=>c.setShuffleKey(n=>n+1)}/></>}><MaterialSummary onRemove={c.learning.mode==='math'||c.learning.mode==='exercise'?undefined:i=>{const cell=c.materialPreview[i];c.omit(cell.word?.label??cell.text)}} items={c.materialPreview.slice(0,8).map(x=>({label:x.text}))}/></SetupPreview><Button size="launch" data-size="launch" disabled={!c.preparation.round||!!c.error} onClick={c.start}>Начать игру</Button></>
  }}/>;
 }

@@ -1,3 +1,4 @@
+import {useMaterialOmissions} from '../design-system/useMaterialOmissions.ts';
 import {eligibleMaterial,manualMaterial} from '../material-eligibility.ts';
 import {validDistractor} from '../task-material-policy.ts';
 import { playGameSound, useGameSoundOutcome, setGameSound, resetSoundCombo } from "../design-system/game-audio.ts";
@@ -14,8 +15,9 @@ import { groups, initialLearning, learningPool, balancedPick } from "../learning
 import { arithmeticDeck, compositionDeck, corruptWord, conveyorConditions, materialConveyorDeck, conveyorErrorCount, validConveyorNegative, startConveyor, stepConveyor, answerConveyor, conveyorTarget, type ConveyorCard, type ConveyorState, type ConveyorLevel } from "../conveyor.ts";
 
 export function useConveyorController(){
-const {words,error}=useLibrary(true),[theme,setTheme]=useTheme();
+const {words:allWords,error}=useLibrary(true),[theme,setTheme]=useTheme();
 const [learning,setLearning]=useState(initialLearning),[filters,setFilters]=useState(defaultFilters);
+const {words,omit,restore}=useMaterialOmissions(allWords,learning);
 const [task,setTask]=useState('naming');
 const [mathKind,setMathKind]=useState<'examples'|'composition'>('examples'),[add,setAdd]=useState(true),[subtract,setSubtract]=useState(true),[multiply,setMultiply]=useState(false),[divide,setDivide]=useState(false),[includeZero,setIncludeZero]=useState(true);
 const [sound,setSound]=useState(true),[captions,setCaptions]=useState(false);
@@ -90,6 +92,6 @@ function answer(yes:boolean){const current=latest.current;if(!current||paused||c
 useEffect(()=>{const handler=(e:KeyboardEvent)=>{if((e.target as HTMLElement).closest('input,select,textarea,button')||e.repeat)return;if(e.key==='ArrowRight'){e.preventDefault();answer(true)}if(e.key==='ArrowLeft'){e.preventDefault();answer(false)}};window.addEventListener('keydown',handler);return()=>window.removeEventListener('keydown',handler)});
 const active=state?conveyorTarget(state):undefined;
 useGameViewport(!!state);
-return {words,error,theme,setTheme,learning,setLearning,filters,setFilters,task,setTask,mathKind,setMathKind,add,setAdd,subtract,setSubtract,multiply,setMultiply,divide,setDivide,includeZero,setIncludeZero,sound,setSound,captions,setCaptions,material,setMaterial,condition,setCondition,level,setLevel,slow,setSlow,count,setCount,max,setMax,deck,setDeck,state,setState,paused,setPaused,message,setMessage,limits,shuffleKey,setShuffleKey,manualIds,setManualIds,latest,syllableMode,universe,suitable,suitableIds,classifiedUniverse,positives,negatives,manualSuitable,manualNegatives,legal,preparation,loadRound,start,answer,active};
+return {omit,restore,words,error,theme,setTheme,learning,setLearning,filters,setFilters,task,setTask,mathKind,setMathKind,add,setAdd,subtract,setSubtract,multiply,setMultiply,divide,setDivide,includeZero,setIncludeZero,sound,setSound,captions,setCaptions,material,setMaterial,condition,setCondition,level,setLevel,slow,setSlow,count,setCount,max,setMax,deck,setDeck,state,setState,paused,setPaused,message,setMessage,limits,shuffleKey,setShuffleKey,manualIds,setManualIds,latest,syllableMode,universe,suitable,suitableIds,classifiedUniverse,positives,negatives,manualSuitable,manualNegatives,legal,preparation,loadRound,start,answer,active};
 }
 

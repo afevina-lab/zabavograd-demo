@@ -1,3 +1,6 @@
+import {BackMark} from '../primitives/BackMark.tsx';
+import {FitCopy} from '../primitives/FitCopy.tsx';
+import {SamplePicker,type ViewOption} from './SamplePicker.tsx';
 import {readingLabel} from '../../reading.ts';
 import {useSettingsAlbum} from '../../settings/SettingsAlbumContext.tsx';
 import type {Word} from '../../material-types.ts';
@@ -6,14 +9,14 @@ import {CardArtwork} from '../../CardArtwork.tsx';
 import {DerivedArtwork} from '../../design-system/DerivedArtwork.tsx';
 import {ExerciseFace} from '../../ExerciseFace.tsx';
 
-type Props={cells?:{word?:Word|null;text:string}[];game:string;words:Word[];mode:string;caption?:boolean;toggle?:()=>void;navigation?:string;columns?:number;rows?:number;speed?:string;text?:string;answer?:string|null};
-export function GameSample({cells,game,words,mode,caption,toggle,navigation,columns,rows,speed,text,answer}:Props){
+type Props={centerOptions?:ViewOption[];backOptions?:ViewOption[];backStyle?:'numbers'|'colors'|'shapes';wordOnLeft?:boolean;options?:ViewOption[];cells?:{word?:Word|null;text:string}[];game:string;words:Word[];mode:string;caption?:boolean;toggle?:()=>void;navigation?:string;columns?:number;rows?:number;speed?:string;text?:string;answer?:string|null};
+export function GameSample({centerOptions,backOptions,backStyle,wordOnLeft,options,cells,game,words,mode,caption,toggle,navigation,columns,rows,speed,text,answer}:Props){
  const first=words[0],learning=useSettingsAlbum()?.learning;
  const label=(w:Word)=>learning?readingLabel(w.label,learning):w.label;
  function face(w:Word,kind:string,second=false){
   const image=w.variants?.[0];
   if(w.exercise)return <div className="v-sample-exercise"><ExerciseFace word={w} answer={second&&game!=='matching'}/></div>;
-  if(!image||kind==='word'||kind==='words'||kind==='math')return <strong>{second&&game!=='matching'?answer||w.answer||label(w):label(w)}</strong>;
+  if(!image||kind==='word'||kind==='words'||kind==='math')return columns?<strong>{label(w)}</strong>:<strong><FitCopy game>{second&&game!=='matching'?answer||w.answer||label(w):label(w)}</FitCopy></strong>;
   if(kind==='outline'||kind==='silhouette')return <DerivedArtwork image={image} outline={kind==='outline'}/>;
   const editable=toggle&&(game!=='memory'||!second);
   return <><CardArtwork image={image} label={w.label}/>
@@ -23,6 +26,7 @@ export function GameSample({cells,game,words,mode,caption,toggle,navigation,colu
     :caption&&game!=='memory'&&<small>{label(w)}</small>}</>;
  }
  if(!first&&!cells?.length&&!columns)return <div className="v-sample">{text||'Выберите учебный материал'}</div>;
+ const picker=(name:string,choices=options)=>choices?.length?<SamplePicker options={choices} name={name}/>:null;
  const example=cells?.slice(1).find(item=>item.word)??cells?.[1];
  function clue(index:number){
   if(game!=='sudoku'||!columns||words.length<columns)return null;
@@ -31,14 +35,14 @@ export function GameSample({cells,game,words,mode,caption,toggle,navigation,colu
   const block=columns===4?2:columns===6?2:columns===9?3:1;
   return face(words[(column+row%block*(columns/block)+Math.floor(row/block))%columns],mode);
  }
- const [a,b]=mode.split('-'),memory=game==='memory';
+ const [a,b]=mode.split('-'),memory=game==='memory',swap=memory&&(a==='image'||mode==='word-image'&&wordOnLeft===false);
  return <div className="v-sample" data-sample={game} data-speed={speed}>
  {columns&&rows?<><div className="v-cell-grid" style={{gridTemplateColumns:'repeat('+columns+',1fr)',aspectRatio:columns+'/'+rows}}>
- {Array.from({length:columns*rows},(_,i)=><div key={i}>{clue(i)}</div>)}</div><div className="v-cell-example">{example?.word?face(example.word,mode):example?.text||(first?face(first,mode):null)}{navigation&&<span className="v-route-example">{navigation}</span>}</div></>:
- <><CardSurface className="v-sample-face">{face(first,memory&&a==='image'?b:a,memory&&a==='image')}</CardSurface>
+ {Array.from({length:columns*rows},(_,i)=><div key={i}>{clue(i)}</div>)}</div><div className="v-cell-example">{picker("Вид карточки")}{example?.word?face(example.word,mode):example?.text||(first?face(first,mode):null)}{navigation&&<span className="v-route-example">{navigation}</span>}</div></>:
+ <><CardSurface className="v-sample-face">{picker(memory?"Парная карточка":"Вид первой карточки")}{face(first,swap?b:a,swap)}</CardSurface>
  {!memory&&!['sorting','conveyor'].includes(game)&&<span className="v-pair-arrow">{game==='matching'?'↔':'→'}</span>}
- {!['sorting','conveyor'].includes(game)&&<CardSurface className="v-sample-face">{face(game==='matching'?words[1]||first:first,memory&&a==='image'?a:b,!memory||mode==='word-word')}</CardSurface>}
- {memory&&<CardSurface className="v-sample-back" back>1</CardSurface>}</>}
+ {!['sorting','conveyor'].includes(game)&&<CardSurface className="v-sample-face">{picker(memory?"Основная карточка":"Вид второй карточки",memory?centerOptions:options)}{face(game==='matching'?words[1]||first:first,swap?a:b,!memory||mode==='word-word')}</CardSurface>}
+ {memory&&<CardSurface className="v-sample-back" back>{picker('Рубашка карточки',backOptions)}{backStyle&&backStyle!=='numbers'?<BackMark kind={backStyle}/>:1}</CardSurface>}</>}
 
  </div>
 }
