@@ -23,9 +23,10 @@ test('workshop is bound to the current source, not a demonstration dictionary',(
  const g=createSpeechConstructor(words,{schema:'speech_frames_game_v1',frames:[...f.values()]},{schema:'semantic_game_graph_v1',relations:[...r.values()]});
  const res=g.generate({kind:'sentence',minWords:3,maxWords:5,targetLetters:['м'],includeGraphModels:true,expandAttributes:true,diverse:true,limit:100,maxAttempts:20000,seed:42});
  assert(res.items.length>0);
- assert(res.items.every(x=>x.tokens.length>=3&&x.tokens.length<=5&&x.text.toLocaleLowerCase('ru').includes('м')));
+ assert(res.items.every(x=>x.tokens.length>=3&&x.tokens.length<=5&&x.coverage!==undefined&&10*x.coverage.letters!>=7*x.coverage.words));
  assert(res.items.every(x=>!/хлеб.*ножницами|бумагу.*ножом/.test(x.text)));
  assert(new Set(res.items.map(x=>x.text)).size===res.items.length);
+ const scores=res.items.map(x=>x.coverage!.letters!/x.coverage!.words);assert.deepEqual(scores,[...scores].sort((a,b)=>b-a));
  console.log('SPEECH_WORKSHOP_COVERAGE '+JSON.stringify({entries:words.length,frames:f.size,relations:r.size,filtered:res.items.length,models:[...new Set(res.items.map(x=>x.model))],examples:res.items.slice(0,12).map(x=>x.text)}));
 });
 test('letter alphabet is applied to every actual surface token and length includes prepositions',()=>{
