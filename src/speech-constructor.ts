@@ -6,7 +6,7 @@ export type SpeechRole={role:string;case:'nom'|'gen'|'dat'|'acc'|'ins'|'prep'|'n
 export type SpeechFrame={id:string;verb_id:string;semantic_intent:string;roles:SpeechRole[];constraints?:RoleConstraint[]};
 export type SpeechFrames={schema:'speech_frames_game_v1';frames:SpeechFrame[]};
 export type SpeechToken={entryId:string;label:string;role:string;phonemes?:readonly string[]|null;eligibleSounds?:readonly string[];sounds?:Record<string,SoundOccurrence[]>;gramCase?:SpeechRole['case']};
-export type SpeechItem={kind:'phrase'|'sentence';text:string;tokens:SpeechToken[];frameId?:string;model?:string;relationIds?:string[];coverage?:{words:number;sounds?:number;letters?:number}};
+export type SpeechItem={kind:'phrase'|'sentence';text:string;tokens:SpeechToken[];frameId?:string;model?:string;relationIds?:string[];coverage?:{words:number;sounds?:number;letters?:number;prepositions?:number;prepositionSounds?:number;prepositionLetters?:number}};
 export type SpeechOptions={kind:'phrase'|'sentence';limit?:number;maxAttempts?:number;anchorIds?:readonly string[];targetSound?:string;excludeSounds?:readonly string[];seed?:number;minWords?:number;maxWords?:number;targetSounds?:readonly string[];soundPosition?:string;targetLetters?:readonly string[];excludeLetters?:readonly string[];allTargets?:boolean;maxAge?:number;category?:string;categoryScope?:'any'|'all';frameIds?:readonly string[];expandAttributes?:boolean;includeGraphModels?:boolean;modelIds?:readonly string[];allowedLetters?:readonly string[];diverse?:boolean};
 const cases={nom:'nomn',gen:'gent',dat:'datv',acc:'accs',ins:'ablt',prep:'loct'} as const;
 const genders:Record<string,string>={'м':'masc','ж':'femn','ср':'neut',masc:'masc',femn:'femn',neut:'neut'};
@@ -188,7 +188,7 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,
    const targets=[...new Set([...(options.targetSounds||[]),...(options.targetSound?[options.targetSound]:[])])];
    const letters=(options.targetLetters||[]).map(norm),excludedLetters=(options.excludeLetters||[]).map(norm),alphabet=new Set((options.allowedLetters||[]).map(norm));
    const targeted=targets.length>0||letters.length>0,ranked=targeted||options.diverse;
-   const items:SpeechItem[]=[],seen=new Set<string>(),groups=new Map<string,{items:SpeechItem[];count:number;score:number}>();let attempts=0,random=(options.seed??0)|0;
+   const items:SpeechItem[]=[],seen=new Set<string>(),groups=new Map<string,{items:SpeechItem[];count:number;score:number;bonus:number}>();let attempts=0,random=(options.seed??0)|0;
    const rand=()=>{random=(Math.imul(random,1664525)+1013904223)|0;return (random>>>0)/4294967296;};
    const min=Math.max(2,options.minWords??2),max=Math.max(min,options.maxWords??12);
    const matchTargets=(values:readonly string[],match:(v:string)=>boolean)=>!values.length||(options.allTargets?values.every(match):values.some(match));
@@ -197,30 +197,34 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,
     if(!candidate){if(++attempts>=budget)break;continue;}
     for(const item of variants(candidate,options)){
      attempts++;
-     // Count every written word, including prepositions; punctuation is not a word.
-     // Multiword unannotated prepositions cannot supply a phonetic hit.
+     // Length includes prepositions; the target-density threshold does not.
+     // Matching prepositions are a bonus, not a way to rescue weak content.
      const surface=item.tokens.flatMap(t=>t.label.trim().split(/\s+/).filter(Boolean).map(label=>({label,t})));
      const key=norm(item.text),length=surface.length;
+     const lexical=surface.filter(w=>w.t.role!=='preposition'),prepositions=surface.filter(w=>w.t.role==='preposition'),densityLength=lexical.length;
      const anchorOK=!anchors.size||item.tokens.some(t=>anchors.has(t.entryId));
      const known=excluded.size===0||item.tokens.every(t=>t.phonemes?.length);
      const soundOK=known&&item.tokens.every(t=>!t.phonemes?.some(s=>excluded.has(s)));
      const soundMatch=(w:typeof surface[number],s:string)=>w.label===w.t.label&&!!(w.t.phonemes?.includes(s)&&w.t.eligibleSounds?.includes(s)&&(!options.soundPosition||w.t.sounds?.[s]?.some(o=>o.eligibility==='eligible'&&o.position===options.soundPosition)));
-     const soundHits=targets.length?surface.filter(w=>targets.some(s=>soundMatch(w,s))).length:undefined;
-     const letterHits=letters.length?surface.filter(w=>letters.some(l=>norm(w.label).includes(l))).length:undefined;
-     const targetOK=matchTargets(targets,s=>surface.some(w=>soundMatch(w,s)))&&(soundHits===undefined||10*soundHits>=7*length);
-     const letterOK=matchTargets(letters,l=>surface.some(w=>norm(w.label).includes(l)))&&(letterHits===undefined||10*letterHits>=7*length)&&!excludedLetters.some(l=>surface.some(w=>norm(w.label).includes(l)))&&(!alphabet.size||surface.every(w=>[...norm(w.label)].filter(c=>/[а-яё]/u.test(c)).every(c=>alphabet.has(c))));
-     const score=targeted?Math.min(soundHits===undefined?1:soundHits/length,letterHits===undefined?1:letterHits/length):0;
+     const soundHits=targets.length?lexical.filter(w=>targets.some(s=>soundMatch(w,s))).length:undefined;
+     const letterHits=letters.length?lexical.filter(w=>letters.some(l=>norm(w.label).includes(l))).length:undefined;
+     const prepSoundHits=targets.length?prepositions.filter(w=>targets.some(s=>soundMatch(w,s))).length:undefined;
+     const prepLetterHits=letters.length?prepositions.filter(w=>letters.some(l=>norm(w.label).includes(l))).length:undefined;
+     const bonus=(prepSoundHits??0)+(prepLetterHits??0);
+     const targetOK=matchTargets(targets,s=>surface.some(w=>soundMatch(w,s)))&&(soundHits===undefined||densityLength>0&&10*soundHits>=7*densityLength);
+     const letterOK=matchTargets(letters,l=>surface.some(w=>norm(w.label).includes(l)))&&(letterHits===undefined||densityLength>0&&10*letterHits>=7*densityLength)&&!excludedLetters.some(l=>surface.some(w=>norm(w.label).includes(l)))&&(!alphabet.size||surface.every(w=>[...norm(w.label)].filter(c=>/[а-яё]/u.test(c)).every(c=>alphabet.has(c))));
+     const score=targeted?Math.min(soundHits===undefined?1:soundHits/Math.max(1,densityLength),letterHits===undefined?1:letterHits/Math.max(1,densityLength)):0;
      const content=item.tokens.filter(t=>!['preposition','verb','attribute'].includes(t.role)).map(t=>index.get(t.entryId));
      const categoryMatch=(w:Word|undefined)=>!!w?.categories?.some(p=>p===options.category||p.startsWith(options.category+'/'));
      const catOK=!options.category||(options.categoryScope==='all'?content.length>0&&content.every(categoryMatch):content.some(categoryMatch));
      const ageOK=options.maxAge===undefined||item.tokens.filter(t=>t.role!=='preposition').every(t=>{const w=index.get(t.entryId),age=w?.formMaterials?.[t.label]?.acquisitionAge??w?.acquisitionAge;return typeof age==='number'&&age<=options.maxAge!;});
      if((!options.modelIds?.length||options.modelIds.includes(item.model||'frame'))&&length>=min&&length<=max&&anchorOK&&soundOK&&targetOK&&letterOK&&catOK&&ageOK&&!seen.has(key)){
       seen.add(key);
-      const result=targeted?{...item,coverage:{words:length,...(soundHits!==undefined?{sounds:soundHits}:{}),...(letterHits!==undefined?{letters:letterHits}:{})}}:item;
+      const result=targeted?{...item,coverage:{words:densityLength,...(soundHits!==undefined?{sounds:soundHits}:{}),...(letterHits!==undefined?{letters:letterHits}:{}),...(prepositions.length?{prepositions:prepositions.length,...(prepSoundHits!==undefined?{prepositionSounds:prepSoundHits}:{}),...(prepLetterHits!==undefined?{prepositionLetters:prepLetterHits}:{})}:{})}}:item;
       if(!ranked)items.push(result);else{
        // Keep diverse models within each density tier, never let a lower tier
        // displace a higher one. Inspect the entire bounded search when targeted.
-       const groupKey=score+'|'+(item.frameId||item.model||'other'),group=groups.get(groupKey)||{items:[],count:0,score};
+       const groupKey=score+'|'+bonus+'|'+(item.frameId||item.model||'other'),group=groups.get(groupKey)||{items:[],count:0,score,bonus};
        group.count++;if(group.items.length<limit)group.items.push(result);else{const at=Math.floor(rand()*group.count);if(at<limit)group.items[at]=result;}groups.set(groupKey,group);
       }
      }
@@ -228,9 +232,9 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,
     }
    }
    if(ranked){
-    const scores=[...new Set([...groups.values()].map(g=>g.score))].sort((a,b)=>b-a);
-    for(const score of scores){
-     const streams=shuffled([...groups.values()].filter(g=>g.score===score),options.seed??0).map(g=>shuffled(g.items,options.seed??0));
+    const tiers=[...new Map([...groups.values()].map(g=>[g.score+'|'+g.bonus,{score:g.score,bonus:g.bonus}])).values()].sort((a,b)=>b.score-a.score||b.bonus-a.bonus);
+    for(const {score,bonus} of tiers){
+     const streams=shuffled([...groups.values()].filter(g=>g.score===score&&g.bonus===bonus),options.seed??0).map(g=>shuffled(g.items,options.seed??0));
      for(let i=0;items.length<limit&&streams.some(s=>i<s.length);i++)for(const s of streams){if(i<s.length)items.push(s[i]);if(items.length>=limit)break;}
      if(items.length>=limit)break;
     }
