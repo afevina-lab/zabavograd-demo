@@ -1,0 +1,56 @@
+name: Speech form phonetics and diversity candidate
+on:
+  push:
+    branches: ['speech/coverage-20261216']
+    paths: ['.github/workflows/speech-coverage-20261216.yml','scripts/speech-form-phonetics.*','scripts/speech-diversity-audit.mts']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: speech-coverage-20261216
+  cancel-in-progress: false
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install existing pinned analyzers
+        run: |
+          python -m pip install --disable-pip-version-check pymorphy3==2.0.6 pymorphy3-dicts-ru==2.4.417150.4580142 dawg-python==0.7.2 lxml==5.3.2
+          git clone --no-checkout https://github.com/nsu-ai/russian_g2p.git "$RUNNER_TEMP/g2p"
+          git -C "$RUNNER_TEMP/g2p" checkout --detach 20305523bfe4ccb632c7538e9a5e925bde54b52e
+          echo "PYTHONPATH=$RUNNER_TEMP/g2p" >> "$GITHUB_ENV"
+      - name: Enumerate existing generation forms
+        run: node scripts/speech-form-phonetics.cjs collect "$RUNNER_TEMP/forms.json"
+      - name: Calculate phonetic profiles and record unresolved forms
+        run: python scripts/speech-form-phonetics.py "$RUNNER_TEMP/forms.json" "$RUNNER_TEMP/profiles.json" "$RUNNER_TEMP/phonetics-report.json"
+      - name: Stage candidate without new lexical IDs
+        run: |
+          node scripts/speech-form-phonetics.cjs stage "$RUNNER_TEMP/profiles.json" "$RUNNER_TEMP/candidate" "$RUNNER_TEMP/stage-report.json"
+          if test -d "$RUNNER_TEMP/candidate"; then
+            rm -rf outputs/library-modules
+            cp -a "$RUNNER_TEMP/candidate" outputs/library-modules
+          fi
+          node scripts/sync-runtime.cjs
+          node scripts/check-library-v2.cjs
+      - name: Audit quantity and diversity across sounds
+        run: node --experimental-strip-types scripts/speech-diversity-audit.mts "$RUNNER_TEMP/diversity-report.json"
+      - name: Run existing speech contracts
+        run: node --experimental-strip-types --test tests/speech-constructor.test.ts tests/speech-semantics.test.ts tests/grammar-reviewed-situations.test.ts tests/speech-workshop.test.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: speech-coverage-candidate-and-reports
+          path: |
+            ${{ runner.temp }}/candidate
+            ${{ runner.temp }}/phonetics-report.json
+            ${{ runner.temp }}/stage-report.json
+            ${{ runner.temp }}/diversity-report.json
+          retention-days: 14

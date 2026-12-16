@@ -44,7 +44,7 @@ function plan(db){
   const row=report.review.find(x=>x.id===f.id);
   for(const s of f.roles){
    const match=row.roles.find(x=>x.role===s.role);
-   if(!s.selector&&match.exact&&s.role==='instrument'&&!s.preposition&&s.case==='ins'){
+   if(!s.selector&&match.exact&&!s.preposition&&((s.role==='instrument'&&s.case==='ins')||(s.role==='agent'&&s.case==='nom')||(s.role==='patient'&&s.case==='acc'))){
     delete s.allowed_entry_ids;s.selector={relations:match.relations};migrated.push({frame:f.id,role:s.role});
    }
   }
