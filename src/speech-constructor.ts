@@ -6,7 +6,7 @@ export type SpeechRole={role:string;case:'nom'|'gen'|'dat'|'acc'|'ins'|'prep'|'n
 export type SpeechFrame={id:string;verb_id:string;semantic_intent:string;roles:SpeechRole[];constraints?:RoleConstraint[]};
 export type SpeechFrames={schema:'speech_frames_game_v1';frames:SpeechFrame[]};
 export type SpeechToken={entryId:string;label:string;role:string;phonemes?:readonly string[]|null;eligibleSounds?:readonly string[];sounds?:Record<string,SoundOccurrence[]>;gramCase?:SpeechRole['case']};
-export type SpeechItem={kind:'phrase'|'sentence';text:string;tokens:SpeechToken[];frameId?:string;model?:string;relationIds?:string[]};
+export type SpeechItem={kind:'phrase'|'sentence';text:string;tokens:SpeechToken[];frameId?:string;model?:string;relationIds?:string[];coverage?:{words:number;sounds?:number;letters?:number}};
 export type SpeechOptions={kind:'phrase'|'sentence';limit?:number;maxAttempts?:number;anchorIds?:readonly string[];targetSound?:string;excludeSounds?:readonly string[];seed?:number;minWords?:number;maxWords?:number;targetSounds?:readonly string[];soundPosition?:string;targetLetters?:readonly string[];excludeLetters?:readonly string[];allTargets?:boolean;maxAge?:number;category?:string;categoryScope?:'any'|'all';frameIds?:readonly string[];expandAttributes?:boolean;includeGraphModels?:boolean;modelIds?:readonly string[];allowedLetters?:readonly string[];diverse?:boolean};
 const cases={nom:'nomn',gen:'gent',dat:'datv',acc:'accs',ins:'ablt',prep:'loct'} as const;
 const genders:Record<string,string>={'м':'masc','ж':'femn','ср':'neut',masc:'masc',femn:'femn',neut:'neut'};
@@ -187,7 +187,8 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,
    const anchors=new Set(options.anchorIds||[]),excluded=new Set(options.excludeSounds||[]);
    const targets=[...new Set([...(options.targetSounds||[]),...(options.targetSound?[options.targetSound]:[])])];
    const letters=(options.targetLetters||[]).map(norm),excludedLetters=(options.excludeLetters||[]).map(norm),alphabet=new Set((options.allowedLetters||[]).map(norm));
-   const items:SpeechItem[]=[],seen=new Set<string>(),groups=new Map<string,{items:SpeechItem[];count:number}>();let attempts=0,random=(options.seed??0)|0;
+   const targeted=targets.length>0||letters.length>0,ranked=targeted||options.diverse;
+   const items:SpeechItem[]=[],seen=new Set<string>(),groups=new Map<string,{items:SpeechItem[];count:number;score:number}>();let attempts=0,random=(options.seed??0)|0;
    const rand=()=>{random=(Math.imul(random,1664525)+1013904223)|0;return (random>>>0)/4294967296;};
    const min=Math.max(2,options.minWords??2),max=Math.max(min,options.maxWords??12);
    const matchTargets=(values:readonly string[],match:(v:string)=>boolean)=>!values.length||(options.allTargets?values.every(match):values.some(match));
@@ -196,21 +197,44 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,
     if(!candidate){if(++attempts>=budget)break;continue;}
     for(const item of variants(candidate,options)){
      attempts++;
-     const key=norm(item.text),length=item.tokens.length;
+     // Count every written word, including prepositions; punctuation is not a word.
+     // Multiword unannotated prepositions cannot supply a phonetic hit.
+     const surface=item.tokens.flatMap(t=>t.label.trim().split(/\s+/).filter(Boolean).map(label=>({label,t})));
+     const key=norm(item.text),length=surface.length;
      const anchorOK=!anchors.size||item.tokens.some(t=>anchors.has(t.entryId));
      const known=excluded.size===0||item.tokens.every(t=>t.phonemes?.length);
      const soundOK=known&&item.tokens.every(t=>!t.phonemes?.some(s=>excluded.has(s)));
-     const targetOK=matchTargets(targets,s=>item.tokens.some(t=>t.phonemes?.includes(s)&&t.eligibleSounds?.includes(s)&&(!options.soundPosition||t.sounds?.[s]?.some(o=>o.eligibility==='eligible'&&o.position===options.soundPosition))));
-     const letterOK=matchTargets(letters,l=>item.tokens.some(t=>norm(t.label).includes(l)))&&!excludedLetters.some(l=>item.tokens.some(t=>norm(t.label).includes(l)))&&(!alphabet.size||item.tokens.every(t=>[...norm(t.label)].filter(c=>/[а-яё]/u.test(c)).every(c=>alphabet.has(c))));
+     const soundMatch=(w:typeof surface[number],s:string)=>w.label===w.t.label&&!!(w.t.phonemes?.includes(s)&&w.t.eligibleSounds?.includes(s)&&(!options.soundPosition||w.t.sounds?.[s]?.some(o=>o.eligibility==='eligible'&&o.position===options.soundPosition)));
+     const soundHits=targets.length?surface.filter(w=>targets.some(s=>soundMatch(w,s))).length:undefined;
+     const letterHits=letters.length?surface.filter(w=>letters.some(l=>norm(w.label).includes(l))).length:undefined;
+     const targetOK=matchTargets(targets,s=>surface.some(w=>soundMatch(w,s)))&&(soundHits===undefined||10*soundHits>=7*length);
+     const letterOK=matchTargets(letters,l=>surface.some(w=>norm(w.label).includes(l)))&&(letterHits===undefined||10*letterHits>=7*length)&&!excludedLetters.some(l=>surface.some(w=>norm(w.label).includes(l)))&&(!alphabet.size||surface.every(w=>[...norm(w.label)].filter(c=>/[а-яё]/u.test(c)).every(c=>alphabet.has(c))));
+     const score=targeted?Math.min(soundHits===undefined?1:soundHits/length,letterHits===undefined?1:letterHits/length):0;
      const content=item.tokens.filter(t=>!['preposition','verb','attribute'].includes(t.role)).map(t=>index.get(t.entryId));
      const categoryMatch=(w:Word|undefined)=>!!w?.categories?.some(p=>p===options.category||p.startsWith(options.category+'/'));
      const catOK=!options.category||(options.categoryScope==='all'?content.length>0&&content.every(categoryMatch):content.some(categoryMatch));
      const ageOK=options.maxAge===undefined||item.tokens.filter(t=>t.role!=='preposition').every(t=>{const w=index.get(t.entryId),age=w?.formMaterials?.[t.label]?.acquisitionAge??w?.acquisitionAge;return typeof age==='number'&&age<=options.maxAge!;});
-     if((!options.modelIds?.length||options.modelIds.includes(item.model||'frame'))&&length>=min&&length<=max&&anchorOK&&soundOK&&targetOK&&letterOK&&catOK&&ageOK&&!seen.has(key)){seen.add(key);if(!options.diverse)items.push(item);else{const groupKey=item.frameId||item.model||'other',group=groups.get(groupKey)||{items:[],count:0};group.count++;if(group.items.length<limit)group.items.push(item);else{const at=Math.floor(rand()*group.count);if(at<limit)group.items[at]=item;}groups.set(groupKey,group);}}
-     if(!options.diverse&&items.length>=limit||attempts>=budget)break outer;
+     if((!options.modelIds?.length||options.modelIds.includes(item.model||'frame'))&&length>=min&&length<=max&&anchorOK&&soundOK&&targetOK&&letterOK&&catOK&&ageOK&&!seen.has(key)){
+      seen.add(key);
+      const result=targeted?{...item,coverage:{words:length,...(soundHits!==undefined?{sounds:soundHits}:{}),...(letterHits!==undefined?{letters:letterHits}:{})}}:item;
+      if(!ranked)items.push(result);else{
+       // Keep diverse models within each density tier, never let a lower tier
+       // displace a higher one. Inspect the entire bounded search when targeted.
+       const groupKey=score+'|'+(item.frameId||item.model||'other'),group=groups.get(groupKey)||{items:[],count:0,score};
+       group.count++;if(group.items.length<limit)group.items.push(result);else{const at=Math.floor(rand()*group.count);if(at<limit)group.items[at]=result;}groups.set(groupKey,group);
+      }
+     }
+     if(!ranked&&items.length>=limit||attempts>=budget)break outer;
     }
    }
-   if(options.diverse){const streams=shuffled([...groups.values()],options.seed??0).map(g=>shuffled(g.items,options.seed??0));for(let i=0;items.length<limit&&streams.some(s=>i<s.length);i++)for(const s of streams){if(i<s.length)items.push(s[i]);if(items.length>=limit)break;}}
+   if(ranked){
+    const scores=[...new Set([...groups.values()].map(g=>g.score))].sort((a,b)=>b-a);
+    for(const score of scores){
+     const streams=shuffled([...groups.values()].filter(g=>g.score===score),options.seed??0).map(g=>shuffled(g.items,options.seed??0));
+     for(let i=0;items.length<limit&&streams.some(s=>i<s.length);i++)for(const s of streams){if(i<s.length)items.push(s[i]);if(items.length>=limit)break;}
+     if(items.length>=limit)break;
+    }
+   }
    return {items,attempts,shortfall:limit-items.length};
   }
  };
