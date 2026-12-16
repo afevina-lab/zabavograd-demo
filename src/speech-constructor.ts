@@ -7,10 +7,11 @@ export type SpeechFrame={id:string;verb_id:string;semantic_intent:string;roles:S
 export type SpeechFrames={schema:'speech_frames_game_v1';frames:SpeechFrame[]};
 export type SpeechToken={entryId:string;label:string;role:string;phonemes?:readonly string[]|null;eligibleSounds?:readonly string[];sounds?:Record<string,SoundOccurrence[]>;gramCase?:SpeechRole['case'];number?:'sing'|'plur'};
 export type SpeechItem={kind:'phrase'|'sentence';text:string;tokens:SpeechToken[];frameId?:string;model?:string;relationIds?:string[];tense?:'present'|'past'|'future';number?:'sing'|'plur';coverage?:{words:number;sounds?:number;letters?:number;prepositions?:number;prepositionSounds?:number;prepositionLetters?:number}};
-export type SpeechOptions={kind:'phrase'|'sentence';limit?:number;maxAttempts?:number;anchorIds?:readonly string[];targetSound?:string;excludeSounds?:readonly string[];seed?:number;minWords?:number;maxWords?:number;targetSounds?:readonly string[];soundPosition?:string;targetLetters?:readonly string[];excludeLetters?:readonly string[];allTargets?:boolean;maxAge?:number;category?:string;categoryScope?:'any'|'all';frameIds?:readonly string[];expandAttributes?:boolean;includeGraphModels?:boolean;modelIds?:readonly string[];allowedLetters?:readonly string[];diverse?:boolean};
+export type SpeechOptions={kind:'phrase'|'sentence';limit?:number;maxAttempts?:number;anchorIds?:readonly string[];targetSound?:string;excludeSounds?:readonly string[];seed?:number;minWords?:number;maxWords?:number;targetSounds?:readonly string[];soundPosition?:string;targetLetters?:readonly string[];excludeLetters?:readonly string[];allTargets?:boolean;maxAge?:number;category?:string;categoryScope?:'any'|'all';frameIds?:readonly string[];expandAttributes?:boolean;includeGraphModels?:boolean;modelIds?:readonly string[];allowedLetters?:readonly string[];diverse?:boolean;diagnose?:boolean};
 const cases={nom:'nomn',gen:'gent',dat:'datv',acc:'accs',ins:'ablt',prep:'loct'} as const;
 const genders:Record<string,string>={'м':'masc','ж':'femn','ср':'neut',masc:'masc',femn:'femn',neut:'neut'};
 const norm=(s:string)=>s.normalize('NFC').toLocaleLowerCase('ru').replace(/\u0301/g,'');
+const canonicalSound=(s:string)=>['й','ч','щ'].includes(s)?s+"'":s;
 const usable=(w:Word|undefined):w is Word=>!!w&&w.weight>0&&!w.dataDisputed&&!w.aliasOf;
 const noun=(w:Word|undefined):w is Word=>usable(w)&&w.partOfSpeech==='noun';
 const verb=(w:Word|undefined):w is Word=>usable(w)&&w.partOfSpeech==='verb';
@@ -19,14 +20,16 @@ function token(w:Word,label:string|undefined,role:string):SpeechToken|undefined{
  if(!label||!label.trim()||/\s/.test(label.trim()))return;
  const form=w.formMaterials?.[label];
  if(form?.dataDisputed)return;
- const base=norm(label)===norm(w.label),sounds=base?w.sounds:form?.sounds;
- const eligibleSounds=Object.entries(sounds||{}).filter(([,occurrences])=>occurrences.some(o=>o.eligibility==='eligible')).map(([sound])=>sound);
- return {entryId:w.id,label,role,phonemes:base?w.phonemes:form?.phonemes,eligibleSounds,sounds};
+ const base=norm(label)===norm(w.label),rawSounds=base?w.sounds:form?.sounds;
+ const sounds=Object.fromEntries([...new Set(Object.keys(rawSounds||{}).map(canonicalSound))].map(s=>[s,Object.entries(rawSounds||{}).filter(([k])=>canonicalSound(k)===s).flatMap(([,v])=>v)]));
+ const eligibleSounds=Object.entries(sounds).filter(([,occurrences])=>occurrences.some(o=>o.eligibility==='eligible')).map(([sound])=>sound);
+ return {entryId:w.id,label,role,phonemes:(base?w.phonemes:form?.phonemes)?.map(canonicalSound),eligibleSounds,sounds};
 }
 function nominal(w:Word,r:SpeechRole['case'],role:string,requested?:'sing'|'plur'){
  if(r==='none')return;
  const number=requested||((w.grammar?.surface as {number?:string}|undefined)?.number==='plur'?'plur':'sing');
- const t=token(w,w.inflections?.[cases[r]+'_'+number],role);return t?{...t,gramCase:r,number}:undefined;
+ const loc2=role==='location'&&r==='prep'&&number==='sing'?w.inflections?.loct2_sing:undefined;
+ const t=token(w,loc2||w.inflections?.[cases[r]+'_'+number],role);return t?{...t,gramCase:r,number}:undefined;
 }
 function nominalNumbers(w:Word):('sing'|'plur')[]{
  const base=(w.grammar?.surface as {number?:string}|undefined)?.number==='plur'||!w.inflections?.nomn_sing&&!!w.inflections?.nomn_plur?'plur':'sing';
@@ -56,9 +59,9 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,
  const adverb=(w:Word|undefined):w is Word=>usable(w)&&w.partOfSpeech==='adverb';
  const phoneticIndex=new Map<string,Set<string>>(),letterIndex=new Map<string,Set<string>>();
  function addIndex(map:Map<string,Set<string>>,key:string,id:string){const set=map.get(key)||new Set<string>();set.add(id);map.set(key,set);}
- for(const w of words.filter(usable))for(const form of [{label:w.label,sounds:w.sounds},...Object.values(w.formMaterials||{})]){for(const [sound,occ] of Object.entries(form.sounds||{}))if(occ.some(o=>o.eligibility==='eligible'))addIndex(phoneticIndex,sound,w.id);for(const l of new Set(norm(form.label)))if(/[а-яё]/u.test(l))addIndex(letterIndex,l,w.id);}
- function targetIds(options:SpeechOptions){const out=new Set<string>();for(const s of [...(options.targetSounds||[]),...(options.targetSound?[options.targetSound]:[])])for(const id of phoneticIndex.get(s)||[])out.add(id);for(const l of options.targetLetters||[])for(const id of letterIndex.get(norm(l))||[])out.add(id);return out;}
- const auxiliary=words.filter(w=>verb(w)&&norm(w.label)==='быть');
+ for(const w of words.filter(usable))for(const form of [{label:w.label,sounds:w.sounds},...Object.values(w.formMaterials||{})]){for(const [sound,occ] of Object.entries(form.sounds||{}))if(occ.some(o=>o.eligibility==='eligible'))addIndex(phoneticIndex,canonicalSound(sound),w.id);for(const l of new Set(norm(form.label)))if(/[а-яё]/u.test(l))addIndex(letterIndex,l,w.id);}
+ function targetIds(options:SpeechOptions){const out=new Set<string>();for(const s of [...(options.targetSounds||[]),...(options.targetSound?[options.targetSound]:[])])for(const id of phoneticIndex.get(canonicalSound(s))||[])out.add(id);for(const l of options.targetLetters||[])for(const id of letterIndex.get(norm(l))||[])out.add(id);return out;}
+ const auxiliary=words.filter(w=>w.partOfSpeech==='verb'&&!w.dataDisputed&&!w.aliasOf&&norm(w.label)==='быть'&&!!(w.inflections?.future_3sg||w.inflections?.future_3pl));
  const attrs=words.filter(w=>noun(w)&&w.semanticFacts?.typicalAttributes?.length);
  function preposition(label:string):SpeechToken|undefined{
   if(!label)return;
@@ -76,8 +79,8 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,
    // The reviewed situation is the unit of compatibility. Never merge roles
    // of independent frames. Optional slots may be omitted, required ones may not.
    if(kind==='phrase'&&!dependents.length)return;
-   const pool=pools.get(frame.id)!;
-   const subjects=kind==='sentence'?priority(pool.get('agent')||[]):[null];
+   const pool=new Map([...pools.get(frame.id)!].map(([r,ids])=>[r,priority(ids)]));
+   const subjects=kind==='sentence'?(pool.get('agent')||[]):[null];
    function* expand(at:number,tokens:SpeechToken[],used:Set<string>,n:number,tense?:SpeechItem['tense'],number?:SpeechItem['number']):Generator<SpeechItem|null>{
     if(at===dependents.length){
      if(kind==='phrase'&&!n){yield null;return;}
@@ -86,7 +89,7 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,
     }
     const role=dependents[at];
     if(!role.required)yield* expand(at+1,tokens,used,n,tense,number);
-    for(const id of priority(pool.get(role.role)||[])){
+    for(const id of (pool.get(role.role)||[])){
      if(used.has(id)){yield null;continue;}
      const object=index.get(id);
      const forms=role.case==='none'&&['manner','time'].includes(role.role)&&adverb(object)?[token(object,object.label,role.role)]:noun(object)?nominalNumbers(object).map(number=>nominal(object,role.case,role.role,number)):[];
@@ -124,7 +127,7 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,
   }
   // Interleave bounded frame searches so a large participant pool cannot starve the rest.
   const ordered=shuffled(data.frames,seed).sort((a,b)=>{const score=(f:SpeechFrame)=>Number(targets.has(f.verb_id))+f.roles.filter(r=>(pools.get(f.id)?.get(r.role)||[]).some(id=>targets.has(id))).length;return score(b)-score(a);});
-  if(targets.size||options.diverse){let streams=ordered.map(forFrame);while(streams.length){const next:typeof streams=[];for(const stream of streams){let done=false;for(let i=0;i<8;i++){const n=stream.next();if(n.done){done=true;break;}yield n.value;}if(!done)next.push(stream);}streams=next;}}else for(const frame of ordered)yield* forFrame(frame);
+  function* lexicalModels():Generator<SpeechItem|null>{
   if(options.frameIds?.length)return;
   if(kind==='phrase')for(const w of shuffled(attrs,seed)){
    for(const fact of w.semanticFacts?.typicalAttributes||[]){
@@ -179,11 +182,13 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,
     }
    }
   }
+  }
+  if(targets.size||options.diverse){let streams=[lexicalModels(),...ordered.map(forFrame)];while(streams.length){const next:typeof streams=[];for(const stream of streams){let done=false;for(let i=0;i<8;i++){const n=stream.next();if(n.done){done=true;break;}yield n.value;}if(!done)next.push(stream);}streams=next;}}else{for(const frame of ordered)yield* forFrame(frame);yield* lexicalModels();}
  }
  function* variants(item:SpeechItem,options:SpeechOptions):Generator<SpeechItem>{
   yield item;
   // Time adjuncts are derived from existing lexical entries, not canned sentences.
-  if(item.kind==='sentence'&&item.tense&&item.tokens.length<(options.maxWords??12)){
+  if(item.kind==='sentence'&&item.tense&&!item.tokens.some(t=>t.role==='time'||t.role==='circumstance')&&item.tokens.length<(options.maxWords??12)){
    const label={past:'вчера',present:'сегодня',future:'завтра'}[item.tense];
    const matches=words.filter(w=>usable(w)&&norm(w.label)===label);
    if(matches.length===1){const t=token(matches[0],label,'circumstance');if(t){const tokens=[t,...item.tokens];yield {...item,tokens,text:format(tokens,item.kind)};}}
@@ -213,20 +218,21 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,
  }
 
  return {
-  generate(options:SpeechOptions):{items:SpeechItem[];attempts:number;shortfall:number}{
+  generate(options:SpeechOptions):{items:SpeechItem[];attempts:number;shortfall:number;diagnostics?:Record<string,number>}{
    const limit=Math.max(0,Math.min(200,Math.floor(options.limit??20)));
    const budget=Math.max(0,Math.min(20000,Math.floor(options.maxAttempts??Math.max(500,limit*50))));
-   const anchors=new Set(options.anchorIds||[]),excluded=new Set(options.excludeSounds||[]);
-   const targets=[...new Set([...(options.targetSounds||[]),...(options.targetSound?[options.targetSound]:[])])];
+   const anchors=new Set(options.anchorIds||[]),excluded=new Set((options.excludeSounds||[]).map(canonicalSound));
+   const targets=[...new Set([...(options.targetSounds||[]),...(options.targetSound?[options.targetSound]:[])].map(canonicalSound))];
    const letters=(options.targetLetters||[]).map(norm),excludedLetters=(options.excludeLetters||[]).map(norm),alphabet=new Set((options.allowedLetters||[]).map(norm));
    const targeted=targets.length>0||letters.length>0,ranked=targeted||options.diverse;
+   const diagnostics:Record<string,number>={};const tick=(k:string)=>{if(options.diagnose)diagnostics[k]=(diagnostics[k]||0)+1;};
    const items:SpeechItem[]=[],seen=new Set<string>(),groups=new Map<string,{items:SpeechItem[];count:number;score:number;bonus:number}>();let attempts=0,random=(options.seed??0)|0;
    const rand=()=>{random=(Math.imul(random,1664525)+1013904223)|0;return (random>>>0)/4294967296;};
    const min=Math.max(2,options.minWords??2),max=Math.max(min,options.maxWords??12);
    const matchTargets=(values:readonly string[],match:(v:string)=>boolean)=>!values.length||(options.allTargets?values.every(match):values.some(match));
    if(!limit||!budget)return {items,attempts,shortfall:limit};
    outer:for(const candidate of candidates(options.kind,options.seed??0,options)){
-    if(!candidate){if(++attempts>=budget)break;continue;}
+    if(!candidate){tick('missing_form_or_incompatible_candidate');if(++attempts>=budget)break;continue;}
     for(const item of variants(candidate,options)){
      attempts++;
      // Length includes prepositions; the target-density threshold does not.
@@ -250,6 +256,15 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,
      const categoryMatch=(w:Word|undefined)=>!!w?.categories?.some(p=>p===options.category||p.startsWith(options.category+'/'));
      const catOK=!options.category||(options.categoryScope==='all'?content.length>0&&content.every(categoryMatch):content.some(categoryMatch));
      const ageOK=options.maxAge===undefined||item.tokens.filter(t=>t.role!=='preposition').every(t=>{const w=index.get(t.entryId),age=w?.formMaterials?.[t.label]?.acquisitionAge??w?.acquisitionAge;return typeof age==='number'&&age<=options.maxAge!;});
+     tick('surface_candidates');
+     if(length<min||length>max)tick('length_rejected');
+     else if(!anchorOK)tick('anchor_rejected');
+     else if(!soundOK)tick('excluded_or_unknown_phonetics');
+     else if(!targetOK)tick('target_sound_density_rejected');
+     else if(!letterOK)tick('letter_rejected');
+     else if(!catOK||!ageOK)tick('category_or_age_rejected');
+     else if(seen.has(key))tick('duplicate_surface');
+     else tick('passes_filters_before_model_selection');
      if((!options.modelIds?.length||options.modelIds.includes(item.model||'frame'))&&length>=min&&length<=max&&anchorOK&&soundOK&&targetOK&&letterOK&&catOK&&ageOK&&!seen.has(key)){
       seen.add(key);
       const result=targeted?{...item,coverage:{words:densityLength,...(soundHits!==undefined?{sounds:soundHits}:{}),...(letterHits!==undefined?{letters:letterHits}:{}),...(prepositions.length?{prepositions:prepositions.length,...(prepSoundHits!==undefined?{prepositionSounds:prepSoundHits}:{}),...(prepLetterHits!==undefined?{prepositionLetters:prepLetterHits}:{})}:{})}}:item;
@@ -271,7 +286,7 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,
      if(items.length>=limit)break;
     }
    }
-   return {items,attempts,shortfall:limit-items.length};
+   return {items,attempts,shortfall:limit-items.length,...(options.diagnose?{diagnostics:{...diagnostics,budget_exhausted:Number(attempts>=budget)}}:{})};
   }
  };
 }

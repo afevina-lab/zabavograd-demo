@@ -1,4 +1,4 @@
-name: Taxonomy-first semantic refinement and speech integration
+name: Taxonomy expansion, spatial grammar and sound diagnostics
 on:
   push:
     branches: ['semantic/expansion-20261216']
@@ -28,7 +28,7 @@ jobs:
           name: speech-coverage-candidate-and-reports
           path: ${{ runner.temp }}/phon
       - name: Test existing constructor and graph contracts
-        run: node --experimental-strip-types --test tests/speech-constructor.test.ts tests/speech-semantics.test.ts tests/speech-inheritance-number.test.ts tests/semantic-scopes.test.ts
+        run: node --experimental-strip-types --test tests/speech-constructor.test.ts tests/speech-semantics.test.ts tests/speech-inheritance-number.test.ts tests/semantic-scopes.test.ts tests/speech-diagnostics.test.ts
       - name: Integrate disjoint changes against identical canonical fingerprint
         run: |
           node scripts/semantic-speech-integration.cjs "$RUNNER_TEMP/sem/semantic-candidate" "$RUNNER_TEMP/phon/candidate" "$RUNNER_TEMP/sem/semantic-report.json" "$RUNNER_TEMP/phon/stage-report.json" "$RUNNER_TEMP/combined" "$RUNNER_TEMP/integration-report.json"
@@ -36,6 +36,8 @@ jobs:
           cp -a "$RUNNER_TEMP/combined" outputs/library-modules
           node scripts/sync-runtime.cjs
           node scripts/check-library-v2.cjs
+      - name: Diagnose phonetics, morphology, semantic pools and search
+        run: node --experimental-strip-types scripts/speech-diagnostic-audit.mts "$RUNNER_TEMP/diagnostics.json"
       - name: Measure material across every sound
         run: node --experimental-strip-types scripts/speech-diversity-audit.mts "$RUNNER_TEMP/diversity-report.json"
       - uses: actions/upload-artifact@v4
@@ -47,5 +49,6 @@ jobs:
             ${{ runner.temp }}/sem/coverage.json
             ${{ runner.temp }}/combined
             ${{ runner.temp }}/integration-report.json
+            ${{ runner.temp }}/diagnostics.json
             ${{ runner.temp }}/diversity-report.json
           retention-days: 14

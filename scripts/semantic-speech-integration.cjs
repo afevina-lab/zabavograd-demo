@@ -12,8 +12,8 @@ const exact=(lemma,pos)=>{const a=idx.get(pos+'|'+lemma)||[];return a.length===1
 const has=(v,t)=>graph.relations.some(e=>e.object_id===v.id&&e.type===t&&(!e.characteristicness||e.characteristicness==='characteristic'));
 const role=(role,case_,preposition,required,relations)=>({role,case:case_,preposition,required,selector:{relations,inherit:true}});
 const added=[],skipped=[];
-const transitive='есть,надевать,снимать,дарить,рисовать,читать,писать,мыть,вытирать,расчёсывать,поливать,сажать,подметать,пилить,красить,слушать,нести,шить,вязать,копать,застёгивать,завязывать,бросать,ловить,вырезать,раскрашивать,чертить,точить,фотографировать,печь,готовить,наливать,насыпать,натирать,покупать,продавать,выбирать,взвешивать,открывать,закрывать,поднимать,опускать,толкать,держать,сушить,пылесосить,чинить,ремонтировать,забивать,сеять,выращивать'.split(',');
-const intransitive='бегать,прыгать,плавать,летать,танцевать,говорить,спать,цвести,светить,умываться,одеваться,раздеваться,купаться,нырять,кататься,гулять,ходить,ехать,ездить,останавливаться,парковаться,отвечать,спрашивать,шептать,кричать,смеяться,плакать,улыбаться,учиться,расти,созревать,распускаться,увядать,опадать,таять,течь,падать,гореть,дуть,греметь,моросить,жужжать,гудеть,шуршать,скрипеть,мяукать,лаять,рычать,мычать,квакать,каркать,чирикать,кукарекать,кувыркаться,ползать,скакать,красться,охотиться,пастись,отдыхать,лежать,сидеть,стоять,висеть,звенеть,работать'.split(',');
+const transitive='есть,звать,зажигать,лизать,нюхать,прятать,искать,находить,срывать,разрывать,перебирать,сортировать,переливать,разливать,греть,варить,разогревать,тушить,вышивать,зашивать,сшивать,шлифовать,трясти,встречать,провожать,приглашать,обнимать,целовать,благодарить,замечать,исправлять,проверять,повторять,произносить,различать,запоминать,учить,сравнивать,подбирать,соединять,отмечать,обводить,приклеивать,разрезать,склеивать,свернуть,разворачивать,заворачивать,протягивать,передавать,расставлять,размещать,заполнять,размешивать,растирать,везти,возить,обгонять,пасти,поить,выгуливать,надевать,снимать,дарить,рисовать,читать,писать,мыть,вытирать,расчёсывать,поливать,сажать,подметать,пилить,красить,слушать,нести,шить,вязать,копать,застёгивать,завязывать,бросать,ловить,вырезать,раскрашивать,чертить,точить,фотографировать,печь,готовить,наливать,насыпать,натирать,покупать,продавать,выбирать,взвешивать,открывать,закрывать,поднимать,опускать,толкать,держать,сушить,пылесосить,чинить,ремонтировать,забивать,сеять,выращивать'.split(',');
+const intransitive='идти,возвращаться,играть,зевать,засыпать,просыпаться,вставать,завтракать,обедать,ужинать,прятаться,кипеть,остывать,замерзать,светиться,мерцать,искриться,блестеть,шелестеть,шагать,маршировать,щебетать,трещать,дрожать,мерзнуть,согреваться,грустить,встречаться,заходить,выходить,тормозить,разгоняться,плыть,порхать,парить,ползти,бегать,прыгать,плавать,летать,танцевать,говорить,спать,цвести,светить,умываться,одеваться,раздеваться,купаться,нырять,кататься,гулять,ходить,ехать,ездить,останавливаться,парковаться,отвечать,спрашивать,шептать,кричать,смеяться,плакать,улыбаться,учиться,расти,созревать,распускаться,увядать,опадать,таять,течь,падать,гореть,дуть,греметь,моросить,жужжать,гудеть,шуршать,скрипеть,мяукать,лаять,рычать,мычать,квакать,каркать,чирикать,кукарекать,кувыркаться,ползать,скакать,красться,охотиться,пастись,отдыхать,лежать,сидеть,стоять,висеть,звенеть,работать'.split(',');
 const safeLocation=new Map([['читать','в'],['учиться','в'],['гулять','в'],['плавать','в'],['работать','в'],['поливать','в'],['сажать','в'],['выращивать','в']]);
 // Location variants are kept separate until compatibility of actor/object/place
 // and government is reviewed; no generic Cartesian product of noun roles.
@@ -29,7 +29,39 @@ for(const [list,object] of [[transitive,true],[intransitive,false]])for(const le
  (db.speech_frames??=[]).push({id,verb_id:v.id,semantic_intent:lemma,roles,status:'verified',usable_for_generation:true,review:{sense_checked:true,grammar_checked:true,typical_for_children:true,independent_authoring:true,publication_clearance:true,human_reviewed:false},attribution:{source:'editorial',source_revision:'semantic-speech-integration-20261216',editorial_derivation:true},note:'Независимая грамматическая модель; участники из семантического графа. Инструменты и места не комбинируются без проверки совместимости.'});
  added.push(lemma);
 }
+
+const spatialAdded=[],spatialSkipped=[];
+// These patterns are independently authored grammar, not lists of words in frames.
+// The preposition is chosen by the reviewed construction; the actual participant
+// pool remains in the graph. Guard against adding a frame when a known noun
+// does not take this preposition (or a surface inflection is unavailable).
+const places=[
+ ['гулять','location','prep','в',['парк','лес','двор']],
+ ['плавать','location','prep','в',['река','озеро','бассейн']],
+ ['учиться','location','prep','в',['школа']],
+ ['спать','location','prep','в',['спальня']],
+ ['читать','location','prep','в',['библиотека','школа']],
+ ['купаться','location','prep','в',['река','озеро']],
+ ['идти','destination','acc','в',['школа','магазин','сад','лес','театр','больница']],
+ ['ехать','destination','acc','в',['школа','магазин','сад','лес','театр','больница']],
+ ['возвращаться','source','gen','из',['школа','магазин','сад','лес','театр','больница']],
+ ['гулять','companion','ins','с',['друг','мама','папа']],
+ ['играть','companion','ins','с',['друг','мама','папа']]
+];
+const roleRel={location:'typical_location_of',destination:'typical_destination_of',source:'typical_source_of',companion:'typical_companion_of'};
+for(const [lemma,name,case_,prep,admitted] of places){
+ const v=exact(lemma,'verb');if(!v||!has(v,'typically_does')){spatialSkipped.push({lemma,name,reason:'no_unique_verb_or_agent'});continue;}
+ const r=roleRel[name],pool=graph.relations.filter(e=>e.type===r&&e.object_id===v.id&&(!e.characteristicness||e.characteristicness==='characteristic'));
+ if(!pool.length||pool.some(e=>e.inherit_to_subtypes||!admitted.includes(db.entries.find(x=>x.id===e.subject_id)?.lemma))){spatialSkipped.push({lemma,name,reason:'preposition_or_scope_review'});continue;}
+ // No extra participant combinations in these simple models. For instance
+ // reading location can be used without specifying the reading object.
+ const roles=[role('agent','nom','',true,['typically_does']),{...role(name,case_,prep,true,[r]),selector:{relations:[r]}}];
+ const id='frame-'+crypto.createHash('sha256').update(JSON.stringify([v.id,roles])).digest('hex').slice(0,24);
+ if((db.speech_frames||[]).some(f=>f.id===id))continue;
+ (db.speech_frames??=[]).push({id,verb_id:v.id,semantic_intent:lemma+' '+name,roles,status:'verified',usable_for_generation:true,review:{sense_checked:true,grammar_checked:true,typical_for_children:true,independent_authoring:true,publication_clearance:true,human_reviewed:false},attribution:{source:'editorial',source_revision:'semantic-spatial-20261216',editorial_derivation:true},note:'Независимая грамматическая конструкция; участники берутся из семантического графа.'});spatialAdded.push({lemma,name,prep,case:case_});
+}
+
 require('./check-library-v2.cjs').checkLibrary(db);
 const m=store.create(dest,db);
-const report={source_sha256:source.sha256,result_source_sha256:m.source_sha256,semantic_additions:sr.added,phonetic_profiles:pr.stored,frames_added:added.length,frames_total:db.speech_frames.length,added,skipped,publication:false};
+const report={source_sha256:source.sha256,result_source_sha256:m.source_sha256,semantic_additions:sr.added,phonetic_profiles:pr.stored,frames_added:added.length+spatialAdded.length,spatial_frames:spatialAdded.length,frames_total:db.speech_frames.length,added,skipped,spatial_added:spatialAdded,spatial_skipped:spatialSkipped,publication:false};
 fs.writeFileSync(out,JSON.stringify(report,null,2));console.log(JSON.stringify(report));
