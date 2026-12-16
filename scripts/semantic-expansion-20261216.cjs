@@ -42,7 +42,26 @@ for(const [type,a,b] of seed.other){const [pa,pb]=typePos(type);add(type,resolve
 
 // Explicit editorial class rules, never infer a class fact from a few member facts.
 // Only true is_a edges in the canonical graph; theme/category labels are not taxonomy.
-const taxonomy=validateExport(source.db).relations.filter(e=>e.type==='is_a');
+// Independently reviewed genus mappings. Use only a single exact lexical sense
+// and an existing approved generalizing entry. Never infer taxonomy from themes.
+const oldTaxonomy=validateExport(source.db).relations.filter(e=>e.type==='is_a');
+const taxParents=new Map();for(const e of oldTaxonomy){const a=taxParents.get(e.subject_id)||[];a.push(e.object_id);taxParents.set(e.subject_id,a);}
+function ancestors(id){const seen=new Set(),pending=[...(taxParents.get(id)||[])];while(pending.length){const a=pending.pop();if(seen.has(a))continue;seen.add(a);pending.push(...(taxParents.get(a)||[]));}return seen;}
+const taxonomyAdded=[],taxonomyReview=[];
+for(const group of seed.taxonomy||[]){
+ const parent=resolve(group.parent,'noun','taxonomy root');if(!parent)continue;
+ if(parent.generalization?.is_generalizing_word!==true){taxonomyReview.push({parent:parent.id,reason:'root_not_approved_generalizing_word'});continue;}
+ for(const label of group.children){const child=resolve(label,'noun','taxonomy '+group.parent);if(!child||child.id===parent.id)continue;
+  if(ancestors(child.id).has(parent.id))continue;
+  if(ancestors(parent.id).has(child.id)){taxonomyReview.push({child:child.id,parent:parent.id,reason:'cycle'});continue;}
+  // Existing narrower taxonomic assignments are not replaced. A second parent
+  // is staged only when it is a separate, independently reviewed genus claim.
+  const key=['is_a',child.id,parent.id].join('|');if(pairs.has(key))continue;
+  const edge={id:'semantic-'+hash(['is_a',child.id,parent.id]),type:'is_a',subject:{id:child.id,lemma:child.lemma},object:{id:parent.id,lemma:parent.lemma},inverse_type:relationPolicy('is_a').inverse,approval:{status:'verified',usable_for_generation:true,sense_checked:true,typical_for_children:true},provenance:{source:'zabavograd_editorial',authorship:'independent',revision:'semantic-expansion-20261216',method:'independent_taxonomy_review'}};
+  pairs.set(key,edge);db.relations.push(edge);additions.push(edge);counts.is_a=(counts.is_a||0)+1;taxonomyAdded.push(edge.id);taxParents.set(child.id,[...(taxParents.get(child.id)||[]),parent.id]);
+ }
+}
+const taxonomy=validateExport(db).relations.filter(e=>e.type==='is_a');
 const children=new Map();for(const e of taxonomy){const a=children.get(e.object_id)||[];a.push(e.subject_id);children.set(e.object_id,a);}
 function down(id){const seen=new Set([id]),todo=[id];while(todo.length)for(const child of children.get(todo.pop())||[])if(!seen.has(child)){seen.add(child);todo.push(child);}return seen;}
 const inherited=[],redundant=[],canonicalReview=[];
@@ -79,6 +98,6 @@ assert.deepEqual(db.entries,source.db.entries);assert.deepEqual(db.categories,so
 assert.deepEqual(db.relations.slice(0,source.db.relations.length),source.db.relations);
 const graph=validateExport(db);require('./check-library-v2.cjs').checkLibrary(db);
 const manifest=store.create(process.argv[2],db);
-const report={status:'validated_editorial_candidate_not_published',source_sha256:source.sha256,result_source_sha256:manifest.source_sha256,added:additions.length,by_type:counts,inherited_rules:inherited.length,redundant_new_links_removed:redundant.length,canonical_overlap_for_review:canonicalReview.length,frame_review_candidates:draft.length,unresolved:unresolved.length,context_review:contextReview.length,lexical_entries:db.entries.length,graph_edges:graph.relations.length,additions,frame_proposals:draft,missing_or_ambiguous:unresolved,scoped_review:contextReview,inherited,removed_redundant:redundant,canonical_review:canonicalReview};
+const report={status:'validated_editorial_candidate_not_published',source_sha256:source.sha256,result_source_sha256:manifest.source_sha256,added:additions.length,by_type:counts,taxonomy_added:taxonomyAdded.length,taxonomy_review:taxonomyReview.length,inherited_rules:inherited.length,redundant_new_links_removed:redundant.length,canonical_overlap_for_review:canonicalReview.length,frame_review_candidates:draft.length,unresolved:unresolved.length,context_review:contextReview.length,lexical_entries:db.entries.length,graph_edges:graph.relations.length,additions,frame_proposals:draft,missing_or_ambiguous:unresolved,scoped_review:contextReview,inherited,removed_redundant:redundant,canonical_review:canonicalReview,taxonomy_added_ids:taxonomyAdded,taxonomy_review_rows:taxonomyReview};
 fs.writeFileSync(process.argv[3],JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify(Object.fromEntries(Object.entries(report).filter(([k,v])=>!Array.isArray(v)))));
