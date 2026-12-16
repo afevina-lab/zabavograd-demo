@@ -79,7 +79,7 @@ test('all required roles stay in a sentence and a repeated participant is reject
 
 test('target coverage is counted per word, rounded up, and ranked before variety',()=>{
  const mama=word('mama','мама','noun',{gender:'ж',inflections:{nomn_sing:'мама'},semanticFacts:{typicalAttributes:[{id:'kind',label:'милая'}]}});
- const soap=word('soap','мыло','noun',{inflections:{accs_sing:'мыло'}});
+ const soap=word('soap','машина','noun',{inflections:{accs_sing:'машину'}});
  const wash=word('wash','мыть','verb',{inflections:{present_3sg:'моет'}});
  const girl=word('girl','девочка','noun',{inflections:{nomn_sing:'девочка'}});
  const kind=word('kind','милый','adjective',{inflections:{femn_nomn_sing:'милая'}});
@@ -93,13 +93,17 @@ test('target coverage is counted per word, rounded up, and ranked before variety
  assert(result.items.every(x=>x.coverage&&x.coverage.letters===x.coverage.words));
  assert.equal(g.generate({kind:'sentence',targetLetters:['м'],anchorIds:['girl']}).items.length,0); // 2/3 is not 70%
  // A preposition counts for length but does not reduce the target density.
- const prepFrame:SpeechFrame={...f,id:'prep',roles:[f.roles[0],{...f.roles[1],preposition:'с'}]};
- const h=createSpeechConstructor([mama,soap,wash,girl,kind],data([prepFrame,f]));
+ const tool=word('tool','губка','noun',{inflections:{ablt_sing:'губкой'}});
+ const soapTool=word('soap-tool','мыло','noun',{inflections:{ablt_sing:'мылом'}});
+ const prepFrame:SpeechFrame={...f,id:'prep',roles:[...f.roles,{role:'instrument',case:'ins',preposition:'с',required:true,allowed_entry_ids:['soap-tool']}]};
+ const instrumentFrame:SpeechFrame={...f,id:'instrument',roles:[...f.roles,{role:'instrument',case:'ins',preposition:'',required:true,allowed_entry_ids:['tool']}]};
+ const h=createSpeechConstructor([mama,soap,wash,girl,kind,tool,soapTool],data([prepFrame,instrumentFrame,f]));
  const rows=h.generate({kind:'sentence',targetLetters:['м'],limit:20}).items;
- assert(rows.some(x=>x.coverage?.letters===3&&x.coverage.words===3&&x.coverage.prepositions===1&&x.coverage.prepositionLetters===0));
+ assert(rows.some(x=>x.coverage?.letters===4&&x.coverage.words===4&&x.coverage.prepositions===1&&x.coverage.prepositionLetters===0));
+ assert(rows.some(x=>x.coverage?.letters===3&&x.coverage.words===4));
  const ratios=rows.map(x=>x.coverage!.letters!/x.coverage!.words);
  assert.deepEqual(ratios,[...ratios].sort((a,b)=>b-a));
- assert.equal(h.generate({kind:'sentence',targetLetters:['м'],limit:1}).items[0]?.coverage?.words,3);
+ assert.equal(h.generate({kind:'sentence',targetLetters:['м'],limit:1}).items[0]?.coverage?.letters,h.generate({kind:'sentence',targetLetters:['м'],limit:1}).items[0]?.coverage?.words);
 });
 test('phonetic density uses eligible occurrences of actual inflected forms',()=>{
  const occ={position:'начало',before:null,after:'а',eligibility:'eligible'};
@@ -132,13 +136,16 @@ test('prepositions are neutral for density, matching ones raise priority, and ex
  assert.deepEqual(a?.coverage,{words:3,sounds:3,prepositions:1,prepositionSounds:0});
  assert.equal(g.generate({kind:'sentence',targetSound:'л',maxWords:3}).items.length,0);
  assert.equal(g.generate({kind:'sentence',targetSound:'л',excludeSounds:['п']}).items.length,0);
- const father=word('father','папа','noun',{inflections:{nomn_sing:'папа'}});
- const walk=word('walk','прыгать','verb',{inflections:{present_3sg:'прыгает'}});
- const path=word('path','площадка','noun',{inflections:{datv_sing:'площадке',loct_sing:'площадке'}});
- const po=word('po','по','preposition'),na=word('na','на','preposition');
+ const pSounds={п:[{position:'начало',before:null,after:'а',eligibility:'eligible'}]};
+ const father=word('father','папа','noun',{inflections:{nomn_sing:'папа'},phonemes:['п','а','п','а'],sounds:pSounds});
+ const walk=word('walk','прыгать','verb',{inflections:{present_3sg:'прыгает'},formMaterials:{прыгает:form('прыгает',['п','р','ы','г','а','й','э','т'],pSounds)}});
+ const path=word('path','площадка','noun',{inflections:{datv_sing:'площадке',loct_sing:'площадке'},formMaterials:{площадке:form('площадке',['п','л','а','щ','а','т',"к'",'э'],pSounds)}});
+ const po=neutral,na=word('na','на','preposition');
  const make=(prep:string,c:'dat'|'prep'):SpeechFrame=>({id:prep,verb_id:'walk',semantic_intent:'идти',roles:[{role:'agent',case:'nom',preposition:'',required:true,allowed_entry_ids:['father']},{role:'location',case:c,preposition:prep,required:true,allowed_entry_ids:['path']}]});
  const h=createSpeechConstructor([father,walk,path,po,na],data([make('на','prep'),make('по','dat')]));
  assert.equal(h.generate({kind:'sentence',targetLetters:['п'],limit:1}).items[0]?.coverage?.prepositionLetters,1);
+ assert.equal(h.generate({kind:'sentence',targetSound:'п',limit:1}).items[0]?.coverage?.prepositionSounds,1);
+ assert(h.generate({kind:'sentence',targetSound:'п'}).items.some(x=>x.text.includes(' на ')&&x.coverage?.sounds===3));
  const noHit={...father,label:'мама',inflections:{nomn_sing:'мама'}};
  assert.equal(createSpeechConstructor([noHit,walk,path,po,na],data([make('по','dat')])).generate({kind:'sentence',targetLetters:['п']}).items.length,0);
 });
