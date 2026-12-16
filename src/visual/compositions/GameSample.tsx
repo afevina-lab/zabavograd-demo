@@ -1,4 +1,5 @@
-import {BackMark} from '../primitives/BackMark.tsx';
+import {CaptionText} from '../primitives/CaptionText.tsx';
+import {BackMark,backColor} from '../primitives/BackMark.tsx';
 import {FitCopy} from '../primitives/FitCopy.tsx';
 import {SamplePicker,type ViewOption} from './SamplePicker.tsx';
 import {readingLabel} from '../../reading.ts';
@@ -22,8 +23,8 @@ export function GameSample({centerOptions,backOptions,backStyle,wordOnLeft,optio
   return <><CardArtwork image={image} label={w.label}/>
    {editable?<button type="button" className="v-sample-caption" aria-pressed={!!caption}
     aria-label={caption?'Убрать подпись':'Добавить подпись'} title={caption?label(w):'Добавить подпись'}
-    onClick={e=>{e.preventDefault();e.stopPropagation();toggle()}}>{caption?label(w):'+ подпись'}</button>
-    :caption&&game!=='memory'&&<small>{label(w)}</small>}</>;
+    onClick={e=>{e.preventDefault();e.stopPropagation();toggle()}}>{caption?<CaptionText>{label(w)}</CaptionText>:'+ подпись'}</button>
+    :caption&&<small><CaptionText>{label(w)}</CaptionText></small>}</>;
  }
  if(!first&&!cells?.length&&!columns)return <div className="v-sample">{text||'Выберите учебный материал'}</div>;
  const picker=(name:string,choices=options)=>choices?.length?<SamplePicker options={choices} name={name}/>:null;
@@ -42,7 +43,7 @@ export function GameSample({centerOptions,backOptions,backStyle,wordOnLeft,optio
  <><CardSurface className="v-sample-face">{picker(memory?"Парная карточка":"Вид первой карточки")}{face(first,swap?b:a,swap)}</CardSurface>
  {!memory&&!['sorting','conveyor'].includes(game)&&<span className="v-pair-arrow">{game==='matching'?'↔':'→'}</span>}
  {!['sorting','conveyor'].includes(game)&&<CardSurface className="v-sample-face">{picker(memory?"Основная карточка":"Вид второй карточки",memory?centerOptions:options)}{face(game==='matching'?words[1]||first:first,swap?a:b,!memory||mode==='word-word')}</CardSurface>}
- {memory&&<CardSurface className="v-sample-back" back>{picker('Рубашка карточки',backOptions)}{backStyle&&backStyle!=='numbers'?<BackMark kind={backStyle}/>:1}</CardSurface>}</>}
+ {memory&&<CardSurface className="v-sample-back" backColor={backStyle==='colors'?backColor():undefined} back>{picker('Рубашка карточки',backOptions)}{backStyle==='shapes'?<BackMark/>:backStyle==='colors'?null:1}</CardSurface>}</>}
 
  </div>
 }

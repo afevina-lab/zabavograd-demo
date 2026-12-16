@@ -34,7 +34,7 @@ await runBrowserProbe({},async api=>{
   await until("!document.querySelector('.v-face-menu:popover-open')");
   assert.deepEqual(await geometry(),before);
  }
- await until("!!document.querySelector('.v-sample-back .v-back-shape') && !!document.querySelector('.v-sample-caption[aria-pressed=true]')");
+ await until("!!document.querySelector('.v-sample-back .v-back-shape > svg') && !!document.querySelector('.v-sample-caption[aria-pressed=true]')");
  const words=()=>evaluate("Array.from(document.querySelectorAll('.v-word-chip'),e=>e.innerText)");
  const removed=(await words())[0];
  await move('.v-word-chip');
@@ -52,10 +52,10 @@ await runBrowserProbe({},async api=>{
  const gap=await evaluate("(()=>{const a=document.querySelector('.v-sample-back').getBoundingClientRect(),b=document.querySelector('.v-face-menu:popover-open').getBoundingClientRect();return Math.min(Math.abs(a.top-b.bottom),Math.abs(a.bottom-b.top))})()");
  assert(gap<24,'Mobile popup detached from preview: '+gap);
  await hit(menu+' button:nth-of-type(2)',true);
- await until("!!document.querySelector('.v-sample-back .v-back-color')");
+ await until("!!document.querySelector('.v-sample-back > svg.v-card-skin.v-back-color')");
  assert.equal((await geometry())[0],false);
  await evaluate("document.querySelector('[data-size=launch]').click()");
- await until("!!document.querySelector('.v-flip-back .v-back-color')");
+ await until("!!document.querySelector('.v-flip-back > svg.v-card-skin.v-back-color')");
  assert(!await evaluate("Array.from(document.querySelectorAll('.v-flip-front img'),e=>e.alt).includes("+JSON.stringify(removed)+")"));
  console.log('Preview controls passed');
 });
