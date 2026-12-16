@@ -7,6 +7,15 @@ const layouts:Record<ForestSeason,Placement[]>={
  winter:[{index:2,x:.26,ground:.016,height:.29,anchor:.49,phase:.7},{index:4,x:.68,ground:.026,height:.31,anchor:.49,phase:1.6},{index:3,x:.035,ground:.185,height:.85,anchor:.30,phase:.2},{index:1,x:.965,ground:.15,height:.80,anchor:.54,mirror:true,phase:2.1}],
  spring:[{index:1,x:.27,ground:.016,height:.29,anchor:.49,phase:.7},{index:4,x:.69,ground:.026,height:.31,anchor:.49,phase:1.6},{index:2,x:.035,ground:.185,height:.83,anchor:.46,phase:.2},{index:3,x:.965,ground:.15,height:.79,anchor:.50,mirror:true,phase:2.1}]
 };
+// Each layer takes a different time to cross the panorama. Keep the gaps
+// within a layer stable while the wind accelerates and slows.
+const clouds=[
+ {x:70,y:54,width:187,mirror:true,far:true},
+ {x:375,y:24,width:282,mirror:false,far:false},
+ {x:755,y:54,width:214,mirror:true,far:true},
+ {x:1060,y:26,width:242,mirror:true,far:false},
+ {x:1440,y:64,width:172,mirror:false,far:true},
+];
 const wideHorizon:Record<ForestSeason,number>={summer:.545,autumn:.566,winter:.555,spring:.55};
 const horizon:Record<ForestSeason,number>={summer:.476,autumn:.474,winter:.465,spring:.448};
 const clamp=(v:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,v));
@@ -82,10 +91,15 @@ export function SeasonalScenery({season}:{season:ForestSeason}){
     const scale=Math.max(w/1672,h/941);
     g.save();g.translate((w-1672*scale)/2,(h-941*scale)/2);g.scale(scale,scale);g.clip(sky);
     const clock=mq.matches?0:t;
-    g.globalAlpha=.76;
-    g.drawImage(cloud,((clock*7+670)%1960)-288,26,288,96);
-    g.globalAlpha=.58;
-    g.drawImage(cloud,((clock*5+1310)%1870)-198,34,198,66);
+    const nearDrift=clock*7+17*Math.sin(clock*.16);
+    const farDrift=clock*4.8+12*Math.sin(clock*.21);
+    for(const c of clouds){
+     const x=(c.x+288+(c.far?farDrift:nearDrift))%1960-288;
+     g.save();g.globalAlpha=c.far?.63:.8;
+     g.translate(x+(c.mirror?c.width:0),c.y);g.scale(c.mirror?-1:1,1);
+     g.drawImage(cloud,0,0,c.width,c.width*cloud.height/cloud.width);
+     g.restore();
+    }
     g.restore();
    }
    const wind=mq.matches?0:Math.sin(t*.61)*.72+Math.sin(t*1.13)*.28;
@@ -94,7 +108,7 @@ export function SeasonalScenery({season}:{season:ForestSeason}){
     const scale=Math.min(sceneWidth,h*(near?1.15:1.28));
     const dh=scale*p.height,dw=dh*img.width/img.height;
     const x=w*(near?p.x:p.x+(i===0?-.085:.135));
-    const y=ground+scale*p.ground;
+    const y=ground+scale*(p.ground+(near?0:.052));
     return {p,img,mask:masks[p.index-1],dh,dw,x,y,wind:wind*.72+(mq.matches?0:Math.sin(t*.83+p.phase)*.28)};
    });
    // Draw all shadows first, on the ground, using the same wind phase as the tree.

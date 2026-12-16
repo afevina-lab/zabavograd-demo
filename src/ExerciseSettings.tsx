@@ -11,7 +11,7 @@ import {taskById,compatibleTask,isBinaryGame,isTargetClassification} from './tas
 import type {Learning} from './learning.ts';
 import type {Word} from './material-types.ts';
 import type {ExerciseOptions,Mechanic} from './exercise-types.ts';
-export function ExerciseSettings({words,l,setL,game,groupIndex=0,allowTaskSelection=false}:{words:Word[];l:Learning;setL:(l:Learning)=>void;game:Mechanic;groupIndex?:number;allowTaskSelection?:boolean}){
+export function ExerciseSettings({words,l,setL,game,groupIndex=0,previewPresentation=false,allowTaskSelection=false}:{words:Word[];l:Learning;setL:(l:Learning)=>void;game:Mechanic;groupIndex?:number;previewPresentation?:boolean;allowTaskSelection?:boolean}){
  const needsTasks=allowTaskSelection||!l.exercise?.task;
  const tasks=useMemo(()=>needsTasks?availableExerciseTasks(words,game):[],[words,game,needsTasks]);
  const raw:ExerciseOptions=l.exercise||exercisePresetOptions(words,tasks[0]?.id||'',game)||{task:'',game,level:'positions',sound:'с'};
@@ -47,7 +47,7 @@ export function ExerciseSettings({words,l,setL,game,groupIndex=0,allowTaskSelect
  {binaryTarget&&!answers.length&&<p role="status">Недостаточно материала для двух вариантов ответа.</p>}
  {game==='sorting'&&<GameSelect label="Группа ответов" value={o.target||answers[0]||''} onChange={target=>update({target})}>{answers.map(answer=><option key={answer} value={answer}>{answer}</option>)}</GameSelect>}
  {game==='conveyor'&&o.task==='comparison'&&<p>Оцениваем показанное сравнение: верно или неверно.</p>}
- {task?.module!=='Математика'&&task?.presentations.length===2&&<GameSelect label="Материал задания" value={o.presentation||'word'} onChange={presentation=>update({presentation:presentation as ExerciseOptions['presentation'],target:undefined})}><option value="word">Слово</option><option value="image">Картинка</option></GameSelect>}
+ {!previewPresentation&&task?.module!=='Математика'&&task?.presentations.length===2&&<GameSelect label="Материал задания" value={o.presentation||'word'} onChange={presentation=>update({presentation:presentation as ExerciseOptions['presentation'],target:undefined})}><option value="word">Слово</option><option value="image">Картинка</option></GameSelect>}
  {task?.module!=='Математика'&&<details><summary>Лексическая тема — необязательно</summary><CategoryPicker words={words} selected={l.categoryPaths||[]} onChange={categoryPaths=>setL({...l,categoryPaths,categoryPathsExact:true})}/></details>}
  </div>;
 }

@@ -57,5 +57,19 @@ await runBrowserProbe({},async api=>{
  await evaluate("document.querySelector('[data-size=launch]').click()");
  await until("!!document.querySelector('.v-flip-back > svg.v-card-skin.v-back-color')");
  assert(!await evaluate("Array.from(document.querySelectorAll('.v-flip-front img'),e=>e.alt).includes("+JSON.stringify(removed)+")"));
+ // The stressed vowel stays fixed when changing the paired material by touch.
+ await createGameSetup({...api,themeIndex:4})('memory',{previewOnly:true});
+ await evaluate("document.querySelector('input[aria-label=\"Поиск задачи\"]').focus()");
+ await cmd('Input.insertText',{text:'Ударный гласный'});
+ await until("[...document.querySelectorAll('.v-task-suggestions button')].some(e=>e.innerText.includes('Ударный гласный'))");
+ await evaluate("[...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.innerText.includes('Ударный гласный')).click()");
+ await until("document.querySelectorAll('.v-sample-face [data-task=stressed-vowel]').length===2");
+ await evaluate("document.querySelector('.v-sample-stage').scrollIntoView({block:'center'})");
+ await hit(face(2),true);
+ await until("!!document.querySelector('.v-face-menu:popover-open')");
+ assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('.v-face-menu:popover-open button'),b=>b.textContent)"),['Слово','Картинка']);
+ await hit(menu+' button:first-of-type',true);
+ await until("!!document.querySelector('.v-sample-face:nth-child(2) .exercise-face')?.textContent");
+ assert.match(await evaluate("document.querySelector('.v-sample-face .exercise-face').textContent"),/^\[.\]$/u);
  console.log('Preview controls passed');
 });
