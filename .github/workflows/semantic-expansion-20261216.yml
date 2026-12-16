@@ -1,0 +1,73 @@
+name: Semantic expansion and linguistic source research
+on:
+  push:
+    branches: ['semantic/expansion-20261216']
+    paths: ['scripts/semantic-expansion-20261216.cjs','editorial/semantic-expansion-20261216.json','scripts/semantic-review.cjs','.github/workflows/semantic-expansion-20261216.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  editorial-candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Expand independent semantic graph and prepare frame review queue
+        run: node scripts/semantic-expansion-20261216.cjs "$RUNNER_TEMP/semantic-candidate" "$RUNNER_TEMP/semantic-report.json"
+      - name: Validate staged library
+        run: node scripts/check-library-v2.cjs --candidate-dir "$RUNNER_TEMP/semantic-candidate"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: independent-semantic-candidate
+          path: |
+            ${{ runner.temp }}/semantic-candidate
+            ${{ runner.temp }}/semantic-report.json
+          retention-days: 14
+  constructicon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Collect licensed construction candidates (review only)
+        run: node scripts/linguistic-sources.cjs --source constructicon --fetch
+      - uses: actions/upload-artifact@v4
+        with:
+          name: constructicon-review-proposals
+          path: .local/linguistic-sources/constructicon-suggestions.json
+          include-hidden-files: true
+          retention-days: 14
+  framebank-research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Transient research; aggregate counts only, no source or derived records uploaded
+        run: |
+          trap 'rm -rf .cache/linguistic-sources .local/linguistic-sources' EXIT
+          node scripts/linguistic-sources.cjs --source framebank --fetch --accept-gpl-review-only
+  ruwordnet-research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install existing pinned research adapter
+        run: |
+          python -m pip install --disable-pip-version-check ruwordnet==0.0.6 'SQLAlchemy<2' lxml==5.3.2
+          ruwordnet download
+      - name: Research matches only; retain aggregate counts, no external records uploaded
+        run: |
+          trap 'rm -f "$RUNNER_TEMP/ruwordnet-proposals.json"' EXIT
+          python scripts/ruwordnet-relations.py "$RUNNER_TEMP/ruwordnet-proposals.json"
+          python -c 'import json,sys,collections; x=json.load(open(sys.argv[1])); print(json.dumps({"records":len(x["records"]),"types":dict(collections.Counter(r["relation_type"] for r in x["records"])),"match_status":dict(collections.Counter(r["match_status"] for r in x["records"])),"published":False},ensure_ascii=False))' "$RUNNER_TEMP/ruwordnet-proposals.json"
