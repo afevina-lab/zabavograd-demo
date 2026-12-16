@@ -41,6 +41,10 @@ async function run(){
  for(const id of THEME_IDS){const theme=THEMES[id];
   if(theme.scene.season){
    assert.equal(theme.scene.season,id);
+   assert(fs.existsSync(path.join(root,'public/assets/themes/seasonal/cloud.png')),'Missing cloud sprite');
+   assert.equal(theme.scene.background,'assets/themes/seasonal/'+id+'/background-wide.png');
+   assert.equal(theme.scene.portraitBackground,'assets/themes/seasonal/'+id+'/background.webp');
+   assert(fs.existsSync(path.join(root,'public',theme.scene.background)),'Missing landscape for '+id);
    const layers=['background','tree_1','tree_2','tree_3','tree_4'];
    if(id==='summer'||id==='autumn')layers.push('leaf_birch','leaf_oak','leaf_maple');
    for(const layer of layers)assert(fs.existsSync(path.join(root,'public/assets/themes/seasonal',id,layer+'.webp')),'Missing seasonal layer: '+id+'/'+layer);

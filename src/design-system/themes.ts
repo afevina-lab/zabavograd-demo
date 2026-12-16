@@ -12,13 +12,13 @@ export type SceneSprite={id:string;src:string;motion:'none'|'float'|'breathe'|'t
 export type ForestSeason='winter'|'spring'|'summer'|'autumn';
 type ThemeConfig={
  label:string;palette:Palette;skin:'blue'|'sage'|'lavender';toolbarArt:string|null;
- scene:{season?:ForestSeason;background:string|null;fill:string;motion:'drift'|'static';layout?:SceneLayout;location?:string;sprites:SceneSprite[];effects:{stars:number;comets:number}};
+ scene:{season?:ForestSeason;portraitBackground?:string;background:string|null;fill:string;motion:'drift'|'static';layout?:SceneLayout;location?:string;sprites:SceneSprite[];effects:{stars:number;comets:number}};
  cards:{kind:'watercolor'|'procedural';back:string|null;front:string|null};
  sounds:Partial<Record<'flip'|'match',string>>;
 };
 function seasonalTheme(season:ForestSeason,label:string,skin:ThemeConfig['skin'],accent:string,deep:string,pale:string,paper:string):ThemeConfig{
  return {label,skin,toolbarArt:null,palette:{accent,deep,pale,outline:deep,text:deep,paper,page:pale,stageText:deep},
-  scene:{season,background:'assets/themes/seasonal/'+season+'/background.webp',fill:pale,motion:'static',sprites:[],effects:{stars:0,comets:0}},
+  scene:{season,background:'assets/themes/seasonal/'+season+'/background-wide.png',portraitBackground:'assets/themes/seasonal/'+season+'/background.webp',fill:pale,motion:'static',sprites:[],effects:{stars:0,comets:0}},
   cards:{kind:'procedural',back:null,front:null},sounds:{}};
 }
 export const THEMES:Record<ThemeId,ThemeConfig>={
@@ -172,6 +172,7 @@ export function themeVars(id:ThemeId,base='/'):CSSProperties{
   ...setupSurfaces[id],'--ui-positive':'#38852f','--ui-positive-soft':'#6fc85e35','--ui-required':'#c63b32','--ui-required-dark':'#86281f','--ui-outline':p.outline,'--ui-text':p.text,'--ui-paper':p.paper,
   '--zg-page':p.page,'--zg-stage-fill':t.scene.fill,'--zg-stage-text':p.stageText,
   '--zg-stage-image':url(t.scene.background,base),
+  '--zg-stage-portrait':url(t.scene.portraitBackground??t.scene.background,base),
   '--zg-toolbar-image':url(t.toolbarArt,base),
   '--zg-card-back-image':url(t.cards.back,base),
   '--zg-card-front-image':url(t.cards.front,base),

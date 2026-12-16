@@ -2,7 +2,7 @@
 .v-game-screen.game-active{display:flex;flex-direction:column}
 .v-game-screen.game-active>main{display:flex;flex:1;flex-direction:column;min-width:0;min-height:0}
 .v-play-area{display:flex;flex-direction:column;min-width:0;min-height:0;flex:1}
-.v-live-stage{position:relative;display:flex;flex:1;flex-direction:column;min-width:0;min-height:0;isolation:isolate;overflow:hidden;background:var(--zg-stage-image) center/cover no-repeat,var(--zg-stage-fill)}
+.v-live-stage{position:relative;display:flex;flex:1;flex-direction:column;min-width:0;min-height:0;isolation:isolate;overflow:hidden;background:var(--v-oriented-stage,var(--zg-stage-image)) center/cover no-repeat,var(--zg-stage-fill)}
 .v-preview-banner{position:relative;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:var(--v-space-3);flex:none;min-height:var(--v-control);padding:var(--v-space-2) var(--v-space-4);background:var(--ui-paper);color:var(--ui-text);text-align:center;z-index:var(--v-layer-toolbar)}
 .v-welcome{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--v-space-4);height:100%;min-width:0;padding:var(--v-space-6);text-align:center;z-index:var(--v-layer-board);overflow:hidden}
 .v-welcome>h2{font-size:var(--v-font-welcome);line-height:1.15}
