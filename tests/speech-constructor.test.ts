@@ -92,11 +92,11 @@ test('target coverage is counted per word, rounded up, and ranked before variety
  assert(result.items.length>0);
  assert(result.items.every(x=>x.coverage&&x.coverage.letters===x.coverage.words));
  assert.equal(g.generate({kind:'sentence',targetLetters:['м'],anchorIds:['girl']}).items.length,0); // 2/3 is not 70%
- // Four words, three hits are sufficient; two hits are not. 100% beats 75%.
+ // A preposition counts for length but does not reduce the target density.
  const prepFrame:SpeechFrame={...f,id:'prep',roles:[f.roles[0],{...f.roles[1],preposition:'с'}]};
  const h=createSpeechConstructor([mama,soap,wash,girl,kind],data([prepFrame,f]));
  const rows=h.generate({kind:'sentence',targetLetters:['м'],limit:20}).items;
- assert(rows.some(x=>x.coverage?.letters===3&&x.coverage.words===4));
+ assert(rows.some(x=>x.coverage?.letters===3&&x.coverage.words===3&&x.coverage.prepositions===1&&x.coverage.prepositionLetters===0));
  const ratios=rows.map(x=>x.coverage!.letters!/x.coverage!.words);
  assert.deepEqual(ratios,[...ratios].sort((a,b)=>b-a));
  assert.equal(h.generate({kind:'sentence',targetLetters:['м'],limit:1}).items[0]?.coverage?.words,3);
@@ -116,4 +116,30 @@ test('phonetic density uses eligible occurrences of actual inflected forms',()=>
  assert.equal(g.generate({kind:'sentence',targetSound:'м',soundPosition:'конец'}).items.length,0);
  const unknown={...b,formMaterials:undefined};
  assert.equal(createSpeechConstructor([a,unknown,v],data([f])).generate({kind:'sentence',targetSound:'м'}).items.length,0);
+});
+
+test('prepositions are neutral for density, matching ones raise priority, and exclusions still apply',()=>{
+ const occ={position:'середина',before:'б',after:'о',eligibility:'eligible'};
+ const form=(label:string,phonemes:string[],sounds:Word['sounds'])=>({label,weight:100,ageSource:'unknown' as const,phonemes,sounds});
+ const apple=word('apple','яблоко','noun',{inflections:{nomn_sing:'яблоко'},phonemes:['й','а','б','л','о','к','о'],sounds:{л:[occ]}});
+ const fall=word('fall','упасть','verb',{inflections:{present_3sg:'упало'},formMaterials:{упало:form('упало',['у','п','а','л','о'],{л:[occ]})}});
+ const basket=word('basket','лукошко','noun',{inflections:{accs_sing:'лукошко'},phonemes:['л','у','к','о','ш','к','о'],sounds:{л:[{...occ,position:'начало'}]}});
+ const neutral=word('in','в','preposition',{phonemes:['в'],sounds:{}});
+ const f:SpeechFrame={id:'fall',verb_id:'fall',semantic_intent:'падать в ёмкость',roles:[{role:'agent',case:'nom',preposition:'',required:true,allowed_entry_ids:['apple']},{role:'destination',case:'acc',preposition:'в',required:true,allowed_entry_ids:['basket']}]};
+ // The fixture uses an already supplied surface verb form; no new forms are inferred.
+ const g=createSpeechConstructor([apple,fall,basket,neutral],data([f]));
+ const a=g.generate({kind:'sentence',targetSound:'л',minWords:4,maxWords:4}).items[0];
+ assert.equal(a?.text,'Яблоко упало в лукошко.');
+ assert.deepEqual(a?.coverage,{words:3,sounds:3,prepositions:1,prepositionSounds:0});
+ assert.equal(g.generate({kind:'sentence',targetSound:'л',maxWords:3}).items.length,0);
+ assert.equal(g.generate({kind:'sentence',targetSound:'л',excludeSounds:['в']}).items.length,0);
+ const father=word('father','папа','noun',{inflections:{nomn_sing:'папа'}});
+ const walk=word('walk','пойти','verb',{inflections:{present_3sg:'пойдёт'}});
+ const path=word('path','площадка','noun',{inflections:{datv_sing:'площадке',loct_sing:'площадке'}});
+ const po=word('po','по','preposition'),na=word('na','на','preposition');
+ const make=(prep:string,c:'dat'|'prep'):SpeechFrame=>({id:prep,verb_id:'walk',semantic_intent:'идти',roles:[{role:'agent',case:'nom',preposition:'',required:true,allowed_entry_ids:['father']},{role:'location',case:c,preposition:prep,required:true,allowed_entry_ids:['path']}]});
+ const h=createSpeechConstructor([father,walk,path,po,na],data([make('на','prep'),make('по','dat')]));
+ assert.equal(h.generate({kind:'sentence',targetLetters:['п'],limit:1}).items[0]?.coverage?.prepositionLetters,1);
+ const noHit={...father,label:'мама',inflections:{nomn_sing:'мама'}};
+ assert.equal(createSpeechConstructor([noHit,walk,path,po,na],data([make('по','dat')])).generate({kind:'sentence',targetLetters:['п']}).items.length,0);
 });
