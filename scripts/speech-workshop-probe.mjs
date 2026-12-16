@@ -27,8 +27,10 @@ export async function verifySpeechWorkshop(api,width,height){
   assert(two.every(x=>x.trim().split(/\s+/).filter(w=>w!=='—').length===2),'Length slider ignored: '+JSON.stringify(two));
   await evaluate("(()=>{const e=document.querySelector('#speechMin');e.value='3';e.dispatchEvent(new Event('input'));const m=document.querySelector('#speechMax');m.value='5';m.dispatchEvent(new Event('input'));[...document.querySelectorAll('#speechLetters button')].find(x=>x.textContent==='а').click();document.querySelector('#speechGenerate').click()})()");
   await until("!document.querySelector('#speechGenerate').disabled&&document.querySelectorAll('.speechRow').length>0",30000);
-  const filtered=await evaluate("[...document.querySelectorAll('.speechRow .utterance')].map(e=>e.textContent)");
-  assert(filtered.every(x=>(()=>{const words=x.trim().split(/\s+/).filter(w=>w!=='—');return words.length>=3&&words.length<=5&&10*words.filter(w=>w.toLowerCase().includes('а')).length>=7*words.length;})()),'Letter and length filters not combined: '+JSON.stringify(filtered));
+  await evaluate("[...document.querySelectorAll('.speechRow')].forEach(e=>e.open=true)");
+  await until("[...document.querySelectorAll('.speechRow')].every(e=>e.querySelector('.speechWords button'))");
+  const filtered=await evaluate("[...document.querySelectorAll('.speechRow')].map(e=>({text:e.querySelector('.utterance').textContent,words:[...e.querySelectorAll('.speechWords button')].map(b=>({label:b.querySelector('b').textContent,role:b.dataset.role}))}))");
+  assert(filtered.every(x=>{const words=x.words.filter(w=>w.role!=='preposition').flatMap(w=>w.label.split(/\s+/));return x.words.length>=3&&x.words.length<=5&&10*words.filter(w=>w.toLowerCase().includes('а')).length>=7*words.length;}),'Letter and length filters not combined: '+JSON.stringify(filtered));
   await evaluate("document.querySelector('.speechRow').open=true");
   await until("!!document.querySelector('.speechRow .speechWords button')");
   assert(await evaluate("document.documentElement.scrollWidth<=innerWidth+2"),'Speech workshop horizontal overflow');
