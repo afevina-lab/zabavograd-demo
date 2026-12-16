@@ -8,7 +8,7 @@
 
 Анализатор: [nsu-ai/russian_g2p](https://github.com/nsu-ai/russian_g2p), зафиксированная версия `20305523bfe4ccb632c7538e9a5e925bde54b52e`; Accentor `mode=one, use_wiki=False` и Grapheme2Phoneme. Ударение анализатор определял самостоятельно, редакторское ударение не подставлялось. Результаты получены настоящим запуском библиотеки, а не переписыванием прежних полей.
 
-[Запуск анализа](https://github.com/afevina-lab/zabavograd-demo/actions/runs/46298153415), [исходные результаты десяти слов](https://github.com/afevina-lab/zabavograd-demo/blob/library-analysis-result/phonetic-random-20261129-2674bed4846b/analysis.json). Созданный изолированный кандидат не применялся к main. Успех технического workflow означает выполнение анализатора, а не прохождение методической проверки.
+[Запуск анализа](https://github.com/afevina-lab/zabavograd-demo/actions/runs/46298153415), [исходные результаты десяти слов](https://github.com/afevina-lab/zabavograd-demo/blob/41d6dd090b475f54cb6110d67060bea1b3ba90bb/analysis.json). Созданный изолированный кандидат не применялся к main. Успех технического workflow означает выполнение анализатора, а не прохождение методической проверки.
 
 ## Выборка и проверка
 

@@ -1,7 +1,5 @@
 name: Visual architecture (no deployment)
 on:
-  push:
-    branches: [visual/composition-architecture-20261124]
   workflow_dispatch:
 permissions:
   contents: read
