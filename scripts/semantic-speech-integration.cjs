@@ -13,7 +13,7 @@ const has=(v,t)=>graph.relations.some(e=>e.object_id===v.id&&e.type===t&&(!e.cha
 const role=(role,case_,preposition,required,relations)=>({role,case:case_,preposition,required,selector:{relations,inherit:true}});
 const added=[],skipped=[];
 const transitive='есть,звать,зажигать,лизать,нюхать,прятать,искать,находить,срывать,разрывать,перебирать,сортировать,переливать,разливать,греть,варить,разогревать,тушить,вышивать,зашивать,сшивать,шлифовать,трясти,встречать,провожать,приглашать,обнимать,целовать,благодарить,замечать,исправлять,проверять,повторять,произносить,различать,запоминать,учить,сравнивать,подбирать,соединять,отмечать,обводить,приклеивать,разрезать,склеивать,свернуть,разворачивать,заворачивать,протягивать,передавать,расставлять,размещать,заполнять,размешивать,растирать,везти,возить,обгонять,пасти,поить,выгуливать,надевать,снимать,дарить,рисовать,читать,писать,мыть,вытирать,расчёсывать,поливать,сажать,подметать,пилить,красить,слушать,нести,шить,вязать,копать,застёгивать,завязывать,бросать,ловить,вырезать,раскрашивать,чертить,точить,фотографировать,печь,готовить,наливать,насыпать,натирать,покупать,продавать,выбирать,взвешивать,открывать,закрывать,поднимать,опускать,толкать,держать,сушить,пылесосить,чинить,ремонтировать,забивать,сеять,выращивать'.split(',');
-const intransitive='идти,возвращаться,играть,зевать,засыпать,просыпаться,вставать,завтракать,обедать,ужинать,прятаться,кипеть,остывать,замерзать,светиться,мерцать,искриться,блестеть,шелестеть,шагать,маршировать,щебетать,трещать,дрожать,мерзнуть,согреваться,грустить,встречаться,заходить,выходить,тормозить,разгоняться,плыть,порхать,парить,ползти,бегать,прыгать,плавать,летать,танцевать,говорить,спать,цвести,светить,умываться,одеваться,раздеваться,купаться,нырять,кататься,гулять,ходить,ехать,ездить,останавливаться,парковаться,отвечать,спрашивать,шептать,кричать,смеяться,плакать,улыбаться,учиться,расти,созревать,распускаться,увядать,опадать,таять,течь,падать,гореть,дуть,греметь,моросить,жужжать,гудеть,шуршать,скрипеть,мяукать,лаять,рычать,мычать,квакать,каркать,чирикать,кукарекать,кувыркаться,ползать,скакать,красться,охотиться,пастись,отдыхать,лежать,сидеть,стоять,висеть,звенеть,работать'.split(',');
+const intransitive='шипеть,шуметь,жевать,грызть,пищать,звенеть,звонить,жужжать,идти,возвращаться,играть,зевать,засыпать,просыпаться,вставать,завтракать,обедать,ужинать,прятаться,кипеть,остывать,замерзать,светиться,мерцать,искриться,блестеть,шелестеть,шагать,маршировать,щебетать,трещать,дрожать,мерзнуть,согреваться,грустить,встречаться,заходить,выходить,тормозить,разгоняться,плыть,порхать,парить,ползти,бегать,прыгать,плавать,летать,танцевать,говорить,спать,цвести,светить,умываться,одеваться,раздеваться,купаться,нырять,кататься,гулять,ходить,ехать,ездить,останавливаться,парковаться,отвечать,спрашивать,шептать,кричать,смеяться,плакать,улыбаться,учиться,расти,созревать,распускаться,увядать,опадать,таять,течь,падать,гореть,дуть,греметь,моросить,жужжать,гудеть,шуршать,скрипеть,мяукать,лаять,рычать,мычать,квакать,каркать,чирикать,кукарекать,кувыркаться,ползать,скакать,красться,охотиться,пастись,отдыхать,лежать,сидеть,стоять,висеть,звенеть,работать'.split(',');
 const safeLocation=new Map([['читать','в'],['учиться','в'],['гулять','в'],['плавать','в'],['работать','в'],['поливать','в'],['сажать','в'],['выращивать','в']]);
 // Location variants are kept separate until compatibility of actor/object/place
 // and government is reviewed; no generic Cartesian product of noun roles.
@@ -61,7 +61,30 @@ for(const [lemma,name,case_,prep,admitted] of places){
  (db.speech_frames??=[]).push({id,verb_id:v.id,semantic_intent:lemma+' '+name,roles,status:'verified',usable_for_generation:true,review:{sense_checked:true,grammar_checked:true,typical_for_children:true,independent_authoring:true,publication_clearance:true,human_reviewed:false},attribution:{source:'editorial',source_revision:'semantic-spatial-20261216',editorial_derivation:true},note:'Независимая грамматическая конструкция; участники берутся из семантического графа.'});spatialAdded.push({lemma,name,prep,case:case_});
 }
 
+
+// "Быть" is a single service lexeme, not a new entry for every conjugated form.
+// Reuse the canonical entry if it exists. Only create a service entry when
+// the exact lemma is wholly absent; it has zero independent exercise weight.
+const auxiliaryMatches=db.entries.filter(e=>e.language==='ru'&&e.lemma==='быть'&&!e.same_lexical_meaning_as);
+let auxiliaryReport={status:'already_present_or_requires_review',ids:auxiliaryMatches.map(e=>e.id)};
+if(!auxiliaryMatches.length){
+ const profile=(label,tokens,count,stress,stressed)=>{const p={form_label:label,source:'editorial_service_grammar',status:'automatic_candidate_needs_review',sound_tokens:tokens,syllable_count:count,stress_syllable:stress,stressed_vowel:stressed};require('./library-phonetic-review.cjs').validateSoundData(p);return p;};
+ const forms={future_1sg:'буду',future_2sg:'будешь',future_3sg:'будет',future_1pl:'будем',future_2pl:'будете',future_3pl:'будут'};
+ const phon={
+  future_1sg:profile('буду',['б','у','д','у'],2,1,'у'),
+  future_2sg:profile('будешь',['б','у',"д'",'и','ш'],2,1,'у'),
+  future_3sg:profile('будет',['б','у',"д'",'и','т'],2,1,'у'),
+  future_1pl:profile('будем',['б','у',"д'",'и','м'],2,1,'у'),
+  future_2pl:profile('будете',['б','у',"д'",'и',"т'",'и'],3,1,'у'),
+  future_3pl:profile('будут',['б','у','д','у','т'],2,1,'у')
+ };
+ const id='ru-service-verb-byt';
+ assert(!db.entries.some(e=>e.id===id),'Service ID collision');
+ db.entries.push({id,lemma:'быть',meaning:'Вспомогательный глагол составного будущего времени',language:'ru',kind:'word',part_of_speech:'verb',lexical_eligible_by_default:false,categories:[],selection:{base_weight:0,scope:'general',weight_source:'editorial_service_grammar'},morphology:{status:'filled',data:{lexical_consensus:{status:'machine_checked',part_of_speech:'verb',forms,features:{aspect:'impf'}},form_profiles:phon}},phonetic_tags:{status:'filled_with_explicit_extended_cases',data:profile('быть',['б','ы',"т'"],1,1,'ы')},illustrations:{policy:'no_illustration_required',planned_variants:0,art_status:'not_assigned',senses:[]},legacy_source:null,editorial:{source:'independent_editorial_service_grammar',status:'verified',note:'Только служебная грамматика; не включать в обычные подборки.'}});
+ auxiliaryReport={status:'one_service_lemma_added',id,forms:Object.keys(forms).length,phonetic_profiles:Object.keys(phon).length};
+}
+
 require('./check-library-v2.cjs').checkLibrary(db);
 const m=store.create(dest,db);
-const report={source_sha256:source.sha256,result_source_sha256:m.source_sha256,semantic_additions:sr.added,phonetic_profiles:pr.stored,frames_added:added.length+spatialAdded.length,spatial_frames:spatialAdded.length,frames_total:db.speech_frames.length,added,skipped,spatial_added:spatialAdded,spatial_skipped:spatialSkipped,publication:false};
+const report={source_sha256:source.sha256,result_source_sha256:m.source_sha256,semantic_additions:sr.added,phonetic_profiles:pr.stored,frames_added:added.length+spatialAdded.length,spatial_frames:spatialAdded.length,frames_total:db.speech_frames.length,added,skipped,auxiliary:auxiliaryReport,spatial_added:spatialAdded,spatial_skipped:spatialSkipped,publication:false};
 fs.writeFileSync(out,JSON.stringify(report,null,2));console.log(JSON.stringify(report));

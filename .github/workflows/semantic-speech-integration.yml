@@ -1,4 +1,4 @@
-name: Taxonomy expansion, spatial grammar and sound diagnostics
+name: Target-form search, semantic refinement and future tense audit
 on:
   push:
     branches: ['semantic/expansion-20261216']
@@ -28,7 +28,7 @@ jobs:
           name: speech-coverage-candidate-and-reports
           path: ${{ runner.temp }}/phon
       - name: Test existing constructor and graph contracts
-        run: node --experimental-strip-types --test tests/speech-constructor.test.ts tests/speech-semantics.test.ts tests/speech-inheritance-number.test.ts tests/semantic-scopes.test.ts tests/speech-diagnostics.test.ts
+        run: node --experimental-strip-types --test tests/speech-constructor.test.ts tests/speech-semantics.test.ts tests/speech-inheritance-number.test.ts tests/semantic-scopes.test.ts tests/speech-diagnostics.test.ts tests/speech-target-search.test.ts
       - name: Integrate disjoint changes against identical canonical fingerprint
         run: |
           node scripts/semantic-speech-integration.cjs "$RUNNER_TEMP/sem/semantic-candidate" "$RUNNER_TEMP/phon/candidate" "$RUNNER_TEMP/sem/semantic-report.json" "$RUNNER_TEMP/phon/stage-report.json" "$RUNNER_TEMP/combined" "$RUNNER_TEMP/integration-report.json"
