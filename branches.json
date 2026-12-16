@@ -1,0 +1,457 @@
+[
+  {
+    "name": "branch-release-request/gate-check-20261207",
+    "sha": "84f7ca804b0f95ce88ec96ddb60f6bbe7f78ece2",
+    "runs": [
+      [
+        ".github/workflows/branch-release-gate.yml",
+        "completed",
+        "failure",
+        47905688816
+      ]
+    ]
+  },
+  {
+    "name": "feat/ru-word-familiarity-import",
+    "sha": "600442351d10004b2a06e99989c4d97b30f37ccb",
+    "runs": [
+      [
+        "Russian word familiarity import candidate",
+        "completed",
+        "success",
+        47067935284
+      ]
+    ]
+  },
+  {
+    "name": "forms/expand-20261206",
+    "sha": "883e694ee0efc9e068877bc866a6f376d54dca59",
+    "runs": [
+      [
+        "Verify and publish public visual UI",
+        "completed",
+        "failure",
+        47699389015
+      ],
+      [
+        "Library editorial index",
+        "completed",
+        "success",
+        47699389034
+      ]
+    ]
+  },
+  {
+    "name": "library-analysis-request/framebank-20261128",
+    "sha": "52763c55522c273c77e2ea2d7bdff619b2b596e2",
+    "runs": [
+      [
+        "Library linguistic analysis",
+        "completed",
+        "success",
+        46149467016
+      ]
+    ]
+  },
+  {
+    "name": "library-analysis-request/framebank-entries-20261128",
+    "sha": "34da7b503870bd79c229a6452f508ae39f5236a0",
+    "runs": [
+      [
+        "Library linguistic analysis",
+        "completed",
+        "success",
+        46151305085
+      ]
+    ]
+  },
+  {
+    "name": "library-analysis-request/initial-20261128",
+    "sha": "ae9f650079971db346b2e4e0d68e54ad44dbe56f",
+    "runs": [
+      [
+        "Library linguistic analysis",
+        "completed",
+        "success",
+        46148794162
+      ]
+    ]
+  },
+  {
+    "name": "library-analysis-request/phonetic-all-20261129",
+    "sha": "78aa161fb9b4d69a692219ca8ba266212d870337",
+    "runs": [
+      [
+        "Library linguistic analysis",
+        "completed",
+        "success",
+        46298727063
+      ]
+    ]
+  },
+  {
+    "name": "library-analysis-request/phonetic-random-20261129",
+    "sha": "2674bed4846bb4eeb5cb1736921fb44ea64ac26c",
+    "runs": [
+      [
+        "Library linguistic analysis",
+        "completed",
+        "success",
+        46298153415
+      ]
+    ]
+  },
+  {
+    "name": "library-analysis-request/ruwordnet-20261128",
+    "sha": "0a6a3ccd23d33875aaa43d79d0e31e8c6dee5d0f",
+    "runs": [
+      [
+        "Library linguistic analysis",
+        "completed",
+        "success",
+        46149472091
+      ]
+    ]
+  },
+  {
+    "name": "library-analysis-request/ruwordnet-entries-20261128",
+    "sha": "b97dbaf780cd46e17a22549bb725c8269e569aa0",
+    "runs": [
+      [
+        "Library linguistic analysis",
+        "completed",
+        "success",
+        46151309995
+      ]
+    ]
+  },
+  {
+    "name": "library-analysis-result/framebank-20261128-52763c55522c",
+    "sha": "15c439104fd60132bb88505bb617b3e827ab78b1",
+    "runs": [],
+    "request": "52763c55522c273c77e2ea2d7bdff619b2b596e2",
+    "files": 4
+  },
+  {
+    "name": "library-analysis-result/framebank-entries-20261128-34da7b503870",
+    "sha": "37bfae63fc515912fe1413ad2ac9774fc0673ed7",
+    "runs": [],
+    "request": "34da7b503870bd79c229a6452f508ae39f5236a0",
+    "files": 36
+  },
+  {
+    "name": "library-analysis-result/initial-20261128-ae9f65007997",
+    "sha": "d1a783bda05200c3ecdc05bec91e3bc2ea7e9b83",
+    "runs": [],
+    "request": "ae9f650079971db346b2e4e0d68e54ad44dbe56f",
+    "files": 71
+  },
+  {
+    "name": "library-analysis-result/phonetic-all-20261129-78aa161fb9b4",
+    "sha": "67619cbaca512ba6a0408f88ade71bb6baf89b85",
+    "runs": [],
+    "request": "78aa161fb9b4d69a692219ca8ba266212d870337",
+    "files": 185
+  },
+  {
+    "name": "library-analysis-result/phonetic-random-20261129-2674bed4846b",
+    "sha": "41d6dd090b475f54cb6110d67060bea1b3ba90bb",
+    "runs": [],
+    "request": "2674bed4846bb4eeb5cb1736921fb44ea64ac26c",
+    "files": 22
+  },
+  {
+    "name": "library-analysis-result/ruwordnet-20261128-0a6a3ccd23d3",
+    "sha": "4b0e403bb1a0c797c91518468a3659cc7aaf0f6a",
+    "runs": [],
+    "request": "0a6a3ccd23d33875aaa43d79d0e31e8c6dee5d0f",
+    "files": 2
+  },
+  {
+    "name": "library-analysis-result/ruwordnet-entries-20261128-b97dbaf780cd",
+    "sha": "b07ffd83e32b237ca19562838292d0a63b549e72",
+    "runs": [],
+    "request": "b97dbaf780cd46e17a22549bb725c8269e569aa0",
+    "files": 24
+  },
+  {
+    "name": "library-apply-request/first-large-20261128",
+    "sha": "0413311fc46601585cf9ca686e2f8d2615c03c2e",
+    "runs": [
+      [
+        "Apply library enrichment (necessary checks)",
+        "completed",
+        "success",
+        46152431937
+      ]
+    ]
+  },
+  {
+    "name": "library-apply-request/priority-50-100-20261128",
+    "sha": "cb777b75fef03f403c03d7d88b90a422c696b53e",
+    "runs": [
+      [
+        "Apply library enrichment (necessary checks)",
+        "completed",
+        "success",
+        46164877489
+      ]
+    ]
+  },
+  {
+    "name": "library-apply-request/semantic-bulk-20261128",
+    "sha": "51770345ecf12734df9e9f63cb075b6eab53c5b0",
+    "runs": [
+      [
+        "Apply library enrichment (necessary checks)",
+        "completed",
+        "success",
+        46172240445
+      ]
+    ]
+  },
+  {
+    "name": "library-apply-request/semantic-scopes-20261128",
+    "sha": "8beb9b9e515848ff371c48a8602d79687bd6b959",
+    "runs": [
+      [
+        "Apply library enrichment (necessary checks)",
+        "completed",
+        "success",
+        46170774415
+      ]
+    ]
+  },
+  {
+    "name": "library-edit-request/candidate-probe-20261126",
+    "sha": "0bc36ee8191d6a1290130a24e705d45f2c91276c",
+    "runs": [
+      [
+        "Library modular edit rehearsal",
+        "completed",
+        "success",
+        45779875208
+      ]
+    ]
+  },
+  {
+    "name": "library-edit-request/preview-probe-20261126",
+    "sha": "e9d4e12fb9925d4b04349caa12e20b63d52bcd4e",
+    "runs": [
+      [
+        "Library modular edit rehearsal",
+        "completed",
+        "success",
+        45779591912
+      ]
+    ]
+  },
+  {
+    "name": "library-edit-request/word-enrichment-20261128",
+    "sha": "a1d7c103d50ddd96d24651fa22311f550991a9f7",
+    "runs": [
+      [
+        "Library modular edit rehearsal",
+        "completed",
+        "success",
+        46144497892
+      ]
+    ]
+  },
+  {
+    "name": "library-edit-result/candidate-probe-20261126-0bc36ee8191d",
+    "sha": "0a42de441ac2a72bab8f02b356f6da5b39909401",
+    "runs": [],
+    "request": "0bc36ee8191d6a1290130a24e705d45f2c91276c",
+    "files": 3
+  },
+  {
+    "name": "library-edit-result/preview-probe-20261126-e9d4e12fb992",
+    "sha": "da5628cc62081b9ad6de34afa995d429e205fc59",
+    "runs": [],
+    "request": "e9d4e12fb9925d4b04349caa12e20b63d52bcd4e",
+    "files": 1
+  },
+  {
+    "name": "library-edit-result/word-enrichment-20261128-a1d7c103d50d",
+    "sha": "413a4bac998527bbefd3d08a7734123f280f32ff",
+    "runs": [],
+    "request": "a1d7c103d50ddd96d24651fa22311f550991a9f7",
+    "files": 1
+  },
+  {
+    "name": "library-media-request/candidate-probe-20261126",
+    "sha": "a3a5f2232c746648f034dc9212ab24032a5af50c",
+    "runs": [
+      [
+        "Library modular edit rehearsal",
+        "completed",
+        "success",
+        45843125119
+      ]
+    ]
+  },
+  {
+    "name": "library-media-request/transport-probe-20261126",
+    "sha": "bd7ed10b2968f495a7754abc0880c036df837df8",
+    "runs": [
+      [
+        "Library modular edit rehearsal",
+        "completed",
+        "success",
+        45842709545
+      ]
+    ]
+  },
+  {
+    "name": "library-media-result/candidate-probe-20261126-a3a5f2232c74",
+    "sha": "163599a937543c5375852f35c34e15208f470289",
+    "runs": [],
+    "request": "a3a5f2232c746648f034dc9212ab24032a5af50c",
+    "files": 11
+  },
+  {
+    "name": "library-media-result/transport-probe-20261126-bd7ed10b2968",
+    "sha": "63b930e1c49855e2e9c018a596c111d297bf8a44",
+    "runs": [],
+    "request": "bd7ed10b2968f495a7754abc0880c036df837df8",
+    "files": 1
+  },
+  {
+    "name": "library-publish-request/everyday-topics-20261129",
+    "sha": "b563b0d707ad9ddbfc92312d541f943a37ce05d7",
+    "runs": [
+      [
+        "Verify and publish public visual UI",
+        "completed",
+        "success",
+        46259621022
+      ]
+    ]
+  },
+  {
+    "name": "library-publish-request/everyday-topics-final-20261129",
+    "sha": "fa77a3ed54582976c01f51ba68f6224128e71b87",
+    "runs": [
+      [
+        "Verify and publish public visual UI",
+        "completed",
+        "success",
+        46259905337
+      ]
+    ]
+  },
+  {
+    "name": "library-publish-request/first-large-20261128",
+    "sha": "9ffc43bfcb92ebf66610c5f63646820f06b1a46e",
+    "runs": [
+      [
+        "Verify and publish public visual UI",
+        "completed",
+        "success",
+        46152712665
+      ]
+    ]
+  },
+  {
+    "name": "library-publish-request/property-curation-20261129",
+    "sha": "924198c87acc67ccc5b268c59a7e55ed63417d2c",
+    "runs": [
+      [
+        "Verify and publish public visual UI",
+        "completed",
+        "failure",
+        46256475000
+      ]
+    ]
+  },
+  {
+    "name": "library-publish-request/property-curation-20261129-v2",
+    "sha": "f640cd77957424360eab8f85ffadd626092c392d",
+    "runs": [
+      [
+        "Verify and publish public visual UI",
+        "completed",
+        "failure",
+        46256605028
+      ]
+    ]
+  },
+  {
+    "name": "library-publish-request/property-curation-20261129-v3",
+    "sha": "398b863bf4842ec546bb44f077b646e0c86ecbbd",
+    "runs": [
+      [
+        "Verify and publish public visual UI",
+        "completed",
+        "success",
+        46256877219
+      ]
+    ]
+  },
+  {
+    "name": "library-sqlite-request/canonical-read-20261127",
+    "sha": "c1512a6c3b52bc29da2bb876bf34a7d55a08d090",
+    "runs": [
+      [
+        "Library SQLite remote rehearsal",
+        "completed",
+        "success",
+        45980732471
+      ]
+    ]
+  },
+  {
+    "name": "library-sqlite-request/phonetics-probe-20261126",
+    "sha": "eea859b018271f989ef8d795acd970f4847362eb",
+    "runs": [
+      [
+        "Library SQLite remote rehearsal",
+        "completed",
+        "success",
+        45779225175
+      ]
+    ]
+  },
+  {
+    "name": "library-sqlite-result/canonical-read-20261127-c1512a6c3b52",
+    "sha": "478fbf870043c886ac948a5f2e3f3da4e87c868b",
+    "runs": [],
+    "request": "c1512a6c3b52bc29da2bb876bf34a7d55a08d090",
+    "files": 1
+  },
+  {
+    "name": "library-sqlite-result/phonetics-probe-20261126-eea859b01827",
+    "sha": "02330d272d1c56998cc252ffbe5ccf07dfda2ce5",
+    "runs": [],
+    "request": "eea859b018271f989ef8d795acd970f4847362eb",
+    "files": 1
+  },
+  {
+    "name": "library/coverage-consolidated-20261211",
+    "sha": "382f080e558f0d56030f5efe0dee78eca22d65f3",
+    "runs": []
+  },
+  {
+    "name": "library/coverage-enrichment-20261210",
+    "sha": "5b9ed5f59e2ddb7514c66093df6641692dea9379",
+    "runs": []
+  },
+  {
+    "name": "library/potential-gaps-20261210",
+    "sha": "046a7196281420cfd1eb04c1331103eb83415450",
+    "runs": []
+  },
+  {
+    "name": "visual/composition-architecture-20261124",
+    "sha": "d2fba0a661b154d3f02e4e006ac672a0a920dfc5",
+    "runs": [
+      [
+        "Visual architecture (no deployment)",
+        "completed",
+        "success",
+        45787952215
+      ]
+    ]
+  }
+]
