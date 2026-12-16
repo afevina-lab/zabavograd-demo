@@ -7,3 +7,7 @@
 .v-picture-face{display:flex;flex-direction:column;align-items:center;gap:var(--v-card-content-gap,var(--v-space-1));width:100%;height:100%;min-width:0;min-height:0;overflow:hidden}
 .v-picture-face>.v-artwork,.v-picture-face>.v-bounded-artwork{flex:1;min-height:0}
 .v-picture-face>small{font-family:var(--v-font-display);font-weight:var(--v-reading-weight);flex:none;max-width:100%;font-size:var(--v-font-picture-caption);line-height:1.2}
+
+.v-back-color{display:block;width:60%;aspect-ratio:1;border-radius:20%;background-image:radial-gradient(circle at 30% 20%,#fff5,transparent 50%);border:3px solid #fff9e8;box-shadow:0 3px 5px #0004}
+.v-back-shape{color:var(--setup-sheet);text-shadow:var(--v-number-shadow);line-height:1;font-family:system-ui,sans-serif}
+.v-flip-back .v-back-shape{font-size:clamp(16px,45cqw,160px)}

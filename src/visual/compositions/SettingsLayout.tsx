@@ -142,8 +142,9 @@ export function SettingsLayout({title,clearTask,sample,taskSearch,headerActions,
  <div className="v-settings-scroll v-center">
        {album&&<>{!manualWords&&<fieldset className="v-difficulty">{album.materialFallback&&<div role="status" className="v-material-difficulty-notice">Из-за недостатка материала добавлены слова более высокой сложности</div>}<QuantitySlider sliderOnly label="Сложность материала" value={album.material} min={1} max={6} valueText={MATERIAL_DIFFICULTY_LABELS[album.material-1]} onChange={n=>album.chooseMaterial(n as MaterialDifficulty)}/></fieldset>}<DifficultyField label="Сложность игры" value={album.play} onChange={album.choosePlay}/></>}
  {game==='sorting'&&<div className="v-sort-preview" onClickCapture={e=>mark(e.target as HTMLElement)} onChangeCapture={e=>mark(e.target as HTMLElement)}>{sample}</div>}
+ {game!=='sorting'&&<div className="v-sample-stage">{sample}</div>}
  <details className="v-sample-editor" onClickCapture={e=>mark(e.target as HTMLElement)} onChangeCapture={e=>mark(e.target as HTMLElement)}>
- <summary>{game!=='sorting'&&sample}<span className="v-sample-hint">Настроить задание ▾</span></summary>
+ <summary><span className="v-sample-hint">Настроить задание ▾</span></summary>
  <div className="v-settings-body">{taskSections}</div></details>
 
  </div></section>

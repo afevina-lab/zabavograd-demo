@@ -1,3 +1,4 @@
+import {useMaterialOmissions} from '../design-system/useMaterialOmissions.ts';
 import {matchesMaterial} from '../learning.ts';
 import {combineMaterial,formMaterial} from '../material-eligibility.ts';
 import {transformationAnswer} from '../transformations.ts';
@@ -18,12 +19,13 @@ import { transformationEligibility, type TransformationMode, type Transformation
 export function useTransformationsController(){
 const[theme,setTheme]=useTheme(),[mode,setMode]=useState<TransformationMode>('reading'),[phase,setPhase]=useState<TransformationPhase>('question');
 const {words:library,error}=useLibrary(true);
-const words=useMemo(()=>availableMaterial(library,false,false),[library]);
+const allWords=useMemo(()=>availableMaterial(library,false,false),[library]);
 const [paused,setPaused]=useState(false),[completed,setCompleted]=useState(false);
 const errors=useRef(new Set<number>());
 const[index,setIndex]=useState(0),[started,setStarted]=useState(false);
 const limits=useGameLimits(started,paused);
 const [learning,setLearning]=useState(initialLearning),[filters,setFilters]=useState(defaultFilters),[count,setCount]=useState(10);
+const {words,omit,restore}=useMaterialOmissions(allWords,learning);
 const [manual,setManual]=useState<{source:Word[];ids:string[]}|null>(null),[random,setRandom]=useState(true),[session,setSession]=useState<Word[]>([]);
 const prepare=(automatic:boolean)=>learningPool(words,filters,learning,automatic).filter(w=>learning.mode==='math'||learning.mode==='exercise'||transformationEligibility(w,mode,learning.mode)==='eligible').flatMap(w=>{
  if(learning.mode==='math'||learning.mode==='exercise'||mode==='reading')return [w];
@@ -55,6 +57,6 @@ function start(){const next=[...pool];if(learning.exercise?.task==='speech-count
 function reveal(){if(phase!=='question'||paused||limits.lost)return;playGameSound('match');setPhase('transforming')}
 usePausableDeadline(started&&!completed&&!limits.lost&&phase!=='question'?index+':'+phase:null,paused,phase==='answer'?MOTION.transformationAnswerMs:MOTION.matchMs,()=>{if(phase==='transforming')setPhase('answer');else if(index+1>=activeWords.length){setCompleted(true);setPaused(true)}else{setIndex(i=>i+1);setPhase('question')}});
 useGameViewport(started);
-return {theme,setTheme,mode,setMode,phase,setPhase,library,error,words,paused,setPaused,completed,setCompleted,errors,index,setIndex,started,setStarted,limits,learning,setLearning,filters,setFilters,count,setCount,manual,setManual,random,setRandom,session,setSession,candidates,shuffleKey,setShuffleKey,pool,activeWords,word,reset,loadRound,start,reveal};
+return {omit,restore,theme,setTheme,mode,setMode,phase,setPhase,library,error,words,paused,setPaused,completed,setCompleted,errors,index,setIndex,started,setStarted,limits,learning,setLearning,filters,setFilters,count,setCount,manual,setManual,random,setRandom,session,setSession,candidates,shuffleKey,setShuffleKey,pool,activeWords,word,reset,loadRound,start,reveal};
 }
 

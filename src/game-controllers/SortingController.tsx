@@ -1,3 +1,4 @@
+import {useMaterialOmissions} from '../design-system/useMaterialOmissions.ts';
 import { fittedGrid } from "../visual/games/geometry.ts";
 import { shuffled } from "../matching.ts";
 import { useRoundPlan } from "../design-system/useRoundPlan.tsx";
@@ -18,10 +19,11 @@ import { starsForScore, newGroup, sortingPools, makeSorting, type SortItem } fro
 type Exclusion={learning:Learning;filters:typeof defaultFilters};
 export function useSortingController(){
 const roundPlan=useRoundPlan<SortItem>('sorting');
-const {words,error:loadError}=useLibrary(true);
+const {words:allWords,error:loadError}=useLibrary(true);
 const [actionError,setError]=useState('');
 const error=loadError||actionError;
 const [groups,setGroups]=useState([newGroup(0),newGroup(1)]),[exclusions,setExclusions]=useState<Exclusion[]>([]);
+const {words,omit,restore}=useMaterialOmissions(allWords,groups);
 const [theme,setTheme]=useTheme();
 const [categoryStep,setCategoryStep]=useState<number|null>(null);
 const [pictures,setPictures]=useState(true),[checkingMode,setCheckingMode]=useState('instant'),[display,setDisplay]=useState('row');
@@ -83,6 +85,6 @@ const rowCapacity=Math.max(1,Math.floor((fieldSize.width-24+8)/(geometry.card+8)
 const visible=display==='all'?remainingItems:remainingItems.slice(0,display==='row'?rowCapacity:+display);
 const bankLayout=fittedGrid(visible.length,fieldSize.width-40,fieldSize.height*(fieldSize.height<400?.28:.45)-24);
 useGameViewport(running);
-return {roundPlan,words,loadError,actionError,setError,error,groups,setGroups,exclusions,setExclusions,theme,setTheme,categoryStep,setCategoryStep,pictures,setPictures,checkingMode,setCheckingMode,display,setDisplay,lifeCount,setLifeCount,timed,setTimed,seconds,setSeconds,configuredLives,free,setFree,withLives,setWithLives,remaining,setRemaining,lives,setLives,items,setItems,placements,setPlacements,selected,setSelected,wrong,setWrong,running,setRunning,paused,setPaused,result,setResult,sound,setSound,lifeMode,setLifeMode,instant,field,fieldSize,setFieldSize,captions,setCaptions,hoverGroup,setHoverGroup,previewOverride,setPreviewOverride,picker,setPicker,chosen,setChosen,search,setSearch,editName,setEditName,checking,setChecking,verdict,setVerdict,stars,setStars,score,setScore,drag,checkTimer,root,tray,undo,clock,pools,preparation,selectionError,previewItems,candidates,applyManual,audio,loadRound,start,place,check,remainingItems,geometry,rowCapacity,visible,bankLayout};
+return {omit,restore,roundPlan,words,loadError,actionError,setError,error,groups,setGroups,exclusions,setExclusions,theme,setTheme,categoryStep,setCategoryStep,pictures,setPictures,checkingMode,setCheckingMode,display,setDisplay,lifeCount,setLifeCount,timed,setTimed,seconds,setSeconds,configuredLives,free,setFree,withLives,setWithLives,remaining,setRemaining,lives,setLives,items,setItems,placements,setPlacements,selected,setSelected,wrong,setWrong,running,setRunning,paused,setPaused,result,setResult,sound,setSound,lifeMode,setLifeMode,instant,field,fieldSize,setFieldSize,captions,setCaptions,hoverGroup,setHoverGroup,previewOverride,setPreviewOverride,picker,setPicker,chosen,setChosen,search,setSearch,editName,setEditName,checking,setChecking,verdict,setVerdict,stars,setStars,score,setScore,drag,checkTimer,root,tray,undo,clock,pools,preparation,selectionError,previewItems,candidates,applyManual,audio,loadRound,start,place,check,remainingItems,geometry,rowCapacity,visible,bankLayout};
 }
 
