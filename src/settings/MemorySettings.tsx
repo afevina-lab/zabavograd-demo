@@ -1,3 +1,4 @@
+import {exerciseViews} from './exerciseViews.ts';
 import {MaterialSummary} from '../design-system/MaterialSummary.tsx';
 import {viewOption} from '../visual/compositions/SamplePicker.tsx';
 import {initialLearning} from '../learning.ts';
@@ -37,7 +38,7 @@ export default function MemorySettings({context}:{context:ReturnType<typeof useM
  ];
  return <SettingsWindow game="Мемори" layout={{
   clearTask:()=>{setLearning(initialLearning);setFilters(defaultFilters)},
-  sample:<GameSample game="memory" words={selection} mode={mode} caption={captions}
+  sample:<GameSample exerciseOptions={active?undefined:exerciseViews(learning,setLearning)} game="memory" words={selection} mode={mode} caption={captions}
    options={leftOptions} centerOptions={centerOptions} wordOnLeft={wordOnLeft}
    toggle={!active&&!wordsOnly&&!centerWord?()=>setCaptions(!captions):undefined}
    backStyle={backStyle} backOptions={active?undefined:(['numbers','colors','shapes'] as const).map((value,i)=>viewOption(['Числа','Цвета','Фигуры'][i],backStyle===value,()=>setBackStyle(value)))}/>,

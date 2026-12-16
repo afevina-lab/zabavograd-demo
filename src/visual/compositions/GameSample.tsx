@@ -10,8 +10,8 @@ import {CardArtwork} from '../../CardArtwork.tsx';
 import {DerivedArtwork} from '../../design-system/DerivedArtwork.tsx';
 import {ExerciseFace} from '../../ExerciseFace.tsx';
 
-type Props={centerOptions?:ViewOption[];backOptions?:ViewOption[];backStyle?:'numbers'|'colors'|'shapes';wordOnLeft?:boolean;options?:ViewOption[];cells?:{word?:Word|null;text:string}[];game:string;words:Word[];mode:string;caption?:boolean;toggle?:()=>void;navigation?:string;columns?:number;rows?:number;speed?:string;text?:string;answer?:string|null};
-export function GameSample({centerOptions,backOptions,backStyle,wordOnLeft,options,cells,game,words,mode,caption,toggle,navigation,columns,rows,speed,text,answer}:Props){
+type Props={exerciseOptions?:ViewOption[];centerOptions?:ViewOption[];backOptions?:ViewOption[];backStyle?:'numbers'|'colors'|'shapes';wordOnLeft?:boolean;options?:ViewOption[];cells?:{word?:Word|null;text:string}[];game:string;words:Word[];mode:string;caption?:boolean;toggle?:()=>void;navigation?:string;columns?:number;rows?:number;speed?:string;text?:string;answer?:string|null};
+export function GameSample({exerciseOptions,centerOptions,backOptions,backStyle,wordOnLeft,options,cells,game,words,mode,caption,toggle,navigation,columns,rows,speed,text,answer}:Props){
  const first=words[0],learning=useSettingsAlbum()?.learning;
  const label=(w:Word)=>learning?readingLabel(w.label,learning):w.label;
  function face(w:Word,kind:string,second=false){
@@ -26,8 +26,12 @@ export function GameSample({centerOptions,backOptions,backStyle,wordOnLeft,optio
     onClick={e=>{e.preventDefault();e.stopPropagation();toggle()}}>{caption?<CaptionText>{label(w)}</CaptionText>:'+ подпись'}</button>
     :caption&&<small><CaptionText>{label(w)}</CaptionText></small>}</>;
  }
+ if(!first&&!cells?.length&&!columns&&exerciseOptions?.length)return <div className="v-sample" data-sample={game}><CardSurface className="v-sample-face"><SamplePicker name="Материал задания" options={exerciseOptions}/>Нет материала</CardSurface></div>;
  if(!first&&!cells?.length&&!columns)return <div className="v-sample">{text||'Выберите учебный материал'}</div>;
- const picker=(name:string,choices=options)=>choices?.length?<SamplePicker options={choices} name={name}/>:null;
+ const picker=(name:string,choices=options)=>{
+  if(exerciseOptions&&name!=='Рубашка карточки')return <SamplePicker name="Материал задания" options={game==='sorting'&&options?[...options,...exerciseOptions]:exerciseOptions}/>;
+  return choices?.length?<SamplePicker options={choices} name={name}/>:null;
+ };
  const example=cells?.slice(1).find(item=>item.word)??cells?.[1];
  function clue(index:number){
   if(game!=='sudoku'||!columns||words.length<columns)return null;
