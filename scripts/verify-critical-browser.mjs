@@ -1,3 +1,4 @@
+import {verifySpeechWorkshop} from './speech-workshop-probe.mjs';
 import {verifyWorkshop} from './workshop-probe.mjs';
 import {verifyMaze} from './maze-probe.mjs';
 import assert from 'node:assert/strict';
@@ -143,6 +144,7 @@ await runBrowserProbe({theme,outputDirectory:'ui-smoke/critical/'+theme},async a
   }
   if(theme===plan.themes[0]&&plan.games.includes('memory'))report.push(await verifyPhaserPilot(api,width,height));
   if(theme===plan.themes[0]&&plan.paths.some(p=>p.startsWith('public/preview/gui-workshop/')||p==='src/workshop-material-worker.ts'))report.push(await verifyWorkshop(api,width,height));
+  if(theme===plan.themes[0]&&plan.paths.some(p=>p.startsWith('public/preview/library-workshop/')||p.includes('speech-constructor')||p.includes('speech-semantics')||p.includes('speech-preview')||p.includes('workshop-speech')||p.includes('grammar-stage-reviewed')))report.push(await verifySpeechWorkshop(api,width,height));
  }
 });
 writeFileSync('ui-smoke/critical/'+theme+'/report.json',JSON.stringify(report,null,2));

@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import fs from 'node:fs';
+import {createSpeechConstructor,type SpeechFrames} from '../src/speech-constructor.ts';
+import type {SpeechGraph} from '../src/speech-semantics.ts';
+import type {Word} from '../src/material-types.ts';
+const read=(p:string)=>JSON.parse(fs.readFileSync(p,'utf8'));
+test('workshop is bound to the current source, not a demonstration dictionary',()=>{
+ const preview=read('public/preview/library-workshop/speech-preview.json');
+ const manifest=read('outputs/library-modules/manifest.json');
+ const frames=read('public/grammar-frames.json') as SpeechFrames;
+ const graph=read('public/semantic-graph.json') as SpeechGraph;
+ const words=read('public/library.json') as Word[];
+ assert.equal(preview.source_sha256,manifest.source_sha256);
+ assert.equal(preview.summary.verified,frames.frames.length);
+ assert.equal(preview.review.length,preview.summary.verified+preview.summary.drafts);
+ assert(preview.candidate,preview.candidate_error);
+ const f=new Map(frames.frames.map(x=>[x.id,x])),r=new Map(graph.relations.map(x=>[x.id,x]));
+ for(const x of preview.candidate.frames){assert(!x.id.startsWith('frame-candidate-'));f.set(x.id,x);}
+ for(const x of preview.candidate.relations)r.set(x.id,x);
+ assert.equal(f.size,preview.candidate.frameCount);
+ assert.equal(r.size,preview.candidate.relationCount);
+ const g=createSpeechConstructor(words,{schema:'speech_frames_game_v1',frames:[...f.values()]},{schema:'semantic_game_graph_v1',relations:[...r.values()]});
+ const res=g.generate({kind:'sentence',minWords:3,maxWords:5,targetLetters:['а'],includeGraphModels:true,expandAttributes:true,diverse:true,limit:100,maxAttempts:20000,seed:42});
+ assert(res.items.length>0);
+ assert(res.items.every(x=>x.tokens.length>=3&&x.tokens.length<=5&&x.coverage!==undefined&&10*x.coverage.letters!>=7*x.coverage.words));
+ assert(res.items.every(x=>!/хлеб.*ножницами|бумагу.*ножом/.test(x.text)));
+ assert(new Set(res.items.map(x=>x.text)).size===res.items.length);
+ const scores=res.items.map(x=>x.coverage!.letters!/x.coverage!.words);assert.deepEqual(scores,[...scores].sort((a,b)=>b-a));
+ console.log('SPEECH_WORKSHOP_COVERAGE '+JSON.stringify({entries:words.length,frames:f.size,relations:r.size,filtered:res.items.length,models:[...new Set(res.items.map(x=>x.model))],examples:res.items.slice(0,12).map(x=>x.text)}));
+});
+test('letter alphabet is applied to every actual surface token and length includes prepositions',()=>{
+ const word=(id:string,label:string,partOfSpeech:string,extra:Partial<Word>={}):Word=>({id,label,partOfSpeech,topic:null,subcategory:null,position:'',type:null,opposition:[],weight:100,images:null,...extra});
+ const words=[word('cat','кот','noun',{categories:['Животный мир/Домашние животные'],inflections:{nomn_sing:'кот'}}),word('action','спать','verb',{inflections:{present_3sg:'спит'}})];
+ const frames:SpeechFrames={schema:'speech_frames_game_v1',frames:[{id:'sleep',verb_id:'action',semantic_intent:'спать',roles:[{role:'agent',case:'nom',preposition:'',required:true,allowed_entry_ids:['cat']}]}]};
+ const g=createSpeechConstructor(words,frames);
+ assert.equal(g.generate({kind:'sentence',minWords:2,maxWords:2,category:'Животный мир',allowedLetters:[...'котспи']}).items[0]?.text,'Кот спит.');
+ assert.equal(g.generate({kind:'sentence',minWords:3,maxWords:5}).items.length,0);
+ assert.equal(g.generate({kind:'sentence',allowedLetters:[...'котсп']}).items.length,0);
+ assert.equal(g.generate({kind:'sentence',excludeLetters:['и']}).items.length,0);
+});

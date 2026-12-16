@@ -9,6 +9,7 @@ const hash=x=>crypto.createHash('sha256').update(JSON.stringify(x)).digest('hex'
 const cases=new Set(['nom','gen','dat','acc','ins','prep','none']);
 const sources=new Set(['constructicon','framebank','editorial']);
 const roleNames=new Set(['agent','patient','instrument','material','food','recipient','location','companion','destination','source','result','theme','experiencer','other']);
+const selectorTypes={agent:['typically_does','typical_voice'],instrument:['used_for'],patient:['typical_patient_of']};
 function candidateKey(r){
  return [r.source,r.source_record_id,r.candidate_type,r.entry_id||r.anchor_lemma].map(v=>v||'').join('|');
 }
@@ -23,11 +24,30 @@ function verifyFrame(frame, ids){
   if(typeof role.preposition!=='string'||!/^[а-яё -]*$/i.test(role.preposition))throw Error('Invalid preposition');
   if(role.preposition&&role.case==='none')throw Error('Preposition requires case');
   if(typeof role.required!=='boolean')throw Error('Required flag missing');
-  if(!Array.isArray(role.allowed_entry_ids)||role.allowed_entry_ids.some(id=>!ids.has(id)))throw Error('Unknown participant sense ID');
-  if(role.allowed_entry_ids.length===0)throw Error('No verified typical participants');
-  if(new Set(role.allowed_entry_ids).size!==role.allowed_entry_ids.length)throw Error('Duplicate role participants');
+  if(role.selector){
+   if(role.allowed_entry_ids!==undefined)throw Error('Do not duplicate graph participants in a selector');
+   const s=role.selector;
+   if(!Array.isArray(s.relations)||!s.relations.length||new Set(s.relations).size!==s.relations.length||s.relations.some(t=>!selectorTypes[role.role]?.includes(t)))throw Error('Invalid role selector');
+   for(const k of ['category_ids','exclude_ids'])if(s[k]!==undefined&&(!Array.isArray(s[k])||new Set(s[k]).size!==s[k].length||s[k].some(id=>!ids.has(id))))throw Error('Unknown selector scope ID');
+   if(s.inherit!==undefined&&typeof s.inherit!=='boolean')throw Error('Invalid selector inheritance');
+  }else{
+   if(!Array.isArray(role.allowed_entry_ids)||role.allowed_entry_ids.some(id=>!ids.has(id)))throw Error('Unknown participant sense ID');
+   if(role.allowed_entry_ids.length===0)throw Error('No verified typical participants');
+   if(new Set(role.allowed_entry_ids).size!==role.allowed_entry_ids.length)throw Error('Duplicate role participants');
+  }
  }
  if(new Set(frame.roles.map(r=>r.role)).size!==frame.roles.length)throw Error('Duplicated role; use explicit separate role names');
+ if(frame.constraints!==undefined){
+  if(!Array.isArray(frame.constraints))throw Error('Invalid role constraints');
+  const roles=new Set(frame.roles.map(r=>r.role));
+  for(const x of frame.constraints){
+   if(!roles.has(x.from_role)||!roles.has(x.to_role)||x.from_role===x.to_role)throw Error('Unknown constraint roles');
+   if(x.relation==='tool_applies_to'){if(x.from_role!=='instrument'||x.to_role!=='patient'||x.action_scoped!==true)throw Error('Invalid scoped tool constraint');}
+   else if(x.relation==='eats'){if(!['agent','patient','recipient'].includes(x.from_role)||x.to_role!=='food'||x.action_scoped)throw Error('Invalid food constraint');}
+   else throw Error('Unsupported role constraint');
+   if(x.inherit_target!==undefined&&typeof x.inherit_target!=='boolean')throw Error('Invalid constraint inheritance');
+  }
+ }
  return true;
 }
 function prepare(db, suggestions, decisions){
@@ -70,9 +90,9 @@ function prepare(db, suggestions, decisions){
     throw Error('FrameBank-informed models require independent authorship and explicit publication clearance');
   if(r.source==='constructicon'&&d.review?.publication_clearance!==true)
     throw Error('Constructicon license attribution and publication clearance required');
-  const id='frame-'+hash([d.verb_id,d.semantic_intent||'',(d.roles||[]).map(x=>[x.role,x.case,x.preposition,x.allowed_entry_ids])]);
+  const id='frame-'+hash(d.constraints||d.roles?.some(x=>x.selector)?[d.verb_id,d.semantic_intent||'',d.roles,d.constraints||[]]:[d.verb_id,d.semantic_intent||'',(d.roles||[]).map(x=>[x.role,x.case,x.preposition,x.allowed_entry_ids])]);
   const frame={id,verb_id:d.verb_id,semantic_intent:String(d.semantic_intent||''),
-    roles:d.roles,status:'verified',usable_for_generation:true,
+    roles:d.roles,...(d.constraints?{constraints:d.constraints}:{}),status:'verified',usable_for_generation:true,
     review:{sense_checked:d.review?.sense_checked===true,grammar_checked:d.review?.grammar_checked===true,
       typical_for_children:d.review?.typical_for_children===true,independent_authoring:d.review?.independent_authoring===true,publication_clearance:d.review?.publication_clearance===true},
     attribution:{source:r.source,source_record_id:r.source_record_id,source_revision:bundle.source_revision,
@@ -95,9 +115,9 @@ function validateFrames(db){
   seen.add(frame.id);
  }
  return {schema:'speech_frames_game_v1',
-  frames:(db.speech_frames||[]).map(f=>({id:f.id,verb_id:f.verb_id,semantic_intent:f.semantic_intent,
+  frames:(db.speech_frames||[]).map(f=>({id:f.id,verb_id:f.verb_id,semantic_intent:f.semantic_intent,...(f.constraints?{constraints:f.constraints}:{}),
     roles:f.roles.map(r=>({role:r.role,case:r.case,preposition:r.preposition,required:r.required,
-      allowed_entry_ids:r.allowed_entry_ids}))}))};
+      ...(r.selector?{selector:r.selector}:{allowed_entry_ids:r.allowed_entry_ids})}))}))};
 }
 if(require.main===module){
  const [command,master,proposals,decisions]=process.argv.slice(2);

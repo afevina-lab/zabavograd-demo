@@ -16,7 +16,7 @@ const output=resolve(outputDirectory);
 const entryScript=readFileSync(join(root,'index.html'),'utf8').match(/<script[^>]+src="([^"]+)"/)?.[1]||'/assets/';
 const scriptPath=new URL(entryScript,'http://probe/').pathname,basePath=scriptPath.slice(0,scriptPath.indexOf('/assets/')+1)||'/';
 mkdirSync(output,{recursive:true});
-const contentTypes={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.json':'application/json'};
+const contentTypes={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.json':'application/json'};
 const server=createServer((req,res)=>{
   const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
   if(pathname==='/'&&basePath!=='/'){res.writeHead(302,{Location:basePath}).end();return;}

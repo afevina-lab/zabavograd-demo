@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {createRequire} from 'node:module';
+import fs from 'node:fs';
+import {createSpeechConstructor} from '../src/speech-constructor.ts';
+import {createSpeechSemantics} from '../src/speech-semantics.ts';
+import type {Word} from '../src/material-types.ts';
+const require=createRequire(import.meta.url);
+const {readSource}=require('../scripts/library-source.cjs');
+const store=require('../scripts/library-store.cjs');
+const {stage}=require('../scripts/grammar-stage-reviewed-situations.cjs');
+const {validateFrames}=require('../scripts/grammar-review.cjs');
+const {validateExport}=require('../scripts/semantic-review.cjs');
+
+test('audit every existing frame and stage graph-backed candidate on the real source',()=>{
+ const source=readSource(),current=store.load(source.path);
+ const {db,...report}=stage(current);
+ assert.equal(report.audit.review.length,report.audit.verified+report.audit.drafts);
+ assert(report.migrated.length>0);
+ assert(report.addedRelations.length>0);
+ const words=JSON.parse(fs.readFileSync('public/library.json','utf8')) as Word[];
+ const graph=validateExport(db),frames=validateFrames(db);
+ const g=createSpeechConstructor(words,frames,graph);
+ const sample=g.generate({kind:'sentence',limit:200,maxAttempts:20000,seed:3});
+ assert(sample.items.length>0,'Expected at least one sentence with real word forms');
+ assert(sample.items.every(x=>!(/хлеб.*ножницами|бумагу.*ножом|кошку.*утюгом/.test(x.text))));
+ const cut=frames.frames.find((f:any)=>f.semantic_intent==='резать продукты'&&f.constraints);
+ assert(cut,'Expected graph-based food frame');
+ const resolver=createSpeechSemantics(words,graph);
+ const patientIds=resolver.resolve(cut.verb_id,cut.roles.find((r:any)=>r.role==='patient'));
+ assert(patientIds.length>3,'Expected inherited targets rather than manual word list');
+ const candidates=createSpeechConstructor(words,{schema:'speech_frames_game_v1',frames:[cut]},graph).generate({kind:'sentence',limit:200,maxAttempts:20000});
+ assert(candidates.items.length>0,'Expected food cutting sentences from real forms');
+ assert(candidates.items.every(x=>!x.text.includes('ножницами')));
+ console.log('SPEECH_GRAPH_AUDIT '+JSON.stringify({...report,audit:{...report.audit,review:undefined}}));
+ console.log('SPEECH_REAL_SAMPLE '+JSON.stringify({count:sample.items.length,foodCount:candidates.items.length,examples:[...sample.items.slice(0,12),...candidates.items.slice(0,15)].map(x=>x.text)}));
+});

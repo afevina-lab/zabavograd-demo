@@ -10,3 +10,8 @@ __pycache__/
 
 # Generated offline catalogue preview
 /outputs/Библиотека.html
+
+# Generated speech workshop assets
+/public/preview/library-workshop/speech-preview.json
+/public/preview/library-workshop/speech-preview.json.gz
+/public/preview/library-workshop/speech-worker.js
