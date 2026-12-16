@@ -10,11 +10,10 @@ if(process.argv[2]==='collect'){
  fs.writeFileSync(process.argv[3],JSON.stringify({source_sha256:source.sha256,entries})+'\n');
 }else if(process.argv[2]==='stage'){
  const result=JSON.parse(fs.readFileSync(process.argv[3],'utf8'));assert.equal(result.source_sha256,source.sha256);
- const permitted=new Map(entries.map(e=>[e.id,e.forms])),db=structuredClone(source.db),index=new Map(db.entries.map(e=>[e.id,e])),stats={stored:0,protected:0,prepositions:0};
+ const permitted=new Map(entries.map(e=>[e.id,e.forms])),db=structuredClone(source.db),index=new Map(db.entries.map(e=>[e.id,e])),stats={stored:0,protected:0,prepositions:0,invalid:0},invalid=[];
  for(const row of result.rows){
   const e=index.get(row.id);assert.equal(permitted.get(row.id)?.[row.role],row.label);
-  const p=row.profile;require('./library-phonetic-review.cjs').validateSoundData(p);
-  assert(!p.sound_tokens.includes('V'));
+  const p=row.profile;try{require('./library-phonetic-review.cjs').validateSoundData(p);assert(!p.sound_tokens.includes('V'));}catch(err){stats.invalid++;invalid.push({id:row.id,role:row.role,label:row.label,reason:err.message,tokens:p.sound_tokens});continue;}
   if(row.role==='preposition'){
    if(!prepMissing(e)){stats.protected++;continue;}
    e.phonetic_tags={...e.phonetic_tags,status:'automatic_candidate_needs_review',data:{...e.phonetic_tags?.data,...p,automatic_proposal:{source:p.source,status:'suggested',accented:p.accented,usable_for_automatic_target_selection:'only_letter_aligned_and_not_before_soft_consonant'}}};
@@ -25,7 +24,8 @@ if(process.argv[2]==='collect'){
   profiles[row.role]={...profiles[row.role],...p,form_label:row.label};stats.stored++;
  }
  const current=store.load(source.path),changed=writer.verifyUpdate(current.db,db,{fields:['morphology','phonetic_tags']});
+ fs.writeFileSync(process.argv[5],JSON.stringify({...stats,invalidRows:invalid,changed,status:'prevalidation'},null,2)+'\n');
  const staged=writer.stageVerified(current,db,process.argv[4],{changed});
- fs.writeFileSync(process.argv[5],JSON.stringify({...stats,...staged},null,2)+'\n');
+ fs.writeFileSync(process.argv[5],JSON.stringify({...stats,invalidRows:invalid,...staged},null,2)+'\n');
  console.log(JSON.stringify({...stats,changed}));
 }else throw Error('Usage: collect INPUT | stage RESULT NEW_MODULE_DIRECTORY REPORT');
