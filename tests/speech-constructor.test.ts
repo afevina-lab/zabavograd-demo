@@ -34,7 +34,7 @@ test('phonetic filter is applied to surface forms, unknown forms fail closed',()
  const m={...mouse,phonemes:['м','ы','ш']};
  const v={...catchVerb,phonemes:['л','а','в','и','т'],formMaterials:{ловит:{label:'ловит',weight:100,ageSource:'unknown' as const,phonemes:['л','о','в','и','т'],sounds:{'л':[{position:'начало',before:null,after:'о',eligibility:'eligible'}]}}}};
  const g=createSpeechConstructor([c,m,red,v],data([frame]));
- assert.equal(g.generate({kind:'sentence',targetSound:'л'}).items.length,1);
+ assert.equal(g.generate({kind:'sentence',targetSound:'л'}).items.length,0); // 1/3 is below 70%
  assert.equal(g.generate({kind:'sentence',targetSound:'л',excludeSounds:['ш']}).items.length,0);
  assert.equal(createSpeechConstructor(words,data([frame])).generate({kind:'sentence',targetSound:'л'}).items.length,0);
 });
@@ -75,4 +75,45 @@ test('all required roles stay in a sentence and a repeated participant is reject
   {role:'recipient',case:'dat',preposition:'',required:true,allowed_entry_ids:['mama','girl']}
  ]};
  assert.deepEqual(createSpeechConstructor([mama,girl,gift,give],data([f])).generate({kind:'sentence'}).items.map(x=>x.text),['Мама дарит розу девочке.']);
+});
+
+test('target coverage is counted per word, rounded up, and ranked before variety',()=>{
+ const mama=word('mama','мама','noun',{gender:'ж',inflections:{nomn_sing:'мама'},semanticFacts:{typicalAttributes:[{id:'kind',label:'милая'}]}});
+ const soap=word('soap','мыло','noun',{inflections:{accs_sing:'мыло'}});
+ const wash=word('wash','мыть','verb',{inflections:{present_3sg:'моет'}});
+ const girl=word('girl','девочка','noun',{inflections:{nomn_sing:'девочка'}});
+ const kind=word('kind','милый','adjective',{inflections:{femn_nomn_sing:'милая'}});
+ const f:SpeechFrame={id:'wash',verb_id:'wash',semantic_intent:'мыть',roles:[
+  {role:'agent',case:'nom',preposition:'',required:true,allowed_entry_ids:['mama','girl']},
+  {role:'patient',case:'acc',preposition:'',required:true,allowed_entry_ids:['soap']}
+ ]};
+ const g=createSpeechConstructor([mama,soap,wash,girl,kind],data([f]));
+ const result=g.generate({kind:'sentence',targetLetters:['м'],expandAttributes:true,limit:10});
+ assert(result.items.length>0);
+ assert(result.items.every(x=>x.coverage&&x.coverage.letters===x.coverage.words));
+ assert.equal(g.generate({kind:'sentence',targetLetters:['м'],anchorIds:['girl']}).items.length,0); // 2/3 is not 70%
+ // Four words, three hits are sufficient; two hits are not. 100% beats 75%.
+ const prepFrame:SpeechFrame={...f,id:'prep',roles:[f.roles[0],{...f.roles[1],preposition:'с'}]};
+ const h=createSpeechConstructor([mama,soap,wash,girl,kind],data([prepFrame,f]));
+ const rows=h.generate({kind:'sentence',targetLetters:['м'],limit:20}).items;
+ assert(rows.some(x=>x.coverage?.letters===3&&x.coverage.words===4));
+ const ratios=rows.map(x=>x.coverage!.letters!/x.coverage!.words);
+ assert.deepEqual(ratios,[...ratios].sort((a,b)=>b-a));
+ assert.equal(h.generate({kind:'sentence',targetLetters:['м'],limit:1}).items[0]?.coverage?.words,3);
+});
+test('phonetic density uses eligible occurrences of actual inflected forms',()=>{
+ const occ={position:'начало',before:null,after:'а',eligibility:'eligible'};
+ const a=word('a','мама','noun',{inflections:{nomn_sing:'мама'},phonemes:['м','а','м','а'],sounds:{м:[occ]}});
+ const b=word('b','машина','noun',{inflections:{accs_sing:'машину'},formMaterials:{машину:{label:'машину',weight:100,ageSource:'unknown',phonemes:['м','а','ш','и','н','у'],sounds:{м:[occ]}}}});
+ const v=word('v','мыть','verb',{inflections:{present_3sg:'моет'},formMaterials:{моет:{label:'моет',weight:100,ageSource:'unknown',phonemes:['м','о','й','э','т'],sounds:{м:[occ]}}}});
+ const f:SpeechFrame={id:'wash',verb_id:'v',semantic_intent:'мыть',roles:[
+  {role:'agent',case:'nom',preposition:'',required:true,allowed_entry_ids:['a']},
+  {role:'patient',case:'acc',preposition:'',required:true,allowed_entry_ids:['b']}
+ ]};
+ const g=createSpeechConstructor([a,b,v],data([f]));
+ assert.deepEqual(g.generate({kind:'sentence',targetSound:'м',soundPosition:'начало'}).items[0]?.coverage,{words:3,sounds:3});
+ assert.equal(g.generate({kind:'sentence',targetSound:'м',targetLetters:['ш']}).items.length,0);
+ assert.equal(g.generate({kind:'sentence',targetSound:'м',soundPosition:'конец'}).items.length,0);
+ const unknown={...b,formMaterials:undefined};
+ assert.equal(createSpeechConstructor([a,unknown,v],data([f])).generate({kind:'sentence',targetSound:'м'}).items.length,0);
 });
