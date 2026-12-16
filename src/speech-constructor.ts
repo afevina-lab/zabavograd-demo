@@ -5,8 +5,8 @@ import type {SpeechGraph,RoleSelector,RoleConstraint} from './speech-semantics.t
 export type SpeechRole={role:string;case:'nom'|'gen'|'dat'|'acc'|'ins'|'prep'|'none';preposition:string;required:boolean;allowed_entry_ids?:string[];selector?:RoleSelector};
 export type SpeechFrame={id:string;verb_id:string;semantic_intent:string;roles:SpeechRole[];constraints?:RoleConstraint[]};
 export type SpeechFrames={schema:'speech_frames_game_v1';frames:SpeechFrame[]};
-export type SpeechToken={entryId:string;label:string;role:string;phonemes?:readonly string[]|null;eligibleSounds?:readonly string[];sounds?:Record<string,SoundOccurrence[]>;gramCase?:SpeechRole['case']};
-export type SpeechItem={kind:'phrase'|'sentence';text:string;tokens:SpeechToken[];frameId?:string;model?:string;relationIds?:string[];coverage?:{words:number;sounds?:number;letters?:number;prepositions?:number;prepositionSounds?:number;prepositionLetters?:number}};
+export type SpeechToken={entryId:string;label:string;role:string;phonemes?:readonly string[]|null;eligibleSounds?:readonly string[];sounds?:Record<string,SoundOccurrence[]>;gramCase?:SpeechRole['case'];number?:'sing'|'plur'};
+export type SpeechItem={kind:'phrase'|'sentence';text:string;tokens:SpeechToken[];frameId?:string;model?:string;relationIds?:string[];tense?:'present'|'past'|'future';number?:'sing'|'plur';coverage?:{words:number;sounds?:number;letters?:number;prepositions?:number;prepositionSounds?:number;prepositionLetters?:number}};
 export type SpeechOptions={kind:'phrase'|'sentence';limit?:number;maxAttempts?:number;anchorIds?:readonly string[];targetSound?:string;excludeSounds?:readonly string[];seed?:number;minWords?:number;maxWords?:number;targetSounds?:readonly string[];soundPosition?:string;targetLetters?:readonly string[];excludeLetters?:readonly string[];allTargets?:boolean;maxAge?:number;category?:string;categoryScope?:'any'|'all';frameIds?:readonly string[];expandAttributes?:boolean;includeGraphModels?:boolean;modelIds?:readonly string[];allowedLetters?:readonly string[];diverse?:boolean};
 const cases={nom:'nomn',gen:'gent',dat:'datv',acc:'accs',ins:'ablt',prep:'loct'} as const;
 const genders:Record<string,string>={'м':'masc','ж':'femn','ср':'neut',masc:'masc',femn:'femn',neut:'neut'};
@@ -23,10 +23,10 @@ function token(w:Word,label:string|undefined,role:string):SpeechToken|undefined{
  const eligibleSounds=Object.entries(sounds||{}).filter(([,occurrences])=>occurrences.some(o=>o.eligibility==='eligible')).map(([sound])=>sound);
  return {entryId:w.id,label,role,phonemes:base?w.phonemes:form?.phonemes,eligibleSounds,sounds};
 }
-function nominal(w:Word,r:SpeechRole['case'],role:string){
+function nominal(w:Word,r:SpeechRole['case'],role:string,requested?:'sing'|'plur'){
  if(r==='none')return;
- const number=(w.grammar?.surface as {number?:string}|undefined)?.number==='plur'?'plur':'sing';
- const t=token(w,w.inflections?.[cases[r]+'_'+number],role);return t?{...t,gramCase:r}:undefined;
+ const number=requested||((w.grammar?.surface as {number?:string}|undefined)?.number==='plur'?'plur':'sing');
+ const t=token(w,w.inflections?.[cases[r]+'_'+number],role);return t?{...t,gramCase:r,number}:undefined;
 }
 function format(tokens:SpeechToken[],kind:SpeechOptions['kind']){
  const text=tokens.map(t=>t.label).join(' ');
@@ -49,6 +49,12 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,
  for(const w of words)if(usable(w)&&w.partOfSpeech==='preposition'){
   const key=norm(w.label);preps.set(key,[...(preps.get(key)||[]),w]);
  }
+ const adverb=(w:Word|undefined):w is Word=>usable(w)&&w.partOfSpeech==='adverb';
+ const phoneticIndex=new Map<string,Set<string>>(),letterIndex=new Map<string,Set<string>>();
+ function addIndex(map:Map<string,Set<string>>,key:string,id:string){const set=map.get(key)||new Set<string>();set.add(id);map.set(key,set);}
+ for(const w of words.filter(usable))for(const form of [{label:w.label,sounds:w.sounds},...Object.values(w.formMaterials||{})]){for(const [sound,occ] of Object.entries(form.sounds||{}))if(occ.some(o=>o.eligibility==='eligible'))addIndex(phoneticIndex,sound,w.id);for(const l of new Set(norm(form.label)))if(/[а-яё]/u.test(l))addIndex(letterIndex,l,w.id);}
+ function targetIds(options:SpeechOptions){const out=new Set<string>();for(const s of [...(options.targetSounds||[]),...(options.targetSound?[options.targetSound]:[])])for(const id of phoneticIndex.get(s)||[])out.add(id);for(const l of options.targetLetters||[])for(const id of letterIndex.get(norm(l))||[])out.add(id);return out;}
+ const auxiliary=words.filter(w=>verb(w)&&norm(w.label)==='быть');
  const attrs=words.filter(w=>noun(w)&&w.semanticFacts?.typicalAttributes?.length);
  function preposition(label:string):SpeechToken|undefined{
   if(!label)return;
@@ -56,51 +62,64 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,
   return matches?.length===1?token(matches[0],label,'preposition'):{entryId:'',label,role:'preposition'};
  }
  function* candidates(kind:SpeechOptions['kind'],seed:number,options:SpeechOptions):Generator<SpeechItem|null>{
-  for(const frame of shuffled(data.frames,seed)){
-   if(options.frameIds?.length&&!options.frameIds.includes(frame.id))continue;
-   const v=index.get(frame.verb_id);if(!verb(v))continue;
+  const targets=targetIds(options),priority=(ids:readonly string[])=>shuffled(ids,seed).sort((a,b)=>Number(targets.has(b))-Number(targets.has(a)));
+  function* forFrame(frame:SpeechFrame):Generator<SpeechItem|null>{
+   if(options.frameIds?.length&&!options.frameIds.includes(frame.id))return;
+   const v=index.get(frame.verb_id);if(!verb(v))return;
    const agent=frame.roles.find(r=>r.role==='agent');
-   if(kind==='sentence'&&(!agent||agent.case!=='nom'||agent.preposition))continue;
+   if(kind==='sentence'&&(!agent||agent.case!=='nom'||agent.preposition))return;
    const dependents=frame.roles.filter(r=>r.role!=='agent');
    // The reviewed situation is the unit of compatibility. Never merge roles
    // of independent frames. Optional slots may be omitted, required ones may not.
-   if(kind==='phrase'&&!dependents.length)continue;
+   if(kind==='phrase'&&!dependents.length)return;
    const pool=pools.get(frame.id)!;
-   const subjects=kind==='sentence'?shuffled(pool.get('agent')||[],seed):[null];
-   function* expand(at:number,tokens:SpeechToken[],used:Set<string>,n:number):Generator<SpeechItem|null>{
+   const subjects=kind==='sentence'?priority(pool.get('agent')||[]):[null];
+   function* expand(at:number,tokens:SpeechToken[],used:Set<string>,n:number,tense?:SpeechItem['tense'],number?:SpeechItem['number']):Generator<SpeechItem|null>{
     if(at===dependents.length){
      if(kind==='phrase'&&!n){yield null;return;}
      if(!semantic.compatible(frame.verb_id,frame.constraints||[],new Map(tokens.filter(t=>t.role!=='preposition').map(t=>[t.role,t.entryId])))){yield null;return;}
-     yield {kind,text:format(tokens,kind),tokens,frameId:frame.id,model:'frame',relationIds:semantic.explain(frame.verb_id,frame.roles,frame.constraints||[],new Map(tokens.filter(t=>t.role!=='preposition').map(t=>[t.role,t.entryId])))};return;
+     yield {kind,text:format(tokens,kind),tokens,frameId:frame.id,model:'frame',tense,number,relationIds:semantic.explain(frame.verb_id,frame.roles,frame.constraints||[],new Map(tokens.filter(t=>t.role!=='preposition').map(t=>[t.role,t.entryId])))};return;
     }
     const role=dependents[at];
-    if(!role.required)yield* expand(at+1,tokens,used,n);
-    for(const id of shuffled(pool.get(role.role)||[],seed+at)){
+    if(!role.required)yield* expand(at+1,tokens,used,n,tense,number);
+    for(const id of priority(pool.get(role.role)||[])){
      if(used.has(id)){yield null;continue;}
      const object=index.get(id);
-     const t=noun(object)?nominal(object,role.case,role.role):undefined;
+     const t=role.case==='none'&&['manner','time'].includes(role.role)&&adverb(object)?token(object,object.label,role.role):noun(object)?nominal(object,role.case,role.role):undefined;
      if(!t){yield null;continue;}
      const p=preposition(role.preposition);
      if(role.preposition&&!p){yield null;continue;}
      const next=[...tokens,...(p?[p]:[]),t];
      if(!semantic.compatible(frame.verb_id,frame.constraints||[],new Map(next.filter(x=>x.role!=='preposition').map(x=>[x.role,x.entryId])))){yield null;continue;}
-     yield* expand(at+1,next,new Set([...used,id]),n+1);
+     yield* expand(at+1,next,new Set([...used,id]),n+1,tense,number);
     }
    }
    for(const subjectId of subjects){
-    const tokens:SpeechToken[]=[];
     const subject=subjectId?index.get(subjectId):undefined;
-    if(kind==='sentence'){
-     const t=noun(subject)?nominal(subject,'nom','agent'):undefined;
-     if(!t){yield null;continue;}tokens.push(t);
+    if(kind==='phrase'){
+     const action=token(v,v.label,'verb');if(action)yield* expand(0,[action],new Set(),0);continue;
     }
-    const plural=(subject?.grammar?.surface as {number?:string}|undefined)?.number==='plur';
-    const action=token(v,kind==='sentence'?v.inflections?.[plural?'present_3pl':'present_3sg']:v.label,'verb');
-    if(!action){yield null;continue;}
-    tokens.push(action);
-    yield* expand(0,tokens,new Set(subjectId?[subjectId]:[]),0);
+    if(!noun(subject)){yield null;continue;}
+    const baseNumber=(subject.grammar?.surface as {number?:string}|undefined)?.number==='plur'?'plur':'sing';
+    for(const number of [baseNumber,baseNumber==='sing'?'plur':'sing'] as const){
+     const t=nominal(subject,'nom','agent',number);if(!t)continue;
+     const person=number==='plur'?'3pl':'3sg';
+     const gender=genders[subject.gender||'']||genders[String(subject.grammar?.gender||'')];
+     const past=number==='plur'?'past_plur':gender?'past_'+gender:'';
+     const variants=[['present',v.inflections?.['present_'+person]],['past',past?v.inflections?.[past]:undefined],['future',v.inflections?.['future_'+person]]] as const;
+     for(const [tense,label] of variants){
+      const action=token(v,label,'verb');if(action)yield* expand(0,[t,action],new Set([subjectId!]),0,tense,number);
+     }
+     if(!v.inflections?.['future_'+person]&&v.inflections?.['present_'+person]&&auxiliary.length===1){
+      const aux=token(auxiliary[0],auxiliary[0].inflections?.['future_'+person],'auxiliary'),action=token(v,v.label,'verb');
+      if(aux&&action)yield* expand(0,[t,aux,action],new Set([subjectId!]),0,'future',number);
+     }
+    }
    }
   }
+  // Interleave bounded frame searches so a large participant pool cannot starve the rest.
+  const ordered=shuffled(data.frames,seed).sort((a,b)=>{const score=(f:SpeechFrame)=>Number(targets.has(f.verb_id))+f.roles.filter(r=>(pools.get(f.id)?.get(r.role)||[]).some(id=>targets.has(id))).length;return score(b)-score(a);});
+  if(targets.size||options.diverse){let streams=ordered.map(forFrame);while(streams.length){const next:typeof streams=[];for(const stream of streams){let done=false;for(let i=0;i<8;i++){const n=stream.next();if(n.done){done=true;break;}yield n.value;}if(!done)next.push(stream);}streams=next;}}else for(const frame of ordered)yield* forFrame(frame);
   if(options.frameIds?.length)return;
   if(kind==='phrase')for(const w of shuffled(attrs,seed)){
    for(const fact of w.semanticFacts?.typicalAttributes||[]){
@@ -119,6 +138,8 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,
    for(const e of shuffled(graph.relations,seed)){
     if(e.characteristicness&&e.characteristicness!=='characteristic')continue;
     const a=index.get(e.subject_id),b=index.get(e.object_id);
+    if(kind==='phrase'&&e.type==='typical_degree_of'&&adverb(a)&&adj(b)){const x=token(a,a.label,'degree'),y=token(b,b.label,'attribute');if(x&&y){const tokens=[x,y];yield {kind,text:format(tokens,kind),tokens,model:'degree',relationIds:[e.id]};}continue;}
+    if(kind==='phrase'&&e.type==='typical_manner_of'&&adverb(a)&&verb(b)){const x=token(a,a.label,'manner'),y=token(b,b.label,'verb');if(x&&y){const tokens=[x,y];yield {kind,text:format(tokens,kind),tokens,model:'manner',relationIds:[e.id]};}continue;}
     if(!noun(a))continue;
     if(kind==='phrase'&&['part_of','belongs_to'].includes(e.type)&&noun(b)){
      const x=nominal(a,'nom','part'),y=nominal(b,'gen','whole');if(!x||!y){yield null;continue;}
@@ -156,6 +177,12 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,
  }
  function* variants(item:SpeechItem,options:SpeechOptions):Generator<SpeechItem>{
   yield item;
+  // Time adjuncts are derived from existing lexical entries, not canned sentences.
+  if(item.kind==='sentence'&&item.tense&&item.tokens.length<(options.maxWords??12)){
+   const label={past:'вчера',present:'сегодня',future:'завтра'}[item.tense];
+   const matches=words.filter(w=>usable(w)&&norm(w.label)===label);
+   if(matches.length===1){const t=token(matches[0],label,'circumstance');if(t){const tokens=[t,...item.tokens];yield {...item,tokens,text:format(tokens,item.kind)};}}
+  }
   if(!options.expandAttributes||['attribute','classification','description'].includes(item.model||''))return;
   const max=options.maxWords??12;
   function* expand(at:number,tokens:SpeechToken[],changed:boolean):Generator<SpeechItem>{
@@ -164,7 +191,7 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,
    const t=item.tokens[at],w=index.get(t.entryId);
    yield* expand(at+1,[...tokens,t],changed);
    if(!noun(w)||!t.gramCase||t.gramCase==='none')return;
-   const plural=(w.grammar?.surface as {number?:string}|undefined)?.number==='plur',gender=genders[w.gender||'']||genders[String(w.grammar?.gender||'')],animacy=w.grammar?.animacy;
+   const plural=t.number?t.number==='plur':(w.grammar?.surface as {number?:string}|undefined)?.number==='plur',gender=genders[w.gender||'']||genders[String(w.grammar?.gender||'')],animacy=w.grammar?.animacy;
    if(!plural&&!gender)return;
    const base=cases[t.gramCase];
    let key=plural?base+'_plur':gender+'_'+base+'_sing';
@@ -224,7 +251,7 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,
       if(!ranked)items.push(result);else{
        // Keep diverse models within each density tier, never let a lower tier
        // displace a higher one. Inspect the entire bounded search when targeted.
-       const groupKey=score+'|'+bonus+'|'+(item.frameId||item.model||'other'),group=groups.get(groupKey)||{items:[],count:0,score,bonus};
+       const groupKey=score+'|'+bonus+'|'+(item.tokens.find(t=>t.role==='verb')?.entryId||'nominal')+'|'+(item.frameId||item.model||'other')+'|'+(item.tense||'none'),group=groups.get(groupKey)||{items:[],count:0,score,bonus};
        group.count++;if(group.items.length<limit)group.items.push(result);else{const at=Math.floor(rand()*group.count);if(at<limit)group.items[at]=result;}groups.set(groupKey,group);
       }
      }

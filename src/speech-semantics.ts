@@ -5,18 +5,16 @@ export type SpeechGraph={schema:'semantic_game_graph_v1';relations:SpeechEdge[]}
 export type RoleSelector={relations:string[];inherit?:boolean;category_ids?:string[];exclude_ids?:string[]};
 export type RoleConstraint={from_role:string;to_role:string;relation:string;action_scoped?:boolean;inherit_target?:boolean};
 type IndexedRole={role:string;allowed_entry_ids?:string[];selector?:RoleSelector};
-export const roleRelationTypes:Readonly<Record<string,readonly string[]>>={
- agent:['typically_does','typical_voice'],
- instrument:['used_for'],
- patient:['typical_patient_of']
-};
+export const roleRelationTypes:Readonly<Record<string,readonly string[]>>={"agent":["typically_does","typical_voice"],"instrument":["used_for"],"patient":["typical_patient_of"],"manner":["typical_manner_of"],"time":["typical_time_of"],"location":["typical_location_of"],"recipient":["typical_recipient_of"],"companion":["typical_companion_of"],"destination":["typical_destination_of"],"source":["typical_source_of"],"material":["typical_material_of"],"food":["typical_food_of"],"result":["typical_result_of"],"experiencer":["typical_experiencer_of"]};
 const ordinary=(e:SpeechEdge)=>e.characteristicness===undefined||e.characteristicness==='characteristic';
 /** No taxonomy-wide inference by default. Inheritance requires explicit
  * permission on the semantic edge and the selector. Theme membership is
  * never a substitute for genus membership. */
 export function createSpeechSemantics(words:readonly Word[],graph?:SpeechGraph){
  if(graph&&(graph.schema!=='semantic_game_graph_v1'||!Array.isArray(graph.relations)))throw Error('Некорректный семантический граф');
- const usable=new Set(words.filter(w=>w.partOfSpeech==='noun'&&w.weight>0&&!w.aliasOf&&!w.dataDisputed).map(w=>w.id));
+ const usable=new Set(words.filter(w=>['noun','adverb'].includes(w.partOfSpeech||'')&&w.weight>0&&!w.aliasOf&&!w.dataDisputed).map(w=>w.id));
+ const wordPos=new Map(words.map(w=>[w.id,w.partOfSpeech]));
+ const eligible=(id:string,role:string)=>usable.has(id)&&wordPos.get(id)===(['manner','time'].includes(role)?'adverb':'noun');
  const children=new Map<string,Set<string>>(),parents=new Map<string,Set<string>>();
  const incoming=new Map<string,SpeechEdge[]>(),outgoing=new Map<string,SpeechEdge[]>();
  for(const e of graph?.relations||[]){
@@ -39,7 +37,7 @@ export function createSpeechSemantics(words:readonly Word[],graph?:SpeechGraph){
  const inheritedAllowed=(e:SpeechEdge,id:string)=>!(e.inherit_exclude_ids||[]).some(block=>up(id).has(block));
  function resolve(verbId:string,role:IndexedRole):string[]{
   const selector=role.selector;
-  if(!selector)return (role.allowed_entry_ids||[]).filter(id=>usable.has(id));
+  if(!selector)return (role.allowed_entry_ids||[]).filter(id=>eligible(id,role.role));
   if(!graph)return [];
   const allowed=roleRelationTypes[role.role]||[];
   const result=new Set<string>(),excluded=new Set(selector.exclude_ids||[]);
@@ -48,7 +46,7 @@ export function createSpeechSemantics(words:readonly Word[],graph?:SpeechGraph){
    for(const e of incoming.get(type+'|'+verbId)||[]){
     if(!ordinary(e))continue;
     const ids=selector.inherit&&e.inherit_to_subtypes?down(e.subject_id):[e.subject_id];
-    for(const id of ids)if(usable.has(id)&&!excluded.has(id)&&inheritedAllowed(e,id)&&(!selector.category_ids?.length||selector.category_ids.some(cat=>up(id).has(cat))))result.add(id);
+    for(const id of ids)if(eligible(id,role.role)&&!excluded.has(id)&&inheritedAllowed(e,id)&&(!selector.category_ids?.length||selector.category_ids.some(cat=>up(id).has(cat))))result.add(id);
    }
   }
   return [...result];

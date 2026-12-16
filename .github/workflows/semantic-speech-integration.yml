@@ -1,0 +1,50 @@
+name: Integrate semantic and phonetic candidates and audit speech
+on:
+  push:
+    branches: ['semantic/expansion-20261216']
+    paths: ['.github/workflows/semantic-speech-integration.yml','scripts/semantic-speech-integration.cjs','src/speech-constructor.ts','src/speech-semantics.ts']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49869817404
+          name: independent-semantic-candidate
+          path: ${{ runner.temp }}/sem
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49782944802
+          name: speech-coverage-candidate-and-reports
+          path: ${{ runner.temp }}/phon
+      - name: Test existing constructor and graph contracts
+        run: node --experimental-strip-types --test tests/speech-constructor.test.ts tests/speech-semantics.test.ts
+      - name: Integrate disjoint changes against identical canonical fingerprint
+        run: |
+          node scripts/semantic-speech-integration.cjs "$RUNNER_TEMP/sem/semantic-candidate" "$RUNNER_TEMP/phon/candidate" "$RUNNER_TEMP/sem/semantic-report.json" "$RUNNER_TEMP/phon/stage-report.json" "$RUNNER_TEMP/combined" "$RUNNER_TEMP/integration-report.json"
+          rm -rf outputs/library-modules
+          cp -a "$RUNNER_TEMP/combined" outputs/library-modules
+          node scripts/sync-runtime.cjs
+          node scripts/check-library-v2.cjs
+      - name: Measure material across every sound
+        run: node --experimental-strip-types scripts/speech-diversity-audit.mts "$RUNNER_TEMP/diversity-report.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integrated-speech-candidate
+          path: |
+            ${{ runner.temp }}/combined
+            ${{ runner.temp }}/integration-report.json
+            ${{ runner.temp }}/diversity-report.json
+          retention-days: 14

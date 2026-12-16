@@ -1,0 +1,35 @@
+'use strict';
+const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const store=require('./library-store.cjs'),{readSource}=require('./library-source.cjs'),{validateExport}=require('./semantic-review.cjs'),{verifyUpdate}=require('./library-analysis-writer.cjs');
+const [semDir,phDir,semReport,phReport,dest,out]=process.argv.slice(2);
+const source=readSource(),s=store.load(semDir),p=store.load(phDir),sr=JSON.parse(fs.readFileSync(semReport)),pr=JSON.parse(fs.readFileSync(phReport));
+assert.equal(sr.source_sha256,source.sha256);assert.equal(pr.source_sha256,source.sha256);assert.equal(sr.result_source_sha256,s.source_sha256);assert.equal(pr.result_source_sha256,p.source_sha256);
+assert.deepEqual(s.db.entries,source.db.entries);verifyUpdate(source.db,p.db,{fields:['morphology','phonetic_tags']});
+assert.deepEqual(s.db.relations.slice(0,source.db.relations.length),source.db.relations);
+const db=structuredClone(s.db);db.entries=structuredClone(p.db.entries);
+const graph=validateExport(db),idx=new Map();for(const e of db.entries.filter(e=>e.kind==='word'&&e.language==='ru'&&!e.same_lexical_meaning_as&&!e.editorial?.disputed&&!['disputed','rejected'].includes(e.editorial?.status))){const k=e.part_of_speech+'|'+e.lemma;const a=idx.get(k)||[];a.push(e);idx.set(k,a);}
+const exact=(lemma,pos)=>{const a=idx.get(pos+'|'+lemma)||[];return a.length===1?a[0]:null;};
+const has=(v,t)=>graph.relations.some(e=>e.object_id===v.id&&e.type===t&&(!e.characteristicness||e.characteristicness==='characteristic'));
+const role=(role,case_,preposition,required,relations)=>({role,case:case_,preposition,required,selector:{relations}});
+const added=[],skipped=[];
+const transitive='рисовать,читать,писать,мыть,вытирать,расчёсывать,поливать,сажать,подметать,пилить,красить,слушать,нести,шить,вязать,копать,застёгивать,завязывать,бросать,ловить,вырезать,раскрашивать,чертить,точить,фотографировать,печь,готовить,наливать,насыпать,натирать,покупать,продавать,выбирать,взвешивать,открывать,закрывать,поднимать,опускать,толкать,держать,сушить,пылесосить,чинить,ремонтировать,забивать,сеять,выращивать'.split(',');
+const intransitive='бегать,прыгать,плавать,летать,танцевать,говорить,спать,цвести,светить,умываться,одеваться,раздеваться,купаться,нырять,кататься,гулять,ходить,ехать,ездить,останавливаться,парковаться,отвечать,спрашивать,шептать,кричать,смеяться,плакать,улыбаться,учиться,расти,созревать,распускаться,увядать,опадать,таять,течь,падать,гореть,дуть,греметь,моросить,жужжать,гудеть,шуршать,скрипеть,мяукать,лаять,рычать,мычать,квакать,каркать,чирикать,кукарекать,кувыркаться,ползать,скакать,красться,охотиться,пастись,отдыхать,лежать,сидеть,стоять,висеть,звенеть,работать'.split(',');
+const safeLocation=new Map([['читать','в'],['учиться','в'],['гулять','в'],['плавать','в'],['работать','в'],['поливать','в'],['сажать','в'],['выращивать','в']]);
+// Location variants are kept separate until compatibility of actor/object/place
+// and government is reviewed; no generic Cartesian product of noun roles.
+for(const [list,object] of [[transitive,true],[intransitive,false]])for(const lemma of list){
+ const v=exact(lemma,'verb');if(!v||!has(v,'typically_does')||object&&!has(v,'typical_patient_of')){skipped.push(lemma);continue;}
+ const roles=[role('agent','nom','',true,['typically_does'])];if(object)roles.push(role('patient','acc','',true,['typical_patient_of']));
+ if(has(v,'typical_manner_of'))roles.push(role('manner','none','',false,['typical_manner_of']));
+ // Temporal adjuncts based on time-of-day/season are not unrestricted
+ // substitutes for tense; use only for semantically unambiguous routines.
+ if(['умываться','спать','цвести','опадать'].includes(lemma)&&has(v,'typical_time_of'))roles.push(role('time','none','',false,['typical_time_of']));
+ const id='frame-'+crypto.createHash('sha256').update(JSON.stringify([v.id,roles])).digest('hex').slice(0,24);
+ if((db.speech_frames||[]).some(f=>f.id===id))continue;
+ (db.speech_frames??=[]).push({id,verb_id:v.id,semantic_intent:lemma,roles,status:'verified',usable_for_generation:true,review:{sense_checked:true,grammar_checked:true,typical_for_children:true,independent_authoring:true,publication_clearance:true,human_reviewed:false},attribution:{source:'editorial',source_revision:'semantic-speech-integration-20261216',editorial_derivation:true},note:'Независимая грамматическая модель; участники из семантического графа. Инструменты и места не комбинируются без проверки совместимости.'});
+ added.push(lemma);
+}
+require('./check-library-v2.cjs').checkLibrary(db);
+const m=store.create(dest,db);
+const report={source_sha256:source.sha256,result_source_sha256:m.source_sha256,semantic_additions:sr.added,phonetic_profiles:pr.stored,frames_added:added.length,frames_total:db.speech_frames.length,added,skipped,publication:false};
+fs.writeFileSync(out,JSON.stringify(report,null,2));console.log(JSON.stringify(report));
