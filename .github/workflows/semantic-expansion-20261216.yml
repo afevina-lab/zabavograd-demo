@@ -2,7 +2,7 @@ name: Mass semantic expansion and source triage
 on:
   push:
     branches: ['semantic/expansion-20261216']
-    paths: ['scripts/semantic-expansion-20261216.cjs','editorial/semantic-expansion-20261216.json','scripts/semantic-review.cjs','.github/workflows/semantic-expansion-20261216.yml']
+    paths: ['scripts/semantic-bulk-triage.cjs','scripts/linguistic-sources.cjs','scripts/ruwordnet-relations.py']
   workflow_dispatch:
 permissions:
   contents: read

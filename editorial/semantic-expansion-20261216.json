@@ -1359,6 +1359,62 @@
       "термометр",
       "",
       "точно"
+    ],
+    [
+      "надевать",
+      "ребёнок,человек",
+      "",
+      "",
+      "",
+      "аккуратно"
+    ],
+    [
+      "снимать",
+      "ребёнок,человек",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "собирать",
+      "ребёнок,садовник",
+      "",
+      "",
+      "сад,лес",
+      "аккуратно"
+    ],
+    [
+      "дарить",
+      "мама,папа,ребёнок",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "покупать",
+      "покупатель",
+      "",
+      "",
+      "магазин",
+      ""
+    ],
+    [
+      "есть",
+      "ребёнок,человек",
+      "",
+      "",
+      "",
+      ""
+    ],
+    [
+      "мыть",
+      "ребёнок,мама,папа",
+      "",
+      "",
+      "",
+      ""
     ]
   ],
   "attributes": [
@@ -2988,5 +3044,338 @@
       "осенью",
       "опадать"
     ]
+  ],
+  "inheritance": [
+    {
+      "root": "фрукт",
+      "type": "typical_patient_of",
+      "target": "есть",
+      "exclude": [
+        "лимон",
+        "лайм",
+        "кокос"
+      ]
+    },
+    {
+      "root": "фрукт",
+      "type": "typical_patient_of",
+      "target": "покупать",
+      "exclude": []
+    },
+    {
+      "root": "фрукт",
+      "type": "typical_patient_of",
+      "target": "продавать",
+      "exclude": []
+    },
+    {
+      "root": "фрукт",
+      "type": "typical_patient_of",
+      "target": "мыть",
+      "exclude": [
+        "кокос"
+      ]
+    },
+    {
+      "root": "фрукт",
+      "type": "typical_patient_of",
+      "target": "резать",
+      "exclude": [
+        "финик",
+        "личи",
+        "кокос",
+        "виноград",
+        "лимон",
+        "лайм"
+      ]
+    },
+    {
+      "root": "овощ",
+      "type": "typical_patient_of",
+      "target": "покупать",
+      "exclude": []
+    },
+    {
+      "root": "овощ",
+      "type": "typical_patient_of",
+      "target": "продавать",
+      "exclude": []
+    },
+    {
+      "root": "овощ",
+      "type": "typical_patient_of",
+      "target": "мыть",
+      "exclude": []
+    },
+    {
+      "root": "овощ",
+      "type": "typical_patient_of",
+      "target": "есть",
+      "exclude": [
+        "чеснок",
+        "лук",
+        "укроп",
+        "петрушка",
+        "хрен"
+      ]
+    },
+    {
+      "root": "овощ",
+      "type": "typical_patient_of",
+      "target": "резать",
+      "exclude": [
+        "фасоль",
+        "горох",
+        "чеснок",
+        "кукуруза",
+        "спаржа",
+        "шпинат",
+        "укроп",
+        "петрушка",
+        "хрен"
+      ]
+    },
+    {
+      "root": "ягода",
+      "type": "typical_patient_of",
+      "target": "покупать",
+      "exclude": []
+    },
+    {
+      "root": "ягода",
+      "type": "typical_patient_of",
+      "target": "продавать",
+      "exclude": []
+    },
+    {
+      "root": "ягода",
+      "type": "typical_patient_of",
+      "target": "собирать",
+      "exclude": []
+    },
+    {
+      "root": "ягода",
+      "type": "typical_patient_of",
+      "target": "есть",
+      "exclude": [
+        "волчья ягода",
+        "бузина",
+        "ландыш",
+        "вороний глаз",
+        "можжевельник",
+        "снежноягодник"
+      ]
+    },
+    {
+      "root": "одежда",
+      "type": "typical_patient_of",
+      "target": "покупать",
+      "exclude": []
+    },
+    {
+      "root": "одежда",
+      "type": "typical_patient_of",
+      "target": "продавать",
+      "exclude": []
+    },
+    {
+      "root": "одежда",
+      "type": "typical_patient_of",
+      "target": "надевать",
+      "exclude": []
+    },
+    {
+      "root": "одежда",
+      "type": "typical_patient_of",
+      "target": "снимать",
+      "exclude": []
+    },
+    {
+      "root": "обувь",
+      "type": "typical_patient_of",
+      "target": "покупать",
+      "exclude": []
+    },
+    {
+      "root": "обувь",
+      "type": "typical_patient_of",
+      "target": "продавать",
+      "exclude": []
+    },
+    {
+      "root": "обувь",
+      "type": "typical_patient_of",
+      "target": "надевать",
+      "exclude": []
+    },
+    {
+      "root": "обувь",
+      "type": "typical_patient_of",
+      "target": "снимать",
+      "exclude": []
+    },
+    {
+      "root": "посуда",
+      "type": "typical_patient_of",
+      "target": "покупать",
+      "exclude": [
+        "одноразовая посуда"
+      ]
+    },
+    {
+      "root": "посуда",
+      "type": "typical_patient_of",
+      "target": "мыть",
+      "exclude": [
+        "одноразовая посуда"
+      ]
+    },
+    {
+      "root": "игрушка",
+      "type": "typical_patient_of",
+      "target": "покупать",
+      "exclude": []
+    },
+    {
+      "root": "игрушка",
+      "type": "typical_patient_of",
+      "target": "продавать",
+      "exclude": []
+    },
+    {
+      "root": "игрушка",
+      "type": "typical_patient_of",
+      "target": "дарить",
+      "exclude": []
+    },
+    {
+      "root": "мебель",
+      "type": "typical_patient_of",
+      "target": "покупать",
+      "exclude": []
+    },
+    {
+      "root": "мебель",
+      "type": "typical_patient_of",
+      "target": "продавать",
+      "exclude": []
+    },
+    {
+      "root": "книга",
+      "type": "typical_patient_of",
+      "target": "читать",
+      "exclude": []
+    },
+    {
+      "root": "книга",
+      "type": "typical_patient_of",
+      "target": "покупать",
+      "exclude": []
+    },
+    {
+      "root": "книга",
+      "type": "typical_patient_of",
+      "target": "продавать",
+      "exclude": []
+    },
+    {
+      "root": "музыкальный инструмент",
+      "type": "typical_patient_of",
+      "target": "покупать",
+      "exclude": []
+    },
+    {
+      "root": "музыкальный инструмент",
+      "type": "typical_patient_of",
+      "target": "продавать",
+      "exclude": []
+    },
+    {
+      "root": "цветок",
+      "type": "typical_patient_of",
+      "target": "поливать",
+      "exclude": []
+    },
+    {
+      "root": "цветок",
+      "type": "typical_patient_of",
+      "target": "сажать",
+      "exclude": []
+    },
+    {
+      "root": "дерево",
+      "type": "typical_patient_of",
+      "target": "сажать",
+      "exclude": []
+    },
+    {
+      "root": "растение",
+      "type": "typically_does",
+      "target": "расти",
+      "exclude": []
+    },
+    {
+      "root": "дерево",
+      "type": "typically_does",
+      "target": "расти",
+      "exclude": []
+    },
+    {
+      "root": "рыба",
+      "type": "typically_does",
+      "target": "плавать",
+      "exclude": []
+    },
+    {
+      "root": "птица",
+      "type": "typically_does",
+      "target": "летать",
+      "exclude": [
+        "страус",
+        "пингвин",
+        "киви",
+        "курица",
+        "петух",
+        "индюк",
+        "индейка",
+        "цыплёнок",
+        "птенец",
+        "утёнок",
+        "гусёнок",
+        "страусёнок"
+      ]
+    },
+    {
+      "root": "хищник",
+      "type": "typically_has_property",
+      "target": "хищный",
+      "exclude": []
+    },
+    {
+      "root": "хвойное дерево",
+      "type": "typically_has_property",
+      "target": "хвойный",
+      "exclude": []
+    },
+    {
+      "root": "зимняя одежда",
+      "type": "typically_has_property",
+      "target": "тёплый",
+      "exclude": []
+    },
+    {
+      "root": "птица",
+      "type": "typically_has_property",
+      "target": "пернатый",
+      "exclude": []
+    },
+    {
+      "root": "хвойное дерево",
+      "type": "typically_has_property",
+      "target": "вечнозелёный",
+      "exclude": [
+        "лиственница"
+      ]
+    }
   ]
 }

@@ -1,8 +1,8 @@
-name: Integrate semantic and phonetic candidates and audit speech
+name: Taxonomy-first semantic refinement and speech integration
 on:
   push:
     branches: ['semantic/expansion-20261216']
-    paths: ['.github/workflows/semantic-speech-integration.yml','scripts/semantic-speech-integration.cjs','src/speech-constructor.ts','src/speech-semantics.ts']
+    paths: ['.github/workflows/semantic-speech-integration.yml','scripts/semantic-speech-integration.cjs','src/speech-constructor.ts','src/speech-semantics.ts','tests/speech-inheritance-number.test.ts']
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,12 +16,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: 49869817404
-          name: independent-semantic-candidate
-          path: ${{ runner.temp }}/sem
+      - name: Rebuild semantic candidate from refined class rules
+        run: |
+          mkdir -p "$RUNNER_TEMP/sem"
+          node scripts/semantic-expansion-20261216.cjs "$RUNNER_TEMP/sem/semantic-candidate" "$RUNNER_TEMP/sem/semantic-report.json"
+          SEMANTIC_CANDIDATE="$RUNNER_TEMP/sem/semantic-candidate" node scripts/semantic-bulk-triage.cjs coverage "$RUNNER_TEMP/sem/coverage.json"
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -29,7 +28,7 @@ jobs:
           name: speech-coverage-candidate-and-reports
           path: ${{ runner.temp }}/phon
       - name: Test existing constructor and graph contracts
-        run: node --experimental-strip-types --test tests/speech-constructor.test.ts tests/speech-semantics.test.ts
+        run: node --experimental-strip-types --test tests/speech-constructor.test.ts tests/speech-semantics.test.ts tests/speech-inheritance-number.test.ts tests/semantic-scopes.test.ts
       - name: Integrate disjoint changes against identical canonical fingerprint
         run: |
           node scripts/semantic-speech-integration.cjs "$RUNNER_TEMP/sem/semantic-candidate" "$RUNNER_TEMP/phon/candidate" "$RUNNER_TEMP/sem/semantic-report.json" "$RUNNER_TEMP/phon/stage-report.json" "$RUNNER_TEMP/combined" "$RUNNER_TEMP/integration-report.json"
@@ -44,6 +43,8 @@ jobs:
         with:
           name: integrated-speech-candidate
           path: |
+            ${{ runner.temp }}/sem/semantic-report.json
+            ${{ runner.temp }}/sem/coverage.json
             ${{ runner.temp }}/combined
             ${{ runner.temp }}/integration-report.json
             ${{ runner.temp }}/diversity-report.json

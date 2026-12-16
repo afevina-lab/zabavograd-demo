@@ -10,15 +10,15 @@ const db=structuredClone(s.db);db.entries=structuredClone(p.db.entries);
 const graph=validateExport(db),idx=new Map();for(const e of db.entries.filter(e=>e.kind==='word'&&e.language==='ru'&&!e.same_lexical_meaning_as&&!e.editorial?.disputed&&!['disputed','rejected'].includes(e.editorial?.status))){const k=e.part_of_speech+'|'+e.lemma;const a=idx.get(k)||[];a.push(e);idx.set(k,a);}
 const exact=(lemma,pos)=>{const a=idx.get(pos+'|'+lemma)||[];return a.length===1?a[0]:null;};
 const has=(v,t)=>graph.relations.some(e=>e.object_id===v.id&&e.type===t&&(!e.characteristicness||e.characteristicness==='characteristic'));
-const role=(role,case_,preposition,required,relations)=>({role,case:case_,preposition,required,selector:{relations}});
+const role=(role,case_,preposition,required,relations)=>({role,case:case_,preposition,required,selector:{relations,inherit:true}});
 const added=[],skipped=[];
-const transitive='рисовать,читать,писать,мыть,вытирать,расчёсывать,поливать,сажать,подметать,пилить,красить,слушать,нести,шить,вязать,копать,застёгивать,завязывать,бросать,ловить,вырезать,раскрашивать,чертить,точить,фотографировать,печь,готовить,наливать,насыпать,натирать,покупать,продавать,выбирать,взвешивать,открывать,закрывать,поднимать,опускать,толкать,держать,сушить,пылесосить,чинить,ремонтировать,забивать,сеять,выращивать'.split(',');
+const transitive='есть,надевать,снимать,дарить,рисовать,читать,писать,мыть,вытирать,расчёсывать,поливать,сажать,подметать,пилить,красить,слушать,нести,шить,вязать,копать,застёгивать,завязывать,бросать,ловить,вырезать,раскрашивать,чертить,точить,фотографировать,печь,готовить,наливать,насыпать,натирать,покупать,продавать,выбирать,взвешивать,открывать,закрывать,поднимать,опускать,толкать,держать,сушить,пылесосить,чинить,ремонтировать,забивать,сеять,выращивать'.split(',');
 const intransitive='бегать,прыгать,плавать,летать,танцевать,говорить,спать,цвести,светить,умываться,одеваться,раздеваться,купаться,нырять,кататься,гулять,ходить,ехать,ездить,останавливаться,парковаться,отвечать,спрашивать,шептать,кричать,смеяться,плакать,улыбаться,учиться,расти,созревать,распускаться,увядать,опадать,таять,течь,падать,гореть,дуть,греметь,моросить,жужжать,гудеть,шуршать,скрипеть,мяукать,лаять,рычать,мычать,квакать,каркать,чирикать,кукарекать,кувыркаться,ползать,скакать,красться,охотиться,пастись,отдыхать,лежать,сидеть,стоять,висеть,звенеть,работать'.split(',');
 const safeLocation=new Map([['читать','в'],['учиться','в'],['гулять','в'],['плавать','в'],['работать','в'],['поливать','в'],['сажать','в'],['выращивать','в']]);
 // Location variants are kept separate until compatibility of actor/object/place
 // and government is reviewed; no generic Cartesian product of noun roles.
 for(const [list,object] of [[transitive,true],[intransitive,false]])for(const lemma of list){
- const v=exact(lemma,'verb');if(!v||!has(v,'typically_does')||object&&!has(v,'typical_patient_of')){skipped.push(lemma);continue;}
+ const v=exact(lemma,'verb');if(!v||(lemma==='есть'&&require('./library-generation-data.cjs').generationData(v).forms.present_3sg!=='ест')||!has(v,'typically_does')||object&&!has(v,'typical_patient_of')){skipped.push(lemma);continue;}
  const roles=[role('agent','nom','',true,['typically_does'])];if(object)roles.push(role('patient','acc','',true,['typical_patient_of']));
  if(has(v,'typical_manner_of'))roles.push(role('manner','none','',false,['typical_manner_of']));
  // Temporal adjuncts based on time-of-day/season are not unrestricted
