@@ -6,7 +6,9 @@
 .v-card[aria-pressed=true]{outline:2px solid var(--ui-accent);outline-offset:1px}
 .v-artwork{width:100%;height:100%;min-height:0;object-fit:var(--v-art-fit,contain)}
 .v-card>span{flex:none;text-align:center;line-height:var(--v-line-copy);overflow-wrap:anywhere}
-.v-card>small,.v-card-surface>small{flex:none;max-width:100%;font-size:clamp(10px,calc(var(--v-card-safe-inset,14px)*.9),var(--v-font-caption));line-height:var(--v-line-copy);text-align:center;overflow-wrap:anywhere}
+.v-card>small,.v-card-surface>small,.v-picture-face>small{flex:none;width:100%;min-width:0;max-width:100%;font-family:var(--v-font-display);font-weight:var(--v-reading-weight);text-align:center}
+.v-caption-text{display:flex;justify-content:center;width:100%;min-width:0;overflow:hidden;white-space:nowrap;word-break:normal;overflow-wrap:normal;hyphens:none}
+.v-caption-text>span{flex:none;line-height:1.2;text-shadow:0 0 2px var(--setup-sheet),0 0 3px var(--setup-sheet)}
 .v-card>.v-bounded-artwork,.v-card-surface>.v-bounded-artwork{flex:1;min-height:0}
 .v-card:disabled{opacity:1;cursor:default}
 .v-card[data-card-key]{width:var(--v-memory-card-width);aspect-ratio:1;padding:0;border:0;border-radius:0;background:none;box-shadow:none;perspective:1000px;overflow:visible}

@@ -1,12 +1,12 @@
 import {memo,useId} from 'react';
 
 /** One 240-unit canvas for the preview, game faces and numbered backs. */
-export const CardSkin=memo(function CardSkin({back=false,className=''}:{back?:boolean;className?:string}){
+export const CardSkin=memo(function CardSkin({back=false,backColor,className=''}:{back?:boolean;backColor?:string;className?:string}){
  const id=useId(),paint=(name:string)=>'url(#'+id+name+')';
- const base='var(--setup-card)',edge='var(--setup-line)',cant='var(--setup-cant)',paper='var(--setup-sheet)';
+ const base=backColor??'var(--setup-card)',edge=backColor?'color-mix(in srgb,'+backColor+' 60%,black)':'var(--setup-line)',cant='var(--setup-cant)',paper='var(--setup-sheet)';
  const mix=(a:string,b:string,p:number)=>'color-mix(in srgb,'+a+' '+(100-p)+'%,'+b+')';
  const deep=mix(base,edge,32),bright=mix(base,'#fff1c8',17),shadow=mix(cant,'#302319',39),light=mix(cant,'#fff9e5',25);
- return <svg className={"v-card-skin "+className} preserveAspectRatio="none" aria-hidden="true" viewBox="0 0 240 242">
+ return <svg className={"v-card-skin "+(backColor?"v-back-color ":"")+className} preserveAspectRatio="none" aria-hidden="true" viewBox="0 0 240 242">
  <defs>
   <linearGradient id={id+'rim'} x2="78%" y2="100%"><stop stopColor={bright}/><stop offset=".17" stopColor={mix(base,'#fff1c8',7)}/><stop offset=".46" stopColor={base}/><stop offset=".76" stopColor={base}/><stop offset="1" stopColor={deep}/></linearGradient>
   <radialGradient id={id+'field'} cx="24%" cy="15%" r="94%"><stop stopColor={back?mix(base,'#fff4d4',13):mix(paper,'#fffdf3',19)}/><stop offset=".6" stopColor={back?base:paper}/><stop offset="1" stopColor={back?mix(base,edge,18):mix(paper,edge,4.5)}/></radialGradient>

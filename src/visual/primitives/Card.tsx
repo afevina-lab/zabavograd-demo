@@ -10,9 +10,9 @@ export function CardButton({framed=true,children,feedback='idle',entering=false,
  const measuredRef=useCardGeometry(ref);
  return <button type="button" {...props} ref={measuredRef} data-requested-surface={surface} data-surface={surface} className={['v-card',className].filter(Boolean).filter((value,index,array)=>array.indexOf(value)===index).join(' ')} data-feedback={feedback} data-entering={entering||undefined}>{framed&&<CardSkin/>}{children}</button>;
 }
-export function CardSurface({back=false,children,feedback='idle',entering=false,surface='picture',ref,className='v-card-surface',...props}:HTMLAttributes<HTMLDivElement>&CardState&{back?:boolean;ref?:Ref<HTMLDivElement>}){
+export function CardSurface({back=false,backColor,children,feedback='idle',entering=false,surface='picture',ref,className='v-card-surface',...props}:HTMLAttributes<HTMLDivElement>&CardState&{back?:boolean;backColor?:string;ref?:Ref<HTMLDivElement>}){
  const measuredRef=useCardGeometry(ref);
- return <div {...props} ref={measuredRef} data-requested-surface={surface} data-surface={surface} className={['v-card-surface',className].filter(Boolean).filter((value,index,array)=>array.indexOf(value)===index).join(' ')} data-feedback={feedback} data-entering={entering||undefined}><CardSkin back={back}/>{children}</div>;
+ return <div {...props} ref={measuredRef} data-requested-surface={surface} data-surface={surface} className={['v-card-surface',className].filter(Boolean).filter((value,index,array)=>array.indexOf(value)===index).join(' ')} data-feedback={feedback} data-entering={entering||undefined}><CardSkin back={back} backColor={backColor}/>{children}</div>;
 }
 export function Card({children,label,selected=false,onClick}:{children:ReactNode;label:string;selected?:boolean;onClick?:()=>void}){
  return <CardButton aria-label={label} aria-pressed={selected} onClick={onClick}>{children}</CardButton>;
