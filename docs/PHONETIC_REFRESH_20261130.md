@@ -11,7 +11,7 @@
 | Цифровые карточки | 0 | 10 |
 | Итого | 1824 | 281 |
 
-Анализатор — nsu-ai/russian_g2p, зафиксированная версия 20305523bfe4ccb632c7538e9a5e925bde54b52e, Accentor без подстановки редакторского ударения и Grapheme2Phoneme. [Настоящий запуск анализатора](https://github.com/afevina-lab/zabavograd-demo/actions/runs/46298727063), [исходные результаты](https://github.com/afevina-lab/zabavograd-demo/blob/library-analysis-result/phonetic-all-20261129-78aa161fb9b4/analysis.json).
+Анализатор — nsu-ai/russian_g2p, зафиксированная версия 20305523bfe4ccb632c7538e9a5e925bde54b52e, Accentor без подстановки редакторского ударения и Grapheme2Phoneme. [Настоящий запуск анализатора](https://github.com/afevina-lab/zabavograd-demo/actions/runs/46298727063), [исходные результаты](https://github.com/afevina-lab/zabavograd-demo/blob/67619cbaca512ba6a0408f88ade71bb6baf89b85/analysis.json).
 
 Обновлены звуковые токены, ударный слог/гласный/буква, число слогов и звуков. Удалены прежние производные фонетические поля и дублирующий машинный разбор, чтобы они не подменяли свежий результат. Результат остаётся машинным с сохранением происхождения; полная методическая проверка всех слов не заявляется. Проверка десяти случайных слов описана в [предыдущем отчёте](PHONETIC_AUDIT_20261129.md): девять разобраны корректно, «правильный» теперь остаётся пустым.
 
