@@ -121,20 +121,19 @@ test('phonetic density uses eligible occurrences of actual inflected forms',()=>
 test('prepositions are neutral for density, matching ones raise priority, and exclusions still apply',()=>{
  const occ={position:'середина',before:'б',after:'о',eligibility:'eligible'};
  const form=(label:string,phonemes:string[],sounds:Word['sounds'])=>({label,weight:100,ageSource:'unknown' as const,phonemes,sounds});
- const apple=word('apple','яблоко','noun',{inflections:{nomn_sing:'яблоко'},phonemes:['й','а','б','л','о','к','о'],sounds:{л:[occ]}});
- const fall=word('fall','упасть','verb',{inflections:{present_3sg:'упало'},formMaterials:{упало:form('упало',['у','п','а','л','о'],{л:[occ]})}});
- const basket=word('basket','лукошко','noun',{inflections:{accs_sing:'лукошко'},phonemes:['л','у','к','о','ш','к','о'],sounds:{л:[{...occ,position:'начало'}]}});
- const neutral=word('in','в','preposition',{phonemes:['в'],sounds:{}});
- const f:SpeechFrame={id:'fall',verb_id:'fall',semantic_intent:'падать в ёмкость',roles:[{role:'agent',case:'nom',preposition:'',required:true,allowed_entry_ids:['apple']},{role:'destination',case:'acc',preposition:'в',required:true,allowed_entry_ids:['basket']}]};
- // The fixture uses an already supplied surface verb form; no new forms are inferred.
- const g=createSpeechConstructor([apple,fall,basket,neutral],data([f]));
+ const squirrel=word('squirrel','белка','noun',{inflections:{nomn_sing:'белка'},phonemes:["б'",'э','л','к','а'],sounds:{л:[occ]}});
+ const climb=word('climb','лазать','verb',{inflections:{present_3sg:'лазает'},formMaterials:{лазает:form('лазает',['л','а','з','а','й','э','т'],{л:[{...occ,position:'начало'}]})}});
+ const trunk=word('trunk','ствол','noun',{inflections:{datv_sing:'стволу'},formMaterials:{стволу:form('стволу',['с','т','в','о','л','у'],{л:[occ]})}});
+ const neutral=word('po','по','preposition',{phonemes:['п','о'],sounds:{п:[{...occ,position:'начало'}]}});
+ const f:SpeechFrame={id:'climb',verb_id:'climb',semantic_intent:'лазать по стволу',roles:[{role:'agent',case:'nom',preposition:'',required:true,allowed_entry_ids:['squirrel']},{role:'location',case:'dat',preposition:'по',required:true,allowed_entry_ids:['trunk']}]};
+ const g=createSpeechConstructor([squirrel,climb,trunk,neutral],data([f]));
  const a=g.generate({kind:'sentence',targetSound:'л',minWords:4,maxWords:4}).items[0];
- assert.equal(a?.text,'Яблоко упало в лукошко.');
+ assert.equal(a?.text,'Белка лазает по стволу.');
  assert.deepEqual(a?.coverage,{words:3,sounds:3,prepositions:1,prepositionSounds:0});
  assert.equal(g.generate({kind:'sentence',targetSound:'л',maxWords:3}).items.length,0);
- assert.equal(g.generate({kind:'sentence',targetSound:'л',excludeSounds:['в']}).items.length,0);
+ assert.equal(g.generate({kind:'sentence',targetSound:'л',excludeSounds:['п']}).items.length,0);
  const father=word('father','папа','noun',{inflections:{nomn_sing:'папа'}});
- const walk=word('walk','пойти','verb',{inflections:{present_3sg:'пойдёт'}});
+ const walk=word('walk','прыгать','verb',{inflections:{present_3sg:'прыгает'}});
  const path=word('path','площадка','noun',{inflections:{datv_sing:'площадке',loct_sing:'площадке'}});
  const po=word('po','по','preposition'),na=word('na','на','preposition');
  const make=(prep:string,c:'dat'|'prep'):SpeechFrame=>({id:prep,verb_id:'walk',semantic_intent:'идти',roles:[{role:'agent',case:'nom',preposition:'',required:true,allowed_entry_ids:['father']},{role:'location',case:c,preposition:prep,required:true,allowed_entry_ids:['path']}]});
