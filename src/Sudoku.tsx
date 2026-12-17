@@ -91,6 +91,7 @@ const {words:library,omit,restore}=useMaterialOmissions(allWords,learning);
  const imageOptions=pictures&&learning.mode!=='math';
  return <div className={`app v-root v-game-screen ${started?'game-active':''}`} {...themeAttributes(theme)} style={visualThemeVars(theme,import.meta.env.BASE_URL)}>
   {!started?<SettingsWindow game="Судоку" layout={{
+  materialLearning:learning,
   clearTask:()=>{setLearning(initialLearning);setFilters(defaultFilters);setManual(null)},
   sample:<GameSample options={learning.mode!=='math'?pictureOptions(pictures,v=>{setPictures(v);setManual(null)}):undefined} game="sudoku" words={selected} mode={pictures?"pictures":"words"} columns={size} rows={size}/>,
    taskSearch:<TaskSearch words={library} onPick={preset=>{setLearning(preset.learning);setFilters({...preset.filters||defaultFilters});setManual(null);setCandidateKey(k=>k+1)}}/>,
