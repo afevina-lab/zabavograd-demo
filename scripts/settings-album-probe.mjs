@@ -61,7 +61,28 @@ export async function verifySettingsAlbum(api){
  await evaluate("document.querySelector('button[aria-label=\"Уменьшить: Количество пар\"]').click()");const quantity=await evaluate("document.querySelector('input[aria-label=\"Количество пар — точное количество\"]').value");await setDifficulty(api,'Сложность материала',2);assert.equal(await evaluate("document.querySelector('input[aria-label=\"Количество пар — точное количество\"]').value"),quantity);
  await showSettingsSection(api,'Правила');await evaluate("[...document.querySelectorAll('.challenge label')].find(e=>e.textContent==='Жизни').querySelector('input').click()");assert(await evaluate("document.querySelector('select[aria-label=\"Списание жизней\"]').value==='mistakes'&&!document.querySelector('select[aria-label=\"Списание жизней\"] option[value=both]')"),'Enabling lives selects automatic errors');assert(await evaluate("document.querySelector('.challenge').tagName==='SECTION'&&!document.querySelector('.challenge summary')"),'Time and lives are always visible');
  await evaluate("[...document.querySelectorAll('.challenge label')].find(e=>e.textContent.startsWith('На время')).querySelector('input').click();document.querySelector('button[aria-label=\"Увеличить: Лимит времени, мин.\"]').click()");const timer=await evaluate("document.querySelector('input[aria-label=\"Лимит времени, мин. — точное количество\"]').value");await setDifficulty(api,'Сложность игры',4);await setThemeChoice(api,(themeIndex+1)%4);assert.equal(await evaluate("document.querySelector('input[aria-label=\"Лимит времени, мин. — точное количество\"]').value"),timer);await setThemeChoice(api,themeIndex);
- await showSettingsSection(api,'Материал');await click('＋ Дополнительные правила');assert(await evaluate("!![...document.querySelectorAll('[data-rule-kind=additional] button')].find(e=>e.offsetWidth&&e.textContent.includes('Новое правило'))"));await click('‹ К параметрам материала');await click('＋ Исключения');assert(await evaluate("!![...document.querySelectorAll('[data-rule-kind=exclusions] button')].find(e=>e.offsetWidth&&e.textContent.includes('Добавить исключение'))"));await click('‹ К параметрам материала');
+ await showSettingsSection(api,'Материал');
+ const pressRule=async selector=>{
+  const query='document.querySelector('+JSON.stringify(selector)+')';
+  await until(query+'?.offsetWidth>0');
+  await evaluate(query+'.click()');
+ };
+ await pressRule('.v-material-editor-links>.v-rule-heading button[aria-label="Добавить условие"]');
+ await until("document.querySelector('.v-task-catalog')?.ariaLabel==='Добавить условие' && !!document.querySelector('.v-task-tile')");
+ for(let depth=0;depth<6&&await evaluate("!!document.querySelector('.v-task-catalog')");depth++){
+  await pressRule(await evaluate("document.querySelector('.v-topic-selection')?'.v-catalog-actions button':'.v-task-tile:not(:disabled)'"));
+ }
+ await until("!!document.querySelector('.v-material-editor-links>.v-rule-choices .v-rule-chip')");
+ await pressRule('.v-exclusions button[aria-label="Добавить исключение"]');
+ assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('.v-exclusion-list>details>summary'),e=>e.textContent)"),['Лексические темы','Буквы','Звуки','Слоговая структура']);
+ await pressRule('.v-exclusion-list details:nth-child(2)>summary');
+ await pressRule('.v-exclusion-options[data-exclude=letter] button');
+ await pressRule('.v-exclusions .v-rule-remove');
+ assert.equal(await evaluate("document.querySelectorAll('.v-rule-chip').length"),1);
+ await pressRule('.v-exclusions .v-rule-heading button');
+ await pressRule('.v-material-editor-links>.v-rule-choices .v-rule-remove');
+ assert.equal(await evaluate("document.querySelectorAll('.v-rule-chip').length"),0);
+ assert.equal(await evaluate("document.querySelector('.v-selected-subtopics span')?.textContent"),'Грибы');
  if(screenshot)await screenshot('album-configured-'+await evaluate('innerWidth'));
  if(await evaluate('innerWidth<=780'))await showSettingsSection(api,'Предпросмотр');
  await evaluate("(()=>{const e=document.querySelector('select[aria-label=Игра]');e.value='matching';e.dispatchEvent(new Event('change',{bubbles:true}))})()");await until("document.querySelector('.v-settings')?.dataset.settingsGame==='matching'");if(await evaluate('innerWidth<=780'))await showSettingsSection(api,'Предпросмотр');await until("document.querySelector('.v-selected-subtopics span')?.textContent==='Грибы'");assert.equal(await evaluate("document.querySelectorAll('.v-difficulty.is-required').length"),0);
