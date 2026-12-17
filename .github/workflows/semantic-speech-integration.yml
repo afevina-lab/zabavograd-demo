@@ -1,4 +1,4 @@
-name: Target-form search, semantic refinement and future tense audit
+name: Russian personal names and speech participant expansion
 on:
   push:
     branches: ['semantic/expansion-20261216']
@@ -16,6 +16,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install existing pinned analyzers and prepare name paradigms
+        run: |
+          python -m pip install --disable-pip-version-check pymorphy3==2.0.6 pymorphy3-dicts-ru==2.4.417150.4580142 dawg-python==0.7.2 lxml==5.3.2
+          git clone --no-checkout https://github.com/nsu-ai/russian_g2p.git "$RUNNER_TEMP/g2p"
+          git -C "$RUNNER_TEMP/g2p" checkout --detach 20305523bfe4ccb632c7538e9a5e925bde54b52e
+          PYTHONPATH="$RUNNER_TEMP/g2p" python scripts/speech-name-profiles.py editorial/speech-names.json "$RUNNER_TEMP/name-profiles.json"
       - name: Rebuild semantic candidate from refined class rules
         run: |
           mkdir -p "$RUNNER_TEMP/sem"
@@ -28,10 +37,10 @@ jobs:
           name: speech-coverage-candidate-and-reports
           path: ${{ runner.temp }}/phon
       - name: Test existing constructor and graph contracts
-        run: node --experimental-strip-types --test tests/speech-constructor.test.ts tests/speech-semantics.test.ts tests/speech-inheritance-number.test.ts tests/semantic-scopes.test.ts tests/speech-diagnostics.test.ts tests/speech-target-search.test.ts
+        run: node --experimental-strip-types --test tests/speech-constructor.test.ts tests/speech-semantics.test.ts tests/speech-inheritance-number.test.ts tests/semantic-scopes.test.ts tests/speech-diagnostics.test.ts tests/speech-target-search.test.ts tests/speech-names.test.ts
       - name: Integrate disjoint changes against identical canonical fingerprint
         run: |
-          node scripts/semantic-speech-integration.cjs "$RUNNER_TEMP/sem/semantic-candidate" "$RUNNER_TEMP/phon/candidate" "$RUNNER_TEMP/sem/semantic-report.json" "$RUNNER_TEMP/phon/stage-report.json" "$RUNNER_TEMP/combined" "$RUNNER_TEMP/integration-report.json"
+          SPEECH_NAME_PROFILES="$RUNNER_TEMP/name-profiles.json" node scripts/semantic-speech-integration.cjs "$RUNNER_TEMP/sem/semantic-candidate" "$RUNNER_TEMP/phon/candidate" "$RUNNER_TEMP/sem/semantic-report.json" "$RUNNER_TEMP/phon/stage-report.json" "$RUNNER_TEMP/combined" "$RUNNER_TEMP/integration-report.json"
           rm -rf outputs/library-modules
           cp -a "$RUNNER_TEMP/combined" outputs/library-modules
           node scripts/sync-runtime.cjs
@@ -48,6 +57,7 @@ jobs:
             ${{ runner.temp }}/sem/semantic-report.json
             ${{ runner.temp }}/sem/coverage.json
             ${{ runner.temp }}/combined
+            ${{ runner.temp }}/name-profiles.json
             ${{ runner.temp }}/integration-report.json
             ${{ runner.temp }}/diagnostics.json
             ${{ runner.temp }}/diversity-report.json

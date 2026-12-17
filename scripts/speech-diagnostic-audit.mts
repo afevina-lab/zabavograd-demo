@@ -10,7 +10,7 @@ const allFrames=[...frames.values()],allGraph={...graph,relations:[...relations.
 const semantic=createSpeechSemantics(words,allGraph),generator=createSpeechConstructor(words,{...base,frames:allFrames},allGraph);
 const byId=new Map<string,any>(words.map((w:any)=>[w.id,w]));
 const soundKey=(s:string)=>['й','ч','щ'].includes(s)?s+"'":s;
-const valid=(w:any)=>w&&w.weight>0&&!w.aliasOf&&!w.dataDisputed;
+const valid=(w:any)=>w&&(w.weight>0||w.speechName?.usage==='child_speech_participant')&&!w.aliasOf&&!w.dataDisputed;
 const lex=words.filter(valid);
 const raw=new Map<string,Set<string>>(),eligible=new Map<string,Set<string>>(),eligibleForms=new Map<string,Set<string>>(),reasons:Record<string,Record<string,number>>={};
 function push(map:Map<string,Set<string>>,s:string,id:string){const a=map.get(s)||new Set();a.add(id);map.set(s,a);}

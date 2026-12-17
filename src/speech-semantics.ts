@@ -12,8 +12,14 @@ const ordinary=(e:SpeechEdge)=>e.characteristicness===undefined||e.characteristi
  * never a substitute for genus membership. */
 export function createSpeechSemantics(words:readonly Word[],graph?:SpeechGraph){
  if(graph&&(graph.schema!=='semantic_game_graph_v1'||!Array.isArray(graph.relations)))throw Error('Некорректный семантический граф');
- const usable=new Set(words.filter(w=>['noun','adverb'].includes(w.partOfSpeech||'')&&w.weight>0&&!w.aliasOf&&!w.dataDisputed).map(w=>w.id));
+ const usable=new Set(words.filter(w=>['noun','adverb'].includes(w.partOfSpeech||'')&&(w.weight>0||w.speechName?.usage==='child_speech_participant')&&!w.aliasOf&&!w.dataDisputed).map(w=>w.id));
  const wordPos=new Map(words.map(w=>[w.id,w.partOfSpeech]));
+ const wordIndex=new Map(words.map(w=>[w.id,w]));
+ const nameSources=new Map<string,Set<string>>();
+ const genericChildren=words.filter(w=>usable.has(w.id)&&!w.speechName&&w.partOfSpeech==='noun'&&['ребёнок','ребенок','мальчик','девочка','малыш'].includes(w.label.toLocaleLowerCase('ru')));
+ for(const w of words.filter(w=>usable.has(w.id)&&w.speechName?.usage==='child_speech_participant')){const ids=genericChildren.filter(g=>['ребёнок','ребенок'].includes(g.label.toLocaleLowerCase('ru'))||(['мальчик','малыш'].includes(g.label)&&w.speechName!.gender==='masc')||g.label==='девочка'&&w.speechName!.gender==='femn').map(g=>g.id);nameSources.set(w.id,new Set(ids));}
+ const namesAllowed=(role:string)=>['agent','patient','recipient','companion','experiencer'].includes(role);
+ function withNames(ids:string[],role:IndexedRole){if(!namesAllowed(role.role))return ids;const source=new Set(ids),out=new Set(ids),blocked=new Set(role.selector?.exclude_ids||[]);for(const [name,parents] of nameSources)if(!blocked.has(name)&&[...parents].some(id=>source.has(id)))out.add(name);return [...out];}
  const eligible=(id:string,role:string)=>usable.has(id)&&wordPos.get(id)===(['manner','time'].includes(role)?'adverb':'noun');
  const children=new Map<string,Set<string>>(),parents=new Map<string,Set<string>>();
  const incoming=new Map<string,SpeechEdge[]>(),outgoing=new Map<string,SpeechEdge[]>();
@@ -37,7 +43,7 @@ export function createSpeechSemantics(words:readonly Word[],graph?:SpeechGraph){
  const inheritedAllowed=(e:SpeechEdge,id:string)=>!(e.inherit_exclude_ids||[]).some(block=>up(id).has(block));
  function resolve(verbId:string,role:IndexedRole):string[]{
   const selector=role.selector;
-  if(!selector)return (role.allowed_entry_ids||[]).filter(id=>eligible(id,role.role));
+  if(!selector)return withNames((role.allowed_entry_ids||[]).filter(id=>eligible(id,role.role)),role);
   if(!graph)return [];
   const allowed=roleRelationTypes[role.role]||[];
   const result=new Set<string>(),excluded=new Set(selector.exclude_ids||[]);
@@ -49,7 +55,7 @@ export function createSpeechSemantics(words:readonly Word[],graph?:SpeechGraph){
     for(const id of ids)if(eligible(id,role.role)&&!excluded.has(id)&&inheritedAllowed(e,id)&&(!selector.category_ids?.length||selector.category_ids.some(cat=>up(id).has(cat))))result.add(id);
    }
   }
-  return [...result];
+  return withNames([...result],role);
  }
  function constraintEdges(verbId:string,c:RoleConstraint,from:string,to:string){
   return (outgoing.get(c.relation+'|'+from)||[]).filter(e=>ordinary(e)&&(!c.action_scoped||e.action_ids?.includes(verbId))&&(e.object_id===to||c.inherit_target&&e.inherit_to_subtypes&&up(to).has(e.object_id)&&inheritedAllowed(e,to)));
@@ -66,7 +72,7 @@ export function createSpeechSemantics(words:readonly Word[],graph?:SpeechGraph){
   const result=new Set<string>();
   for(const role of roles){const id=selected.get(role.role);if(!id||!role.selector)continue;
    for(const type of role.selector.relations)for(const e of incoming.get(type+'|'+verbId)||[]){
-    if(ordinary(e)&&inheritedAllowed(e,id)&&(e.subject_id===id||role.selector.inherit&&e.inherit_to_subtypes&&up(id).has(e.subject_id)))result.add(e.id);
+    if(ordinary(e)&&[id,...(namesAllowed(role.role)?nameSources.get(id)||[]:[])].some(source=>inheritedAllowed(e,source)&&(e.subject_id===source||role.selector!.inherit&&e.inherit_to_subtypes&&up(source).has(e.subject_id))))result.add(e.id);
    }
   }
   for(const c of constraints){const from=selected.get(c.from_role),to=selected.get(c.to_role);if(from&&to)for(const e of constraintEdges(verbId,c,from,to))result.add(e.id);}

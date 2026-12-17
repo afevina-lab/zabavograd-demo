@@ -84,7 +84,8 @@ if(!auxiliaryMatches.length){
  auxiliaryReport={status:'one_service_lemma_added',id,forms:Object.keys(forms).length,phonetic_profiles:Object.keys(phon).length};
 }
 
+const nameReport=process.env.SPEECH_NAME_PROFILES?require('./speech-name-stage.cjs').stage(db,process.env.SPEECH_NAME_PROFILES):null;
 require('./check-library-v2.cjs').checkLibrary(db);
 const m=store.create(dest,db);
-const report={source_sha256:source.sha256,result_source_sha256:m.source_sha256,semantic_additions:sr.added,phonetic_profiles:pr.stored,frames_added:added.length+spatialAdded.length,spatial_frames:spatialAdded.length,frames_total:db.speech_frames.length,added,skipped,auxiliary:auxiliaryReport,spatial_added:spatialAdded,spatial_skipped:spatialSkipped,publication:false};
+const report={source_sha256:source.sha256,result_source_sha256:m.source_sha256,semantic_additions:sr.added,phonetic_profiles:pr.stored,frames_added:added.length+spatialAdded.length,spatial_frames:spatialAdded.length,frames_total:db.speech_frames.length,added,skipped,auxiliary:auxiliaryReport,names:nameReport,spatial_added:spatialAdded,spatial_skipped:spatialSkipped,publication:false};
 fs.writeFileSync(out,JSON.stringify(report,null,2));console.log(JSON.stringify(report));

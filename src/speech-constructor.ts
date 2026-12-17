@@ -12,7 +12,7 @@ const cases={nom:'nomn',gen:'gent',dat:'datv',acc:'accs',ins:'ablt',prep:'loct'}
 const genders:Record<string,string>={'м':'masc','ж':'femn','ср':'neut',masc:'masc',femn:'femn',neut:'neut'};
 const norm=(s:string)=>s.normalize('NFC').toLocaleLowerCase('ru').replace(/\u0301/g,'');
 const canonicalSound=(s:string)=>['й','ч','щ'].includes(s)?s+"'":s;
-const usable=(w:Word|undefined):w is Word=>!!w&&w.weight>0&&!w.dataDisputed&&!w.aliasOf;
+const usable=(w:Word|undefined):w is Word=>!!w&&(w.weight>0||w.speechName?.usage==='child_speech_participant')&&!w.dataDisputed&&!w.aliasOf;
 const noun=(w:Word|undefined):w is Word=>usable(w)&&w.partOfSpeech==='noun';
 const verb=(w:Word|undefined):w is Word=>usable(w)&&w.partOfSpeech==='verb';
 const adj=(w:Word|undefined):w is Word=>usable(w)&&w.partOfSpeech==='adjective';
@@ -32,6 +32,7 @@ function nominal(w:Word,r:SpeechRole['case'],role:string,requested?:'sing'|'plur
  const t=token(w,loc2||w.inflections?.[cases[r]+'_'+number],role);return t?{...t,gramCase:r,number}:undefined;
 }
 function nominalNumbers(w:Word):('sing'|'plur')[]{
+ if(w.speechName)return ['sing'];
  const base=(w.grammar?.surface as {number?:string}|undefined)?.number==='plur'||!w.inflections?.nomn_sing&&!!w.inflections?.nomn_plur?'plur':'sing';
  return w.autoQuantityAllowed===true&&w.inflections?.nomn_sing&&w.inflections?.nomn_plur?[base,base==='sing'?'plur':'sing']:[base];
 }
@@ -51,6 +52,9 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,
  if(data.schema!=='speech_frames_game_v1'||!Array.isArray(data.frames))throw Error('Некорректные грамматические рамки');
  const index=new Map(words.map(w=>[w.id,w]));
  const semantic=createSpeechSemantics(words,graph);
+ const participantKey=(id:string)=>{const w=index.get(id);return w?.speechName?'name-family:'+w.speechName.family:id;};
+ const samePerson=(id:string,used:ReadonlySet<string>)=>{if(used.has(id))return true;const w=index.get(id);return !!w?.speechName&&[...used].some(other=>{const o=index.get(other);return !!o?.speechName&&(participantKey(other)===participantKey(id)||norm(o.label)===norm(w.label));});};
+ const nameRank=(id:string)=>index.get(id)?.speechName?.style==='short'?1:index.get(id)?.speechName?2:0;
  const pools=new Map(data.frames.map(f=>[f.id,new Map(f.roles.map(r=>[r.role,semantic.resolve(f.verb_id,r)]))]));
  const preps=new Map<string,Word[]>();
  for(const w of words)if(usable(w)&&w.partOfSpeech==='preposition'){
@@ -140,7 +144,7 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,
       const tokens=[...(p?[p]:[]),t];out.push({tokens,id,gain:planner.sum(tokens)});
      }
     }
-    if(planner.targeted)out.sort((a,b)=>planner.rank(b.gain)-planner.rank(a.gain));
+    if(planner.targeted)out.sort((a,b)=>planner.rank(b.gain)-planner.rank(a.gain)||nameRank(a.id||'')-nameRank(b.id||''));
     return out;
    });
    if(choices.some(x=>!x.length)){record('frame_missing_required_surface_form');if(!planner.targeted)yield null;return;}
@@ -184,7 +188,7 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,
      yield {kind,text:format(tokens,kind),tokens,frameId:frame.id,model:'frame',tense,number,relationIds:semantic.explain(frame.verb_id,frame.roles,frame.constraints||[],selected)};return;
     }
     for(const c of choices[at]){
-     if(c.id&&used.has(c.id)){record('duplicate_participant');if(!planner.targeted)yield null;continue;}
+     if(c.id&&samePerson(c.id,used)){record('duplicate_participant');if(!planner.targeted)yield null;continue;}
      const nextGain=plus(gain,c.gain);
      if(!planner.possible(plus(nextGain,suffix[at+1]))){record('surface_prefix_density_pruned');continue;}
      const next=[...tokens,...c.tokens];
@@ -292,7 +296,7 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,
    const letters=(options.targetLetters||[]).map(norm),excludedLetters=(options.excludeLetters||[]).map(norm),alphabet=new Set((options.allowedLetters||[]).map(norm));
    const targeted=targets.length>0||letters.length>0,ranked=targeted||options.diverse;
    const diagnostics:Record<string,number>={};const tick=(k:string,n=1)=>{if(options.diagnose)diagnostics[k]=(diagnostics[k]||0)+n;};
-   const items:SpeechItem[]=[],seen=new Set<string>(),groups=new Map<string,{items:SpeechItem[];count:number;score:number;bonus:number}>();let attempts=0,random=(options.seed??0)|0;
+   const items:SpeechItem[]=[],seen=new Set<string>(),groups=new Map<string,{items:SpeechItem[];count:number;score:number;bonus:number;nameStyle:number}>();let attempts=0,random=(options.seed??0)|0;
    const rand=()=>{random=(Math.imul(random,1664525)+1013904223)|0;return (random>>>0)/4294967296;};
    const min=Math.max(2,options.minWords??2),max=Math.max(min,options.maxWords??12);
    const matchTargets=(values:readonly string[],match:(v:string)=>boolean)=>!values.length||(options.allTargets?values.every(match):values.some(match));
@@ -339,7 +343,8 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,
       if(!ranked)items.push(result);else{
        // Keep diverse models within each density tier, never let a lower tier
        // displace a higher one. Inspect the entire bounded search when targeted.
-       const groupKey=score+'|'+bonus+'|'+(item.tokens.find(t=>t.role==='verb')?.entryId||'nominal')+'|'+(item.frameId||item.model||'other')+'|'+(item.tense||'none'),group=groups.get(groupKey)||{items:[],count:0,score,bonus};
+       const nameStyle=item.tokens.some(t=>{const n=index.get(t.entryId)?.speechName;return n&&n.style!=='short';})?1:0;
+       const groupKey=score+'|'+bonus+'|'+nameStyle+'|'+(item.tokens.find(t=>t.role==='verb')?.entryId||'nominal')+'|'+(item.frameId||item.model||'other')+'|'+(item.tense||'none'),group=groups.get(groupKey)||{items:[],count:0,score,bonus,nameStyle};
        group.count++;if(group.items.length<limit)group.items.push(result);else{const at=Math.floor(rand()*group.count);if(at<limit)group.items[at]=result;}groups.set(groupKey,group);
       }
      }
@@ -347,9 +352,9 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,
     }
    }
    if(ranked){
-    const tiers=[...new Map([...groups.values()].map(g=>[g.score+'|'+g.bonus,{score:g.score,bonus:g.bonus}])).values()].sort((a,b)=>b.score-a.score||b.bonus-a.bonus);
-    for(const {score,bonus} of tiers){
-     const streams=shuffled([...groups.values()].filter(g=>g.score===score&&g.bonus===bonus),options.seed??0).map(g=>shuffled(g.items,options.seed??0));
+    const tiers=[...new Map([...groups.values()].map(g=>[g.score+'|'+g.bonus+'|'+g.nameStyle,{score:g.score,bonus:g.bonus,nameStyle:g.nameStyle}])).values()].sort((a,b)=>b.score-a.score||b.bonus-a.bonus||a.nameStyle-b.nameStyle);
+    for(const {score,bonus,nameStyle} of tiers){
+     const streams=shuffled([...groups.values()].filter(g=>g.score===score&&g.bonus===bonus&&g.nameStyle===nameStyle),options.seed??0).map(g=>shuffled(g.items,options.seed??0));
      for(let i=0;items.length<limit&&streams.some(s=>i<s.length);i++)for(const s of streams){if(i<s.length)items.push(s[i]);if(items.length>=limit)break;}
      if(items.length>=limit)break;
     }
