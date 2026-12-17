@@ -14,7 +14,7 @@ export const positions=['начало','середина','конец','посл
 export type SoundOccurrence=MaterialSoundOccurrence;
 export type SoundPreference='exclude'|'neutral'|'prefer';
 export type SoundRule={allowAssimilation?:boolean;allowLetterMismatch?:boolean;allowWrittenTarget?:boolean;repeatPreference?:SoundPreference;clusterPreference?:SoundPreference;positions:string[];clusters:string[]|null;clusterDirections?:('before'|'after')[];atLeastTwo?:boolean;excludeMultiple?:boolean;searchClusters?:'any'|'only'|'without'};
-export type Learning={distractorMode?:'similar'|'varied';gameDifficulty?:1|2|3|4|5|6;gameDifficultyResolved?:1|2|3|4|5;materialDifficulty?:MaterialDifficulty;math?:Partial<MathSettings>;targetSlots?:Partial<Record<Pattern,number[]>>;reading?:Partial<ReadingOptions>;contentKinds?:ContentKind[];syllablePatterns?:Pattern[];syllableChainLength?:number;categoryPaths?:string[];categoryPathsExact?:boolean;exercise?:ExerciseOptions;mode:'exercise'|'any'|'lexical'|'automation'|'differentiation'|'structure'|'search'|'reading'|'math';searchTarget?:'sound'|'letter';sounds:string[];rules:Record<string,SoundRule>;preferShared:boolean;sharedSoundPreference?:SoundPreference;excludedSounds?:string[];exclusionsEdited?:boolean;topics?:string[];subtopics?:Record<string,string[]>;additional?:{learning:Learning;filters:Filters}[];exclusions?:{learning:Learning;filters:Filters}[];selectionMode?:'automatic'|'approved';approvedWordIds?:string[]};
+export type Learning={distractorMode?:'similar'|'varied';gameDifficulty?:1|2|3|4|5|6;gameDifficultyResolved?:1|2|3|4|5;materialDifficulty?:MaterialDifficulty;math?:Partial<MathSettings>;targetSlots?:Partial<Record<Pattern,number[]>>;reading?:Partial<ReadingOptions>;contentKinds?:ContentKind[];syllablePatterns?:Pattern[];syllableChainLength?:number;categoryPaths?:string[];categoryPathsExact?:boolean;exercise?:ExerciseOptions;mode:'exercise'|'any'|'lexical'|'automation'|'differentiation'|'structure'|'search'|'reading'|'math';searchTarget?:'sound'|'letter';sounds:string[];rules:Record<string,SoundRule>;preferShared:boolean;sharedSoundPreference?:SoundPreference;excludedSounds?:string[];exclusionsEdited?:boolean;topics?:string[];subtopics?:Record<string,string[]>;additional?:{learning:Learning;filters:Filters;title?:string}[];exclusions?:{learning:Learning;filters:Filters;excludeBy?:'topic'|'letter'|'sound'|'structure'}[];selectionMode?:'automatic'|'approved';approvedWordIds?:string[]};
 export const initialLearning:Learning={materialDifficulty:6,mode:'any',sounds:[],rules:{},preferShared:false,excludedSounds:[]};
 export const defaultSoundRule=(mode:Learning['mode']):SoundRule=>({
   positions:mode==='search'?['начало','середина','конец']:['начало','середина','конец','после согласного','перед согласным'],
@@ -142,7 +142,11 @@ export function learningPool(words:Word[],f:Filters,l:Learning,automatic=true){
  const approved=l.selectionMode==='approved'?new Set((l.approvedWordIds||[]).map(id=>aliases.get(id)??id)):null;
  const profile=(w:Word)=>attachMaterialProfile(w,profileLearning);
  const selected=(w:Word)=>isCanonicalMaterial(w)&&(!approved||approved.has(w.formOf??w.id))&&(manual||canSelectAutomatically(w));
- const inCategory=(w:Word)=>!l.categoryPaths?.length||matchesTopicSelection(w.categories,l.categoryPaths!,l.categoryPathsExact);
+ // Secondary lexical choices from the catalog use paths, just like the primary topic.
+ // Let matchesMaterial apply the union and the common exclusions to both.
+ const extraTopics=l.mode==='lexical'?l.additional?.filter(r=>r.learning.mode==='lexical'):undefined;
+ const inCategory=(w:Word)=>!l.categoryPaths?.length||matchesTopicSelection(w.categories,l.categoryPaths,l.categoryPathsExact)
+  ||extraTopics?.some(({learning:r})=>matchesTopicSelection(w.categories,r.categoryPaths??[],r.categoryPathsExact))===true;
  if(l.mode==='exercise'){
   if(!l.exercise)return [];
   const material=words.filter(w=>selected(w)&&inCategory(w)).map(profile).filter(withinMaterialLevel);

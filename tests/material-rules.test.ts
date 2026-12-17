@@ -41,3 +41,15 @@ test('target phoneme removes only its own prohibition and keeps the other forbid
  assert.deepEqual(selected.sounds,["в'"]);
  assert.deepEqual(selected.excludedSounds,['р',"р'"]);
 });
+
+test('a second catalog topic contributes its words and shares all four exclusions',()=>{
+ const topic=(path:string):Learning=>({...initialLearning,mode:'lexical',categoryPaths:[path],categoryPathsExact:true});
+ const source=words.map(w=>({...w,categories:[w.topic],letters:{а:w.id==='a'?[{position:'начало'}]:[]}}));
+ const main:Learning={...topic('Фрукты'),additional:[{learning:topic('Ягоды'),filters:defaultFilters}]};
+ const ids=(exclusions:Learning['exclusions'])=>learningPool(source,defaultFilters,{...main,exclusions}).map(w=>w.id);
+ assert.deepEqual(ids([]),['a','b']);
+ assert.deepEqual(ids([{excludeBy:'topic',learning:topic('Ягоды'),filters:defaultFilters}]),['a']);
+ assert.deepEqual(ids([{excludeBy:'structure',learning:{...initialLearning,mode:'structure'},filters:{...defaultFilters,types:[2],untyped:false}}]),['a']);
+ assert.deepEqual(ids([{excludeBy:'letter',learning:{...initialLearning,mode:'search',searchTarget:'letter',sounds:['а']},filters:defaultFilters}]),['b']);
+ assert.deepEqual(ids([{excludeBy:'sound',learning:{...initialLearning,mode:'search',searchTarget:'sound',sounds:['р']},filters:defaultFilters}]),[]);
+});
