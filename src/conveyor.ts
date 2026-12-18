@@ -6,19 +6,19 @@ import {alphabet} from './reading.ts';
 import {balancedPick,containsExcludedSound,typicalConfusions,type Learning} from './learning.ts';
 import {pickDistractors,partitionDifferentiation,pickUniqueMaterial} from './task-material-policy.ts';
 import {distinctCaptions} from './material-policy.ts';
-export type ConveyorLevel='easy'|'medium'|'hard';
+export type ConveyorLevel='very-slow'|'slow'|'easy'|'medium'|'hard';
 export type ConveyorCard={id:string;text:string;word?:Word;selectionWord?:Word;expected:boolean;original?:string;targetSound?:string};
 export type MovingCard={card:ConveyorCard;position:number;answered:boolean;correct?:boolean;feedbackLeft?:number;exitSpeed?:number};
 export type ConveyorState={cards:MovingCard[];next:number;finished:boolean;correct:number;marked:number;missed:number};
-export function conveyorSpeed(level:ConveyorLevel,progress:number,conditional=true){return (level==='easy'?.09:level==='medium'?.035:.065)*(conditional?1:2)*(level==='easy'?1:1+Math.min(.5,Math.max(0,progress)*.5));}
+export function conveyorSpeed(level:ConveyorLevel,progress:number,conditional=true){return (level==='very-slow'?.012:level==='slow'?.022:level==='easy'?.028:level==='medium'?.035:.065)*(conditional?1:2)*(level==='easy'?1:1+Math.min(.5,Math.max(0,progress)*.5));}
 export function startConveyor(deck:ConveyorCard[]):ConveyorState{return {cards:deck.length?[{card:deck[0],position:0,answered:false}]:[],next:Math.min(1,deck.length),finished:!deck.length,correct:0,marked:0,missed:0};}
-export function stepConveyor(state:ConveyorState,deck:ConveyorCard[],level:ConveyorLevel,seconds:number,conditional=true):ConveyorState{
+export function stepConveyor(state:ConveyorState,deck:ConveyorCard[],level:ConveyorLevel,seconds:number,conditional=true,stopCenter=level==='easy'):ConveyorState{
  if(state.finished)return state;
  const speed=conveyorSpeed(level,deck.length<=1?0:(state.next-1)/(deck.length-1),conditional),delta=Math.max(0,Math.min(seconds,.1))*speed;
  let crossed=false,missed=state.missed;
- const cards:MovingCard[]=state.cards.map(item=>{const dt=Math.max(0,Math.min(seconds,.1));const feedbackLeft=Math.max(0,(item.feedbackLeft||0)-dt);const exitSpeed=item.answered?(item.exitSpeed||.25)+dt*3:0;let position=item.position+(item.answered?(feedbackLeft>0?0:dt*exitSpeed):delta);if(!item.answered&&item.position<.5&&position>=.5)crossed=true;if(level==='easy'&&!item.answered)position=Math.min(.5,position);return {...item,position,exitSpeed,feedbackLeft};}).filter(item=>{if(item.position>1.15){if(!item.answered)missed++;return false}return true});
+ const cards:MovingCard[]=state.cards.map(item=>{const dt=Math.max(0,Math.min(seconds,.1));const feedbackLeft=Math.max(0,(item.feedbackLeft||0)-dt);const exitSpeed=item.answered?(item.exitSpeed||.25)+dt*3:0;let position=item.position+(item.answered?(feedbackLeft>0?0:dt*exitSpeed):delta);if(!item.answered&&item.position<.5&&position>=.5)crossed=true;if(stopCenter&&!item.answered)position=Math.min(.5,position);return {...item,position,exitSpeed,feedbackLeft};}).filter(item=>{if(item.position>1.15){if(!item.answered)missed++;return false}return true});
  let next=state.next;
- if(next<deck.length&&((level!=='easy'&&(crossed||!cards.some(item=>!item.answered&&item.position<.5)))||(level==='easy'&&!cards.length))){cards.push({card:deck[next++],position:0,answered:false});}
+ if(next<deck.length&&((!stopCenter&&(crossed||!cards.some(item=>!item.answered&&item.position<.5)))||(stopCenter&&!cards.length))){cards.push({card:deck[next++],position:0,answered:false});}
  return {...state,cards,next,missed,finished:next===deck.length&&!cards.length};
 }
 export function conveyorTarget(state:ConveyorState){return state.cards.find(item=>!item.answered);}

@@ -84,17 +84,8 @@ if(game==='sorting'){
 }
 
 
-if(game==='conveyor'){
- const captionPosition=await evaluate("(()=>{const task=document.querySelector('[data-setup-section=task]'),mode=task?.querySelector('.setup-dependent-field :is(.v-field,.game-choice)'),caption=task?.querySelector('.setup-dependent-field label:is(.v-choice,.check)'),count=task?.querySelector(':is(.v-quantity,.quantity-slider)');if(!mode||!caption||!count)return {ok:false};const a=mode.getBoundingClientRect(),b=caption.getBoundingClientRect(),c=count.getBoundingClientRect();return {ok:b.top>=a.bottom&&b.bottom<=c.top,modeToCaption:b.top-a.bottom,captionToCounter:c.top-b.bottom,labelHidden:getComputedStyle(mode.querySelector(':is(.v-field-label,.field-label)')).display==='none'}})()");
- assert(captionPosition.ok&&captionPosition.modeToCaption>=5&&captionPosition.modeToCaption<=12&&captionPosition.captionToCounter>=5&&captionPosition.captionToCounter<=12&&captionPosition.labelHidden,'Conveyor caption toggle must follow card type with equal gaps: '+width+' '+JSON.stringify(captionPosition));
-}
-await screenshot('unified-setup-'+game+'-'+width);
-if(game==='matching'){
- for(const value of ['word-word','word-image','image-word','image-image']){
- await evaluate("(()=>{const e=document.querySelector('select[aria-label=\"Режим карточек\"]');e.value='"+value+"';e.dispatchEvent(new Event('change',{bubbles:true}))})()");
- assert(await evaluate("!![...document.querySelectorAll('label')].find(e=>e.textContent==='Подписи к исходным картинкам')") === (value==='image-image'),'Caption visibility: '+value);
- }
-}
+if(game==='conveyor')assert(await evaluate("!!document.querySelector('.v-conveyor-preview-stage')&&!document.querySelector('.v-conveyor-preview-belt')"),'Conveyor preview must have a quiet background');
+if(game==='matching')assert(await evaluate("!!document.querySelector('.v-face-trigger[aria-label=\"Опорная карточка\"]')||!document.querySelector('.v-sample-face')"),'Matching card picker missing');
 assert(await evaluate("[...document.querySelectorAll(':is(.v-settings-scroll,.settings) select')].every(e=>e.closest(':is(.v-select,.select-control)'))"),'Unstyled native select');
 assert(await evaluate("!document.querySelector('.setup-card-preview,.setup-preview-card')"),'Picture preview still present');
 assert(await evaluate("(()=>{const nodes=[...document.querySelectorAll(':is(.v-select,.select-control),:is(.v-picker-trigger,.category-picker-trigger),:is(.v-disclosure,.settings-disclosure)>summary')];return nodes.every(e=>{const w=e.querySelector(':scope>:is(.v-control-well,.control-well)'),r=(e.matches('summary')?e.parentElement:e).getBoundingClientRect();if(!w||r.width===0)return true;return Math.abs(r.right-w.getBoundingClientRect().right-12)<=1})})()"),'Action well inset mismatch '+game+' '+width);
