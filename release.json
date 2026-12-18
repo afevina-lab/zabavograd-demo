@@ -1,5 +1,5 @@
 {
-  "source_commit": "f9898a7587634215217b49a25e9fd88d14696c1a",
+  "source_commit": "c940514a2e7c851602cc281c968f63bb4f4115d8",
   "kind": "ui",
   "builds": 1,
   "library_checks": 1,
@@ -14,18 +14,5 @@
     "preview/library-workshop/speech-worker.js": "a44b5b0ecff402019e5f12561ddd3ff8b13eba7ff1ce66fad36561b0eb26e573"
   },
   "image_sha256": {},
-  "removed_public": [
-    "assets/themes/forest/back.webp",
-    "assets/themes/forest/forest_background.webp",
-    "assets/themes/forest/forest_bush.webp",
-    "assets/themes/forest/forest_fern.webp",
-    "assets/themes/forest/forest_flower_patch.webp",
-    "assets/themes/forest/forest_leaf_birch.webp",
-    "assets/themes/forest/forest_leaf_oak.webp",
-    "assets/themes/forest/forest_leaf_oval.webp",
-    "assets/themes/forest/forest_tree_1.webp",
-    "assets/themes/forest/forest_tree_2.webp",
-    "assets/themes/forest/front.webp",
-    "assets/themes/forest/header.webp"
-  ]
+  "removed_public": []
 }
