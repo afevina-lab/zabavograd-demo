@@ -9,6 +9,7 @@ export async function setDifficulty(api,label,level){await api.evaluate('documen
 export function createGameSetup({cmd,evaluate,until,origin,themeIndex,screenshot}){
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function pickTask(title){await evaluate("document.querySelector('input[aria-label=\"Поиск задачи\"]').focus()");await cmd('Input.insertText',{text:title});await until("[...document.querySelectorAll('.v-task-suggestions button')].some(e=>e.querySelector('strong')?.textContent==="+JSON.stringify(title)+")");await evaluate("[...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent==="+JSON.stringify(title)+").click()");await sleep(100)}
+async function choosePreview(name,label){const trigger="[...document.querySelectorAll('.v-face-trigger')].find(e=>e.getAttribute('aria-label')==="+JSON.stringify(name)+")";await until("!!("+trigger+")");await evaluate("("+trigger+").click()");await until("!!document.querySelector('.v-face-menu:popover-open')");await evaluate("[...document.querySelectorAll('.v-face-menu:popover-open button')].find(e=>e.textContent==="+JSON.stringify(label)+").click()");await sleep(100)}
 async function choose(selector,value){await evaluate("(()=>{const e=document.querySelector("+JSON.stringify(selector)+");if(!e)throw Error('Missing select');e.value="+JSON.stringify(value)+";e.dispatchEvent(new Event('change',{bubbles:true}))})()");await sleep(100)}
 async function setup(game,{previewOnly=false,timed=false,rounds=1,lives=5,maxMaterial=false,exerciseTask,captionMatching=false,mazeMode='rule',mazeLevel=3}={}){
  await cmd('Page.navigate',{url:origin+'?game='+game});await until("!!document.querySelector('.v-task-trigger')");await evaluate("document.querySelector('.v-task-trigger').click()");await until("!!document.querySelector('.v-task-tile')");
@@ -33,9 +34,9 @@ async function setup(game,{previewOnly=false,timed=false,rounds=1,lives=5,maxMat
  await evaluate("document.querySelector('input[aria-label=\"Поиск задачи\"]').focus()");await cmd('Input.insertText',{text:'грибы'});
  await until("[...document.querySelectorAll('.v-task-suggestions button')].some(e=>e.querySelector('strong')?.textContent==='Грибы')");
  await evaluate("[...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent==='Грибы').click()");
- await showSettingsSection({evaluate},'Задание');await choose('select[aria-label="Режим карточек"]','word-image');}
+ await showSettingsSection({evaluate},'Задание');await choosePreview('Опорная карточка','Слово');}
  await showSettingsSection({evaluate},'Задание');
- if(game==='maze'){await choose('select[aria-label="Режим лабиринта"]',mazeMode);await choose('select[aria-label="Размер поля"]',['4x3','4x4','7x4','5x5','9x5'][mazeLevel-1]);}
+ if(game==='maze'){await choose('select[aria-label="Режим лабиринта"]',mazeMode);await choosePreview('Размер поля',['4 × 3','4 × 4','7 × 4','5 × 5','9 × 5'][mazeLevel-1]);}
  if(maxMaterial&&game==='sorting')await evaluate("(()=>{for(const e of document.querySelectorAll('select')){if([...e.options].some(o=>o.value==='all')){e.value='all';e.dispatchEvent(new Event('change',{bubbles:true}));}if([...e.options].some(o=>o.value==='finish')){e.value='finish';e.dispatchEvent(new Event('change',{bubbles:true}));}}})()");
  if(maxMaterial)await evaluate("(async()=>{for(const q of document.querySelectorAll('.v-quantity')){if(!/^(Количество пар|Количество групп|Элементов)$/.test(q.querySelector('label')?.textContent||''))continue;for(let n=0;n<40;n++){const plus=q.querySelector('button[aria-label^=Увеличить]');if(!plus||plus.disabled)break;plus.click();await new Promise(r=>setTimeout(r,10));}}})()");
  await showSettingsSection({evaluate},'Правила');
