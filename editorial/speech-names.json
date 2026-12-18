@@ -1,0 +1,782 @@
+[
+  {
+    "family": "Александр",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Са+ша"
+  },
+  {
+    "family": "Александра",
+    "gender": "femn",
+    "style": "short",
+    "accent": "Са+ша"
+  },
+  {
+    "family": "Алексей",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Лё+ша"
+  },
+  {
+    "family": "Анатолий",
+    "gender": "masc",
+    "style": "short",
+    "accent": "То+ля"
+  },
+  {
+    "family": "Андрей",
+    "gender": "masc",
+    "style": "full",
+    "accent": "Андре+й"
+  },
+  {
+    "family": "Анна",
+    "gender": "femn",
+    "style": "short",
+    "accent": "А+ня"
+  },
+  {
+    "family": "Анна",
+    "gender": "femn",
+    "style": "affectionate",
+    "accent": "А+нечка"
+  },
+  {
+    "family": "Антон",
+    "gender": "masc",
+    "style": "full",
+    "accent": "Анто+н"
+  },
+  {
+    "family": "Артём",
+    "gender": "masc",
+    "style": "full",
+    "accent": "Артё+м"
+  },
+  {
+    "family": "Артём",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Тё+ма"
+  },
+  {
+    "family": "Борис",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Бо+ря"
+  },
+  {
+    "family": "Вадим",
+    "gender": "masc",
+    "style": "full",
+    "accent": "Вади+м"
+  },
+  {
+    "family": "Валентин",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Ва+ля"
+  },
+  {
+    "family": "Валентина",
+    "gender": "femn",
+    "style": "short",
+    "accent": "Ва+ля"
+  },
+  {
+    "family": "Валерия",
+    "gender": "femn",
+    "style": "short",
+    "accent": "Ле+ра"
+  },
+  {
+    "family": "Валерий",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Вале+ра"
+  },
+  {
+    "family": "Варвара",
+    "gender": "femn",
+    "style": "short",
+    "accent": "Ва+ря"
+  },
+  {
+    "family": "Василий",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Ва+ся"
+  },
+  {
+    "family": "Василий",
+    "gender": "masc",
+    "style": "full",
+    "accent": "Васи+лий"
+  },
+  {
+    "family": "Вера",
+    "gender": "femn",
+    "style": "short",
+    "accent": "Ве+ра"
+  },
+  {
+    "family": "Вероника",
+    "gender": "femn",
+    "style": "short",
+    "accent": "Ни+ка"
+  },
+  {
+    "family": "Виктор",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Ви+тя"
+  },
+  {
+    "family": "Виктория",
+    "gender": "femn",
+    "style": "short",
+    "accent": "Ви+ка"
+  },
+  {
+    "family": "Виталий",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Вита+ля"
+  },
+  {
+    "family": "Владимир",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Воло+дя"
+  },
+  {
+    "family": "Владимир",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Во+ва"
+  },
+  {
+    "family": "Владислав",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Вла+д"
+  },
+  {
+    "family": "Галина",
+    "gender": "femn",
+    "style": "short",
+    "accent": "Га+ля"
+  },
+  {
+    "family": "Геннадий",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Ге+на"
+  },
+  {
+    "family": "Георгий",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Го+ша"
+  },
+  {
+    "family": "Георгий",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Жо+ра"
+  },
+  {
+    "family": "Глеб",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Гле+б"
+  },
+  {
+    "family": "Григорий",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Гри+ша"
+  },
+  {
+    "family": "Григорий",
+    "gender": "masc",
+    "style": "full",
+    "accent": "Григо+рий"
+  },
+  {
+    "family": "Даниил",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Да+ня"
+  },
+  {
+    "family": "Дарья",
+    "gender": "femn",
+    "style": "short",
+    "accent": "Да+ша"
+  },
+  {
+    "family": "Дарья",
+    "gender": "femn",
+    "style": "affectionate",
+    "accent": "Да+шенька"
+  },
+  {
+    "family": "Денис",
+    "gender": "masc",
+    "style": "full",
+    "accent": "Дени+с"
+  },
+  {
+    "family": "Дмитрий",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Ди+ма"
+  },
+  {
+    "family": "Ева",
+    "gender": "femn",
+    "style": "short",
+    "accent": "Е+ва"
+  },
+  {
+    "family": "Евгений",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Же+ня"
+  },
+  {
+    "family": "Евгения",
+    "gender": "femn",
+    "style": "short",
+    "accent": "Же+ня"
+  },
+  {
+    "family": "Егор",
+    "gender": "masc",
+    "style": "full",
+    "accent": "Его+р"
+  },
+  {
+    "family": "Екатерина",
+    "gender": "femn",
+    "style": "short",
+    "accent": "Ка+тя"
+  },
+  {
+    "family": "Екатерина",
+    "gender": "femn",
+    "style": "affectionate",
+    "accent": "Ка+тенька"
+  },
+  {
+    "family": "Елена",
+    "gender": "femn",
+    "style": "short",
+    "accent": "Ле+на"
+  },
+  {
+    "family": "Елизавета",
+    "gender": "femn",
+    "style": "short",
+    "accent": "Ли+за"
+  },
+  {
+    "family": "Зинаида",
+    "gender": "femn",
+    "style": "short",
+    "accent": "Зи+на"
+  },
+  {
+    "family": "Зоя",
+    "gender": "femn",
+    "style": "short",
+    "accent": "Зо+я"
+  },
+  {
+    "family": "Иван",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Ва+ня"
+  },
+  {
+    "family": "Иван",
+    "gender": "masc",
+    "style": "affectionate",
+    "accent": "Ва+нечка"
+  },
+  {
+    "family": "Иван",
+    "gender": "masc",
+    "style": "full",
+    "accent": "Ива+н"
+  },
+  {
+    "family": "Игорь",
+    "gender": "masc",
+    "style": "full",
+    "accent": "И+горь"
+  },
+  {
+    "family": "Илья",
+    "gender": "masc",
+    "style": "full",
+    "accent": "Илья+"
+  },
+  {
+    "family": "Ирина",
+    "gender": "femn",
+    "style": "short",
+    "accent": "И+ра"
+  },
+  {
+    "family": "Кира",
+    "gender": "femn",
+    "style": "short",
+    "accent": "Ки+ра"
+  },
+  {
+    "family": "Кирилл",
+    "gender": "masc",
+    "style": "full",
+    "accent": "Кири+лл"
+  },
+  {
+    "family": "Константин",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Ко+стя"
+  },
+  {
+    "family": "Кристина",
+    "gender": "femn",
+    "style": "full",
+    "accent": "Кристи+на"
+  },
+  {
+    "family": "Ксения",
+    "gender": "femn",
+    "style": "short",
+    "accent": "Ксю+ша"
+  },
+  {
+    "family": "Лариса",
+    "gender": "femn",
+    "style": "short",
+    "accent": "Ла+ра"
+  },
+  {
+    "family": "Леонид",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Лё+ня"
+  },
+  {
+    "family": "Лидия",
+    "gender": "femn",
+    "style": "short",
+    "accent": "Ли+да"
+  },
+  {
+    "family": "Лилия",
+    "gender": "femn",
+    "style": "short",
+    "accent": "Ли+ля"
+  },
+  {
+    "family": "Любовь",
+    "gender": "femn",
+    "style": "short",
+    "accent": "Лю+ба"
+  },
+  {
+    "family": "Людмила",
+    "gender": "femn",
+    "style": "short",
+    "accent": "Лю+да"
+  },
+  {
+    "family": "Максим",
+    "gender": "masc",
+    "style": "full",
+    "accent": "Макси+м"
+  },
+  {
+    "family": "Маргарита",
+    "gender": "femn",
+    "style": "short",
+    "accent": "Ри+та"
+  },
+  {
+    "family": "Марина",
+    "gender": "femn",
+    "style": "full",
+    "accent": "Мари+на"
+  },
+  {
+    "family": "Мария",
+    "gender": "femn",
+    "style": "short",
+    "accent": "Ма+ша"
+  },
+  {
+    "family": "Мария",
+    "gender": "femn",
+    "style": "affectionate",
+    "accent": "Ма+шенька"
+  },
+  {
+    "family": "Марк",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Ма+рк"
+  },
+  {
+    "family": "Матвей",
+    "gender": "masc",
+    "style": "full",
+    "accent": "Матве+й"
+  },
+  {
+    "family": "Михаил",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Ми+ша"
+  },
+  {
+    "family": "Михаил",
+    "gender": "masc",
+    "style": "affectionate",
+    "accent": "Ми+шенька"
+  },
+  {
+    "family": "Надежда",
+    "gender": "femn",
+    "style": "short",
+    "accent": "На+дя"
+  },
+  {
+    "family": "Наталья",
+    "gender": "femn",
+    "style": "short",
+    "accent": "Ната+ша"
+  },
+  {
+    "family": "Никита",
+    "gender": "masc",
+    "style": "full",
+    "accent": "Ники+та"
+  },
+  {
+    "family": "Николай",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Ко+ля"
+  },
+  {
+    "family": "Оксана",
+    "gender": "femn",
+    "style": "full",
+    "accent": "Окса+на"
+  },
+  {
+    "family": "Олег",
+    "gender": "masc",
+    "style": "full",
+    "accent": "Оле+г"
+  },
+  {
+    "family": "Ольга",
+    "gender": "femn",
+    "style": "short",
+    "accent": "О+ля"
+  },
+  {
+    "family": "Ольга",
+    "gender": "femn",
+    "style": "affectionate",
+    "accent": "О+лечка"
+  },
+  {
+    "family": "Павел",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Па+ша"
+  },
+  {
+    "family": "Полина",
+    "gender": "femn",
+    "style": "short",
+    "accent": "По+ля"
+  },
+  {
+    "family": "Роман",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Ро+ма"
+  },
+  {
+    "family": "Руслан",
+    "gender": "masc",
+    "style": "full",
+    "accent": "Русла+н"
+  },
+  {
+    "family": "Светлана",
+    "gender": "femn",
+    "style": "short",
+    "accent": "Све+та"
+  },
+  {
+    "family": "Семён",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Сё+ма"
+  },
+  {
+    "family": "Сергей",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Серё+жа"
+  },
+  {
+    "family": "Сергей",
+    "gender": "masc",
+    "style": "full",
+    "accent": "Серге+й"
+  },
+  {
+    "family": "София",
+    "gender": "femn",
+    "style": "short",
+    "accent": "Со+ня"
+  },
+  {
+    "family": "Степан",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Стё+па"
+  },
+  {
+    "family": "Тамара",
+    "gender": "femn",
+    "style": "short",
+    "accent": "То+ма"
+  },
+  {
+    "family": "Татьяна",
+    "gender": "femn",
+    "style": "short",
+    "accent": "Та+ня"
+  },
+  {
+    "family": "Татьяна",
+    "gender": "femn",
+    "style": "affectionate",
+    "accent": "Та+нечка"
+  },
+  {
+    "family": "Тимофей",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Ти+ма"
+  },
+  {
+    "family": "Фёдор",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Фе+дя"
+  },
+  {
+    "family": "Юлия",
+    "gender": "femn",
+    "style": "short",
+    "accent": "Ю+ля"
+  },
+  {
+    "family": "Юрий",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Ю+ра"
+  },
+  {
+    "family": "Яна",
+    "gender": "femn",
+    "style": "short",
+    "accent": "Я+на"
+  },
+  {
+    "family": "Ярослав",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Я+рик"
+  },
+  {
+    "family": "Захар",
+    "gender": "masc",
+    "style": "full",
+    "accent": "Заха+р"
+  },
+  {
+    "family": "Пётр",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Пе+тя"
+  },
+  {
+    "family": "Вячеслав",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Сла+ва"
+  },
+  {
+    "family": "Вячеслав",
+    "gender": "masc",
+    "style": "full",
+    "accent": "Вячесла+в"
+  },
+  {
+    "family": "Лев",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Лё+ва"
+  },
+  {
+    "family": "Роза",
+    "gender": "femn",
+    "style": "short",
+    "accent": "Ро+за"
+  },
+  {
+    "family": "Раиса",
+    "gender": "femn",
+    "style": "short",
+    "accent": "Ра+я"
+  },
+  {
+    "family": "Филипп",
+    "gender": "masc",
+    "style": "full",
+    "accent": "Фили+пп"
+  },
+  {
+    "family": "Алиса",
+    "gender": "femn",
+    "style": "full",
+    "accent": "Али+са"
+  },
+  {
+    "family": "Алина",
+    "gender": "femn",
+    "style": "full",
+    "accent": "Али+на"
+  },
+  {
+    "family": "Александра",
+    "gender": "femn",
+    "style": "affectionate",
+    "accent": "Са+шенька"
+  },
+  {
+    "family": "Александр",
+    "gender": "masc",
+    "style": "affectionate",
+    "accent": "Са+шенька"
+  },
+  {
+    "family": "Григорий",
+    "gender": "masc",
+    "style": "affectionate",
+    "accent": "Гри+шенька"
+  },
+  {
+    "family": "Дмитрий",
+    "gender": "masc",
+    "style": "affectionate",
+    "accent": "Ди+мочка"
+  },
+  {
+    "family": "Ирина",
+    "gender": "femn",
+    "style": "affectionate",
+    "accent": "И+рочка"
+  },
+  {
+    "family": "Лидия",
+    "gender": "femn",
+    "style": "affectionate",
+    "accent": "Ли+дочка"
+  },
+  {
+    "family": "Николай",
+    "gender": "masc",
+    "style": "affectionate",
+    "accent": "Ко+лечка"
+  },
+  {
+    "family": "Павел",
+    "gender": "masc",
+    "style": "affectionate",
+    "accent": "Па+шенька"
+  },
+  {
+    "family": "Юлия",
+    "gender": "femn",
+    "style": "affectionate",
+    "accent": "Ю+лечка"
+  },
+  {
+    "family": "Зинаида",
+    "gender": "femn",
+    "style": "affectionate",
+    "accent": "Зи+ночка"
+  },
+  {
+    "family": "Светлана",
+    "gender": "femn",
+    "style": "affectionate",
+    "accent": "Све+точка"
+  },
+  {
+    "family": "Валерия",
+    "gender": "femn",
+    "style": "affectionate",
+    "accent": "Ле+рочка"
+  },
+  {
+    "family": "Олеся",
+    "gender": "femn",
+    "style": "full",
+    "accent": "Оле+ся"
+  },
+  {
+    "family": "Лада",
+    "gender": "femn",
+    "style": "short",
+    "accent": "Ла+да"
+  },
+  {
+    "family": "Милана",
+    "gender": "femn",
+    "style": "full",
+    "accent": "Мила+на"
+  },
+  {
+    "family": "Ульяна",
+    "gender": "femn",
+    "style": "full",
+    "accent": "Улья+на"
+  },
+  {
+    "family": "Станислав",
+    "gender": "masc",
+    "style": "short",
+    "accent": "Ста+с"
+  },
+  {
+    "family": "Платон",
+    "gender": "masc",
+    "style": "full",
+    "accent": "Плато+н"
+  }
+]

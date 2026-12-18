@@ -71,7 +71,7 @@ const entries=db.entries.map(e=>{
     .map(v=>{const out=exportVariant(v);return {...out,...(require('./library-quantity-policy.cjs').probableUnit(e,v,generated.autoQuantity)?{quantityUnit:'inferred'}:{})};});
  const cat=category(e);
  return {
-  id:e.id,label:e.lemma,meaning:e.meaning||null,...(Number.isSafeInteger(e.numeric_value)?{numericValue:e.numeric_value}:{}),relations:relationIndex.get(e.id)||[],translations:e.translations,
+  id:e.id,label:e.lemma,meaning:e.meaning||null,...(e.speech_name?{speechName:e.speech_name}:{}),...(Number.isSafeInteger(e.numeric_value)?{numericValue:e.numeric_value}:{}),relations:relationIndex.get(e.id)||[],translations:e.translations,
   stressSyllable:editorial?.stress_syllable??null,stressedVowel:editorial?.stressed_vowel?.toLocaleLowerCase('ru')??null,syllableCount:editorial?.syllable_count??null,
   dataDisputed:generated.disputed,
   formMaterials:formMaterials(e),

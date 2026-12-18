@@ -42,13 +42,18 @@ function validate(db,{assetPath}={}){
 }
 function build(db){
  const entries=new Map(db.entries.map(e=>[e.id,e])),byWord=new Map();
+ const children=new Map();for(const e of require('./semantic-review.cjs').validateExport(db).relations.filter(e=>e.type==='is_a')){const a=children.get(e.object_id)||[];a.push(e.subject_id);children.set(e.object_id,a);}
+ function descendants(id,blocked=new Set()){const seen=new Set(),pending=[id];while(pending.length){const a=pending.pop();if(seen.has(a)||blocked.has(a))continue;seen.add(a);pending.push(...(children.get(a)||[]));}return [...seen];}
  for(const r of db.relations){
   const key=relationFields[r.type];if(!key||r.approval?.status!=='verified'||r.approval?.usable_for_generation!==true)continue;
   const a=entries.get(r.subject?.id),b=entries.get(r.object?.id);const kind=key.endsWith('Attributes')?'attribute':'action';
   if(!a||a.same_lexical_meaning_as||!allowedValue(b,kind))continue;
-  if(!byWord.has(a.id))byWord.set(a.id,{});
-  const out=byWord.get(a.id),value={id:b.id,label:b.lemma,...(kind==='attribute'?{facet:facet(b)}:{})};
-  (out[key]??=[]).push(value);
+  const ids=r.inherit_to_subtypes===true?descendants(a.id,new Set(r.inherit_exclude_ids||[])):[a.id];
+  for(const id of ids){const child=entries.get(id);if(!child||child.same_lexical_meaning_as||pos(child)!==pos(a))continue;
+   if(!byWord.has(id))byWord.set(id,{});
+   const out=byWord.get(id),value={id:b.id,label:b.lemma,...(kind==='attribute'?{facet:facet(b)}:{})};
+   const list=out[key]??=[];if(!list.some(x=>x.id===b.id))list.push(value);
+  }
  }
  return {byWord,variant(v){const facts=(v.visual_observations?.facts||[]).filter(f=>f.status==='verified'&&f.usable_for_generation===true).map(f=>{const e=entries.get(f.value_id);return {kind:f.kind,id:e.id,label:e.lemma,polarity:f.polarity,...(f.kind==='attribute'?{facet:facet(e)}:{})};});return facts.length?facts:undefined;}};
 }
