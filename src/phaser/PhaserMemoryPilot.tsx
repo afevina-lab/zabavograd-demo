@@ -29,8 +29,8 @@ class MemoryPilotScene extends Scene{
  preload(){
   const cards=THEMES[this.theme].cards;
   this.load.image('spark',url('assets/space/star.webp'));
-  this.load.image('skin-back',url(cards.back!));
-  this.load.image('skin-front',url(cards.front!));
+  this.load.image('skin-back',url(cards.back||'assets/themes/neutral/back.webp'));
+  this.load.image('skin-front',url(cards.front||'assets/themes/neutral/front.webp'));
   for(const [i,c] of this.round.deck.entries())this.load.image('art-'+i,url(c.image!.src));
  }
  create(){
@@ -178,7 +178,7 @@ function Canvas({words,theme,quiet,report}:{words:Word[];theme:ThemeId;quiet:boo
 
 export default function PhaserMemoryPilot(){
  const {words,error}=useLibrary();
- const [theme,setTheme]=useState<ThemeId>('forest'),[count,setCount]=useState(3),[seed,setSeed]=useState(0),[quiet,setQuiet]=useState(false);
+ const [theme,setTheme]=useState<ThemeId>('summer'),[count,setCount]=useState(3),[seed,setSeed]=useState(0),[quiet,setQuiet]=useState(false);
  const [report,setReport]=useState<Report>({matched:0,total:3,done:false});
  const [materialLevel,setMaterialLevel]=useState<MaterialDifficulty>(6);
  useEffect(()=>{setGameSound(!quiet);return()=>setGameSound(true);},[quiet]);

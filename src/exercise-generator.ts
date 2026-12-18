@@ -151,7 +151,7 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
    const t=w.translations?.[o.language||'en'];if(!t||t.disputed||!t.text)continue;
    const articleAllowed=t.countable!==false&&(t.number!=='plural'||['fr','es'].includes(o.language||'en'));
    if(o.article&&articleAllowed&&!t.article)continue;
-   const answer=text((o.article&&articleAllowed?t.article+' ':'')+t.text);add(w,o.reverse?answer:p,o.reverse?p:answer);
+   const answer=text((o.article&&articleAllowed?t.article+' ':'')+t.text);if(o.game==='matching'){const picture=w.variants?.[0];if(picture)add(w,{kind:'image',src:picture.src,label:t.text},answer);}else add(w,o.reverse?answer:p,o.reverse?p:answer);
   }
  }
  if(o.task==='same-first'||o.task==='same-last'){

@@ -3,7 +3,7 @@ import {runBrowserProbe} from './browser-probe.mjs';
 
 // Render the production card surface at fixed points of its real animations.
 // Keeping the animation paused makes seams inspectable at fractional DPRs.
-for(const theme of ['neutral','forest','space']){
+for(const theme of ['neutral','summer','space']){
  await runBrowserProbe({theme,rootDirectory:'dist-visual',outputDirectory:'.build-tools/card-motion/'+theme},async({cmd,evaluate,until,screenshot,origin,themeIndex})=>{
   await cmd('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
   await cmd('Page.navigate',{url:origin+'?game=matching'});

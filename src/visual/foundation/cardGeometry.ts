@@ -3,8 +3,8 @@
  * Insets scale with the shorter rendered edge, never with the parent's width.
  */
 export const CARD_FRAMES = {
+ seasonal: {slice: .22, safe: .14, straight: .08},
  neutral: {slice: .22, safe: .14, straight: .08},
- forest: {slice: .22, safe: .14, straight: .08},
  space: {slice: .22, safe: .13, straight: .07},
 } as const;
 export function cardGeometry(width:number,height:number,slice=.22,safe=.14){

@@ -44,9 +44,9 @@ export function GameSample({exerciseOptions,centerOptions,backOptions,backStyle,
  return <div className="v-sample" data-sample={game} data-speed={speed}>
  {columns&&rows?<><div className="v-cell-grid" style={{gridTemplateColumns:'repeat('+columns+',1fr)',aspectRatio:columns+'/'+rows}}>
  {Array.from({length:columns*rows},(_,i)=><div key={i}>{clue(i)}</div>)}</div><div className="v-cell-example">{picker("Вид карточки")}{example?.word?face(example.word,mode):example?.text||(first?face(first,mode):null)}{navigation&&<span className="v-route-example">{navigation}</span>}</div></>:
- <><CardSurface className="v-sample-face">{picker(memory?"Парная карточка":"Вид первой карточки")}{face(first,swap?b:a,swap)}</CardSurface>
+ <><CardSurface className="v-sample-face">{picker(memory?"Парная карточка":game==='matching'?'Опорная карточка':"Вид первой карточки")}{face(first,swap?b:a,swap)}</CardSurface>
  {!memory&&!['sorting','conveyor'].includes(game)&&<span className="v-pair-arrow">{game==='matching'?'↔':'→'}</span>}
- {!['sorting','conveyor'].includes(game)&&<CardSurface className="v-sample-face">{picker(memory?"Основная карточка":"Вид второй карточки",memory?centerOptions:options)}{face(game==='matching'?words[1]||first:first,swap?a:b,!memory||mode==='word-word')}</CardSurface>}
+ {!['sorting','conveyor'].includes(game)&&<CardSurface className="v-sample-face">{picker(memory?"Основная карточка":"Вид второй карточки",memory||game==='matching'?centerOptions:options)}{face(game==='matching'?words[1]||first:first,swap?a:b,!memory||mode==='word-word')}</CardSurface>}
  {memory&&<CardSurface className="v-sample-back" backColor={backStyle==='colors'?backColor():undefined} back>{picker('Рубашка карточки',backOptions)}{backStyle==='shapes'?<BackMark/>:backStyle==='colors'?null:1}</CardSurface>}</>}
 
  </div>
