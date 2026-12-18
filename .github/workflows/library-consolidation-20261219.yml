@@ -15,7 +15,7 @@ jobs:
   integrate:
     if: github.ref_name == 'library/consolidation-20261219'
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -92,7 +92,7 @@ jobs:
           SPEECH_AUDIT_QUICK: '1'
         run: |
           set -euo pipefail
-          node --experimental-strip-types scripts/speech-diversity-audit.mts "$RUNNER_TEMP/reports/diversity.json"
+          node scripts/speech-diversity-release-audit.mjs "$RUNNER_TEMP/reports/diversity.json"
       - name: Record actual removals for release integrity and preserve reports
         run: |
           set -euo pipefail

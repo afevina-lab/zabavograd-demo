@@ -11,6 +11,8 @@ const sounds=[...new Set<string>(words.flatMap((w:any)=>[...Object.keys(w.sounds
 const nameIds=new Set(words.filter((w:any)=>w.speechName).map((w:any)=>w.id));
 const rows=[];
 for(const kind of ['phrase','sentence'] as const)for(const sound of sounds){
+ if(process.env.SPEECH_AUDIT_KIND&&kind!==process.env.SPEECH_AUDIT_KIND)continue;
+ if(process.env.SPEECH_AUDIT_SOUND&&sound!==process.env.SPEECH_AUDIT_SOUND)continue;
  const items=new Map<string,any>();let attempts=0;const funnel:Record<string,number>={};
  for(const seed of (process.env.SPEECH_AUDIT_QUICK==='1'?[17]:[17,71,113])){
   const r=generator.generate({kind,targetSound:sound,limit:process.env.SPEECH_AUDIT_QUICK==='1'?40:200,maxAttempts:process.env.SPEECH_AUDIT_QUICK==='1'?1200:20000,maxWork:process.env.SPEECH_AUDIT_QUICK==='1'?30000:500000,seed,minWords:2,maxWords:8,expandAttributes:true,includeGraphModels:true,diverse:true,diagnose:true});

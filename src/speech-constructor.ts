@@ -67,6 +67,14 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,
  function targetIds(options:SpeechOptions){const out=new Set<string>();for(const s of [...(options.targetSounds||[]),...(options.targetSound?[options.targetSound]:[])])for(const id of phoneticIndex.get(canonicalSound(s))||[])out.add(id);for(const l of options.targetLetters||[])for(const id of letterIndex.get(norm(l))||[])out.add(id);return out;}
  const auxiliary=words.filter(w=>w.partOfSpeech==='verb'&&!w.dataDisputed&&!w.aliasOf&&norm(w.label)==='быть'&&!!(w.inflections?.future_3sg||w.inflections?.future_3pl));
  const attrs=words.filter(w=>noun(w)&&w.semanticFacts?.typicalAttributes?.length);
+ // A time adjunct depends only on the immutable library revision, never on a participant.
+ // Avoid repeatedly normalizing every dictionary entry for every sentence prefix.
+ const timeTokens=new Map<NonNullable<SpeechItem['tense']>,SpeechToken>();
+ for(const [tense,label] of [['past','вчера'],['present','сегодня'],['future','завтра']] as const){
+  const matches=words.filter(w=>usable(w)&&norm(w.label)===label);
+  const t=matches.length===1?token(matches[0],label,'circumstance'):undefined;
+  if(t)timeTokens.set(tense,t);
+ }
  function preposition(label:string):SpeechToken|undefined{
   if(!label)return;
   const matches=preps.get(norm(label));
@@ -113,8 +121,7 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,
   const rank=(g:Gain)=>(sounds.length&&letters.length?Math.min(...g)*10:0)+g[0]+g[1];
   const timeGain=(tense?:SpeechItem['tense']):Gain=>{
    if(!tense||options.kind!=='sentence')return zero;
-   const label={past:'вчера',present:'сегодня',future:'завтра'}[tense],matches=words.filter(w=>usable(w)&&norm(w.label)===label);
-   if(matches.length!==1)return zero;const t=token(matches[0],label,'circumstance');if(!t)return zero;
+   const t=timeTokens.get(tense);if(!t)return zero;
    const g=score(t);return [Math.max(0,g[0]),Math.max(0,g[1])];
   };
   return {targeted,score,boundToken,sum,possible,rank,timeGain};
@@ -273,9 +280,7 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,
   yield item;
   // Time adjuncts are derived from existing lexical entries, not canned sentences.
   if(item.kind==='sentence'&&item.tense&&!item.tokens.some(t=>t.role==='time'||t.role==='circumstance')&&item.tokens.length<(options.maxWords??12)){
-   const label={past:'вчера',present:'сегодня',future:'завтра'}[item.tense];
-   const matches=words.filter(w=>usable(w)&&norm(w.label)===label);
-   if(matches.length===1){const t=token(matches[0],label,'circumstance');if(t){const tokens=[t,...item.tokens];yield {...item,tokens,text:format(tokens,item.kind)};}}
+   const t=timeTokens.get(item.tense);if(t){const tokens=[t,...item.tokens];yield {...item,tokens,text:format(tokens,item.kind)};}
   }
   if(!options.expandAttributes||['attribute','classification','description'].includes(item.model||''))return;
   const max=options.maxWords??12;
