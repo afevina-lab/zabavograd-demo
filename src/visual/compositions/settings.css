@@ -272,3 +272,29 @@
 .v-settings-footer button[data-size=launch]{font-size:14px}
 .v-task-catalog{inset:2%;padding:6px}
 }
+
+/* Preview controls follow the object they configure. */
+.v-cell-board{position:relative;width:min(56%,260px,96cqh);aspect-ratio:var(--board-ratio,1);min-width:0;max-height:96%}
+.v-cell-board>.v-cell-grid{width:100%;height:100%;max-height:100%}
+.v-board-picker,.v-route-example{position:absolute;inset:0;pointer-events:none}
+.v-board-picker .v-face-trigger,.v-route-example .v-face-trigger{pointer-events:auto}
+.v-board-picker{display:flex}
+.v-board-picker>.v-face-trigger{position:relative;flex:1}
+.v-route-example{position:relative;display:grid;place-items:center;min-height:32px}
+.v-sample[data-sample=maze] .v-cell-board{width:min(65%,320px,110cqh)}
+
+.v-conveyor-preview{position:relative;overflow:hidden;border:1px solid var(--setup-edge);border-radius:16px;height:clamp(170px,24dvh,265px)}
+.v-conveyor-preview .v-live-stage{position:relative;width:100%;height:100%;background-size:cover;background-position:center;overflow:hidden}
+.v-conveyor-preview-motion{position:absolute;top:47%;left:0;width:min(28%,140px,65cqh);aspect-ratio:1;transform:translate(-50%,-50%);animation:v-preview-travel linear infinite}
+.v-conveyor-preview-motion.has-stop{animation-name:v-preview-stop}
+.v-conveyor-preview-card{width:100%;height:100%;padding:12%!important}
+@keyframes v-preview-travel{from{left:-20%}to{left:120%}}
+@keyframes v-preview-stop{0%{left:-20%}38%,62%{left:50%}100%{left:120%}}
+@media(prefers-reduced-motion:reduce){.v-conveyor-preview-motion{animation:none;left:50%}}
+
+.v-conveyor-preview-card{position:relative}
+.v-sample[data-sample=sudoku] .v-cell-board>.v-cell-grid,.v-sample[data-sample=maze] .v-cell-board>.v-cell-grid{width:100%;height:100%;max-height:100%}
+.v-sample[data-sample=maze] .v-cell-board{aspect-ratio:1.55}
+.v-conveyor-preview-motion:has(.v-face-menu:popover-open){animation-play-state:paused}
+
+.v-conveyor-preview-stage{position:relative;width:100%;height:100%;overflow:hidden;background:linear-gradient(155deg,var(--setup-paper),var(--setup-tint));}
