@@ -287,7 +287,7 @@
 .v-conveyor-preview .v-live-stage{position:relative;width:100%;height:100%;background-size:cover;background-position:center;overflow:hidden}
 .v-conveyor-preview-motion{position:absolute;top:47%;left:0;width:min(28%,140px,65cqh);aspect-ratio:1;transform:translate(-50%,-50%);animation:v-preview-travel linear infinite}
 .v-conveyor-preview-motion.has-stop{animation-name:v-preview-stop}
-.v-conveyor-preview-card{width:100%;height:100%;padding:12%!important}
+.v-conveyor-preview-card{width:100%;height:100%;padding:12%}
 @keyframes v-preview-travel{from{left:-20%}to{left:120%}}
 @keyframes v-preview-stop{0%{left:-20%}38%,62%{left:50%}100%{left:120%}}
 @media(prefers-reduced-motion:reduce){.v-conveyor-preview-motion{animation:none;left:50%}}
