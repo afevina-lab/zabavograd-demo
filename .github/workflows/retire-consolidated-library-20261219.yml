@@ -1,0 +1,140 @@
+name: Retire only verified and published library work
+on:
+  push:
+    branches: ['library/retire-consolidated-20261219']
+    paths: ['.github/workflows/retire-consolidated-library-20261219.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+  pull-requests: write
+concurrency:
+  group: retire-consolidated-library-20261219
+  cancel-in-progress: false
+jobs:
+  retire:
+    if: github.ref_name == 'library/retire-consolidated-20261219'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50007429908
+          name: integrated-speech-candidate
+          path: ${{ runner.temp }}/speech
+      - name: Require completed integration and successful deployment of that exact source
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/retirement"
+          for i in $(seq 1 165); do
+            run=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/50396376858")
+            state=$(jq -r '.status' <<<"$run")
+            if [ "$state" = completed ]; then
+              test "$(jq -r '.conclusion' <<<"$run")" = success
+              break
+            fi
+            sleep 20
+          done
+          test "$state" = completed
+          candidate=$(git ls-remote --heads origin refs/heads/library/consolidation-20261219 | cut -f1)
+          test -n "$candidate"
+          echo "CANDIDATE=$candidate" >> "$GITHUB_ENV"
+          git fetch --no-tags --depth=1 origin "$candidate"
+          git checkout --detach "$candidate"
+          test -f editorial/reports/consolidation-20261219/release-summary.json
+          success=false
+          for i in $(seq 1 90); do
+            runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/visual-publish.yml/runs?branch=main&head_sha=$candidate&per_page=20")
+            if jq -e --arg sha "$candidate" '.workflow_runs | any(.head_sha==$sha and .status=="completed" and .conclusion=="success")' <<<"$runs" >/dev/null; then success=true; break; fi
+            if jq -e --arg sha "$candidate" '.workflow_runs | any(.head_sha==$sha and .status=="completed" and .conclusion=="failure")' <<<"$runs" >/dev/null; then echo 'Native publication failed; no branch will be retired'; exit 1; fi
+            sleep 20
+          done
+          test "$success" = true
+          test "$(git ls-remote --heads origin refs/heads/main | cut -f1)" = "$candidate"
+          git fetch --no-tags --depth=1 origin gh-pages
+          test "$(git show FETCH_HEAD:release.json | jq -r .source_commit)" = "$candidate"
+          node scripts/verify-deployed-version.mjs https://afevina-lab.github.io/zabavograd-demo/index.html "$candidate"
+      - name: Verify incorporated speech data and numeric migration before any deletion
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs=require('fs'),assert=require('assert/strict'),{isDeepStrictEqual:eq}=require('util');
+          const store=require('./scripts/library-store.cjs'),source=require('./scripts/library-source.cjs').readSource(),db=source.db;
+          const root='editorial/reports/consolidation-20261219/',read=f=>JSON.parse(fs.readFileSync(f));
+          const report=read(root+'consolidation.json'),summary=read(root+'release-summary.json'),final=read(root+'final-categories.json');
+          const old=store.load(process.env.RUNNER_TEMP+'/speech/combined');
+          assert.equal(old.source_sha256,report.speech_source);
+          assert.equal(summary.source,source.sha256);
+          assert.equal(report.speech.names,130);assert.equal(report.speech.profiles,49241);assert.equal(report.speech.name_profiles,780);
+          const ids=new Map(db.entries.map(e=>[e.id,e])),removed=new Set(summary.removed.map(x=>x.id)),classified=new Set(final.classified.map(x=>x.id));
+          const changes=[],lost=[];
+          for(const e of old.db.entries){
+            const n=ids.get(e.id);
+            if(!n){if(!removed.has(e.id))lost.push({id:e.id,reason:'unapproved_missing_entry'});continue;}
+            if(e.lemma!==n.lemma||e.meaning!==n.meaning){
+              if(!classified.has(e.id)||n.editorial?.category_review!=='approved')lost.push({id:e.id,reason:'unapproved_sense_change'});
+              else changes.push(e.id);
+              continue;
+            }
+            const a=e.morphology?.data?.form_profiles||{},b=n.morphology?.data?.form_profiles||{};
+            for(const [role,p] of Object.entries(a))if(!eq(p,b[role]))lost.push({id:e.id,role,reason:'profile_not_retained'});
+          }
+          const rel=new Map(db.relations.map(x=>[x.id,x])),frames=new Map(db.speech_frames.map(x=>[x.id,x]));
+          for(const r of old.db.relations)if(!eq(r,rel.get(r.id)))lost.push({id:r.id,reason:'relation_not_retained'});
+          for(const f of old.db.speech_frames)if(!eq(f,frames.get(f.id)))lost.push({id:f.id,reason:'frame_not_retained'});
+          const numeric=read('editorial/number-notation-migration-20261211.json');
+          assert.equal(numeric.moved.length,10);
+          const numericVerified=numeric.moved.every(m=>db.notation_symbols.some(e=>e.id===m.id&&e.lemma===m.label))&&!db.entries.some(x=>/^\d+$/.test(x.lemma));
+          assert(numericVerified,'Canonical notation migration not retained');
+          const result={candidate:process.env.CANDIDATE,source:source.sha256,speechFullyRetained:lost.length===0,numericVerified,approvedSenseChanges:changes,unexplainedDifferences:lost,otherBranches:'retained until remaining unique changes are resolved'};
+          fs.writeFileSync(process.env.RUNNER_TEMP+'/retirement/verification.json',JSON.stringify(result,null,2)+'\n');
+          console.log(JSON.stringify({speechFullyRetained:result.speechFullyRetained,numericVerified,unexplainedDifferences:lost.length}));
+          NODE
+      - name: Retire exactly verified branches without rewriting shared history
+        run: |
+          set -euo pipefail
+          log="$RUNNER_TEMP/retirement/retired.txt"
+          touch "$log"
+          retire() {
+            local branch="$1" sha="$2" tag="$3"
+            local actual
+            actual=$(git ls-remote --heads origin "refs/heads/$branch" | cut -f1)
+            if [ "$actual" != "$sha" ]; then echo "RETAINED $branch: head changed or branch absent" | tee -a "$log"; return; fi
+            git fetch --no-tags --depth=1 origin "$sha"
+            if [ -n "$tag" ]; then
+              git tag "$tag" "$sha"
+              git push --atomic --force-with-lease="refs/heads/$branch:$sha" origin "refs/tags/$tag" ":refs/heads/$branch"
+            else
+              git push --force-with-lease="refs/heads/$branch:$sha" origin ":refs/heads/$branch"
+            fi
+            test -z "$(git ls-remote --heads origin "refs/heads/$branch")"
+            echo "RETIRED $branch $sha" | tee -a "$log"
+          }
+          test "$(git ls-remote --heads origin refs/heads/main | cut -f1)" = "$CANDIDATE"
+          if jq -e .speechFullyRetained "$RUNNER_TEMP/retirement/verification.json" >/dev/null; then
+            retire 'speech/coverage-20261216' '0890f03f10d63c86e9a843b41d27df1be10a5e64' 'retired/library-speech-20261216'
+            retire 'semantic/expansion-20261216' '57591c93d9dc06ad134d843a6c81e59e06bb1381' 'retired/library-semantic-20261216'
+          else
+            echo 'RETAINED speech and semantic: unexplained source differences' | tee -a "$log"
+          fi
+          if jq -e .numericVerified "$RUNNER_TEMP/retirement/verification.json" >/dev/null; then
+            if [ "$(git ls-remote --heads origin refs/heads/fix/numeric-symbols-20261211 | cut -f1)" = ceaa6abed077091428dedaa275ff388861985801 ]; then
+              if [ "$(gh pr view 56 --json state --jq .state)" = OPEN ]; then gh pr close 56 --comment "Superseded by the verified canonical notation migration in published source $CANDIDATE; retaining historical commit via retirement tag."; fi
+              retire 'fix/numeric-symbols-20261211' 'ceaa6abed077091428dedaa275ff388861985801' 'retired/library-numeric-20261211'
+            fi
+          fi
+          retire 'library/consolidation-20261219' "$CANDIDATE" ''
+          retire 'library/retire-consolidated-20261219' "$GITHUB_SHA" ''
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: library-retirement-evidence
+          path: ${{ runner.temp }}/retirement
+          retention-days: 30
