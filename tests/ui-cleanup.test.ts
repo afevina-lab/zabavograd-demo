@@ -81,9 +81,8 @@ test('Footer previews share one framed well and measured text fitting',()=>{
 test('Theme switching uses one registry-backed choice list',()=>{
  assert.match(visual('primitives/ThemeChoice.tsx'),/THEME_IDS\.map/);assert.match(visual('primitives/ThemeChoice.tsx'),/onChange\(id\)/);assert.match(visual('primitives/selection.css'),/repeat\(3,minmax\(0,1fr\)\)/);
 });
-test('Approved forest ground depth and shared adaptive framing remain',()=>{
- const theme=read('src/design-system/themes.ts');for(const [id,bottom] of [['bush-back-middle','41%'],['flowers-left','6%'],['bush-front-right','6%']])assert.ok(new RegExp("id:'"+id+"'[^\\n]*bottom:'"+bottom+"'").test(theme));assert.match(theme,/minimumAspect:1\.78/);assert.doesNotMatch(read('src/design-system/SceneLayers.tsx'),/theme===/);
-});
+test('Seasonal scenes retain separate distant trees',()=>{const scene=read('src/design-system/SeasonalScenery.tsx');for(const season of ['summer','autumn','winter','spring'])assert.match(scene,new RegExp(season+':'));assert.match(scene,/height:.37/);});
+
 test('Chromium scenarios retain all-game navigation counters and accessible range coverage',()=>{
  const script=read('scripts/verify-dialogs-browser.mjs');assert.match(script,/Emulation\.setTouchEmulationEnabled/);assert.match(script,/Shared toolbar must keep responsive actions/);assert.match(script,/Desktop counter contract failed/);assert.match(script,/Compact timed toolbar geometry failed/);assert.match(read('scripts/verify-settings-browser.mjs'),/Word length must use one accessible two-ended track/);
 });

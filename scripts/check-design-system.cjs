@@ -10,7 +10,7 @@ async function run(){
  assert(!fs.existsSync(path.join(root,'src/styles/legacy.css')),'Retired legacy CSS must not return');
  for(const file of files){const source=read(file);
   assert(!/!important/.test(source),'Priority patch in '+file);
-  assert(!/\.(?:app|space|neutral|forest)(?![\w-])/.test(source),'Legacy/theme selector in '+file);
+  assert(!/\.(?:app|space|neutral|summer)(?![\w-])/.test(source),'Legacy/theme selector in '+file);
   assert(!/border-image-slice:\s*72|\/assets\/ui\/square\.png/.test(source),'Obsolete sprite or slicing in '+file);
  }
  assert(!/saturate\s*\(/.test(css),'Interaction feedback must preserve artwork colors');
@@ -31,13 +31,13 @@ async function run(){
   assert(!source.includes('themeAttributes(theme)')&&!source.includes('<Scenery '),'Visual ownership duplicated: '+file);
   assert((source+read('src/game-controllers/'+(file.endsWith('main.tsx')?'Memory':file.split('/').pop().replace('.tsx',''))+'Controller.tsx')).includes('useTheme()'),'Shared theme persistence missing: '+file);
   assert(source.includes('<GameDialog '),'Shared game dialog missing: '+file);
-  assert(!/theme\s*===\s*['"](?:space|neutral|forest)['"]/.test(source),'Theme-specific gameplay behavior: '+file);
+  assert(!/theme\s*===\s*['"](?:space|neutral|summer)['"]/.test(source),'Theme-specific gameplay behavior: '+file);
  }
- const forest=themeVars('forest','/'),space=themeVars('space','/');
- assert.notEqual(forest['--ui-frame-fill'],space['--ui-frame-fill'],'Distinct frame finishes must remain');
- assert.notEqual(forest['--ui-setup-paper'],space['--ui-setup-paper'],'Distinct surface palettes must remain');
- assert.equal(forest['--ui-frame-base'],'#c28a48','Approved forest wood changed');
- assert.equal(forest['--ui-required'],space['--ui-required'],'Required state must remain semantic');
+ const summer=themeVars('summer','/'),space=themeVars('space','/');
+ assert.notEqual(summer['--ui-frame-fill'],space['--ui-frame-fill'],'Distinct frame finishes must remain');
+ assert.notEqual(summer['--ui-setup-paper'],space['--ui-setup-paper'],'Distinct surface palettes must remain');
+ assert.equal(summer['--ui-frame-base'],'#c28a48','Approved summer wood changed');
+ assert.equal(summer['--ui-required'],space['--ui-required'],'Required state must remain semantic');
  for(const id of THEME_IDS){const theme=THEMES[id];
   if(theme.scene.season){
    assert.equal(theme.scene.season,id);

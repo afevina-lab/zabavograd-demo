@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 const games=['memory','sorting','matching','conveyor','transformations','maze'];
-const themes=['neutral','forest','space','children-room'];
+const themes=['neutral','space','children-room','winter','spring','summer','autumn'];
 const roots={memory:'src/main.tsx',sorting:'src/Sorting.tsx',matching:'src/Matching.tsx',conveyor:'src/Conveyor.tsx',maze:'src/Maze.tsx',transformations:'src/Transformations.tsx'};
 const walk=dir=>fs.existsSync(dir)?fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(dir+'/'+e.name):[dir+'/'+e.name]):[];
 const documentation=p=>/\.md$|^docs\//.test(p);
@@ -31,7 +31,7 @@ export function planChecks(paths,requested='AUTO'){
  const affected=new Set(),skins=new Set(),consumers=runtime.length?Object.fromEntries(games.map(g=>[g,dependencies(roots[g],new Set(),g)])):{};
  for(const p of active){
   if(/^src\/visual\/games\/.*\.css$/.test(p))for(const g of games)if(path.basename(p).includes(g))affected.add(g);
-  const skin=p.match(/^public\/assets\/(?:themes\/|locations\/)?(neutral|forest|space|children-room)(?:\/|-)/);if(skin)skins.add(skin[1]);
+  const skin=p.match(/^public\/assets\/(?:themes\/|locations\/)?(neutral|summer|space|children-room)(?:\/|-)/);if(skin)skins.add(skin[1]);const season=p.match(/^public\/assets\/themes\/seasonal\/(winter|spring|summer|autumn)\//);if(season)skins.add(season[1]);
   if(p==='src/design-system/themes.ts')themes.forEach(t=>skins.add(t));
   if(p==='src/main.tsx'){affected.add('memory');continue;}
   if(/^src\//.test(p))for(const g of games)if(consumers[g].has(p))affected.add(g);

@@ -6,11 +6,11 @@ import {tmpdir} from 'node:os';
 import {join,resolve,extname,sep} from 'node:path';
 import {createServer} from 'node:http';
 
-const selectedTheme=process.env.UI_THEME||'forest';
-assert(['neutral','forest','space','children-room','winter','spring','summer','autumn'].includes(selectedTheme),'Unknown UI_THEME');
-const themeIndex=['neutral','forest','space','children-room','winter','spring','summer','autumn'].indexOf(selectedTheme);
+const selectedTheme=process.env.UI_THEME||'summer';
+assert(['neutral','space','children-room','winter','spring','summer','autumn'].includes(selectedTheme),'Unknown UI_THEME');
+const themeIndex=['neutral','space','children-room','winter','spring','summer','autumn'].indexOf(selectedTheme);
 const root=resolve(process.env.UI_DIST_ROOT||'dist');
-const output=resolve(selectedTheme==='forest'?'ui-smoke/dialogs':'ui-smoke/'+selectedTheme+'/dialogs');
+const output=resolve(selectedTheme==='summer'?'ui-smoke/dialogs':'ui-smoke/'+selectedTheme+'/dialogs');
 mkdirSync(output,{recursive:true});
 const entryScript=readFileSync(join(root,'index.html'),'utf8').match(/<script[^>]+src="([^"]+)"/)?.[1]||'/assets/';
 const scriptPath=new URL(entryScript,'http://probe/').pathname,basePath=scriptPath.slice(0,scriptPath.indexOf('/assets/')+1)||'/';
