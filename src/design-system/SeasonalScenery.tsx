@@ -2,10 +2,10 @@ import {useEffect,useRef} from 'react';
 import {assetUrl,THEMES,type ForestSeason} from './themes.ts';
 type Placement={index:number;x:number;ground:number;height:number;anchor:number;mirror?:boolean;phase:number};
 const layouts:Record<ForestSeason,Placement[]>={
- summer:[{index:1,x:.27,ground:.018,height:.29,anchor:.50,phase:.7},{index:3,x:.68,ground:.026,height:.32,anchor:.51,phase:1.6},{index:4,x:.035,ground:.185,height:.90,anchor:.17,phase:.2},{index:2,x:.944,ground:.15,height:.81,anchor:.40,mirror:true,phase:2.1}],
- autumn:[{index:1,x:.26,ground:.015,height:.29,anchor:.50,phase:.7},{index:2,x:.68,ground:.026,height:.31,anchor:.50,phase:1.6},{index:4,x:.045,ground:.185,height:.89,anchor:.29,phase:.2},{index:3,x:.96,ground:.15,height:.81,anchor:.53,mirror:true,phase:2.1}],
- winter:[{index:2,x:.26,ground:.016,height:.29,anchor:.49,phase:.7},{index:4,x:.68,ground:.026,height:.31,anchor:.49,phase:1.6},{index:3,x:.035,ground:.185,height:.85,anchor:.30,phase:.2},{index:1,x:.965,ground:.15,height:.80,anchor:.54,mirror:true,phase:2.1}],
- spring:[{index:1,x:.27,ground:.016,height:.29,anchor:.49,phase:.7},{index:4,x:.69,ground:.026,height:.31,anchor:.49,phase:1.6},{index:2,x:.035,ground:.185,height:.83,anchor:.46,phase:.2},{index:3,x:.965,ground:.15,height:.79,anchor:.50,mirror:true,phase:2.1}]
+ summer:[{index:1,x:.27,ground:.018,height:.37,anchor:.50,phase:.7},{index:3,x:.68,ground:.026,height:.40,anchor:.51,phase:1.6},{index:4,x:.035,ground:.185,height:.90,anchor:.17,phase:.2},{index:2,x:.944,ground:.15,height:.81,anchor:.40,mirror:true,phase:2.1}],
+ autumn:[{index:1,x:.26,ground:.015,height:.37,anchor:.50,phase:.7},{index:2,x:.68,ground:.026,height:.40,anchor:.50,phase:1.6},{index:4,x:.045,ground:.185,height:.89,anchor:.29,phase:.2},{index:3,x:.96,ground:.15,height:.81,anchor:.53,mirror:true,phase:2.1}],
+ winter:[{index:2,x:.26,ground:.016,height:.37,anchor:.49,phase:.7},{index:4,x:.68,ground:.026,height:.40,anchor:.49,phase:1.6},{index:3,x:.035,ground:.185,height:.85,anchor:.30,phase:.2},{index:1,x:.965,ground:.15,height:.80,anchor:.54,mirror:true,phase:2.1}],
+ spring:[{index:1,x:.27,ground:.016,height:.37,anchor:.49,phase:.7},{index:4,x:.69,ground:.026,height:.40,anchor:.49,phase:1.6},{index:2,x:.035,ground:.185,height:.83,anchor:.46,phase:.2},{index:3,x:.965,ground:.15,height:.79,anchor:.50,mirror:true,phase:2.1}]
 };
 // Each layer takes a different time to cross the panorama. Keep the gaps
 // within a layer stable while the wind accelerates and slows.

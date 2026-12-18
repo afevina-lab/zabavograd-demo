@@ -71,3 +71,20 @@ test('Both difficulty scales have six positions and random game difficulty resol
  const profile=gameRecommendations('memory',6,2);assert.equal(profile.level,6);assert.equal(profile.resolvedLevel,2);assert.equal(profile.quantity,gameRecommendations('memory',2).quantity);
  assert(Number.isFinite(recommendedSeconds('memory',profile.quantity,6,profile.resolvedLevel)));
 });
+
+
+test('Foreign vocabulary opens the topic tree and combines selected topics',()=>{
+ const translated=words.map((w,i)=>({...w,label:'слово'+i,translations:{en:{text:'word'+i}}}));
+ const presets=buildTaskPresets(translated,'matching');
+ const tree=buildTaskCatalog(presets,translated,'matching');
+ const find=(path:string[])=>path.reduce<ReturnType<typeof buildTaskCatalog>|undefined>((n,t)=>n?.children.find(c=>c.title===t),tree);
+ const lexical=find(['Иностранные языки','Лексика']);
+ assert(lexical&&lexical.children.length);assert(!lexical.children.some(n=>n.title==='Перевод слов'));
+ const cats=find(['Иностранные языки','Лексика','Животные','Домашние']);
+ const selected=cats!.children.map(n=>n.preset!).filter(Boolean);
+ assert.equal(selected.length,2);
+ const combined=combineTaskPresets(selected,'Домашние')!;
+ assert.equal(combined.learning.exercise?.task,'translation');
+ assert.equal(combined.learning.categoryPaths?.length,2);
+ assert(learningPool(translated,defaultFilters,combined.learning).every(w=>w.exercise?.task==='translation'));
+});
