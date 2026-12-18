@@ -178,7 +178,7 @@ function Canvas({words,theme,quiet,report}:{words:Word[];theme:ThemeId;quiet:boo
 
 export default function PhaserMemoryPilot(){
  const {words,error}=useLibrary();
- const [theme,setTheme]=useState<ThemeId>('forest'),[count,setCount]=useState(3),[seed,setSeed]=useState(0),[quiet,setQuiet]=useState(false);
+ const [theme,setTheme]=useState<ThemeId>('summer'),[count,setCount]=useState(3),[seed,setSeed]=useState(0),[quiet,setQuiet]=useState(false);
  const [report,setReport]=useState<Report>({matched:0,total:3,done:false});
  const [materialLevel,setMaterialLevel]=useState<MaterialDifficulty>(6);
  useEffect(()=>{setGameSound(!quiet);return()=>setGameSound(true);},[quiet]);

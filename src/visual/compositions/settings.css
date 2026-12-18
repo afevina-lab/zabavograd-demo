@@ -8,7 +8,7 @@
 .v-settings-heading>div[id]{position:absolute;left:50%;transform:translateX(-50%);top:-50px;width:min(510px,45%)}
 .v-settings-title,.v-panel-title{margin:0;position:relative;display:grid;place-items:center;height:88px;font-size:clamp(22px,3vw,42px);font-weight:900;color:#fff9ed;text-shadow:0 .045em 0 var(--setup-dark),0 .08em .12em #28170b52}
 .v-settings-title svg,.v-settings-title select,.v-panel-title svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--setup-gold);stroke-linejoin:round;overflow:visible;filter:drop-shadow(0 3px 1px #392d2540)}
-.v-settings-title select{opacity:0;cursor:pointer}
+.v-settings-title select{opacity:1;cursor:pointer;appearance:none;background:transparent;border:0;color:inherit;font:inherit;text-align:center;text-align-last:center;filter:none;padding:0 12%;z-index:1}.v-settings-title:has(select)>span{visibility:hidden}.v-settings-title select option{color:#303b32;background:#fff8e9}
 .v-settings-title:focus-within{outline:2px solid var(--setup-accent)}
 .v-settings-title span,.v-panel-title span{position:relative;line-height:1.1;text-align:center}
 .zg-title-rim-light{stop-color:var(--setup-light)}.zg-title-rim-mid{stop-color:var(--setup-mid)}

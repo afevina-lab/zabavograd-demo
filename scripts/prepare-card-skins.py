@@ -13,8 +13,6 @@ from PIL import Image, ImageFilter
 
 base = Path(sys.argv[1] if len(sys.argv) > 1 else "dist")
 skin_paths = [
-    "assets/themes/forest/back.webp",
-    "assets/themes/forest/front.webp",
     "assets/themes/neutral/back.webp",
     "assets/themes/neutral/front.webp",
     "assets/themes/space/back.webp",
