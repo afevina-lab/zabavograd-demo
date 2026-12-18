@@ -29,8 +29,8 @@ class MemoryPilotScene extends Scene{
  preload(){
   const cards=THEMES[this.theme].cards;
   this.load.image('spark',url('assets/space/star.webp'));
-  this.load.image('skin-back',url(cards.back!));
-  this.load.image('skin-front',url(cards.front!));
+  this.load.image('skin-back',url(cards.back||'assets/themes/neutral/back.webp'));
+  this.load.image('skin-front',url(cards.front||'assets/themes/neutral/front.webp'));
   for(const [i,c] of this.round.deck.entries())this.load.image('art-'+i,url(c.image!.src));
  }
  create(){
