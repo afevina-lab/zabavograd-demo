@@ -74,7 +74,7 @@ test('Both difficulty scales have six positions and random game difficulty resol
 
 
 test('Foreign vocabulary opens the topic tree and combines selected topics',()=>{
- const translated=words.map((w,i)=>({...w,label:'слово'+i,translations:{en:{text:'word'+i}}}));
+ const translated=words.map((w,i)=>({...w,label:'слово'+i,variants:[{id:'image'+i,src:'word-'+i+'.webp'}],translations:{en:{text:'word'+i}}}));
  const presets=buildTaskPresets(translated,'matching');
  const tree=buildTaskCatalog(presets,translated,'matching');
  const find=(path:string[])=>path.reduce<ReturnType<typeof buildTaskCatalog>|undefined>((n,t)=>n?.children.find(c=>c.title===t),tree);
