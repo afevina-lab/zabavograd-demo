@@ -779,7 +779,14 @@ function L(e, t, n, r = e, i) {
 			let i = r.countable !== !1 && (r.number !== "plural" || ["fr", "es"].includes(t.language || "en"));
 			if (t.article && i && !r.article) continue;
 			let a = M((t.article && i ? r.article + " " : "") + r.text);
-			p(e, t.reverse ? a : n, t.reverse ? n : a);
+			if (t.game === "matching") {
+				let t = e.variants?.[0];
+				t && p(e, {
+					kind: "image",
+					src: t.src,
+					label: r.text
+				}, a);
+			} else p(e, t.reverse ? a : n, t.reverse ? n : a);
 		}
 	}
 	if (t.task === "same-first" || t.task === "same-last") {

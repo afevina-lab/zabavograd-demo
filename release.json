@@ -1,8 +1,8 @@
 {
-  "source_commit": "d8a6b1eeff0602495bc4aded7d85a5c78dade564",
+  "source_commit": "f9898a7587634215217b49a25e9fd88d14696c1a",
   "kind": "ui",
   "builds": 1,
-  "library_checks": 0,
+  "library_checks": 1,
   "data_sha256": {
     "library.json": "4ea6bee2340dc0edc3f4c287fefa3508a0098911d5929efda9416647ef13a3b2",
     "semantic-graph.json": "a79d64d704ce74aeebeb0aeaaa23044017dc5d2fc2ae556c0472725326b76344",
@@ -14,5 +14,18 @@
     "preview/library-workshop/speech-worker.js": "a44b5b0ecff402019e5f12561ddd3ff8b13eba7ff1ce66fad36561b0eb26e573"
   },
   "image_sha256": {},
-  "removed_public": []
+  "removed_public": [
+    "assets/themes/forest/back.webp",
+    "assets/themes/forest/forest_background.webp",
+    "assets/themes/forest/forest_bush.webp",
+    "assets/themes/forest/forest_fern.webp",
+    "assets/themes/forest/forest_flower_patch.webp",
+    "assets/themes/forest/forest_leaf_birch.webp",
+    "assets/themes/forest/forest_leaf_oak.webp",
+    "assets/themes/forest/forest_leaf_oval.webp",
+    "assets/themes/forest/forest_tree_1.webp",
+    "assets/themes/forest/forest_tree_2.webp",
+    "assets/themes/forest/front.webp",
+    "assets/themes/forest/header.webp"
+  ]
 }
