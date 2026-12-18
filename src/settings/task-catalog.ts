@@ -17,6 +17,8 @@ export function presetPath(p:TaskPreset):string[]{
  if(p.id==='setup:arithmetic')return ['Математика','Арифметические действия','Несколько действий'];
  if(p.id.startsWith('setup:arithmetic:'))return ['Математика','Арифметические действия',p.title];
  if(p.perception)return ['Познавательное развитие','Восприятие','Зрительное восприятие',p.title];
+ if(p.id.startsWith('translation:'))return ['Иностранные языки','Лексика',...p.id.slice('translation:'.length).split('/')];
+ if(l.exercise?.task==='translation')return ['Иностранные языки','Лексика'];
  if(p.id==='setup:lexical')return ['Развитие речи',lexicalSection,'Расширение словаря','Без темы'];
  if(p.id.startsWith('reading:'))return ['Грамота и чтение','Чтение','Слова',...p.id.slice('reading:'.length).split('/')];
  if(l.mode==='lexical'){const topic=p.id.slice('category:'.length),kind=vocabularyTopic(topic);if(kind==='actions'||kind==='attributes')return ['Развитие речи',lexicalSection,'Расширение словаря',kind==='actions'?'Словарь действий':'Словарь признаков',...(topic.includes('/')?topic.split('/').slice(1):['Без темы'])];return ['Окружающий мир',...topic.split('/')];}
@@ -90,9 +92,10 @@ export function scopedTopicPresets(p:TaskPreset,presets:TaskPreset[],words:Word[
 }
 export function buildTaskCatalog(presets:TaskPreset[],words:Word[],game?:Mechanic):CatalogNode{
  const root:CatalogNode={id:'',title:'Учебные задачи',children:learningDirections.map(title=>({id:title,title,children:[]}))};
- const insert=(p:TaskPreset,path:string[],topic=false,reason?:string)=>{let node=root;for(let i=0;i<path.length;i++){const id=path.slice(0,i+1).join('/');let child=node.children.find(n=>n.id===id);if(!child){child={id,title:topicDisplayTitle(path[i]),children:[]};node.children.push(child)}if(topic&&i>= (path[0]==='Окружающий мир'?1:path[0]==='Грамота и чтение'?3:path[3]==='Предметный словарь'||path[3]==='Словарь действий'||path[3]==='Словарь признаков'?4:3)&&path[i]!=='Без темы')child.topic=true;node=child;}if(reason){if(!node.preset)node.unavailableReason=reason;}else {node.preset=p;delete node.unavailableReason;}};
+ const insert=(p:TaskPreset,path:string[],topic=false,reason?:string)=>{let node=root;for(let i=0;i<path.length;i++){const id=path.slice(0,i+1).join('/');let child=node.children.find(n=>n.id===id);if(!child){child={id,title:topicDisplayTitle(path[i]),children:[]};node.children.push(child)}if(topic&&i>= (path[0]==='Иностранные языки'?2:path[0]==='Окружающий мир'?1:path[0]==='Грамота и чтение'?3:path[3]==='Предметный словарь'||path[3]==='Словарь действий'||path[3]==='Словарь признаков'?4:3)&&path[i]!=='Без темы')child.topic=true;node=child;}if(reason){if(!node.preset)node.unavailableReason=reason;}else {node.preset=p;delete node.unavailableReason;}};
  const displayed=presets.filter(p=>p.id.startsWith('setup:')||!['phonetic','structure','math'].includes(p.kind||''));
  for(const p of displayed){
+  if(p.learning.exercise?.task==='translation')continue;
   const path=presetPath(p);insert(p,path,p.kind==='topic');
   for(const alias of additionalPresetPaths(p)){
    // A generic pool does not by itself establish a cognitive task. Only expose the pair
@@ -115,6 +118,17 @@ export function buildTaskCatalog(presets:TaskPreset[],words:Word[],game?:Mechani
 
   }
  }
+ // Foreign vocabulary follows the same topic tree as the word library.
+ const translation=displayed.find(p=>p.learning.exercise?.task==='translation');
+ if(translation){
+  for(const topic of presets.filter(p=>p.id.startsWith('category:')&&p.learning.mode==='lexical')){
+   const path=topic.id.slice('category:'.length);
+   const scoped:TaskPreset={...translation,id:'translation:'+path,kind:'topic',title:topic.title,
+    description:'Иностранная лексика · '+topic.description,count:Math.min(translation.count,topic.count),
+    learning:{...translation.learning,categoryPaths:topic.learning.categoryPaths,categoryPathsExact:true}};
+   insert(scoped,['Иностранные языки','Лексика',...path.split('/')],true);
+  }
+ }
  // Navigation describes the same registered pedagogical tasks in every game.
  // The generator/compatibility matrix determines whether a leaf can actually be launched.
  if(game){
@@ -132,8 +146,8 @@ export function buildTaskCatalog(presets:TaskPreset[],words:Word[],game?:Mechani
  const decorate=(n:CatalogNode)=>{
   n.children.forEach(decorate);
   const path=n.preset?.learning.categoryPaths||[];
-  const lexical=n.id.startsWith('Окружающий мир/')||n.id.startsWith('Грамота и чтение/Чтение/');
-  const category=n.id.replace(/^Окружающий мир\//,'').replace(/^Грамота и чтение\/Чтение\//,'');
+  const lexical=n.id.startsWith('Окружающий мир/')||n.id.startsWith('Грамота и чтение/Чтение/')||n.id.startsWith('Иностранные языки/Лексика/');
+  const category=n.id.replace(/^Окружающий мир\//,'').replace(/^Грамота и чтение\/Чтение\//,'').replace(/^Иностранные языки\/Лексика\//,'');
   const sound=n.preset?.learning.sounds?.[0];
   const word=(lexical?illustrated.find(w=>w.categories?.some(c=>c===category||c.startsWith(category+'/')||path.includes(c))):undefined)
    ||(sound?illustrated.find(w=>w.phonemes?.[0]===sound):undefined)
@@ -146,7 +160,8 @@ export function buildTaskCatalog(presets:TaskPreset[],words:Word[],game?:Mechani
 /** One ordinary preset for compatible selected topics; incompatible tasks remain separate. */
 export function combineTaskPresets(presets:TaskPreset[],title:string):TaskPreset|null{
  if(!presets.length)return null;const first=presets[0];if(presets.length===1)return {...structuredClone(first),title};if(!presets.every(p=>p.learning.mode===first.learning.mode))return null;
- if(presets.some(p=>p.kind!=='topic')||!presets.every(p=>['lexical','reading'].includes(p.learning.mode)))return presets.length===1?structuredClone(first):null;
+ const translations=first.learning.mode==='exercise'&&presets.every(p=>p.learning.exercise?.task==='translation'&&p.learning.exercise.language===first.learning.exercise?.language);
+ if(presets.some(p=>p.kind!=='topic')||(!translations&&!presets.every(p=>['lexical','reading'].includes(p.learning.mode))))return null;
  if(presets.some(p=>p.kind!==first.kind||JSON.stringify(p.learning.contentKinds)!==JSON.stringify(first.learning.contentKinds)))return null;
  if(!presets.every(p=>Boolean(p.learning.categoryPathsExact)===Boolean(first.learning.categoryPathsExact)))return null;
  const merged=structuredClone(first);merged.title=title;merged.learning.categoryPaths=[...new Set(presets.flatMap(p=>p.learning.categoryPaths||[]))];merged.learning.sounds=[...new Set(presets.flatMap(p=>p.learning.sounds))];merged.learning.rules=Object.assign({},...presets.map(p=>p.learning.rules));merged.learning.excludedSounds=[...new Set(presets.flatMap(p=>p.learning.excludedSounds||[]))].filter(s=>!merged.learning.sounds.includes(s));

@@ -37,3 +37,9 @@ test('empty and opaque full-canvas images cannot become rectangular shadows',()=
  const p=new Uint8ClampedArray(400);for(let i=0;i<100;i++)p[i*4+3]=255;
  assert.equal(artworkMask(p,10,10),null);
 });
+
+
+import {matchingLayout} from '../src/matching-layout.ts';
+test('Portrait matching keeps the shared bank below the groups',()=>{
+ for(const count of [2,4,8])assert.equal(matchingLayout(390,760,count).direction,'column');
+});
