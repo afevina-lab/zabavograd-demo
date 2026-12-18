@@ -25,6 +25,9 @@ test('all established records have topics; imported unresolved themes are explic
  const db=require('../scripts/library-source.cjs').readSource().db;
  const pending=db.entries.filter(e=>!e.categories.length);
  for(const e of pending){
+  if(e.id==='ru-service-verb-byt'||e.speech_name?.usage==='child_speech_participant'){
+   assert.equal(e.selection.base_weight,0);assert.equal(e.lexical_eligible_by_default,false);assert.equal(e.illustrations.senses.length,0);continue;
+  }
   assert(/^candidate-lex-[a-f0-9]{24}$/.test(e.id),'Established record without topic '+e.id);
   assert.equal(e.editorial?.source,'aoa-lexical-candidates-20261207','Unknown source for unclassified word '+e.id);
   assert.equal(e.lexical_eligible_by_default,false,'Unclassified word must not be used as thematic material '+e.id);

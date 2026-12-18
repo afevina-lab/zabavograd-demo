@@ -126,6 +126,17 @@ for(const word of entries){
     topic:s.topic||word.topic,subcategory:s.subcategory||word.subcategory});
  }
 }
+const riddleCatalog=db.riddle_catalog||[];
+const runtimeById=new Map(words.map(w=>[w.id,w]));
+for(const r of riddleCatalog){
+ const binding=r.game_binding;
+ if(r.status!=='accepted'||r.editorial_review?.status!=='accepted'||r.publication_status!=='approved_for_project_publication'||!r.eligible_for_games||!binding||binding.status==='review_required')continue;
+ const word=runtimeById.get(binding.runtime_id);
+ if(!word||word.aliasOf||word.dataDisputed)continue;
+ if(binding.variant_id&&!word.variants.some(v=>v.id===binding.variant_id))continue;
+ (word.riddles??=[]).push({id:r.id,text:r.text,answer:r.answer,sourceUrl:r.source_url,textOnly:binding.status==='text_only',...(binding.variant_id?{variantId:binding.variant_id}:{})});
+}
+fs.writeFileSync('public/riddles.json',JSON.stringify(riddleCatalog)+'\n');
 assert.equal(new Set(words.map(w=>w.id)).size,words.length,'Duplicate runtime IDs');
 assert(words.length>=db.entries.length,'Lost V2 records');
 const arch=words.find(w=>w.label==='археолог');

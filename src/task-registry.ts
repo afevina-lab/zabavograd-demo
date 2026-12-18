@@ -31,6 +31,7 @@ export const exerciseTasks:ExerciseTask[]=[
  task('source-product','Речь','Лексические отношения','Что из чего получают',[...pair,'sorting'],['made_from']),
  task('profession-tool','Речь','Лексические отношения','Кому что нужно',[...pair,'sorting'],['needs_tool']),
  task('property-object','Речь','Лексические отношения','Признак — предмет',[...pair,'sorting','conveyor'],['property']),
+ task('riddles','Речь','Лексические отношения','Загадки',['matching','transformations'],['riddles']),
  task('synonyms','Речь','Значения слов','Синонимы',pair,['synonym']),
  task('antonyms','Речь','Значения слов','Антонимы',pair,['antonym']),
  task('speech-count','Речь','Словоизменение','Посчитай',['transformations'],['count_forms','gender','images']),

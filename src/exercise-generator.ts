@@ -147,6 +147,15 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
   if(o.task==='object-shape')for(const v of w.variants||[])for(const fact of v.depictedFacts||[]){if(fact.kind==='attribute'&&fact.polarity==='present'&&fact.facet==='shape'){
    const names:Record<string,string>={'круглый':'circle','квадратный':'square','треугольный':'triangle','прямоугольный':'rectangle','овальный':'oval'};if(names[fact.label])add(w,{kind:'image',src:v.src,label:w.label},{kind:'shape',shape:names[fact.label]},':'+v.id);
   }}
+  if(o.task==='riddles'){
+   const riddles=w.riddles||[];
+   const offset=riddles.length?((seed%riddles.length)+riddles.length)%riddles.length:0;
+   for(const r of [...riddles.slice(offset),...riddles.slice(0,offset)]){
+    const v=r.variantId?w.variants?.find(v=>v.id===r.variantId):w.variants?.[0];
+    if(o.presentation==='image'&&(r.textOnly||!v))continue;
+    add(w,text(r.text),o.presentation==='image'&&v?{kind:'image',src:v.src,label:r.answer}:text(r.answer),':'+r.id);
+   }
+  }
   if(o.task==='translation'){
    const t=w.translations?.[o.language||'en'];if(!t||t.disputed||!t.text)continue;
    const articleAllowed=t.countable!==false&&(t.number!=='plural'||['fr','es'].includes(o.language||'en'));

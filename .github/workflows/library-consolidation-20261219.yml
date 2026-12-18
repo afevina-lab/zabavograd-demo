@@ -55,6 +55,12 @@ jobs:
           node --test tests/library-syllable-classification.test.cjs
           node scripts/fill-syllable-structure.cjs "$RUNNER_TEMP/syllables" "$RUNNER_TEMP/reports/syllables.json"
           if test -d "$RUNNER_TEMP/syllables"; then rm -rf outputs/library-modules; mv "$RUNNER_TEMP/syllables" outputs/library-modules; fi
+      - name: Integrate all editor-approved riddles with source attribution and exact answer binding
+        run: |
+          set -euo pipefail
+          node scripts/publish-approved-riddles-20261219.cjs "$RUNNER_TEMP/riddles" "$RUNNER_TEMP/reports/riddles-publication.json"
+          rm -rf outputs/library-modules
+          mv "$RUNNER_TEMP/riddles" outputs/library-modules
       - name: Attempt three-way merge of semantic pair game integration without reverting later UI
         shell: bash
         run: |
@@ -80,6 +86,7 @@ jobs:
           npm install --no-package-lock --ignore-scripts
           npm run build
           npm test
+          node --experimental-strip-types --test tests/riddle-publication.test.ts
       - name: Bounded diversity audit with names across all sounds and both material kinds
         env:
           SPEECH_AUDIT_QUICK: '1'
