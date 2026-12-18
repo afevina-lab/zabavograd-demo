@@ -1,3 +1,4 @@
+import type {TaskPreset} from '../task-presets.ts';
 import {createContext,useContext,useEffect,useRef,useState,type ReactNode} from 'react';
 import type {Filters,Word} from '../material-types.ts';
 import type {Learning} from '../learning.ts';
@@ -8,7 +9,12 @@ import {gameRecommendations,recommendedSeconds,resolveGameDifficulty,type Diffic
 export type AlbumPort={game:Mechanic;words:Word[];learning:Learning;filters:Filters;quantity:number;selection?:Word[];manualSelection?:boolean;preview?:boolean;seconds:number;timed:boolean;lives:boolean;lifeCount:number;setSeconds:(n:number)=>void;setMaterialLevel:(n:MaterialDifficulty)=>void;setGameProfile:(p:ReturnType<typeof gameRecommendations>,manual?:{quantity:boolean;speed:boolean})=>void};
 const initial=()=>({material:6 as MaterialDifficulty,play:null as Difficulty|null,playResolved:null as ResolvedDifficulty|null});
 const selected=new Map<string,ReturnType<typeof initial>>();
-export const MaterialEditorContext=createContext<'main'|'additional'|'exclusions'>('main');
+type AddCondition=(preset:TaskPreset)=>void;
+export const ConditionContext=createContext<{
+ host:HTMLDivElement|null;target?:ReactNode;exclusions?:ReactNode;
+ suggestions:{id:string;title:string}[];
+ open:(apply:AddCondition,branch?:string)=>void
+}|null>(null);
 const Context=createContext<(AlbumPort&{material:MaterialDifficulty;materialFallback:boolean;play:Difficulty|null;chooseMaterial:(n:MaterialDifficulty)=>void;choosePlay:(n:Difficulty)=>void;taskSelected:()=>void;markManualGame:(field:'quantity'|'speed')=>void})|null>(null);
 export const useSettingsAlbum=()=>useContext(Context);
 export function SettingsAlbumProvider({port,children}:{port:AlbumPort;children:ReactNode}){

@@ -103,7 +103,7 @@ export function TaskTiles({levels,onExplore,onToggle,onBack}:{levels:Level[];onE
       }} onPointerLeave={reset} onClick={()=>{reset();if(active)onToggle(n);else onBack(i)}}>
       {n.picture&&<span className="v-task-tile-picture"><CardArtwork image={n.picture.image} label=""/></span>}
       <strong>{n.title}</strong>
-      {selected&&<span className="v-task-tile-check" aria-hidden="true">{anchor?'−':'✓'}</span>}
+      <span className="v-task-tile-check" aria-hidden="true">{selected?(anchor?'−':'✓'):null}</span>
       {!!n.children.length&&<span className="v-level-more" aria-hidden="true">›</span>}
       {!n.children.length&&!n.preset&&<small>{n.unavailableReason||'Пока нет заданий для этой игры'}</small>}
      </Button>
