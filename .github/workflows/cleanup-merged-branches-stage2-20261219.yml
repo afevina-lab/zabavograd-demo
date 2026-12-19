@@ -1,0 +1,29 @@
+name: Retire merged branches stage 2
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/cleanup-merged-branches-stage2-20261219.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify ancestry and delete with lease
+        run: |
+          set -euo pipefail
+          for branch in library/consolidation-20261219 refactor/shared-learning-scenes; do
+            git fetch origin main
+            git fetch origin "refs/heads/$branch"
+            tip=$(git rev-parse FETCH_HEAD)
+            if git merge-base --is-ancestor "$tip" origin/main; then
+              git push --force-with-lease="refs/heads/$branch:$tip" origin ":refs/heads/$branch"
+            else
+              echo "::warning::Retained $branch"
+            fi
+          done
