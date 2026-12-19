@@ -51,7 +51,8 @@ async function setup(game,{previewOnly=false,timed=false,rounds=1,lives=5,maxMat
  catch(e){throw Error(game+' '+(exerciseTask||'standard')+': '+e.message+'; '+await evaluate('document.body.innerText.slice(-1800)'));}
  const windowSkin=await evaluate("(()=>{const e=document.querySelector('.v-settings,.shared-settings-window'),style=getComputedStyle(e);return Object.fromEntries(['borderTopWidth','borderTopStyle','borderTopColor','borderRadius','backgroundImage','backgroundColor','boxShadow'].map(key=>[key,style[key]]))})()");
  if(previewOnly)return windowSkin;
- await evaluate("[...document.querySelectorAll(':is(.v-settings-footer,.setup-footer) button')].find(e=>e.textContent.startsWith('Начать')&&!e.disabled).click()");
+ // Background selection can replace or disable the launch button between browser calls.
+ await until("(()=>{const button=[...document.querySelectorAll(':is(.v-settings-footer,.setup-footer) button')].find(e=>e.textContent.startsWith('Начать')&&!e.disabled);if(!button)return false;button.click();return true})()");
  await until("!!document.querySelector('.app.game-active')||!!document.querySelector('[aria-label^=\"Разделить игру на \"]')");
  if(await evaluate("!!document.querySelector('[aria-label^=\"Разделить игру на \"]')"))await evaluate("document.querySelector('[aria-label^=\"Разделить игру на \"] :is(.v-button--secondary,.secondary)').click()");
  await until("!!document.querySelector('.app.game-active')");
