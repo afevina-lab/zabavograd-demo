@@ -1,0 +1,35 @@
+name: Retire verified merged branches
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/cleanup-merged-branches-20261219.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Delete only branches reachable from current main
+        shell: bash
+        run: |
+          set -euo pipefail
+          for branch in feature/material-games fix/game-settings-rounds-20261218 fix/preview-settings-20261218 fix/seasonal-foreign-matching-20261214 fix/stable-scene-samples fix/teaching-boards-and-feedback; do
+            git fetch origin main
+            if ! git ls-remote --exit-code --heads origin "refs/heads/$branch" >/dev/null; then
+              echo "Absent or unavailable: $branch"
+              continue
+            fi
+            git fetch origin "refs/heads/$branch"
+            tip=$(git rev-parse FETCH_HEAD)
+            if git merge-base --is-ancestor "$tip" origin/main; then
+              git push --force-with-lease="refs/heads/$branch:$tip" origin ":refs/heads/$branch"
+              echo "Deleted: $branch"
+            else
+              echo "::warning::Retained $branch because it contains unmerged commits"
+            fi
+          done
