@@ -40,3 +40,19 @@ test('Rotated cards fit and stay apart, including fallback',()=>{
   }
  }
 });
+
+test('Eye sizes keep one match and carry the second group into the next turn',()=>{
+ const source=Array.from({length:20},(_,i)=>({id:String(i)} as Word));
+ for(let n=3;n<=8;n++){
+  const steps=generate('eye',source,[],n);
+  assert.equal(steps.length,20);
+  steps.forEach(({rows,answer},i)=>{
+   assert.deepEqual(rows.map(row=>row.length),[n,n]);
+   if(i)assert.deepEqual(rows[0],steps[i-1].rows[1]);
+   assert.deepEqual(rows[0].filter(w=>rows[1].includes(w)).map(w=>w.id),[answer]);
+   const points=scatter(300,300,150,Math.random,n);
+   assert.equal(points.length,n);
+   points.forEach((p,j)=>points.slice(0,j).forEach(q=>assert.ok(Math.max(Math.abs(p.x-q.x),Math.abs(p.y-q.y))>=(p.size+q.size)*.57)));
+  });
+ }
+});

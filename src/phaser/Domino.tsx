@@ -1,3 +1,5 @@
+import type {Word} from '../model.ts';
+import {CardArtwork} from '../CardArtwork.tsx';
 import {Game,Scene,Scale,AUTO} from 'phaser';
 import {useEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
@@ -7,14 +9,14 @@ import {Button} from '../visual/primitives/Buttons.tsx';
 import './domino.css';
 
 const dots=[[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]];
-function Half({n,words}:{n:number;words:string[]}){
- return <span className="bone-half">{words.length?<FitCopy game>{words[n]}</FitCopy>:
+function Half({n,words}:{n:number;words:Word[]}){
+ return <span className="bone-half">{words[n]?.variants?.[0]?<CardArtwork image={words[n].variants![0]} label={words[n].label}/>:words.length?<FitCopy game>{words[n].label}</FitCopy>:
   dots[n].map(i=><i key={i} style={{gridColumn:i%3+1,gridRow:Math.floor(i/3)+1}}/>)}</span>;
 }
-function Piece({bone,words}:{bone:Bone;words:string[]}){
+export function Piece({bone,words}:{bone:Bone;words:Word[]}){
  return <span className="bone"><Half n={bone[0]} words={words}/><Half n={bone[1]} words={words}/></span>;
 }
-type Props={table:Table;words:string[];blocked:boolean;change:(t:Table)=>void;mistake:(key:string)=>void};
+type Props={table:Table;words:Word[];blocked:boolean;change:(t:Table)=>void;mistake:(key:string)=>void};
 class DominoScene extends Scene{
  nextMove=0;
  constructor(private live:()=>Props,private attach:(node:HTMLElement)=>void){super('domino')}
@@ -57,7 +59,7 @@ export function Domino(props:Props){
  },[]);
  useEffect(()=>{select(undefined);setError('')},[t]);
  const moves=possible(t),locked=blocked||!!t.turn;
- const name=(n:number)=>words[n]??String(n);
+ const name=(n:number)=>words[n]?.label??String(n);
  function choose(i:number){
   const valid=moves.filter(m=>m.index===i);
   if(!valid.length){setError('Эта костяшка не подходит. Сравни оба конца.');props.mistake(t.line.length+'-'+i);return}

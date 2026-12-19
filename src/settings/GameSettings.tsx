@@ -19,7 +19,8 @@ case 'matching':return <Matching context={props.context}/>;
 case 'conveyor':return <Conveyor context={props.context}/>;
 case 'transformations':return <Transformations context={props.context}/>;}}
 /** Load only the requested settings; session state stays in the controller. */
-export function GameSettings(props:Props){return <SettingsAlbumProvider port={albumPort(props)}><Suspense fallback={<div role="status" className="v-settings-loading">Загружаем настройки…</div>}><SelectedSettings {...props}/></Suspense></SettingsAlbumProvider>}
+export function SettingsFrame({port,children}:{port:AlbumPort;children:import("react").ReactNode}){return <SettingsAlbumProvider port={port}>{children}</SettingsAlbumProvider>}
+export function GameSettings(props:Props){return <SettingsFrame port={albumPort(props)}><Suspense fallback={<div role="status" className="v-settings-loading">Загружаем настройки…</div>}><SelectedSettings {...props}/></Suspense></SettingsFrame>}
 
 function albumPort(p:Props):AlbumPort{
  switch(p.game){
