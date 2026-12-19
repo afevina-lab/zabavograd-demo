@@ -1,35 +1,5 @@
 [
   {
-    "id": "ru-sem-20261105-47c70515",
-    "lemma": "гладкий",
-    "weight": 50.6
-  },
-  {
-    "id": "candidate-lex-5078994bfab54bbddc903265",
-    "lemma": "сознаться",
-    "weight": 50.59
-  },
-  {
-    "id": "candidate-lex-4c3d1fcaa3bde3d788d8f4ec",
-    "lemma": "отверстие",
-    "weight": 50.57
-  },
-  {
-    "id": "candidate-lex-640fb5e2ac6aa2dd1341caa3",
-    "lemma": "куриный",
-    "weight": 50.56
-  },
-  {
-    "id": "candidate-lex-d65139982eb7bd1f00645d41",
-    "lemma": "разбираться",
-    "weight": 50.52
-  },
-  {
-    "id": "candidate-lex-0d87192457d64932d61e0168",
-    "lemma": "тронуть",
-    "weight": 50.5
-  },
-  {
     "id": "candidate-lex-640b2bc6184bd566a10aac63",
     "lemma": "ловушка",
     "weight": 50.5
@@ -198,5 +168,35 @@
     "id": "ru-sem-20261105-9514e2",
     "lemma": "перемешивать",
     "weight": 50.4
+  },
+  {
+    "id": "candidate-lex-5f5155063e36ea5030c081e4",
+    "lemma": "талантливый",
+    "weight": 50.39
+  },
+  {
+    "id": "ru-r-add-d182d0b0d180d0b0d0bad0b0d0bd",
+    "lemma": "таракан",
+    "weight": 50.34
+  },
+  {
+    "id": "candidate-lex-32bff6dcad3f03bdc0c453ef",
+    "lemma": "культурный",
+    "weight": 50.33
+  },
+  {
+    "id": "lex-v2-d0b3d0bed0bbd183d0b1d191d0bdd0bed0ba",
+    "lemma": "голубёнок",
+    "weight": 50.32
+  },
+  {
+    "id": "candidate-lex-1fe21058a318fbeb7221f3d7",
+    "lemma": "просидеть",
+    "weight": 50.3
+  },
+  {
+    "id": "candidate-lex-260a1f08c1f6f3ee23c79b3b",
+    "lemma": "витамин",
+    "weight": 50.3
   }
 ]

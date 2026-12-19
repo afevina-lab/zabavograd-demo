@@ -134,12 +134,13 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 14,
+      "total": 24,
       "by_type": {
-        "is_a": 12,
-        "typically_contains": 2
+        "is_a": 17,
+        "typically_contains": 2,
+        "typical_patient_of": 5
       },
-      "verified": 10,
+      "verified": 20,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

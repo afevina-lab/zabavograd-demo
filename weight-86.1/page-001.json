@@ -26,11 +26,15 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 18,
+      "total": 29,
       "by_type": {
-        "part_of": 18
+        "part_of": 18,
+        "typical_patient_of": 3,
+        "typical_location_of": 6,
+        "typical_destination_of": 1,
+        "typical_result_of": 1
       },
-      "verified": 18,
+      "verified": 29,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

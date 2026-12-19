@@ -1,20 +1,5 @@
 [
   {
-    "id": "candidate-lex-1ca54756614fa56e79427e21",
-    "lemma": "позади",
-    "weight": 62.36
-  },
-  {
-    "id": "candidate-lex-e35489f879726ed5fbe9ff79",
-    "lemma": "костюм",
-    "weight": 62.36
-  },
-  {
-    "id": "lex-v2-d0b3d0bed181d182d18c",
-    "lemma": "гость",
-    "weight": 62.34
-  },
-  {
     "id": "candidate-lex-12c8a97385a571d572ebff97",
     "lemma": "бег",
     "weight": 62.33
@@ -198,5 +183,20 @@
     "id": "lex-v2-d0bfd0bed0b4d0b1d0bed180d0bed0b4d0bed0ba",
     "lemma": "подбородок",
     "weight": 61.99
+  },
+  {
+    "id": "ru-sem-20261105-32bf7ba6",
+    "lemma": "пустой",
+    "weight": 61.98
+  },
+  {
+    "id": "candidate-lex-2690585bef6953060b9893ca",
+    "lemma": "пыль",
+    "weight": 61.96
+  },
+  {
+    "id": "ru-noun-20261109-0016",
+    "lemma": "ботинок",
+    "weight": 61.96
   }
 ]

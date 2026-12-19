@@ -5,7 +5,9 @@
     "weight": 57.8,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Человек/Люди/Дети и взрослые"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -111,7 +113,9 @@
     "weight": 57.8,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Общество и окружающая среда/Город и село"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,

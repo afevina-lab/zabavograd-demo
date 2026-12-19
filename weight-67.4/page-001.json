@@ -5,7 +5,9 @@
     "weight": 67.4,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Дом и быт/Уборка и стирка"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -171,14 +173,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 5,
+      "total": 6,
       "by_type": {
         "is_a": 1,
         "typically_contains": 1,
-        "typically_does": 1,
+        "typically_does": 2,
         "possibly_does": 2
       },
-      "verified": 5,
+      "verified": 6,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -263,14 +265,16 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 10,
+      "total": 12,
       "by_type": {
         "typically_has_property": 1,
         "typically_contains": 1,
         "made_from": 1,
-        "eats": 7
+        "eats": 7,
+        "typical_patient_of": 1,
+        "is_a": 1
       },
-      "verified": 10,
+      "verified": 12,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

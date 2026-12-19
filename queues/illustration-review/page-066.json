@@ -1,40 +1,5 @@
 [
   {
-    "id": "candidate-lex-2231d04d3dff4ed1448ccfc3",
-    "lemma": "вершина",
-    "weight": 49.65
-  },
-  {
-    "id": "candidate-lex-248a0c48120d6b74d1b1b1de",
-    "lemma": "краснеть",
-    "weight": 49.65
-  },
-  {
-    "id": "candidate-lex-3bec13c364c01867904d1393",
-    "lemma": "попросту",
-    "weight": 49.65
-  },
-  {
-    "id": "candidate-lex-e9e3f473534fe0db3c195fad",
-    "lemma": "разложить",
-    "weight": 49.61
-  },
-  {
-    "id": "candidate-lex-1a16e4693e9a8d3715cd7fd2",
-    "lemma": "якорь",
-    "weight": 49.6
-  },
-  {
-    "id": "candidate-lex-4fdc7b6baf417e7e6e514cba",
-    "lemma": "путешественник",
-    "weight": 49.6
-  },
-  {
-    "id": "candidate-lex-642a40bb0a134ae7404cb0bb",
-    "lemma": "фортепиано",
-    "weight": 49.6
-  },
-  {
     "id": "candidate-lex-9087bded046f5f36cfd7d45e",
     "lemma": "сдвинуть",
     "weight": 49.6
@@ -198,5 +163,40 @@
     "id": "ru-action-20261109-0225",
     "lemma": "тянуть",
     "weight": 49.4
+  },
+  {
+    "id": "ru-attr-20261109-078",
+    "lemma": "пожилой",
+    "weight": 49.4
+  },
+  {
+    "id": "ru-new-20261102-0092",
+    "lemma": "куб",
+    "weight": 49.4
+  },
+  {
+    "id": "candidate-lex-23ad13f3a6d292d9c926bbf8",
+    "lemma": "жадно",
+    "weight": 49.38
+  },
+  {
+    "id": "ru-r-add-d185d180d183d181d182",
+    "lemma": "хруст",
+    "weight": 49.37
+  },
+  {
+    "id": "candidate-lex-1e77ba77317c799917896415",
+    "lemma": "музыкально",
+    "weight": 49.31
+  },
+  {
+    "id": "candidate-lex-0e85458f4282fc27563cb9d2",
+    "lemma": "упаковка",
+    "weight": 49.3
+  },
+  {
+    "id": "candidate-lex-1846a67a01f007cd64edf2e9",
+    "lemma": "подсказать",
+    "weight": 49.3
   }
 ]

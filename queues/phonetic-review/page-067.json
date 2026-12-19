@@ -1,25 +1,5 @@
 [
   {
-    "id": "candidate-lex-40348cccf475c500d7c6c5ba",
-    "lemma": "порезать",
-    "weight": 51.52
-  },
-  {
-    "id": "lex-v2-d0bbd0b5d0b1d0b5d0b4d191d0bdd0bed0ba",
-    "lemma": "лебедёнок",
-    "weight": 51.52
-  },
-  {
-    "id": "candidate-lex-363991036d378ca4fab042ce",
-    "lemma": "бомба",
-    "weight": 51.5
-  },
-  {
-    "id": "candidate-lex-3b93f93002137086acbf4947",
-    "lemma": "накрыть",
-    "weight": 51.5
-  },
-  {
     "id": "candidate-lex-6dd3789ca6c81850e7849abc",
     "lemma": "предупреждение",
     "weight": 51.5
@@ -195,8 +175,28 @@
     "weight": 51.3
   },
   {
-    "id": "candidate-lex-9e1c6fffedb452eca6a19362",
-    "lemma": "бардак",
+    "id": "candidate-lex-a3502d5d232d39aa1c824ae3",
+    "lemma": "повтор",
     "weight": 51.3
+  },
+  {
+    "id": "candidate-lex-f49893018da8654237eea22c",
+    "lemma": "кража",
+    "weight": 51.3
+  },
+  {
+    "id": "candidate-lex-ff1cf3e544995a49460d129f",
+    "lemma": "уголь",
+    "weight": 51.3
+  },
+  {
+    "id": "ru-sem-20261105-516202fc",
+    "lemma": "пылесосить",
+    "weight": 51.3
+  },
+  {
+    "id": "ru-plant-20261104-d18fd0b1d0bbd0bed0bdd18f",
+    "lemma": "яблоня",
+    "weight": 51.26
   }
 ]

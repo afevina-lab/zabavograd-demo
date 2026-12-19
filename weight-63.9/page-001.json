@@ -175,15 +175,16 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 10,
+      "total": 18,
       "by_type": {
         "is_a": 1,
         "same_root": 3,
         "typically_contains": 1,
-        "typically_does": 3,
-        "needs_tool": 2
+        "typically_does": 10,
+        "needs_tool": 2,
+        "agent_uses_tool": 1
       },
-      "verified": 9,
+      "verified": 17,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -305,9 +306,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 2,
+      "by_type": {
+        "typical_location_of": 2
+      },
+      "verified": 2,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

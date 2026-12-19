@@ -30,11 +30,6 @@
     "weight": 56.1
   },
   {
-    "id": "candidate-lex-b647028acf35db7cd10b4ac1",
-    "lemma": "зараза",
-    "weight": 56.1
-  },
-  {
     "id": "candidate-lex-d377b62c063dfd10b9fc0c06",
     "lemma": "кафе",
     "weight": 56.1
@@ -78,11 +73,6 @@
     "id": "lex-v2-d0b1d0b5d0bbd18cd187d0bed0bdd0bed0ba",
     "lemma": "бельчонок",
     "weight": 56.03
-  },
-  {
-    "id": "candidate-lex-d95a2651638c832fa043cac6",
-    "lemma": "пацан",
-    "weight": 56.02
   },
   {
     "id": "candidate-lex-d3fafc1a0197d929ad250593",
@@ -197,6 +187,16 @@
   {
     "id": "candidate-lex-ecf36d51b95a27cca960c997",
     "lemma": "серебро",
+    "weight": 55.9
+  },
+  {
+    "id": "candidate-lex-fe80773d8ca2dd4c9848bff0",
+    "lemma": "сарай",
+    "weight": 55.9
+  },
+  {
+    "id": "image-pack-20261114-48e041871e4e",
+    "lemma": "желе",
     "weight": 55.9
   }
 ]

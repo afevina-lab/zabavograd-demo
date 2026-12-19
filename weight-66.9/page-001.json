@@ -62,13 +62,13 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 3,
+      "total": 4,
       "by_type": {
         "is_a": 1,
-        "typically_does": 1,
+        "typically_does": 2,
         "typically_has_property": 1
       },
-      "verified": 2,
+      "verified": 3,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -104,11 +104,15 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 1,
+      "total": 7,
       "by_type": {
-        "contrasts_with": 1
+        "contrasts_with": 1,
+        "typically_does": 2,
+        "typical_location_of": 2,
+        "typical_manner_of": 1,
+        "typical_time_of": 1
       },
-      "verified": 1,
+      "verified": 7,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -144,13 +148,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 7,
+      "total": 12,
       "by_type": {
         "antonym": 1,
         "same_root": 1,
-        "typically_has_property": 5
+        "typically_has_property": 8,
+        "typical_degree_of": 2
       },
-      "verified": 7,
+      "verified": 12,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -185,14 +190,15 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 5,
+      "total": 6,
       "by_type": {
         "part_of": 2,
         "used_for": 1,
         "possibly_has_property": 1,
-        "typically_has_property": 1
+        "typically_has_property": 1,
+        "is_a": 1
       },
-      "verified": 5,
+      "verified": 6,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -312,14 +318,15 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 17,
+      "total": 23,
       "by_type": {
         "is_a": 1,
         "antonym": 1,
-        "typically_has_property": 12,
-        "possibly_has_property": 3
+        "typically_has_property": 17,
+        "possibly_has_property": 3,
+        "typical_degree_of": 1
       },
-      "verified": 16,
+      "verified": 22,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

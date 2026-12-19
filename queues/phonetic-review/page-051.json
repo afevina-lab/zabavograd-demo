@@ -1,15 +1,5 @@
 [
   {
-    "id": "lex-v2-d0b4d0b5d0bbd18cd184d0b8d0bd",
-    "lemma": "дельфин",
-    "weight": 55.7
-  },
-  {
-    "id": "lex-v2-d0bdd0b5d0b7d0bdd0b0d0bad0bed0bcd0b5d186",
-    "lemma": "незнакомец",
-    "weight": 55.7
-  },
-  {
     "id": "ru-r-036",
     "lemma": "корона",
     "weight": 55.7
@@ -197,6 +187,16 @@
   {
     "id": "candidate-lex-97e8f6d2865f43cf3f4fbea8",
     "lemma": "подходить",
+    "weight": 55.4
+  },
+  {
+    "id": "candidate-lex-a7b170482c128691f519e392",
+    "lemma": "желать",
+    "weight": 55.4
+  },
+  {
+    "id": "candidate-lex-b8592766b3c9ebbfde0fd37d",
+    "lemma": "пускать",
     "weight": 55.4
   }
 ]

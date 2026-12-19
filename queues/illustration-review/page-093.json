@@ -1,95 +1,5 @@
 [
   {
-    "id": "ru-home-20261105-5465d78d",
-    "lemma": "хижина",
-    "weight": 34.92
-  },
-  {
-    "id": "ru-new-20261102-0093",
-    "lemma": "конус",
-    "weight": 34.86
-  },
-  {
-    "id": "lex-v2-d0bad0bbd191d181d182",
-    "lemma": "клёст",
-    "weight": 34.85
-  },
-  {
-    "id": "ru-action-20261109-0188",
-    "lemma": "рыхлить",
-    "weight": 34.8
-  },
-  {
-    "id": "ru-plant-20261104-d0b0d0bbd0bed18d",
-    "lemma": "алоэ",
-    "weight": 34.74
-  },
-  {
-    "id": "ru-home-20261105-51f11e67",
-    "lemma": "пряжа",
-    "weight": 34.7
-  },
-  {
-    "id": "ru-action-20261109-0090",
-    "lemma": "месить",
-    "weight": 34.6
-  },
-  {
-    "id": "ru-new-20261102-0034",
-    "lemma": "штора",
-    "weight": 34.5
-  },
-  {
-    "id": "lex-v2-d0bad183d180d0bed0bfd0b0d182d0bad0b0",
-    "lemma": "куропатка",
-    "weight": 34.4
-  },
-  {
-    "id": "ru-home-20261105-d5ba6493",
-    "lemma": "термос",
-    "weight": 34.4
-  },
-  {
-    "id": "ru-home-20261105-be632bf2",
-    "lemma": "щипцы",
-    "weight": 34.34
-  },
-  {
-    "id": "ru-plant-20261104-d0bfd0b8d0bed0bd",
-    "lemma": "пион",
-    "weight": 34.3
-  },
-  {
-    "id": "lex-v2-d0b0d0bbd0bbd0b8d0b3d0b0d182d0bed180",
-    "lemma": "аллигатор",
-    "weight": 34.21
-  },
-  {
-    "id": "lex-v2-d0b1d0bed0b1d180d191d0bdd0bed0ba",
-    "lemma": "бобрёнок",
-    "weight": 34.19
-  },
-  {
-    "id": "lex-v2-d0b8d0bdd0b4d18ed188d0bed0bdd0bed0ba",
-    "lemma": "индюшонок",
-    "weight": 34.16
-  },
-  {
-    "id": "ru-sem-20261105-d4c7f832",
-    "lemma": "тканевый",
-    "weight": 34.1
-  },
-  {
-    "id": "ru-r-extra-021",
-    "lemma": "морж",
-    "weight": 34.09
-  },
-  {
-    "id": "lex-v2-d187d191d0bbd0bad0b0",
-    "lemma": "чёлка",
-    "weight": 34
-  },
-  {
     "id": "ru-plant-20261104-d0bdd0b5d0b7d0b0d0b1d183d0b4d0bad0b0",
     "lemma": "незабудка",
     "weight": 34
@@ -198,5 +108,95 @@
     "id": "lex-v2-d0b3d180d0b0d187d0bed0bdd0bed0ba",
     "lemma": "грачонок",
     "weight": 32.24
+  },
+  {
+    "id": "ru-r-add-d188d183d180d183d0bf",
+    "lemma": "шуруп",
+    "weight": 32.22
+  },
+  {
+    "id": "lex-v2-d184d0bbd0b0d0bcd0b8d0bdd0b3d0be",
+    "lemma": "фламинго",
+    "weight": 32.2
+  },
+  {
+    "id": "ru-home-20261105-c3a262fe",
+    "lemma": "кофеварка",
+    "weight": 32.2
+  },
+  {
+    "id": "lex-v2-d0bad180d0bed0bbd18cd187d0bed0bdd0bed0ba",
+    "lemma": "крольчонок",
+    "weight": 31.92
+  },
+  {
+    "id": "ru-home-20261105-5cb9b062",
+    "lemma": "противень",
+    "weight": 31.92
+  },
+  {
+    "id": "lex-v2-d181d182d180d0b8d0b6d0bed0bdd0bed0ba",
+    "lemma": "стрижонок",
+    "weight": 31.68
+  },
+  {
+    "id": "core-lex-142fad0233a972c0e0502cf1",
+    "lemma": "некто",
+    "weight": 31.67
+  },
+  {
+    "id": "ru-r-add-d18dd181d0bad0b0d0bbd0b0d182d0bed180",
+    "lemma": "эскалатор",
+    "weight": 31.65
+  },
+  {
+    "id": "lex-v2-d0bed182d0b2d180d0b0d189d0b5d0bdd0b8d0b5",
+    "lemma": "отвращение",
+    "weight": 31.63
+  },
+  {
+    "id": "ru-attr-20261109-050",
+    "lemma": "душистый",
+    "weight": 31.25
+  },
+  {
+    "id": "lex-v2-d0bbd0b5d189",
+    "lemma": "лещ",
+    "weight": 31.01
+  },
+  {
+    "id": "lex-v2-d181d0bad0b2d0bed180d187d0bed0bdd0bed0ba",
+    "lemma": "скворчонок",
+    "weight": 30.82
+  },
+  {
+    "id": "ru-home-20261105-a9b0740",
+    "lemma": "принтер",
+    "weight": 30.8
+  },
+  {
+    "id": "lex-v2-d0bdd0b0d180d0b2d0b0d0bb",
+    "lemma": "нарвал",
+    "weight": 30.6
+  },
+  {
+    "id": "ru-action-20261109-0120",
+    "lemma": "откручивать",
+    "weight": 30.6
+  },
+  {
+    "id": "ru-home-20261105-bfaf578c",
+    "lemma": "плоскогубцы",
+    "weight": 30.59
+  },
+  {
+    "id": "ru-home-20261105-124dae33",
+    "lemma": "вилы",
+    "weight": 30.4
+  },
+  {
+    "id": "ru-home-20261105-2518ba59",
+    "lemma": "фундамент",
+    "weight": 30.19
   }
 ]

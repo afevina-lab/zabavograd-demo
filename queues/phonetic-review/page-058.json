@@ -1,15 +1,5 @@
 [
   {
-    "id": "candidate-lex-a81097a7b7517990c855905a",
-    "lemma": "похвала",
-    "weight": 53.8
-  },
-  {
-    "id": "candidate-lex-c593f92d0ec4c0f5b2234c7b",
-    "lemma": "спортивный",
-    "weight": 53.8
-  },
-  {
     "id": "candidate-lex-eadc44a583fb54af8043d800",
     "lemma": "вырастить",
     "weight": 53.8
@@ -198,5 +188,15 @@
     "id": "candidate-lex-f1624d25be4700eed3f89eb0",
     "lemma": "брызги",
     "weight": 53.57
+  },
+  {
+    "id": "lex-v2-d0b6d0b0d0b1d0b0",
+    "lemma": "жаба",
+    "weight": 53.56
+  },
+  {
+    "id": "modular-noun-faecb50c90bd5cb411609993",
+    "lemma": "овсянка",
+    "weight": 53.56
   }
 ]

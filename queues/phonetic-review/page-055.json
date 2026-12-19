@@ -1,15 +1,5 @@
 [
   {
-    "id": "candidate-lex-ba881fb7eaa0c473c222f6ec",
-    "lemma": "посолить",
-    "weight": 54.6
-  },
-  {
-    "id": "candidate-lex-cbe07d7353f7815cf076db23",
-    "lemma": "камера",
-    "weight": 54.6
-  },
-  {
     "id": "candidate-lex-eacd3d4b39bbf30e220b8006",
     "lemma": "поздравление",
     "weight": 54.6
@@ -197,6 +187,16 @@
   {
     "id": "candidate-lex-f3c4900e70ccce8498ffa8fe",
     "lemma": "ужасный",
+    "weight": 54.4
+  },
+  {
+    "id": "candidate-lex-f865250fe9ca2c83591fb80b",
+    "lemma": "спасение",
+    "weight": 54.4
+  },
+  {
+    "id": "ru-r-add-d0bfd0b8d180d0bed0b6d0bdd0bed0b5",
+    "lemma": "пирожное",
     "weight": 54.4
   }
 ]

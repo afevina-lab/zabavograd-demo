@@ -104,11 +104,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 1,
+      "total": 6,
       "by_type": {
-        "is_a": 1
+        "is_a": 1,
+        "typically_does": 1,
+        "typical_patient_of": 3,
+        "typical_manner_of": 1
       },
-      "verified": 0,
+      "verified": 5,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

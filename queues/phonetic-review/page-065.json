@@ -1,20 +1,5 @@
 [
   {
-    "id": "ru-sem-20261105-997e605c",
-    "lemma": "сушить",
-    "weight": 52.1
-  },
-  {
-    "id": "useful-20261113-d18dd185d0be",
-    "lemma": "эхо",
-    "weight": 52.1
-  },
-  {
-    "id": "candidate-lex-82c471f5092f4e082bcd1c96",
-    "lemma": "скромный",
-    "weight": 52.09
-  },
-  {
     "id": "candidate-lex-ffb4931b0836445f42f85901",
     "lemma": "подвиг",
     "weight": 52.06
@@ -198,5 +183,20 @@
     "id": "candidate-lex-df3c784f09038a0ea693d7be",
     "lemma": "ушиб",
     "weight": 51.79
+  },
+  {
+    "id": "candidate-lex-3a9f94755fdf41f054dad584",
+    "lemma": "замолчать",
+    "weight": 51.77
+  },
+  {
+    "id": "core-lex-547c204f31057819ca38f91e",
+    "lemma": "ради",
+    "weight": 51.77
+  },
+  {
+    "id": "candidate-lex-09c9b610ee0044f610ff5feb",
+    "lemma": "заводить",
+    "weight": 51.76
   }
 ]

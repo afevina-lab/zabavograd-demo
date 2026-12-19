@@ -108,40 +108,6 @@
     "illustrations": 0
   },
   {
-    "id": "candidate-lex-722c607341c646c9c2957865",
-    "lemma": "бедняга",
-    "weight": 43.5,
-    "kind": "word",
-    "pos": "noun",
-    "categories": [],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
     "id": "modular-noun-68e09715a3a9fd88ef9c820e",
     "lemma": "батут",
     "weight": 43.5,

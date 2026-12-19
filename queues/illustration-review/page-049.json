@@ -1,10 +1,5 @@
 [
   {
-    "id": "candidate-lex-d371a090a3b9db5a79f2c280",
-    "lemma": "обеденный",
-    "weight": 54.24
-  },
-  {
     "id": "ru-action-20261109-0048",
     "lemma": "завязывать",
     "weight": 54.21
@@ -198,5 +193,10 @@
     "id": "ru-r-add-d188d182d0bed180d0bc",
     "lemma": "шторм",
     "weight": 54
+  },
+  {
+    "id": "candidate-lex-06027217613732c89de015f9",
+    "lemma": "воевать",
+    "weight": 53.97
   }
 ]

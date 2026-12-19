@@ -5,7 +5,9 @@
     "weight": 40.9,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Дом и быт/Предметы домашнего обихода/Прочие бытовые предметы"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -136,11 +138,15 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 2,
+      "total": 6,
       "by_type": {
-        "same_root": 2
+        "same_root": 2,
+        "typically_does": 1,
+        "typical_patient_of": 1,
+        "used_for": 1,
+        "typical_manner_of": 1
       },
-      "verified": 2,
+      "verified": 6,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

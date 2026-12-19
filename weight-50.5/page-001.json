@@ -41,7 +41,9 @@
     "weight": 50.5,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Общество и окружающая среда/Безопасность"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -111,7 +113,9 @@
     "weight": 50.5,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Еда и напитки/Прочие продукты"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -181,7 +185,9 @@
     "weight": 50.5,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Еда и напитки/Приёмы пищи"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,

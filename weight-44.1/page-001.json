@@ -321,11 +321,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 1,
+      "total": 3,
       "by_type": {
-        "same_root": 1
+        "same_root": 1,
+        "typical_manner_of": 2
       },
-      "verified": 1,
+      "verified": 3,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -360,9 +361,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 2,
+      "by_type": {
+        "typically_has_property": 2
+      },
+      "verified": 2,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

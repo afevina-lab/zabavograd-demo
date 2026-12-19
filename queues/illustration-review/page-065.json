@@ -1,35 +1,5 @@
 [
   {
-    "id": "ru-noun-20261109-0026",
-    "lemma": "кошелёк",
-    "weight": 49.96
-  },
-  {
-    "id": "candidate-lex-b3e0fd0731706c2f00b53827",
-    "lemma": "разжечь",
-    "weight": 49.93
-  },
-  {
-    "id": "candidate-lex-57e922191665dc218a80e047",
-    "lemma": "сбросить",
-    "weight": 49.91
-  },
-  {
-    "id": "candidate-lex-0f7b6e76f0c9e7568cdd6fde",
-    "lemma": "привычка",
-    "weight": 49.9
-  },
-  {
-    "id": "candidate-lex-a161fe39c5f49686ffbd5bec",
-    "lemma": "обменять",
-    "weight": 49.9
-  },
-  {
-    "id": "candidate-lex-bf47e7bab065d5d7521d4526",
-    "lemma": "водный",
-    "weight": 49.9
-  },
-  {
     "id": "candidate-lex-cfc3cbb3df0711544687ef19",
     "lemma": "неполный",
     "weight": 49.9
@@ -42,11 +12,6 @@
   {
     "id": "candidate-lex-e98c356547018e05c7fb96ad",
     "lemma": "понемногу",
-    "weight": 49.9
-  },
-  {
-    "id": "candidate-lex-f5ee85a350d5df70cac84989",
-    "lemma": "чушь",
     "weight": 49.9
   },
   {
@@ -198,5 +163,40 @@
     "id": "lex-v2-d181d0bed0b2d191d0bdd0bed0ba",
     "lemma": "совёнок",
     "weight": 49.68
+  },
+  {
+    "id": "candidate-lex-2231d04d3dff4ed1448ccfc3",
+    "lemma": "вершина",
+    "weight": 49.65
+  },
+  {
+    "id": "candidate-lex-248a0c48120d6b74d1b1b1de",
+    "lemma": "краснеть",
+    "weight": 49.65
+  },
+  {
+    "id": "candidate-lex-3bec13c364c01867904d1393",
+    "lemma": "попросту",
+    "weight": 49.65
+  },
+  {
+    "id": "candidate-lex-e9e3f473534fe0db3c195fad",
+    "lemma": "разложить",
+    "weight": 49.61
+  },
+  {
+    "id": "candidate-lex-1a16e4693e9a8d3715cd7fd2",
+    "lemma": "якорь",
+    "weight": 49.6
+  },
+  {
+    "id": "candidate-lex-4fdc7b6baf417e7e6e514cba",
+    "lemma": "путешественник",
+    "weight": 49.6
+  },
+  {
+    "id": "candidate-lex-642a40bb0a134ae7404cb0bb",
+    "lemma": "фортепиано",
+    "weight": 49.6
   }
 ]

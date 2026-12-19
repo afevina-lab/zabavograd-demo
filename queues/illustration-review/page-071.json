@@ -1,45 +1,5 @@
 [
   {
-    "id": "candidate-lex-c2712dbdeaf76215cb019ba5",
-    "lemma": "хлебный",
-    "weight": 48.2
-  },
-  {
-    "id": "candidate-lex-e986be6f4c2608effaac3f25",
-    "lemma": "спешить",
-    "weight": 48.2
-  },
-  {
-    "id": "lex-v2-d0b6d183d0ba2dd0bdd0bed181d0bed180d0bed0b3",
-    "lemma": "жук-носорог",
-    "weight": 48.2
-  },
-  {
-    "id": "lex-v2-d181d0bad0b0d182",
-    "lemma": "скат",
-    "weight": 48.2
-  },
-  {
-    "id": "ru-attr-20261109-061",
-    "lemma": "порванный",
-    "weight": 48.2
-  },
-  {
-    "id": "candidate-lex-5b4a13193db0da1067f42eda",
-    "lemma": "кустарник",
-    "weight": 48.17
-  },
-  {
-    "id": "ru-sem-20261105-d27a67ec",
-    "lemma": "забивать",
-    "weight": 48.17
-  },
-  {
-    "id": "candidate-lex-617f30f9d307db6b98c1b433",
-    "lemma": "прикосновение",
-    "weight": 48.15
-  },
-  {
     "id": "candidate-lex-36f5bb6dd52b696232b3e693",
     "lemma": "взорваться",
     "weight": 48.14
@@ -195,8 +155,48 @@
     "weight": 47.95
   },
   {
+    "id": "sense-688224b5587fa778c74cf618",
+    "lemma": "лак",
+    "weight": 47.95
+  },
+  {
     "id": "candidate-lex-29b7dee04794a5bc5aacdd23",
     "lemma": "старинный",
     "weight": 47.9
+  },
+  {
+    "id": "candidate-lex-2acd2020cf2f6efb72570dfd",
+    "lemma": "поглядеть",
+    "weight": 47.9
+  },
+  {
+    "id": "candidate-lex-39f9145d2f5ed6a2899f748e",
+    "lemma": "защитный",
+    "weight": 47.9
+  },
+  {
+    "id": "candidate-lex-cb31e6cd8c72b4266ed6a530",
+    "lemma": "устойчивость",
+    "weight": 47.9
+  },
+  {
+    "id": "lex-v2-d0b2d0bed0bbd0bdd0b5d0bdd0b8d0b5",
+    "lemma": "волнение",
+    "weight": 47.9
+  },
+  {
+    "id": "ru-action-20261109-0226",
+    "lemma": "тянуться",
+    "weight": 47.9
+  },
+  {
+    "id": "ru-plant-20261104-d0bad0bed180d0b5d0bdd18c",
+    "lemma": "корень",
+    "weight": 47.9
+  },
+  {
+    "id": "candidate-lex-fcb7a38ea34400293bef0962",
+    "lemma": "настольный",
+    "weight": 47.81
   }
 ]

@@ -1,60 +1,5 @@
 [
   {
-    "id": "candidate-lex-053b1abf219c653b04c1f18e",
-    "lemma": "лагерь",
-    "weight": 55.5
-  },
-  {
-    "id": "candidate-lex-900c77ce9112cb94b555fabe",
-    "lemma": "украшать",
-    "weight": 55.5
-  },
-  {
-    "id": "candidate-lex-c83454c059fc3c31c3c68e2c",
-    "lemma": "представление",
-    "weight": 55.5
-  },
-  {
-    "id": "ru-action-20261109-0097",
-    "lemma": "наблюдать",
-    "weight": 55.5
-  },
-  {
-    "id": "candidate-lex-ad12e02516030c366bbf7dcd",
-    "lemma": "перенести",
-    "weight": 55.49
-  },
-  {
-    "id": "candidate-lex-823c84e815e2a2795bac144a",
-    "lemma": "ясли",
-    "weight": 55.46
-  },
-  {
-    "id": "ru-sem-20261105-dad326",
-    "lemma": "стеклянный",
-    "weight": 55.46
-  },
-  {
-    "id": "candidate-lex-af5bbf8a02df85e63522d4a5",
-    "lemma": "скучный",
-    "weight": 55.43
-  },
-  {
-    "id": "candidate-lex-e4b8ede6cd520fe588dd5eb6",
-    "lemma": "унести",
-    "weight": 55.43
-  },
-  {
-    "id": "candidate-lex-2dd5ad713a3086835fe1f977",
-    "lemma": "пятно",
-    "weight": 55.4
-  },
-  {
-    "id": "candidate-lex-30f2361f789fef2b2d397201",
-    "lemma": "грубо",
-    "weight": 55.4
-  },
-  {
     "id": "candidate-lex-394b3f261831f06e0200f9e9",
     "lemma": "меняться",
     "weight": 55.4
@@ -197,6 +142,61 @@
   {
     "id": "candidate-lex-72ff9ca65b03124a9ff636b4",
     "lemma": "поступок",
+    "weight": 55.2
+  },
+  {
+    "id": "candidate-lex-7391f4b55cf83e97184f3937",
+    "lemma": "ширина",
+    "weight": 55.2
+  },
+  {
+    "id": "candidate-lex-7840db26250717b1e9b5b540",
+    "lemma": "вымыть",
+    "weight": 55.2
+  },
+  {
+    "id": "candidate-lex-81afbeae4dc3a8f88b2cae40",
+    "lemma": "обои",
+    "weight": 55.2
+  },
+  {
+    "id": "candidate-lex-9c9799d2267e985e53aa52bc",
+    "lemma": "нечестно",
+    "weight": 55.2
+  },
+  {
+    "id": "candidate-lex-a9bba36ac88a8fd63bc3b656",
+    "lemma": "выдох",
+    "weight": 55.2
+  },
+  {
+    "id": "candidate-lex-aac36ffe009a53cf7a69880a",
+    "lemma": "постоять",
+    "weight": 55.2
+  },
+  {
+    "id": "candidate-lex-ac4b0f545925c6a9d0cbe9e6",
+    "lemma": "разрушить",
+    "weight": 55.2
+  },
+  {
+    "id": "candidate-lex-e58f83cb345ccd751509e6a3",
+    "lemma": "металл",
+    "weight": 55.2
+  },
+  {
+    "id": "candidate-lex-ff2a05b627fbf583991b8020",
+    "lemma": "любящий",
+    "weight": 55.2
+  },
+  {
+    "id": "lex-v2-d0bed185d0bed182d0bdd0b8d0ba",
+    "lemma": "охотник",
+    "weight": 55.2
+  },
+  {
+    "id": "modular-noun-641eef361c1514d9b6c83401",
+    "lemma": "пузырь",
     "weight": 55.2
   }
 ]

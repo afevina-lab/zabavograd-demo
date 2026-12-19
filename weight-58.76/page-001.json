@@ -25,9 +25,13 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 22,
+      "by_type": {
+        "typically_does": 18,
+        "agent_uses_tool": 1,
+        "typical_recipient_of": 3
+      },
+      "verified": 22,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

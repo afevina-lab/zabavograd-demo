@@ -146,15 +146,15 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 9,
+      "total": 10,
       "by_type": {
         "part_of": 4,
-        "is_a": 1,
+        "is_a": 2,
         "typically_contains": 1,
         "typically_does": 1,
         "possibly_does": 2
       },
-      "verified": 9,
+      "verified": 10,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

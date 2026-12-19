@@ -144,40 +144,6 @@
     "illustrations": 0
   },
   {
-    "id": "candidate-lex-695132aa01d3696dcb557151",
-    "lemma": "бродяга",
-    "weight": 45.3,
-    "kind": "word",
-    "pos": "noun",
-    "categories": [],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
     "id": "candidate-lex-9e60d2b827cf6599c5dc18d5",
     "lemma": "загадывать",
     "weight": 45.3,
@@ -219,7 +185,9 @@
     "weight": 45.3,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Человек/Люди/Общение и социальные роли"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,

@@ -1,95 +1,5 @@
 [
   {
-    "id": "candidate-lex-3890d54b0b94f80705d41335",
-    "lemma": "лениво",
-    "weight": 43.05
-  },
-  {
-    "id": "candidate-lex-3d003773d8e755f70d6f6c4d",
-    "lemma": "громадный",
-    "weight": 43.01
-  },
-  {
-    "id": "candidate-lex-1c409ea21a8e1f7d0a7e0241",
-    "lemma": "огорчить",
-    "weight": 43
-  },
-  {
-    "id": "candidate-lex-8684ce4024862015c6f03aff",
-    "lemma": "умирающий",
-    "weight": 43
-  },
-  {
-    "id": "candidate-lex-e5afbd495e33f718bf101d5a",
-    "lemma": "ловля",
-    "weight": 43
-  },
-  {
-    "id": "lex-v2-d182d180d0b5d0b2d0bed0b3d0b0",
-    "lemma": "тревога",
-    "weight": 43
-  },
-  {
-    "id": "candidate-lex-4ec498d78e6e1e2a88f00b61",
-    "lemma": "далековато",
-    "weight": 42.97
-  },
-  {
-    "id": "candidate-lex-f57d3323f79a756c5ca9c8bc",
-    "lemma": "злобно",
-    "weight": 42.96
-  },
-  {
-    "id": "candidate-lex-fdc5332bc0791ad3739d7202",
-    "lemma": "капкан",
-    "weight": 42.96
-  },
-  {
-    "id": "ru-sem-20261105-6862df09",
-    "lemma": "прочный",
-    "weight": 42.95
-  },
-  {
-    "id": "ru-r-add-d0bad0bbd0b5d0b2d0b5d180",
-    "lemma": "клевер",
-    "weight": 42.92
-  },
-  {
-    "id": "ru-noun-extra-20261109-041",
-    "lemma": "пенал",
-    "weight": 42.91
-  },
-  {
-    "id": "candidate-lex-13cd97b6c77817dad0d048ed",
-    "lemma": "доделать",
-    "weight": 42.9
-  },
-  {
-    "id": "ru-home-20261105-81603ef3",
-    "lemma": "колонка",
-    "weight": 42.9
-  },
-  {
-    "id": "candidate-lex-b38bd6ed1463d23617e6a323",
-    "lemma": "душить",
-    "weight": 42.88
-  },
-  {
-    "id": "candidate-lex-0b050eccce62f432fea0f463",
-    "lemma": "ветчина",
-    "weight": 42.87
-  },
-  {
-    "id": "ru-plant-20261104-d0b1d0b0d0bad0bbd0b0d0b6d0b0d0bd",
-    "lemma": "баклажан",
-    "weight": 42.87
-  },
-  {
-    "id": "candidate-lex-07893c770c389334608c53c7",
-    "lemma": "собранный",
-    "weight": 42.8
-  },
-  {
     "id": "candidate-lex-0c31e1edb89b840d8bce489e",
     "lemma": "растянуть",
     "weight": 42.8
@@ -198,5 +108,95 @@
     "id": "lex-v2-d0bcd0b0d188d0b8d0bdd0b8d181d182",
     "lemma": "машинист",
     "weight": 42.57
+  },
+  {
+    "id": "candidate-lex-080854235a2a62e57db0d6c9",
+    "lemma": "комок",
+    "weight": 42.5
+  },
+  {
+    "id": "candidate-lex-e42c89e6e356e4ff38754a7c",
+    "lemma": "молчаливый",
+    "weight": 42.5
+  },
+  {
+    "id": "modular-noun-d4231fc05e54e956ecd0b03d",
+    "lemma": "каска",
+    "weight": 42.5
+  },
+  {
+    "id": "ru-r-063",
+    "lemma": "ранец",
+    "weight": 42.49
+  },
+  {
+    "id": "lex-v2-d0bed180d0bbd191d0bdd0bed0ba",
+    "lemma": "орлёнок",
+    "weight": 42.48
+  },
+  {
+    "id": "modular-noun-a905fe14867ee0e390d67776",
+    "lemma": "хлопушка",
+    "weight": 42.45
+  },
+  {
+    "id": "ru-action-20261109-0234",
+    "lemma": "уносить",
+    "weight": 42.44
+  },
+  {
+    "id": "candidate-lex-5a77cf426f24077bc845010b",
+    "lemma": "подключать",
+    "weight": 42.43
+  },
+  {
+    "id": "candidate-lex-2b79eb6531ff3ac36925a2d3",
+    "lemma": "летучий",
+    "weight": 42.41
+  },
+  {
+    "id": "lex-v2-d181d182d0bed0bcd0b0d182d0bed0bbd0bed0b3",
+    "lemma": "стоматолог",
+    "weight": 42.41
+  },
+  {
+    "id": "candidate-lex-1b037d0fa83ac8da6c7bdd31",
+    "lemma": "заслуженно",
+    "weight": 42.4
+  },
+  {
+    "id": "candidate-lex-2ac883710c624bddba29a6e5",
+    "lemma": "незнание",
+    "weight": 42.4
+  },
+  {
+    "id": "candidate-lex-46c4e6c4fdd5ccff3133ee36",
+    "lemma": "присматривать",
+    "weight": 42.4
+  },
+  {
+    "id": "candidate-lex-6f3f2a57ac6275531fed0e91",
+    "lemma": "левша",
+    "weight": 42.4
+  },
+  {
+    "id": "lex-v2-d0bcd0bed182d18bd0bbd191d0ba",
+    "lemma": "мотылёк",
+    "weight": 42.4
+  },
+  {
+    "id": "ru-editorial-gap-20261123-540ace8499d262d2",
+    "lemma": "скворечник",
+    "weight": 42.4
+  },
+  {
+    "id": "ru-home-20261105-298c610",
+    "lemma": "органайзер",
+    "weight": 42.4
+  },
+  {
+    "id": "ru-home-20261105-b1f41f23",
+    "lemma": "гостиная",
+    "weight": 42.4
   }
 ]

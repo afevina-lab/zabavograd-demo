@@ -98,11 +98,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 8,
+      "total": 13,
       "by_type": {
-        "is_a": 8
+        "is_a": 9,
+        "typical_patient_of": 4
       },
-      "verified": 7,
+      "verified": 12,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

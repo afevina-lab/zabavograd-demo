@@ -1,10 +1,5 @@
 [
   {
-    "id": "candidate-lex-394b3f261831f06e0200f9e9",
-    "lemma": "меняться",
-    "weight": 55.4
-  },
-  {
     "id": "candidate-lex-4e5e26b4efc0bd6d43a74d3b",
     "lemma": "бум",
     "weight": 55.4
@@ -198,5 +193,10 @@
     "id": "ru-action-20261109-0228",
     "lemma": "угадывать",
     "weight": 55.16
+  },
+  {
+    "id": "candidate-lex-c82e24ddff9df636f3621346",
+    "lemma": "тащить",
+    "weight": 55.15
   }
 ]

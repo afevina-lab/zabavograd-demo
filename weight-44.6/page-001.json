@@ -185,7 +185,9 @@
     "weight": 44.6,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Расширенный словарь/Речь, чтение и письменность"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -287,11 +289,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 1,
+      "total": 2,
       "by_type": {
-        "is_a": 1
+        "is_a": 1,
+        "typical_patient_of": 1
       },
-      "verified": 0,
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

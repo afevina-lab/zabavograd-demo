@@ -1,35 +1,5 @@
 [
   {
-    "id": "candidate-lex-c2122eac74d3148c35581ee6",
-    "lemma": "уезжать",
-    "weight": 60.8
-  },
-  {
-    "id": "candidate-lex-c482b30b68d87fc3f9325129",
-    "lemma": "нехорошо",
-    "weight": 60.8
-  },
-  {
-    "id": "core-lex-3dfcb78099cc4a795b58f16d",
-    "lemma": "именно",
-    "weight": 60.8
-  },
-  {
-    "id": "ru-action-20261109-0032",
-    "lemma": "делиться",
-    "weight": 60.8
-  },
-  {
-    "id": "ru-action-20261109-0039",
-    "lemma": "дуть",
-    "weight": 60.8
-  },
-  {
-    "id": "ru-action-20261109-0156",
-    "lemma": "пробовать",
-    "weight": 60.8
-  },
-  {
     "id": "ru-action-20261109-0180",
     "lemma": "рассматривать",
     "weight": 60.8
@@ -198,5 +168,35 @@
     "id": "candidate-lex-3015031511679e0c8f3d7bb4",
     "lemma": "послушать",
     "weight": 60.4
+  },
+  {
+    "id": "candidate-lex-39a793699827111fc39e76c5",
+    "lemma": "прочесть",
+    "weight": 60.4
+  },
+  {
+    "id": "candidate-lex-c680f67b5c40b3684d915263",
+    "lemma": "нелегко",
+    "weight": 60.4
+  },
+  {
+    "id": "candidate-lex-c92c743a924a2f02ec6aa9ca",
+    "lemma": "известный",
+    "weight": 60.4
+  },
+  {
+    "id": "candidate-lex-f485ab58bc85afd5c569a104",
+    "lemma": "неверно",
+    "weight": 60.4
+  },
+  {
+    "id": "ru-noun-import-20261115-kalendar",
+    "lemma": "календарь",
+    "weight": 60.4
+  },
+  {
+    "id": "candidate-lex-7cab1ce70c7380dc8dbfc7d8",
+    "lemma": "снизу",
+    "weight": 60.35
   }
 ]

@@ -1,20 +1,5 @@
 [
   {
-    "id": "ru-r-add-d0bfd180d0bed0b2d0bed0b4",
-    "lemma": "провод",
-    "weight": 52.5
-  },
-  {
-    "id": "candidate-lex-30b885004e0a4a51c5416443",
-    "lemma": "поправить",
-    "weight": 52.49
-  },
-  {
-    "id": "candidate-lex-bc817019ac9ad9f240204fb6",
-    "lemma": "оглядываться",
-    "weight": 52.47
-  },
-  {
     "id": "candidate-lex-46cf804549d7f0b8953a863a",
     "lemma": "побеждать",
     "weight": 52.46
@@ -185,6 +170,11 @@
     "weight": 52.26
   },
   {
+    "id": "sense-7472a0c48a197ec58af28ef0",
+    "lemma": "пучок",
+    "weight": 52.26
+  },
+  {
     "id": "candidate-lex-75002225c7bd423989afb698",
     "lemma": "молиться",
     "weight": 52.24
@@ -197,6 +187,16 @@
   {
     "id": "candidate-lex-40f1ff690814fcf34995bd02",
     "lemma": "выпускать",
+    "weight": 52.2
+  },
+  {
+    "id": "candidate-lex-6bc0c63c43d2b7d46f8f89a4",
+    "lemma": "грохот",
+    "weight": 52.2
+  },
+  {
+    "id": "candidate-lex-8774935d0c7fc415465416e0",
+    "lemma": "привыкнуть",
     "weight": 52.2
   }
 ]

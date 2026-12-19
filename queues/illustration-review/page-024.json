@@ -1,10 +1,5 @@
 [
   {
-    "id": "lex-v2-d0bcd183d185d0b0",
-    "lemma": "муха",
-    "weight": 62.79
-  },
-  {
     "id": "candidate-lex-861fdd9f9f3937970f2e3d72",
     "lemma": "защитник",
     "weight": 62.77
@@ -198,5 +193,10 @@
     "id": "candidate-lex-76ff5d17eb7082f77aadd28f",
     "lemma": "обедать",
     "weight": 62.42
+  },
+  {
+    "id": "candidate-lex-47fd99dd4a387b800650a971",
+    "lemma": "причина",
+    "weight": 62.4
   }
 ]

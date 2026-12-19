@@ -100,6 +100,11 @@
     "weight": 64.5
   },
   {
+    "id": "sense-c5c34feedd5597cdb5e95a5e",
+    "lemma": "запись",
+    "weight": 64.5
+  },
+  {
     "id": "candidate-lex-854b2444ae4bd9488c410f69",
     "lemma": "смешной",
     "weight": 64.48
@@ -192,11 +197,6 @@
   {
     "id": "ru-home-20261105-f7cfdfb1",
     "lemma": "ящик",
-    "weight": 64.3
-  },
-  {
-    "id": "ru-r-add-d181d182d0b0d180d182",
-    "lemma": "старт",
     "weight": 64.3
   }
 ]

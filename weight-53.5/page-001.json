@@ -41,7 +41,9 @@
     "weight": 53.5,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Еда и напитки/Ингредиенты"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -257,7 +259,9 @@
     "weight": 53.5,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Общество и окружающая среда/Безопасность"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -291,7 +295,9 @@
     "weight": 53.5,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Расширенный словарь/Материалы и детали"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -577,12 +583,16 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 4,
+      "total": 14,
       "by_type": {
         "is_a": 1,
-        "used_for": 3
+        "used_for": 3,
+        "typically_does": 3,
+        "typical_patient_of": 4,
+        "typical_location_of": 2,
+        "typical_manner_of": 1
       },
-      "verified": 3,
+      "verified": 13,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

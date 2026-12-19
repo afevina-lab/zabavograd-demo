@@ -1,40 +1,5 @@
 [
   {
-    "id": "candidate-lex-f31aa0ca9496d22eb4ae9ba5",
-    "lemma": "середина",
-    "weight": 58.34
-  },
-  {
-    "id": "candidate-lex-2df5f11a9b8fd17e4a85c275",
-    "lemma": "свадьба",
-    "weight": 58.33
-  },
-  {
-    "id": "candidate-lex-7642e5ef97449990919e6ef3",
-    "lemma": "сжечь",
-    "weight": 58.31
-  },
-  {
-    "id": "candidate-lex-eedf9ed7e448c10584cbdbf5",
-    "lemma": "чей-нибудь",
-    "weight": 58.31
-  },
-  {
-    "id": "candidate-lex-0a42a596a53441f6909543ac",
-    "lemma": "ручной",
-    "weight": 58.3
-  },
-  {
-    "id": "candidate-lex-18a7f8a99b6fb60832e0f18c",
-    "lemma": "слегка",
-    "weight": 58.3
-  },
-  {
-    "id": "candidate-lex-71de5b9df8b3d05e6b2f2bad",
-    "lemma": "житель",
-    "weight": 58.3
-  },
-  {
     "id": "candidate-lex-7bb8846dd7dc34d9cb81266d",
     "lemma": "стрижка",
     "weight": 58.3
@@ -198,5 +163,40 @@
     "id": "candidate-lex-8ebd527acf2124af1916b6d3",
     "lemma": "наступить",
     "weight": 58
+  },
+  {
+    "id": "lex-v2-d0b7d0bbd0bed181d182d18c",
+    "lemma": "злость",
+    "weight": 58
+  },
+  {
+    "id": "candidate-lex-4bde650bd1517ba33c5a4abc",
+    "lemma": "помолчать",
+    "weight": 57.99
+  },
+  {
+    "id": "candidate-lex-20167dbd07428cc426700330",
+    "lemma": "проверка",
+    "weight": 57.97
+  },
+  {
+    "id": "candidate-lex-9cc6b2bf81ada04987a8353e",
+    "lemma": "нужный",
+    "weight": 57.97
+  },
+  {
+    "id": "useful-20261113-d0bfd183d185",
+    "lemma": "пух",
+    "weight": 57.96
+  },
+  {
+    "id": "candidate-lex-e703abbde66993acacb72b45",
+    "lemma": "поход",
+    "weight": 57.94
+  },
+  {
+    "id": "lex-v2-d184d0bed182d0bed0b3d180d0b0d184",
+    "lemma": "фотограф",
+    "weight": 57.91
   }
 ]

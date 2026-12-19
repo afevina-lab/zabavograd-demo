@@ -77,7 +77,9 @@
     "weight": 52.9,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Человек/Общение и отношения"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -111,7 +113,9 @@
     "weight": 52.9,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Расширенный словарь/Названия действий и процессов"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -280,12 +284,15 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 2,
+      "total": 8,
       "by_type": {
-        "used_for": 1,
-        "typically_does": 1
+        "used_for": 2,
+        "typically_does": 1,
+        "typical_patient_of": 2,
+        "typical_location_of": 2,
+        "typical_manner_of": 1
       },
-      "verified": 2,
+      "verified": 8,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -321,13 +328,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 4,
+      "total": 6,
       "by_type": {
         "used_for": 1,
         "typically_has_property": 1,
-        "possibly_has_property": 2
+        "possibly_has_property": 2,
+        "tool_applies_to": 2
       },
-      "verified": 4,
+      "verified": 6,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

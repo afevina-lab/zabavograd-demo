@@ -1,10 +1,5 @@
 [
   {
-    "id": "candidate-lex-0a42a596a53441f6909543ac",
-    "lemma": "ручной",
-    "weight": 58.3
-  },
-  {
     "id": "candidate-lex-18a7f8a99b6fb60832e0f18c",
     "lemma": "слегка",
     "weight": 58.3
@@ -198,5 +193,10 @@
     "id": "candidate-lex-9cc6b2bf81ada04987a8353e",
     "lemma": "нужный",
     "weight": 57.97
+  },
+  {
+    "id": "useful-20261113-d0bfd183d185",
+    "lemma": "пух",
+    "weight": 57.96
   }
 ]

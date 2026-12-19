@@ -25,9 +25,13 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 12,
+      "by_type": {
+        "typical_location_of": 9,
+        "typical_destination_of": 2,
+        "typical_source_of": 1
+      },
+      "verified": 12,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -63,13 +67,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 5,
+      "total": 6,
       "by_type": {
         "same_root": 3,
         "typically_does": 1,
-        "part_of": 1
+        "part_of": 1,
+        "is_a": 1
       },
-      "verified": 5,
+      "verified": 6,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

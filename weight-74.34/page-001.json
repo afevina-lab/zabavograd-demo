@@ -27,17 +27,18 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 16,
+      "total": 22,
       "by_type": {
         "animal_family": 1,
         "is_a": 1,
         "typically_has_property": 1,
         "part_of": 2,
         "possibly_does": 9,
-        "typically_does": 1,
-        "typical_voice": 1
+        "typically_does": 6,
+        "typical_voice": 1,
+        "typical_patient_of": 1
       },
-      "verified": 14,
+      "verified": 20,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

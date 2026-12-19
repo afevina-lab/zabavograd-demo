@@ -41,7 +41,9 @@
     "weight": 64.9,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Математические представления/Пространственные представления"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -96,16 +98,16 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 12,
+      "total": 13,
       "by_type": {
         "animal_family": 1,
         "is_a": 1,
         "part_of": 1,
         "possibly_does": 6,
-        "typically_does": 2,
+        "typically_does": 3,
         "typical_voice": 1
       },
-      "verified": 10,
+      "verified": 11,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

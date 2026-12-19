@@ -27,11 +27,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 3,
+      "total": 7,
       "by_type": {
-        "same_root": 3
+        "same_root": 3,
+        "typically_does": 2,
+        "typical_location_of": 1,
+        "typical_manner_of": 1
       },
-      "verified": 3,
+      "verified": 7,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

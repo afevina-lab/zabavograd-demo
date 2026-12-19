@@ -169,12 +169,13 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 4,
+      "total": 5,
       "by_type": {
         "made_from": 1,
-        "eats": 3
+        "eats": 3,
+        "typical_patient_of": 1
       },
-      "verified": 4,
+      "verified": 5,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

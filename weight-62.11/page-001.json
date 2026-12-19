@@ -26,13 +26,15 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 4,
+      "total": 10,
       "by_type": {
         "is_a": 1,
         "antonym": 2,
-        "same_root": 1
+        "same_root": 1,
+        "typically_has_property": 5,
+        "typical_degree_of": 1
       },
-      "verified": 3,
+      "verified": 9,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

@@ -64,11 +64,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 1,
+      "total": 4,
       "by_type": {
-        "is_a": 1
+        "is_a": 1,
+        "typically_does": 3
       },
-      "verified": 0,
+      "verified": 3,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

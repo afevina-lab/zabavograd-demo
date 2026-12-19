@@ -5,7 +5,9 @@
     "weight": 74.61,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Человек/Вспомогательные/Физиологические проявления"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -63,13 +65,15 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 4,
+      "total": 12,
       "by_type": {
         "typically_contains": 2,
         "is_a": 1,
-        "typically_has_property": 1
+        "typically_has_property": 2,
+        "typical_patient_of": 6,
+        "typical_result_of": 1
       },
-      "verified": 4,
+      "verified": 12,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

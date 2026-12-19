@@ -1,45 +1,5 @@
 [
   {
-    "id": "candidate-lex-bdad6ac9622918341782910a",
-    "lemma": "закрепить",
-    "weight": 47.6
-  },
-  {
-    "id": "candidate-lex-e1c513d8f5b584dc16708235",
-    "lemma": "уменьшать",
-    "weight": 47.6
-  },
-  {
-    "id": "candidate-lex-e3cd284deba04a89988da57f",
-    "lemma": "внедорожник",
-    "weight": 47.6
-  },
-  {
-    "id": "candidate-lex-fcc60eec436dc2ba50556f5a",
-    "lemma": "октябрьский",
-    "weight": 47.6
-  },
-  {
-    "id": "modular-noun-187575118edbfc0dce25423c",
-    "lemma": "педаль",
-    "weight": 47.6
-  },
-  {
-    "id": "candidate-lex-7a6df8fed0896611cddf4eb5",
-    "lemma": "навестить",
-    "weight": 47.59
-  },
-  {
-    "id": "candidate-lex-2228e4ba9779f50da03352fc",
-    "lemma": "анекдот",
-    "weight": 47.56
-  },
-  {
-    "id": "candidate-lex-12cf278083bcaf8aeb4ded48",
-    "lemma": "дебил",
-    "weight": 47.5
-  },
-  {
     "id": "candidate-lex-47413835eda9934ace545be3",
     "lemma": "предупреждать",
     "weight": 47.5
@@ -198,5 +158,45 @@
     "id": "candidate-lex-f785c295e1ee1634c40a539f",
     "lemma": "гнаться",
     "weight": 47.3
+  },
+  {
+    "id": "lex-v2-d0b6d0b5d0bbd183d0b4d0bed0ba",
+    "lemma": "желудок",
+    "weight": 47.3
+  },
+  {
+    "id": "lex-v2-d188d0b8d0bcd0bfd0b0d0bdd0b7d0b5",
+    "lemma": "шимпанзе",
+    "weight": 47.3
+  },
+  {
+    "id": "ru-attr-20261109-043",
+    "lemma": "морозный",
+    "weight": 47.3
+  },
+  {
+    "id": "candidate-lex-c2feef26c04badf400f7fa33",
+    "lemma": "пикник",
+    "weight": 47.29
+  },
+  {
+    "id": "candidate-lex-26a6909bbb683748a500b77e",
+    "lemma": "грудной",
+    "weight": 47.28
+  },
+  {
+    "id": "modular-noun-1994f87bd9158fa842e14d3a",
+    "lemma": "перемена",
+    "weight": 47.27
+  },
+  {
+    "id": "ru-action-20261109-0125",
+    "lemma": "переворачивать",
+    "weight": 47.27
+  },
+  {
+    "id": "ru-attr-20261109-081",
+    "lemma": "поздний",
+    "weight": 47.26
   }
 ]

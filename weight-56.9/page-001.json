@@ -147,7 +147,9 @@
     "weight": 56.9,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Обобщающие понятия"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -419,11 +421,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 2,
+      "total": 5,
       "by_type": {
-        "same_root": 2
+        "same_root": 2,
+        "typically_does": 1,
+        "typical_patient_of": 1,
+        "typical_manner_of": 1
       },
-      "verified": 2,
+      "verified": 5,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

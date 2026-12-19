@@ -5,7 +5,9 @@
     "weight": 66.6,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Природа и окружающий мир/Явления"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -178,13 +180,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 29,
+      "total": 35,
       "by_type": {
-        "typically_has_property": 17,
+        "typically_has_property": 21,
         "possibly_has_property": 11,
-        "antonym": 1
+        "antonym": 1,
+        "typical_degree_of": 2
       },
-      "verified": 29,
+      "verified": 35,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

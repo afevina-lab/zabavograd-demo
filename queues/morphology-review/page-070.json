@@ -1,105 +1,5 @@
 [
   {
-    "id": "candidate-lex-a576ce92ab1c5475942178b6",
-    "lemma": "гигантский",
-    "weight": 48.8
-  },
-  {
-    "id": "candidate-lex-aa7c4f1dfb0625d4900d94bc",
-    "lemma": "скот",
-    "weight": 48.8
-  },
-  {
-    "id": "candidate-lex-dd07b2c3e19d93fc86dc2980",
-    "lemma": "полосатый",
-    "weight": 48.8
-  },
-  {
-    "id": "core-lex-a3ddce5a54c7efa3c968a9e0",
-    "lemma": "вне",
-    "weight": 48.8
-  },
-  {
-    "id": "ru-plant-20261104-d182d18ed0bbd18cd0bfd0b0d0bd",
-    "lemma": "тюльпан",
-    "weight": 48.8
-  },
-  {
-    "id": "candidate-lex-43c86ed35b0bc38f4ef0dafd",
-    "lemma": "проигрыш",
-    "weight": 48.77
-  },
-  {
-    "id": "lex-v2-d18fd0b3d0bdd191d0bdd0bed0ba",
-    "lemma": "ягнёнок",
-    "weight": 48.74
-  },
-  {
-    "id": "ru-new-20261102-0053",
-    "lemma": "мотор",
-    "weight": 48.73
-  },
-  {
-    "id": "ru-action-20261109-0075",
-    "lemma": "кружиться",
-    "weight": 48.72
-  },
-  {
-    "id": "candidate-lex-ffa785e6ecfbce952a64af47",
-    "lemma": "назло",
-    "weight": 48.71
-  },
-  {
-    "id": "candidate-lex-09bb58e138e5c400eb84c116",
-    "lemma": "блеск",
-    "weight": 48.7
-  },
-  {
-    "id": "candidate-lex-1be70e52bbb71a495efa5601",
-    "lemma": "томатный",
-    "weight": 48.7
-  },
-  {
-    "id": "candidate-lex-3eab3814f9e939cf128efc8e",
-    "lemma": "вносить",
-    "weight": 48.7
-  },
-  {
-    "id": "candidate-lex-4fec6cb66da318397cb1e750",
-    "lemma": "схватить",
-    "weight": 48.7
-  },
-  {
-    "id": "candidate-lex-560ecc107430b5759bb60737",
-    "lemma": "относить",
-    "weight": 48.7
-  },
-  {
-    "id": "candidate-lex-5b2fcd1ba6e05f22682e0274",
-    "lemma": "очистка",
-    "weight": 48.7
-  },
-  {
-    "id": "candidate-lex-6971bd527ac0ad8a035b7320",
-    "lemma": "пешеходный",
-    "weight": 48.7
-  },
-  {
-    "id": "candidate-lex-9c47885315ce1911ba177b18",
-    "lemma": "зажечь",
-    "weight": 48.7
-  },
-  {
-    "id": "candidate-lex-b7009d90a82934ae3b8942d5",
-    "lemma": "невидимка",
-    "weight": 48.7
-  },
-  {
-    "id": "candidate-lex-d383e13fa3dc9702aee4ffd3",
-    "lemma": "мельница",
-    "weight": 48.7
-  },
-  {
     "id": "ru-action-20261109-0096",
     "lemma": "мяукать",
     "weight": 48.7
@@ -198,5 +98,105 @@
     "id": "candidate-lex-26fc60c74d2c4ac39567b0ef",
     "lemma": "дразнить",
     "weight": 48.53
+  },
+  {
+    "id": "candidate-lex-1a5ad3d36e896fca4ffb5600",
+    "lemma": "выгонять",
+    "weight": 48.5
+  },
+  {
+    "id": "candidate-lex-1ba163323f93cb947a7ae8bd",
+    "lemma": "шкура",
+    "weight": 48.5
+  },
+  {
+    "id": "candidate-lex-2f9221fc3ae3c4d8430e7578",
+    "lemma": "донести",
+    "weight": 48.5
+  },
+  {
+    "id": "candidate-lex-5932a0bfd14cca34402f1055",
+    "lemma": "отличаться",
+    "weight": 48.5
+  },
+  {
+    "id": "candidate-lex-696263d56c1af5f84e6bfcd7",
+    "lemma": "затылок",
+    "weight": 48.5
+  },
+  {
+    "id": "candidate-lex-7ed2f9c1b455bd234ff9e17e",
+    "lemma": "газон",
+    "weight": 48.5
+  },
+  {
+    "id": "candidate-lex-93e79af1fcad8eb43476085b",
+    "lemma": "приблизиться",
+    "weight": 48.5
+  },
+  {
+    "id": "candidate-lex-da8ab55a30befde048f150c9",
+    "lemma": "родня",
+    "weight": 48.5
+  },
+  {
+    "id": "candidate-lex-5df31659a28ec9a04be390c6",
+    "lemma": "косой",
+    "weight": 48.49
+  },
+  {
+    "id": "candidate-lex-b4a69f30c11c5e64bd5d450b",
+    "lemma": "йод",
+    "weight": 48.49
+  },
+  {
+    "id": "modular-noun-666de362fdee772ce3c6ed41",
+    "lemma": "шланг",
+    "weight": 48.46
+  },
+  {
+    "id": "candidate-lex-6a763004a8f6b0d33554c78e",
+    "lemma": "медовый",
+    "weight": 48.45
+  },
+  {
+    "id": "candidate-lex-a5166c4bdc33aabb999c42cd",
+    "lemma": "лунный",
+    "weight": 48.44
+  },
+  {
+    "id": "ru-new-20261108-4f67adafc5",
+    "lemma": "шуба",
+    "weight": 48.44
+  },
+  {
+    "id": "candidate-lex-18007a720461be86daba7cce",
+    "lemma": "приложить",
+    "weight": 48.43
+  },
+  {
+    "id": "candidate-lex-4c905ff2ad479ce1a8993988",
+    "lemma": "стража",
+    "weight": 48.43
+  },
+  {
+    "id": "ru-noun-20261109-0013",
+    "lemma": "комбинезон",
+    "weight": 48.43
+  },
+  {
+    "id": "candidate-lex-1c15df37544455cb095c8fe7",
+    "lemma": "тренировка",
+    "weight": 48.4
+  },
+  {
+    "id": "candidate-lex-1f69e614b19a884c4da9eaa3",
+    "lemma": "обещать",
+    "weight": 48.4
+  },
+  {
+    "id": "candidate-lex-2059d708107f0fad9b36c0bd",
+    "lemma": "спортзал",
+    "weight": 48.4
   }
 ]

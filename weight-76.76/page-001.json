@@ -5,7 +5,9 @@
     "weight": 76.76,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Человек/Общение и отношения"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -64,14 +66,15 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 8,
+      "total": 12,
       "by_type": {
         "made_from": 4,
         "produces": 2,
         "typically_contains": 1,
-        "typically_has_property": 1
+        "typically_has_property": 1,
+        "typical_patient_of": 4
       },
-      "verified": 8,
+      "verified": 12,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

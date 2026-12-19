@@ -27,13 +27,17 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 102,
+      "total": 122,
       "by_type": {
         "synonym": 1,
         "used_for": 2,
-        "possibly_does": 99
+        "possibly_does": 99,
+        "typically_does": 2,
+        "typical_patient_of": 15,
+        "typical_location_of": 1,
+        "typical_manner_of": 2
       },
-      "verified": 102,
+      "verified": 122,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

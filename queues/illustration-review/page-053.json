@@ -1,15 +1,5 @@
 [
   {
-    "id": "candidate-lex-1eb5b730e9ec1d1f87e892f2",
-    "lemma": "шевелиться",
-    "weight": 53
-  },
-  {
-    "id": "candidate-lex-1ffba7c44f126c5ca8886ba3",
-    "lemma": "вонь",
-    "weight": 53
-  },
-  {
     "id": "candidate-lex-59e7646c322e9bcdcbb474e4",
     "lemma": "курить",
     "weight": 53
@@ -197,6 +187,16 @@
   {
     "id": "candidate-lex-a7b425b97cd8536993054a37",
     "lemma": "передний",
+    "weight": 52.8
+  },
+  {
+    "id": "candidate-lex-e1e95d0d9e23fc9a5458778f",
+    "lemma": "мучить",
+    "weight": 52.8
+  },
+  {
+    "id": "candidate-lex-f3fb21fa8593970332fe96e6",
+    "lemma": "удержать",
     "weight": 52.8
   }
 ]

@@ -25,14 +25,16 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 7,
+      "total": 10,
       "by_type": {
-        "used_for": 1,
+        "used_for": 2,
         "typically_has_property": 2,
         "possibly_has_property": 2,
-        "needs_tool": 2
+        "needs_tool": 2,
+        "tool_applies_to": 1,
+        "made_of": 1
       },
-      "verified": 7,
+      "verified": 10,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

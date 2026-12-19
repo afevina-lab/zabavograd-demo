@@ -5,7 +5,9 @@
     "weight": 61.1,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Общество и окружающая среда/Праздники и события/Праздничные атрибуты"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -224,12 +226,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 6,
+      "total": 8,
       "by_type": {
         "is_a": 1,
-        "possibly_has_property": 5
+        "possibly_has_property": 5,
+        "typically_does": 1,
+        "typical_patient_of": 1
       },
-      "verified": 5,
+      "verified": 7,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

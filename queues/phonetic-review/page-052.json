@@ -1,15 +1,5 @@
 [
   {
-    "id": "candidate-lex-a7b170482c128691f519e392",
-    "lemma": "желать",
-    "weight": 55.4
-  },
-  {
-    "id": "candidate-lex-b8592766b3c9ebbfde0fd37d",
-    "lemma": "пускать",
-    "weight": 55.4
-  },
-  {
     "id": "candidate-lex-ba15840ce47728d7c06f8470",
     "lemma": "порог",
     "weight": 55.4
@@ -197,6 +187,16 @@
   {
     "id": "ru-noun-20261109-0033",
     "lemma": "пирамидка",
+    "weight": 55.2
+  },
+  {
+    "id": "ru-noun-import-20261115-snegovik",
+    "lemma": "снеговик",
+    "weight": 55.2
+  },
+  {
+    "id": "ru-r-extra-017",
+    "lemma": "груз",
     "weight": 55.2
   }
 ]

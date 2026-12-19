@@ -1,10 +1,5 @@
 [
   {
-    "id": "ru-sem-20261105-32bf7ba6",
-    "lemma": "пустой",
-    "weight": 61.98
-  },
-  {
     "id": "candidate-lex-2690585bef6953060b9893ca",
     "lemma": "пыль",
     "weight": 61.96
@@ -27,6 +22,11 @@
   {
     "id": "candidate-lex-c84fc4f5347cdab288843535",
     "lemma": "пригласить",
+    "weight": 61.9
+  },
+  {
+    "id": "sense-bce6fdaa993f02f68154cc6b",
+    "lemma": "канал",
     "weight": 61.9
   },
   {
@@ -87,11 +87,6 @@
   {
     "id": "candidate-lex-3c0891ba15a1987bf2cbb11d",
     "lemma": "пища",
-    "weight": 61.7
-  },
-  {
-    "id": "candidate-lex-4ef354b4a915f6ce4e0be520",
-    "lemma": "дурак",
     "weight": 61.7
   },
   {
@@ -197,6 +192,11 @@
   {
     "id": "candidate-lex-82ff77e3d0bc171a1dc149e0",
     "lemma": "обманывать",
+    "weight": 61.59
+  },
+  {
+    "id": "candidate-lex-9a679475315db18c14bffdfe",
+    "lemma": "туда-то",
     "weight": 61.59
   }
 ]

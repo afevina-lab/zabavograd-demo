@@ -26,14 +26,18 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 29,
+      "total": 37,
       "by_type": {
         "is_a": 21,
         "part_of": 5,
         "typically_contains": 1,
-        "made_from": 2
+        "made_from": 2,
+        "typical_patient_of": 4,
+        "typically_has_property": 1,
+        "typical_material_of": 2,
+        "typically_does": 1
       },
-      "verified": 8,
+      "verified": 16,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

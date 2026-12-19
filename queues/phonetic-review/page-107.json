@@ -1,95 +1,5 @@
 [
   {
-    "id": "ru-r-add-d180d0b0d186d0b8d18f",
-    "lemma": "рация",
-    "weight": 31.8
-  },
-  {
-    "id": "lex-v2-d181d182d180d0b8d0b6d0bed0bdd0bed0ba",
-    "lemma": "стрижонок",
-    "weight": 31.68
-  },
-  {
-    "id": "core-lex-142fad0233a972c0e0502cf1",
-    "lemma": "некто",
-    "weight": 31.67
-  },
-  {
-    "id": "ru-r-add-d18dd181d0bad0b0d0bbd0b0d182d0bed180",
-    "lemma": "эскалатор",
-    "weight": 31.65
-  },
-  {
-    "id": "lex-v2-d0bed182d0b2d180d0b0d189d0b5d0bdd0b8d0b5",
-    "lemma": "отвращение",
-    "weight": 31.63
-  },
-  {
-    "id": "modular-noun-6b818be3eec8a27cf52a5b02",
-    "lemma": "жонглёр",
-    "weight": 31.43
-  },
-  {
-    "id": "ru-attr-20261109-050",
-    "lemma": "душистый",
-    "weight": 31.25
-  },
-  {
-    "id": "lex-v2-d0bbd0b5d189",
-    "lemma": "лещ",
-    "weight": 31.01
-  },
-  {
-    "id": "lex-v2-d181d0bad0b2d0bed180d187d0bed0bdd0bed0ba",
-    "lemma": "скворчонок",
-    "weight": 30.82
-  },
-  {
-    "id": "ru-home-20261105-a9b0740",
-    "lemma": "принтер",
-    "weight": 30.8
-  },
-  {
-    "id": "ru-plant-20261104-d0bed0bfd191d0bdd0bed0ba",
-    "lemma": "опёнок",
-    "weight": 30.77
-  },
-  {
-    "id": "lex-v2-d0bdd0b0d180d0b2d0b0d0bb",
-    "lemma": "нарвал",
-    "weight": 30.6
-  },
-  {
-    "id": "ru-action-20261109-0120",
-    "lemma": "откручивать",
-    "weight": 30.6
-  },
-  {
-    "id": "ru-home-20261105-bfaf578c",
-    "lemma": "плоскогубцы",
-    "weight": 30.59
-  },
-  {
-    "id": "ru-home-20261105-124dae33",
-    "lemma": "вилы",
-    "weight": 30.4
-  },
-  {
-    "id": "image-pack-20261114-7bacd0e90471",
-    "lemma": "маляр",
-    "weight": 30.2
-  },
-  {
-    "id": "ru-home-20261105-2518ba59",
-    "lemma": "фундамент",
-    "weight": 30.19
-  },
-  {
-    "id": "ru-attr-20261109-118",
-    "lemma": "небрежно",
-    "weight": 30.04
-  },
-  {
     "id": "modular-noun-fa099c5fbaf6d71f5d55b01f",
     "lemma": "шаман",
     "weight": 30
@@ -198,5 +108,95 @@
     "id": "modular-noun-2227bc8c4c2b5e4537b17e78",
     "lemma": "катапульта",
     "weight": 29.07
+  },
+  {
+    "id": "ru-attr-20261109-056",
+    "lemma": "упругий",
+    "weight": 29
+  },
+  {
+    "id": "ru-noun-extra-20261109-024",
+    "lemma": "дождевик",
+    "weight": 28.92
+  },
+  {
+    "id": "lex-v2-d0bcd183d180d0b0d0b2d18cd0b5d0b4",
+    "lemma": "муравьед",
+    "weight": 28.6
+  },
+  {
+    "id": "ru-home-20261105-e09cc867",
+    "lemma": "тяпка",
+    "weight": 28.42
+  },
+  {
+    "id": "ru-home-20261105-9ab6ec11",
+    "lemma": "изолента",
+    "weight": 28.3
+  },
+  {
+    "id": "ru-plant-20261104-d188d0b0d0bcd0bfd0b8d0bdd18cd0bed0bd",
+    "lemma": "шампиньон",
+    "weight": 28.3
+  },
+  {
+    "id": "modular-noun-efe094204f5a7b63b314e870",
+    "lemma": "акробат",
+    "weight": 28.2
+  },
+  {
+    "id": "ru-r-add-d180d0bed0b3d0b0d0bbd0b8d0ba",
+    "lemma": "рогалик",
+    "weight": 28.2
+  },
+  {
+    "id": "lex-v2-d182d0bbd18f",
+    "lemma": "тля",
+    "weight": 28.1
+  },
+  {
+    "id": "modular-noun-28df67a1f31c4f3c25676f37",
+    "lemma": "поилка",
+    "weight": 27.9
+  },
+  {
+    "id": "lex-v2-d0bfd0b5d181d0b5d186",
+    "lemma": "песец",
+    "weight": 27.8
+  },
+  {
+    "id": "ru-r-add-d0b4d0b8d180d0b8d0b6d191d180",
+    "lemma": "дирижёр",
+    "weight": 27.8
+  },
+  {
+    "id": "modular-noun-41e683c6f21c8720478645bf",
+    "lemma": "арахис",
+    "weight": 27.7
+  },
+  {
+    "id": "lex-v2-d0b3d0bed0bbd0b5d0bdd18c",
+    "lemma": "голень",
+    "weight": 27.57
+  },
+  {
+    "id": "image-pack-20261114-d7b1de1ecf68",
+    "lemma": "гиря",
+    "weight": 27.5
+  },
+  {
+    "id": "lex-v2-d0bbd0bed181d0bed181d18c",
+    "lemma": "лосось",
+    "weight": 27.4
+  },
+  {
+    "id": "ru-plant-20261104-d184d0b8d0bdd0b8d0ba",
+    "lemma": "финик",
+    "weight": 27.4
+  },
+  {
+    "id": "lex-v2-d0bed180d0bbd0b8d186d0b0",
+    "lemma": "орлица",
+    "weight": 27.3
   }
 ]

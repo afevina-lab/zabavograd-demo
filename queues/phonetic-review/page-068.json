@@ -1,30 +1,5 @@
 [
   {
-    "id": "candidate-lex-a3502d5d232d39aa1c824ae3",
-    "lemma": "повтор",
-    "weight": 51.3
-  },
-  {
-    "id": "candidate-lex-f49893018da8654237eea22c",
-    "lemma": "кража",
-    "weight": 51.3
-  },
-  {
-    "id": "candidate-lex-ff1cf3e544995a49460d129f",
-    "lemma": "уголь",
-    "weight": 51.3
-  },
-  {
-    "id": "ru-sem-20261105-516202fc",
-    "lemma": "пылесосить",
-    "weight": 51.3
-  },
-  {
-    "id": "ru-plant-20261104-d18fd0b1d0bbd0bed0bdd18f",
-    "lemma": "яблоня",
-    "weight": 51.26
-  },
-  {
     "id": "lex-v2-d0b2d0bed0b5d0bdd0bdd18bd0b9",
     "lemma": "военный",
     "weight": 51.25
@@ -197,6 +172,31 @@
   {
     "id": "candidate-lex-042d346e7989d50f33e56c61",
     "lemma": "гордиться",
+    "weight": 51
+  },
+  {
+    "id": "candidate-lex-0efcd378035fbc83943449cf",
+    "lemma": "богатырь",
+    "weight": 51
+  },
+  {
+    "id": "candidate-lex-910e0047de1d209b898726d0",
+    "lemma": "перевернуть",
+    "weight": 51
+  },
+  {
+    "id": "candidate-lex-9a65b9b27c5a0913e98e04f0",
+    "lemma": "массаж",
+    "weight": 51
+  },
+  {
+    "id": "candidate-lex-a4f1f784978563ecad4d1fe3",
+    "lemma": "рассвет",
+    "weight": 51
+  },
+  {
+    "id": "candidate-lex-b93ecb2ad095f543435d1aab",
+    "lemma": "довольный",
     "weight": 51
   }
 ]

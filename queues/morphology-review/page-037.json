@@ -1,40 +1,5 @@
 [
   {
-    "id": "lex-v2-d0b7d0bbd0bed181d182d18c",
-    "lemma": "злость",
-    "weight": 58
-  },
-  {
-    "id": "candidate-lex-4bde650bd1517ba33c5a4abc",
-    "lemma": "помолчать",
-    "weight": 57.99
-  },
-  {
-    "id": "candidate-lex-20167dbd07428cc426700330",
-    "lemma": "проверка",
-    "weight": 57.97
-  },
-  {
-    "id": "candidate-lex-9cc6b2bf81ada04987a8353e",
-    "lemma": "нужный",
-    "weight": 57.97
-  },
-  {
-    "id": "useful-20261113-d0bfd183d185",
-    "lemma": "пух",
-    "weight": 57.96
-  },
-  {
-    "id": "candidate-lex-e703abbde66993acacb72b45",
-    "lemma": "поход",
-    "weight": 57.94
-  },
-  {
-    "id": "lex-v2-d184d0bed182d0bed0b3d180d0b0d184",
-    "lemma": "фотограф",
-    "weight": 57.91
-  },
-  {
     "id": "candidate-lex-5494e80d2ca4fb07d0776bbd",
     "lemma": "зрение",
     "weight": 57.9
@@ -198,5 +163,40 @@
     "id": "ru-noun-20261109-0082",
     "lemma": "остановка",
     "weight": 57.7
+  },
+  {
+    "id": "candidate-lex-2926c82c98ce50787848af96",
+    "lemma": "нечаянно",
+    "weight": 57.67
+  },
+  {
+    "id": "ru-home-20261105-91ca6828",
+    "lemma": "балкон",
+    "weight": 57.63
+  },
+  {
+    "id": "candidate-lex-7ffe6cd6f0eb09cc8a1f9169",
+    "lemma": "майский",
+    "weight": 57.61
+  },
+  {
+    "id": "candidate-lex-266d6a7932698c12b950e1f1",
+    "lemma": "разрезать",
+    "weight": 57.6
+  },
+  {
+    "id": "candidate-lex-29d624716bddb503ad120f45",
+    "lemma": "поместить",
+    "weight": 57.6
+  },
+  {
+    "id": "candidate-lex-3937bb0c4d6f0dee8c7948fd",
+    "lemma": "позвонить",
+    "weight": 57.6
+  },
+  {
+    "id": "candidate-lex-65e2cda24c6f1d4f075e0dab",
+    "lemma": "крутить",
+    "weight": 57.6
   }
 ]

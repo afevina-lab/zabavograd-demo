@@ -1,15 +1,5 @@
 [
   {
-    "id": "candidate-lex-a28bafc5b25d30d8b6e7eeed",
-    "lemma": "пламя",
-    "weight": 54.9
-  },
-  {
-    "id": "candidate-lex-a6045c52e3717a9533e4f120",
-    "lemma": "чаша",
-    "weight": 54.9
-  },
-  {
     "id": "ru-attr-20261109-164",
     "lemma": "редко",
     "weight": 54.9
@@ -197,6 +187,16 @@
   {
     "id": "candidate-lex-8ae425e108a5c2b12d609789",
     "lemma": "успеть",
+    "weight": 54.6
+  },
+  {
+    "id": "candidate-lex-ba881fb7eaa0c473c222f6ec",
+    "lemma": "посолить",
+    "weight": 54.6
+  },
+  {
+    "id": "candidate-lex-cbe07d7353f7815cf076db23",
+    "lemma": "камера",
     "weight": 54.6
   }
 ]

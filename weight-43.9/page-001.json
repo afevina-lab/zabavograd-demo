@@ -99,12 +99,13 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 5,
+      "total": 7,
       "by_type": {
         "contrasts_with": 1,
-        "typically_does": 4
+        "typically_does": 4,
+        "typical_manner_of": 2
       },
-      "verified": 5,
+      "verified": 7,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

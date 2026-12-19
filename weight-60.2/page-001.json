@@ -5,7 +5,9 @@
     "weight": 60.2,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Природа и окружающий мир/Звуки"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -243,12 +245,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 5,
+      "total": 11,
       "by_type": {
         "contrasts_with": 1,
-        "typically_does": 4
+        "typically_does": 8,
+        "typical_manner_of": 1,
+        "typical_time_of": 1
       },
-      "verified": 5,
+      "verified": 11,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -284,14 +288,15 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 15,
+      "total": 21,
       "by_type": {
         "antonym": 1,
         "same_root": 1,
         "possibly_has_property": 9,
-        "typically_has_property": 4
+        "typically_has_property": 8,
+        "typical_degree_of": 2
       },
-      "verified": 15,
+      "verified": 21,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -331,11 +336,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 14,
+      "total": 19,
       "by_type": {
-        "is_a": 14
+        "is_a": 19
       },
-      "verified": 5,
+      "verified": 10,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -376,13 +381,16 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 6,
+      "total": 10,
       "by_type": {
         "is_a": 1,
         "made_of": 1,
-        "possibly_has_property": 4
+        "possibly_has_property": 4,
+        "typical_patient_of": 1,
+        "typically_has_property": 2,
+        "typical_result_of": 1
       },
-      "verified": 5,
+      "verified": 9,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -422,11 +430,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 2,
+      "total": 3,
       "by_type": {
-        "part_of": 2
+        "part_of": 2,
+        "typically_has_property": 1
       },
-      "verified": 2,
+      "verified": 3,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

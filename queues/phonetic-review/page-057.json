@@ -1,15 +1,5 @@
 [
   {
-    "id": "candidate-lex-0a5156a2d2391686d4912103",
-    "lemma": "ледяной",
-    "weight": 54.1
-  },
-  {
-    "id": "candidate-lex-705e064745d6c5f67b3bec6f",
-    "lemma": "тайный",
-    "weight": 54.1
-  },
-  {
     "id": "candidate-lex-7befda7cad82b9b0f023ee42",
     "lemma": "постоянный",
     "weight": 54.1
@@ -197,6 +187,16 @@
   {
     "id": "candidate-lex-91f8d3f6a36398e3b0fcca97",
     "lemma": "орать",
+    "weight": 53.8
+  },
+  {
+    "id": "candidate-lex-a81097a7b7517990c855905a",
+    "lemma": "похвала",
+    "weight": 53.8
+  },
+  {
+    "id": "candidate-lex-c593f92d0ec4c0f5b2234c7b",
+    "lemma": "спортивный",
     "weight": 53.8
   }
 ]

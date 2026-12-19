@@ -5,7 +5,9 @@
     "weight": 48.7,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Природа и окружающий мир/Явления"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -183,7 +185,9 @@
     "weight": 48.7,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Дом и быт/Уборка и стирка"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -419,11 +423,13 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 3,
+      "total": 8,
       "by_type": {
-        "typical_voice": 3
+        "typical_voice": 3,
+        "typically_does": 3,
+        "typical_manner_of": 2
       },
-      "verified": 3,
+      "verified": 8,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

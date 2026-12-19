@@ -1,15 +1,5 @@
 [
   {
-    "id": "candidate-lex-dd004779a46c377a74a283c0",
-    "lemma": "соврать",
-    "weight": 53.32
-  },
-  {
-    "id": "candidate-lex-849b6edeec7a1490eaeaf59a",
-    "lemma": "отходить",
-    "weight": 53.31
-  },
-  {
     "id": "candidate-lex-1c90dd3c87d0094370f89cf9",
     "lemma": "улететь",
     "weight": 53.3
@@ -197,6 +187,16 @@
   {
     "id": "ru-new-20261102-0051",
     "lemma": "пароход",
+    "weight": 53.1
+  },
+  {
+    "id": "ru-new-20261108-47a03e0704",
+    "lemma": "гном",
+    "weight": 53.1
+  },
+  {
+    "id": "ru-noun-20261109-0060",
+    "lemma": "какао",
     "weight": 53.1
   }
 ]

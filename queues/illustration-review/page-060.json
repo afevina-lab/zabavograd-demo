@@ -1,30 +1,5 @@
 [
   {
-    "id": "ru-action-20261109-0072",
-    "lemma": "клеить",
-    "weight": 51
-  },
-  {
-    "id": "ru-new-20261102-0074",
-    "lemma": "портал",
-    "weight": 51
-  },
-  {
-    "id": "candidate-lex-e8563941fc25e2210c46ea77",
-    "lemma": "трудиться",
-    "weight": 50.99
-  },
-  {
-    "id": "candidate-lex-e78a1e8ba4b948a16dfa26b9",
-    "lemma": "поздравлять",
-    "weight": 50.98
-  },
-  {
-    "id": "candidate-lex-142892f6dd29e1db6be24455",
-    "lemma": "рогатый",
-    "weight": 50.96
-  },
-  {
     "id": "candidate-lex-88861ed0c9fab4095d9ca244",
     "lemma": "закрытие",
     "weight": 50.95
@@ -198,5 +173,30 @@
     "id": "candidate-lex-f78f4edf6da79cf9dd99610c",
     "lemma": "забавный",
     "weight": 50.76
+  },
+  {
+    "id": "candidate-lex-111eeb07c0123127a264e4ec",
+    "lemma": "лизать",
+    "weight": 50.72
+  },
+  {
+    "id": "candidate-lex-16e91570dc4c26492acadc56",
+    "lemma": "ласковый",
+    "weight": 50.7
+  },
+  {
+    "id": "candidate-lex-21a8677ff536b08cd6d9c5d5",
+    "lemma": "развлечение",
+    "weight": 50.7
+  },
+  {
+    "id": "candidate-lex-65b49fcbe5820d96697898c6",
+    "lemma": "дружный",
+    "weight": 50.7
+  },
+  {
+    "id": "candidate-lex-6d43dae8c08abf1398307748",
+    "lemma": "взлететь",
+    "weight": 50.7
   }
 ]

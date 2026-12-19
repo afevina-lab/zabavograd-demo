@@ -5,7 +5,9 @@
     "weight": 66.5,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Человек/Эмоции и состояния"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -75,7 +77,9 @@
     "weight": 66.5,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Расширенный словарь/Культура и религия"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -295,13 +299,18 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 4,
+      "total": 13,
       "by_type": {
         "is_a": 1,
         "same_root": 2,
-        "typically_does": 1
+        "typically_does": 2,
+        "typical_patient_of": 2,
+        "typical_location_of": 2,
+        "typical_manner_of": 1,
+        "typical_result_of": 1,
+        "typical_material_of": 2
       },
-      "verified": 3,
+      "verified": 12,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

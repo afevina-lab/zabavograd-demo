@@ -41,41 +41,9 @@
     "weight": 61.7,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
-    "phonetic": {
-      "status": "automatic_candidate_needs_review",
-      "stored_tokens": true,
-      "review_proposal": false,
-      "draft_status": null,
-      "draft_tokens": false
-    },
-    "morphology": {
-      "status": "automatic_candidate_needs_review",
-      "stored_candidate_forms": false,
-      "draft_status": null
-    },
-    "metadata_status": {
-      "speech": "automatic_candidate_needs_review"
-    },
-    "syllable_type": null,
-    "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
-      "suggested": 0
-    },
-    "semantic_review_proposals": 0,
-    "external_review_proposals": 0,
-    "ambiguous_external_proposals": 0,
-    "illustrations": 0
-  },
-  {
-    "id": "candidate-lex-4ef354b4a915f6ce4e0be520",
-    "lemma": "дурак",
-    "weight": 61.7,
-    "kind": "word",
-    "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Еда и напитки/Прочие продукты"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -322,12 +290,13 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 31,
+      "total": 37,
       "by_type": {
         "is_a": 30,
-        "typically_contains": 1
+        "typically_contains": 1,
+        "typical_patient_of": 6
       },
-      "verified": 1,
+      "verified": 7,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -367,12 +336,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 2,
+      "total": 4,
       "by_type": {
         "is_a": 1,
-        "made_from": 1
+        "made_from": 1,
+        "typical_patient_of": 1,
+        "typical_result_of": 1
       },
-      "verified": 1,
+      "verified": 3,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

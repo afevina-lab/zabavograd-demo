@@ -252,14 +252,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 4,
+      "total": 5,
       "by_type": {
         "is_a": 1,
         "used_for": 1,
-        "typically_has_property": 1,
+        "typically_has_property": 2,
         "needs_tool": 1
       },
-      "verified": 3,
+      "verified": 4,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

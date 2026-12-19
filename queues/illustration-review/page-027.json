@@ -1,10 +1,5 @@
 [
   {
-    "id": "candidate-lex-9a679475315db18c14bffdfe",
-    "lemma": "туда-то",
-    "weight": 61.59
-  },
-  {
     "id": "ru-action-20261109-0025",
     "lemma": "гореть",
     "weight": 61.55
@@ -187,6 +182,11 @@
   {
     "id": "ru-action-20261109-0159",
     "lemma": "продолжать",
+    "weight": 61.2
+  },
+  {
+    "id": "sense-99ad73b3f954e3d44eaf8f16",
+    "lemma": "предложение",
     "weight": 61.2
   },
   {

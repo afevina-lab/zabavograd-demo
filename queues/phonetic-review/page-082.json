@@ -1,40 +1,5 @@
 [
   {
-    "id": "candidate-lex-a528595c453726e57f0fefe3",
-    "lemma": "осколок",
-    "weight": 47.79
-  },
-  {
-    "id": "candidate-lex-75144212c021075d01978633",
-    "lemma": "пахнуть",
-    "weight": 47.77
-  },
-  {
-    "id": "candidate-lex-afcef5fa2c2626431bf6c12e",
-    "lemma": "тройной",
-    "weight": 47.73
-  },
-  {
-    "id": "candidate-lex-8339fcd4175fa7518e036242",
-    "lemma": "лимонный",
-    "weight": 47.72
-  },
-  {
-    "id": "candidate-lex-a6804dc9624a5f8602288368",
-    "lemma": "исчезать",
-    "weight": 47.72
-  },
-  {
-    "id": "candidate-lex-ae4e981f6408c1eabf6c4ada",
-    "lemma": "суметь",
-    "weight": 47.71
-  },
-  {
-    "id": "candidate-lex-13257e93a52c5fcc55784fa9",
-    "lemma": "отвлечь",
-    "weight": 47.7
-  },
-  {
     "id": "candidate-lex-2158fcab30a05b98b05e780a",
     "lemma": "столкнуться",
     "weight": 47.7
@@ -160,11 +125,6 @@
     "weight": 47.54
   },
   {
-    "id": "candidate-lex-12cf278083bcaf8aeb4ded48",
-    "lemma": "дебил",
-    "weight": 47.5
-  },
-  {
     "id": "candidate-lex-47413835eda9934ace545be3",
     "lemma": "предупреждать",
     "weight": 47.5
@@ -198,5 +158,45 @@
     "id": "candidate-lex-fe41e6e13c29b0c55ce3141f",
     "lemma": "проезжать",
     "weight": 47.5
+  },
+  {
+    "id": "ru-sem-20261105-11add953",
+    "lemma": "тушить",
+    "weight": 47.49
+  },
+  {
+    "id": "candidate-lex-c40937226eff047c220d180f",
+    "lemma": "подсказка",
+    "weight": 47.46
+  },
+  {
+    "id": "candidate-lex-3e7af67f0f95d7382a02e8f4",
+    "lemma": "запретный",
+    "weight": 47.45
+  },
+  {
+    "id": "lex-v2-d181d0bad183d0bad0b0",
+    "lemma": "скука",
+    "weight": 47.44
+  },
+  {
+    "id": "candidate-lex-4fcd2205e24cdc4a0046ab99",
+    "lemma": "развлекать",
+    "weight": 47.43
+  },
+  {
+    "id": "candidate-lex-e1763b1f506402cffe57c441",
+    "lemma": "препятствие",
+    "weight": 47.43
+  },
+  {
+    "id": "modular-noun-ce0299e65efb439072509bbd",
+    "lemma": "копилка",
+    "weight": 47.43
+  },
+  {
+    "id": "candidate-lex-1bcac797537a4a39a4aae94d",
+    "lemma": "стареть",
+    "weight": 47.4
   }
 ]

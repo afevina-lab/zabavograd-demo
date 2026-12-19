@@ -41,7 +41,9 @@
     "weight": 67.2,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Признаки/Температура"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -59,9 +61,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 1,
+      "by_type": {
+        "typical_patient_of": 1
+      },
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -131,9 +135,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 1,
+      "by_type": {
+        "typically_has_property": 1
+      },
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -244,12 +250,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 3,
+      "total": 4,
       "by_type": {
         "typically_contains": 2,
-        "typically_has_property": 1
+        "typically_has_property": 2
       },
-      "verified": 3,
+      "verified": 4,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -284,14 +290,15 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 10,
+      "total": 11,
       "by_type": {
         "typically_contains": 3,
         "part_of": 2,
         "used_for": 1,
-        "possibly_has_property": 4
+        "possibly_has_property": 4,
+        "is_a": 1
       },
-      "verified": 10,
+      "verified": 11,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

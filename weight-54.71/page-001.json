@@ -26,11 +26,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 14,
+      "total": 18,
       "by_type": {
-        "made_of": 14
+        "made_of": 14,
+        "typically_has_property": 1,
+        "tool_applies_to": 2,
+        "typical_material_of": 1
       },
-      "verified": 14,
+      "verified": 18,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

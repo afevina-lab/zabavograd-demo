@@ -1,15 +1,5 @@
 [
   {
-    "id": "candidate-lex-fdd40e009cdc141f7d4fc508",
-    "lemma": "наказание",
-    "weight": 64.1
-  },
-  {
-    "id": "core-lex-875012e844d981dd060173a1",
-    "lemma": "среди",
-    "weight": 64.1
-  },
-  {
     "id": "lex-v2-d0bad0bed0b6d0b0",
     "lemma": "кожа",
     "weight": 64.1
@@ -197,6 +187,16 @@
   {
     "id": "ru-action-20261109-0099",
     "lemma": "нажимать",
+    "weight": 63.7
+  },
+  {
+    "id": "ru-new-20261102-0059",
+    "lemma": "парковка",
+    "weight": 63.7
+  },
+  {
+    "id": "ru-plant-20261104-d0bad0bed0bbd0bed0bad0bed0bbd18cd187d0b8d0ba",
+    "lemma": "колокольчик",
     "weight": 63.7
   }
 ]

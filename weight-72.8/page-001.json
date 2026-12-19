@@ -25,9 +25,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 8,
+      "by_type": {
+        "typical_degree_of": 8
+      },
+      "verified": 8,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -41,7 +43,9 @@
     "weight": 72.8,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Расширенный словарь/Медиа и информация"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,

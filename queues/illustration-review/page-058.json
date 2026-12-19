@@ -1,20 +1,5 @@
 [
   {
-    "id": "ru-action-20261109-0223",
-    "lemma": "торопиться",
-    "weight": 51.6
-  },
-  {
-    "id": "candidate-lex-ed0e793c1798a7a1c35db1cc",
-    "lemma": "мелко",
-    "weight": 51.58
-  },
-  {
-    "id": "candidate-lex-f0b8563207aaea28bc4edd0c",
-    "lemma": "колодец",
-    "weight": 51.58
-  },
-  {
     "id": "ru-home-20261105-993dbbb3",
     "lemma": "линейка",
     "weight": 51.58
@@ -73,11 +58,6 @@
     "id": "candidate-lex-88598cf7a8110a828b09f43d",
     "lemma": "тошнота",
     "weight": 51.47
-  },
-  {
-    "id": "candidate-lex-103ae79216db382dd4644e4e",
-    "lemma": "джин",
-    "weight": 51.46
   },
   {
     "id": "candidate-lex-9dfb9e000167231d44c4b676",
@@ -170,11 +150,6 @@
     "weight": 51.3
   },
   {
-    "id": "candidate-lex-9e1c6fffedb452eca6a19362",
-    "lemma": "бардак",
-    "weight": 51.3
-  },
-  {
     "id": "candidate-lex-a3502d5d232d39aa1c824ae3",
     "lemma": "повтор",
     "weight": 51.3
@@ -198,5 +173,30 @@
     "id": "ru-plant-20261104-d18fd0b1d0bbd0bed0bdd18f",
     "lemma": "яблоня",
     "weight": 51.26
+  },
+  {
+    "id": "lex-v2-d0b2d0bed0b5d0bdd0bdd18bd0b9",
+    "lemma": "военный",
+    "weight": 51.25
+  },
+  {
+    "id": "candidate-lex-49a4272355e2323093de986a",
+    "lemma": "скрип",
+    "weight": 51.24
+  },
+  {
+    "id": "candidate-lex-424202bf775348bad357674d",
+    "lemma": "выносить",
+    "weight": 51.23
+  },
+  {
+    "id": "lex-v2-d0b3d0bed180d0b4d0bed181d182d18c",
+    "lemma": "гордость",
+    "weight": 51.21
+  },
+  {
+    "id": "candidate-lex-15c35d9a53e26ed1e4b0dc56",
+    "lemma": "сравнить",
+    "weight": 51.2
   }
 ]

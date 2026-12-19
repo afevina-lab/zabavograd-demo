@@ -5,7 +5,9 @@
     "weight": 65.6,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Природа и окружающий мир/Звуки"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -101,12 +103,13 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 2,
+      "total": 6,
       "by_type": {
         "antonym": 1,
-        "typically_does": 1
+        "typically_does": 3,
+        "typical_patient_of": 2
       },
-      "verified": 2,
+      "verified": 6,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

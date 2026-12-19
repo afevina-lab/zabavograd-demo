@@ -27,11 +27,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 2,
+      "total": 8,
       "by_type": {
-        "typically_does": 2
+        "typically_does": 4,
+        "typical_patient_of": 2,
+        "typical_location_of": 1,
+        "typical_manner_of": 1
       },
-      "verified": 2,
+      "verified": 8,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -67,11 +70,13 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 1,
+      "total": 6,
       "by_type": {
-        "typically_does": 1
+        "typically_does": 3,
+        "typical_location_of": 1,
+        "typical_manner_of": 2
       },
-      "verified": 1,
+      "verified": 6,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -109,14 +114,15 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 5,
+      "total": 7,
       "by_type": {
         "part_of": 1,
-        "typically_does": 1,
+        "typically_does": 2,
         "possibly_does": 2,
-        "typically_has_property": 1
+        "typically_has_property": 1,
+        "is_a": 1
       },
-      "verified": 5,
+      "verified": 7,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -152,11 +158,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 1,
+      "total": 4,
       "by_type": {
-        "made_from": 1
+        "made_from": 1,
+        "typical_patient_of": 1,
+        "typically_has_property": 1,
+        "typical_result_of": 1
       },
-      "verified": 1,
+      "verified": 4,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

@@ -98,13 +98,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 5,
+      "total": 6,
       "by_type": {
         "used_for": 1,
         "part_of": 3,
-        "possibly_has_property": 1
+        "possibly_has_property": 1,
+        "is_a": 1
       },
-      "verified": 5,
+      "verified": 6,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

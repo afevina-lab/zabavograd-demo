@@ -29,14 +29,16 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 18,
+      "total": 23,
       "by_type": {
         "typically_contains": 13,
         "same_root": 2,
         "made_from": 1,
-        "typically_has_property": 2
+        "typically_has_property": 2,
+        "typical_patient_of": 3,
+        "typically_does": 2
       },
-      "verified": 18,
+      "verified": 23,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

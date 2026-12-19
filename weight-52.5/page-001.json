@@ -321,11 +321,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 4,
+      "total": 5,
       "by_type": {
-        "possibly_has_property": 4
+        "possibly_has_property": 4,
+        "typically_has_property": 1
       },
-      "verified": 4,
+      "verified": 5,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

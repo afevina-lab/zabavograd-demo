@@ -27,11 +27,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 1,
+      "total": 6,
       "by_type": {
-        "antonym": 1
+        "antonym": 1,
+        "typically_does": 2,
+        "typical_manner_of": 1,
+        "typical_patient_of": 2
       },
-      "verified": 1,
+      "verified": 6,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -66,13 +69,16 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 3,
+      "total": 9,
       "by_type": {
         "is_a": 1,
         "antonym": 1,
-        "contrasts_with": 1
+        "contrasts_with": 1,
+        "typically_does": 2,
+        "typical_patient_of": 3,
+        "typical_manner_of": 1
       },
-      "verified": 2,
+      "verified": 8,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

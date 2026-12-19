@@ -113,7 +113,9 @@
     "weight": 57.4,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Математические представления/Геометрические фигуры"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -212,12 +214,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 7,
+      "total": 11,
       "by_type": {
         "same_root": 4,
-        "typically_does": 3
+        "typically_does": 5,
+        "typical_location_of": 1,
+        "typical_time_of": 1
       },
-      "verified": 7,
+      "verified": 11,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -332,11 +336,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 1,
+      "total": 4,
       "by_type": {
-        "part_of": 1
+        "part_of": 1,
+        "typical_location_of": 3
       },
-      "verified": 1,
+      "verified": 4,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

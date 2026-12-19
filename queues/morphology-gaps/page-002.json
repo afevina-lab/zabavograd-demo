@@ -1,5 +1,35 @@
 [
   {
+    "id": "sense-bce6fdaa993f02f68154cc6b",
+    "lemma": "канал",
+    "weight": 61.9
+  },
+  {
+    "id": "lex-v2-d0bcd0bed180d181d0bad0b0d18f20d0b7d0b2d0b5d0b7d0b4d0b0",
+    "lemma": "морская звезда",
+    "weight": 61.64
+  },
+  {
+    "id": "lex-v2-d0bcd0bed180d181d0bad0b0d18f20d187d0b5d180d0b5d0bfd0b0d185d0b0",
+    "lemma": "морская черепаха",
+    "weight": 61.64
+  },
+  {
+    "id": "lex-v2-d0bcd0bed180d181d0bad0bed0b920d191d0b6",
+    "lemma": "морской ёж",
+    "weight": 61.64
+  },
+  {
+    "id": "candidate-lex-c3a572d0449c2c45c985aa9b",
+    "lemma": "предложение",
+    "weight": 61.2
+  },
+  {
+    "id": "sense-99ad73b3f954e3d44eaf8f16",
+    "lemma": "предложение",
+    "weight": 61.2
+  },
+  {
     "id": "modular-noun-683ac6a96f662a5b2135ddb9",
     "lemma": "гнездо",
     "weight": 61.1
@@ -95,9 +125,29 @@
     "weight": 57.94
   },
   {
+    "id": "candidate-lex-bdfd0ac06340436360d17578",
+    "lemma": "хозяйство",
+    "weight": 57.5
+  },
+  {
+    "id": "sense-a0d137ffeed353f3b4292ad0",
+    "lemma": "хозяйство",
+    "weight": 57.5
+  },
+  {
     "id": "modular-noun-1271a15ab70a3a716fbcb331",
     "lemma": "дневник",
     "weight": 57.21
+  },
+  {
+    "id": "candidate-lex-4c3b81b9c8c76322114066dc",
+    "lemma": "стрелка",
+    "weight": 56.8
+  },
+  {
+    "id": "sense-57d9eb1e31825f8567f5994b",
+    "lemma": "стрелка",
+    "weight": 56.8
   },
   {
     "id": "modular-noun-03cf8634624472a060488428",
@@ -148,55 +198,5 @@
     "id": "lex-v2-d0bcd0bed180d181d0bad0bed0b920d0bad0bed182d0b8d0ba",
     "lemma": "морской котик",
     "weight": 52.64
-  },
-  {
-    "id": "image-form-ee1dc3104ee7f8b888502ae0",
-    "lemma": "орехи",
-    "weight": 52.58
-  },
-  {
-    "id": "modular-noun-4b6d2590b82a05179869c582",
-    "lemma": "орех",
-    "weight": 52.58
-  },
-  {
-    "id": "modular-noun-a8f306e066031554470585fc",
-    "lemma": "сироп",
-    "weight": 52.5
-  },
-  {
-    "id": "modular-noun-3114ece82c6e01a920ac5bb0",
-    "lemma": "сливки",
-    "weight": 52.4
-  },
-  {
-    "id": "ru-home-20261105-b6233cd5",
-    "lemma": "посудомоечная машина",
-    "weight": 51.88
-  },
-  {
-    "id": "ru-home-20261105-c980618f",
-    "lemma": "микроволновая печь",
-    "weight": 51.88
-  },
-  {
-    "id": "modular-noun-6466b4caa2fc7c3ded67d278",
-    "lemma": "весы",
-    "weight": 51.49
-  },
-  {
-    "id": "ru-home-20261105-691e73d6",
-    "lemma": "разделочная доска",
-    "weight": 51.06
-  },
-  {
-    "id": "modular-noun-f352565e022a05b4bdc02a07",
-    "lemma": "сосиска",
-    "weight": 50.6
-  },
-  {
-    "id": "modular-noun-505e427d8c9bcc1902a8c275",
-    "lemma": "гречка",
-    "weight": 49.56
   }
 ]

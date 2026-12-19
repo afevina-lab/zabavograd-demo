@@ -108,12 +108,13 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 2,
+      "total": 12,
       "by_type": {
         "antonym": 1,
-        "same_root": 1
+        "same_root": 1,
+        "typical_manner_of": 10
       },
-      "verified": 2,
+      "verified": 12,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

@@ -1,15 +1,5 @@
 [
   {
-    "id": "candidate-lex-b0c5653fd182daf8e2a9848f",
-    "lemma": "рубить",
-    "weight": 51.89
-  },
-  {
-    "id": "ru-home-20261105-b6233cd5",
-    "lemma": "посудомоечная машина",
-    "weight": 51.88
-  },
-  {
     "id": "ru-home-20261105-c980618f",
     "lemma": "микроволновая печь",
     "weight": 51.88
@@ -120,11 +110,6 @@
     "weight": 51.7
   },
   {
-    "id": "candidate-lex-deb3b9287b28dcaa0acff54f",
-    "lemma": "чёрт",
-    "weight": 51.7
-  },
-  {
     "id": "candidate-lex-f191815ad145d61b90b20503",
     "lemma": "земной",
     "weight": 51.7
@@ -198,5 +183,20 @@
     "id": "lex-v2-d181d182d0b0d180d183d188d0bad0b0",
     "lemma": "старушка",
     "weight": 51.6
+  },
+  {
+    "id": "ru-action-20261109-0223",
+    "lemma": "торопиться",
+    "weight": 51.6
+  },
+  {
+    "id": "candidate-lex-ed0e793c1798a7a1c35db1cc",
+    "lemma": "мелко",
+    "weight": 51.58
+  },
+  {
+    "id": "candidate-lex-f0b8563207aaea28bc4edd0c",
+    "lemma": "колодец",
+    "weight": 51.58
   }
 ]

@@ -67,12 +67,13 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 7,
+      "total": 8,
       "by_type": {
         "is_a": 1,
-        "possibly_does": 6
+        "possibly_does": 6,
+        "typically_has_property": 1
       },
-      "verified": 6,
+      "verified": 7,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

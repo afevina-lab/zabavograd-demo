@@ -77,7 +77,9 @@
     "weight": 54.2,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Общество и окружающая среда/Торговля и покупки"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -111,7 +113,9 @@
     "weight": 54.2,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Дом и быт/Бытовая техника и электроника/Электроника"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -237,9 +241,13 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 4,
+      "by_type": {
+        "typically_does": 2,
+        "typical_patient_of": 1,
+        "typical_manner_of": 1
+      },
+      "verified": 4,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -275,12 +283,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 5,
+      "total": 11,
       "by_type": {
         "same_root": 1,
-        "typically_does": 4
+        "typically_does": 6,
+        "typical_location_of": 2,
+        "typical_manner_of": 2
       },
-      "verified": 5,
+      "verified": 11,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -315,16 +325,17 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 7,
+      "total": 10,
       "by_type": {
-        "part_of": 1,
+        "part_of": 2,
         "used_for": 1,
         "typically_contains": 1,
         "possibly_has_property": 2,
-        "typically_has_property": 1,
-        "needs_tool": 1
+        "typically_has_property": 2,
+        "needs_tool": 1,
+        "is_a": 1
       },
-      "verified": 7,
+      "verified": 10,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -360,11 +371,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 1,
+      "total": 2,
       "by_type": {
-        "typically_has_property": 1
+        "typically_has_property": 2
       },
-      "verified": 1,
+      "verified": 2,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

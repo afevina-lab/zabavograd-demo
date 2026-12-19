@@ -1,50 +1,5 @@
 [
   {
-    "id": "candidate-lex-22615dc934cf63ac778c1483",
-    "lemma": "вызвать",
-    "weight": 56.75
-  },
-  {
-    "id": "ru-noun-20261109-0004",
-    "lemma": "джинсы",
-    "weight": 56.75
-  },
-  {
-    "id": "ru-action-20261109-0046",
-    "lemma": "заботиться",
-    "weight": 56.73
-  },
-  {
-    "id": "candidate-lex-1ab342b5fe5e7d2b1f596a96",
-    "lemma": "некрасиво",
-    "weight": 56.7
-  },
-  {
-    "id": "candidate-lex-83a23366cd119f578463d6f5",
-    "lemma": "счастливо",
-    "weight": 56.7
-  },
-  {
-    "id": "candidate-lex-c36ca0c0b29441309ca63b38",
-    "lemma": "валяться",
-    "weight": 56.7
-  },
-  {
-    "id": "ru-action-20261109-0082",
-    "lemma": "лепить",
-    "weight": 56.7
-  },
-  {
-    "id": "ru-action-20261109-0221",
-    "lemma": "толкать",
-    "weight": 56.7
-  },
-  {
-    "id": "candidate-lex-1ed31dae875b9f94555ea1a6",
-    "lemma": "загадка",
-    "weight": 56.69
-  },
-  {
     "id": "core-lex-31f3621a16986e8c4720643f",
     "lemma": "чей",
     "weight": 56.69
@@ -198,5 +153,50 @@
     "id": "candidate-lex-812aa1877f1166930a3b84a1",
     "lemma": "пошутить",
     "weight": 56.44
+  },
+  {
+    "id": "candidate-lex-e767f7dea3b389cd750ef259",
+    "lemma": "простуда",
+    "weight": 56.43
+  },
+  {
+    "id": "candidate-lex-fe8ca2d6e6a0bcab52306531",
+    "lemma": "непонятно",
+    "weight": 56.43
+  },
+  {
+    "id": "candidate-lex-52744b14e25b22a437441445",
+    "lemma": "мясной",
+    "weight": 56.41
+  },
+  {
+    "id": "candidate-lex-2e7fd4ab4479a217011cbf44",
+    "lemma": "голод",
+    "weight": 56.4
+  },
+  {
+    "id": "candidate-lex-41aafe904af228fd05711960",
+    "lemma": "извиниться",
+    "weight": 56.4
+  },
+  {
+    "id": "candidate-lex-41d8a4dd029cea51c39d467b",
+    "lemma": "низ",
+    "weight": 56.4
+  },
+  {
+    "id": "candidate-lex-aa1abcfc514b03a3ef47e54e",
+    "lemma": "дорого",
+    "weight": 56.4
+  },
+  {
+    "id": "candidate-lex-d3916733f751e3f29e957999",
+    "lemma": "прощать",
+    "weight": 56.4
+  },
+  {
+    "id": "ru-home-20261105-e1299fb0",
+    "lemma": "лифт",
+    "weight": 56.4
   }
 ]

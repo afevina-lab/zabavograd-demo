@@ -5,7 +5,9 @@
     "weight": 73.4,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Природа и окружающий мир/География/Понятия и символика"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -96,14 +98,15 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 7,
+      "total": 8,
       "by_type": {
         "typically_contains": 1,
         "possibly_has_property": 4,
         "typically_has_property": 1,
-        "possibly_does": 1
+        "possibly_does": 1,
+        "is_a": 1
       },
-      "verified": 7,
+      "verified": 8,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

@@ -1,60 +1,5 @@
 [
   {
-    "id": "candidate-lex-e9fddc3f2af7965b2f7dcba7",
-    "lemma": "исправлять",
-    "weight": 54.66
-  },
-  {
-    "id": "ru-noun-20261109-0012",
-    "lemma": "кепка",
-    "weight": 54.64
-  },
-  {
-    "id": "candidate-lex-db52c7288d9cf3676c1cf0a0",
-    "lemma": "работник",
-    "weight": 54.63
-  },
-  {
-    "id": "ru-action-20261109-0195",
-    "lemma": "скакать",
-    "weight": 54.61
-  },
-  {
-    "id": "candidate-lex-0be7a43a7b95d094794d8ac4",
-    "lemma": "марш",
-    "weight": 54.6
-  },
-  {
-    "id": "candidate-lex-0f5cceedaf2ce208043e3ab1",
-    "lemma": "поверить",
-    "weight": 54.6
-  },
-  {
-    "id": "candidate-lex-3f614e3640a4fe0335cd4df7",
-    "lemma": "уборка",
-    "weight": 54.6
-  },
-  {
-    "id": "candidate-lex-8ae425e108a5c2b12d609789",
-    "lemma": "успеть",
-    "weight": 54.6
-  },
-  {
-    "id": "candidate-lex-ba881fb7eaa0c473c222f6ec",
-    "lemma": "посолить",
-    "weight": 54.6
-  },
-  {
-    "id": "candidate-lex-cbe07d7353f7815cf076db23",
-    "lemma": "камера",
-    "weight": 54.6
-  },
-  {
-    "id": "candidate-lex-eacd3d4b39bbf30e220b8006",
-    "lemma": "поздравление",
-    "weight": 54.6
-  },
-  {
     "id": "ru-action-20261109-0171",
     "lemma": "разбирать",
     "weight": 54.6
@@ -198,5 +143,60 @@
     "id": "candidate-lex-917e15e135ed34f3f86080f4",
     "lemma": "словарь",
     "weight": 54.4
+  },
+  {
+    "id": "candidate-lex-996ea0c65ea22108bb62166f",
+    "lemma": "присутствие",
+    "weight": 54.4
+  },
+  {
+    "id": "candidate-lex-b477f58420445677f3362935",
+    "lemma": "соединить",
+    "weight": 54.4
+  },
+  {
+    "id": "candidate-lex-f3c4900e70ccce8498ffa8fe",
+    "lemma": "ужасный",
+    "weight": 54.4
+  },
+  {
+    "id": "candidate-lex-f865250fe9ca2c83591fb80b",
+    "lemma": "спасение",
+    "weight": 54.4
+  },
+  {
+    "id": "ru-plant-20261104-d187d0b5d181d0bdd0bed0ba",
+    "lemma": "чеснок",
+    "weight": 54.36
+  },
+  {
+    "id": "candidate-lex-09bb7a108926055eec494eb1",
+    "lemma": "соус",
+    "weight": 54.35
+  },
+  {
+    "id": "candidate-lex-c253cb275234ce2c41934a82",
+    "lemma": "прилететь",
+    "weight": 54.32
+  },
+  {
+    "id": "candidate-lex-0183c20c73e876771c1025da",
+    "lemma": "толщина",
+    "weight": 54.3
+  },
+  {
+    "id": "candidate-lex-01cb1e8fac3895917c388b68",
+    "lemma": "карточка",
+    "weight": 54.3
+  },
+  {
+    "id": "candidate-lex-810960b4b930f261b9e568a0",
+    "lemma": "синяк",
+    "weight": 54.3
+  },
+  {
+    "id": "candidate-lex-888cb3feeff3780400ee98c6",
+    "lemma": "пот",
+    "weight": 54.3
   }
 ]

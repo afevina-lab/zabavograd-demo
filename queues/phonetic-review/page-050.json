@@ -1,15 +1,5 @@
 [
   {
-    "id": "candidate-lex-fe80773d8ca2dd4c9848bff0",
-    "lemma": "сарай",
-    "weight": 55.9
-  },
-  {
-    "id": "image-pack-20261114-48e041871e4e",
-    "lemma": "желе",
-    "weight": 55.9
-  },
-  {
     "id": "lex-v2-d183d0b1d0bed180d189d0b8d0ba",
     "lemma": "уборщик",
     "weight": 55.9
@@ -197,6 +187,16 @@
   {
     "id": "candidate-lex-d45cc96ba17d525f3c9377aa",
     "lemma": "тратить",
+    "weight": 55.7
+  },
+  {
+    "id": "lex-v2-d0b4d0b5d0bbd18cd184d0b8d0bd",
+    "lemma": "дельфин",
+    "weight": 55.7
+  },
+  {
+    "id": "lex-v2-d0bdd0b5d0b7d0bdd0b0d0bad0bed0bcd0b5d186",
+    "lemma": "незнакомец",
     "weight": 55.7
   }
 ]

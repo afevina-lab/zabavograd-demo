@@ -106,12 +106,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 8,
+      "total": 12,
       "by_type": {
         "part_of": 5,
-        "same_root": 3
+        "same_root": 3,
+        "typical_patient_of": 3,
+        "tool_applies_to": 1
       },
-      "verified": 8,
+      "verified": 12,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

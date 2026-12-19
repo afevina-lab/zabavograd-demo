@@ -31,15 +31,17 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 15,
+      "total": 23,
       "by_type": {
         "is_a": 1,
         "same_root": 1,
         "used_for": 1,
-        "typically_does": 7,
-        "possibly_does": 5
+        "typically_does": 9,
+        "possibly_does": 5,
+        "typical_location_of": 3,
+        "typical_manner_of": 3
       },
-      "verified": 14,
+      "verified": 22,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

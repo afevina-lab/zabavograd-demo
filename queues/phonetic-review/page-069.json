@@ -1,30 +1,5 @@
 [
   {
-    "id": "candidate-lex-0efcd378035fbc83943449cf",
-    "lemma": "богатырь",
-    "weight": 51
-  },
-  {
-    "id": "candidate-lex-910e0047de1d209b898726d0",
-    "lemma": "перевернуть",
-    "weight": 51
-  },
-  {
-    "id": "candidate-lex-9a65b9b27c5a0913e98e04f0",
-    "lemma": "массаж",
-    "weight": 51
-  },
-  {
-    "id": "candidate-lex-a4f1f784978563ecad4d1fe3",
-    "lemma": "рассвет",
-    "weight": 51
-  },
-  {
-    "id": "candidate-lex-b93ecb2ad095f543435d1aab",
-    "lemma": "довольный",
-    "weight": 51
-  },
-  {
     "id": "candidate-lex-bdc3604c08c9b16f24401d70",
     "lemma": "буря",
     "weight": 51
@@ -197,6 +172,31 @@
   {
     "id": "candidate-lex-77d9bc3412f1c5a6f5d71266",
     "lemma": "постирать",
+    "weight": 50.8
+  },
+  {
+    "id": "candidate-lex-8db4981e1019c61a0d85b062",
+    "lemma": "уменьшаться",
+    "weight": 50.8
+  },
+  {
+    "id": "candidate-lex-cd5cf45e8a9c4347ecea94de",
+    "lemma": "переносить",
+    "weight": 50.8
+  },
+  {
+    "id": "candidate-lex-e5f44e15d5eda38e0f7732f5",
+    "lemma": "зависеть",
+    "weight": 50.8
+  },
+  {
+    "id": "lex-v2-d0bed0bbd0b5d0bdd191d0bdd0bed0ba",
+    "lemma": "оленёнок",
+    "weight": 50.8
+  },
+  {
+    "id": "lex-v2-d181d182d180d0b5d0bad0bed0b7d0b0",
+    "lemma": "стрекоза",
     "weight": 50.8
   }
 ]

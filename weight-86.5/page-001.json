@@ -63,9 +63,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 4,
+      "by_type": {
+        "typical_time_of": 4
+      },
+      "verified": 4,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

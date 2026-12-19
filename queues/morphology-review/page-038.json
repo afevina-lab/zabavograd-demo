@@ -1,40 +1,5 @@
 [
   {
-    "id": "candidate-lex-2926c82c98ce50787848af96",
-    "lemma": "нечаянно",
-    "weight": 57.67
-  },
-  {
-    "id": "ru-home-20261105-91ca6828",
-    "lemma": "балкон",
-    "weight": 57.63
-  },
-  {
-    "id": "candidate-lex-7ffe6cd6f0eb09cc8a1f9169",
-    "lemma": "майский",
-    "weight": 57.61
-  },
-  {
-    "id": "candidate-lex-266d6a7932698c12b950e1f1",
-    "lemma": "разрезать",
-    "weight": 57.6
-  },
-  {
-    "id": "candidate-lex-29d624716bddb503ad120f45",
-    "lemma": "поместить",
-    "weight": 57.6
-  },
-  {
-    "id": "candidate-lex-3937bb0c4d6f0dee8c7948fd",
-    "lemma": "позвонить",
-    "weight": 57.6
-  },
-  {
-    "id": "candidate-lex-65e2cda24c6f1d4f075e0dab",
-    "lemma": "крутить",
-    "weight": 57.6
-  },
-  {
     "id": "candidate-lex-700419ac659430eb5f9e4591",
     "lemma": "кашель",
     "weight": 57.6
@@ -97,11 +62,6 @@
   {
     "id": "candidate-lex-ad1d3f3def41c91f00b4e610",
     "lemma": "глубокий",
-    "weight": 57.5
-  },
-  {
-    "id": "candidate-lex-bdfd0ac06340436360d17578",
-    "lemma": "хозяйство",
     "weight": 57.5
   },
   {
@@ -198,5 +158,45 @@
     "id": "ru-action-20261109-0233",
     "lemma": "умываться",
     "weight": 57.4
+  },
+  {
+    "id": "ru-home-20261105-90406b80",
+    "lemma": "спальня",
+    "weight": 57.4
+  },
+  {
+    "id": "candidate-lex-4ddc8897011846949804aef6",
+    "lemma": "охрана",
+    "weight": 57.36
+  },
+  {
+    "id": "candidate-lex-8b587681213d00648fbebc31",
+    "lemma": "совесть",
+    "weight": 57.36
+  },
+  {
+    "id": "candidate-lex-e397815184f9ea776ca676d2",
+    "lemma": "кружок",
+    "weight": 57.33
+  },
+  {
+    "id": "candidate-lex-19e7ff4c396a66858ab9215b",
+    "lemma": "толпа",
+    "weight": 57.31
+  },
+  {
+    "id": "candidate-lex-1ecdfb47e4222d45650c4659",
+    "lemma": "праздновать",
+    "weight": 57.3
+  },
+  {
+    "id": "candidate-lex-4478ce4b14acf9dc7f8b7bba",
+    "lemma": "подержать",
+    "weight": 57.3
+  },
+  {
+    "id": "candidate-lex-7b48e9ce0e7d46ffad59eb92",
+    "lemma": "утренний",
+    "weight": 57.3
   }
 ]

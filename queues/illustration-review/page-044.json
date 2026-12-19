@@ -1,10 +1,5 @@
 [
   {
-    "id": "candidate-lex-5903bdec6c17de2851d2cae7",
-    "lemma": "аттракцион",
-    "weight": 55.71
-  },
-  {
     "id": "candidate-lex-834fe3fe5010c8939e40c53c",
     "lemma": "закончить",
     "weight": 55.71
@@ -197,6 +192,11 @@
   {
     "id": "candidate-lex-30f2361f789fef2b2d397201",
     "lemma": "грубо",
+    "weight": 55.4
+  },
+  {
+    "id": "candidate-lex-394b3f261831f06e0200f9e9",
+    "lemma": "меняться",
     "weight": 55.4
   }
 ]

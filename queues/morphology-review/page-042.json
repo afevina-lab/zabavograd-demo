@@ -1,50 +1,5 @@
 [
   {
-    "id": "candidate-lex-e767f7dea3b389cd750ef259",
-    "lemma": "простуда",
-    "weight": 56.43
-  },
-  {
-    "id": "candidate-lex-fe8ca2d6e6a0bcab52306531",
-    "lemma": "непонятно",
-    "weight": 56.43
-  },
-  {
-    "id": "candidate-lex-52744b14e25b22a437441445",
-    "lemma": "мясной",
-    "weight": 56.41
-  },
-  {
-    "id": "candidate-lex-2e7fd4ab4479a217011cbf44",
-    "lemma": "голод",
-    "weight": 56.4
-  },
-  {
-    "id": "candidate-lex-41aafe904af228fd05711960",
-    "lemma": "извиниться",
-    "weight": 56.4
-  },
-  {
-    "id": "candidate-lex-41d8a4dd029cea51c39d467b",
-    "lemma": "низ",
-    "weight": 56.4
-  },
-  {
-    "id": "candidate-lex-aa1abcfc514b03a3ef47e54e",
-    "lemma": "дорого",
-    "weight": 56.4
-  },
-  {
-    "id": "candidate-lex-d3916733f751e3f29e957999",
-    "lemma": "прощать",
-    "weight": 56.4
-  },
-  {
-    "id": "ru-home-20261105-e1299fb0",
-    "lemma": "лифт",
-    "weight": 56.4
-  },
-  {
     "id": "lex-v2-d189d0b5d0bad0b0",
     "lemma": "щека",
     "weight": 56.39
@@ -160,11 +115,6 @@
     "weight": 56.1
   },
   {
-    "id": "candidate-lex-b647028acf35db7cd10b4ac1",
-    "lemma": "зараза",
-    "weight": 56.1
-  },
-  {
     "id": "candidate-lex-d377b62c063dfd10b9fc0c06",
     "lemma": "кафе",
     "weight": 56.1
@@ -198,5 +148,55 @@
     "id": "lex-v2-d0b1d0b5d0bbd18cd187d0bed0bdd0bed0ba",
     "lemma": "бельчонок",
     "weight": 56.03
+  },
+  {
+    "id": "candidate-lex-d3fafc1a0197d929ad250593",
+    "lemma": "ступень",
+    "weight": 56.01
+  },
+  {
+    "id": "candidate-lex-96fe3a2f7961a757c2946245",
+    "lemma": "спуск",
+    "weight": 56
+  },
+  {
+    "id": "candidate-lex-a444813ec915e97bf8b0208a",
+    "lemma": "босиком",
+    "weight": 56
+  },
+  {
+    "id": "candidate-lex-c2bc49948a10aaadb798091c",
+    "lemma": "вытаскивать",
+    "weight": 56
+  },
+  {
+    "id": "candidate-lex-eafb47ec4b039312c00f8b92",
+    "lemma": "север",
+    "weight": 56
+  },
+  {
+    "id": "image-pack-20261123-1b7d9df0e6b5",
+    "lemma": "скамейка",
+    "weight": 56
+  },
+  {
+    "id": "ru-action-20261109-0050",
+    "lemma": "замерзать",
+    "weight": 56
+  },
+  {
+    "id": "ru-action-20261109-0176",
+    "lemma": "разуваться",
+    "weight": 56
+  },
+  {
+    "id": "ru-home-20261105-298f060d",
+    "lemma": "пылесос",
+    "weight": 56
+  },
+  {
+    "id": "ru-noun-20261109-0098",
+    "lemma": "водопад",
+    "weight": 56
   }
 ]

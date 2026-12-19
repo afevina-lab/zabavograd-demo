@@ -1,15 +1,5 @@
 [
   {
-    "id": "candidate-lex-e1e95d0d9e23fc9a5458778f",
-    "lemma": "мучить",
-    "weight": 52.8
-  },
-  {
-    "id": "candidate-lex-f3fb21fa8593970332fe96e6",
-    "lemma": "удержать",
-    "weight": 52.8
-  },
-  {
     "id": "ru-r-096",
     "lemma": "шнурок",
     "weight": 52.8
@@ -17,11 +7,6 @@
   {
     "id": "candidate-lex-3a2876207c9d57a169e84a2b",
     "lemma": "сонный",
-    "weight": 52.79
-  },
-  {
-    "id": "candidate-lex-77d4694abbd67f4d3c906c5f",
-    "lemma": "трус",
     "weight": 52.79
   },
   {
@@ -198,5 +183,20 @@
     "id": "ru-attr-20261109-108",
     "lemma": "неправильный",
     "weight": 52.5
+  },
+  {
+    "id": "ru-r-add-d0bfd180d0bed0b2d0bed0b4",
+    "lemma": "провод",
+    "weight": 52.5
+  },
+  {
+    "id": "candidate-lex-30b885004e0a4a51c5416443",
+    "lemma": "поправить",
+    "weight": 52.49
+  },
+  {
+    "id": "candidate-lex-bc817019ac9ad9f240204fb6",
+    "lemma": "оглядываться",
+    "weight": 52.47
   }
 ]

@@ -169,9 +169,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 0,
-      "by_type": {},
-      "verified": 0,
+      "total": 1,
+      "by_type": {
+        "typically_has_property": 1
+      },
+      "verified": 1,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -358,12 +360,15 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 3,
+      "total": 8,
       "by_type": {
         "used_for": 1,
-        "same_root": 2
+        "same_root": 2,
+        "typically_does": 2,
+        "typical_patient_of": 2,
+        "typical_manner_of": 1
       },
-      "verified": 3,
+      "verified": 8,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

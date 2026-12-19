@@ -1,30 +1,5 @@
 [
   {
-    "id": "lex-v2-d0b2d0bed0b5d0bdd0bdd18bd0b9",
-    "lemma": "военный",
-    "weight": 51.25
-  },
-  {
-    "id": "candidate-lex-49a4272355e2323093de986a",
-    "lemma": "скрип",
-    "weight": 51.24
-  },
-  {
-    "id": "candidate-lex-424202bf775348bad357674d",
-    "lemma": "выносить",
-    "weight": 51.23
-  },
-  {
-    "id": "lex-v2-d0b3d0bed180d0b4d0bed181d182d18c",
-    "lemma": "гордость",
-    "weight": 51.21
-  },
-  {
-    "id": "candidate-lex-15c35d9a53e26ed1e4b0dc56",
-    "lemma": "сравнить",
-    "weight": 51.2
-  },
-  {
     "id": "candidate-lex-3d504e99303902510b36bae4",
     "lemma": "ненавидеть",
     "weight": 51.2
@@ -198,5 +173,30 @@
     "id": "lex-v2-d0b8d0bdd0b4d0b5d0b9d0bad0b0",
     "lemma": "индейка",
     "weight": 51
+  },
+  {
+    "id": "ru-action-20261109-0072",
+    "lemma": "клеить",
+    "weight": 51
+  },
+  {
+    "id": "ru-new-20261102-0074",
+    "lemma": "портал",
+    "weight": 51
+  },
+  {
+    "id": "candidate-lex-e8563941fc25e2210c46ea77",
+    "lemma": "трудиться",
+    "weight": 50.99
+  },
+  {
+    "id": "candidate-lex-e78a1e8ba4b948a16dfa26b9",
+    "lemma": "поздравлять",
+    "weight": 50.98
+  },
+  {
+    "id": "candidate-lex-142892f6dd29e1db6be24455",
+    "lemma": "рогатый",
+    "weight": 50.96
   }
 ]

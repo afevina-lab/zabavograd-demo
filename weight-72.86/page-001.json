@@ -28,11 +28,16 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 2,
+      "total": 14,
       "by_type": {
-        "used_for": 2
+        "used_for": 3,
+        "typically_does": 3,
+        "typical_patient_of": 3,
+        "typical_location_of": 2,
+        "typical_manner_of": 2,
+        "typical_recipient_of": 1
       },
-      "verified": 2,
+      "verified": 14,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

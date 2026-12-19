@@ -63,12 +63,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 2,
+      "total": 6,
       "by_type": {
         "same_root": 1,
-        "typically_does": 1
+        "typically_does": 2,
+        "typical_location_of": 1,
+        "typical_manner_of": 2
       },
-      "verified": 2,
+      "verified": 6,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -103,14 +105,16 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 6,
+      "total": 8,
       "by_type": {
         "is_a": 1,
         "possibly_has_property": 3,
         "typically_has_property": 1,
-        "possibly_does": 1
+        "possibly_does": 1,
+        "typical_patient_of": 1,
+        "tool_applies_to": 1
       },
-      "verified": 6,
+      "verified": 8,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

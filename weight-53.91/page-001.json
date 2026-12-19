@@ -5,7 +5,9 @@
     "weight": 53.91,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Еда и напитки/Прочие продукты"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -23,11 +25,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 1,
+      "total": 2,
       "by_type": {
-        "made_from": 1
+        "made_from": 1,
+        "typically_has_property": 1
       },
-      "verified": 1,
+      "verified": 2,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

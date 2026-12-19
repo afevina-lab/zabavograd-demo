@@ -64,12 +64,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 2,
+      "total": 4,
       "by_type": {
         "used_for": 1,
-        "needs_tool": 1
+        "needs_tool": 1,
+        "tool_applies_on": 1,
+        "agent_uses_tool": 1
       },
-      "verified": 2,
+      "verified": 4,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

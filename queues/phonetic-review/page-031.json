@@ -1,10 +1,5 @@
 [
   {
-    "id": "candidate-lex-ca8ffa362c98ee245d70ba03",
-    "lemma": "забыть",
-    "weight": 61.6
-  },
-  {
     "id": "candidate-lex-e5936c240207d6c4e98397eb",
     "lemma": "общаться",
     "weight": 61.6
@@ -197,6 +192,11 @@
   {
     "id": "candidate-lex-82cce4d855d63d7eebf34deb",
     "lemma": "башня",
+    "weight": 61.3
+  },
+  {
+    "id": "candidate-lex-f197cb14df825ccc7e3352cc",
+    "lemma": "противно",
     "weight": 61.3
   }
 ]

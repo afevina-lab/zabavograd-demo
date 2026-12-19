@@ -1,10 +1,5 @@
 [
   {
-    "id": "candidate-lex-cbb2d727bcb93721de625e34",
-    "lemma": "прокатиться",
-    "weight": 53.62
-  },
-  {
     "id": "candidate-lex-aea2b842ae39cbd83ce0e91c",
     "lemma": "кирпичный",
     "weight": 53.61
@@ -198,5 +193,10 @@
     "id": "candidate-lex-7a7cff80382cc901ab7d3b2a",
     "lemma": "норма",
     "weight": 53.36
+  },
+  {
+    "id": "candidate-lex-d9ed2c1ec44035df131d368b",
+    "lemma": "сложить",
+    "weight": 53.34
   }
 ]

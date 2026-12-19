@@ -1,45 +1,5 @@
 [
   {
-    "id": "candidate-lex-c32821975f30ade519e1096e",
-    "lemma": "запомнить",
-    "weight": 57
-  },
-  {
-    "id": "lex-v2-d0bfd0b5d0b2d0b5d186",
-    "lemma": "певец",
-    "weight": 57
-  },
-  {
-    "id": "ru-action-20261109-0165",
-    "lemma": "прятаться",
-    "weight": 57
-  },
-  {
-    "id": "ru-noun-20261109-0038",
-    "lemma": "ведёрко",
-    "weight": 57
-  },
-  {
-    "id": "ru-plant-20261104-d181d0bbd0b8d0b2d0b0",
-    "lemma": "слива",
-    "weight": 57
-  },
-  {
-    "id": "ru-sem-20261105-c02aa5dd",
-    "lemma": "выключать",
-    "weight": 57
-  },
-  {
-    "id": "candidate-lex-dfd73224368dddaf176c7be1",
-    "lemma": "поменять",
-    "weight": 56.99
-  },
-  {
-    "id": "core-lex-bcde97a219f8d8648f4a2877",
-    "lemma": "ведь",
-    "weight": 56.98
-  },
-  {
     "id": "lex-v2-d0bed181d191d0bb",
     "lemma": "осёл",
     "weight": 56.97
@@ -165,11 +125,6 @@
     "weight": 56.8
   },
   {
-    "id": "candidate-lex-4c3b81b9c8c76322114066dc",
-    "lemma": "стрелка",
-    "weight": 56.8
-  },
-  {
     "id": "candidate-lex-63b3bb8df7404a67690ff776",
     "lemma": "проходить",
     "weight": 56.8
@@ -198,5 +153,50 @@
     "id": "candidate-lex-fbdb2f4d7012366b81770b80",
     "lemma": "телевидение",
     "weight": 56.76
+  },
+  {
+    "id": "candidate-lex-22615dc934cf63ac778c1483",
+    "lemma": "вызвать",
+    "weight": 56.75
+  },
+  {
+    "id": "ru-noun-20261109-0004",
+    "lemma": "джинсы",
+    "weight": 56.75
+  },
+  {
+    "id": "ru-action-20261109-0046",
+    "lemma": "заботиться",
+    "weight": 56.73
+  },
+  {
+    "id": "candidate-lex-1ab342b5fe5e7d2b1f596a96",
+    "lemma": "некрасиво",
+    "weight": 56.7
+  },
+  {
+    "id": "candidate-lex-83a23366cd119f578463d6f5",
+    "lemma": "счастливо",
+    "weight": 56.7
+  },
+  {
+    "id": "candidate-lex-c36ca0c0b29441309ca63b38",
+    "lemma": "валяться",
+    "weight": 56.7
+  },
+  {
+    "id": "ru-action-20261109-0082",
+    "lemma": "лепить",
+    "weight": 56.7
+  },
+  {
+    "id": "ru-action-20261109-0221",
+    "lemma": "толкать",
+    "weight": 56.7
+  },
+  {
+    "id": "candidate-lex-1ed31dae875b9f94555ea1a6",
+    "lemma": "загадка",
+    "weight": 56.69
   }
 ]

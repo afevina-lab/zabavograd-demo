@@ -26,14 +26,16 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 25,
+      "total": 30,
       "by_type": {
-        "is_a": 14,
+        "is_a": 16,
         "part_of": 7,
         "same_root": 3,
-        "typically_contains": 1
+        "typically_contains": 1,
+        "typical_patient_of": 2,
+        "typically_does": 1
       },
-      "verified": 11,
+      "verified": 16,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

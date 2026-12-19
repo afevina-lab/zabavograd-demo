@@ -1,25 +1,5 @@
 [
   {
-    "id": "candidate-lex-5904e97a21a0d7dd30258c1d",
-    "lemma": "украшение",
-    "weight": 52.3
-  },
-  {
-    "id": "candidate-lex-7b79610001b9c9a109b4edc5",
-    "lemma": "жёсткий",
-    "weight": 52.3
-  },
-  {
-    "id": "candidate-lex-c41ab2585d011b2256e219f2",
-    "lemma": "способный",
-    "weight": 52.3
-  },
-  {
-    "id": "candidate-lex-df8fa1d5ae7f8f567ef9348f",
-    "lemma": "поляна",
-    "weight": 52.3
-  },
-  {
     "id": "candidate-lex-fe6250bcac1e9c62459e5fc7",
     "lemma": "нанести",
     "weight": 52.3
@@ -57,6 +37,11 @@
   {
     "id": "candidate-lex-c04ae975ccdf2a82e7b21ceb",
     "lemma": "неприлично",
+    "weight": 52.26
+  },
+  {
+    "id": "sense-7472a0c48a197ec58af28ef0",
+    "lemma": "пучок",
     "weight": 52.26
   },
   {
@@ -198,5 +183,20 @@
     "id": "ru-plant-20261104-d0bad0bbd183d0b1d0bdd0b8d0bad0b0",
     "lemma": "клубника",
     "weight": 52.1
+  },
+  {
+    "id": "ru-sem-20261105-997e605c",
+    "lemma": "сушить",
+    "weight": 52.1
+  },
+  {
+    "id": "useful-20261113-d18dd185d0be",
+    "lemma": "эхо",
+    "weight": 52.1
+  },
+  {
+    "id": "candidate-lex-82c471f5092f4e082bcd1c96",
+    "lemma": "скромный",
+    "weight": 52.09
   }
 ]

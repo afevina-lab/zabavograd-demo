@@ -1,15 +1,5 @@
 [
   {
-    "id": "ru-new-20261108-47a03e0704",
-    "lemma": "гном",
-    "weight": 53.1
-  },
-  {
-    "id": "ru-noun-20261109-0060",
-    "lemma": "какао",
-    "weight": 53.1
-  },
-  {
     "id": "ru-r-add-d0bfd0b8d180d0b0d0bcd0b8d0b4d0b0",
     "lemma": "пирамида",
     "weight": 53.1
@@ -37,11 +27,6 @@
   {
     "id": "candidate-lex-1eb5b730e9ec1d1f87e892f2",
     "lemma": "шевелиться",
-    "weight": 53
-  },
-  {
-    "id": "candidate-lex-1ffba7c44f126c5ca8886ba3",
-    "lemma": "вонь",
     "weight": 53
   },
   {
@@ -198,5 +183,20 @@
     "id": "ru-attr-20261109-181",
     "lemma": "прохладно",
     "weight": 52.81
+  },
+  {
+    "id": "candidate-lex-1dd25491670a2017768744e3",
+    "lemma": "человеческий",
+    "weight": 52.8
+  },
+  {
+    "id": "candidate-lex-2245f3775207274b9d05bc25",
+    "lemma": "выслушать",
+    "weight": 52.8
+  },
+  {
+    "id": "candidate-lex-62cffbe44c676a816770eb89",
+    "lemma": "вежливо",
+    "weight": 52.8
   }
 ]

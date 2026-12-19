@@ -1,95 +1,5 @@
 [
   {
-    "id": "lex-v2-d0b8d0bdd0b4d18ed188d0bed0bdd0bed0ba",
-    "lemma": "индюшонок",
-    "weight": 34.16
-  },
-  {
-    "id": "ru-sem-20261105-d4c7f832",
-    "lemma": "тканевый",
-    "weight": 34.1
-  },
-  {
-    "id": "ru-r-extra-021",
-    "lemma": "морж",
-    "weight": 34.09
-  },
-  {
-    "id": "ru-home-20261105-b67abdb6",
-    "lemma": "катушка",
-    "weight": 34.03
-  },
-  {
-    "id": "lex-v2-d187d191d0bbd0bad0b0",
-    "lemma": "чёлка",
-    "weight": 34
-  },
-  {
-    "id": "ru-plant-20261104-d0bdd0b5d0b7d0b0d0b1d183d0b4d0bad0b0",
-    "lemma": "незабудка",
-    "weight": 34
-  },
-  {
-    "id": "image-pack-20261120-0dfbf5e88cc6",
-    "lemma": "сантехник",
-    "weight": 33.96
-  },
-  {
-    "id": "ru-home-20261105-4addc343",
-    "lemma": "жалюзи",
-    "weight": 33.87
-  },
-  {
-    "id": "ru-plant-20261104-d0bfd0bed187d0bad0b03ad0bfd0bed187d0bad0b020d180d0b0d181d182d0b5d0bdd0b8d18f",
-    "lemma": "почка",
-    "weight": 33.6
-  },
-  {
-    "id": "ru-r-023",
-    "lemma": "зубр",
-    "weight": 33.59
-  },
-  {
-    "id": "lex-v2-d185d0bed180d191d0ba",
-    "lemma": "хорёк",
-    "weight": 33.43
-  },
-  {
-    "id": "lex-v2-d0bad0bbd0b5d189",
-    "lemma": "клещ",
-    "weight": 33.4
-  },
-  {
-    "id": "lex-v2-d182d0b0d180d0b0d0bdd182d183d0bb",
-    "lemma": "тарантул",
-    "weight": 33.4
-  },
-  {
-    "id": "ru-r-extra-019",
-    "lemma": "трос",
-    "weight": 33.4
-  },
-  {
-    "id": "ru-sem-20261105-b08d82f1",
-    "lemma": "запекать",
-    "weight": 33.4
-  },
-  {
-    "id": "ru-home-20261105-4c3aa948",
-    "lemma": "наволочка",
-    "weight": 33.39
-  },
-  {
-    "id": "ru-r-add-d180d0bed0bcd0b1",
-    "lemma": "ромб",
-    "weight": 33.3
-  },
-  {
-    "id": "lex-v2-d0bbd0b5d0bdd0b8d0b2d0b5d186",
-    "lemma": "ленивец",
-    "weight": 33.27
-  },
-  {
     "id": "modular-noun-18c71326e40c47fb94d6f0bf",
     "lemma": "пряжка",
     "weight": 33.2
@@ -198,5 +108,95 @@
     "id": "ru-home-20261105-5cb9b062",
     "lemma": "противень",
     "weight": 31.92
+  },
+  {
+    "id": "ru-r-add-d180d0b0d186d0b8d18f",
+    "lemma": "рация",
+    "weight": 31.8
+  },
+  {
+    "id": "lex-v2-d181d182d180d0b8d0b6d0bed0bdd0bed0ba",
+    "lemma": "стрижонок",
+    "weight": 31.68
+  },
+  {
+    "id": "core-lex-142fad0233a972c0e0502cf1",
+    "lemma": "некто",
+    "weight": 31.67
+  },
+  {
+    "id": "ru-r-add-d18dd181d0bad0b0d0bbd0b0d182d0bed180",
+    "lemma": "эскалатор",
+    "weight": 31.65
+  },
+  {
+    "id": "lex-v2-d0bed182d0b2d180d0b0d189d0b5d0bdd0b8d0b5",
+    "lemma": "отвращение",
+    "weight": 31.63
+  },
+  {
+    "id": "modular-noun-6b818be3eec8a27cf52a5b02",
+    "lemma": "жонглёр",
+    "weight": 31.43
+  },
+  {
+    "id": "ru-attr-20261109-050",
+    "lemma": "душистый",
+    "weight": 31.25
+  },
+  {
+    "id": "lex-v2-d0bbd0b5d189",
+    "lemma": "лещ",
+    "weight": 31.01
+  },
+  {
+    "id": "lex-v2-d181d0bad0b2d0bed180d187d0bed0bdd0bed0ba",
+    "lemma": "скворчонок",
+    "weight": 30.82
+  },
+  {
+    "id": "ru-home-20261105-a9b0740",
+    "lemma": "принтер",
+    "weight": 30.8
+  },
+  {
+    "id": "ru-plant-20261104-d0bed0bfd191d0bdd0bed0ba",
+    "lemma": "опёнок",
+    "weight": 30.77
+  },
+  {
+    "id": "lex-v2-d0bdd0b0d180d0b2d0b0d0bb",
+    "lemma": "нарвал",
+    "weight": 30.6
+  },
+  {
+    "id": "ru-action-20261109-0120",
+    "lemma": "откручивать",
+    "weight": 30.6
+  },
+  {
+    "id": "ru-home-20261105-bfaf578c",
+    "lemma": "плоскогубцы",
+    "weight": 30.59
+  },
+  {
+    "id": "ru-home-20261105-124dae33",
+    "lemma": "вилы",
+    "weight": 30.4
+  },
+  {
+    "id": "image-pack-20261114-7bacd0e90471",
+    "lemma": "маляр",
+    "weight": 30.2
+  },
+  {
+    "id": "ru-home-20261105-2518ba59",
+    "lemma": "фундамент",
+    "weight": 30.19
+  },
+  {
+    "id": "ru-attr-20261109-118",
+    "lemma": "небрежно",
+    "weight": 30.04
   }
 ]

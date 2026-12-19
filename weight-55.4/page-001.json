@@ -5,7 +5,9 @@
     "weight": 55.4,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Расширенный словарь/Свойства и состояния предметов"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -111,7 +113,9 @@
     "weight": 55.4,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Природа и окружающий мир/Звуки"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -253,7 +257,9 @@
     "weight": 55.4,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Дом и быт/Жилище/Части дома"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -395,13 +401,17 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 6,
+      "total": 11,
       "by_type": {
         "part_of": 1,
         "typically_contains": 1,
-        "possibly_has_property": 4
+        "possibly_has_property": 4,
+        "typical_patient_of": 2,
+        "typically_does": 1,
+        "typically_has_property": 1,
+        "is_a": 1
       },
-      "verified": 6,
+      "verified": 11,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -439,11 +449,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 1,
+      "total": 2,
       "by_type": {
-        "is_a": 1
+        "is_a": 1,
+        "typically_has_property": 1
       },
-      "verified": 1,
+      "verified": 2,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

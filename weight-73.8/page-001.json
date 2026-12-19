@@ -111,11 +111,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 1,
+      "total": 3,
       "by_type": {
-        "typically_does": 1
+        "typically_does": 3
       },
-      "verified": 1,
+      "verified": 3,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -151,14 +151,15 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 31,
+      "total": 35,
       "by_type": {
         "contrasts_with": 1,
         "possibly_does": 28,
-        "typically_does": 1,
-        "antonym": 1
+        "typically_does": 3,
+        "antonym": 1,
+        "typical_manner_of": 2
       },
-      "verified": 31,
+      "verified": 35,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

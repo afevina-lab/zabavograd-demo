@@ -97,11 +97,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 3,
+      "total": 4,
       "by_type": {
-        "part_of": 3
+        "part_of": 3,
+        "typically_has_property": 1
       },
-      "verified": 3,
+      "verified": 4,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -137,12 +138,13 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 2,
+      "total": 19,
       "by_type": {
         "antonym": 1,
-        "same_root": 1
+        "same_root": 1,
+        "typical_manner_of": 17
       },
-      "verified": 2,
+      "verified": 19,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

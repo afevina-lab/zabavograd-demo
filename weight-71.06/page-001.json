@@ -30,11 +30,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 1,
+      "total": 9,
       "by_type": {
-        "typically_contains": 1
+        "typically_contains": 1,
+        "typical_location_of": 5,
+        "typical_destination_of": 2,
+        "typical_source_of": 1
       },
-      "verified": 1,
+      "verified": 9,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

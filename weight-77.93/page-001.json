@@ -27,12 +27,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 6,
+      "total": 15,
       "by_type": {
         "made_of": 1,
-        "typically_contains": 5
+        "typically_contains": 5,
+        "typical_patient_of": 7,
+        "part_of": 2
       },
-      "verified": 6,
+      "verified": 15,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

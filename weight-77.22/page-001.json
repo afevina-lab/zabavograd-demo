@@ -30,11 +30,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 2,
+      "total": 8,
       "by_type": {
-        "typically_has_property": 2
+        "typically_has_property": 2,
+        "typical_patient_of": 6
       },
-      "verified": 2,
+      "verified": 8,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

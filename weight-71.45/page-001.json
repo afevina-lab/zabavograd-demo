@@ -62,18 +62,18 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 16,
+      "total": 17,
       "by_type": {
         "animal_family": 1,
         "is_a": 1,
         "dwells_in": 1,
         "same_root": 2,
         "possibly_does": 6,
-        "typically_has_property": 2,
+        "typically_has_property": 3,
         "typically_does": 1,
         "eats": 2
       },
-      "verified": 14,
+      "verified": 15,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

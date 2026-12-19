@@ -170,11 +170,6 @@
     "weight": 63.6
   },
   {
-    "id": "candidate-lex-de8b1df519911598369f95fd",
-    "lemma": "баба",
-    "weight": 63.57
-  },
-  {
     "id": "candidate-lex-9f24da74506860f689813afd",
     "lemma": "терпеть",
     "weight": 63.55
@@ -197,6 +192,11 @@
   {
     "id": "lex-v2-d0bed0bbd0b5d0bdd18c",
     "lemma": "олень",
+    "weight": 63.5
+  },
+  {
+    "id": "ru-action-20261109-0232",
+    "lemma": "улыбаться",
     "weight": 63.5
   }
 ]

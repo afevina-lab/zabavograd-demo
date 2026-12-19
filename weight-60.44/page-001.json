@@ -63,11 +63,12 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 9,
+      "total": 14,
       "by_type": {
-        "typically_does": 9
+        "typically_does": 12,
+        "typical_patient_of": 2
       },
-      "verified": 9,
+      "verified": 14,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

@@ -1,55 +1,5 @@
 [
   {
-    "id": "ru-plant-20261104-d0bfd0b5d0bad0b8d0bdd181d0bad0b0d18f20d0bad0b0d0bfd183d181d182d0b0",
-    "lemma": "пекинская капуста",
-    "weight": 46.68
-  },
-  {
-    "id": "candidate-lex-1905afd2fe32cd05d2026e9b",
-    "lemma": "торнадо",
-    "weight": 46.67
-  },
-  {
-    "id": "candidate-lex-865b892175f4e8c3a4c7f54b",
-    "lemma": "ежедневный",
-    "weight": 46.67
-  },
-  {
-    "id": "candidate-lex-3f9c73e0024e39c8d0433682",
-    "lemma": "тренировать",
-    "weight": 46.63
-  },
-  {
-    "id": "candidate-lex-04efb894157e471442b6f7fb",
-    "lemma": "грабитель",
-    "weight": 46.6
-  },
-  {
-    "id": "candidate-lex-0e0f8f00d5929b2d716e14ce",
-    "lemma": "прикрыть",
-    "weight": 46.6
-  },
-  {
-    "id": "candidate-lex-3820b87a94a28739b2583ff0",
-    "lemma": "отражать",
-    "weight": 46.6
-  },
-  {
-    "id": "candidate-lex-48c34af36bc942dfbfbcdede",
-    "lemma": "добавка",
-    "weight": 46.6
-  },
-  {
-    "id": "candidate-lex-9ebc2c1e06e5a35b2570e68d",
-    "lemma": "случайность",
-    "weight": 46.6
-  },
-  {
-    "id": "modular-noun-2aa09085a21f40d5f12da787",
-    "lemma": "бинт",
-    "weight": 46.6
-  },
-  {
     "id": "ru-attr-20261109-080",
     "lemma": "ранний",
     "weight": 46.6
@@ -190,13 +140,63 @@
     "weight": 46.35
   },
   {
-    "id": "candidate-lex-273fb16fc8fa4b47d8a6e351",
-    "lemma": "хлам",
-    "weight": 46.34
-  },
-  {
     "id": "candidate-lex-64c445a45fdd07c4825d8d27",
     "lemma": "обучать",
     "weight": 46.34
+  },
+  {
+    "id": "lex-v2-d181d0bfd0b0d181d0b0d182d0b5d0bbd18c",
+    "lemma": "спасатель",
+    "weight": 46.34
+  },
+  {
+    "id": "candidate-lex-c27204fc93ac9770c7c15237",
+    "lemma": "древесина",
+    "weight": 46.31
+  },
+  {
+    "id": "candidate-lex-03f562a26b6b99fa3003fbae",
+    "lemma": "непонятный",
+    "weight": 46.3
+  },
+  {
+    "id": "candidate-lex-2ad9731e5f6c701ed4f9497f",
+    "lemma": "молот",
+    "weight": 46.3
+  },
+  {
+    "id": "candidate-lex-2f385359cd1eb78b2ff7c9f6",
+    "lemma": "подсчитать",
+    "weight": 46.3
+  },
+  {
+    "id": "candidate-lex-980555632a4b1e79373e85fe",
+    "lemma": "обмениваться",
+    "weight": 46.3
+  },
+  {
+    "id": "candidate-lex-cc77afcb518fa589c299c029",
+    "lemma": "посторонний",
+    "weight": 46.3
+  },
+  {
+    "id": "candidate-lex-383c9973cf1147ac230149a1",
+    "lemma": "вертикально",
+    "weight": 46.29
+  },
+  {
+    "id": "ru-action-20261109-0130",
+    "lemma": "пищать",
+    "weight": 46.28
+  },
+  {
+    "id": "modular-noun-8f871b39f044ba793fe4c12b",
+    "lemma": "кормушка",
+    "weight": 46.26
+  },
+  {
+    "id": "candidate-lex-1f1f32f3fb89e351abcb702b",
+    "lemma": "промыть",
+    "weight": 46.2
   }
 ]

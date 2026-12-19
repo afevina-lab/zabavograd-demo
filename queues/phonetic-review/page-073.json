@@ -1,35 +1,5 @@
 [
   {
-    "id": "ru-r-091",
-    "lemma": "узор",
-    "weight": 50.04
-  },
-  {
-    "id": "candidate-lex-7e4cd13339cc824209a49a2b",
-    "lemma": "хулиган",
-    "weight": 50.02
-  },
-  {
-    "id": "candidate-lex-213f73fcde65304bc06ff2a5",
-    "lemma": "бородатый",
-    "weight": 50.01
-  },
-  {
-    "id": "candidate-lex-2e4233e34f4869c36a666cbb",
-    "lemma": "сосчитать",
-    "weight": 50
-  },
-  {
-    "id": "candidate-lex-70435869a8f2fde7a2258738",
-    "lemma": "гибкий",
-    "weight": 50
-  },
-  {
-    "id": "candidate-lex-9876c42b926207e239eeb7c2",
-    "lemma": "копейка",
-    "weight": 50
-  },
-  {
     "id": "candidate-lex-bbf6747a38d392d026d23294",
     "lemma": "уступить",
     "weight": 50
@@ -198,5 +168,35 @@
     "id": "candidate-lex-6687d3f9130bc13bb0eebc6f",
     "lemma": "шнур",
     "weight": 49.97
+  },
+  {
+    "id": "candidate-lex-d5aff8642c1d88ca67e075f0",
+    "lemma": "сельский",
+    "weight": 49.96
+  },
+  {
+    "id": "ru-noun-20261109-0026",
+    "lemma": "кошелёк",
+    "weight": 49.96
+  },
+  {
+    "id": "candidate-lex-b3e0fd0731706c2f00b53827",
+    "lemma": "разжечь",
+    "weight": 49.93
+  },
+  {
+    "id": "lex-v2-d0b3d183d181d191d0bdd0bed0ba",
+    "lemma": "гусёнок",
+    "weight": 49.92
+  },
+  {
+    "id": "candidate-lex-57e922191665dc218a80e047",
+    "lemma": "сбросить",
+    "weight": 49.91
+  },
+  {
+    "id": "candidate-lex-0f7b6e76f0c9e7568cdd6fde",
+    "lemma": "привычка",
+    "weight": 49.9
   }
 ]

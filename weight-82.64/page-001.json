@@ -27,12 +27,13 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 14,
+      "total": 22,
       "by_type": {
         "antonym": 1,
-        "typically_has_property": 13
+        "typically_has_property": 20,
+        "typical_degree_of": 1
       },
-      "verified": 14,
+      "verified": 22,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

@@ -5,7 +5,9 @@
     "weight": 54.6,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Игры, творчество и увлечения/Музыка и выступления"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -183,7 +185,9 @@
     "weight": 54.6,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Дом и быт/Бытовая техника и электроника/Электроника"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -313,11 +317,16 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 1,
+      "total": 7,
       "by_type": {
-        "contrasts_with": 1
+        "contrasts_with": 1,
+        "typically_does": 1,
+        "typical_patient_of": 2,
+        "typical_location_of": 1,
+        "typical_manner_of": 1,
+        "antonym": 1
       },
-      "verified": 1,
+      "verified": 7,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

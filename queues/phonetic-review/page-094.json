@@ -1,90 +1,5 @@
 [
   {
-    "id": "candidate-lex-028fe3b72ac71597d48235c3",
-    "lemma": "задеть",
-    "weight": 44.3
-  },
-  {
-    "id": "candidate-lex-60053a65c440627c0c3ac9c3",
-    "lemma": "вместить",
-    "weight": 44.3
-  },
-  {
-    "id": "candidate-lex-82924dd60bf94e1ff77c1731",
-    "lemma": "срубить",
-    "weight": 44.3
-  },
-  {
-    "id": "modular-noun-eefeded1774d6c56124c96d3",
-    "lemma": "касса",
-    "weight": 44.3
-  },
-  {
-    "id": "ru-action-20261109-0022",
-    "lemma": "вязать",
-    "weight": 44.3
-  },
-  {
-    "id": "ru-r-add-d180d183d0bbd0b5d182",
-    "lemma": "рулет",
-    "weight": 44.3
-  },
-  {
-    "id": "candidate-lex-30010081746282a6792faba7",
-    "lemma": "родство",
-    "weight": 44.29
-  },
-  {
-    "id": "candidate-lex-53b0fb2490cf001e5f7a3960",
-    "lemma": "объединять",
-    "weight": 44.29
-  },
-  {
-    "id": "candidate-lex-053069b3ecfad48d8c9e8581",
-    "lemma": "знающий",
-    "weight": 44.27
-  },
-  {
-    "id": "candidate-lex-69aa11902e6c20c238717ff4",
-    "lemma": "шило",
-    "weight": 44.26
-  },
-  {
-    "id": "candidate-lex-48d13583fc9b7a816e908acc",
-    "lemma": "ожог",
-    "weight": 44.25
-  },
-  {
-    "id": "candidate-lex-023f866828eabc93d75466ae",
-    "lemma": "долететь",
-    "weight": 44.21
-  },
-  {
-    "id": "candidate-lex-3f6498313fdca4dcb9d2a060",
-    "lemma": "глупец",
-    "weight": 44.2
-  },
-  {
-    "id": "candidate-lex-72631d7fd1b6212e072c7d0a",
-    "lemma": "неподвижно",
-    "weight": 44.2
-  },
-  {
-    "id": "candidate-lex-aafe8c42a0626d727fe4511b",
-    "lemma": "просматривать",
-    "weight": 44.2
-  },
-  {
-    "id": "candidate-lex-e3a4740338b0246cc3d657ec",
-    "lemma": "недорого",
-    "weight": 44.2
-  },
-  {
-    "id": "ru-attr-20261109-134",
-    "lemma": "старательно",
-    "weight": 44.2
-  },
-  {
     "id": "ru-home-20261105-9e665f70",
     "lemma": "обогреватель",
     "weight": 44.2
@@ -198,5 +113,90 @@
     "id": "lex-v2-d0bbd0b5d0bcd183d180",
     "lemma": "лемур",
     "weight": 44
+  },
+  {
+    "id": "ru-action-20261109-0016",
+    "lemma": "выздоравливать",
+    "weight": 44
+  },
+  {
+    "id": "ru-plant-20261104-d181d182d0b5d0b1d0b5d0bbd18c",
+    "lemma": "стебель",
+    "weight": 44
+  },
+  {
+    "id": "ru-sem-20261105-df113396",
+    "lemma": "развешивать",
+    "weight": 44
+  },
+  {
+    "id": "ru-r-add-d180d0bed189d0b0",
+    "lemma": "роща",
+    "weight": 43.97
+  },
+  {
+    "id": "ru-r-add-d0b3d180d0b0d0b4d183d181d0bdd0b8d0ba",
+    "lemma": "градусник",
+    "weight": 43.92
+  },
+  {
+    "id": "candidate-lex-156cdc164797fc998d8fbfe1",
+    "lemma": "рановато",
+    "weight": 43.9
+  },
+  {
+    "id": "candidate-lex-bc39f14edbee59f10b46a106",
+    "lemma": "загружать",
+    "weight": 43.9
+  },
+  {
+    "id": "ru-action-20261109-0218",
+    "lemma": "таять",
+    "weight": 43.9
+  },
+  {
+    "id": "ru-attr-20261109-106",
+    "lemma": "ловкий",
+    "weight": 43.9
+  },
+  {
+    "id": "candidate-lex-47fdedf191dffff6258baf0f",
+    "lemma": "нота",
+    "weight": 43.8
+  },
+  {
+    "id": "candidate-lex-800f99d8e79ce7d64f1e0b3b",
+    "lemma": "болезненный",
+    "weight": 43.8
+  },
+  {
+    "id": "candidate-lex-991a1d39d297ce42898f5b58",
+    "lemma": "умножить",
+    "weight": 43.8
+  },
+  {
+    "id": "candidate-lex-a2ee5ddd5ca5e706f308734e",
+    "lemma": "осматривать",
+    "weight": 43.8
+  },
+  {
+    "id": "candidate-lex-d7e738ec85820241d525f8a1",
+    "lemma": "различить",
+    "weight": 43.8
+  },
+  {
+    "id": "modular-noun-dc267f15d090c85b96b7e31e",
+    "lemma": "шашлык",
+    "weight": 43.8
+  },
+  {
+    "id": "ru-home-20261105-123fc782",
+    "lemma": "морозильник",
+    "weight": 43.8
+  },
+  {
+    "id": "ru-home-20261105-f84c356b",
+    "lemma": "комод",
+    "weight": 43.8
   }
 ]

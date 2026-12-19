@@ -64,16 +64,16 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 13,
+      "total": 14,
       "by_type": {
         "animal_family": 1,
         "is_a": 2,
         "same_root": 2,
         "produces": 1,
-        "typically_does": 2,
+        "typically_does": 3,
         "possibly_does": 5
       },
-      "verified": 10,
+      "verified": 11,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -108,14 +108,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 7,
+      "total": 8,
       "by_type": {
         "is_a": 1,
         "typical_voice": 1,
-        "typically_does": 2,
+        "typically_does": 3,
         "eats": 3
       },
-      "verified": 6,
+      "verified": 7,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -197,13 +197,16 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 4,
+      "total": 15,
       "by_type": {
         "is_a": 1,
-        "used_for": 1,
-        "typically_does": 2
+        "used_for": 2,
+        "typically_does": 5,
+        "typical_patient_of": 3,
+        "typical_location_of": 2,
+        "typical_manner_of": 2
       },
-      "verified": 3,
+      "verified": 14,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

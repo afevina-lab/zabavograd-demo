@@ -5,7 +5,9 @@
     "weight": 50.6,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Расширенный словарь/Названия действий и процессов"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -75,7 +77,9 @@
     "weight": 50.6,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Расширенный словарь/Культура и религия"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -109,7 +113,9 @@
     "weight": 50.6,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Дом и быт/Предметы домашнего обихода/Прочие бытовые предметы"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -143,7 +149,9 @@
     "weight": 50.6,
     "kind": "word",
     "pos": "noun",
-    "categories": [],
+    "categories": [
+      "Человек/Повседневная жизнь/Отдых"
+    ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
       "stored_tokens": true,
@@ -307,11 +315,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 5,
+      "total": 8,
       "by_type": {
-        "used_for": 5
+        "used_for": 5,
+        "typically_does": 1,
+        "typical_patient_of": 1,
+        "typical_manner_of": 1
       },
-      "verified": 5,
+      "verified": 8,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
@@ -347,13 +358,14 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 9,
+      "total": 10,
       "by_type": {
         "same_root": 3,
         "used_for": 2,
-        "typically_does": 4
+        "typically_does": 4,
+        "typical_manner_of": 1
       },
-      "verified": 9,
+      "verified": 10,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

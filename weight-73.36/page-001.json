@@ -31,13 +31,16 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 32,
+      "total": 37,
       "by_type": {
         "is_a": 24,
         "same_root": 3,
-        "eats": 5
+        "eats": 5,
+        "typical_patient_of": 2,
+        "typically_does": 2,
+        "typically_has_property": 1
       },
-      "verified": 8,
+      "verified": 13,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

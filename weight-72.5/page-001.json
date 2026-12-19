@@ -138,13 +138,15 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 7,
+      "total": 9,
       "by_type": {
         "part_of": 2,
         "possibly_has_property": 3,
-        "eats": 2
+        "eats": 2,
+        "typical_patient_of": 1,
+        "typically_does": 1
       },
-      "verified": 7,
+      "verified": 9,
       "suggested": 0
     },
     "semantic_review_proposals": 0,

@@ -1,15 +1,5 @@
 [
   {
-    "id": "lex-v2-d0b6d0b0d0b1d0b0",
-    "lemma": "жаба",
-    "weight": 53.56
-  },
-  {
-    "id": "modular-noun-faecb50c90bd5cb411609993",
-    "lemma": "овсянка",
-    "weight": 53.56
-  },
-  {
     "id": "ru-noun-20261109-0046",
     "lemma": "шлем",
     "weight": 53.56
@@ -198,5 +188,15 @@
     "id": "candidate-lex-d9ed2c1ec44035df131d368b",
     "lemma": "сложить",
     "weight": 53.34
+  },
+  {
+    "id": "candidate-lex-dd004779a46c377a74a283c0",
+    "lemma": "соврать",
+    "weight": 53.32
+  },
+  {
+    "id": "candidate-lex-849b6edeec7a1490eaeaf59a",
+    "lemma": "отходить",
+    "weight": 53.31
   }
 ]
