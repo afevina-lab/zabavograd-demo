@@ -1,14 +1,15 @@
+import {initialSettings} from './browser-game-setup.mjs';
 import assert from 'node:assert/strict';
 export async function verifyTaskGateways(api){
  const {cmd,evaluate,until,origin}=api;
  const button=async text=>{await until('[...document.querySelectorAll(\'.v-task-tile strong\')].some(e=>e.textContent==='+JSON.stringify(text)+')');await evaluate('[...document.querySelectorAll(\'.v-task-tile\')].find(e=>e.querySelector(\'strong\')?.textContent==='+JSON.stringify(text)+').click()')};
  const cancel=async selector=>{await evaluate('[...document.querySelectorAll('+JSON.stringify(selector+' button')+')].find(e=>e.textContent.trim()===\'Отмена\').click()')};
  const root=async()=>{await evaluate("document.querySelector('.v-task-trigger').click()");await evaluate("[...document.querySelectorAll('.v-task-path button')].find(e=>e.textContent==='Все задачи').click()")};
- await cmd('Page.navigate',{url:origin+'?game=memory'});await until("!!document.querySelector('.v-task-trigger')");await evaluate("document.querySelector('.v-task-trigger').click()");await until("document.querySelectorAll('.v-task-tile').length===8");
+ await cmd('Page.navigate',{url:origin+'?game=memory'});await initialSettings(api);await evaluate("document.querySelector('.v-task-trigger').click()");await until("document.querySelectorAll('.v-task-tile').length===8");
  await button('Развитие речи');await button('Звукопроизношение');await button('Автоматизация');await button('Слова');await until("!!document.querySelector('.v-inline-sound-editor')");assert(await evaluate("!document.querySelector('dialog.sound-workshop,.v-inline-sound-editor img')"));await root();
  await button('Грамота и чтение');await button('Чтение');await button('Слова');await button('Без темы');await until("!!document.querySelector('.v-inline-letter-editor')");assert(await evaluate("!document.querySelector('dialog.letter-picker-dialog,.v-inline-letter-editor img')"));await root();
  await button('Математика');await button('Арифметические действия');await button('Несколько действий');await until("!!document.querySelector('.math-settings')");assert(await evaluate("[...document.querySelectorAll('.math-settings .v-choice')].filter(e=>['Сложение','Вычитание','Умножение','Деление'].includes(e.textContent)).length===4"));
- await cmd('Page.navigate',{url:origin+'?game=matching'});await until("!!document.querySelector('.v-task-trigger')");await evaluate("document.querySelector('.v-task-trigger').click()");await until("document.querySelectorAll('.v-task-tile').length===8");await button('Математика');await button('Состав числа');
+ await cmd('Page.navigate',{url:origin+'?game=matching'});await initialSettings(api);await evaluate("document.querySelector('.v-task-trigger').click()");await until("document.querySelectorAll('.v-task-tile').length===8");await button('Математика');await button('Состав числа');
  const slider='input[type=range][aria-label="Состав числа"]';
  await until('!!document.querySelector('+JSON.stringify(slider)+')');
  assert(await evaluate("!document.querySelector('.exercise-settings input[type=number]')"),'Composition must use a slider only');
@@ -17,7 +18,7 @@ export async function verifyTaskGateways(api){
  await until('document.querySelector('+JSON.stringify(slider)+').getAttribute("aria-valuetext")==="20"');
  // Number/quantity remains symmetric in memory and directional only in matching.
  const pickQuantity=async game=>{
-  await cmd('Page.navigate',{url:origin+'?game='+game});await until("!!document.querySelector('.v-task-trigger')");await evaluate("document.querySelector('.v-task-trigger').click()");await until("document.querySelectorAll('.v-task-tile').length===8");
+  await cmd('Page.navigate',{url:origin+'?game='+game});await initialSettings(api);await evaluate("document.querySelector('.v-task-trigger').click()");await until("document.querySelectorAll('.v-task-tile').length===8");
   await evaluate("document.querySelector('input[aria-label=\"Поиск задачи\"]').focus()");
   await cmd('Input.insertText',{text:'Число — количество'});
   await until("[...document.querySelectorAll('.v-task-suggestions button strong')].some(e=>e.textContent==='Число — количество')");

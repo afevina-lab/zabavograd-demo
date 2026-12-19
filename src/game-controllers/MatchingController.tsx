@@ -1,3 +1,4 @@
+import {useSetting} from '../gamePreferences.tsx';
 import {useMaterialOmissions} from '../design-system/useMaterialOmissions.ts';
 import {eligibleMaterial,manualMaterial} from '../material-eligibility.ts';
 import { useRoundPlan } from "../design-system/useRoundPlan.tsx";
@@ -17,17 +18,17 @@ import { useTheme } from "../design-system/useTheme.ts";
 export function useMatchingController(){
 const roundPlan=useRoundPlan<MatchGroup>('matching');
 const {words:allWords,error}=useLibrary(true);
-const [learning,setLearning]=useState({...initialLearning,mode:'lexical' as typeof initialLearning.mode}),[filters,setFilters]=useState(defaultFilters);
+const [learning,setLearning]=useSetting('learning',{...initialLearning,mode:'lexical' as typeof initialLearning.mode}),[filters,setFilters]=useSetting('filters',defaultFilters);
 const {words,omit,restore}=useMaterialOmissions(allWords,learning);
 const {families,error:familyError}=useFamilies(learning.mode==='lexical'&&!!learning.categoryPaths?.length);
-const [theme,setTheme]=useTheme(),[mode,setMode]=useState('family'),[size,setSize]=useState(2),[count,setCount]=useState(4);
+const [theme,setTheme]=useTheme(),[mode,setMode]=useSetting('mode','family'),[size,setSize]=useSetting('size',2),[count,setCount]=useSetting('count',4);
 const [manual,setManual]=useState<string[][]>([Array(2).fill('')]),[session,setSession]=useState<MatchGroup[]>([]),[bank,setBank]=useState<MatchElement[]>([]);
 const [placements,setPlacements]=useState<Record<string,string[]>>({}),[selected,setSelected]=useState<string|null>(null),[message,setMessage]=useState(''),[paused,setPaused]=useState(false);
-const [checkMode,setCheckMode]=useState('instant'),[verdict,setVerdict]=useState<Record<string,boolean>>({}),[finished,setFinished]=useState(false),[captions,setCaptions]=useState(false);
+const [checkMode,setCheckMode]=useSetting('checkMode','instant'),[verdict,setVerdict]=useState<Record<string,boolean>>({}),[finished,setFinished]=useState(false),[captions,setCaptions]=useSetting('captions',false);
 const errorIds=useRef(new Set<string>());
 const limits=useGameLimits(session.length>0&&!finished,paused);
 const drag=useCardDrag(paused||finished||!!limits.lost);
-const [displayMode,setDisplayMode]=useState('image-image');
+const [displayMode,setDisplayMode]=useSetting('displayMode','image-image');
 const groupDialog=useRef<HTMLDialogElement>(null);
 const available=useMemo(()=>learningPool(words,filters,learning,mode!=='manual'),[words,filters,learning,mode]);
 const manualAvailable=useMemo(()=>learningPool(words,filters,learning,false),[words,filters,learning]);
@@ -54,6 +55,19 @@ useGameSoundOutcome(limits.lost?'lose':finished&&roundPlan.isLast?(Object.values
 function loadRound(next:MatchGroup[]){errorIds.current.clear();resetSoundCombo();enterGameViewport();limits.reset();setSession(next);setBank(shuffled(next.flatMap(g=>g.elements.slice(1))));setPlacements({});setVerdict({});setSelected(null);setFinished(false);setPaused(false);setMessage('');}
 function start(){if(setupError||prepared.busy)return;roundPlan.request(groups,loadRound,{text:displayMode==='word-word',groupSize:size,maxRounds:Math.floor(groups.length/count)});}
 useEffect(()=>{if(!finished||limits.lost)return;const next=roundPlan.advance(limits.stars(bank.length-errorIds.current.size,bank.length));if(next)loadRound(next)},[finished]);
+const unused=displayCandidates.filter(g=>!session.some(x=>x.id===g.id||x.elements.some(e=>g.elements.some(v=>v.id===e.id))));
+const locked=session.filter(g=>placements[g.id]?.length||g.elements.some(e=>placed.has(e.id)));
+const quantity=roundPlan.count===1&&!kind&&mode!=='manual'?{
+ value:session.length,min:Math.max(2,locked.length),max:Math.min(maxCount,session.length+unused.length),
+ change:(n:number)=>{
+  const keep=session.filter(g=>!locked.includes(g)).slice(0,n-locked.length);
+  const added=unused.slice(0,Math.max(0,n-session.length));
+  const next=[...session.filter(g=>locked.includes(g)||keep.includes(g)),...added];
+  const ids=new Set(next.flatMap(g=>g.elements.map(e=>e.id)));
+  setBank([...bank.filter(e=>ids.has(e.id)),...added.flatMap(g=>g.elements.slice(1))]);
+  setSelected(null);setSession(next);setCount(n);roundPlan.updateCurrent(next);
+ }
+}:undefined;
 function place(id:string,groupId:string){
  if(paused||finished||limits.lost)return;
  const existing=placements[groupId]||[],g=session.find(g=>g.id===groupId);
@@ -72,6 +86,6 @@ function retry(){setPlacements(p=>Object.fromEntries(Object.entries(p).map(([id,
 function remove(id:string){if(paused||finished||limits.lost)return;setPlacements(p=>Object.fromEntries(Object.entries(p).map(([g,ids])=>[g,ids.filter(x=>x!==id)])));setVerdict({});setSelected(null);}
 function resize(n:number){setSize(n);setManual(rows=>rows.map(row=>Array.from({length:n},(_,i)=>row[i]||'')));if(n>3)setMode('manual');}
 useGameViewport(session.length>0);
-return {omit,restore,errorIds,roundPlan,words,error,families,familyError,learning,setLearning,filters,setFilters,theme,setTheme,mode,setMode,size,setSize,count,setCount,manual,setManual,session,setSession,bank,setBank,placements,setPlacements,selected,setSelected,message,setMessage,paused,setPaused,checkMode,setCheckMode,verdict,setVerdict,finished,setFinished,captions,setCaptions,limits,drag,displayMode,setDisplayMode,groupDialog,available,manualCandidates,manualDisplayCandidates,kind,captionMode,visualWords,manualVisualWords,prepared,busy,shuffleKey,setShuffleKey,chosenGroups,setChosenGroups,familyCandidates,familyAvailable,candidates,displayCandidates,selectedGroups,groups,maxCount,setupError,placed,remaining,complete,loadRound,start,place,check,retry,remove,resize};
+return {quantity,omit,restore,errorIds,roundPlan,words,error,families,familyError,learning,setLearning,filters,setFilters,theme,setTheme,mode,setMode,size,setSize,count,setCount,manual,setManual,session,setSession,bank,setBank,placements,setPlacements,selected,setSelected,message,setMessage,paused,setPaused,checkMode,setCheckMode,verdict,setVerdict,finished,setFinished,captions,setCaptions,limits,drag,displayMode,setDisplayMode,groupDialog,available,manualCandidates,manualDisplayCandidates,kind,captionMode,visualWords,manualVisualWords,prepared,busy,shuffleKey,setShuffleKey,chosenGroups,setChosenGroups,familyCandidates,familyAvailable,candidates,displayCandidates,selectedGroups,groups,maxCount,setupError,placed,remaining,complete,loadRound,start,place,check,retry,remove,resize};
 }
 

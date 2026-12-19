@@ -1,3 +1,4 @@
+import {useSetting} from '../gamePreferences.tsx';
 import {useMaterialOmissions} from '../design-system/useMaterialOmissions.ts';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {useLibrary} from '../useLibrary.ts';
@@ -17,10 +18,10 @@ import {createMaze,initialMaze,fixedMazeDimensions,moveMaze,type MazeBoard,type 
 type Round={board:MazeBoard<ConveyorCard>;target?:string};
 type MazeMaterial='pictures'|'words';
 export function useMazeController(){
- const {words:allWords,error}=useLibrary(true),[theme,setTheme]=useTheme(),[learning,setLearning]=useState(initialLearning),[filters,setFilters]=useState(defaultFilters);
+ const {words:allWords,error}=useLibrary(true),[theme,setTheme]=useTheme(),[learning,setLearning]=useSetting('learning',initialLearning),[filters,setFilters]=useSetting('filters',defaultFilters);
 const {words,omit,restore}=useMaterialOmissions(allWords,learning);
- const [grid,setGrid]=useState<MazeGrid>('7x4'),[result,setResult]=useState(false),[launchError,setLaunchError]=useState('');
- const [mode,setMode]=useState<MazeMode>('rule'),[arrowPresentation,setArrowPresentation]=useState<MazeArrowPresentation>('sequential'),[directionDisplay,setDirectionDisplay]=useState<MazeDirectionDisplay>('arrows'),[trackRoute,setTrackRoute]=useState(true),[materialOverride,setMaterialOverride]=useState<MazeMaterial|null>(null),[sound,setSound]=useState(true),[shuffleKey,setShuffleKey]=useState(0);
+ const [grid,setGrid]=useSetting<MazeGrid>('grid','7x4'),[result,setResult]=useState(false),[launchError,setLaunchError]=useState('');
+ const [mode,setMode]=useSetting<MazeMode>('mode','rule'),[arrowPresentation,setArrowPresentation]=useSetting<MazeArrowPresentation>('arrowPresentation','sequential'),[directionDisplay,setDirectionDisplay]=useSetting<MazeDirectionDisplay>('directionDisplay','arrows'),[trackRoute,setTrackRoute]=useSetting('trackRoute',true),[materialOverride,setMaterialOverride]=useState<MazeMaterial|null>(null),[sound,setSound]=useSetting('sound',true),[shuffleKey,setShuffleKey]=useState(0);
  const material=materialOverride??defaultPresentation(learning),setMaterial=(v:MazeMaterial)=>setMaterialOverride(v);
  const [board,setBoard]=useState<MazeBoard<ConveyorCard>|null>(null),[target,setTarget]=useState<string>(),[progress,setProgress]=useState<MazeProgress>(initialMaze),[paused,setPaused]=useState(false),[feedback,setFeedback]=useState<{target:number;correct:boolean}|null>(null);
  const lastRoute=useRef<number[]>([]),current=useRef(progress),locked=useRef(false);current.current=progress;
@@ -67,5 +68,5 @@ const {words,omit,restore}=useMaterialOmissions(allWords,learning);
  useEffect(()=>{const hide=()=>{if(document.hidden)setPaused(true)};document.addEventListener('visibilitychange',hide);return()=>document.removeEventListener('visibilitychange',hide)},[]);
  useGameViewport(!!board);
  const settings=()=>{setLaunchError('');setShuffleKey(n=>n+1);setBoard(null);setResult(false);setFeedback(null);locked.current=false;setPaused(false);setProgress(initialMaze())};
- return {omit,restore,words,error,theme,setTheme,learning,setLearning,filters,setFilters,mode:effectiveMode,setMode,grid,setGrid,arrowPresentation,setArrowPresentation,directionDisplay,setDirectionDisplay,trackRoute,setTrackRoute,dimensions,touch,launchError,result,material,setMaterial,setMaterialOverride,sound,setSound,shuffleKey,setShuffleKey,board,target,progress,paused,setPaused,feedback,limits,roundPlan,pools,materialPreview,preparation,start,choose,settings};
+ return {repeat:()=>roundPlan.repeat(first=>loadRound(first[0])),omit,restore,words,error,theme,setTheme,learning,setLearning,filters,setFilters,mode:effectiveMode,setMode,grid,setGrid,arrowPresentation,setArrowPresentation,directionDisplay,setDirectionDisplay,trackRoute,setTrackRoute,dimensions,touch,launchError,result,material,setMaterial,setMaterialOverride,sound,setSound,shuffleKey,setShuffleKey,board,target,progress,paused,setPaused,feedback,limits,roundPlan,pools,materialPreview,preparation,start,choose,settings};
 }

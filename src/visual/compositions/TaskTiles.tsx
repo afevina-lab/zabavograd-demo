@@ -9,14 +9,16 @@ const overlap=(a:Rect,b:Rect)=>Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x
 
 // Workshop positioning: keep the opening card visible and avoid a detached submenu.
 function placeChild(p:Rect,a:Rect,w:number,h:number,W:number,H:number){
- const rect=(x:number,y:number)=>({x:Math.max(4,Math.min(x,W-w-4)),y:Math.max(4,Math.min(y,H-h-4)),w,h});
- const choices=[rect(a.x+a.w-8,a.y-18),rect(a.x-w+8,a.y-18),
-  rect(a.x-12,a.y+a.h-8),rect(a.x-12,a.y-h+8),rect(p.x+p.w*.32,p.y+46),rect(p.x+18,p.y+p.h*.30)];
- const score=(r:Rect)=>{
-  const fraction=overlap(p,r)/(p.w*p.h),covered=overlap(a,r)/Math.max(1,a.w*a.h);
-  return covered*9+Math.abs(fraction-.48)*2+(fraction<.08?3:0)+(fraction>.84?4:0)+Math.hypot(r.x-a.x,r.y-a.y)/W*.16;
- };
- return choices.sort((l,r)=>score(l)-score(r))[0];
+ const gap=10;
+ const clamp=(n:number,max:number)=>Math.max(4,Math.min(n,max-4));
+ const choices=[
+  {x:a.x+a.w+gap,y:clamp(a.y-18,H-h),w:Math.min(w,W-a.x-a.w-gap-4),h},
+  {x:Math.max(4,a.x-gap-w),y:clamp(a.y-18,H-h),w:Math.min(w,a.x-gap-4),h},
+  {x:clamp(a.x-12,W-w),y:a.y+a.h+gap,w,h:Math.min(h,H-a.y-a.h-gap-4)},
+  {x:clamp(a.x-12,W-w),y:Math.max(4,a.y-gap-h),w,h:Math.min(h,a.y-gap-4)}
+ ];
+ const score=(r:Rect)=>r.w*r.h-overlap(p,r)*.05;
+ return choices.filter(r=>r.w>0&&r.h>0&&!overlap(a,r)).sort((l,r)=>score(r)-score(l))[0]||p;
 }
 
 function layout(host:HTMLElement){
@@ -30,7 +32,7 @@ function layout(host:HTMLElement){
   const grid=panel.querySelector<HTMLElement>('.v-task-tiles')!;
   const count=Math.max(1,grid.childElementCount),dense=count>=9,root=!index||mobile;
   const available=Math.max(300,W-100),target=Math.max(150,Math.min(235,Math.floor((W-32)/4)));
-  const cols=mobile?Math.max(1,Math.min(count,Math.floor((W-20)/120))):root?
+  let cols=mobile?Math.max(1,Math.min(count,Math.floor((W-20)/120))):root?
    Math.min(count,Math.max(2,Math.min(count===8?4:5,Math.floor((W-24)/138),Math.ceil(Math.sqrt(count*W/H))))):
    Math.min(dense?7:5,count,Math.max(1,Math.floor((available-14)/((dense?130:target)+10))));
   const rows=Math.ceil(count/cols),gap=dense?7:10;
@@ -38,6 +40,7 @@ function layout(host:HTMLElement){
   const card=Math.max(dense?88:112,Math.min(dense?125:175,Math.floor((H-70-10*(rows-1))/rows)));
   const height=Math.min(H-50,Math.max(154,rows*card+10*(rows-1)+44));
   if(!root)p=placeChild(p,a,width,height,W,H);
+  if(!root)cols=Math.max(1,Math.min(cols,Math.floor((p.w-12)/125)));
   Object.assign(panel.style,{left:p.x+'px',top:p.y+'px',width:p.w+'px',height:p.h+'px'});
   const fit=Math.floor((grid.clientHeight-15-gap*(rows-1))/rows);
   const size=Math.max(dense?88:98,Math.min(root?210:dense?125:175,fit));
@@ -57,6 +60,7 @@ function layout(host:HTMLElement){
 
 export function TaskTiles({levels,onExplore,onToggle,onBack}:{levels:Level[];onExplore:(n:CatalogNode)=>void;onToggle:(n:CatalogNode)=>void;onBack:(i:number)=>void}){
  const host=useRef<HTMLDivElement>(null),timer=useRef(0),last=useRef(''),depth=levels.length-1;
+ const openedAt=useRef<{x:number;y:number}|null>(null);
  const back=useRef(onBack),exitPoint=useRef<{x:number;y:number}|null>(null);
  const reset=()=>{clearTimeout(timer.current);last.current=''};
  useLayoutEffect(()=>{back.current=onBack;layout(host.current!)});
@@ -80,7 +84,11 @@ export function TaskTiles({levels,onExplore,onToggle,onBack}:{levels:Level[];onE
   }
   function track(event:Event){
    const e=event as PointerEvent;
-   if(e.pointerType==='mouse')schedule(e.clientX,e.clientY);
+   if(e.pointerType!=='mouse')return;
+   // Movement over the parent heading also counts as leaving the opening point.
+   const point=openedAt.current;
+   if(point&&Math.hypot(e.clientX-point.x,e.clientY-point.y)>=12)openedAt.current=null;
+   schedule(e.clientX,e.clientY);
   }
   // A stationary pointer can still be outside the next surviving branch.
   const point=exitPoint.current;
@@ -99,8 +107,13 @@ export function TaskTiles({levels,onExplore,onToggle,onBack}:{levels:Level[];onE
       data-anchor={anchor||undefined} aria-pressed={selected} disabled={!n.children.length&&!n.preset}
       onPointerMove={e=>{
        if(!active||e.pointerType!=='mouse'||innerWidth<=780||!n.children.length||(!e.movementX&&!e.movementY)||last.current===n.id)return;
-       reset();last.current=n.id;timer.current=window.setTimeout(()=>onExplore(n),250);
-      }} onPointerLeave={reset} onClick={()=>{reset();if(active)onToggle(n);else onBack(i)}}>
+       const point=openedAt.current;
+       if(point&&Math.hypot(e.clientX-point.x,e.clientY-point.y)<12)return;
+       openedAt.current=null;
+       const x=e.clientX,y=e.clientY;
+       reset();last.current=n.id;const card=e.currentTarget;
+       timer.current=window.setTimeout(()=>{if(card.matches(':hover')&&card.closest('.v-current')){openedAt.current={x,y};onExplore(n)}},320);
+      }} onPointerLeave={reset} onClick={e=>{openedAt.current={x:e.clientX,y:e.clientY};reset();if(active)onToggle(n);else onBack(i)}}>
       {n.picture&&<span className="v-task-tile-picture"><CardArtwork image={n.picture.image} label=""/></span>}
       <strong>{n.title}</strong>
       <span className="v-task-tile-check" aria-hidden="true">{selected?(anchor?'−':'✓'):null}</span>
