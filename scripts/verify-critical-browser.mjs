@@ -61,7 +61,7 @@ await runBrowserProbe({theme,outputDirectory:'ui-smoke/critical/'+theme},async a
  for(const [width,height]of plan.sizes){
   await cmd('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<600});
   await cmd('Emulation.setTouchEmulationEnabled',{enabled:width<600});
-  if(theme===plan.themes[0]&&width===plan.sizes[0][0]&&plan.mode==='FULL')await verifyWordGames(api);
+  if(theme===plan.themes[0]&&width===plan.sizes[0][0])await verifyWordGames(api);
   if(plan.games.includes('memory'))await verifySettingsAlbum(api);
   if(theme===plan.themes[0]&&width===plan.sizes[0][0])await verifyTaskGateways(api);
   for(const game of plan.games){

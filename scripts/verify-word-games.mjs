@@ -103,4 +103,26 @@ export async function verifyWordGames(api){
   await cmd('Page.reload');
   await until("!!document.querySelector('dialog[open] [data-restore-reset]')");
  }
+ // Long riddles and their answer must stay on the same row, inside the preview.
+ await cmd('Page.navigate',{url:origin+'?game=matching'});
+ await initialSettings(api);
+ await setDifficulty(api,'Сложность игры',2);
+ await evaluate("document.querySelector('.v-task-search input').focus()");
+ await cmd('Input.insertText',{text:'Загадки'});
+ const riddle="[...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent==='Загадки')";
+ await until('!!('+riddle+')');
+ await evaluate(riddle+'.click()');
+ await until("!!document.querySelector('.v-sample[data-exercise=riddles] .v-game-copy-text')&&!!document.querySelector('.v-settings-footer [data-size=launch]:enabled')");
+ await evaluate('document.fonts.ready.then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))');
+ assert(await evaluate(`(()=>{
+  const sample=document.querySelector('.v-sample[data-exercise=riddles]');
+  const frame=sample.getBoundingClientRect();
+  const [a,b]=[...sample.querySelectorAll('.v-sample-face')].map(e=>e.getBoundingClientRect());
+  return b.left>a.right&&a.top>=frame.top-1&&b.bottom<=frame.bottom+1&&Math.abs(a.top+a.height/2-b.top-b.height/2)<3;
+ })()`),'Riddle and answer must fit together');
+ await screenshot('riddle-preview');
+ await evaluate("document.querySelector('.v-settings-footer [data-size=launch]').click()");
+ await until("!!document.querySelector('.v-matching-group .v-card-slot')");
+ assert(await evaluate("Number(getComputedStyle(document.querySelector('.v-matching-group .v-card-slot')).opacity)>.8"));
+ await screenshot('riddle-round');
 }

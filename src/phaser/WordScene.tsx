@@ -10,6 +10,9 @@ import {scatter,type Kind,type Step} from './wordRounds.ts';
 type Props={pictures:boolean;kind:Exclude<Kind,'domino'>;step:Step;disabled:boolean;choose:(correct:boolean,key:string)=>void};
 type Tile={node:HTMLElement;r:number;c:number;id:string;label:string;step:Step};
 class WordScene extends Scene{
+ private drawn?:Step;
+ private lastWidth=0;
+ private lastHeight=0;
  private nodes:HTMLElement[]=[];
  ready=false;
  resolving=false;
@@ -42,11 +45,13 @@ class WordScene extends Scene{
  }
  draw(){
   if(!this.ready)return;
+  const {kind,step}=this.current();
+  const {width:w,height:h}=this.scale;
+  if(this.drawn===step&&Math.abs(w-this.lastWidth)<1&&Math.abs(h-this.lastHeight)<1)return;
+  this.drawn=step;this.lastWidth=w;this.lastHeight=h;
   this.revision++;this.resolving=false;this.tweens.killAll();for(const node of this.nodes)node.remove();
   this.nodes=[];
   for(const obj of [...this.children.list])obj.destroy();
-  const {kind,step}=this.current();
-  const {width:w,height:h}=this.scale;
   const eye=kind==='eye',portrait=w<h;
   const bw=eye&&!portrait?w/2:w,bh=eye&&portrait?h/2:h;
   const grid=fittedGrid(step.rows[0].length,bw-20,bh-20,320);
@@ -72,7 +77,7 @@ class WordScene extends Scene{
     node.className='word-tile';
     node.style.width=width+'px';node.style.height=height+'px';
     const obj=this.add.dom(x,y,node).setName(word.id);
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    if(!this.current().disabled&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
      obj.setScale(.86).setAlpha(.1);
      this.tweens.add({targets:obj,scale:1,alpha:1,duration:290,delay:24*c,ease:'Back.easeOut'});
     }
