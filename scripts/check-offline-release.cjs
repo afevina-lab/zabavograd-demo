@@ -3,9 +3,9 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(process.argv[2]||'.');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
-const index=read('index.html');
-assert(!/<script[^>]+src=["']https?:\/\//i.test(index),'External runtime script found');
-assert(!/<link[^>]+href=["']https?:\/\//i.test(index),'External runtime stylesheet found');
+const indexHtml=read('index.html');
+assert(!/<script[^>]+src=["']https?:\/\//i.test(indexHtml),'External runtime script found');
+assert(!/<link[^>]+href=["']https?:\/\//i.test(indexHtml),'External runtime stylesheet found');
 const words=JSON.parse(read('library.json'));
 assert(Array.isArray(words)&&words.length>0,'Missing game library');
 const catalogDir=path.join(root,'task-catalogs');
