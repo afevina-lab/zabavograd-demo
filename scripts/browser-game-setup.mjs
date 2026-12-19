@@ -55,6 +55,7 @@ async function setup(game,{previewOnly=false,timed=false,rounds=1,lives=5,maxMat
  await until("!!document.querySelector('.app.game-active')||!!document.querySelector('[aria-label^=\"Разделить игру на \"]')");
  if(await evaluate("!!document.querySelector('[aria-label^=\"Разделить игру на \"]')"))await evaluate("document.querySelector('[aria-label^=\"Разделить игру на \"] :is(.v-button--secondary,.secondary)').click()");
  await until("!!document.querySelector('.app.game-active')");
+ await until("!!document.querySelector('.zg-play-content')&&!!document.querySelector('[data-play-scene] canvas')");
  return windowSkin;
 }
 return setup;
