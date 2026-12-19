@@ -1,18 +1,14 @@
+import {useSetting} from '../gamePreferences.tsx';
 import {useSceneSetup} from './useSceneSetup.tsx';
 import {SceneSettings} from '../settings/SceneSettings.tsx';
 import type {Word} from '../model.ts';
 import {Domino} from './Domino.tsx';
 import {deal,type Table} from './domino.ts';
 import {useState} from 'react';
-
-
-
 import {GameScreen,GameStage} from '../design-system/GameShell.tsx';
 import {GameDialog} from '../design-system/GameDialog.tsx';
 import {useGameLimits} from '../design-system/GameLimits.tsx';
 import {GameToolbar} from '../GameToolbar.tsx';
-
-
 import {IconButton} from '../visual/primitives/Buttons.tsx';
 
 import {WordBoard} from './WordScene.tsx';
@@ -25,10 +21,11 @@ export default function WordGame({kind}:{kind:Kind}){
  const domino=kind==='domino';
  const [tables,setTables]=useState<Table[]>([]),[table,setTable]=useState<Table>(),[labels,setLabels]=useState<Word[]>([]);
  const [wins,setWins]=useState(0);
+ const [count,setCount]=useSetting('count',domino?1:6);
  const playing=domino?!!table:steps.length>0,won=playing&&index>=count;
  const limits=useGameLimits(playing&&!won,paused);
- const setup=useSceneSetup(kind,limits);
- const {count,setCount,theme,selected,title,task,format}=setup;
+ const setup=useSceneSetup(kind,limits,count,setCount);
+ const {theme,selected,title,task,format}=setup;
  function launch(fresh:boolean){
   const next=playing&&fresh?setup.prepare():setup;
   if(domino){

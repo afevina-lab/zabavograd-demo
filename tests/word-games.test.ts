@@ -10,13 +10,27 @@ test('One common word per pair of fields',()=>{
   assert.deepEqual(rows[0].filter(w=>rows[1].includes(w)).map(w=>w.id),[answer]);
  }
 });
-import {deal,possible,move,drawOrPass,opponent} from '../src/phaser/domino.ts';
+import {chainLayout,deal,possible,move,drawOrPass,opponent} from '../src/phaser/domino.ts';
 test('Domino keeps all 28 bones and joins both ends correctly',()=>{
  for(let game=0;game<100;game++){
   let t=deal();
   for(let turn=0;turn<100&&t.winner===undefined;turn++){
    const choices=possible(t),m=choices[turn%choices.length];
    t=t.turn?opponent(t):m?move(t,m.index,m.side):drawOrPass(t);
+   for(const [w,h] of [[350,460],[1280,540]]){
+    const layout=chainLayout(t.line,w,h);
+    layout.tiles.forEach((p,i)=>{
+     const halfWidth=p.vertical?.5:1,halfHeight=p.vertical?1:.5;
+     assert.ok(p.left>=layout.unit*halfWidth&&w-p.left>=layout.unit*halfWidth);
+     assert.ok(p.top>=layout.unit*halfHeight&&h-p.top>=layout.unit*halfHeight);
+     layout.tiles.slice(0,i).forEach((q,j)=>{
+      const dx=Math.abs(p.x-q.x)-halfWidth-(q.vertical?.5:1);
+      const dy=Math.abs(p.y-q.y)-halfHeight-(q.vertical?1:.5);
+      assert.ok(Math.max(dx,dy)>=-1e-6);
+      if(j===i-1)assert.ok(Math.max(dx,dy)<=1e-6);
+     });
+    });
+   }
    assert.equal(new Set([...t.line,...t.stock,...t.hands.flat()].map(b=>[...b].sort().join())).size,28);
    t.line.slice(1).forEach((b,i)=>assert.equal(t.line[i][1],b[0]));
   }

@@ -18,10 +18,10 @@ function unique(words:Word[],images:boolean){
   seen.add(key);labels.add(label);return true;
  });
 }
-export function useSceneSetup(kind:Kind,limits:ReturnType<typeof useGameLimits>){
+export function useSceneSetup(kind:Kind,limits:ReturnType<typeof useGameLimits>,count:number,setCount:(n:number)=>void){
  const [theme,setTheme]=useTheme(),{words,error}=useLibrary();
  const [format,setFormat]=useSetting('sceneFormat','images');
- const [size,setSize]=useSetting('size',4),[count,setCount]=useSetting('count',kind==='domino'?1:6);
+ const [size,setSize]=useSetting('size',4);
  const [learning,setLearning]=useSetting('learning',initialLearning),[filters,setFilters]=useSetting('filters',defaultFilters);
  const [taskName,setTaskName]=useSetting('sceneTask','');
  const [revision,setRevision]=useState(0);

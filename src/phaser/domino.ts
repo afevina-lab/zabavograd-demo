@@ -43,3 +43,35 @@ export function opponent(t:Table){
  const best=moves.sort((a,b)=>weight(b.index)-weight(a.index))[0];
  return best?move(t,best.index,best.side):drawOrPass(t);
 }
+
+// The path uses half-bone units. A vertical connector touches the ends
+// of both runs. Doubles sit across the run and never serve as a turn.
+export function chainLayout(line:Bone[],width:number,height:number){
+ function layout(span:number){
+  let x=0,y=0,dir=1,run=0;
+  const tiles=line.map(([a,b],i)=>{
+   const cross=a===b;
+   if(!cross&&run>=span&&i+1<line.length){
+    const connector={x:x+dir*.5,y:y+1.1,vertical:true,reverse:false};
+    y+=2.2;dir=-dir;run=0;
+    return connector;
+   }
+   const length=cross?1:2;
+   const tile={x:x+dir*length/2,y,vertical:cross,reverse:dir<0};
+   x+=dir*length;run+=length;
+   return tile;
+  });
+  const ends=[{x:-.75,y:0},{x:x+dir*.75,y}];
+  const all=[...tiles,...ends];
+  const min=Math.min(...all.map(t=>t.x))-1,max=Math.max(...all.map(t=>t.x))+1;
+  const unit=Math.max(1,Math.min(96,(width-8)/(max-min),(height-8)/(y+2.6)));
+  const position=(p:{x:number;y:number})=>({left:width/2+(p.x-(min+max)/2)*unit,top:height/2+(p.y-y/2)*unit});
+  return {unit,tiles:tiles.map(t=>({...t,...position(t)})),ends:ends.map(position)};
+ }
+ let best=layout(60);
+ for(let span=4;span<line.length*2;span++){
+  const candidate=layout(span);
+  if(candidate.unit>best.unit)best=candidate;
+ }
+ return best;
+}

@@ -1,3 +1,6 @@
+import {useCardDrag} from '../design-system/useCardDrag.tsx';
+import {chainLayout} from './domino.ts';
+import type {CSSProperties} from 'react';
 import type {Word} from '../model.ts';
 import {CardArtwork} from '../CardArtwork.tsx';
 import {Game,Scene,Scale,AUTO} from 'phaser';
@@ -45,6 +48,27 @@ class DominoScene extends Scene{
   else change(next);
  }
 }
+function Chain({line,words,play,interactive}:{line:Bone[];words:Word[];play:(side:Side)=>void;interactive:boolean}){
+ const host=useRef<HTMLDivElement>(null);
+ const [bounds,resize]=useState({w:1,h:1});
+ useEffect(()=>{
+  const observer=new ResizeObserver(([e])=>resize({w:e.contentRect.width,h:e.contentRect.height}));
+  observer.observe(host.current!);return ()=>observer.disconnect();
+ },[]);
+ const {unit,tiles,ends}=chainLayout(line,bounds.w,bounds.h);
+ return <div ref={host} className="domino-line" aria-label="Цепочка домино" style={{'--unit':unit+'px'} as CSSProperties}>
+  {line.map((bone,i)=>{
+   const {vertical,reverse,left,top}=tiles[i];
+   return <div className="bone-slot" data-vertical={vertical} key={[...bone].sort().join('-')} style={{left,top}}>
+    <Piece bone={reverse?[bone[1],bone[0]]:bone} words={words}/>
+   </div>;
+  })}
+  {line.length?(['left','right'] as Side[]).map((side,i)=>
+   <button type="button" className="domino-end" key={side} style={ends[i]} data-chain-end={side}
+    aria-label={i?'В конец цепочки':'В начало цепочки'} disabled={!interactive} onClick={()=>play(side)}>+</button>):
+   <div className="domino-first" data-chain-end="right">Перетащи сюда первую костяшку</div>}
+ </div>;
+}
 export function Domino(props:Props){
  const {table:t,words,blocked,change}=props;
  const [node,attach]=useState<HTMLElement>(),[selected,select]=useState<number>(),[error,setError]=useState('');
@@ -59,6 +83,13 @@ export function Domino(props:Props){
  },[]);
  useEffect(()=>{select(undefined);setError('')},[t]);
  const moves=possible(t),locked=blocked||!!t.turn;
+ const drag=useCardDrag(locked);
+ const drop=(i:number,side:Side)=>{
+  if(t.line.length&&!moves.some(m=>m.index===i&&m.side===side)){
+   setError('Проверь, совпадают ли половинки.');select(undefined);
+  }
+  scene.current?.play(i,side);
+ };
  const name=(n:number)=>words[n]?.label??String(n);
  function choose(i:number){
   const valid=moves.filter(m=>m.index===i);
@@ -68,10 +99,10 @@ export function Domino(props:Props){
  }
  return <div className="domino-host" ref={host}>{node&&createPortal(<>
   <div className="domino-info">Соперник · {t.hands[1].length}　 Базар · {t.stock.length}</div>
-  <div className="domino-line" aria-label="Цепочка домино">{t.line.map((bone,i)=>
-   <span key={i} aria-label={bone.map(name).join(' — ')}><Piece bone={bone} words={words}/></span>)}
-   {!t.line.length&&<strong>Выложи первую костяшку</strong>}
-  </div>
+  <Chain line={t.line} words={words} interactive={!locked} play={side=>{
+   if(selected===undefined){setError('Сначала выбери костяшку или перетащи её к знаку «+».');return}
+   drop(selected,side);
+  }}/>
   <div className="domino-actions" aria-live="polite">
    {t.turn?'Ход соперника…':!moves.length?<Button disabled={locked} onClick={()=>change(drawOrPass(t))}>{t.stock.length?'Взять с базара':'Пропустить ход'}</Button>:
     selected!==undefined?<>{(['left','right'] as Side[]).map(side=><Button key={side} disabled={locked} onClick={()=>scene.current?.play(selected,side)}>
@@ -79,7 +110,8 @@ export function Domino(props:Props){
     </Button>)}</>:error||(t.line.length?'Открытые концы · '+name(t.line[0][0])+' и '+name(t.line[t.line.length-1][1]):'Твой ход')}
   </div>
   <div className="domino-hand">{t.hands[0].map((bone,i)=>
-   <button key={bone.join('-')} disabled={locked} aria-label={bone.map(name).join(' — ')} aria-pressed={selected===i} onClick={()=>choose(i)}>
+   <button key={bone.join('-')} disabled={locked} aria-label={bone.map(name).join(' — ')} aria-pressed={selected===i} onPointerDown={e=>drag.begin(e,'[data-chain-end]',target=>drop(i,target.dataset.chainEnd as Side))}
+    onClick={()=>{if(!drag.suppressClick())choose(i)}}>
     <Piece bone={bone} words={words}/>
    </button>)}</div>
  </>,node)}</div>;
