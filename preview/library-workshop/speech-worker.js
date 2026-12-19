@@ -697,8 +697,29 @@ function g(e, t, g) {
 		};
 	} };
 }
+var _ = [
+	["phonetics", 1],
+	["morphology", 2],
+	["semantics", 4],
+	["translations", 8]
+];
+function v(e, t) {
+	if (e.schema !== 1 || !Array.isArray(e.words)) throw Error("Invalid runtime index");
+	if (!t.length) return e.words;
+	let n = e.words.map((e) => ({ ...e })), r = new Map(n.map((e) => [e.id, e]));
+	for (let n of t) {
+		if (n.schema !== 1 || n.revision !== e.revision || !Array.isArray(n.rows)) throw Error("Runtime sections have different revisions");
+		let t = /* @__PURE__ */ new Set();
+		for (let e of n.rows) {
+			let n = r.get(e.id);
+			if (!n || t.has(e.id)) throw Error("Unknown or repeated runtime section ID");
+			t.add(e.id), Object.assign(n, e);
+		}
+	}
+	return n;
+}
 // src/library-loader.ts
-function _(e) {
+function y(e) {
 	if (!Array.isArray(e)) throw Error("Библиотека должна быть массивом.");
 	let t = /* @__PURE__ */ new Set();
 	for (let n of e) {
@@ -707,7 +728,7 @@ function _(e) {
 	}
 	return e;
 }
-async function v(e, t) {
+async function b(e, t) {
 	if (typeof DecompressionStream < "u") try {
 		let n = await fetch(e + ".gz", {
 			signal: t,
@@ -724,22 +745,41 @@ async function v(e, t) {
 	if (!n.ok) throw Error("Не удалось загрузить данные: " + n.status);
 	return n.json();
 }
-async function y(e, t) {
-	return _(await v(e, t));
+var x = /* @__PURE__ */ new Map();
+function S(e) {
+	let t = x.get(e);
+	return t || (t = b(e).catch((t) => {
+		throw x.delete(e), t;
+	}), x.set(e, t)), t;
 }
-async function b(e, t) {
-	let n = await v(e, t);
+async function C(e, t, n = 15) {
+	let r = new URL(".", e).href;
+	try {
+		let e = await S(r + "library-index.json"), i = await Promise.all(_.filter(([, e]) => n & e).map(async ([e]) => {
+			let t = await S(r + "library-sections/" + e + ".json");
+			if (t.section !== e) throw Error("Incorrect runtime section");
+			return t;
+		}));
+		if (t?.aborted) throw new DOMException("Aborted", "AbortError");
+		return y(v(e, i));
+	} catch (n) {
+		if (t?.aborted) throw n;
+		return y(await b(e, t));
+	}
+}
+async function w(e, t) {
+	let n = await b(e, t);
 	if (n?.schema !== "speech_frames_game_v1" || !Array.isArray(n.frames)) throw Error("Некорректные грамматические рамки.");
 	return n;
 }
 // src/workshop-speech-worker.ts
-var x = globalThis, S = "", C;
-async function w(e) {
+var T = globalThis, E = "", D;
+async function O(e) {
 	let t = (t) => new URL(t, e).href, [n, r, i, a] = await Promise.all([
-		y(t("../../library.json")),
-		b(t("../../grammar-frames.json")),
-		v(t("../../semantic-graph.json")),
-		v(t("speech-preview.json"))
+		C(t("../../library.json")),
+		w(t("../../grammar-frames.json")),
+		b(t("../../semantic-graph.json")),
+		b(t("speech-preview.json"))
 	]);
 	if (a.version !== 1 || !/^[a-f0-9]{64}$/.test(a.source_sha256) || i.schema !== "semantic_game_graph_v1") throw Error("Некорректная версия речевого материала");
 	let o = {
@@ -787,16 +827,16 @@ async function w(e) {
 		words: n.length
 	};
 }
-x.onmessage = (e) => {
+T.onmessage = (e) => {
 	let t = e.data;
 	(async () => {
 		try {
-			(!C || S !== t.base || t.reload) && (S = t.base, C = w(t.base).catch((e) => {
-				throw C = void 0, e;
+			(!D || E !== t.base || t.reload) && (E = t.base, D = O(t.base).catch((e) => {
+				throw D = void 0, e;
 			}));
-			let e = await C;
+			let e = await D;
 			if (t.type === "init") {
-				x.postMessage({
+				T.postMessage({
 					id: t.id,
 					source: e.preview.source_sha256,
 					summary: e.preview.summary,
@@ -844,7 +884,7 @@ x.onmessage = (e) => {
 					};
 				})
 			}));
-			x.postMessage({
+			T.postMessage({
 				id: t.id,
 				...r,
 				items: i,
@@ -852,7 +892,7 @@ x.onmessage = (e) => {
 				mode: t.mode
 			});
 		} catch (e) {
-			x.postMessage({
+			T.postMessage({
 				id: t.id,
 				error: e instanceof Error ? e.message : String(e)
 			});
