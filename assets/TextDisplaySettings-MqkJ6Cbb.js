@@ -1,0 +1,1 @@
+import{At as e,Q as t}from"./themes-IQDyoOJX.js";import{l as n}from"./react-dom-EITNXEKV.js";var r=e();function i({l:e,setL:i}){return(0,r.jsx)(n,{className:`v-choice v-text-display-setting check text-display-setting`,kind:`switch`,label:`Разделить на слоги`,checked:!!t(e).splitSyllables,onChange:t=>i({...e,reading:{...e.reading,splitSyllables:t}})})}export{i as t};
