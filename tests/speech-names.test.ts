@@ -1,0 +1,27 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createSpeechConstructor} from '../src/speech-constructor.ts';
+import {createSpeechSemantics} from '../src/speech-semantics.ts';
+import type {Word} from '../src/material-types.ts';
+const w=(id:string,label:string,pos:string,extra:Partial<Word>={}):Word=>({id,label,partOfSpeech:pos,topic:null,subcategory:null,position:'',type:null,opposition:[],weight:100,images:null,...extra});
+const name=(id:string,label:string,family:string,gender:'masc'|'femn',style:'short'|'full'|'affectionate',forms:Record<string,string>)=>w(id,label,'noun',{weight:0,speechName:{family,gender,style,usage:'child_speech_participant'},gender:gender==='masc'?'м':'ж',grammar:{gender,animacy:'anim'},inflections:forms});
+test('names substitute only admitted human child roles with correct case and gender',()=>{
+ const child=w('child','ребёнок','noun',{gender:'м',inflections:{nomn_sing:'ребёнок',datv_sing:'ребёнку'}});
+ const boy=w('boy','мальчик','noun',{gender:'м',inflections:{nomn_sing:'мальчик'}});
+ const teacher=w('teacher','учитель','noun',{inflections:{nomn_sing:'учитель'}});
+ const t=name('t','Таня','Татьяна','femn','short',{nomn_sing:'Таня',datv_sing:'Тане'});
+ const tt=name('tt','Танечка','Татьяна','femn','affectionate',{nomn_sing:'Танечка',datv_sing:'Танечке'});
+ const v=name('v','Ваня','Иван','masc','short',{nomn_sing:'Ваня',datv_sing:'Ване'});
+ const action=w('give','дарить','verb',{inflections:{present_3sg:'дарит',past_masc:'дарил',past_femn:'дарила'}});
+ const thing=w('gift','книга','noun',{inflections:{accs_sing:'книгу'}});
+ const words=[child,boy,teacher,t,tt,v,action,thing];
+ const s=createSpeechSemantics(words);
+ assert.deepEqual(s.resolve('give',{role:'agent',allowed_entry_ids:['teacher']}),['teacher']);
+ assert.deepEqual(s.resolve('give',{role:'agent',allowed_entry_ids:['boy']}).sort(),['boy','v']);
+ assert.deepEqual(s.resolve('give',{role:'instrument',allowed_entry_ids:['child']}),['child']);
+ const f={id:'f',verb_id:'give',semantic_intent:'дарить',roles:[{role:'agent',case:'nom' as const,preposition:'',required:true,allowed_entry_ids:['child']},{role:'patient',case:'acc' as const,preposition:'',required:true,allowed_entry_ids:['gift']},{role:'recipient',case:'dat' as const,preposition:'',required:true,allowed_entry_ids:['child']}]};
+ const items=createSpeechConstructor(words,{schema:'speech_frames_game_v1',frames:[f]}).generate({kind:'sentence',limit:200}).items;
+ assert(items.some(x=>x.text==='Таня дарила книгу Ване.'));
+ assert(items.some(x=>x.text==='Ваня дарил книгу Тане.'));
+ assert(!items.some(x=>x.text.includes('Таня')&&x.text.includes('Танечке')));
+});

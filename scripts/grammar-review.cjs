@@ -8,8 +8,8 @@ const fs=require('node:fs'),crypto=require('node:crypto');
 const hash=x=>crypto.createHash('sha256').update(JSON.stringify(x)).digest('hex').slice(0,24);
 const cases=new Set(['nom','gen','dat','acc','ins','prep','none']);
 const sources=new Set(['constructicon','framebank','editorial']);
-const roleNames=new Set(['agent','patient','instrument','material','food','recipient','location','companion','destination','source','result','theme','experiencer','other']);
-const selectorTypes={agent:['typically_does','typical_voice'],instrument:['used_for'],patient:['typical_patient_of']};
+const roleNames=new Set(['agent','patient','instrument','material','food','recipient','location','companion','destination','source','result','theme','experiencer','manner','time','other']);
+const selectorTypes={"agent":["typically_does","typical_voice"],"instrument":["used_for"],"patient":["typical_patient_of"],"manner":["typical_manner_of"],"time":["typical_time_of"],"location":["typical_location_of"],"recipient":["typical_recipient_of"],"companion":["typical_companion_of"],"destination":["typical_destination_of"],"source":["typical_source_of"],"material":["typical_material_of"],"food":["typical_food_of"],"result":["typical_result_of"],"experiencer":["typical_experiencer_of"]};
 function candidateKey(r){
  return [r.source,r.source_record_id,r.candidate_type,r.entry_id||r.anchor_lemma].map(v=>v||'').join('|');
 }
@@ -23,6 +23,7 @@ function verifyFrame(frame, ids){
   if(!roleNames.has(role.role)||!cases.has(role.case))throw Error('Unknown semantic role or case');
   if(typeof role.preposition!=='string'||!/^[а-яё -]*$/i.test(role.preposition))throw Error('Invalid preposition');
   if(role.preposition&&role.case==='none')throw Error('Preposition requires case');
+  if(['manner','time'].includes(role.role)&&role.case!=='none')throw Error('Adverb roles require no case');
   if(typeof role.required!=='boolean')throw Error('Required flag missing');
   if(role.selector){
    if(role.allowed_entry_ids!==undefined)throw Error('Do not duplicate graph participants in a selector');

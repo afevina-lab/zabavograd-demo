@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "base_commit": "c940514a2e7c851602cc281c968f63bb4f4115d8",
+  "base_fingerprint": "6621efe8f84192c5c43ef6a9da4018ac2ededf8b509a866249a4e4c97547859a",
+  "speech": {
+    "run": 50007429908,
+    "artifact": 17101357127,
+    "branch": "57591c93d9dc06ad134d843a6c81e59e06bb1381",
+    "phonetics": "0890f03f10d63c86e9a843b41d27df1be10a5e64",
+    "source_entries": 4621,
+    "candidate_entries": 4752,
+    "candidate_fingerprint": "5903b6df51f4b9867859b2ffae203ec07d4c00c931e33abeed9fa76d38b829c2"
+  },
+  "older": [
+    {
+      "name": "category",
+      "base": "51c69d90d1de2e8e169e1dae8df696488d3eac36",
+      "head": "b4cbd7d7d94d3dfd444830db2c698a36b59c688b",
+      "fields": [
+        "categories"
+      ]
+    },
+    {
+      "name": "priority",
+      "base": "5bde25639f2b227004b70a8c6188fb474e12faac",
+      "head": "a34ecb382276bdfccbf52c0c7d5c27c587cb5502",
+      "fields": [
+        "translations"
+      ],
+      "relations": true
+    },
+    {
+      "name": "coverage",
+      "base": "5b9ed5f59e2ddb7514c66093df6641692dea9379",
+      "head": "459cc2e177855a2f64cbc4f122f9731bcd629471",
+      "fields": [
+        "categories",
+        "phonetic_tags",
+        "translations"
+      ],
+      "relations": true
+    },
+    {
+      "name": "game",
+      "base": "ddb3d9b30dde2cfacb2fd7cd184beb115367ccc0",
+      "head": "0836703e57adfa8b88968ea15ec668bbe20cc47f",
+      "fields": [],
+      "relations": true,
+      "frames": true
+    }
+  ],
+  "lexical": "d6ac8bf55ef777d1e05fd2ea0799400225406ba1",
+  "riddles": "f2b94b4240b4ae7237357d7887225c5c9bf6b811",
+  "numeric": "ceaa6abed077091428dedaa275ff388861985801"
+}

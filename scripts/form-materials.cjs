@@ -22,9 +22,10 @@ function formMaterialExporter(entries,exportVariant){
    const ownAge=explicit?age(explicit):numeric(metric?.aoa?.value)&&metric.aoa.status==='own_source_value'?metric.aoa.value:own?age(own):undefined;
    const acquisitionAge=numeric(ownAge)?ownAge:age(e);
    const profile=m.form_profiles?.[role]||m.form_profiles?.[metricRole],phonetic=own?.phonetic_tags?.data;
-   const tokens=phonetic?.sound_tokens||own?.machine_analysis?.phonetic?.sound_tokens||profile?.sound_tokens;
+   const ownProfile=profile?.form_label===label&&profile?.status==='automatic_candidate_needs_review'?profile:null;
+   const tokens=explicit?(phonetic?.sound_tokens||own?.machine_analysis?.phonetic?.sound_tokens||ownProfile?.sound_tokens):ownProfile?.sound_tokens||phonetic?.sound_tokens||own?.machine_analysis?.phonetic?.sound_tokens||profile?.sound_tokens;
    const score=explicit?explicit.selection?.base_weight:metric?.familiarity_score;
-   const candidate={label,weight:numeric(score)?score:own?.selection?.base_weight??e.selection?.base_weight??0,acquisitionAge,ageSource:numeric(ownAge)?'own':numeric(acquisitionAge)?'inherited':'unknown',phonemes:Array.isArray(tokens)&&tokens.length?tokens.map(t=>t==='й'?"й'":t):null,syllableCount:phonetic?.syllable_count??profile?.syllable_count,dataDisputed:own?generationData(own).disputed:undefined};
+   const candidate={label,weight:numeric(score)?score:own?.selection?.base_weight??e.selection?.base_weight??0,acquisitionAge,ageSource:numeric(ownAge)?'own':numeric(acquisitionAge)?'inherited':'unknown',phonemes:Array.isArray(tokens)&&tokens.length?tokens.map(t=>t==='й'?"й'":t):null,syllableCount:ownProfile?.syllable_count??phonetic?.syllable_count??profile?.syllable_count,dataDisputed:own?generationData(own).disputed:undefined};
    const previous=result[label];
    candidate.sounds=candidate.phonemes?soundIndex(label,candidate.phonemes,{approved:true}):undefined;
    candidate.letters=letterMap(label);
