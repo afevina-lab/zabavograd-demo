@@ -84,7 +84,11 @@ export function TaskTiles({levels,onExplore,onToggle,onBack}:{levels:Level[];onE
   }
   function track(event:Event){
    const e=event as PointerEvent;
-   if(e.pointerType==='mouse')schedule(e.clientX,e.clientY);
+   if(e.pointerType!=='mouse')return;
+   // Movement over the parent heading also counts as leaving the opening point.
+   const point=openedAt.current;
+   if(point&&Math.hypot(e.clientX-point.x,e.clientY-point.y)>=12)openedAt.current=null;
+   schedule(e.clientX,e.clientY);
   }
   // A stationary pointer can still be outside the next surviving branch.
   const point=exitPoint.current;
