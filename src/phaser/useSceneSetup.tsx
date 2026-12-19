@@ -31,7 +31,7 @@ export function useSceneSetup(kind:Kind,limits:ReturnType<typeof useGameLimits>,
  const required=kind==='eye'?size*2-1:kind==='odd'?size-1:7;
  const level=learning.gameDifficultyResolved??(learning.gameDifficulty===6?3:learning.gameDifficulty??3);
  const paths=[...(learning.categoryPaths||[]),...(learning.additional||[]).flatMap(rule=>rule.learning.mode==='lexical'?rule.learning.categoryPaths||[]:[])];
- const selected=paths.length?paths.map(p=>p.split('/').pop()).join(', '):taskName;
+ const selected=taskName||[...new Set(paths.map(p=>p.split('/').pop()))].slice(0,3).join(', ');
  const [name,tip]=games[kind];
  const title=kind==='odd'?['Третий лишний','Четвёртый лишний','Пятый лишний'][size-3]:name;
  const task=kind==='odd'?tip.replace('слово',images?'изображение':'слово')+' '+selected:tip;
@@ -58,7 +58,25 @@ export function useSceneSetup(kind:Kind,limits:ReturnType<typeof useGameLimits>,
   const selection=preview.length?Array.from(new Map(preview.slice(0,count).flatMap(step=>step.rows.flat()).map(w=>[w.id,w])).values()):source;
   return {faces:kind==='domino'?source:[],preview,selection};
  }
+ // A demonstration is never accepted as a selected task.
+ const example=useMemo(()=>{
+  if(problem!=='Выберите учебную задачу')return;
+  const items=unique(words.filter(w=>canSelectAutomatically(w)&&!w.aliasOf),images);
+  const sample=images?items:items.map(w=>({...w,variants:undefined}));
+  if(kind==='domino')return {faces:sample.slice(0,7)};
+  if(kind==='eye')return {step:generate(kind,sample.slice(0,required),[],size)[0]};
+  const groups=new Map<string,Word[]>();
+  for(const w of sample)for(const path of w.categories||[]){
+   if(!path.includes('/'))continue;
+   const group=groups.get(path)??[];
+   group.push(w);groups.set(path,group);
+   if(group.length===required){
+    const different=sample.find(other=>other.categories?.length&&!other.categories.some(c=>c===path||c.startsWith(path+'/')||path.startsWith(c+'/')));
+    if(different)return {step:generate(kind,group,[different],size)[0]};
+   }
+  }
+ },[problem,words,images,kind,required,size]);
  const prepared=useMemo(prepare,[pool,outside,problem,dots,size,count,revision,kind,learning]);
  return {kind,computer,players,level,opponentMode,setOpponent,theme,setTheme,words,filters,setFilters,learning,setLearning,limits,size,setSize,count,setCount,format,setFormat,
-  ...prepared,problem,title,task,selected,setTaskName,prepare,shuffle:()=>setRevision(n=>n+1)};
+  ...prepared,example,problem,title,task,selected,setTaskName,prepare,shuffle:()=>setRevision(n=>n+1)};
 }

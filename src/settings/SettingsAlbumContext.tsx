@@ -18,13 +18,13 @@ export const ConditionContext=createContext<{
 const Context=createContext<(AlbumPort&{material:MaterialDifficulty;materialFallback:boolean;play:Difficulty|null;chooseMaterial:(n:MaterialDifficulty)=>void;choosePlay:(n:Difficulty)=>void;taskSelected:()=>void;markManualGame:(field:'quantity'|'speed')=>void})|null>(null);
 export const useSettingsAlbum=()=>useContext(Context);
 export function SettingsAlbumProvider({port,children}:{port:AlbumPort;children:ReactNode}){
- const [levels,setLevels]=useState(()=>{const previous=selected.get(port.game),play=port.learning.gameDifficulty??previous?.play??(port.game==='maze'?3:null);return {material:port.learning.materialDifficulty??previous?.material??6,play,playResolved:play===null?null:play===6?(port.learning.gameDifficultyResolved??(previous?.play===6?previous.playResolved:null)??resolveGameDifficulty(6)):play};});
+ const [levels,setLevels]=useState(()=>{const previous=selected.get(port.route??port.game),play=port.learning.gameDifficulty??previous?.play??(port.game==='maze'?3:null);return {material:port.learning.materialDifficulty??previous?.material??6,play,playResolved:play===null?null:play===6?(port.learning.gameDifficultyResolved??(previous?.play===6?previous.playResolved:null)??resolveGameDifficulty(6)):play};});
  const manualGame=useRef({quantity:false,speed:false});
  const previousWords=useRef(port.words.length);
  const timer=useRef<{last:number|null;manual:boolean}>({last:null,manual:false});
  const [taskRevision,setTaskRevision]=useState(0),previousTask=useRef(0);
  useEffect(()=>{if(previousTask.current===taskRevision)return;previousTask.current=taskRevision;if(levels.material)port.setMaterialLevel(levels.material);if(levels.play)port.setGameProfile(gameRecommendations(port.game,levels.play,levels.playResolved??resolveGameDifficulty(levels.play)),manualGame.current);},[taskRevision]);
- useEffect(()=>{selected.set(port.game,levels)},[port.game,levels]);
+ useEffect(()=>{selected.set(port.route??port.game,levels)},[port.game,port.route,levels]);
  useEffect(()=>{const arrived=!previousWords.current&&port.words.length>0;previousWords.current=port.words.length;if(arrived&&taskRevision&&levels.play)port.setGameProfile(gameRecommendations(port.game,levels.play,levels.playResolved??resolveGameDifficulty(levels.play)),manualGame.current)},[port.words.length]);
  const actualLevel=port.learning.materialDifficulty??6;
  const fallbackKey=materialFallbackKey(port.selection||[],actualLevel,port.manualSelection||port.learning.selectionMode==='approved');

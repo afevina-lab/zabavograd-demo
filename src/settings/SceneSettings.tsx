@@ -1,4 +1,5 @@
 import {SamplePicker,viewOption,pictureOptions} from '../visual/compositions/SamplePicker.tsx';
+import {useSettingsAlbum} from './SettingsAlbumContext.tsx';
 import {useCallback} from 'react';
 import {SettingsFrame} from './GameSettings.tsx';
 import {SettingsWindow} from '../design-system/SettingsWindow.tsx';
@@ -17,10 +18,18 @@ import type {useSceneSetup} from '../phaser/useSceneSetup.tsx';
 import {WordBoard} from '../phaser/WordScene.tsx';
 import {Piece} from '../phaser/Domino.tsx';
 
+function ScenePicker({name,options}:{name:string;options:ReturnType<typeof pictureOptions>}){
+ const album=useSettingsAlbum();
+ return <SamplePicker name={name} options={options.map(option=>({
+  ...option,choose:()=>{if(/^\d/.test(option.label))album?.markManualGame('quantity');option.choose()}
+ }))}/>;
+}
+
 export function SceneSettings({setup:c,start}:{setup:ReturnType<typeof useSceneSetup>;start:()=>void}){
  const {kind,title,words,filters,setFilters,learning,setLearning,limits,size,setSize,count,setCount,format,setFormat,preview,selection,problem}=c;
  const config=limits.configuration;
  const accepts=useCallback((p:TaskPreset)=>acceptsSceneTask(kind,p),[kind]);
+ const step=c.example?.step??preview[0],faces=c.example?.faces??c.faces;
  const dots=format==='dots';
  const views=pictureOptions(format==='images',v=>setFormat(v?'images':'words'));
  const options=kind==='domino'?[viewOption('Картинки',format==='images',()=>setFormat('images')),viewOption('Слова',format==='words',()=>setFormat('words')),viewOption('Точки',dots,()=>setFormat('dots'))]:
@@ -43,10 +52,10 @@ export function SceneSettings({setup:c,start}:{setup:ReturnType<typeof useSceneS
   material:<section className="v-settings-section settings-block" data-setup-section="material">
    <MaterialSettings game="memory" words={words} f={filters} setF={part=>setFilters(f=>({...f,...part}))} l={learning} setL={setLearning}/>
   </section>,
-  sample:<div className="scene-sample" aria-label="Пример задания">{problem?<p>{problem}</p>:kind==='domino'?
-   <div className="bone-sample"><Piece bone={[1,2]} words={c.faces}/><Piece bone={[2,4]} words={c.faces}/></div>:
-   preview[0]&&<WordBoard kind={kind} pictures={format==='images'} step={preview[0]} disabled choose={()=>{}}/>}
-   <SamplePicker name={kind==='eye'?'Вид и количество элементов':kind==='domino'?'Вид костяшек':'Вид и размер группы'} options={options}/>
+  sample:<div className="scene-sample" aria-label="Пример задания">{problem&&!c.example?<p>{problem}</p>:kind==='domino'?
+   <div className="bone-sample"><Piece bone={[1,2]} words={faces}/><Piece bone={[2,4]} words={faces}/></div>:
+   step&&<WordBoard kind={kind} pictures={format==='images'} step={step} disabled choose={()=>{}}/>}
+   <ScenePicker name={kind==='eye'?'Вид и количество элементов':kind==='domino'?'Вид костяшек':'Вид и размер группы'} options={options}/>
   </div>,
   rules:<section className="v-settings-section settings-block" data-setup-section="rules">
    <GameSelect label="Материал на поле" value={format} onChange={setFormat}>

@@ -40,3 +40,9 @@
  .sudoku-palette .sudoku-choice,.sudoku-palette .sudoku-choice:has(.sudoku-symbol-text){width:100%;min-width:0;max-width:none;height:clamp(35px,calc((100cqh - 115px)/6),104px)}
  .sudoku-palette .sudoku-clear{min-width:0;font-size:12px;padding:2px}
 }
+
+.sudoku-choice{user-select:none;touch-action:none}
+.sudoku-choice *{pointer-events:none}
+.sudoku-palette:has([data-card-dragging]){overflow:visible}
+.sudoku-choice[data-card-dragging]{background:var(--ui-paper);box-shadow:0 6px 16px #0003}
+.sudoku-cell[data-card-drop-hover]{outline-color:var(--ui-accent);background:var(--ui-pale)}

@@ -1,3 +1,4 @@
+import {publicTopicPath,isDefaultOffTopic,vocabularyTopic} from '../settings/topic-navigation.ts';
 import type {Word} from '../material-types.ts';
 
 export const games={
@@ -64,11 +65,15 @@ function mixPoints<T>(values:T[],random:()=>number){
 // Compare taxonomy paths, not spelling. Descendants, ancestors and aliases
 // of the teaching category cannot serve as unambiguous counterexamples.
 export function oddCandidates(words:Word[],paths:string[],level:number){
- const targets=paths.map(p=>p.split('/'));
+ const topics=[...new Set(paths.map(publicTopicPath).filter((p):p is string=>!!p))];
+ if(!topics.length)return [];
+ const kinds=new Set(topics.map(vocabularyTopic));
+ const targets=topics.map(p=>p.split('/'));
  const ranked=new Map<number,Word[]>();
  for(const word of words){
   const memberships=word.categories?.length?word.categories:word.topic?[word.topic]:[];
-  const leaves=memberships.filter(p=>!memberships.some(other=>other.startsWith(p+'/')));
+  const leaves=memberships.filter(p=>!memberships.some(other=>other.startsWith(p+'/'))&&!isDefaultOffTopic(p))
+   .map(publicTopicPath).filter((p):p is string=>!!p&&kinds.has(vocabularyTopic(p)));
   if(!leaves.length)continue;
   let rank=0,ambiguous=false;
   for(const path of leaves){
