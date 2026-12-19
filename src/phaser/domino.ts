@@ -46,9 +46,11 @@ export function opponent(t:Table,level=3){
  const weight=(i:number)=>{
   const [a,b]=hand[i];
   const links=hand.filter(p=>p.includes(a)||p.includes(b)).length;
-  return level===1?0:level===2?a+b:a+b+(a===b?level:0)+(level>=4?links*(level-3):0);
+  return level<=2?a+b+(a===b?3:0):a+b+(a===b?level:0)+(level>=4?links*(level-3):0);
  };
- const best=moves.sort((a,b)=>weight(b.index)-weight(a.index))[0];
+ // A beginner keeps doubles and high pips, leaving the player more time.
+ const ranked=moves.sort((a,b)=>weight(b.index)-weight(a.index));
+ const best=level<=2?ranked.at(-1):level===3?ranked[Math.floor(ranked.length/2)]:ranked[0];
  return best?move(t,best.index,best.side):drawOrPass(t);
 }
 

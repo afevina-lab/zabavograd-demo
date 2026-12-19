@@ -56,7 +56,7 @@ function Chain({line,words,play,interactive}:{line:Bone[];words:Word[];play:(sid
   observer.observe(host.current!);return ()=>observer.disconnect();
  },[]);
  const {unit,tiles,ends}=chainLayout(line,bounds.w,bounds.h);
- return <div ref={host} className="domino-line" aria-label="Цепочка домино" style={{'--unit':unit+'px'} as CSSProperties}>
+ return <div ref={host} className="domino-line" data-drop-table="" aria-label="Цепочка домино" style={{'--unit':unit+'px'} as CSSProperties}>
   {line.map((bone,i)=>{
    const {vertical,reverse,left,top}=tiles[i];
    return <div className="bone-slot" data-vertical={vertical} key={[...bone].sort().join('-')} style={{left,top}}>
@@ -66,7 +66,7 @@ function Chain({line,words,play,interactive}:{line:Bone[];words:Word[];play:(sid
   {line.length?(['left','right'] as Side[]).map((side,i)=>
    <button type="button" className="domino-end" key={side} style={ends[i]} data-chain-end={side}
     aria-label={i?'В конец цепочки':'В начало цепочки'} disabled={!interactive} onClick={()=>play(side)}>+</button>):
-   <div className="domino-first" data-chain-end="right">Перетащи сюда первую костяшку</div>}
+   <div className="domino-first" data-chain-end="right" aria-label="Первая костяшка">+</div>}
  </div>;
 }
 export function Domino(props:Props){
@@ -82,10 +82,8 @@ export function Domino(props:Props){
   return ()=>{scene.current=null;game.destroy(true)};
  },[]);
  useEffect(()=>{select(undefined);setError('')},[t]);
- const [viewer,setViewer]=useState(0);
  const computerTurn=props.computer&&t.turn!==0;
- const pass=!props.computer&&t.turn!==viewer&&t.winner===undefined;
- const moves=possible(t),locked=blocked||computerTurn||pass;
+ const moves=possible(t),locked=blocked||computerTurn;
  const player=props.computer?0:t.turn;
  const drag=useCardDrag(locked);
  const drop=(i:number,side:Side)=>{
@@ -108,13 +106,23 @@ export function Domino(props:Props){
    drop(selected,side);
   }}/>
   <div className="domino-actions" aria-live="polite">
-   {pass?'Передайте устройство игроку '+(player+1):computerTurn?'Ход соперника…':!moves.length?<Button disabled={locked} onClick={()=>change(drawOrPass(t))}>{t.stock.length?'Взять с базара':'Пропустить ход'}</Button>:
+   {computerTurn?'Ход соперника…':!moves.length?<Button disabled={locked} onClick={()=>change(drawOrPass(t))}>{t.stock.length?'Взять с базара':'Пропустить ход'}</Button>:
     selected!==undefined?<>{(['left','right'] as Side[]).map(side=><Button key={side} disabled={locked} onClick={()=>scene.current?.play(selected,side)}>
      {side==='left'?'В начало · '+name(t.line[0][0]):'В конец · '+name(t.line[t.line.length-1][1])}
-    </Button>)}</>:error||(t.line.length?'Открытые концы · '+name(t.line[0][0])+' и '+name(t.line[t.line.length-1][1]):'Твой ход')}
+    </Button>)}</>:error}
   </div>
-  <div className="domino-hand">{pass?<Button onClick={()=>setViewer(player)}>Игрок {player+1} · показать костяшки</Button>:t.hands[player].map((bone,i)=>
-   <button data-playable={!locked&&props.level<=2&&moves.some(m=>m.index===i)||undefined} key={bone.join('-')} disabled={locked} aria-label={bone.map(name).join(' — ')} aria-pressed={selected===i} onPointerDown={e=>drag.begin(e,'[data-chain-end]',target=>drop(i,target.dataset.chainEnd as Side))}
+  <div className="domino-hand">{t.hands[player].map((bone,i)=>
+   <button data-playable={!locked&&props.level<=2&&moves.some(m=>m.index===i)||undefined} key={bone.join('-')} disabled={locked} aria-label={bone.map(name).join(' — ')} aria-pressed={selected===i} onPointerDown={e=>drag.begin(e,'[data-chain-end],[data-drop-table]',(target,event)=>{
+     const explicit=target.dataset.chainEnd as Side|undefined;
+     if(explicit)return drop(i,explicit);
+     const valid=moves.filter(m=>m.index===i);
+     if(valid.length===1)return drop(i,valid[0].side);
+     const distance=(side:Side)=>{
+      const rect=target.querySelector('[data-chain-end="'+side+'"]')?.getBoundingClientRect();
+      return rect?Math.hypot(rect.left+rect.width/2-event.clientX,rect.top+rect.height/2-event.clientY):Infinity;
+     };
+     drop(i,distance('left')<distance('right')?'left':'right');
+    })}
     onClick={()=>{if(!drag.suppressClick())choose(i)}}>
     <Piece bone={bone} words={words}/>
    </button>)}</div>

@@ -19,7 +19,22 @@ import {ReadingSettings} from './ReadingSettings.tsx';
 import {CategoryPicker} from './CategoryPicker.tsx';
 import {SavedMaterialSets} from './SavedMaterialSets.tsx';
 import {groups,initialLearning,type Learning} from './learning.ts';import {defaultFilters,type Filters,type Word} from './model.ts';
-export function MaterialSettings({game='memory',groupIndex=0,conditionTarget=true,words,f,setF,l,setL,nested=false,hideTask=false,textDisplayProvided=false,required=false,singleCategory=false,categoryOpen,onCategoryOpenChange,onCategorySelected}:{singleCategory?:boolean;categoryOpen?:boolean;onCategoryOpenChange?:(open:boolean)=>void;onCategorySelected?:()=>void;required?:boolean;game?:Mechanic;groupIndex?:number;conditionTarget?:boolean;words:Word[];f:Filters;setF:(v:Partial<Filters>)=>void;l:Learning;setL:(v:Learning)=>void;nested?:boolean;hideTask?:boolean;textDisplayProvided?:boolean}){const [usingSaved,setUsingSaved]=useState(false);const saved=useContext(SavedPickerContext),register=saved?.available;
+export function MaterialSettings(props:Parameters<typeof MaterialFields>[0]){
+ const {game,l,setL,nested}=props;
+ const source=l.riddleSource??l;
+ if(nested||(game!=='matching'&&game!=='transformations')||
+   !['automation','differentiation','search','structure','reading'].includes(source.mode)||
+   (source.contentKinds&&!source.contentKinds.includes('words')))return <MaterialFields {...props}/>;
+ const withRiddles=(next:Learning):Learning=>({...next,mode:'exercise',riddleSource:next,
+  exercise:{task:'riddles',game,presentation:l.exercise?.presentation??'image'}});
+ return <>
+  <GameSelect label="Задание" value={l.riddleSource?'riddles':'normal'} onChange={v=>setL(v==='riddles'?withRiddles(source):source)}>
+   <option value="normal">Слова</option><option value="riddles">Загадки по ответам</option>
+  </GameSelect>
+  <MaterialFields {...props} l={source} setL={next=>setL(l.riddleSource?withRiddles(next):next)}/>
+ </>;
+}
+function MaterialFields({game='memory',groupIndex=0,conditionTarget=true,words,f,setF,l,setL,nested=false,hideTask=false,textDisplayProvided=false,required=false,singleCategory=false,categoryOpen,onCategoryOpenChange,onCategorySelected}:{singleCategory?:boolean;categoryOpen?:boolean;onCategoryOpenChange?:(open:boolean)=>void;onCategorySelected?:()=>void;required?:boolean;game?:Mechanic;groupIndex?:number;conditionTarget?:boolean;words:Word[];f:Filters;setF:(v:Partial<Filters>)=>void;l:Learning;setL:(v:Learning)=>void;nested?:boolean;hideTask?:boolean;textDisplayProvided?:boolean}){const [usingSaved,setUsingSaved]=useState(false);const saved=useContext(SavedPickerContext),register=saved?.available;
  const supportsSaved=!nested&&game!=='sorting'&&!hideTask;
  useEffect(()=>{if(supportsSaved&&register){register(true);return ()=>register(false)}},[supportsSaved,register]);
  const [editing,setEditing]=useState<number|null>(null);
@@ -43,7 +58,7 @@ export function MaterialSettings({game='memory',groupIndex=0,conditionTarget=tru
 {!nested&&conditionTarget&&picker?.host&&l.mode!=='math'&&l.mode!=='exercise'&&createPortal(
  <div className="v-material-editor-links">
   {picker.target}
-  {(['automation','differentiation'].includes(l.mode)||l.mode==='reading'&&(l.contentKinds??['words']).includes('words'))&&<SyllableStructurePicker filters={f} words={words} onChange={setF}/>}
+  {(l.mode==='reading'&&(l.contentKinds??['words']).includes('words'))&&<SyllableStructurePicker filters={f} words={words} onChange={setF}/>}
   <RuleHeading label="Добавить условие" add={()=>picker.open(add)}/>
   <div className="v-rule-choices">
    {l.additional?.map((rule,i)=><RuleChip key={i} label={rule.title||'Условие '+(i+1)}

@@ -2,7 +2,7 @@ import {CardArtwork} from '../CardArtwork.tsx';
 import {Game,Scene,Scale,AUTO} from 'phaser';
 import {useEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
-import {CardButton,CardSurface} from '../visual/primitives/Card.tsx';
+import {CardButton} from '../visual/primitives/Card.tsx';
 import {FitCopy} from '../visual/primitives/FitCopy.tsx';
 import {fittedGrid} from '../visual/games/geometry.ts';
 import {scatter,type Kind,type Step} from './wordRounds.ts';
@@ -54,13 +54,13 @@ class WordScene extends Scene{
   step.rows.forEach((row,r)=>{
    const cx=eye&&!portrait?bw*(r+.5):w/2,cy=eye&&portrait?bh*(r+.5):h/2;
    const side=Math.max(1,Math.min(bw,bh)-8);
-   const area=side*.82;
+   const area=side*.98;
    const points=eye?scatter(area,area,area*.48,Math.random,row.length):[];
    if(eye){
     const node=document.createElement('div');this.nodes.push(node);
     node.className='eye-sheet';node.style.width=side+'px';node.style.height=side+'px';
     this.add.dom(cx,cy,node).setDepth(-1);
-    tiles.push({node,r,c:-1,id:'',label:'',step});
+    node.setAttribute("aria-hidden","true");
    }
    row.forEach((word,c)=>{
     const i=c,line=Math.floor(i/grid.columns);
@@ -99,7 +99,7 @@ export function WordBoard(props:Props){
  useEffect(()=>{if(wrong){const t=setTimeout(()=>setWrong(undefined),500);return ()=>clearTimeout(t)}},[wrong]);
  return <div ref={host} className="word-board">
   {tiles.map(tile=>{
-   if(tile.c<0)return createPortal(<CardSurface aria-hidden="true"/>,tile.node,'sheet-'+tile.r);
+
    const image=tile.step.rows[tile.r][tile.c].variants?.[0];
    const face=props.pictures&&image?<CardArtwork image={image} label={tile.label}/>:<FitCopy game>{tile.label}</FitCopy>;
    const choose=()=>{

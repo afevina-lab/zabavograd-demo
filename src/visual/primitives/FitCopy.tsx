@@ -28,9 +28,11 @@ export function FitCopy({children,game=false,nowrap=false,classNames}:{children:
    if(game){
     if(availableWidth<=0||availableHeight<=0)return;
     inner.style.whiteSpace=nowrap||!inner.textContent?.trim().includes(' ')?'nowrap':'normal';
-    let low=1,high=Math.max(availableWidth,availableHeight),best=1;
-    for(let i=0;i<TYPE_POLICY.precision;i++){const size=(low+high)/2;inner.style.fontSize=size+'px';if(inner.scrollWidth<=availableWidth+.5&&inner.scrollHeight<=Math.min(availableHeight,size*TYPE_POLICY.gameLineHeight*TYPE_POLICY.gameLines)+.5){best=size;low=size;}else high=size;}
-    inner.style.fontSize=Math.floor(best)+'px';synchronize(outer,inner,Math.floor(best));return;
+    const prose=(inner.textContent?.length??0)>32&&inner.textContent?.includes(' ');
+    const lines=prose?Infinity:TYPE_POLICY.gameLines;
+    let low=1,high=prose?32:Math.max(availableWidth,availableHeight),best=1;
+    for(let i=0;i<TYPE_POLICY.precision;i++){const size=(low+high)/2;inner.style.fontSize=size+'px';if(inner.scrollWidth<=availableWidth+.5&&inner.scrollHeight<=Math.min(availableHeight,size*TYPE_POLICY.gameLineHeight*lines)+.5){best=size;low=size;}else high=size;}
+    inner.style.fontSize=Math.floor(best)+'px';if(!prose)synchronize(outer,inner,Math.floor(best));return;
    }
    for(let size=TYPE_POLICY.previewMax;size>=TYPE_POLICY.previewMin;size--){
     inner.style.fontSize=size+'px';

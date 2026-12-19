@@ -1,3 +1,5 @@
+import {WordPicker} from '../WordPicker.tsx';
+import {IconButton} from '../visual/primitives/Buttons.tsx';
 import {SamplePicker,viewOption,pictureOptions} from '../visual/compositions/SamplePicker.tsx';
 import {useSettingsAlbum} from './SettingsAlbumContext.tsx';
 import {useCallback} from 'react';
@@ -75,7 +77,8 @@ export function SceneSettings({setup:c,start}:{setup:ReturnType<typeof useSceneS
   </section>,
   task:<p>{c.task}</p>,
   appearance:<section className="v-settings-section settings-block" data-setup-section="appearance"><ThemePicker theme={c.theme} setTheme={c.setTheme}/></section>,
-  footer:<><SetupPreview message={problem||undefined} actions={<button type="button" className="v-control-button v-button" onClick={c.shuffle}>Перемешать</button>}>
+  footer:<><SetupPreview message={problem||undefined} actions={<><IconButton label="Перемешать состав" icon="Shuffle" onClick={c.shuffle} disabled={dots}/>
+    {!dots&&<WordPicker words={c.editable} selected={learning.approvedWordIds??selection.filter(w=>c.editable.some(v=>v.id===w.id)).map(w=>w.id)} max={kind==='domino'?7:100} onConfirm={ids=>setLearning(l=>({...l,selectionMode:ids.length?'approved':undefined,approvedWordIds:ids}))}/>}</>}>
    <MaterialSummary items={dots?[]:selection.map(w=>({label:w.label}))}/>
   </SetupPreview><button className="v-control-button v-button v-button--primary primary" data-size="launch" disabled={!!problem} onClick={start}>Начать игру</button></>
  }}/>
