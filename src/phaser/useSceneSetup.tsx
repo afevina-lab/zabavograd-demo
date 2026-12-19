@@ -40,6 +40,11 @@ export function useSceneSetup(kind:Kind,limits:ReturnType<typeof useGameLimits>,
   const source=learningPool(words,filters,learning);
   return unique(images?source:source.map(w=>({...w,label:readingLabel(w.label,learning),variants:undefined})),images);
  },[words,filters,learning,images,dots,taskName]);
+ const editable=useMemo(()=>{
+  if(dots)return [];
+  const all=learning.mode==='any'?words:learningPool(words,filters,{...learning,selectionMode:undefined,approvedWordIds:undefined},false);
+  return unique(all,images);
+ },[words,filters,learning,dots,images]);
  const outside=useMemo(()=>{
   if(kind!=='odd'||!pool.length)return [];
 
@@ -78,5 +83,5 @@ export function useSceneSetup(kind:Kind,limits:ReturnType<typeof useGameLimits>,
  },[problem,words,images,kind,required,size]);
  const prepared=useMemo(prepare,[pool,outside,problem,dots,size,count,revision,kind,learning]);
  return {kind,computer,players,level,opponentMode,setOpponent,theme,setTheme,words,filters,setFilters,learning,setLearning,limits,size,setSize,count,setCount,format,setFormat,
-  ...prepared,example,problem,title,task,selected,setTaskName,prepare,shuffle:()=>setRevision(n=>n+1)};
+  ...prepared,editable,example,problem,title,task,selected,setTaskName,prepare,shuffle:()=>setRevision(n=>n+1)};
 }

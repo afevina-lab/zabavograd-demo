@@ -1,10 +1,10 @@
 import {useEffect,useRef,useId,useState,type ReactNode} from 'react';
 
 type HoverPanelProps={
- name:string;triggerClass:string;triggerContent?:ReactNode;
+ hover?:boolean;name:string;triggerClass:string;triggerContent?:ReactNode;
  panelClass:string;panelLabel:string;children:(close:()=>void)=>ReactNode;
 };
-export function HoverPanel({name,triggerClass,triggerContent,panelClass,panelLabel,children}:HoverPanelProps){
+export function HoverPanel({hover=true,name,triggerClass,triggerContent,panelClass,panelLabel,children}:HoverPanelProps){
  const id=useId(),trigger=useRef<HTMLButtonElement>(null),panel=useRef<HTMLDivElement>(null);
  const delay=useRef<number|undefined>(undefined),[open,setOpen]=useState(false);
  const cancel=()=>window.clearTimeout(delay.current);
@@ -40,12 +40,12 @@ export function HoverPanel({name,triggerClass,triggerContent,panelClass,panelLab
  }
  return <>
   <button type="button" className={triggerClass} aria-label={name} ref={trigger} aria-expanded={open} aria-controls={id}
-   onPointerEnter={e=>{cancel();if(e.pointerType==='mouse')delay.current=window.setTimeout(show,160)}}
-   onPointerLeave={e=>{cancel();if(e.pointerType==='mouse')delay.current=window.setTimeout(close,240)}}
+   onPointerEnter={e=>{cancel();if(hover&&e.pointerType==='mouse')delay.current=window.setTimeout(show,160)}}
+   onPointerLeave={e=>{cancel();if(hover&&e.pointerType==='mouse')delay.current=window.setTimeout(close,240)}}
    onClick={e=>{e.preventDefault();e.stopPropagation();if(open&&e.detail===0)close();else show()}}>{triggerContent}</button>
   <div ref={panel} id={id} role="group" aria-label={panelLabel} className={panelClass} popover="auto"
    onToggle={e=>setOpen(e.newState==='open')} onPointerEnter={cancel}
-   onPointerLeave={e=>{cancel();if(e.pointerType==='mouse')delay.current=window.setTimeout(()=>{if(!panel.current?.querySelector(':active,select:focus'))close()},240)}}
+   onPointerLeave={e=>{cancel();if(hover&&e.pointerType==='mouse')delay.current=window.setTimeout(()=>{if(!panel.current?.querySelector(':active,select:focus'))close()},240)}}
    onKeyDown={e=>{if(e.key==='Escape'){close();trigger.current?.focus()}}}>
    {children(close)}
   </div>

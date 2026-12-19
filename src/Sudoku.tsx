@@ -1,3 +1,5 @@
+import {FitCopy} from './visual/primitives/FitCopy.tsx';
+import {playGameSound} from './design-system/game-audio.ts';
 import {SettingsFrame} from './settings/GameSettings.tsx';
 import {acceptsSceneTask} from './settings/sceneTasks.ts';
 import type {TaskPreset} from './task-presets.ts';
@@ -40,7 +42,7 @@ import {generateSudoku,findSudokuLastGap,canPlaceSudoku,isSudokuComplete,sudokuB
 const difficulties:Record<SudokuDifficulty,string>={easy:'Простой',medium:'Средний',hard:'Посложнее'};
 const cellCount=(grid:number[][])=>grid.flat().filter(Boolean).length;
 function MaterialSymbol({word,pictures,caption=false}:{word:Word;pictures:boolean;caption?:boolean}){
- return pictures&&word.variants?.[0]?<><CardArtwork image={word.variants[0]} label={word.label}/>{caption&&<small>{word.label}</small>}</>:<span className="sudoku-symbol-text">{word.label}</span>;
+ return pictures&&word.variants?.[0]?<><CardArtwork image={word.variants[0]} label={word.label}/>{caption&&<small><FitCopy game>{word.label}</FitCopy></small>}</>:<span className="sudoku-symbol-text">{word.label}</span>;
 }
 export function Sudoku(){
  const[theme,setTheme]=useTheme(),{words:allWords,error:libraryError}=useLibrary();
@@ -72,7 +74,7 @@ const {words:library,omit,restore}=useMaterialOmissions(allWords,learning);
  const fresh=useFreshRound(()=>{setManual(null);setShuffleKey(k=>k+1)},begin,false);
  function begin(){
   if(selected.length!==size)return;
-  limits.reset();enterGameViewport();const next=generateSudoku(size,difficulty);setPuzzle(next);setGrid(next.grid.map(row=>[...row]));setSelectedCell(null);setHintCell(null);setConflicts([]);setNotice('Перетащи элемент в пустую клетку или выбери клетку и нажми на элемент.');setPaused(false);setComplete(false);setStarted(true);
+  limits.reset();enterGameViewport();const next=generateSudoku(size,difficulty);setPuzzle(next);setGrid(next.grid.map(row=>[...row]));setSelectedCell(null);setHintCell(null);setConflicts([]);setNotice('');setPaused(false);setComplete(false);setStarted(true);
  }
  function reset(){setStarted(false);setPaused(false);setComplete(false);setPuzzle(null);setSelectedCell(null);setHintCell(null);setConflicts([]);setNotice('');}
  const runtime=usePlayScene("sudoku");
@@ -82,11 +84,11 @@ const {words:library,omit,restore}=useMaterialOmissions(allWords,learning);
   const [row,column]=cell;setSelectedCell(cell);if(puzzle.grid[row][column])return;
   const value=index+1;
   if(!canPlaceSudoku(grid,size,row,column,value)){
-   setConflicts([`${row}-${column}`]);setNotice('Этот элемент уже есть в строке, столбце или блоке. Попробуй другой.');return;
+   playGameSound('wrong');setConflicts([`${row}-${column}`]);setNotice('Этот элемент уже есть в строке, столбце или блоке. Попробуй другой.');return;
   }
   const next=grid.map(line=>[...line]);next[row][column]=value;setGrid(next);setConflicts([]);setHintCell(null);
-  if(isSudokuComplete(next,puzzle.solution)){setComplete(true);setPaused(true);setNotice('');}
-  else setNotice('Хорошо! Ищи следующую строку, столбец или блок с одной пустой клеткой.');
+  if(isSudokuComplete(next,puzzle.solution)){playGameSound('win');setComplete(true);setPaused(true);setNotice('');}
+  else {playGameSound('match');setNotice('')}
  }
  function clearCell(){
   if(!puzzle||!selectedCell)return;const [row,column]=selectedCell;if(puzzle.grid[row][column])return;

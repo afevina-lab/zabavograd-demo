@@ -7,6 +7,18 @@ export function soundAsset(event:string,theme:ThemeId='neutral',streak=1){
  if(event==='match')return `combo-${Math.max(1,Math.min(8,streak))}.mp3`;
  return ({window:'window.mp3',wrong:'wrong.mp3',lose:'failure.mp3',win:'success.mp3'} as Record<string,string>)[event]||(theme==='space'?'click-space.mp3':'click.mp3');
 }
+let context:AudioContext|undefined;
+function moveTone(){
+ try{
+  context??=new AudioContext();
+  const c=context;
+  if(c.state==='suspended')void c.resume().catch(()=>{});
+  const tone=c.createOscillator(),gain=c.createGain(),now=c.currentTime;
+  tone.type='sine';tone.frequency.setValueAtTime(340,now);tone.frequency.exponentialRampToValueAtTime(620,now+.085);
+  gain.gain.setValueAtTime(.001,now);gain.gain.exponentialRampToValueAtTime(.07,now+.012);gain.gain.exponentialRampToValueAtTime(.001,now+.105);
+  tone.connect(gain).connect(c.destination);tone.start(now);tone.stop(now+.11);
+ }catch{/* Audio is optional on older browsers. */}
+}
 export function playGameSound(event:string,theme:ThemeId='neutral',allowed=true){
  if(event==='deal'){resetSoundCombo();return}
  // UI clicks are owned by the shared interaction listener.
@@ -14,6 +26,7 @@ export function playGameSound(event:string,theme:ThemeId='neutral',allowed=true)
  if(event==='match')combo++;if(event==='wrong'||event==='lose')combo=0;
  lastSemantic=performance.now();
  if(!enabled||!allowed)return;
+ if(event==='move'){moveTone();return}
  const a=new Audio(import.meta.env.BASE_URL+'assets/audio/'+soundAsset(event,theme,combo));a.volume=.4;void a.play().catch(()=>{});
  window.dispatchEvent(new CustomEvent('zg:audio',{detail:{event,asset:soundAsset(event,theme,combo)}}));
 }

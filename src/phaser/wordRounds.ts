@@ -34,25 +34,28 @@ export function generate(kind:Exclude<Kind,'domino'>,pool:Word[],outside:Word[],
 
 // Conservative axis-aligned bounds include the corners after rotation.
 export function scatter(width:number,height:number,preferred:number,random=Math.random,count=4){
- const base=Math.max(1,Math.min(preferred,Math.min(width,height)*.76/Math.sqrt(count)));
+ const rows:Record<number,number[]>={3:[1,2],4:[2,2],5:[2,3],6:[2,2,2],7:[2,3,2],8:[3,2,3]};
+ const counts=[...(rows[count]??[count])];
+ if(random()<.5)counts.reverse();
+ const transpose=random()<.5;
  const points:{x:number;y:number;size:number;angle:number}[]=[];
- for(let attempt=0;attempt<12;attempt++){
-  points.length=0;
-  for(let n=0;n<100&&points.length<count;n++){
-   const size=base*(1-.28*points.length/(count-1))*(1-attempt*.016);
-   const extent=size*1.17;
-   const x=(random()-.5)*(width-extent),y=(random()-.5)*(height-extent);
-   if(points.every(p=>Math.max(Math.abs(p.x-x),Math.abs(p.y-y))>=(size+p.size)*.585))
-    points.push({x,y,size,angle:random()*16-8});
+ const radius=Math.min(width,height)/2;
+ let y=0;
+ for(const n of counts){
+  const sizes=mixPoints(Array.from({length:n},(_,i)=>(1-.24*i/Math.max(1,n-1))*(.91+.09*random())),random);
+  const height=Math.max(...sizes)*1.15;
+  let x=-sizes.reduce((a,b)=>a+b,0)*.575+(random()-.5)*.11;
+  for(const size of sizes){
+   const dx=x+size*.575,dy=y+height/2+(random()-.5)*(height-size*1.15);
+   points.push({x:transpose?dy:dx,y:transpose?dx:dy,size,angle:random()*16-8});
+   x+=size*1.15;
   }
-  if(points.length===count)return mixPoints(points,random);
+  y+=height;
  }
- const cols=Math.ceil(Math.sqrt(count*width/height)),rows=Math.ceil(count/cols);
- const unit=Math.min(width/cols,height/rows,preferred);
- return mixPoints(Array.from({length:count},(_,i)=>({
-  x:(i%cols+.5)*width/cols-width/2,y:(Math.floor(i/cols)+.5)*height/rows-height/2,
-  size:unit*(.82-.16*i/count),angle:random()*16-8
- })),random);
+ for(const p of points){if(transpose)p.x-=y/2;else p.y-=y/2}
+ const extent=Math.max(...points.map(p=>Math.hypot(Math.abs(p.x)+p.size*.573,Math.abs(p.y)+p.size*.573)));
+ const scale=Math.min(radius*.98/extent,preferred);
+ return mixPoints(points.map(p=>({...p,x:p.x*scale,y:p.y*scale,size:p.size*scale})),random);
 }
 function mixPoints<T>(values:T[],random:()=>number){
  for(let i=values.length-1;i>0;i--){

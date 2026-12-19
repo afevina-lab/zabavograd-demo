@@ -1,5 +1,5 @@
 .word-task{position:absolute;inset:1% 3% auto;margin:auto;background:var(--ui-paper);color:var(--ui-text);padding:6px 12px;width:fit-content;max-width:92%;border-radius:16px;text-align:center;font-weight:700;font-size:clamp(14px,2vw,22px)}
-.word-board{position:absolute;inset:max(15%,64px) 2% 2%;overflow:hidden}
+.word-board{position:absolute;inset:2%;overflow:hidden}
 .word-tile>:is(.v-card,.v-card-surface){height:100%;width:100%;aspect-ratio:auto}
 
 .scene-sample{position:relative;width:100%;height:clamp(124px,23vh,310px);display:grid;place-items:center;text-align:center}
@@ -21,7 +21,7 @@
 .word-tile.scene-hit::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:50%;box-shadow:0 -1em 0 -.3em var(--ui-frame-light),1em 0 0 -.3em var(--ui-positive),0 1em 0 -.3em var(--ui-accent),-1em 0 0 -.3em var(--ui-frame-light);animation:scene-hit .33s ease-out both}
 @keyframes scene-hit{from{transform:scale(.55);opacity:1}to{transform:scale(1.3);opacity:0}}
 
-.eye-sheet>.v-card-surface{width:100%;height:100%;aspect-ratio:1}
+.eye-sheet{box-sizing:border-box;border-radius:50%;background:radial-gradient(circle at 38% 30%,var(--ui-paper) 40%,color-mix(in srgb,var(--ui-paper) 80%,var(--ui-pale)));box-shadow:inset 0 0 0 3px var(--ui-frame-base),inset 0 0 0 6px var(--ui-frame-light),0 3px 6px #0002}
 .scene-sample>.v-face-trigger{pointer-events:auto}
 .scene-sample>.v-face-menu{overflow-y:auto;max-height:min(65dvh,410px)}
 

@@ -49,6 +49,7 @@ test('Rotated cards fit and stay apart, including fallback',()=>{
   assert.equal(points.length,4);assert.ok(new Set(points.map(p=>p.size)).size>1);assert.ok(points.every(p=>Math.abs(p.angle)<=8));
   for(const [i,p] of points.entries()){
    const extent=p.size*1.14;
+   assert.ok(Math.hypot(Math.abs(p.x)+extent/2,Math.abs(p.y)+extent/2)<=Math.min(w,h)/2);
    assert.ok(Math.abs(p.x)*2+extent<=w&&Math.abs(p.y)*2+extent<=h);
    for(const q of points.slice(i+1))assert.ok(Math.max(Math.abs(p.x-q.x),Math.abs(p.y-q.y))>=(p.size+q.size)*.57);
   }
@@ -89,4 +90,15 @@ test('Pass-and-play uses each seat and ends even if the table blocks',()=>{
   }
   assert.equal(seen.size,players);assert.notEqual(t.winner,undefined);
  }
+});
+
+import {longStructure,structureRows} from '../src/syllable-structure.ts';
+test('The matrix retains canonical IDs and splits the long-word column by structure',()=>{
+ assert.deepEqual(structureRows.flatMap(([, ...cells])=>cells).filter(Boolean).sort((a,b)=>a-b),Array.from({length:14},(_,i)=>i+1));
+ assert.equal(longStructure('молоко'),-1);
+ assert.equal(longStructure('черепаха'),-1);
+ assert.equal(longStructure('математика'),0);
+ assert.equal(longStructure('бегемотики'),0);
+ assert.equal(longStructure('велосипедик'),1);
+ assert.equal(longStructure('электричество'),4);
 });

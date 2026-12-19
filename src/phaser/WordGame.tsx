@@ -1,3 +1,4 @@
+import {playGameSound,useGameSoundOutcome} from '../design-system/game-audio.ts';
 import {useSetting} from '../gamePreferences.tsx';
 import {useSceneSetup} from './useSceneSetup.tsx';
 import {SceneSettings} from '../settings/SceneSettings.tsx';
@@ -36,6 +37,7 @@ export default function WordGame({kind}:{kind:Kind}){
   setNotice('');setIndex(0);setErrors(0);setPaused(false);limits.reset();
  }
  const settings=()=>{setTable(undefined);setSteps([]);setPaused(false)};
+ useGameSoundOutcome(won?'win':limits.lost?'lose':null);
  const blocked=paused||won||!!limits.lost;
  return <GameScreen theme={theme} active={playing}>
   {!playing?<SceneSettings setup={setup} start={()=>launch(true)}/>:<>
@@ -45,14 +47,16 @@ export default function WordGame({kind}:{kind:Kind}){
    <GameStage theme={theme} celebrate={won} overlay={blocked&&<GameDialog title={paused?'Пауза':limits.lost||(domino?(table?.winner===-1?'Ничья':!setup.computer?'Выиграл игрок '+((table?.winner??0)+1):table?.winner===0?'Ты выиграл!':'Выиграл соперник'):'Готово!')}
     description={domino?'Победы по игрокам · '+wins.join(' / '):'Выполнено заданий — '+index+' из '+count} stars={paused?undefined:limits.stars(domino?(setup.computer?wins[0]:Math.max(...wins)):index,count+errors)}
     onContinue={paused?()=>setPaused(false):undefined} onSettings={settings} onRepeat={()=>launch(false)} onNew={()=>launch(true)}/>}>
-    {domino?<Domino key={Math.min(index,count-1)} computer={setup.computer} level={setup.level} table={table!} words={labels} blocked={blocked} mistake={id=>limits.mistake(1,index+'-'+id)} change={next=>{
+    {domino?<Domino key={Math.min(index,count-1)} computer={setup.computer} level={setup.level} table={table!} words={labels} blocked={blocked} mistake={id=>{playGameSound('wrong',theme);limits.mistake(1,index+'-'+id)}} change={next=>{
+     playGameSound(next.line.length>table!.line.length&&(!setup.computer||!table!.turn)?'match':'move',theme);
      setTable(next);
      if(next.winner===undefined)return;
      setWins(prev=>prev.map((n,i)=>n+Number(next.winner===i)));
      setIndex(index+1);
      if(index+1<count)setTable(tables[index+1]);
-    }}/>:<><div className="word-task" aria-live="polite">{notice||task}</div>
+    }}/>:<>{notice&&<div className="word-task" role="status">{notice}</div>}
     <WordBoard pictures={format==='images'} kind={kind} step={steps[Math.min(index,count-1)]} disabled={blocked} choose={(correct,id)=>{
+     playGameSound(correct?'match':'wrong',theme);
      if(correct){setIndex(index+1);setNotice('')}
      else{limits.mistake(1,index+'-'+id);setErrors(n=>n+1);setNotice('Попробуй ещё раз')}
     }}/></>}

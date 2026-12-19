@@ -1,3 +1,4 @@
+import {longStructure} from './syllable-structure.ts';
 import {matchesTopicSelection} from './settings/topic-navigation.ts';
 import {withinMaterialLevel} from './material-eligibility.ts';
 import {attachMaterialProfile,materialLevel,type MaterialDifficulty} from './material-difficulty-profile.ts';
@@ -14,7 +15,7 @@ export const positions=['начало','середина','конец','посл
 export type SoundOccurrence=MaterialSoundOccurrence;
 export type SoundPreference='exclude'|'neutral'|'prefer';
 export type SoundRule={allowAssimilation?:boolean;allowLetterMismatch?:boolean;allowWrittenTarget?:boolean;repeatPreference?:SoundPreference;clusterPreference?:SoundPreference;positions:string[];clusters:string[]|null;clusterDirections?:('before'|'after')[];atLeastTwo?:boolean;excludeMultiple?:boolean;searchClusters?:'any'|'only'|'without'};
-export type Learning={distractorMode?:'similar'|'varied';gameDifficulty?:1|2|3|4|5|6;gameDifficultyResolved?:1|2|3|4|5;materialDifficulty?:MaterialDifficulty;math?:Partial<MathSettings>;targetSlots?:Partial<Record<Pattern,number[]>>;reading?:Partial<ReadingOptions>;contentKinds?:ContentKind[];syllablePatterns?:Pattern[];syllableChainLength?:number;categoryPaths?:string[];categoryPathsExact?:boolean;exercise?:ExerciseOptions;mode:'exercise'|'any'|'lexical'|'automation'|'differentiation'|'structure'|'search'|'reading'|'math';searchTarget?:'sound'|'letter';sounds:string[];rules:Record<string,SoundRule>;preferShared:boolean;sharedSoundPreference?:SoundPreference;excludedSounds?:string[];exclusionsEdited?:boolean;topics?:string[];subtopics?:Record<string,string[]>;additional?:{learning:Learning;filters:Filters;title?:string}[];exclusions?:{learning:Learning;filters:Filters;excludeBy?:'topic'|'letter'|'sound'|'structure'}[];selectionMode?:'automatic'|'approved';approvedWordIds?:string[]};
+export type Learning={riddleSource?:Learning;distractorMode?:'similar'|'varied';gameDifficulty?:1|2|3|4|5|6;gameDifficultyResolved?:1|2|3|4|5;materialDifficulty?:MaterialDifficulty;math?:Partial<MathSettings>;targetSlots?:Partial<Record<Pattern,number[]>>;reading?:Partial<ReadingOptions>;contentKinds?:ContentKind[];syllablePatterns?:Pattern[];syllableChainLength?:number;categoryPaths?:string[];categoryPathsExact?:boolean;exercise?:ExerciseOptions;mode:'exercise'|'any'|'lexical'|'automation'|'differentiation'|'structure'|'search'|'reading'|'math';searchTarget?:'sound'|'letter';sounds:string[];rules:Record<string,SoundRule>;preferShared:boolean;sharedSoundPreference?:SoundPreference;excludedSounds?:string[];exclusionsEdited?:boolean;topics?:string[];subtopics?:Record<string,string[]>;additional?:{learning:Learning;filters:Filters;title?:string}[];exclusions?:{learning:Learning;filters:Filters;excludeBy?:'topic'|'letter'|'sound'|'structure'}[];selectionMode?:'automatic'|'approved';approvedWordIds?:string[]};
 export const initialLearning:Learning={materialDifficulty:6,mode:'any',sounds:[],rules:{},preferShared:false,excludedSounds:[]};
 export const defaultSoundRule=(mode:Learning['mode']):SoundRule=>({
   positions:mode==='search'?['начало','середина','конец']:['начало','середина','конец','после согласного','перед согласным'],
@@ -114,7 +115,8 @@ export function containsExcludedSound(w:Word,sound:string):boolean{
 }
 export function matchesMaterial(w:Word,f:Filters,l:Learning,applyDifficulty=true):boolean {
  if(w.syllableParts?.length)return ['reading','automation','differentiation'].includes(l.mode)&&contentKinds(l).includes('syllables')&&w.syllableParts.length===syllableChainLength(l)&&w.syllableParts.every(part=>matchesMaterial(part,f,l,applyDifficulty));
- const structure=w.type===null?f.untyped:f.types.includes(w.type);
+ const long=f.longStructures?longStructure(w.label):-1;
+ const structure=long>=0?f.longStructures!.includes(long):w.type===null?f.untyped:f.types.includes(w.type);
  const topics=l.topics??(f.topic?[f.topic]:[]);
  const lexical=l.categoryPaths!==undefined?matchesTopicSelection(w.categories,l.categoryPaths!,l.categoryPathsExact):topics.length>0&&topics.some(t=>w.topic===t&&(!l.subtopics?.[t]?.length||l.subtopics[t].includes(w.subcategory||'')));
  const contentAllowed=['reading','automation','differentiation'].includes(l.mode)?contentKinds(l).includes(w.materialKind||'words')&&(w.materialKind!=='syllables'||effectivePatterns(l).includes(w.syllablePattern as Pattern)):!w.materialKind;
@@ -132,7 +134,7 @@ export function matchesMaterial(w:Word,f:Filters,l:Learning,applyDifficulty=true
  const shared=!combined.length||combined.some(r=>matchesMaterial(w,r.filters,inherited(r.learning),applyDifficulty));
  return soundAllowed&&(primary||other)&&shared&&!(l.exclusions||[]).some(r=>matchesMaterial(w,r.filters,r.learning,false));
 }
-export function learningPool(words:Word[],f:Filters,l:Learning,automatic=true){
+export function learningPool(words:Word[],f:Filters,l:Learning,automatic=true):Word[]{
  const manual=!automatic||l.selectionMode==='approved';
  const profileLearning=manual?{...l,selectionMode:'approved' as const}:l;
  // Pure arithmetic does not inspect the dictionary at all.
@@ -149,7 +151,9 @@ export function learningPool(words:Word[],f:Filters,l:Learning,automatic=true){
   ||extraTopics?.some(({learning:r})=>matchesTopicSelection(w.categories,r.categoryPaths??[],r.categoryPathsExact))===true;
  if(l.mode==='exercise'){
   if(!l.exercise)return [];
-  const material=words.filter(w=>selected(w)&&inCategory(w)).map(profile).filter(withinMaterialLevel);
+  const material=l.exercise.task==='riddles'&&l.riddleSource
+   ?learningPool(words,f,{...l.riddleSource,materialDifficulty:l.materialDifficulty,riddleSource:undefined},automatic).filter(w=>w.riddles?.length)
+   :words.filter(w=>selected(w)&&inCategory(w)).map(profile).filter(withinMaterialLevel);
   return generateExerciseWords(material,{...l.exercise,limit:exerciseGenerationLimit(l.exercise,manual?6:materialLevel(l))},manual||materialLevel(l)===6?undefined:materialLevel(l) as 1|2|3|4|5,words,profileLearning).filter(withinMaterialLevel);
  }
  const speechModes=['reading','automation','differentiation','structure','search'];

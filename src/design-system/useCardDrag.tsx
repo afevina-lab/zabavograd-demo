@@ -1,9 +1,10 @@
+import {playGameSound} from './game-audio.ts';
 import {useEffect,useRef,type PointerEvent as ReactPointerEvent} from 'react';
 /** The same opaque, pointer-attached card movement in every bank-based game. */
 export function useCardDrag(disabled:boolean){
  const active=useRef<(()=>void)|null>(null),suppressUntil=useRef(0);
  useEffect(()=>{if(disabled)active.current?.();return()=>active.current?.()},[disabled]);
- function begin(event:ReactPointerEvent<HTMLElement>,selector:string,onDrop:(target:HTMLElement)=>void){
+ function begin(event:ReactPointerEvent<HTMLElement>,selector:string,onDrop:(target:HTMLElement,event:PointerEvent)=>void){
   if(disabled||event.button!==0||!event.isPrimary)return;
   active.current?.();
   const el=event.currentTarget,rect=el.getBoundingClientRect(),x=event.clientX,y=event.clientY,previous=el.style.cssText;
@@ -15,7 +16,7 @@ export function useCardDrag(disabled:boolean){
   const move=(ev:PointerEvent)=>{
    if(ev.pointerId!==event.pointerId||(!moved&&Math.hypot(ev.clientX-x,ev.clientY-y)<6))return;
    const first=!moved;
-   if(!moved){placeholder=document.createElement('div');placeholder.className=el.className;placeholder.style.cssText=previous;Object.assign(placeholder.style,{width:rect.width+'px',height:rect.height+'px',visibility:'hidden',pointerEvents:'none',boxSizing:'border-box'});placeholder.setAttribute('aria-hidden','true');placeholder.dataset.cardPlaceholder='true';el.before(placeholder);moved=true;frame=requestAnimationFrame(scroll);}
+   if(!moved){playGameSound('move');placeholder=document.createElement('div');placeholder.className=el.className;placeholder.style.cssText=previous;Object.assign(placeholder.style,{width:rect.width+'px',height:rect.height+'px',visibility:'hidden',pointerEvents:'none',boxSizing:'border-box'});placeholder.setAttribute('aria-hidden','true');placeholder.dataset.cardPlaceholder='true';el.before(placeholder);moved=true;frame=requestAnimationFrame(scroll);}
    pointerX=ev.clientX;pointerY=ev.clientY;el.dataset.cardDragging='true';
    el.getAnimations().forEach(animation=>animation.cancel());
    Object.assign(el.style,{position:'fixed',left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px',zIndex:'1000',pointerEvents:'none',margin:'0',gridArea:'auto',transform:`translate3d(${ev.clientX-x+offsetX}px,${ev.clientY-y+offsetY}px,0)`,opacity:'1',animation:'none',transition:'none'});
@@ -36,7 +37,7 @@ export function useCardDrag(disabled:boolean){
    if(moved)suppressUntil.current=performance.now()+250;
    active.current=null;
   };
-  const end=(ev:PointerEvent)=>{if(ev.pointerId!==event.pointerId)return;const target=moved?document.elementFromPoint(ev.clientX,ev.clientY)?.closest<HTMLElement>(selector):null;cleanup();if(target)onDrop(target)};
+  const end=(ev:PointerEvent)=>{if(ev.pointerId!==event.pointerId)return;const target=moved?document.elementFromPoint(ev.clientX,ev.clientY)?.closest<HTMLElement>(selector):null;cleanup();if(target)onDrop(target,ev)};
   const cancel=()=>cleanup();
   const escape=(event:KeyboardEvent)=>{if(event.key==='Escape'){event.preventDefault();cleanup()}};
   document.addEventListener('keydown',escape);

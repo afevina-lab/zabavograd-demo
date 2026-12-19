@@ -1,8 +1,8 @@
 .domino-host{position:absolute;inset:1.5%;overflow:hidden}
-.domino-table{box-sizing:border-box;display:grid!important;grid-template-rows:auto minmax(0,1fr) auto minmax(0,31%);gap:8px;padding:clamp(6px,1vw,18px);font:700 clamp(14px,1.5vw,21px)/1.2 var(--v-font-display);color:var(--ui-text);background:color-mix(in srgb,var(--ui-paper) 83%,transparent);border:3px solid var(--ui-frame-base);border-radius:20px;text-align:center;container-type:size}
+.domino-table{box-sizing:border-box;display:grid!important;grid-template-rows:auto minmax(0,1fr) auto minmax(0,24%);gap:4px;padding:clamp(6px,1vw,18px);font:700 clamp(14px,1.5vw,21px)/1.2 var(--v-font-display);color:var(--ui-text);background:color-mix(in srgb,var(--ui-paper) 83%,transparent);border:3px solid var(--ui-frame-base);border-radius:20px;text-align:center;container-type:size}
 .domino-hand,.domino-actions{display:flex;flex-wrap:wrap;justify-content:center;align-content:safe center;align-items:center;gap:6px;overflow:auto}
 .domino-line{position:relative;min-height:0;background:color-mix(in srgb,var(--ui-deep) 36%,transparent);border-radius:16px;box-shadow:inset 0 2px 6px #0002}
-.domino-hand{--unit:clamp(46px,min(10cqw,12cqh),98px);padding:6px;gap:10px}
+.domino-hand{--unit:clamp(46px,min(6.25cqw,15cqh),98px);padding:6px;gap:10px}
 .domino-hand button:has(.bone){border:0;background:none;cursor:pointer;padding:0;border-radius:10px}
 .domino-hand button:is(:hover:enabled,:focus-visible,[aria-pressed=true]){outline:3px solid var(--ui-text);outline-offset:2px}
 .bone{display:flex;width:calc(var(--unit)*2);height:var(--unit);border-radius:calc(var(--unit)*.15);background:linear-gradient(160deg,var(--ui-paper),var(--ui-pale));color:var(--ui-text);outline:1px solid var(--ui-outline);box-shadow:inset 0 0 0 1px #77674788,inset 0 -3px 2px #ac976950,0 2px 2px #0003;position:relative}
@@ -36,3 +36,9 @@
 @media(prefers-reduced-motion:reduce){.domino-hand button:has(.bone){transition:none}}
 
 .domino-hand:has([data-card-dragging]){overflow:visible}
+
+.domino-actions:empty{display:none}
+.domino-actions:empty+.domino-hand{grid-row:4}
+.domino-first{font-size:clamp(28px,6cqh,60px)}
+.domino-line[data-card-drop-hover]{background:color-mix(in srgb,var(--ui-positive) 20%,var(--ui-paper));outline-color:var(--ui-positive)}
+.domino-end::before{content:'';position:absolute;inset:-12px;border-radius:50%}
