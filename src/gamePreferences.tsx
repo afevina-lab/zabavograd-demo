@@ -12,7 +12,11 @@ function read():Record<string,unknown>{
  return {};
 }
 const saved=read();
-const restore=Object.keys(saved).length>0;
+function transferring(){
+ try{return JSON.parse(sessionStorage.getItem('zg-settings-task-transfer')||'null')?.game===game}
+ catch{return false}
+}
+const restore=Object.keys(saved).length>0&&!transferring();
 export function useSetting<T>(name:string,initial:T|(()=>T)){
  const [value,setValue]=useState<T>(()=>{
   const base=typeof initial==='function'?(initial as ()=>T)():initial;

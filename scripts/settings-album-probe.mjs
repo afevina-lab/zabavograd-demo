@@ -1,9 +1,10 @@
+import {initialSettings} from './browser-game-setup.mjs';
 import assert from 'node:assert/strict';
 import {setDifficulty,setThemeChoice,showSettingsSection} from './browser-game-setup.mjs';
 export async function verifySettingsAlbum(api){
  const {cmd,evaluate,until,origin,themeIndex,screenshot}=api;
  const click=async text=>{await evaluate(`[...document.querySelectorAll('button')].find(e=>e.textContent.trim()===${JSON.stringify(text)})?.click()`)};
- await cmd('Page.navigate',{url:origin+'?game=memory'});await until("!!document.querySelector('.v-task-trigger')");await evaluate("document.querySelector('.v-task-trigger').click()");await until("document.querySelectorAll('.v-task-tile').length===8");
+ await cmd('Page.navigate',{url:origin+'?game=memory'});await initialSettings(api);await evaluate("document.querySelector('.v-task-trigger').click()");await until("document.querySelectorAll('.v-task-tile').length===8");
  assert(await evaluate("document.querySelector('.v-task-path button:first-child')?.textContent==='Мои наборы'&& !document.querySelector('.v-material-fields .saved-set-trigger')"));
  await click('Мои наборы');
  await until("!!document.querySelector('.saved-set-dialog[open]')&&!document.querySelector('.v-task-catalog')");
