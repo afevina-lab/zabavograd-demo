@@ -13,7 +13,7 @@
     "entries/shared": 32,
     "relations": 32
   },
-  "source_sha256": "9a5e3801084bbf911e382ba34ae19ad9d595187411e61bd8ce1703efd6f27ece",
+  "source_sha256": "c351d100e63802c8d3a9b32af2ecf4e50fabe55f111128e745c928cb7cdc0af1",
   "top_keys": [
     "schema_version",
     "model",
@@ -1277,8 +1277,8 @@
       "bytes": 333683
     },
     "entries/translations/1f.json": {
-      "sha256": "1a45608baaf68211d6e9ec18fcc448a622f735222c86b29798a785f1562bb341",
-      "bytes": 301357
+      "sha256": "4e1a57b1c359c878fada53e0eb739192c096b5b7298671bbcbed91bc18745764",
+      "bytes": 300965
     },
     "relations/00.json": {
       "sha256": "8229c0a2a2fe8604a2d1a8bef284f9c677510982b4edb1571e4d46c626dd6dff",
