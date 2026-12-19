@@ -32,11 +32,11 @@ test('Exactly one outsider for all three group sizes',()=>{
 test('Rotated cards fit and stay apart, including fallback',()=>{
  for(const [w,h] of [[320,240],[250,660],[780,360],[610,610]])for(let run=0;run<100;run++){
   const points=scatter(w,h,320,run?Math.random:()=>.5);
-  assert.equal(points.length,4);
+  assert.equal(points.length,4);assert.ok(new Set(points.map(p=>p.size)).size>1);assert.ok(points.every(p=>Math.abs(p.angle)<=8));
   for(const [i,p] of points.entries()){
    const extent=p.size*1.14;
    assert.ok(Math.abs(p.x)*2+extent<=w&&Math.abs(p.y)*2+extent<=h);
-   for(const q of points.slice(i+1))assert.ok(Math.max(Math.abs(p.x-q.x),Math.abs(p.y-q.y))>=extent);
+   for(const q of points.slice(i+1))assert.ok(Math.max(Math.abs(p.x-q.x),Math.abs(p.y-q.y))>=(p.size+q.size)*.57);
   }
  }
 });

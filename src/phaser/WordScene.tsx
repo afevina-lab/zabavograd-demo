@@ -1,13 +1,14 @@
+import {CardArtwork} from '../CardArtwork.tsx';
 import {Game,Scene,Scale,AUTO} from 'phaser';
 import {useEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
-import {CardButton,CardSurface} from '../visual/primitives/Card.tsx';
+import {CardButton} from '../visual/primitives/Card.tsx';
 import {FitCopy} from '../visual/primitives/FitCopy.tsx';
 import {fittedGrid} from '../visual/games/geometry.ts';
 import {scatter,type Kind,type Step} from './wordRounds.ts';
 
-type Props={kind:Exclude<Kind,'domino'>;step:Step;disabled:boolean;choose:(correct:boolean,key:string)=>void};
-type Tile={node:HTMLElement;r:number;c:number;id:string;label:string;active:boolean;step:Step};
+type Props={pictures:boolean;kind:Exclude<Kind,'domino'>;step:Step;disabled:boolean;choose:(correct:boolean,key:string)=>void};
+type Tile={node:HTMLElement;r:number;c:number;id:string;label:string;step:Step};
 class WordScene extends Scene{
  ready=false;
  constructor(private current:()=>Props,private renderTiles:(tiles:Tile[])=>void){super('word-board')}
@@ -34,7 +35,13 @@ class WordScene extends Scene{
   step.rows.forEach((row,r)=>{
    const cx=eye&&!portrait?bw*(r+.5):w/2,cy=eye&&portrait?bh*(r+.5):h/2;
    const points=eye?scatter(bw-24,bh-24,grid.size):[];
-   if(eye)this.add.graphics().fillStyle(0xffffff,.2).fillRoundedRect(cx-bw/2+4,cy-bh/2+4,bw-8,bh-8,20);
+   if(eye&&r===0){
+    const field=this.add.graphics().fillStyle(0xffffff,.16);
+    field.fillRoundedRect(2,2,w-4,h-4,24);
+    field.lineStyle(2,0xffffff,.65);
+    if(portrait)field.lineBetween(16,h/2,w-16,h/2);
+    else field.lineBetween(w/2,16,w/2,h-16);
+   }
    row.forEach((word,c)=>{
     const i=c,line=Math.floor(i/grid.columns);
     const length=Math.min(grid.columns,row.length-line*grid.columns);
@@ -46,7 +53,7 @@ class WordScene extends Scene{
     node.style.width=width+'px';node.style.height=height+'px';
     const obj=this.add.dom(x,y,node);
     if(eye)obj.setAngle(points[c].angle);
-    tiles.push({node,r,c,id:word.id,label:word.label,active:true,step});
+    tiles.push({node,r,c,id:word.id,label:word.label,step});
    });
   });
   this.renderTiles(tiles);
@@ -68,11 +75,12 @@ export function WordBoard(props:Props){
  useEffect(()=>{if(wrong){const t=setTimeout(()=>setWrong(undefined),500);return ()=>clearTimeout(t)}},[wrong]);
  return <div ref={host} className="word-board">
   {tiles.map(tile=>{
-   const face=<FitCopy game>{tile.label}</FitCopy>;
-   return createPortal(tile.active?<CardButton disabled={props.disabled} feedback={wrong===tile?'wrong':'idle'} onClick={()=>{
+   const image=tile.step.rows[tile.r][tile.c].variants?.[0];
+   const face=props.pictures&&image?<CardArtwork image={image} label={tile.label}/>:<FitCopy game>{tile.label}</FitCopy>;
+   return createPortal(<CardButton aria-label={tile.label} disabled={props.disabled} feedback={wrong===tile?'wrong':'idle'} onClick={()=>{
     if(tile.id!==tile.step.answer)setWrong(tile);
     scene.current?.select(tile);
-   }}>{face}</CardButton>:<CardSurface>{face}</CardSurface>,tile.node,tile.r+'-'+tile.c);
+   }}>{face}</CardButton>,tile.node,tile.r+'-'+tile.c);
   })}
  </div>;
 }

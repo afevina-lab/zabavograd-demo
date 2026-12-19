@@ -12,7 +12,11 @@ async function pickTask(title){await evaluate("document.querySelector('input[ari
 async function choosePreview(name,label){const trigger="[...document.querySelectorAll('.v-face-trigger')].find(e=>e.getAttribute('aria-label')==="+JSON.stringify(name)+")";await until("!!("+trigger+")");await evaluate("("+trigger+").click()");await until("!!document.querySelector('.v-face-menu:popover-open')");await evaluate("[...document.querySelectorAll('.v-face-menu:popover-open button')].find(e=>e.textContent==="+JSON.stringify(label)+").click()");await sleep(100)}
 async function choose(selector,value){await evaluate("(()=>{const e=document.querySelector("+JSON.stringify(selector)+");if(!e)throw Error('Missing select');e.value="+JSON.stringify(value)+";e.dispatchEvent(new Event('change',{bubbles:true}))})()");await sleep(100)}
 async function setup(game,{previewOnly=false,timed=false,rounds=1,lives=5,maxMaterial=false,exerciseTask,captionMatching=false,mazeMode='rule',mazeLevel=3}={}){
- await cmd('Page.navigate',{url:origin+'?game='+game});await until("!!document.querySelector('.v-task-trigger')");await evaluate("document.querySelector('.v-task-trigger').click()");await until("!!document.querySelector('.v-task-tile')");
+ await cmd('Page.navigate',{url:origin+'?game='+game});await until("!!document.querySelector('.v-task-trigger')");if(await evaluate("!!document.querySelector('dialog[open] [data-restore-reset]')")){
+  await evaluate("document.querySelector('[data-restore-reset]').click()");
+  await until("!!document.querySelector('.v-task-trigger')&&!document.querySelector('dialog[open]')");
+ }
+ await evaluate("document.querySelector('.v-task-trigger').click()");await until("!!document.querySelector('.v-task-tile')");
  await setThemeChoice({cmd,evaluate},themeIndex);
  assert(await evaluate("!!document.querySelector('.v-task-catalog')"),'Task trigger opens the catalog');
  assert(await evaluate("[...document.querySelectorAll('.v-task-tile')].every(e=>e.querySelector('img,svg image'))"),'Every task category needs a library picture');

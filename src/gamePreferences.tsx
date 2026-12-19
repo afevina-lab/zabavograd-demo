@@ -34,7 +34,7 @@ export function RestoreSettings({children}:{children:ReactNode}){
  useEffect(()=>{if(restore)requestLibrary()},[]);
  return <>{children}{pending&&<DecisionDialog title="Оставить последние настройки?" description="Настройки этой игры сохранены на этом устройстве." onDismiss={keep} actions={[
   {id:'keep',label:'Оставить',onClick:keep},
-  {id:'reset',label:'Сбросить',tone:'secondary',onClick:()=>{
+  {id:'reset',label:<span data-restore-reset>Сбросить</span>,tone:'secondary',onClick:()=>{
    try{localStorage.removeItem(key)}catch{keep();return}
    location.reload();
   }}

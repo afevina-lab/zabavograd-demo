@@ -24,6 +24,9 @@ await runBrowserProbe({},async({cmd,evaluate,until,screenshot,origin})=>{
   if(game==='eye'){
    const correct=words.findIndex((w,i)=>words.indexOf(w)!==i);
    assert.ok(correct>=4);
+   await evaluate("document.querySelector('.v-quick-hint').click()");
+   assert.equal(await evaluate("document.querySelectorAll('.v-quick-panel:popover-open input[type=range]').length"),3);
+   await evaluate("document.querySelector('.v-quick-panel:popover-open').hidePopover()");
    await evaluate("document.querySelectorAll('.word-board button')["+correct+"].click()");
    await until("document.body.innerText.includes('1 / 6')",2500);
   }

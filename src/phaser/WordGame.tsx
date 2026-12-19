@@ -27,8 +27,9 @@ export default function WordGame({kind}:{kind:Kind}){
  const [wins,setWins]=useState(0);
  const playing=domino?!!table:steps.length>0,won=playing&&index>=count;
  const limits=useGameLimits(playing&&!won,paused);
- const all=useMemo(()=>Array.from(new Map(words.filter(w=>w.topic?.includes('/')&&canSelectAutomatically(w)&&!w.formOf&&!w.aliasOf)
-  .map(w=>[w.label.toLowerCase().replaceAll('ё','е'),w])).values()),[words]);
+ const [pictures,setPictures]=useSetting('pictures',false);
+ const all=useMemo(()=>Array.from(new Map(words.filter(w=>(!pictures||w.variants?.[0]?.src)&&w.topic?.includes('/')&&canSelectAutomatically(w)&&!w.formOf&&!w.aliasOf)
+  .map(w=>[w.label.toLowerCase().replaceAll('ё','е'),w])).values()),[words,pictures]);
  const topics=useMemo(()=>{
   const counts=new Map<string,number>();
   for(const w of all)counts.set(w.topic!,(counts.get(w.topic!)||0)+1);
@@ -38,7 +39,7 @@ export default function WordGame({kind}:{kind:Kind}){
  const pool=all.filter(w=>w.topic===selected);
  const [name,tip]=games[kind];
  const title=kind==='odd'?['Третий лишний','Четвёртый лишний','Пятый лишний'][size-3]:name;
- const task=kind==='odd'?tip+' '+(selected||'').split('/').pop():tip;
+ const task=kind==='odd'?tip.replace('слово',pictures?'изображение':'слово')+' '+(selected||'').split('/').pop():tip;
  function launch(fresh:boolean){
   if(domino){
    const series=fresh?Array.from({length:20},()=>deal()):tables;
@@ -59,6 +60,7 @@ export default function WordGame({kind}:{kind:Kind}){
    {kind==='odd'&&<GameSelect label="Вариант" value={String(size)} onChange={v=>setSize(Number(v))}>
     <option value="3">Третий лишний</option><option value="4">Четвёртый лишний</option><option value="5">Пятый лишний</option>
    </GameSelect>}
+   {!domino&&<GameSelect label="Материал" value={pictures?'images':'words'} onChange={v=>setPictures(v==='images')}><option value="words">Слова</option><option value="images">Картинки</option></GameSelect>}
    {domino&&<GameSelect label="Костяшки" value={faces} onChange={setFaces}><option value="dots">Классические точки</option><option value="words">Слова по теме</option></GameSelect>}
    {(!domino||faces==='words')&&<GameSelect label="Тема" value={selected||''} onChange={setTopic}>{topics.map(t=><option key={t}>{t}</option>)}</GameSelect>}
    <QuantitySlider label={domino?"Количество партий":"Количество заданий"} value={count} min={1} max={20} onChange={setCount}/>
@@ -79,9 +81,9 @@ export default function WordGame({kind}:{kind:Kind}){
      setIndex(index+1);
      if(index+1<count)setTable(tables[index+1]);
     }}/>:<><div className="word-task" aria-live="polite">{notice||task}</div>
-    <WordBoard kind={kind} step={steps[Math.min(index,count-1)]} disabled={blocked} choose={(correct,id)=>{
+    <WordBoard pictures={pictures} kind={kind} step={steps[Math.min(index,count-1)]} disabled={blocked} choose={(correct,id)=>{
      if(correct){setIndex(index+1);setNotice('')}
-     else{limits.mistake(1,index+'-'+id);setErrors(n=>n+1);setNotice('Попробуй ещё раз. '+task)}
+     else{limits.mistake(1,index+'-'+id);setErrors(n=>n+1);setNotice('Попробуй ещё раз')}
     }}/></>}
    </GameStage>
   </>}
