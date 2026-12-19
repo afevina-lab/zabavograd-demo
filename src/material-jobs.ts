@@ -1,0 +1,34 @@
+import type {Word,Filters} from './material-types.ts';
+import {initialLearning,learningPool,matchesMaterial,type Learning} from './learning.ts';
+import {availableMaterial} from './material-policy.ts';
+import {combineMaterial,formMaterial} from './material-eligibility.ts';
+import {transformationAnswer,transformationEligibility,type TransformationMode} from './transformations.ts';
+import {sortingPools,type SortGroup} from './sorting.ts';
+import {mazeWordPools} from './maze-material.ts';
+import type {MazeMode} from './maze.ts';
+import type {ConveyorCard} from './conveyor.ts';
+export type MaterialJob=
+ |{kind:'learning';filters:Filters;learning:Learning;transformation?:TransformationMode;includeUniverse?:boolean}
+ |{kind:'sorting';groups:SortGroup[];exclusions:{learning:Learning;filters:Filters}[];pictures:boolean}
+ |{kind:'maze';filters:Filters;learning:Learning;material:'pictures'|'words';mode:MazeMode};
+export type LearningJobResult={kind:'learning';automatic:Word[];manual:Word[];universe:Word[]};
+export type SortingJobResult={kind:'sorting';automatic:Word[][];manual:Word[][]};
+export type MazeJobResult={kind:'maze';yes:ConveyorCard[];no:ConveyorCard[]};
+export type MaterialResult=LearningJobResult|SortingJobResult|MazeJobResult;
+export function runMaterialJob(words:Word[],job:MaterialJob):MaterialResult{
+ if(job.kind==='sorting')return {kind:'sorting',automatic:sortingPools(words,job.groups,job.exclusions,job.pictures),manual:sortingPools(words,job.groups,job.exclusions,job.pictures,false)};
+ if(job.kind==='maze')return {kind:'maze',...mazeWordPools(words,job.filters,job.learning,job.material,job.mode)};
+ const {filters,learning,transformation}=job,source=transformation?availableMaterial(words,false,false):words;
+ const prepare=(automatic:boolean)=>{
+  const pool=learningPool(source,filters,learning,automatic);
+  if(!transformation)return pool;
+  return pool.filter(w=>learning.mode==='math'||learning.mode==='exercise'||transformationEligibility(w,transformation,learning.mode)==='eligible').flatMap(w=>{
+   if(learning.mode==='math'||learning.mode==='exercise'||transformation==='reading')return [w];
+   const answer=transformationAnswer(w,transformation);if(!answer)return [];
+   const form=formMaterial(w,answer);
+   if(!['any','lexical'].includes(learning.mode)&&!matchesMaterial(form,filters,learning,false))return [];
+   const checked=combineMaterial(w,[form],automatic?learning:{...learning,selectionMode:'approved'});return checked?[checked]:[];
+  });
+ };
+ return {kind:'learning',automatic:prepare(true),manual:prepare(false),universe:job.includeUniverse?learningPool(words,filters,initialLearning):[]};
+}

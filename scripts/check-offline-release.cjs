@@ -11,9 +11,19 @@ assert(Array.isArray(words)&&words.length>0,'Missing game library');
 const catalogDir=path.join(root,'task-catalogs');
 for(const game of ['memory','matching','sorting','conveyor','transformations','maze']){const c=JSON.parse(fs.readFileSync(path.join(catalogDir,game+'.json'),'utf8'));assert(c.schema===1&&c.game===game&&Array.isArray(c.presets)&&c.tree?.children?.length,'Invalid task catalog '+game);}
 const zlib=require('node:zlib');
-for(const file of ['library.json','semantic-graph.json','grammar-frames.json',...['memory','matching','sorting','conveyor','transformations','maze'].map(g=>'task-catalogs/'+g+'.json')]){
+for(const file of ['library-index.json',...['phonetics','morphology','semantics','translations'].map(s=>'library-sections/'+s+'.json'),'library.json','semantic-graph.json','grammar-frames.json',...['memory','matching','sorting','conveyor','transformations','maze'].map(g=>'task-catalogs/'+g+'.json')]){
  assert(zlib.gunzipSync(fs.readFileSync(path.join(root,file+'.gz'))).equals(fs.readFileSync(path.join(root,file))),'Packed runtime differs from canonical JSON: '+file);
 }
+const index=JSON.parse(read('library-index.json'));
+assert(index.schema===1&&index.words.length===words.length,'Invalid runtime core index');
+const reconstructed=new Map(index.words.map(w=>[w.id,w]));
+for(const section of ['phonetics','morphology','semantics','translations']){
+ const payload=JSON.parse(read('library-sections/'+section+'.json'));
+ assert(payload.schema===1&&payload.section===section&&payload.revision===index.revision,'Mismatched runtime section '+section);
+ const seen=new Set();
+ for(const row of payload.rows){assert(reconstructed.has(row.id)&&!seen.has(row.id),'Invalid section ID '+row.id);seen.add(row.id);Object.assign(reconstructed.get(row.id),row)}
+}
+for(const word of words)assert.deepEqual(reconstructed.get(word.id),word,'Runtime sections do not reconstruct '+word.id);
 const ids=new Set(words.map(w=>w.id));
 assert(ids.size===words.length,'Duplicate public library IDs');
 const semanticIds=new Set(words.flatMap(w=>w.lemmaId?[w.id,w.lemmaId]:[w.id]));

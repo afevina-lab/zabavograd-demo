@@ -10,6 +10,7 @@ import { MOTION } from "../design-system/motion.ts";
 import { contentKinds, generateCombinations, materialCandidates } from "../reading.ts";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLibrary } from "../useLibrary.ts";
+import {useLearningJob} from "../design-system/useMaterialJob.ts";
 import { useTheme } from "../design-system/useTheme.ts";
 import { defaultFilters } from "../model.ts";
 import {effectiveMathSettings} from '../math-material.ts';
@@ -32,15 +33,16 @@ const [shuffleKey,setShuffleKey]=useState(0),[manualIds,setManualIds]=useState<s
 const latest=useRef(state);
 latest.current=state;
 const syllableMode=['automation','differentiation','reading'].includes(learning.mode)&&contentKinds(learning).some(k=>k!=='words');
+const {automatic,manual:manualResults,universe:lexicalUniverse,poolBusy,poolError}=useLearningJob(words,{kind:'learning',filters,learning,includeUniverse:condition==='material'&&material!=='math'},'conveyor');
 const universe=useMemo(()=>{
   // The entire condition universe is classified: excluded sounds can be
   // intentionally shown as NO answers only in the condition-checking mode.
-  const lexical=learningPool(words,filters,initialLearning);
+  const lexical=lexicalUniverse;
   const combinations=learning.mode==='reading'?materialCandidates([],learning):syllableMode?generateCombinations({...learning,mode:'differentiation',sounds:Object.values(groups).flat(),targetSlots:undefined}):[];
   return [...lexical,...combinations].filter(w=>w.weight>0&&(learning.mode==='exercise'||material!=='pictures'||w.variants?.length));
- },[words,filters,learning,syllableMode,material]);
-const manualSuitable=useMemo(()=>learningPool(words,filters,learning,false).filter(w=>learning.mode==='exercise'||material!=='pictures'||w.variants?.length),[words,filters,learning,material]);
-const suitable=useMemo(()=>learningPool(words,filters,learning).filter(w=>learning.mode==='exercise'||material!=='pictures'||w.variants?.length),[words,filters,learning,material]);
+ },[lexicalUniverse,learning,syllableMode,material]);
+const manualSuitable=useMemo(()=>manualResults.filter(w=>learning.mode==='exercise'||material!=='pictures'||w.variants?.length),[manualResults,learning,material]);
+const suitable=useMemo(()=>automatic.filter(w=>learning.mode==='exercise'||material!=='pictures'||w.variants?.length),[automatic,learning,material]);
 const suitableIds=useMemo(()=>new Set(suitable.map(w=>w.id)),[suitable]);
 const classifiedUniverse=useMemo(()=>condition==='material'&&['automation','differentiation','search'].includes(learning.mode)?universe.filter(w=>learning.searchTarget==='letter'||Boolean(w.phonemes)):condition==='material'&&learning.mode==='structure'?universe.filter(w=>w.type!==null):condition==='material'&&learning.mode==='lexical'?universe.filter(w=>w.categories?.length):universe,[condition,learning,universe]);
 const positives=useMemo(()=>learning.mode==='exercise'?suitable:condition==='material'?suitable.filter(w=>classifiedUniverse.some(c=>c.id===w.id)):condition==='correct'?suitable.filter(w=>/^[а-яё]{2,}$/i.test(w.label)):suitable,[condition,classifiedUniverse,suitableIds,suitable]);
@@ -103,6 +105,6 @@ function answer(yes:boolean){const current=latest.current;if(!current||paused||c
 useEffect(()=>{const handler=(e:KeyboardEvent)=>{if((e.target as HTMLElement).closest('input,select,textarea,button')||e.repeat)return;if(e.key==='ArrowRight'){e.preventDefault();answer(true)}if(e.key==='ArrowLeft'){e.preventDefault();answer(false)}};window.addEventListener('keydown',handler);return()=>window.removeEventListener('keydown',handler)});
 const active=state?conveyorTarget(state):undefined;
 useGameViewport(!!state);
-return {runtime,quantity,omit,restore,words,error,theme,setTheme,learning,setLearning,filters,setFilters,task,setTask,mathKind,setMathKind,add,setAdd,subtract,setSubtract,multiply,setMultiply,divide,setDivide,includeZero,setIncludeZero,sound,setSound,captions,setCaptions,material,setMaterial,condition,setCondition,level,setLevel,slow,setSlow,stopCenter,setStopCenter,count,setCount,max,setMax,deck,setDeck,state,setState,paused,setPaused,message,setMessage,limits,shuffleKey,setShuffleKey,manualIds,setManualIds,latest,syllableMode,universe,suitable,suitableIds,classifiedUniverse,positives,negatives,manualSuitable,manualNegatives,legal,preparation,loadRound,start,answer:(yes:boolean)=>runtime.dispatch?.(()=>answer(yes)),active};
+return {poolBusy,poolError,runtime,quantity,omit,restore,words,error,theme,setTheme,learning,setLearning,filters,setFilters,task,setTask,mathKind,setMathKind,add,setAdd,subtract,setSubtract,multiply,setMultiply,divide,setDivide,includeZero,setIncludeZero,sound,setSound,captions,setCaptions,material,setMaterial,condition,setCondition,level,setLevel,slow,setSlow,stopCenter,setStopCenter,count,setCount,max,setMax,deck,setDeck,state,setState,paused,setPaused,message,setMessage,limits,shuffleKey,setShuffleKey,manualIds,setManualIds,latest,syllableMode,universe,suitable,suitableIds,classifiedUniverse,positives,negatives,manualSuitable,manualNegatives,legal,preparation,loadRound,start,answer:(yes:boolean)=>runtime.dispatch?.(()=>answer(yes)),active};
 }
 
