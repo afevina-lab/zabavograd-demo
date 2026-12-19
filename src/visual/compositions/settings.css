@@ -327,8 +327,11 @@
 .structure-matrix td button[aria-pressed=true]{background:var(--setup-accent);color:var(--setup-paper)}
 .structure-matrix button>small{font-size:12px;line-height:1.15;overflow-wrap:anywhere;max-width:100%}
 
-.v-sample[data-exercise=riddles]>.v-sample-face:first-child{width:53%;aspect-ratio:1.55}
-.v-sample[data-exercise=riddles]>.v-sample-face:first-child>.v-sample-exercise{inset:10%;width:80%;height:80%}
+.v-sample[data-exercise=riddles]{display:grid;grid-template-columns:minmax(0,1.55fr) 6% minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:1%;justify-items:center}
+.v-sample[data-exercise=riddles]>.v-sample-face:first-child{width:min(100%,132cqh);aspect-ratio:1.55}
+.v-sample[data-exercise=riddles]>.v-sample-face:last-child{width:min(100%,85cqh);aspect-ratio:1}
+.v-sample[data-exercise=riddles]>.v-pair-arrow{font-size:4cqw}
+.v-sample[data-exercise=riddles]>.v-sample-face:first-child>.v-sample-exercise{inset:14%;width:72%;height:72%}
 .v-sample[data-exercise=riddles] .v-game-copy-text{white-space:normal;overflow-wrap:normal;line-height:1.16}
 
 .v-cell-grid>div:has(>small),.v-cell-example:has(>small){grid-template-rows:minmax(0,3fr) minmax(0,1fr)}
