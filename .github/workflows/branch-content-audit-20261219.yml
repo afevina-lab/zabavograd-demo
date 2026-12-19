@@ -1,0 +1,64 @@
+name: Branch content deduplication audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/branch-content-audit-20261219.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Compare branch content
+        shell: bash
+        run: |
+          git fetch origin '+refs/heads/*:refs/remotes/origin/*'
+          python3 - <<'PY'
+          import subprocess as s, json, os
+          def git(*args):
+              return s.check_output(['git', *args])
+          main = 'origin/main'
+          def tree(ref):
+              result = {}
+              for row in git('ls-tree','-r','-z',ref).split(b'\0'):
+                  if row:
+                      meta,path = row.split(b'\t',1)
+                      result[os.fsdecode(path)] = meta.decode().split()
+              return result
+          mt = tree(main)
+          reports = []
+          for ref in git('for-each-ref','--format=%(refname:short)','refs/remotes/origin').decode().splitlines():
+              name = ref.removeprefix('origin/')
+              if name in ('HEAD','main','gh-pages','library-index') or name.startswith('backup/'):
+                  continue
+              base = git('merge-base',main,ref).decode().strip()
+              bt, ht = tree(base), tree(ref)
+              paths = sorted(p for p in bt.keys() | ht.keys() if bt.get(p)!=ht.get(p))
+              rows = []
+              for p in paths:
+                  b,h,m = bt.get(p),ht.get(p),mt.get(p)
+                  state = 'identical' if h==m else 'branch_only' if b==m else 'diverged'
+                  rows.append({'path':p,'state':state,'base':b,'branch':h,'main':m})
+              cherry = git('cherry',main,ref).decode().splitlines()
+              counts = {k:sum(r['state']==k for r in rows) for k in ('identical','branch_only','diverged')}
+              report = {'branch':name,'head':git('rev-parse',ref).decode().strip(),'base':base,'counts':counts,'patch_equivalent':sum(x.startswith('-') for x in cherry),'unmatched_patches':sum(x.startswith('+') for x in cherry),'files':rows}
+              reports.append(report)
+          result={'main':git('rev-parse',main).decode().strip(),'branches':reports}
+          with open('branch-content-audit.json','w') as f: json.dump(result,f,ensure_ascii=False,indent=2)
+          lines=['# Branch content audit','Main: '+result['main'],'','| Branch | Identical | Branch only | Diverged | Equivalent patches | Unmatched patches |','|---|---:|---:|---:|---:|---:|']
+          for r in reports:
+              c=r['counts']
+              lines.append('| '+r['branch']+' | '+ ' | '.join(map(str,[c['identical'],c['branch_only'],c['diverged'],r['patch_equivalent'],r['unmatched_patches']]))+' |')
+          summary='\n'.join(lines)+'\n'
+          print(summary)
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: f.write(summary)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: branch-content-audit
+          path: branch-content-audit.json
