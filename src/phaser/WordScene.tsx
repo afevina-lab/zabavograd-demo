@@ -2,7 +2,7 @@ import {CardArtwork} from '../CardArtwork.tsx';
 import {Game,Scene,Scale,AUTO} from 'phaser';
 import {useEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
-import {CardButton} from '../visual/primitives/Card.tsx';
+import {CardButton,CardSurface} from '../visual/primitives/Card.tsx';
 import {FitCopy} from '../visual/primitives/FitCopy.tsx';
 import {fittedGrid} from '../visual/games/geometry.ts';
 import {scatter,type Kind,type Step} from './wordRounds.ts';
@@ -10,7 +10,10 @@ import {scatter,type Kind,type Step} from './wordRounds.ts';
 type Props={pictures:boolean;kind:Exclude<Kind,'domino'>;step:Step;disabled:boolean;choose:(correct:boolean,key:string)=>void};
 type Tile={node:HTMLElement;r:number;c:number;id:string;label:string;step:Step};
 class WordScene extends Scene{
+ private nodes:HTMLElement[]=[];
  ready=false;
+ resolving=false;
+ revision=0;
  constructor(private current:()=>Props,private renderTiles:(tiles:Tile[])=>void){super('word-board')}
  create(){
   this.ready=true;
@@ -20,12 +23,28 @@ class WordScene extends Scene{
  }
  select(tile:Tile){
   const live=this.current();
-  if(live.disabled||live.step!==tile.step)return;
-  live.choose(tile.id===live.step.answer,tile.r+'-'+tile.c);
+  if(this.resolving||live.disabled||live.step!==tile.step)return;
+  const correct=tile.id===live.step.answer,key=tile.r+'-'+tile.c;
+  if(!correct||matchMedia('(prefers-reduced-motion: reduce)').matches){live.choose(correct,key);return}
+  this.resolving=true;
+  const version=this.revision;
+  const hits=this.children.list.filter(obj=>obj.name===tile.id);
+  for(const hit of hits){
+   if('node' in hit&&hit.node instanceof HTMLElement)hit.node.classList.add('scene-hit');
+  }
+  this.tweens.add({targets:hits,scale:1.13,duration:150,ease:'Sine.easeOut',yoyo:true});
+  this.time.delayedCall(335,()=>{
+   if(version!==this.revision)return;
+   this.resolving=false;
+   const now=this.current();
+   if(now.step===tile.step&&!now.disabled)now.choose(true,key);
+  });
  }
  draw(){
   if(!this.ready)return;
-  this.children.removeAll(true);
+  this.revision++;this.resolving=false;this.tweens.killAll();for(const node of this.nodes)node.remove();
+  this.nodes=[];
+  for(const obj of [...this.children.list])obj.destroy();
   const {kind,step}=this.current();
   const {width:w,height:h}=this.scale;
   const eye=kind==='eye',portrait=w<h;
@@ -34,13 +53,14 @@ class WordScene extends Scene{
   const tiles:Tile[]=[];
   step.rows.forEach((row,r)=>{
    const cx=eye&&!portrait?bw*(r+.5):w/2,cy=eye&&portrait?bh*(r+.5):h/2;
-   const points=eye?scatter(bw-24,bh-24,grid.size):[];
-   if(eye&&r===0){
-    const field=this.add.graphics().fillStyle(0xffffff,.16);
-    field.fillRoundedRect(2,2,w-4,h-4,24);
-    field.lineStyle(2,0xffffff,.65);
-    if(portrait)field.lineBetween(16,h/2,w-16,h/2);
-    else field.lineBetween(w/2,16,w/2,h-16);
+   const side=Math.max(1,Math.min(bw,bh)-8);
+   const area=side*.82;
+   const points=eye?scatter(area,area,area*.48,Math.random,row.length):[];
+   if(eye){
+    const node=document.createElement('div');this.nodes.push(node);
+    node.className='eye-sheet';node.style.width=side+'px';node.style.height=side+'px';
+    this.add.dom(cx,cy,node).setDepth(-1);
+    tiles.push({node,r,c:-1,id:'',label:'',step});
    }
    row.forEach((word,c)=>{
     const i=c,line=Math.floor(i/grid.columns);
@@ -48,10 +68,14 @@ class WordScene extends Scene{
     const width=eye?points[c].size:grid.size,height=width;
     const x=eye?cx+points[c].x:cx+(i%grid.columns-(length-1)/2)*(width+grid.gap);
     const y=eye?cy+points[c].y:cy+(line-(grid.rows-1)/2)*(height+grid.gap);
-    const node=document.createElement('div');
+    const node=document.createElement('div');this.nodes.push(node);
     node.className='word-tile';
     node.style.width=width+'px';node.style.height=height+'px';
-    const obj=this.add.dom(x,y,node);
+    const obj=this.add.dom(x,y,node).setName(word.id);
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+     obj.setScale(.86).setAlpha(.1);
+     this.tweens.add({targets:obj,scale:1,alpha:1,duration:290,delay:24*c,ease:'Back.easeOut'});
+    }
     if(eye)obj.setAngle(points[c].angle);
     tiles.push({node,r,c,id:word.id,label:word.label,step});
    });
@@ -75,12 +99,15 @@ export function WordBoard(props:Props){
  useEffect(()=>{if(wrong){const t=setTimeout(()=>setWrong(undefined),500);return ()=>clearTimeout(t)}},[wrong]);
  return <div ref={host} className="word-board">
   {tiles.map(tile=>{
+   if(tile.c<0)return createPortal(<CardSurface aria-hidden="true"/>,tile.node,'sheet-'+tile.r);
    const image=tile.step.rows[tile.r][tile.c].variants?.[0];
    const face=props.pictures&&image?<CardArtwork image={image} label={tile.label}/>:<FitCopy game>{tile.label}</FitCopy>;
-   return createPortal(<CardButton aria-label={tile.label} disabled={props.disabled} feedback={wrong===tile?'wrong':'idle'} onClick={()=>{
+   const choose=()=>{
     if(tile.id!==tile.step.answer)setWrong(tile);
     scene.current?.select(tile);
-   }}>{face}</CardButton>,tile.node,tile.r+'-'+tile.c);
+   };
+   if(props.kind==='eye')return createPortal(<button type="button" className="eye-item" data-feedback={wrong===tile?'wrong':'idle'} aria-label={tile.label} disabled={props.disabled} onClick={choose}>{face}</button>,tile.node,tile.r+'-'+tile.c);
+   return createPortal(<CardButton aria-label={tile.label} disabled={props.disabled} feedback={wrong===tile?'wrong':'idle'} onClick={choose}>{face}</CardButton>,tile.node,tile.r+'-'+tile.c);
   })}
  </div>;
 }

@@ -27,3 +27,22 @@
 @keyframes sudoku-hint{from{box-shadow:inset 0 0 0 2px #f0bf37}to{box-shadow:inset 0 0 0 5px #f0bf37}}
 @media(max-width:600px){.sudoku-play-content{gap:4px;padding:4px}.sudoku-grid{width:min(78vw,72vh);max-height:calc(100% - 112px);border-radius:10px}.sudoku-cell{padding:1px}.sudoku-palette{gap:4px;max-height:92px}.sudoku-choice{width:clamp(32px,9vw,46px);height:clamp(32px,9vw,46px);border-radius:8px}.sudoku-clear{min-width:58px;padding-inline:6px;font-size:11px}}
 @media(max-height:500px){.sudoku-play-content{gap:2px}.sudoku-grid{width:min(65vh,calc(100vw - 24px));max-height:calc(100% - 94px)}.sudoku-notice{min-height:20px}.sudoku-palette{max-height:70px}.sudoku-choice{width:36px;height:36px}}
+
+.sudoku-cell[data-card-drop-hover]{outline:3px solid var(--setup-ink);outline-offset:-4px;background:var(--setup-tint)}
+.sudoku-choice[data-card-dragging]{background:var(--setup-paper);border-radius:var(--v-card-radius)}
+
+.sudoku-stage .zg-play-content{container-type:size}
+@container (min-aspect-ratio: 6/5) and (min-width: 580px){
+ .sudoku-play-content{display:grid;grid-template-columns:min(69cqw,calc(100cqh - 68px)) minmax(140px,min(24cqw,290px));grid-template-rows:auto minmax(0,1fr);justify-content:center;align-items:center;gap:12px;box-sizing:border-box;height:100%}
+ .sudoku-notice{grid-column:1/-1}
+ .sudoku-grid{width:100%;max-height:100%;height:auto;justify-self:center}
+ .sudoku-palette{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:100%;width:100%;box-sizing:border-box;justify-items:stretch}
+ .sudoku-palette .sudoku-choice,.sudoku-palette .sudoku-choice:has(.sudoku-symbol-text){width:100%;min-width:0;max-width:none;height:clamp(35px,calc((100cqh - 115px)/6),104px)}
+ .sudoku-palette .sudoku-clear{min-width:0;font-size:12px;padding:2px}
+}
+
+.sudoku-choice{user-select:none;touch-action:none}
+.sudoku-choice *{pointer-events:none}
+.sudoku-palette:has([data-card-dragging]){overflow:visible}
+.sudoku-choice[data-card-dragging]{background:var(--ui-paper);box-shadow:0 6px 16px #0003}
+.sudoku-cell[data-card-drop-hover]{outline-color:var(--ui-accent);background:var(--ui-pale)}

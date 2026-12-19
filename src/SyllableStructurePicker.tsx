@@ -21,11 +21,11 @@ export function SyllableStructurePicker({filters,onChange,words=[],required=fals
   <PickerDialog ref={dialog} className="syllable-picker-dialog" scrollClassName="syllable-picker-scroll" label="Выбор слоговой структуры" onDismiss={()=>trigger.current?.focus()} onConfirm={()=>{onChange({types,untyped});close()}} onCancel={close}>
    <div className="v-syllable-body syllable-picker-body"><h2>Слоговая структура</h2>
     <Choice className="v-choice check" label="Выбрать всё" checked={types.length===defaultFilters.types.length&&untyped} onChange={checked=>{setTypes(checked?[...defaultFilters.types]:[]);setUntyped(checked)}}/>
-    <div className="v-syllable-grid types syllable-picker-grid">{defaultFilters.types.map(n=>{
+    <div className="v-syllable-grid types syllable-picker-grid structure-table">{defaultFilters.types.map(n=>{
      const description=descriptions[n]||'Тип слоговой структуры '+n;
      const examples=words.filter(w=>w.type===n).slice(0,3).map(w=>w.label).join(', ');
      const selected=types.includes(n);
-     return <button type="button" key={n} className="v-control-button v-button v-button--secondary v-syllable-option syllable-type-option" aria-pressed={selected} onMouseEnter={e=>showHelp(e.currentTarget,e.clientX,e.clientY)} onMouseMove={e=>showHelp(e.currentTarget,e.clientX,e.clientY)} onMouseLeave={e=>hideHelp(e.currentTarget)} onFocus={e=>showHelp(e.currentTarget)} onBlur={e=>hideHelp(e.currentTarget)} aria-label={`Тип ${n}: ${description}`} onClick={()=>setTypes(v=>selected?v.filter(x=>x!==n):[...v,n])}>{n}<PopoverTip className="syllable-type-tooltip">{description}{examples&&<small>Например: {examples}</small>}</PopoverTip></button>;
+     return <button type="button" key={n} className="v-control-button v-button v-button--secondary v-syllable-option syllable-type-option" aria-pressed={selected} onMouseEnter={e=>showHelp(e.currentTarget,e.clientX,e.clientY)} onMouseMove={e=>showHelp(e.currentTarget,e.clientX,e.clientY)} onMouseLeave={e=>hideHelp(e.currentTarget)} onFocus={e=>showHelp(e.currentTarget)} onBlur={e=>hideHelp(e.currentTarget)} aria-label={`Тип ${n}: ${description}`} onClick={()=>setTypes(v=>selected?v.filter(x=>x!==n):[...v,n])}><b>{n}</b><span>{description}</span><small>{examples}</small><PopoverTip className="syllable-type-tooltip">{description}{examples&&<small>Например: {examples}</small>}</PopoverTip></button>;
     })}</div>
     <button type="button" className="v-control-button v-button v-button--secondary v-syllable-option syllable-type-option syllable-untyped" aria-pressed={untyped} onClick={()=>setUntyped(v=>!v)}>Без категории</button>
    </div>

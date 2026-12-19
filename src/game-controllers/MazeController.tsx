@@ -1,3 +1,4 @@
+import {usePlayScene,useSceneDeadline} from '../phaser/PlayScene.tsx';
 import {useSetting} from '../gamePreferences.tsx';
 import {useMaterialOmissions} from '../design-system/useMaterialOmissions.ts';
 import {useEffect,useMemo,useRef,useState} from 'react';
@@ -20,7 +21,7 @@ type MazeMaterial='pictures'|'words';
 export function useMazeController(){
  const {words:allWords,error}=useLibrary(true),[theme,setTheme]=useTheme(),[learning,setLearning]=useSetting('learning',initialLearning),[filters,setFilters]=useSetting('filters',defaultFilters);
 const {words,omit,restore}=useMaterialOmissions(allWords,learning);
- const [grid,setGrid]=useSetting<MazeGrid>('grid','7x4'),[result,setResult]=useState(false),[launchError,setLaunchError]=useState('');
+ const [grid,setGrid]=useSetting<MazeGrid>('grid','6x4'),[result,setResult]=useState(false),[launchError,setLaunchError]=useState('');
  const [mode,setMode]=useSetting<MazeMode>('mode','rule'),[arrowPresentation,setArrowPresentation]=useSetting<MazeArrowPresentation>('arrowPresentation','sequential'),[directionDisplay,setDirectionDisplay]=useSetting<MazeDirectionDisplay>('directionDisplay','arrows'),[trackRoute,setTrackRoute]=useSetting('trackRoute',true),[materialOverride,setMaterialOverride]=useState<MazeMaterial|null>(null),[sound,setSound]=useSetting('sound',true),[shuffleKey,setShuffleKey]=useState(0);
  const material=materialOverride??defaultPresentation(learning),setMaterial=(v:MazeMaterial)=>setMaterialOverride(v);
  const [board,setBoard]=useState<MazeBoard<ConveyorCard>|null>(null),[target,setTarget]=useState<string>(),[progress,setProgress]=useState<MazeProgress>(initialMaze),[paused,setPaused]=useState(false),[feedback,setFeedback]=useState<{target:number;correct:boolean}|null>(null);
@@ -62,11 +63,12 @@ const {words,omit,restore}=useMaterialOmissions(allWords,learning);
   enterGameViewport();roundPlan.request(rounds,first=>loadRound(first[0]),{maxRounds:rounds.length});
  }catch(e){setLaunchError(e instanceof Error?e.message:'Не удалось подготовить маршрут.');setBoard(null);setResult(false)}};
  const choose=(cell:number)=>{if(!board||paused||limits.lost||current.current.finished||locked.current)return;const next=moveMaze(board,current.current,cell,effectiveMode);current.current=next.state;setProgress(next.state);setFeedback({target:cell,correct:next.correct});locked.current=true;if(!next.correct)limits.mistake(1,'maze:'+next.state.errors);playGameSound(next.correct?'match':'wrong',theme,sound)};
- useEffect(()=>{if(!feedback||paused)return;const timer=setTimeout(()=>{setFeedback(null);locked.current=false},MOTION.mazeFeedbackMs);return()=>clearTimeout(timer)},[feedback,paused]);
+ const release=useSceneDeadline(feedback?'feedback':null,paused,MOTION.mazeFeedbackMs,()=>{setFeedback(null);locked.current=false});
+ const runtime=usePlayScene('maze',release);
  useEffect(()=>{if(!board||!progress.finished||paused||result)return;const timer=setTimeout(()=>{const next=roundPlan.advance(limits.stars(board.path.length,board.path.length+progress.errors));if(next?.[0])loadRound(next[0]);else setResult(true)},MOTION.mazeArrivalMs);return()=>clearTimeout(timer)},[board,progress.finished,paused,result]);
  useEffect(()=>setGameSound(sound),[sound]);useGameSoundOutcome(limits.lost?'lose':result?'win':null);
  useEffect(()=>{const hide=()=>{if(document.hidden)setPaused(true)};document.addEventListener('visibilitychange',hide);return()=>document.removeEventListener('visibilitychange',hide)},[]);
  useGameViewport(!!board);
  const settings=()=>{setLaunchError('');setShuffleKey(n=>n+1);setBoard(null);setResult(false);setFeedback(null);locked.current=false;setPaused(false);setProgress(initialMaze())};
- return {repeat:()=>roundPlan.repeat(first=>loadRound(first[0])),omit,restore,words,error,theme,setTheme,learning,setLearning,filters,setFilters,mode:effectiveMode,setMode,grid,setGrid,arrowPresentation,setArrowPresentation,directionDisplay,setDirectionDisplay,trackRoute,setTrackRoute,dimensions,touch,launchError,result,material,setMaterial,setMaterialOverride,sound,setSound,shuffleKey,setShuffleKey,board,target,progress,paused,setPaused,feedback,limits,roundPlan,pools,materialPreview,preparation,start,choose,settings};
+ return {runtime,repeat:()=>roundPlan.repeat(first=>loadRound(first[0])),omit,restore,words,error,theme,setTheme,learning,setLearning,filters,setFilters,mode:effectiveMode,setMode,grid,setGrid,arrowPresentation,setArrowPresentation,directionDisplay,setDirectionDisplay,trackRoute,setTrackRoute,dimensions,touch,launchError,result,material,setMaterial,setMaterialOverride,sound,setSound,shuffleKey,setShuffleKey,board,target,progress,paused,setPaused,feedback,limits,roundPlan,pools,materialPreview,preparation,start,choose:(index:number)=>runtime.dispatch?.(()=>choose(index)),settings};
 }

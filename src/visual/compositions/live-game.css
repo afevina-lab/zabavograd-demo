@@ -10,3 +10,9 @@
 .v-sample-cards>div{display:grid;place-items:center;width:80px;aspect-ratio:1;padding:var(--v-space-3)}
 @media(max-height:500px){.v-welcome{gap:var(--v-space-2);padding:var(--v-space-3)}}
 .v-workspace{display:flex;flex:1;flex-direction:column;min-width:0;min-height:0}
+
+.zg-play-scene{position:relative;flex:1;align-self:stretch;min-height:0;min-width:0;isolation:isolate;z-index:var(--v-layer-board)}
+.zg-play-scene>canvas{position:absolute;inset:0;z-index:2;pointer-events:none}
+.zg-play-content{display:flex;width:100%;height:100%;flex-direction:column;min-width:0;min-height:0;box-sizing:border-box}
+.maze-stage .zg-play-content{align-items:center;justify-content:center;gap:4px}
+.maze-stage[data-command-position=side] .zg-play-content{flex-direction:row}

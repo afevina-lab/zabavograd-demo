@@ -1,0 +1,82 @@
+import {useMemo,useState} from 'react';
+import {useLibrary} from '../useLibrary.ts';
+import {useSetting} from '../gamePreferences.tsx';
+import {useTheme} from '../design-system/useTheme.ts';
+import type {useGameLimits} from '../design-system/GameLimits.tsx';
+import {learningPool,initialLearning,balancedPick} from '../learning.ts';
+import {defaultFilters,type Word} from '../model.ts';
+import {readingLabel} from '../reading.ts';
+import {canSelectAutomatically} from '../material-policy.ts';
+import {games,generate,oddCandidates,type Kind} from './wordRounds.ts';
+
+function unique(words:Word[],images:boolean){
+ const seen=new Set<string>(),labels=new Set<string>();
+ return words.filter(w=>{
+  const label=w.label.trim().toLowerCase().replaceAll('ё','е');
+  const key=images?w.variants?.[0]?.src:w.id;
+  if(!key||seen.has(key)||labels.has(label))return false;
+  seen.add(key);labels.add(label);return true;
+ });
+}
+export function useSceneSetup(kind:Kind,limits:ReturnType<typeof useGameLimits>,count:number,setCount:(n:number)=>void){
+ const [theme,setTheme]=useTheme(),{words,error}=useLibrary();
+ const [opponentMode,setOpponent]=useSetting('opponent','computer');
+ const computer=opponentMode==='computer',players=computer?2:Number(opponentMode);
+ const [format,setFormat]=useSetting('sceneFormat','images');
+ const [size,setSize]=useSetting('size',4);
+ const [learning,setLearning]=useSetting('learning',initialLearning),[filters,setFilters]=useSetting('filters',defaultFilters);
+ const [taskName,setTaskName]=useSetting('sceneTask','');
+ const [revision,setRevision]=useState(0);
+ const images=format==='images',dots=format==='dots';
+ const required=kind==='eye'?size*2-1:kind==='odd'?size-1:7;
+ const level=learning.gameDifficultyResolved??(learning.gameDifficulty===6?3:learning.gameDifficulty??3);
+ const paths=[...(learning.categoryPaths||[]),...(learning.additional||[]).flatMap(rule=>rule.learning.mode==='lexical'?rule.learning.categoryPaths||[]:[])];
+ const selected=taskName||[...new Set(paths.map(p=>p.split('/').pop()))].slice(0,3).join(', ');
+ const [name,tip]=games[kind];
+ const title=kind==='odd'?['Третий лишний','Четвёртый лишний','Пятый лишний'][size-3]:name;
+ const task=kind==='odd'?tip.replace('слово',images?'изображение':'слово')+' '+selected:tip;
+ const pool=useMemo(()=>{
+  if(dots||!words.length||learning.mode==='any'&&!taskName&&learning.selectionMode!=='approved')return [];
+  const source=learningPool(words,filters,learning);
+  return unique(images?source:source.map(w=>({...w,label:readingLabel(w.label,learning),variants:undefined})),images);
+ },[words,filters,learning,images,dots,taskName]);
+ const outside=useMemo(()=>{
+  if(kind!=='odd'||!pool.length)return [];
+
+  const labels=new Set(pool.map(w=>w.label.toLowerCase()));
+  const keys=new Set(pool.map(w=>w.variants?.[0]?.src));
+  const alternatives=learningPool(words,filters,{...learning,mode:'any',categoryPaths:undefined,additional:learning.additional?.filter(rule=>rule.learning.mode!=='lexical'),selectionMode:undefined,approvedWordIds:undefined});
+  return oddCandidates(unique(alternatives.filter(w=>canSelectAutomatically(w)&&!labels.has(w.label.toLowerCase())&&(!images||!keys.has(w.variants?.[0]?.src))),images),paths,level);
+ },[kind,words,pool,images,filters,learning,level]);
+ const problem=dots?'':error||(!words.length?'Загружаем библиотеку…':!selected&&!pool.length?'Выберите учебную задачу':
+  pool.length<required?'Нужно '+required+' '+(images?'картинок':'слов')+', доступно '+pool.length+'. Измените условия или вид материала.':
+  kind==='odd'&&!outside.length?'Нет подходящего лишнего элемента. Выберите другую тему.':'');
+ function prepare(){
+  if(problem||dots)return {faces:[] as Word[],preview:[],selection:[] as Word[]};
+  const source=balancedPick(pool,Math.min(pool.length,kind==='domino'?7:Math.max(required,count*size)),learning);
+  const preview=kind==='domino'?[]:generate(kind,source,outside,size);
+  const selection=preview.length?Array.from(new Map(preview.slice(0,count).flatMap(step=>step.rows.flat()).map(w=>[w.id,w])).values()):source;
+  return {faces:kind==='domino'?source:[],preview,selection};
+ }
+ // A demonstration is never accepted as a selected task.
+ const example=useMemo(()=>{
+  if(problem!=='Выберите учебную задачу')return;
+  const items=unique(words.filter(w=>canSelectAutomatically(w)&&!w.aliasOf),images);
+  const sample=images?items:items.map(w=>({...w,variants:undefined}));
+  if(kind==='domino')return {faces:sample.slice(0,7)};
+  if(kind==='eye')return {step:generate(kind,sample.slice(0,required),[],size)[0]};
+  const groups=new Map<string,Word[]>();
+  for(const w of sample)for(const path of w.categories||[]){
+   if(!path.includes('/'))continue;
+   const group=groups.get(path)??[];
+   group.push(w);groups.set(path,group);
+   if(group.length===required){
+    const different=sample.find(other=>other.categories?.length&&!other.categories.some(c=>c===path||c.startsWith(path+'/')||path.startsWith(c+'/')));
+    if(different)return {step:generate(kind,group,[different],size)[0]};
+   }
+  }
+ },[problem,words,images,kind,required,size]);
+ const prepared=useMemo(prepare,[pool,outside,problem,dots,size,count,revision,kind,learning]);
+ return {kind,computer,players,level,opponentMode,setOpponent,theme,setTheme,words,filters,setFilters,learning,setLearning,limits,size,setSize,count,setCount,format,setFormat,
+  ...prepared,example,problem,title,task,selected,setTaskName,prepare,shuffle:()=>setRevision(n=>n+1)};
+}

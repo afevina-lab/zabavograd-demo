@@ -1,9 +1,9 @@
+import {usePlayScene,useSceneDeadline} from '../phaser/PlayScene.tsx';
 import {useSetting} from '../gamePreferences.tsx';
 import {useMaterialOmissions} from '../design-system/useMaterialOmissions.ts';
 import {matchesMaterial} from '../learning.ts';
 import {combineMaterial,formMaterial} from '../material-eligibility.ts';
 import {transformationAnswer} from '../transformations.ts';
-import { usePausableDeadline } from "../design-system/usePausableDeadline.ts";
 import { playGameSound, useGameSoundOutcome, resetSoundCombo } from "../design-system/game-audio.ts";
 import { useGameViewport, enterGameViewport } from "../design-system/useGameViewport.ts";
 import { useGameLimits } from "../design-system/GameLimits.tsx";
@@ -56,8 +56,9 @@ function reset(){setPhase('question');setStarted(false);setCompleted(false);setP
 function loadRound(next:Word[]){errors.current.clear();enterGameViewport();resetSoundCombo();limits.reset();setPaused(false);setSession(next);setIndex(0);setPhase('question');setCompleted(false);setStarted(true)}
 function start(){const next=[...pool];if(learning.exercise?.task==='speech-count')next.sort((a,b)=>(a.exercise?.prompt.kind==='quantity'?a.exercise.prompt.count:0)-(b.exercise?.prompt.kind==='quantity'?b.exercise.prompt.count:0));if(random&&learning.exercise?.task!=='speech-count')for(let i=next.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[next[i],next[j]]=[next[j],next[i]]}loadRound(next);}
 function reveal(){if(phase!=='question'||paused||limits.lost)return;playGameSound('match');setPhase('transforming')}
-usePausableDeadline(started&&!completed&&!limits.lost&&phase!=='question'?index+':'+phase:null,paused,phase==='answer'?MOTION.transformationAnswerMs:MOTION.matchMs,()=>{if(phase==='transforming')setPhase('answer');else if(index+1>=activeWords.length){setCompleted(true);setPaused(true)}else{setIndex(i=>i+1);setPhase('question')}});
+const advance=useSceneDeadline(started&&!completed&&!limits.lost&&phase!=='question'?index+':'+phase:null,paused,phase==='answer'?MOTION.transformationAnswerMs:MOTION.matchMs,()=>{if(phase==='transforming')setPhase('answer');else if(index+1>=activeWords.length){setCompleted(true);setPaused(true)}else{setIndex(i=>i+1);setPhase('question')}});
+const runtime=usePlayScene('transformations',advance);
 useGameViewport(started);
-return {automaticCandidates,omit,restore,theme,setTheme,mode,setMode,phase,setPhase,library,error,words,paused,setPaused,completed,setCompleted,errors,index,setIndex,started,setStarted,limits,learning,setLearning,filters,setFilters,count,setCount,manual,setManual,random,setRandom,session,setSession,candidates,shuffleKey,setShuffleKey,pool,activeWords,word,reset,loadRound,start,reveal};
+return {runtime,automaticCandidates,omit,restore,theme,setTheme,mode,setMode,phase,setPhase,library,error,words,paused,setPaused,completed,setCompleted,errors,index,setIndex,started,setStarted,limits,learning,setLearning,filters,setFilters,count,setCount,manual,setManual,random,setRandom,session,setSession,candidates,shuffleKey,setShuffleKey,pool,activeWords,word,reset,loadRound,start,reveal:()=>runtime.dispatch?.(reveal)};
 }
 
