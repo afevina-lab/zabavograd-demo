@@ -30,3 +30,13 @@
 
 .sudoku-cell[data-card-drop-hover]{outline:3px solid var(--setup-ink);outline-offset:-4px;background:var(--setup-tint)}
 .sudoku-choice[data-card-dragging]{background:var(--setup-paper);border-radius:var(--v-card-radius)}
+
+.sudoku-stage .zg-play-content{container-type:size}
+@container (min-aspect-ratio: 6/5) and (min-width: 580px){
+ .sudoku-play-content{display:grid;grid-template-columns:min(69cqw,calc(100cqh - 68px)) minmax(140px,min(24cqw,290px));grid-template-rows:auto minmax(0,1fr);justify-content:center;align-items:center;gap:12px;box-sizing:border-box;height:100%}
+ .sudoku-notice{grid-column:1/-1}
+ .sudoku-grid{width:100%;max-height:100%;height:auto;justify-self:center}
+ .sudoku-palette{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:100%;width:100%;box-sizing:border-box;justify-items:stretch}
+ .sudoku-palette .sudoku-choice,.sudoku-palette .sudoku-choice:has(.sudoku-symbol-text){width:100%;min-width:0;max-width:none;height:clamp(35px,calc((100cqh - 115px)/6),104px)}
+ .sudoku-palette .sudoku-clear{min-width:0;font-size:12px;padding:2px}
+}

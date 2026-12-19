@@ -1,3 +1,4 @@
+import {RestorePrompt} from '../../gamePreferences.tsx';
 import {acceptsSceneTask,catalogFor,sceneNames} from '../../settings/sceneTasks.ts';
 import {useSetting} from '../../gamePreferences.tsx';
 import {SavedPickerContext} from '../../settings/SettingsAlbumContext.tsx';
@@ -142,10 +143,11 @@ export function SettingsLayout({title,conditionTarget,materialLearning,clearTask
  };
  return <div className="v-settings-backdrop" onKeyDown={e=>{if(e.key==='Escape'&&catalog){dismiss();trigger.current?.focus()}}}>
  <section className="v-settings" role="dialog" aria-modal="true" aria-labelledby={titleId} data-settings-game={route}>
+ <RestorePrompt/>
  <header className="v-settings-heading">
  <div className="v-settings-heading-start">{headerActions}{headerLeading}</div>
  <div id={titleId}><SettingsTitle title={title}><select aria-label="Игра" value={route} onChange={e=>{
- const id=e.target.value;if(id==='sudoku'||!album){const url=new URL(location.href);url.searchParams.set('game',id);location.assign(url)}else void changeGame(id)
+ const id=e.target.value;if(!album){const url=new URL(location.href);url.searchParams.set('game',id);location.assign(url)}else void changeGame(id)
  }}>{Object.entries({...gameNames,sudoku:'Судоку'}).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></SettingsTitle></div>
  <div className="v-action-row"><IconButton size="heading" label="Полный экран" icon="Sight" onClick={()=>{if(document.fullscreenElement)void document.exitFullscreen();else void document.documentElement.requestFullscreen().catch(()=>setNote('Полный экран недоступен'))}}/></div></header>
  <div className="v-settings-workspace">

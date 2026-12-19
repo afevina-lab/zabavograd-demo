@@ -6,7 +6,7 @@ import type {Mechanic} from '../exercise-types.ts';
 import {materialFallbackKey} from '../material-selection.ts';
 import type {MaterialDifficulty} from '../material-difficulty-profile.ts';
 import {gameRecommendations,recommendedSeconds,resolveGameDifficulty,type Difficulty,type ResolvedDifficulty} from './difficulty.ts';
-export type AlbumPort={standalone?:boolean;route?:import('./sceneTasks.ts').SceneGame;game:Mechanic;words:Word[];learning:Learning;filters:Filters;quantity:number;selection?:Word[];manualSelection?:boolean;preview?:boolean;seconds:number;timed:boolean;lives:boolean;lifeCount:number;setSeconds:(n:number)=>void;setMaterialLevel:(n:MaterialDifficulty)=>void;setGameProfile:(p:ReturnType<typeof gameRecommendations>,manual?:{quantity:boolean;speed:boolean})=>void};
+export type AlbumPort={standalone?:boolean;route?:'sudoku'|import('./sceneTasks.ts').SceneGame;game:Mechanic;words:Word[];learning:Learning;filters:Filters;quantity:number;selection?:Word[];manualSelection?:boolean;preview?:boolean;seconds:number;timed:boolean;lives:boolean;lifeCount:number;setSeconds:(n:number)=>void;setMaterialLevel:(n:MaterialDifficulty)=>void;setGameProfile:(p:ReturnType<typeof gameRecommendations>,manual?:{quantity:boolean;speed:boolean})=>void};
 const initial=()=>({material:6 as MaterialDifficulty,play:null as Difficulty|null,playResolved:null as ResolvedDifficulty|null});
 const selected=new Map<string,ReturnType<typeof initial>>();
 type AddCondition=(preset:TaskPreset)=>void;

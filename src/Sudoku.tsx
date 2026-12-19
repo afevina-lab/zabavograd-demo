@@ -1,3 +1,7 @@
+import {SettingsFrame} from './settings/GameSettings.tsx';
+import {acceptsSceneTask} from './settings/sceneTasks.ts';
+import type {TaskPreset} from './task-presets.ts';
+const acceptsSudoku=(p:TaskPreset)=>acceptsSceneTask('sudoku',p);
 import {PlayScene,usePlayScene} from './phaser/PlayScene.tsx';
 import {useCardDrag} from './design-system/useCardDrag.tsx';
 import {useGameLimits} from './design-system/GameLimits.tsx';
@@ -68,7 +72,7 @@ const {words:library,omit,restore}=useMaterialOmissions(allWords,learning);
  const fresh=useFreshRound(()=>{setManual(null);setShuffleKey(k=>k+1)},begin,false);
  function begin(){
   if(selected.length!==size)return;
-  limits.reset();enterGameViewport();const next=generateSudoku(size,difficulty);setPuzzle(next);setGrid(next.grid.map(row=>[...row]));setSelectedCell(null);setHintCell(null);setConflicts([]);setNotice('Выбери пустую клетку, затем подходящий элемент внизу.');setPaused(false);setComplete(false);setStarted(true);
+  limits.reset();enterGameViewport();const next=generateSudoku(size,difficulty);setPuzzle(next);setGrid(next.grid.map(row=>[...row]));setSelectedCell(null);setHintCell(null);setConflicts([]);setNotice('Перетащи элемент в пустую клетку или выбери клетку и нажми на элемент.');setPaused(false);setComplete(false);setStarted(true);
  }
  function reset(){setStarted(false);setPaused(false);setComplete(false);setPuzzle(null);setSelectedCell(null);setHintCell(null);setConflicts([]);setNotice('');}
  const runtime=usePlayScene("sudoku");
@@ -102,18 +106,26 @@ const {words:library,omit,restore}=useMaterialOmissions(allWords,learning);
  const availableManual=activeManual||[];
  const imageOptions=pictures&&learning.mode!=='math';
  return <div className={`app v-root v-game-screen ${started?'game-active':''}`} {...themeAttributes(theme)} style={visualThemeVars(theme,import.meta.env.BASE_URL)}>
-  {!started?<SettingsWindow game="Судоку" layout={{
+  {!started?<SettingsFrame port={{route:'sudoku',game:'memory',words:library,learning,filters,quantity:size,selection:selected,
+    seconds:limits.configuration.seconds,setSeconds:limits.configuration.setSeconds,timed:limits.configuration.timed,lives:limits.configuration.withLives,lifeCount:limits.configuration.lifeCount,
+    setMaterialLevel:n=>setLearning(l=>({...l,materialDifficulty:n})),
+    setGameProfile:(r,m)=>{
+     setLearning(l=>({...l,gameDifficulty:r.level,gameDifficultyResolved:r.resolvedLevel}));
+     if(!m?.quantity)setSize(([3,4,4,6,9] as const)[r.resolvedLevel-1]);
+     setDifficulty(r.resolvedLevel<3?'easy':r.resolvedLevel===3?'medium':'hard');
+    }
+   }}><SettingsWindow game="Судоку" layout={{
   materialLearning:learning,
   clearTask:()=>{setLearning(initialLearning);setFilters(defaultFilters);setManual(null)},
   sample:<GameSample options={learning.mode!=='math'?pictureOptions(pictures,v=>{setPictures(v);setManual(null)}):undefined} boardOptions={([3,4,6,9] as SudokuSize[]).map(n=>viewOption(n+' × '+n,size===n,()=>setSize(n)))} boardChoices={Object.entries(difficulties).map(([v,label])=>viewOption(label,difficulty===v,()=>setDifficulty(v as SudokuDifficulty)))} caption={pictureLabels} toggle={pictures?()=>setPictureLabels(v=>!v):undefined} game="sudoku" words={selected} mode={pictures?"pictures":"words"} columns={size} rows={size}/>,
-   taskSearch:<TaskSearch words={library} onPick={preset=>{setLearning(preset.learning);setFilters({...preset.filters||defaultFilters});setManual(null);setCandidateKey(k=>k+1)}}/>,
+   taskSearch:<TaskSearch accept={acceptsSudoku} words={library} onPick={preset=>{setLearning(preset.learning);setFilters({...preset.filters||defaultFilters});setManual(null);setCandidateKey(k=>k+1)}}/>,
    contentAs:'main',contentClassName:'sudoku-setup settings',
    primary:<section className="v-settings-section settings-block" data-setup-section="material"><h2>Учебный материал</h2><MaterialSettings required words={library} f={filters} setF={part=>setFilters(value=>({...value,...part}))} l={learning} setL={next=>{setLearning(next);setManual(null)}} textDisplayProvided/></section>,
    secondary:<><section className="v-settings-section settings-block" data-setup-section="rules"><h2>Размер и сложность</h2><p className="v-help-copy">Выберите размер и сложность на поле предпросмотра.</p></section></>,
-   rules:<p className="sudoku-rules-copy">Каждый выбранный элемент встречается в каждой строке и каждом столбце один раз. В полях от 4 × 4 есть и отдельные блоки.</p>,
+   rules:<><p className="sudoku-rules-copy">Каждый выбранный элемент встречается в каждой строке и каждом столбце один раз. В полях от 4 × 4 есть и отдельные блоки.</p>{limits.settings}</>,
    appearance:<section className="v-settings-section settings-block" data-setup-section="appearance"><h2>Оформление</h2><ThemePicker theme={theme} setTheme={setTheme}/></section>,
    footer:<><SetupPreview restore={restore} actions={<><WordPicker words={candidates} selected={availableManual} max={size} onConfirm={ids=>{setManual({source:candidates,ids});setShuffleKey(k=>k+1)}}/><IconButton className="icon-button" label="Перемешать элементы" icon="Shuffle" onClick={()=>{setManual(null);setShuffleKey(k=>k+1)}}/></>} message={errorMessage(libraryError,library.length,selected.length,size,pictures,learning.mode)}><MaterialSummary onRemove={learning.mode==='math'||learning.mode==='exercise'?undefined:i=>omit(selected[i].label)} items={selected.map(word=>word.label).map(label=>({label}))}/></SetupPreview><button className="v-control-button v-button v-button--primary primary" data-size="launch" disabled={selected.length!==size} onClick={begin}>Начать судоку</button></>
-  }}/>:<main className="sudoku-play-area"><GameToolbar task="Судоку · найди место для элемента" pause={<IconButton size="toolbar" className="icon-button toolbar-pause" label={paused?'Продолжить':'Пауза'} icon={paused?'Play':'Pause'} onClick={()=>setPaused(value=>!value)}/>} tip="Заполни клетки без повторений в строках, столбцах и блоках." help={!paused&&!complete&&!limits.lost?{...limits.help,peek:{label:"Подсказка: найти клетку с одним пропуском",show:hint}}:undefined} status={<>{limits.status}<RoundProgress value={filled} total={size*size}/></>}/><div className="v-live-stage stage sudoku-stage" aria-label="Игровое поле судоку"><Scenery theme={theme}/><PlayScene runtime={runtime}><div className="sudoku-play-content"><p className="sudoku-notice" role="status">{notice}</p><div className={`sudoku-grid sudoku-size-${size}`} style={{'--sudoku-size':size} as React.CSSProperties} role="grid" aria-label={`Судоку ${size} на ${size}`}>
+  }}/></SettingsFrame>:<main className="sudoku-play-area"><GameToolbar task="Судоку · найди место для элемента" pause={<IconButton size="toolbar" className="icon-button toolbar-pause" label={paused?'Продолжить':'Пауза'} icon={paused?'Play':'Pause'} onClick={()=>setPaused(value=>!value)}/>} tip="Заполни клетки без повторений в строках, столбцах и блоках." help={!paused&&!complete&&!limits.lost?{...limits.help,peek:{label:"Подсказка: найти клетку с одним пропуском",show:hint}}:undefined} status={<>{limits.status}<RoundProgress value={filled} total={size*size}/></>}/><div className="v-live-stage stage sudoku-stage" aria-label="Игровое поле судоку"><Scenery theme={theme}/><PlayScene runtime={runtime}><div className="sudoku-play-content"><p className="sudoku-notice" role="status">{notice}</p><div className={`sudoku-grid sudoku-size-${size}`} style={{'--sudoku-size':size} as React.CSSProperties} role="grid" aria-label={`Судоку ${size} на ${size}`}>
    {grid.flatMap((row,r)=>row.map((value,c)=>{const fixed=!!puzzle?.grid[r][c],key=`${r}-${c}`,chosen=selectedCell?.[0]===r&&selectedCell?.[1]===c,boxEnd=!!box&&(c%box.columns===box.columns-1),rowEnd=!!box&&(r%box.rows===box.rows-1);return <button type="button" role="gridcell" data-sudoku-target={fixed?undefined:key} key={key} aria-label={`Строка ${r+1}, столбец ${c+1}${value?`, ${selected[value-1]?.label||''}`:', пустая'}`} aria-selected={chosen} className={`sudoku-cell${fixed?' is-given':''}${chosen?' is-selected':''}${hintCell?.[0]===r&&hintCell?.[1]===c?' is-hinted':''}${conflicts.includes(key)?' has-conflict':''}${boxEnd?' ends-box-column':''}${rowEnd?' ends-box-row':''}`} onClick={()=>{setSelectedCell([r,c]);setConflicts([])}} disabled={fixed||paused||complete}>
     {value>0&&selected[value-1]&&<MaterialSymbol word={selected[value-1]} pictures={imageOptions} caption={pictureLabels}/>}<span className="sudoku-cell-sr">{value?selected[value-1]?.label:'Пусто'}</span>
    </button>}))}

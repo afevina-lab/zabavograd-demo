@@ -15,7 +15,7 @@ export async function verifyWordGames(api){
   await cmd('Page.navigate',{url:origin+'?game='+game});
   await initialSettings(api);
   assert.equal(await evaluate("document.querySelector('.v-settings').dataset.settingsGame"),game);
-  if(game!=='sudoku')await setDifficulty(api,'Сложность игры',2);
+  await setDifficulty(api,'Сложность игры',2);
   await evaluate("document.querySelector('.v-task-search input').focus()");
   await cmd('Input.insertText',{text:'Овощи'});
   const suggestion="[...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent==='Овощи')";

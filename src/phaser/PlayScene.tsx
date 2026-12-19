@@ -64,7 +64,9 @@ export function PlayScene({runtime,children}:{runtime:Runtime;children:ReactNode
      this.events.once('shutdown',()=>{
       this.scale.off('resize',size);board.removeEventListener('pointerup',ripple,true);
      });
-     setRoot(board);
+     const content=document.createElement('div');
+     content.className='zg-play-content';board.className='zg-play-layer';
+     board.append(content);setRoot(content);
     }
     update(_time:number,delta:number){if(!disposed&&!document.hidden)runtime.frame(Math.min(100,delta))}
    }

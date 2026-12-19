@@ -1,4 +1,4 @@
-import {useEffect,useState,type ReactNode} from 'react';
+import {useEffect,useState,type ReactNode,createContext,useContext} from 'react';
 import {DecisionDialog} from './visual/compositions/DecisionDialog.tsx';
 import {requestLibrary} from './useLibrary.ts';
 
@@ -32,15 +32,18 @@ export function useSetting<T>(name:string,initial:T|(()=>T)){
  },[name,value]);
  return [value,setValue] as const;
 }
+const RestoreContext=createContext<ReactNode>(null);
+export function RestorePrompt(){return <>{useContext(RestoreContext)}</>}
 export function RestoreSettings({children}:{children:ReactNode}){
  const [pending,setPending]=useState(restore);
  const keep=()=>setPending(false);
  useEffect(()=>{if(restore)requestLibrary()},[]);
- return <>{children}{pending&&<DecisionDialog title="Оставить последние настройки?" description="Настройки этой игры сохранены на этом устройстве." onDismiss={keep} actions={[
-  {id:'keep',label:'Оставить',onClick:keep},
+ const prompt=pending&&<DecisionDialog title="Показать последние настройки?" description="Настройки этой игры сохранены на этом устройстве." onDismiss={keep} actions={[
+  {id:'keep',label:'Показать',onClick:keep},
   {id:'reset',label:<span data-restore-reset>Сбросить</span>,tone:'secondary',onClick:()=>{
    try{localStorage.removeItem(key)}catch{keep();return}
    location.reload();
   }}
- ]}/>}</>;
+ ]}/>;
+ return <RestoreContext.Provider value={prompt}>{children}</RestoreContext.Provider>;
 }
