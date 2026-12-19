@@ -86,5 +86,7 @@ export async function verifySettingsAlbum(api){
  assert.equal(await evaluate("document.querySelector('.v-selected-subtopics span')?.textContent"),'Грибы');
  if(screenshot)await screenshot('album-configured-'+await evaluate('innerWidth'));
  if(await evaluate('innerWidth<=780'))await showSettingsSection(api,'Предпросмотр');
- await evaluate("(()=>{const e=document.querySelector('select[aria-label=Игра]');e.value='matching';e.dispatchEvent(new Event('change',{bubbles:true}))})()");await until("document.querySelector('.v-settings')?.dataset.settingsGame==='matching'");if(await evaluate('innerWidth<=780'))await showSettingsSection(api,'Предпросмотр');await until("document.querySelector('.v-selected-subtopics span')?.textContent==='Грибы'");assert.equal(await evaluate("document.querySelectorAll('.v-difficulty.is-required').length"),0);
+ await evaluate("document.querySelector('.v-game-switch').click()");
+ await until("!!document.querySelector('.v-game-menu:popover-open')");
+ await evaluate("[...document.querySelectorAll('.v-game-menu button')].find(e=>e.textContent==='Соотнесение').click()");await until("document.querySelector('.v-settings')?.dataset.settingsGame==='matching'");if(await evaluate('innerWidth<=780'))await showSettingsSection(api,'Предпросмотр');await until("document.querySelector('.v-selected-subtopics span')?.textContent==='Грибы'");assert.equal(await evaluate("document.querySelectorAll('.v-difficulty.is-required').length"),0);
 }

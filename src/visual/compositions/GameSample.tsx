@@ -24,7 +24,7 @@ export function GameSample({boardOptions,boardChoices,navigationOptions,exercise
    {editable?<button type="button" className="v-sample-caption" aria-pressed={!!caption}
     aria-label={caption?'Убрать подпись':'Добавить подпись'} title={caption?label(w):'Добавить подпись'}
     onClick={e=>{e.preventDefault();e.stopPropagation();toggle()}}>{caption?<CaptionText>{label(w)}</CaptionText>:'+ подпись'}</button>
-    :!columns&&caption&&<small><CaptionText>{label(w)}</CaptionText></small>}</>;
+    :columns&&caption?<small><FitCopy game>{label(w)}</FitCopy></small>:caption&&<small><CaptionText>{label(w)}</CaptionText></small>}</>;
  }
  if(!first&&!cells?.length&&!columns&&exerciseOptions?.length)return <div className="v-sample" data-sample={game}><CardSurface className="v-sample-face"><SamplePicker name="Материал задания" options={exerciseOptions}/>Нет материала</CardSurface></div>;
  if(!first&&!cells?.length&&!columns)return <div className="v-sample">{text||'Выберите учебный материал'}</div>;
@@ -43,7 +43,7 @@ export function GameSample({boardOptions,boardChoices,navigationOptions,exercise
  const [a,b]=mode.split('-'),memory=game==='memory',swap=memory&&(a==='image'||mode==='word-image'&&wordOnLeft===false);
  return <div className="v-sample" data-exercise={first?.exercise?.task} data-sample={game} data-speed={speed}>
  {columns&&rows?<><div className="v-cell-board"><div className="v-cell-grid" style={{gridTemplateColumns:'repeat('+columns+',1fr)',aspectRatio:columns+'/'+rows}}>
- {Array.from({length:columns*rows},(_,i)=><div key={i}>{clue(i)}</div>)}</div>{(boardOptions?.length||boardChoices?.length)?<div className="v-board-picker">{boardOptions?.length?<SamplePicker name="Размер поля" options={boardOptions}/>:null}{boardChoices?.length?<SamplePicker name="Сложность" options={boardChoices}/>:null}</div>:null}</div><div className="v-cell-example">{picker("Вид карточки")}{example?.word?face(example.word,mode):example?.text||(first?face(first,mode):null)}{navigation&&<span className="v-route-example">{navigation}{navigationOptions?.length?<SamplePicker name="Обозначение направления" options={navigationOptions}/>:null}</span>}</div></>:
+ {Array.from({length:columns*rows},(_,i)=><div key={i}>{clue(i)}</div>)}</div>{(boardOptions?.length||boardChoices?.length)?<div className="v-board-picker"><SamplePicker name="Размер поля" options={[...boardOptions??[],...boardChoices??[]]}/></div>:null}</div><div className="v-cell-example">{picker("Вид карточки",toggle&&options?[...options,{label:"Подписи",selected:!!caption,choose:toggle}]:options)}{example?.word?face(example.word,mode):example?.text||(first?face(first,mode):null)}{navigation&&<span className="v-route-example">{navigation}{navigationOptions?.length?<SamplePicker name="Обозначение направления" options={navigationOptions}/>:null}</span>}</div></>:
  <><CardSurface className="v-sample-face">{picker(memory?"Парная карточка":game==='matching'?'Опорная карточка':"Вид первой карточки")}{face(first,swap?b:a,swap)}</CardSurface>
  {!memory&&!['sorting','conveyor'].includes(game)&&<span className="v-pair-arrow">{game==='matching'?'↔':'→'}</span>}
  {!['sorting','conveyor'].includes(game)&&<CardSurface className="v-sample-face">{picker(memory?"Основная карточка":"Вид второй карточки",memory||game==='matching'?centerOptions:options)}{face(game==='matching'?words[1]||first:first,swap?a:b,!memory||mode==='word-word')}</CardSurface>}

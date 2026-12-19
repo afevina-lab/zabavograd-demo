@@ -38,6 +38,17 @@ export async function verifyWordGames(api){
   await until("!!("+suggestion+")");await evaluate(suggestion+".click()");
   const play="document.querySelector('.v-settings-footer [data-size=launch]:enabled')";
   await until('!!'+play);
+  if(game==='sudoku'){
+   await evaluate("document.querySelector('.v-board-picker button').scrollIntoView({block:'center',behavior:'instant'})");
+   const click=async expression=>{
+    const point=await evaluate("(()=>{const b=("+expression+").getBoundingClientRect();return {x:b.x+b.width/2,y:b.y+b.height/2}})()");
+    for(const type of ['mousePressed','mouseReleased'])await cmd('Input.dispatchMouseEvent',{type,...point,button:'left',clickCount:1});
+   };
+   await click("document.querySelector('.v-board-picker .v-face-trigger')");
+   await until("!!document.querySelector('.v-board-picker .v-face-menu:popover-open')");
+   await click("[...document.querySelectorAll('.v-board-picker button')].find(e=>e.textContent==='3 × 3')");
+   await until("document.querySelectorAll('.v-cell-grid>div').length===9");
+  }
   if(game==='eye'){
    await chooseSample(api,'3 на карте');
    await until("document.querySelectorAll('.scene-sample .eye-item').length===6");
@@ -76,6 +87,7 @@ export async function verifyWordGames(api){
    assert.equal(await evaluate("document.querySelectorAll('.eye-sheet').length"),2);
    assert.equal(await evaluate("document.querySelectorAll('.eye-item .v-card-skin').length"),0);
    assert.equal(words.length,6);
+   assert.equal(await evaluate("getComputedStyle(document.querySelector('.eye-sheet')).borderRadius"),'50%');
    assert.equal(new Set(words).size,words.length-1);
    const correct=words.findIndex((w,i)=>words.indexOf(w)!==i);
    await evaluate("document.querySelector('.v-quick-hint').click()");

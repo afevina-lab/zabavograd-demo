@@ -91,3 +91,14 @@ test('Pass-and-play uses each seat and ends even if the table blocks',()=>{
   assert.equal(seen.size,players);assert.notEqual(t.winner,undefined);
  }
 });
+
+import {longStructure,structureRows} from '../src/syllable-structure.ts';
+test('The matrix retains canonical IDs and splits the long-word column by structure',()=>{
+ assert.deepEqual(structureRows.flatMap(([, ...cells])=>cells).filter(Boolean).sort((a,b)=>a-b),Array.from({length:14},(_,i)=>i+1));
+ assert.equal(longStructure('молоко'),-1);
+ assert.equal(longStructure('черепаха'),-1);
+ assert.equal(longStructure('математика'),0);
+ assert.equal(longStructure('бегемотики'),0);
+ assert.equal(longStructure('велосипедик'),1);
+ assert.equal(longStructure('электричество'),4);
+});

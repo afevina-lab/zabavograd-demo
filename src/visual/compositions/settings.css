@@ -330,3 +330,8 @@
 .v-sample[data-exercise=riddles]>.v-sample-face:first-child{width:53%;aspect-ratio:1.55}
 .v-sample[data-exercise=riddles]>.v-sample-face:first-child>.v-sample-exercise{inset:10%;width:80%;height:80%}
 .v-sample[data-exercise=riddles] .v-game-copy-text{white-space:normal;overflow-wrap:normal;line-height:1.16}
+
+.v-cell-grid>div:has(>small),.v-cell-example:has(>small){grid-template-rows:minmax(0,3fr) minmax(0,1fr)}
+.v-cell-grid>div>small,.v-cell-example>small{position:static;display:block;width:94%;height:100%;min-width:0;overflow:hidden}
+.v-settings-title .v-game-menu{color:var(--setup-ink)}
+.v-settings-title .v-game-menu button{padding-inline:8px;font-size:inherit}

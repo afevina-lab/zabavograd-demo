@@ -147,7 +147,7 @@ export function SettingsLayout({title,conditionTarget,materialLearning,clearTask
  <RestorePrompt/>
  <header className="v-settings-heading">
  <div className="v-settings-heading-start">{headerActions}{headerLeading}</div>
- <div id={titleId}><SettingsTitle title={title}><HoverPanel name="Игра" triggerClass="v-game-switch" panelClass="v-face-menu v-game-menu" panelLabel="Выбор игры">{close=><>
+ <div id={titleId}><SettingsTitle title={title}><HoverPanel hover={false} name="Игра" triggerClass="v-game-switch" panelClass="v-face-menu v-game-menu" panelLabel="Выбор игры">{close=><>
   {Object.entries({...gameNames,sudoku:'Судоку'}).map(([id,label])=><button type="button" key={id} aria-pressed={id===route} onClick={()=>{
    close();
    if(id===route)return;
@@ -199,7 +199,7 @@ export function SettingsLayout({title,conditionTarget,materialLearning,clearTask
  {!!current.selected.length&&<p className="v-topic-selection" role="status">{current.nodes.filter(n=>current.selected.includes(n.id)).map(n=>n.title).join(' · ')}</p>}
  <TaskTiles levels={[...history,current]} onBack={goBack} onToggle={toggle} onExplore={n=>{if(!current.selected.length)advanceCatalog([n])}}/>
  <div className="v-catalog-actions"><Button onClick={()=>{if(current.selected.length)advanceCatalog();else{dismiss();trigger.current?.focus()}}}>✓ Готово</Button></div></section>}
- </section>{overlay}{gameChange&&<div className="v-settings-confirm-backdrop"><section className="v-settings-confirm v-surface--panel" role="dialog" aria-modal="true" aria-labelledby={titleId+'-game-change'}><h2 id={titleId+'-game-change'}>При смене игры будут удалены настройки</h2><ul>{gameChange.removed.map((item,i)=><li key={i}>{item}</li>)}</ul><p>Совместимая учебная задача и выбранные уровни сложности сохранятся.</p><div className="v-settings-confirm-actions"><Button tone="quiet" onClick={()=>setGameChange(null)}>Назад</Button><Button tone="primary" onClick={()=>finishGameChange(gameChange)}>ОК</Button></div></section></div>}
+ </section>{overlay}{gameChange&&<div className="v-settings-confirm-backdrop"><section className="v-settings-confirm v-surface--panel" role="dialog" aria-modal="true" aria-labelledby={titleId+'-game-change'}><h2 id={titleId+'-game-change'}>При смене игры будут удалены настройки</h2><ul>{gameChange.removed.map((item,i)=><li key={i}>{item}</li>)}</ul><div className="v-settings-confirm-actions"><Button tone="quiet" onClick={()=>setGameChange(null)}>Назад</Button><Button tone="primary" onClick={()=>finishGameChange(gameChange)}>ОК</Button></div></section></div>}
  </div>;
 }
 

@@ -1,3 +1,4 @@
+import {FitCopy} from './visual/primitives/FitCopy.tsx';
 import {playGameSound} from './design-system/game-audio.ts';
 import {SettingsFrame} from './settings/GameSettings.tsx';
 import {acceptsSceneTask} from './settings/sceneTasks.ts';
@@ -41,7 +42,7 @@ import {generateSudoku,findSudokuLastGap,canPlaceSudoku,isSudokuComplete,sudokuB
 const difficulties:Record<SudokuDifficulty,string>={easy:'Простой',medium:'Средний',hard:'Посложнее'};
 const cellCount=(grid:number[][])=>grid.flat().filter(Boolean).length;
 function MaterialSymbol({word,pictures,caption=false}:{word:Word;pictures:boolean;caption?:boolean}){
- return pictures&&word.variants?.[0]?<><CardArtwork image={word.variants[0]} label={word.label}/>{caption&&<small>{word.label}</small>}</>:<span className="sudoku-symbol-text">{word.label}</span>;
+ return pictures&&word.variants?.[0]?<><CardArtwork image={word.variants[0]} label={word.label}/>{caption&&<small><FitCopy game>{word.label}</FitCopy></small>}</>:<span className="sudoku-symbol-text">{word.label}</span>;
 }
 export function Sudoku(){
  const[theme,setTheme]=useTheme(),{words:allWords,error:libraryError}=useLibrary();
