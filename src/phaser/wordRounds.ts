@@ -60,3 +60,37 @@ function mixPoints<T>(values:T[],random:()=>number){
  }
  return values;
 }
+
+// Compare taxonomy paths, not spelling. Descendants, ancestors and aliases
+// of the teaching category cannot serve as unambiguous counterexamples.
+export function oddCandidates(words:Word[],paths:string[],level:number){
+ const targets=paths.map(p=>p.split('/'));
+ const ranked=new Map<number,Word[]>();
+ for(const word of words){
+  const memberships=word.categories?.length?word.categories:word.topic?[word.topic]:[];
+  const leaves=memberships.filter(p=>!memberships.some(other=>other.startsWith(p+'/')));
+  if(!leaves.length)continue;
+  let rank=0,ambiguous=false;
+  for(const path of leaves){
+   const parts=path.split('/');
+   for(const target of targets){
+    let shared=0;
+    while(shared<Math.min(parts.length,target.length)&&parts[shared]===target[shared])shared++;
+    if(shared===Math.min(parts.length,target.length)){ambiguous=true;break}
+    if(shared)rank=Math.max(rank,1+shared/Math.max(parts.length,target.length));
+   }
+  }
+  if(ambiguous)continue;
+  const group=ranked.get(rank)??[];
+  group.push(word);ranked.set(rank,group);
+ }
+ const bands=[...ranked.keys()].sort((a,b)=>a-b);
+ if(!bands.length)return [];
+ const goal=(level-1)/4*(bands.length-1);
+ const first=ranked.get(bands[Math.floor(goal)])!;
+ const second=ranked.get(bands[Math.ceil(goal)])!;
+ if(first===second)return first;
+ const f=goal-Math.floor(goal);
+ const n=Math.max(1,Math.floor(Math.min(first.length/(1-f),second.length/f)));
+ return [...mix(first).slice(0,Math.round(n*(1-f))),...mix(second).slice(0,Math.round(n*f))];
+}

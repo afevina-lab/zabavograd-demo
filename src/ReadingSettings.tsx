@@ -1,3 +1,4 @@
+import {LearningPicker} from './design-system/LearningPicker.tsx';
 import {syllableChainLength} from './reading.ts';
 import {SoundPicker} from './SoundPicker.tsx';
 import {Choice} from './visual/primitives/Choice.tsx';
@@ -15,7 +16,11 @@ export function ReadingSettings({l,setL,words,textDisplayProvided=false}:{l:Lear
 
  <div className="v-reading-kinds reading-kinds" data-field-state={kinds.length?"ready":"required"} aria-invalid={!kinds.length||undefined}>{([...(l.mode==='reading'?[['letters','Буквы']]:[]),['syllables','Слоги'],['words','Слова']] as [ContentKind,string][]).map(([kind,label])=><Choice className="v-choice check" key={kind} label={label} checked={kinds.includes(kind)} onChange={checked=>setL({...l,contentKinds:toggle(kinds,kind,checked) as ContentKind[]})}/>)}</div>
  {l.mode==='reading'&&<>{!textDisplayProvided&&<Choice className="v-choice check" kind="switch" label="Разделить на слоги" checked={!!r.splitSyllables} onChange={splitSyllables=>update({splitSyllables})}/>}
- <section className="v-inline-letter-editor" aria-label="Выбор букв">
+ <LearningPicker value={l} commit={setL} label="Выбор букв" icon="Аа" summary={'Доступно '+r.available.length+' из 33 · обязательных '+r.required.length}>
+ {(draft,change)=>{
+ const r=readingOptions(draft);
+ const update=(part:Partial<typeof r>)=>change({...draft,reading:{...draft.reading,...part}});
+ return <section className="v-inline-letter-editor" aria-label="Выбор букв">
    <h3>{kinds.length===1&&kinds.includes('letters')?'Выберите буквы':'Доступные буквы'} · {r.available.length} из 33</h3>
    <label className="v-choice check letter-select-all"><input type="checkbox" checked={r.available.length===alphabet.length} onChange={e=>update({available:e.target.checked?[...alphabet]:[],required:e.target.checked?r.required:[]})}/>Выбрать всё</label>
    {Object.entries({'Гласные':vowels,'Согласные':consonants,'Знаки':['ь','ъ']}).map(([group,letters])=><details className="v-letter-group settings-disclosure letter-group" key={group} open>
@@ -27,7 +32,9 @@ export function ReadingSettings({l,setL,words,textDisplayProvided=false}:{l:Lear
     <label className="v-choice check letter-select-all"><input type="checkbox" checked={r.available.length>0&&r.available.every(c=>r.required.includes(c))} onChange={e=>update({required:e.target.checked?[...r.available]:[]})}/>Выбрать всё</label>
     <div className="v-letter-grid letter-grid">{alphabet.filter(c=>r.available.includes(c)).map(c=><button type="button" key={c} className="v-control-button v-button v-button--secondary v-letter-choice letter-choice" aria-pressed={r.required.includes(c)} onClick={()=>update({required:toggle(r.required,c,!r.required.includes(c))})}>{c.toUpperCase()}</button>)}</div>
    </div></details>}
- </section>
+ </section>;
+ }}
+ </LearningPicker>
  {kinds.includes('words')&&l.mode==='reading'&&<details className="v-filter-details"><summary>Звуки в читаемых словах{l.sounds.length?' · '+l.sounds.map(s=>s.toUpperCase()).join(', '):' · любые'}</summary><SoundPicker optional words={words} l={l} setL={setL}/></details>}
  {kinds.includes('words')&&<RangeSlider label="Длина слова, букв" min={1} max={Math.max(2,maximum)} from={Math.max(1,Math.min(r.min,maximum))} to={Math.max(1,Math.min(r.max,maximum))} onChange={(min,max)=>update({min,max})}/>}
  <label className="v-choice check"><input type="checkbox" role="switch" checked={r.excludeClusters} onChange={e=>update({excludeClusters:e.target.checked})}/>Исключить стечения согласных</label>

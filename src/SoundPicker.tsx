@@ -1,3 +1,4 @@
+import {LearningPicker} from './design-system/LearningPicker.tsx';
 import {useRef,useState} from 'react';
 import {SoundChoice} from './visual/primitives/SoundChoice.tsx';
 import {Choice} from './visual/primitives/Choice.tsx';
@@ -11,6 +12,11 @@ function PreferenceRow({label,value,onChange}:{label:string;value:SoundPreferenc
 }
 const formatSound=(s:string)=>'['+s.toUpperCase()+']';
 export function SoundPicker({words,l,setL,optional=false}:{optional?:boolean;words:Word[];l:Learning;setL:(value:Learning)=>void}){
+ return <LearningPicker value={l} commit={setL} label="Выбор звуков" icon="Зв" summary={l.sounds.map(formatSound).join(', ')||'Звуки не выбраны'}>
+  {(value,change)=><SoundEditor words={words} l={value} setL={change} optional={optional}/>}
+ </LearningPicker>;
+}
+function SoundEditor({words,l,setL,optional=false}:{optional?:boolean;words:Word[];l:Learning;setL:(value:Learning)=>void}){
  const editor=useRef<HTMLElement>(null),[active,setActive]=useState(l.sounds[0]||'');
  const draft=l;
  const setDraft=(next:Learning)=>{const confirmed=confirmSoundSelection(next);setL(l.mode==='reading'?{...confirmed,mode:'reading'}:confirmed)};

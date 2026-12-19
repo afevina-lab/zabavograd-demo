@@ -7,7 +7,7 @@ import {learningPool,initialLearning,balancedPick} from '../learning.ts';
 import {defaultFilters,type Word} from '../model.ts';
 import {readingLabel} from '../reading.ts';
 import {canSelectAutomatically} from '../material-policy.ts';
-import {games,generate,type Kind} from './wordRounds.ts';
+import {games,generate,oddCandidates,type Kind} from './wordRounds.ts';
 
 function unique(words:Word[],images:boolean){
  const seen=new Set<string>(),labels=new Set<string>();
@@ -20,6 +20,8 @@ function unique(words:Word[],images:boolean){
 }
 export function useSceneSetup(kind:Kind,limits:ReturnType<typeof useGameLimits>,count:number,setCount:(n:number)=>void){
  const [theme,setTheme]=useTheme(),{words,error}=useLibrary();
+ const [opponentMode,setOpponent]=useSetting('opponent','computer');
+ const computer=opponentMode==='computer',players=computer?2:Number(opponentMode);
  const [format,setFormat]=useSetting('sceneFormat','images');
  const [size,setSize]=useSetting('size',4);
  const [learning,setLearning]=useSetting('learning',initialLearning),[filters,setFilters]=useSetting('filters',defaultFilters);
@@ -27,7 +29,8 @@ export function useSceneSetup(kind:Kind,limits:ReturnType<typeof useGameLimits>,
  const [revision,setRevision]=useState(0);
  const images=format==='images',dots=format==='dots';
  const required=kind==='eye'?size*2-1:kind==='odd'?size-1:7;
- const paths=learning.categoryPaths||[];
+ const level=learning.gameDifficultyResolved??(learning.gameDifficulty===6?3:learning.gameDifficulty??3);
+ const paths=[...(learning.categoryPaths||[]),...(learning.additional||[]).flatMap(rule=>rule.learning.mode==='lexical'?rule.learning.categoryPaths||[]:[])];
  const selected=paths.length?paths.map(p=>p.split('/').pop()).join(', '):taskName;
  const [name,tip]=games[kind];
  const title=kind==='odd'?['Третий лишний','Четвёртый лишний','Пятый лишний'][size-3]:name;
@@ -39,12 +42,12 @@ export function useSceneSetup(kind:Kind,limits:ReturnType<typeof useGameLimits>,
  },[words,filters,learning,images,dots,taskName]);
  const outside=useMemo(()=>{
   if(kind!=='odd'||!pool.length)return [];
-  const roots=new Set(paths.map(p=>p.split('/')[0]));
+
   const labels=new Set(pool.map(w=>w.label.toLowerCase()));
   const keys=new Set(pool.map(w=>w.variants?.[0]?.src));
-  return unique(words.filter(w=>canSelectAutomatically(w)&&!!w.topic&&!roots.has(w.topic.split('/')[0])&&
-   !w.categories?.some(t=>roots.has(t.split('/')[0]))&&!labels.has(w.label.toLowerCase())&&(!images||!keys.has(w.variants?.[0]?.src))),images);
- },[kind,words,pool,images,learning]);
+  const alternatives=learningPool(words,filters,{...learning,mode:'any',categoryPaths:undefined,additional:learning.additional?.filter(rule=>rule.learning.mode!=='lexical'),selectionMode:undefined,approvedWordIds:undefined});
+  return oddCandidates(unique(alternatives.filter(w=>canSelectAutomatically(w)&&!labels.has(w.label.toLowerCase())&&(!images||!keys.has(w.variants?.[0]?.src))),images),paths,level);
+ },[kind,words,pool,images,filters,learning,level]);
  const problem=dots?'':error||(!words.length?'Загружаем библиотеку…':!selected&&!pool.length?'Выберите учебную задачу':
   pool.length<required?'Нужно '+required+' '+(images?'картинок':'слов')+', доступно '+pool.length+'. Измените условия или вид материала.':
   kind==='odd'&&!outside.length?'Нет подходящего лишнего элемента. Выберите другую тему.':'');
@@ -56,6 +59,6 @@ export function useSceneSetup(kind:Kind,limits:ReturnType<typeof useGameLimits>,
   return {faces:kind==='domino'?source:[],preview,selection};
  }
  const prepared=useMemo(prepare,[pool,outside,problem,dots,size,count,revision,kind,learning]);
- return {kind,theme,setTheme,words,filters,setFilters,learning,setLearning,limits,size,setSize,count,setCount,format,setFormat,
+ return {kind,computer,players,level,opponentMode,setOpponent,theme,setTheme,words,filters,setFilters,learning,setLearning,limits,size,setSize,count,setCount,format,setFormat,
   ...prepared,problem,title,task,selected,setTaskName,prepare,shuffle:()=>setRevision(n=>n+1)};
 }

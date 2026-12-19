@@ -68,7 +68,7 @@ test('wrong cells do not move the traveller; visited cells cannot be used; trans
  assert.equal(mazeDirection('→',true),'↓');assert.equal(mazeDirection('↗',true),'↙');assert.equal(mazeDirectionLabel('←','letters'),'Л');assert.equal(mazeDirectionLabel('↗','letters'),'ПВ');
 });
 
-test('fixed grids include the recommended wide default',()=>{assert.equal(MAZE_GRIDS[0],'7x4');assert.deepEqual(fixedMazeDimensions('9x5'),{columns:9,rows:5,count:45});assert.equal(MAZE_GRIDS.length,9)});
+test('fixed grids include the recommended wide default',()=>{assert.equal(MAZE_GRIDS[0],'6x4');assert.deepEqual(fixedMazeDimensions('9x5'),{columns:9,rows:5,count:45});assert.equal(MAZE_GRIDS.length,9)});
 test('every supported fixed grid generates valid routes',()=>{for(const grid of MAZE_GRIDS)for(const mode of ['rule','arrows'] as const)for(const p of ['sequential','counted','diagonal'] as const){const d=fixedMazeDimensions(grid);const b=createMaze(d,['a','b','c'],['x','y','z'],mode,3,seeded(12),p);assert.equal(b.path.at(-1),d.count!-1);assert.equal(b.cells.length,d.count);assert.equal(new Set(b.path).size,b.path.length)}});
 
 test('all accepted moves form exactly the published route, with no branches, revisits or dead ends',()=>{

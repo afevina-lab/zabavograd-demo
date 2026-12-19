@@ -21,7 +21,7 @@ type MazeMaterial='pictures'|'words';
 export function useMazeController(){
  const {words:allWords,error}=useLibrary(true),[theme,setTheme]=useTheme(),[learning,setLearning]=useSetting('learning',initialLearning),[filters,setFilters]=useSetting('filters',defaultFilters);
 const {words,omit,restore}=useMaterialOmissions(allWords,learning);
- const [grid,setGrid]=useSetting<MazeGrid>('grid','7x4'),[result,setResult]=useState(false),[launchError,setLaunchError]=useState('');
+ const [grid,setGrid]=useSetting<MazeGrid>('grid','6x4'),[result,setResult]=useState(false),[launchError,setLaunchError]=useState('');
  const [mode,setMode]=useSetting<MazeMode>('mode','rule'),[arrowPresentation,setArrowPresentation]=useSetting<MazeArrowPresentation>('arrowPresentation','sequential'),[directionDisplay,setDirectionDisplay]=useSetting<MazeDirectionDisplay>('directionDisplay','arrows'),[trackRoute,setTrackRoute]=useSetting('trackRoute',true),[materialOverride,setMaterialOverride]=useState<MazeMaterial|null>(null),[sound,setSound]=useSetting('sound',true),[shuffleKey,setShuffleKey]=useState(0);
  const material=materialOverride??defaultPresentation(learning),setMaterial=(v:MazeMaterial)=>setMaterialOverride(v);
  const [board,setBoard]=useState<MazeBoard<ConveyorCard>|null>(null),[target,setTarget]=useState<string>(),[progress,setProgress]=useState<MazeProgress>(initialMaze),[paused,setPaused]=useState(false),[feedback,setFeedback]=useState<{target:number;correct:boolean}|null>(null);

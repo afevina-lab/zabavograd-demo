@@ -298,3 +298,12 @@
 .v-conveyor-preview-motion:has(.v-face-menu:popover-open){animation-play-state:paused}
 
 .v-conveyor-preview-stage{position:relative;width:100%;height:100%;overflow:hidden;background:linear-gradient(155deg,var(--setup-paper),var(--setup-tint));}
+
+.v-picker-dialog.learning-picker,.v-picker-dialog.syllable-picker-dialog{width:min(900px,94vw);max-height:90dvh;margin:auto;color:var(--setup-ink);font:600 16px/1.35 var(--v-font-display)}
+.learning-picker .v-picker-scroll{max-height:calc(90dvh - 100px);overflow:auto}
+.learning-picker .v-sound-bank,.learning-picker .v-letter-grid{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-evenly}
+.learning-picker .v-sound-bank-column{flex:1;min-width:min(100%,260px)}
+.syllable-picker-dialog .structure-table{display:grid;grid-template-columns:1fr;gap:4px;width:100%}
+.syllable-picker-dialog .structure-table .v-syllable-option{display:grid;grid-template-columns:2em 1.5fr 1fr;gap:8px;padding:8px;text-align:left;width:100%;height:auto;min-height:44px;aspect-ratio:auto;font:inherit;white-space:normal}
+.syllable-picker-dialog .structure-table small{font-size:.87em}
+@media(max-width:550px){.syllable-picker-dialog .structure-table .v-syllable-option{grid-template-columns:1.75em 1fr}.structure-table small{grid-column:2}}

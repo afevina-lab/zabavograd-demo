@@ -20,7 +20,7 @@ export default function WordGame({kind}:{kind:Kind}){
  const [errors,setErrors]=useState(0),[notice,setNotice]=useState('');
  const domino=kind==='domino';
  const [tables,setTables]=useState<Table[]>([]),[table,setTable]=useState<Table>(),[labels,setLabels]=useState<Word[]>([]);
- const [wins,setWins]=useState(0);
+ const [wins,setWins]=useState<number[]>([]);
  const [count,setCount]=useSetting('count',domino?1:6);
  const playing=domino?!!table:steps.length>0,won=playing&&index>=count;
  const limits=useGameLimits(playing&&!won,paused);
@@ -29,8 +29,8 @@ export default function WordGame({kind}:{kind:Kind}){
  function launch(fresh:boolean){
   const next=playing&&fresh?setup.prepare():setup;
   if(domino){
-   const series=fresh?Array.from({length:20},()=>deal()):tables;
-   setTables(series);setTable(series[0]);setWins(0);
+   const series=fresh?Array.from({length:20},()=>deal(Math.random,setup.players)):tables;
+   setTables(series);setTable(series[0]);setWins(Array(setup.players).fill(0));
    if(fresh)setLabels(next.faces);
   }else if(fresh)setSteps(next.preview);
   setNotice('');setIndex(0);setErrors(0);setPaused(false);limits.reset();
@@ -42,13 +42,13 @@ export default function WordGame({kind}:{kind:Kind}){
    <GameToolbar task={domino&&!labels.length?title:title+' · '+selected} tip={task} pause={<IconButton size="toolbar" label="Пауза" icon="Pause" disabled={blocked} onClick={()=>setPaused(true)}/>}
     status={<><span>{index} / {count}</span>{limits.status}</>}
     help={{...limits.help,quantity:blocked?undefined:{label:domino?"Партии":"Задания",value:count,min:index+1,max:20,change:setCount}}}/>
-   <GameStage theme={theme} celebrate={won} overlay={blocked&&<GameDialog title={paused?'Пауза':limits.lost||(domino?(table?.winner===0?'Ты выиграл!':table?.winner===2?'Ничья':'Выиграл соперник'):'Готово!')}
-    description={domino?'Выиграно партий — '+wins+' из '+count:'Выполнено заданий — '+index+' из '+count} stars={paused?undefined:limits.stars(domino?wins:index,count+errors)}
+   <GameStage theme={theme} celebrate={won} overlay={blocked&&<GameDialog title={paused?'Пауза':limits.lost||(domino?(table?.winner===-1?'Ничья':!setup.computer?'Выиграл игрок '+((table?.winner??0)+1):table?.winner===0?'Ты выиграл!':'Выиграл соперник'):'Готово!')}
+    description={domino?'Победы по игрокам · '+wins.join(' / '):'Выполнено заданий — '+index+' из '+count} stars={paused?undefined:limits.stars(domino?(setup.computer?wins[0]:Math.max(...wins)):index,count+errors)}
     onContinue={paused?()=>setPaused(false):undefined} onSettings={settings} onRepeat={()=>launch(false)} onNew={()=>launch(true)}/>}>
-    {domino?<Domino table={table!} words={labels} blocked={blocked} mistake={id=>limits.mistake(1,index+'-'+id)} change={next=>{
+    {domino?<Domino key={Math.min(index,count-1)} computer={setup.computer} level={setup.level} table={table!} words={labels} blocked={blocked} mistake={id=>limits.mistake(1,index+'-'+id)} change={next=>{
      setTable(next);
      if(next.winner===undefined)return;
-     if(next.winner===0)setWins(wins+1);
+     setWins(prev=>prev.map((n,i)=>n+Number(next.winner===i)));
      setIndex(index+1);
      if(index+1<count)setTable(tables[index+1]);
     }}/>:<><div className="word-task" aria-live="polite">{notice||task}</div>

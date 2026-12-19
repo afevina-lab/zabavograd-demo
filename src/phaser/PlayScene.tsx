@@ -52,10 +52,20 @@ export function PlayScene({runtime,children}:{runtime:Runtime;children:ReactNode
       surface.setAlpha(.2);
       this.tweens.add({targets:surface,alpha:1,duration:190,ease:'Sine.easeOut'});
      }
+     const styles=getComputedStyle(el);
+     const palette=['--setup-gold','--ui-accent','--ui-positive','--ui-paper'].map(key=>{
+      const value=styles.getPropertyValue(key).trim();
+      return /^#[0-9a-f]{6}$/i.test(value)?parseInt(value.slice(1),16):0xffc246;
+     });
      const ripple=(event:PointerEvent)=>{
       if(!motion||!(event.target as Element).closest('button:enabled,[data-card-drop-hover]'))return;
       const rect=el.getBoundingClientRect();
       const ring=this.add.circle(event.clientX-rect.left,event.clientY-rect.top,12).setStrokeStyle(3,0xffcf55);
+      for(let i=0;i<8;i++){
+       const angle=i*Math.PI/4,distance=24+(i%3)*10;
+       const spark=this.add.star(ring.x,ring.y,4,2,5,palette[i%palette.length]);
+       this.tweens.add({targets:spark,x:ring.x+distance*Math.cos(angle),y:ring.y+distance*Math.sin(angle),angle:100,scale:.1,alpha:0,duration:450,ease:'Quad.easeOut',onComplete:()=>spark.destroy()});
+      }
       this.tweens.add({targets:ring,scale:2.4,alpha:0,duration:300,ease:'Sine.easeOut',onComplete:()=>ring.destroy()});
      };
      board.addEventListener('pointerup',ripple,true);

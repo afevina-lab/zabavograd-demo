@@ -70,3 +70,23 @@ test('Eye sizes keep one match and carry the second group into the next turn',()
   });
  }
 });
+
+import {oddCandidates} from '../src/phaser/wordRounds.ts';
+test('Odd material excludes overlapping categories and grades proximity',()=>{
+ const words=['Еда/Овощи','Еда/Фрукты','Спорт/Мячи','Еда/Овощи/Корнеплоды'].map((topic,i)=>({topic,id:String(i)} as Word));
+ words.push({id:'both',categories:['Спорт','Еда/Овощи']} as Word);
+ assert.deepEqual(oddCandidates(words,['Еда/Овощи'],1).map(w=>w.id),['2']);
+ assert.deepEqual(oddCandidates(words,['Еда/Овощи'],5).map(w=>w.id),['1']);
+});
+test('Pass-and-play uses each seat and ends even if the table blocks',()=>{
+ for(const players of [2,3,4]){
+  let t=deal(Math.random,players);
+  assert.equal(t.hands.length,players);
+  const seen=new Set<number>();
+  for(let i=0;i<180&&t.winner===undefined;i++){
+   seen.add(t.turn);t=opponent(t);
+   assert.equal(t.line.length+t.stock.length+t.hands.flat().length,28);
+  }
+  assert.equal(seen.size,players);assert.notEqual(t.winner,undefined);
+ }
+});

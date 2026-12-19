@@ -19,7 +19,7 @@ function Half({n,words}:{n:number;words:Word[]}){
 export function Piece({bone,words}:{bone:Bone;words:Word[]}){
  return <span className="bone"><Half n={bone[0]} words={words}/><Half n={bone[1]} words={words}/></span>;
 }
-type Props={table:Table;words:Word[];blocked:boolean;change:(t:Table)=>void;mistake:(key:string)=>void};
+type Props={computer:boolean;level:number;table:Table;words:Word[];blocked:boolean;change:(t:Table)=>void;mistake:(key:string)=>void};
 class DominoScene extends Scene{
  nextMove=0;
  constructor(private live:()=>Props,private attach:(node:HTMLElement)=>void){super('domino')}
@@ -35,14 +35,14 @@ class DominoScene extends Scene{
   this.attach(node);
  }
  update(time:number){
-  const {table,change,blocked}=this.live();
-  if(blocked||!table.turn||table.winner!==undefined){this.nextMove=0;return}
+  const {table,change,blocked,computer,level}=this.live();
+  if(!computer||blocked||!table.turn||table.winner!==undefined){this.nextMove=0;return}
   if(!this.nextMove)this.nextMove=time+750;
-  if(time>=this.nextMove){this.nextMove=0;change(opponent(table))}
+  if(time>=this.nextMove){this.nextMove=0;change(opponent(table,level))}
  }
  play(index:number,side:Side){
   const {table,blocked,change,mistake}=this.live();
-  if(blocked||table.turn)return;
+  if(blocked||(this.live().computer&&table.turn))return;
   const next=move(table,index,side);
   if(next===table)mistake(table.line.length+'-'+index+'-'+side);
   else change(next);
@@ -82,7 +82,11 @@ export function Domino(props:Props){
   return ()=>{scene.current=null;game.destroy(true)};
  },[]);
  useEffect(()=>{select(undefined);setError('')},[t]);
- const moves=possible(t),locked=blocked||!!t.turn;
+ const [viewer,setViewer]=useState(0);
+ const computerTurn=props.computer&&t.turn!==0;
+ const pass=!props.computer&&t.turn!==viewer&&t.winner===undefined;
+ const moves=possible(t),locked=blocked||computerTurn||pass;
+ const player=props.computer?0:t.turn;
  const drag=useCardDrag(locked);
  const drop=(i:number,side:Side)=>{
   if(t.line.length&&!moves.some(m=>m.index===i&&m.side===side)){
@@ -98,19 +102,19 @@ export function Domino(props:Props){
   setError('');select(i);
  }
  return <div className="domino-host" ref={host}>{node&&createPortal(<>
-  <div className="domino-info">Соперник · {t.hands[1].length}　 Базар · {t.stock.length}</div>
+  <div className="domino-info">{props.computer?'Соперник · '+t.hands[1].length:'Игрок '+(player+1)+' · '+t.hands.map(h=>h.length).join(' / ')}　 Базар · {t.stock.length}</div>
   <Chain line={t.line} words={words} interactive={!locked} play={side=>{
    if(selected===undefined){setError('Сначала выбери костяшку или перетащи её к знаку «+».');return}
    drop(selected,side);
   }}/>
   <div className="domino-actions" aria-live="polite">
-   {t.turn?'Ход соперника…':!moves.length?<Button disabled={locked} onClick={()=>change(drawOrPass(t))}>{t.stock.length?'Взять с базара':'Пропустить ход'}</Button>:
+   {pass?'Передайте устройство игроку '+(player+1):computerTurn?'Ход соперника…':!moves.length?<Button disabled={locked} onClick={()=>change(drawOrPass(t))}>{t.stock.length?'Взять с базара':'Пропустить ход'}</Button>:
     selected!==undefined?<>{(['left','right'] as Side[]).map(side=><Button key={side} disabled={locked} onClick={()=>scene.current?.play(selected,side)}>
      {side==='left'?'В начало · '+name(t.line[0][0]):'В конец · '+name(t.line[t.line.length-1][1])}
     </Button>)}</>:error||(t.line.length?'Открытые концы · '+name(t.line[0][0])+' и '+name(t.line[t.line.length-1][1]):'Твой ход')}
   </div>
-  <div className="domino-hand">{t.hands[0].map((bone,i)=>
-   <button key={bone.join('-')} disabled={locked} aria-label={bone.map(name).join(' — ')} aria-pressed={selected===i} onPointerDown={e=>drag.begin(e,'[data-chain-end]',target=>drop(i,target.dataset.chainEnd as Side))}
+  <div className="domino-hand">{pass?<Button onClick={()=>setViewer(player)}>Игрок {player+1} · показать костяшки</Button>:t.hands[player].map((bone,i)=>
+   <button data-playable={!locked&&props.level<=2&&moves.some(m=>m.index===i)||undefined} key={bone.join('-')} disabled={locked} aria-label={bone.map(name).join(' — ')} aria-pressed={selected===i} onPointerDown={e=>drag.begin(e,'[data-chain-end]',target=>drop(i,target.dataset.chainEnd as Side))}
     onClick={()=>{if(!drag.suppressClick())choose(i)}}>
     <Piece bone={bone} words={words}/>
    </button>)}</div>

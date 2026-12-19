@@ -10,6 +10,7 @@ import {scatter,type Kind,type Step} from './wordRounds.ts';
 type Props={pictures:boolean;kind:Exclude<Kind,'domino'>;step:Step;disabled:boolean;choose:(correct:boolean,key:string)=>void};
 type Tile={node:HTMLElement;r:number;c:number;id:string;label:string;step:Step};
 class WordScene extends Scene{
+ private nodes:HTMLElement[]=[];
  ready=false;
  resolving=false;
  revision=0;
@@ -28,6 +29,9 @@ class WordScene extends Scene{
   this.resolving=true;
   const version=this.revision;
   const hits=this.children.list.filter(obj=>obj.name===tile.id);
+  for(const hit of hits){
+   if('node' in hit&&hit.node instanceof HTMLElement)hit.node.classList.add('scene-hit');
+  }
   this.tweens.add({targets:hits,scale:1.13,duration:150,ease:'Sine.easeOut',yoyo:true});
   this.time.delayedCall(335,()=>{
    if(version!==this.revision)return;
@@ -38,7 +42,9 @@ class WordScene extends Scene{
  }
  draw(){
   if(!this.ready)return;
-  this.revision++;this.resolving=false;this.tweens.killAll();this.children.removeAll(true);
+  this.revision++;this.resolving=false;this.tweens.killAll();for(const node of this.nodes)node.remove();
+  this.nodes=[];
+  for(const obj of [...this.children.list])obj.destroy();
   const {kind,step}=this.current();
   const {width:w,height:h}=this.scale;
   const eye=kind==='eye',portrait=w<h;
@@ -51,7 +57,7 @@ class WordScene extends Scene{
    const area=side*.82;
    const points=eye?scatter(area,area,area*.48,Math.random,row.length):[];
    if(eye){
-    const node=document.createElement('div');
+    const node=document.createElement('div');this.nodes.push(node);
     node.className='eye-sheet';node.style.width=side+'px';node.style.height=side+'px';
     this.add.dom(cx,cy,node).setDepth(-1);
     tiles.push({node,r,c:-1,id:'',label:'',step});
@@ -62,7 +68,7 @@ class WordScene extends Scene{
     const width=eye?points[c].size:grid.size,height=width;
     const x=eye?cx+points[c].x:cx+(i%grid.columns-(length-1)/2)*(width+grid.gap);
     const y=eye?cy+points[c].y:cy+(line-(grid.rows-1)/2)*(height+grid.gap);
-    const node=document.createElement('div');
+    const node=document.createElement('div');this.nodes.push(node);
     node.className='word-tile';
     node.style.width=width+'px';node.style.height=height+'px';
     const obj=this.add.dom(x,y,node).setName(word.id);

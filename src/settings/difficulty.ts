@@ -9,7 +9,7 @@ export const DIFFICULTY_LABELS=MATERIAL_DIFFICULTY_LABELS;
 export function resolveGameDifficulty(level:Difficulty,rng=Math.random):ResolvedDifficulty{return level===6?Math.max(1,Math.min(5,Math.floor(rng()*5)+1)) as ResolvedDifficulty:level;}
 export function gameRecommendations(game:string,level:Difficulty,resolvedLevel:ResolvedDifficulty=resolveGameDifficulty(level)){
  const effective=level===6?resolvedLevel:level,n=effective-1;
- return {level,resolvedLevel:effective,quantity:(game==='maze'?[12,15,28,40,45]:game==='memory'?[3,4,6,8,10]:game==='sorting'?[2,3,4,6,8]:game==='matching'?[2,3,4,6,8]:[6,8,12,18,24])[n],speed:n<2?'easy':n===2?'medium':'hard'} as const;
+ return {level,resolvedLevel:effective,quantity:(game==='maze'?[12,15,24,40,45]:game==='memory'?[3,4,6,8,10]:game==='sorting'?[2,3,4,6,8]:game==='matching'?[2,3,4,6,8]:[6,8,12,18,24])[n],speed:n<2?'easy':n===2?'medium':'hard'} as const;
 }
 /** Recommendations only: never remove an explicitly requested topic, sound or form. */
 export function materialPreference(_w:Word,_l:Learning):number{return 1;}

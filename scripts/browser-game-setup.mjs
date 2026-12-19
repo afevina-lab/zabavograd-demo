@@ -37,7 +37,7 @@ async function setup(game,{previewOnly=false,timed=false,rounds=1,lives=5,maxMat
  await evaluate("[...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent==='Грибы').click()");
  await showSettingsSection({evaluate},'Задание');await choosePreview('Опорная карточка','Слово');}
  await showSettingsSection({evaluate},'Задание');
- if(game==='maze'){await choose('select[aria-label="Режим лабиринта"]',mazeMode);await choosePreview('Размер поля',['4 × 3','4 × 4','7 × 4','5 × 5','9 × 5'][mazeLevel-1]);}
+ if(game==='maze'){await choose('select[aria-label="Режим лабиринта"]',mazeMode);await choosePreview('Размер поля',['4 × 3','4 × 4','6 × 4','5 × 5','9 × 5'][mazeLevel-1]);}
  if(maxMaterial&&game==='sorting')await evaluate("(()=>{for(const e of document.querySelectorAll('select')){if([...e.options].some(o=>o.value==='all')){e.value='all';e.dispatchEvent(new Event('change',{bubbles:true}));}if([...e.options].some(o=>o.value==='finish')){e.value='finish';e.dispatchEvent(new Event('change',{bubbles:true}));}}})()");
  if(maxMaterial)await evaluate("(async()=>{for(const q of document.querySelectorAll('.v-quantity')){if(!/^(Количество пар|Количество групп|Элементов)$/.test(q.querySelector('label')?.textContent||''))continue;for(let n=0;n<40;n++){const plus=q.querySelector('button[aria-label^=Увеличить]');if(!plus||plus.disabled)break;plus.click();await new Promise(r=>setTimeout(r,10));}}})()");
  await showSettingsSection({evaluate},'Правила');
