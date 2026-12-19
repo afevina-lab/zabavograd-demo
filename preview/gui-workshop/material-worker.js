@@ -328,6 +328,7 @@ var D = [
 		"sorting",
 		"conveyor"
 	], ["property"]),
+	k("riddles", "Речь", "Лексические отношения", "Загадки", ["matching", "transformations"], ["riddles"]),
 	k("synonyms", "Речь", "Значения слов", "Синонимы", D, ["synonym"]),
 	k("antonyms", "Речь", "Значения слов", "Антонимы", D, ["antonym"]),
 	k("speech-count", "Речь", "Словоизменение", "Посчитай", ["transformations"], [
@@ -771,6 +772,17 @@ function L(e, t, n, r = e, i) {
 					kind: "shape",
 					shape: r[n.label]
 				}, ":" + t.id);
+			}
+		}
+		if (t.task === "riddles") {
+			let n = e.riddles || [], r = n.length ? (f % n.length + n.length) % n.length : 0;
+			for (let i of [...n.slice(r), ...n.slice(0, r)]) {
+				let n = i.variantId ? e.variants?.find((e) => e.id === i.variantId) : e.variants?.[0];
+				(t.presentation !== "image" || !i.textOnly && n) && p(e, M(i.text), t.presentation === "image" && n ? {
+					kind: "image",
+					src: n.src,
+					label: i.answer
+				} : M(i.answer), ":" + i.id);
 			}
 		}
 		if (t.task === "translation") {

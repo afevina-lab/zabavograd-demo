@@ -1,17 +1,18 @@
 {
-  "source_commit": "c940514a2e7c851602cc281c968f63bb4f4115d8",
+  "source_commit": "e51d34ea2e5a6d28c9dbc6b82d6f11da526ef834",
   "kind": "ui",
   "builds": 1,
   "library_checks": 1,
   "data_sha256": {
-    "library.json": "4ea6bee2340dc0edc3f4c287fefa3508a0098911d5929efda9416647ef13a3b2",
-    "semantic-graph.json": "a79d64d704ce74aeebeb0aeaaa23044017dc5d2fc2ae556c0472725326b76344",
-    "grammar-frames.json": "de0eb48a9540e7da0eeae2528065acd66914b69fc564b0bbed23241a3081d41d",
-    "preview/library-workshop/speech-preview.json": "0332ed29aae68df3ea24dafcb05c36b0936f18705ef26192152d51aed0349532",
+    "library.json": "fbb23746d820dca67a12f854552c9b537f65335ed2973e48744b0f992849fc33",
+    "riddles.json": "796f2d6db2b44a8d28a33a90e7da55e91fc2c75ee2409865d0854a0eafa22031",
+    "semantic-graph.json": "d2ac744bf01041c07c1f3e43a5e1c66718541eda37123716e57a32256f7dc86e",
+    "grammar-frames.json": "55b364ab8b4bbb09c4cc9a037956e6bbe8a200d230fa6bc988022817f394c207",
+    "preview/library-workshop/speech-preview.json": "0dfb75c128510ff00dee37a59256907e5f75a391ad3072c968b3409220270f67",
     "preview/library-workshop/index.html": "2c8d490a83a2429edc0c3eda5a8305f36a7d381219ae72d6b7b75bfe978dc8cf",
     "preview/library-workshop/workshop.mjs": "72b82ee68561a90b7e818ba581a002308afc6ee4b7bfab5515dc26460be9b255",
     "preview/library-workshop/speech-workshop.mjs": "85e33669d05c63e5c1f8e5bb4b18351d2c32cfce440142640dbcad3d08c159bf",
-    "preview/library-workshop/speech-worker.js": "a44b5b0ecff402019e5f12561ddd3ff8b13eba7ff1ce66fad36561b0eb26e573"
+    "preview/library-workshop/speech-worker.js": "5dc0449c2f72ad4aed9cc06397c17bd547a9326a478f7fa72c5c38fe744ddf1c"
   },
   "image_sha256": {},
   "removed_public": []
