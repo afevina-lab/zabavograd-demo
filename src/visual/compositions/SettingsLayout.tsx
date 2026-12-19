@@ -1,3 +1,4 @@
+import {useSetting} from '../../gamePreferences.tsx';
 import {SavedPickerContext} from '../../settings/SettingsAlbumContext.tsx';
 import {Children,cloneElement,isValidElement,useEffect,useId,useRef,useMemo,useState,type ComponentProps,type ReactElement,type ReactNode} from 'react';
 import {SettingsTitle,PanelTitle} from './SettingsTitle.tsx';
@@ -34,9 +35,9 @@ const taskMetadata=new Map<string,{id:string;title:string;labels:string[];parts:
 const gameNames:Record<string,string>={maze:'Лабиринт',memory:'Мемори',sorting:'Сортировка',matching:'Соотнесение',conveyor:'Конвейер',transformations:'Превращения'};
 export function SettingsLayout({title,conditionTarget,materialLearning,clearTask,sample,taskSearch,headerActions,headerLeading,leading,body,primary,secondary,material,task,rules,exclusions,appearance,footer,supplementary,contentAs:Content='div',contentClassName='',overlay}:SettingsLayoutProps){
  const [supportsSaved,setSupportsSaved]=useState(false),[savedOpen,setSavedOpen]=useState(false);
- const album=useSettingsAlbum(),titleId=useId(),[catalog,setCatalog]=useState(false),[parts,setParts]=useState<TaskPreset[]>(()=>taskMetadata.get(album?.game||'sudoku')?.parts||[]),[chosen,setChosen]=useState(()=>taskMetadata.get(album?.game||'sudoku')?.title||''),[note,setNote]=useState('');
- const [topicContext,setTopicContext]=useState<TaskPreset|undefined>(()=>album?taskMetadata.get(album.game)?.topic:undefined);
- const [step,setStep]=useState<{nodes:CatalogNode[];selected:string[];picked:TaskPreset[];title:string;anchor?:string;topicLabels?:string[]}|null>(null),[history,setHistory]=useState<NonNullable<typeof step>[]>([]),[selectedLabels,setSelectedLabels]=useState<string[]>(()=>album?taskMetadata.get(album.game)?.labels||[]:[]),[chosenId,setChosenId]=useState(()=>taskMetadata.get(album?.game||'sudoku')?.id||''),[gameChange,setGameChange]=useState<{game:string;targetId:string|null;compatible:boolean;removed:string[]}|null>(null);
+ const album=useSettingsAlbum(),titleId=useId(),[catalog,setCatalog]=useState(false),[parts,setParts]=useSetting<TaskPreset[]>('parts',()=>taskMetadata.get(album?.game||'sudoku')?.parts||[]),[chosen,setChosen]=useSetting('chosen',()=>taskMetadata.get(album?.game||'sudoku')?.title||''),[note,setNote]=useState('');
+ const [topicContext,setTopicContext]=useSetting<TaskPreset|undefined>('topicContext',()=>album?taskMetadata.get(album.game)?.topic:undefined);
+ const [step,setStep]=useState<{nodes:CatalogNode[];selected:string[];picked:TaskPreset[];title:string;anchor?:string;topicLabels?:string[]}|null>(null),[history,setHistory]=useState<NonNullable<typeof step>[]>([]),[selectedLabels,setSelectedLabels]=useSetting<string[]>('selectedLabels',()=>album?taskMetadata.get(album.game)?.labels||[]:[]),[chosenId,setChosenId]=useSetting('chosenId',()=>taskMetadata.get(album?.game||'sudoku')?.id||''),[gameChange,setGameChange]=useState<{game:string;targetId:string|null;compatible:boolean;removed:string[]}|null>(null);
  const search=isValidElement(taskSearch)?taskSearch as ReactElement<ComponentProps<typeof TaskSearch>>:null;
  const words=album?.words||search?.props.words||[];
  const game=album?.game||search?.props.game||'memory',catalogData=useTaskCatalog(game);

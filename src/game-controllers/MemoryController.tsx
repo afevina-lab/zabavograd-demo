@@ -1,3 +1,4 @@
+import {useSetting} from '../gamePreferences.tsx';
 import {useMaterialOmissions} from '../design-system/useMaterialOmissions.ts';
 import { usePairCamera } from "../design-system/usePairCamera.ts";
 import { useRoundPlan } from "../design-system/useRoundPlan.tsx";
@@ -18,21 +19,21 @@ const readPrefs=readPreferences;
 const prefs=readPrefs();
 const formatTime=(n:number)=>`${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`;
 export function useMemoryController(){
-const [lifeCount,setLifeCount]=useState(5);
-const [lifeMode,setLifeMode]=useState<LifeMode>('mistakes');
+const [lifeCount,setLifeCount]=useSetting('lifeCount',5);
+const [lifeMode,setLifeMode]=useSetting<LifeMode>('lifeMode','mistakes');
 const stageRef=useRef<HTMLDivElement>(null);
 const cameraRef=useRef<HTMLDivElement>(null);
 const [board,setBoard]=useState({width:800,height:560});
 useEffect(()=>{const el=stageRef.current;if(!el)return;const observer=new ResizeObserver(([entry])=>setBoard({width:entry.contentRect.width,height:entry.contentRect.height}));observer.observe(el);return()=>observer.disconnect()},[]);
-const [backStyle,setBackStyle]=useState<'numbers'|'colors'|'shapes'>('numbers');
-const [wordOnLeft,setWordOnLeft]=useState(true);
-const [requestedMode,setMode]=useState<MemoryMode>('image-image'),[captions,setCaptions]=useState(false);
-const [learning,setLearning]=useState(initialLearning),[settingsOpen,setSettingsOpen]=useState(true);
+const [backStyle,setBackStyle]=useSetting<'numbers'|'colors'|'shapes'>('backStyle','numbers');
+const [wordOnLeft,setWordOnLeft]=useSetting('wordOnLeft',true);
+const [requestedMode,setMode]=useSetting<MemoryMode>('requestedMode','image-image'),[captions,setCaptions]=useSetting('captions',false);
+const [learning,setLearning]=useSetting('learning',initialLearning),[settingsOpen,setSettingsOpen]=useState(true);
 const mode=compatibleMemoryMode(requestedMode,learning);
 const derivedKind=mode==='image-outline'?'outline':mode==='image-silhouette'?'silhouette':null;
 const gameRoot=useRef<HTMLDivElement>(null);
 const [deal,setDeal]=useState(0);
-const [soundOn,setSoundOn]=useState(true);
+const [soundOn,setSoundOn]=useSetting('soundOn',true);
 const roundPlan=useRoundPlan<Word>('memory');
 const {rounds,setRounds}=roundPlan;
 const sessionStats=useRef({matched:0,turns:0,elapsed:0,excess:0,manual:0});
@@ -40,9 +41,9 @@ function playSound(name:string){playGameSound(name,theme,soundOn)}
 function nextRound(){const next=roundPlan.advance(memoryStars(round?.matched.length||0,round?round.deck.length/2:0,round?.excess,round?.manualPenalties));if(!next)return;if(round){sessionStats.current.matched+=round.matched.length;sessionStats.current.turns+=round.turns;sessionStats.current.elapsed+=round.elapsed;sessionStats.current.excess+=round.excess||0;sessionStats.current.manual+=round.manualPenalties||0;}playSound('deal');setPaused(false);undo.current=null;setMessage('');setRound(newRound(next,preview,timed?seconds:null,withLives?lifeCount:null,mode,{openingLimit:memoryOpeningLimit(next.length,learning.gameDifficulty,preview,learning.materialDifficulty,mode),automaticLives:automaticLives(lifeMode)}));setPreviewLeft(20);setDeal(n=>n+1);}
 const {words:allWords,error:loadError}=useLibrary(true);
 const {words,omit,restore}=useMaterialOmissions(allWords,learning);
-const [filters,setFilters]=useState<Filters>(defaultFilters),[pairs,setPairs]=useState<number>(typeof prefs.pairs==='number'&&Number.isInteger(prefs.pairs)&&prefs.pairs>=3&&prefs.pairs<=10?prefs.pairs:6);
+const [filters,setFilters]=useSetting<Filters>('filters',defaultFilters),[pairs,setPairs]=useSetting<number>('pairs',6);
 const [theme,setTheme]=useTheme();
-const [preview,setPreview]=useState(prefs.preview===true),[timed,setTimed]=useState(false),[seconds,setSeconds]=useState(120),[withLives,setWithLives]=useState(false);
+const [preview,setPreview]=useSetting('preview',false),[timed,setTimed]=useSetting('timed',false),[seconds,setSeconds]=useSetting('seconds',120),[withLives,setWithLives]=useSetting('withLives',false);
 useEffect(()=>setGameSound(soundOn),[soundOn]);
 const [selectionOverride,setSelectionOverride]=useState<{pool:Word[];pairs:number;rounds:number;words:Word[];manual:boolean}|null>(null),[round,setRound]=useState<Round|null>(null),[paused,setPaused]=useState(false),[previewLeft,setPreviewLeft]=useState(20);
 const [showPicker,setShowPicker]=useState(false),[chosen,setChosen]=useState<string[]>([]),[search,setSearch]=useState(''),[message,setMessage]=useState('');
@@ -57,7 +58,7 @@ const pausedRef=useRef(paused);
 pausedRef.current=paused;
 const rawPool=useMemo(()=>(mode==='image-image'?learningPool(words,filters,learning):distinctCaptions(learningPool(words,filters,learning))).filter(w=>hasMaterial(w,mode!=='word-word')),[words,filters,learning,mode]);
 const rawManualPool=useMemo(()=>(mode==='image-image'?learningPool(words,filters,learning,false):distinctCaptions(learningPool(words,filters,learning,false))).filter(w=>hasMaterial(w,mode!=='word-word')),[words,filters,learning,mode]);
-useEffect(()=>{if(learning.mode==='exercise')setPairs(p=>Math.max(3,Math.min(p,Math.floor(rawPool.length/rounds))))},[learning.mode,learning.exercise?.task,rawPool.length,rounds]);
+useEffect(()=>{if(rawPool.length&&learning.mode==='exercise')setPairs(p=>Math.max(3,Math.min(p,Math.floor(rawPool.length/rounds))))},[learning.mode,learning.exercise?.task,rawPool.length,rounds]);
 const prepared=usePreparedMaterial(rawManualPool,derivedKind,pairs*rounds,rawPool);
 const manualPool=derivedKind?rawManualPool:prepared.words;
 const pool=useMemo(()=>derivedKind?prepared.words.filter(w=>prepared.manual||rawPool.some(x=>x.id===w.id)):rawPool,[prepared.words,prepared.manual,rawPool,derivedKind]);
@@ -76,9 +77,16 @@ useEffect(()=>{function key(e:KeyboardEvent){const target=e.target as HTMLElemen
 const setFilter=(part:Partial<Filters>)=>setFilters(f=>({...f,...part}));
 function launchMemory(first:Word[]){enterGameViewport();sessionStats.current={matched:0,turns:0,elapsed:0,excess:0,manual:0};playSound('deal');setSettingsOpen(false);setDeal(n=>n+1);setRound(newRound(first,preview,timed?seconds:null,withLives?lifeCount:null,mode,{openingLimit:memoryOpeningLimit(first.length,learning.gameDifficulty,preview,learning.materialDifficulty,mode),automaticLives:automaticLives(lifeMode)}));setPreviewLeft(20);setPaused(false);undo.current=null;setMessage('');}
 function start(chosenWords:Word[]=selection){const permittedIds=new Set((manual?manualPool:pool).map(w=>w.id));if(chosenWords.length!==pairs*rounds||chosenWords.some(w=>!permittedIds.has(w.id))){setMessage('Недостаточно подходящего материала.');return;}roundPlan.request(chosenWords,first=>{setSelectionOverride({pool,pairs,rounds,words:chosenWords,manual});launchMemory(first)},{text:mode==='word-word',maxRounds:Math.max(1,Math.floor(chosenWords.length/3))});}
+function fresh(){
+ const source=pool.length>=selection.length?pool:manualPool;
+ const unused=source.filter(w=>!selection.some(old=>old.id===w.id));
+ const next=balancedPick(unused.length>=selection.length?unused:source,selection.length,learning);
+ if(next.length===selection.length)start(next);
+ else roundPlan.repeat(launchMemory);
+}
 function shuffle(){if(derivedKind){prepared.shuffle();return;}if(pool.length<pairs*rounds)return;setSelectionOverride({pool,pairs,rounds,words:balancedPick(pool,pairs*rounds,learning),manual:false});}
 function openPicker(){setChosen(selection.map(w=>w.id));setSearch('');setShowPicker(true);}
 useGameViewport(!!round&&!settingsOpen);
-return {backStyle,setBackStyle,wordOnLeft,setWordOnLeft,omit,restore,readPrefs,prefs,formatTime,lifeCount,setLifeCount,lifeMode,setLifeMode,stageRef,cameraRef,board,setBoard,requestedMode,setMode,captions,setCaptions,learning,setLearning,settingsOpen,setSettingsOpen,mode,derivedKind,gameRoot,deal,setDeal,soundOn,setSoundOn,roundPlan,rounds,setRounds,sessionStats,playSound,nextRound,words,loadError,filters,setFilters,pairs,setPairs,theme,setTheme,preview,setPreview,timed,setTimed,seconds,setSeconds,withLives,setWithLives,selectionOverride,setSelectionOverride,round,setRound,paused,setPaused,previewLeft,setPreviewLeft,showPicker,setShowPicker,chosen,setChosen,search,setSearch,message,setMessage,pairAnimating,setPairAnimating,matchedKey,undo,pausedRef,rawPool,rawManualPool,prepared,manualPool,pool,automaticSelection,overrideCurrent,selection,manual,cardCount,best,active,setFilter,launchMemory,start,shuffle,openPicker};
+return {backStyle,setBackStyle,wordOnLeft,setWordOnLeft,omit,restore,readPrefs,prefs,formatTime,lifeCount,setLifeCount,lifeMode,setLifeMode,stageRef,cameraRef,board,setBoard,requestedMode,setMode,captions,setCaptions,learning,setLearning,settingsOpen,setSettingsOpen,mode,derivedKind,gameRoot,deal,setDeal,soundOn,setSoundOn,roundPlan,rounds,setRounds,sessionStats,playSound,nextRound,words,loadError,filters,setFilters,pairs,setPairs,theme,setTheme,preview,setPreview,timed,setTimed,seconds,setSeconds,withLives,setWithLives,selectionOverride,setSelectionOverride,round,setRound,paused,setPaused,previewLeft,setPreviewLeft,showPicker,setShowPicker,chosen,setChosen,search,setSearch,message,setMessage,pairAnimating,setPairAnimating,matchedKey,undo,pausedRef,rawPool,rawManualPool,prepared,manualPool,pool,automaticSelection,overrideCurrent,selection,manual,cardCount,best,active,setFilter,launchMemory,fresh,start,shuffle,openPicker};
 }
 

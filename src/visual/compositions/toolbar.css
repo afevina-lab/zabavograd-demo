@@ -39,3 +39,6 @@
 @media(max-width:560px){.v-toolbar .v-round-tools>.v-quick-open{display:none}.v-round-tools:not(:has(.v-quick-hint,.v-quick-only)){display:none}}
 @media(max-width:420px){.toolbar-timer b{display:none}.v-toolbar{padding-inline:8px}.v-toolbar-counters{gap:5px}}
 @media(max-width:355px){.v-toolbar-navigation,.v-toolbar-end{gap:3px}}
+
+.round-adjust{display:grid;gap:4px;margin:12px 0}.round-adjust input{width:100%;min-height:26px;accent-color:var(--setup-ink)}
+@media(max-width:560px){.v-toolbar .v-round-tools:has(.v-quick-hint[aria-label]:not([popoverTarget]))>.v-quick-open{display:flex}}

@@ -1,0 +1,42 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {generate,scatter} from '../src/phaser/wordRounds.ts';
+import type {Word} from '../src/material-types.ts';
+
+const pool=Array.from({length:10},(_,i)=>({id:String(i),topic:'Фрукты'} as Word));
+const outside=[{id:'морковь',topic:'Овощи'} as Word];
+test('One common word per pair of fields',()=>{
+ for(const {rows,answer} of generate('eye',pool,outside,4)){
+  assert.deepEqual(rows[0].filter(w=>rows[1].includes(w)).map(w=>w.id),[answer]);
+ }
+});
+import {deal,possible,move,drawOrPass,opponent} from '../src/phaser/domino.ts';
+test('Domino keeps all 28 bones and joins both ends correctly',()=>{
+ for(let game=0;game<100;game++){
+  let t=deal();
+  for(let turn=0;turn<100&&t.winner===undefined;turn++){
+   const choices=possible(t),m=choices[turn%choices.length];
+   t=t.turn?opponent(t):m?move(t,m.index,m.side):drawOrPass(t);
+   assert.equal(new Set([...t.line,...t.stock,...t.hands.flat()].map(b=>[...b].sort().join())).size,28);
+   t.line.slice(1).forEach((b,i)=>assert.equal(t.line[i][1],b[0]));
+  }
+  assert.notEqual(t.winner,undefined);
+ }
+});
+test('Exactly one outsider for all three group sizes',()=>{
+ for(const size of [3,4,5])for(const {rows,answer} of generate('odd',pool,outside,size)){
+  assert.equal(rows[0].length,size);
+  assert.deepEqual(rows[0].filter(w=>w.topic!=='Фрукты').map(w=>w.id),[answer]);
+ }
+});
+test('Rotated cards fit and stay apart, including fallback',()=>{
+ for(const [w,h] of [[320,240],[250,660],[780,360],[610,610]])for(let run=0;run<100;run++){
+  const points=scatter(w,h,320,run?Math.random:()=>.5);
+  assert.equal(points.length,4);
+  for(const [i,p] of points.entries()){
+   const extent=p.size*1.14;
+   assert.ok(Math.abs(p.x)*2+extent<=w&&Math.abs(p.y)*2+extent<=h);
+   for(const q of points.slice(i+1))assert.ok(Math.max(Math.abs(p.x-q.x),Math.abs(p.y-q.y))>=extent);
+  }
+ }
+});

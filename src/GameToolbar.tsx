@@ -10,5 +10,5 @@ export function GameToolbar({tip,help,pause,sound:providedSound,hint:providedHin
  const pauseAction=pause??<IconButton size="toolbar" className="icon-button toolbar-pause" label="Пауза" icon="Pause" disabled/>;
  const soundAction=providedSound??<IconButton size="toolbar" className="icon-button" label={sound?'Выключить звук':'Включить звук'} icon={sound?'Sound':'SoundOff'} onClick={()=>{setSound(v=>!v);setGameSound(!sound)}}/>;
  const hintAction=providedHint;
- return <Toolbar tools={(help||tip)&&<RoundTools help={help??{}} tip={tip}/>} pause={pauseAction} sound={soundAction} hint={hintAction} task={task} counters={status} fullscreen={fullscreen??<IconButton size="toolbar" className="icon-button" label="Полный экран" icon="Sight" onClick={e=>{if(document.fullscreenElement)void document.exitFullscreen();else void e.currentTarget.closest('.app')?.requestFullscreen()}}/>}/>;
+ return <Toolbar tools={(help||tip)&&<RoundTools task={task} help={help??{}} tip={tip}/>} pause={pauseAction} sound={soundAction} hint={hintAction} task={task} counters={status} fullscreen={fullscreen??<IconButton size="toolbar" className="icon-button" label="Полный экран" icon="Sight" onClick={e=>{if(document.fullscreenElement)void document.exitFullscreen();else void e.currentTarget.closest('.app')?.requestFullscreen()}}/>}/>;
 }

@@ -1,0 +1,42 @@
+import {useEffect,useState,type ReactNode} from 'react';
+import {DecisionDialog} from './visual/compositions/DecisionDialog.tsx';
+import {requestLibrary} from './useLibrary.ts';
+
+const game=typeof location==='undefined'?'memory':new URLSearchParams(location.search).get('game')||'memory';
+const key='zabavograd.game.v1.'+game;
+function read():Record<string,unknown>{
+ try{
+  const value=JSON.parse(localStorage.getItem(key)||'{}');
+  if(value&&typeof value==='object'&&!Array.isArray(value))return value;
+ }catch{}
+ return {};
+}
+const saved=read();
+const restore=Object.keys(saved).length>0;
+export function useSetting<T>(name:string,initial:T|(()=>T)){
+ const [value,setValue]=useState<T>(()=>{
+  const base=typeof initial==='function'?(initial as ()=>T)():initial;
+  const previous=saved[name];
+  return previous!=null&&(base===undefined||typeof previous===typeof base)&&Array.isArray(previous)===Array.isArray(base)?previous as T:base;
+ });
+ useEffect(()=>{
+  try{
+   if(JSON.stringify(saved[name])===JSON.stringify(value))return;
+   saved[name]=value;
+   localStorage.setItem(key,JSON.stringify(saved));
+  }catch{}
+ },[name,value]);
+ return [value,setValue] as const;
+}
+export function RestoreSettings({children}:{children:ReactNode}){
+ const [pending,setPending]=useState(restore);
+ const keep=()=>setPending(false);
+ useEffect(()=>{if(restore)requestLibrary()},[]);
+ return <>{children}{pending&&<DecisionDialog title="Оставить последние настройки?" description="Настройки этой игры сохранены на этом устройстве." onDismiss={keep} actions={[
+  {id:'keep',label:'Оставить',onClick:keep},
+  {id:'reset',label:'Сбросить',tone:'secondary',onClick:()=>{
+   try{localStorage.removeItem(key)}catch{keep();return}
+   location.reload();
+  }}
+ ]}/>}</>;
+}

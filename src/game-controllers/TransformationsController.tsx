@@ -1,3 +1,4 @@
+import {useSetting} from '../gamePreferences.tsx';
 import {useMaterialOmissions} from '../design-system/useMaterialOmissions.ts';
 import {matchesMaterial} from '../learning.ts';
 import {combineMaterial,formMaterial} from '../material-eligibility.ts';
@@ -17,16 +18,16 @@ import type { Word } from "../model.ts";
 import { transformationEligibility, type TransformationMode, type TransformationPhase } from "../transformations.ts";
 
 export function useTransformationsController(){
-const[theme,setTheme]=useTheme(),[mode,setMode]=useState<TransformationMode>('reading'),[phase,setPhase]=useState<TransformationPhase>('question');
+const[theme,setTheme]=useTheme(),[mode,setMode]=useSetting<TransformationMode>('mode','reading'),[phase,setPhase]=useState<TransformationPhase>('question');
 const {words:library,error}=useLibrary(true);
 const allWords=useMemo(()=>availableMaterial(library,false,false),[library]);
 const [paused,setPaused]=useState(false),[completed,setCompleted]=useState(false);
 const errors=useRef(new Set<number>());
 const[index,setIndex]=useState(0),[started,setStarted]=useState(false);
 const limits=useGameLimits(started,paused);
-const [learning,setLearning]=useState(initialLearning),[filters,setFilters]=useState(defaultFilters),[count,setCount]=useState(10);
+const [learning,setLearning]=useSetting('learning',initialLearning),[filters,setFilters]=useSetting('filters',defaultFilters),[count,setCount]=useSetting('count',10);
 const {words,omit,restore}=useMaterialOmissions(allWords,learning);
-const [manual,setManual]=useState<{source:Word[];ids:string[]}|null>(null),[random,setRandom]=useState(true),[session,setSession]=useState<Word[]>([]);
+const [manual,setManual]=useState<{source:Word[];ids:string[]}|null>(null),[random,setRandom]=useSetting('random',true),[session,setSession]=useState<Word[]>([]);
 const prepare=(automatic:boolean)=>learningPool(words,filters,learning,automatic).filter(w=>learning.mode==='math'||learning.mode==='exercise'||transformationEligibility(w,mode,learning.mode)==='eligible').flatMap(w=>{
  if(learning.mode==='math'||learning.mode==='exercise'||mode==='reading')return [w];
  const answer=transformationAnswer(w,mode);if(!answer)return [];
@@ -36,7 +37,7 @@ const prepare=(automatic:boolean)=>learningPool(words,filters,learning,automatic
 });
 const candidates=useMemo(()=>prepare(false),[words,filters,learning,mode]);
 const automaticCandidates=useMemo(()=>prepare(true),[words,filters,learning,mode]);
-useEffect(()=>{if(learning.mode==='exercise'){setCount(learning.exercise?.task==='speech-count'?5:Math.min(10,candidates.length));setManual(null)}},[learning.mode,learning.exercise?.task,learning.exercise?.sourceId]);
+useEffect(()=>{if(candidates.length&&learning.mode==='exercise'){setCount(learning.exercise?.task==='speech-count'?5:Math.min(10,candidates.length));setManual(null)}},[learning.mode,learning.exercise?.task,learning.exercise?.sourceId]);
 const [shuffleKey,setShuffleKey]=useState(0);
 const pool=useMemo(()=>{
  if(manual?.source===candidates)return candidates.filter(w=>manual.ids.includes(w.id));
@@ -57,6 +58,6 @@ function start(){const next=[...pool];if(learning.exercise?.task==='speech-count
 function reveal(){if(phase!=='question'||paused||limits.lost)return;playGameSound('match');setPhase('transforming')}
 usePausableDeadline(started&&!completed&&!limits.lost&&phase!=='question'?index+':'+phase:null,paused,phase==='answer'?MOTION.transformationAnswerMs:MOTION.matchMs,()=>{if(phase==='transforming')setPhase('answer');else if(index+1>=activeWords.length){setCompleted(true);setPaused(true)}else{setIndex(i=>i+1);setPhase('question')}});
 useGameViewport(started);
-return {omit,restore,theme,setTheme,mode,setMode,phase,setPhase,library,error,words,paused,setPaused,completed,setCompleted,errors,index,setIndex,started,setStarted,limits,learning,setLearning,filters,setFilters,count,setCount,manual,setManual,random,setRandom,session,setSession,candidates,shuffleKey,setShuffleKey,pool,activeWords,word,reset,loadRound,start,reveal};
+return {automaticCandidates,omit,restore,theme,setTheme,mode,setMode,phase,setPhase,library,error,words,paused,setPaused,completed,setCompleted,errors,index,setIndex,started,setStarted,limits,learning,setLearning,filters,setFilters,count,setCount,manual,setManual,random,setRandom,session,setSession,candidates,shuffleKey,setShuffleKey,pool,activeWords,word,reset,loadRound,start,reveal};
 }
 

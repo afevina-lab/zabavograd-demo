@@ -1,3 +1,4 @@
+import {useSetting} from '../gamePreferences.tsx';
 import {RoundTimer} from '../visual/compositions/RoundStatus.tsx';
 import {starsForScore} from '../result-score.ts';
 import {SessionTime} from '../visual/primitives/SessionTime.tsx';
@@ -14,9 +15,9 @@ export function LifeControls({lives,mode,disabled,onSpend,onUndo,maximum=5}:{max
  return <LifeMeter lives={lives} maximum={maximum} disabled={disabled} manual={manualLives(mode)} onSpend={onSpend} onUndo={onUndo}/>;
 }
 export function useGameLimits(active:boolean,paused:boolean){
- const [lifeCount,setLifeCount]=useState(5);
+ const [lifeCount,setLifeCount]=useSetting('limit.lifeCount',5);
 
- const [timed,setTimed]=useState(false),[seconds,setSeconds]=useState(120),[configuredLives,setWithLives]=useState(false),[free,setFree]=useState(false),[mode,setMode]=useState<LifeMode>('mistakes');
+ const [timed,setTimed]=useSetting('limit.timed',false),[seconds,setSeconds]=useSetting('limit.seconds',120),[configuredLives,setWithLives]=useSetting('limit.configuredLives',false),[free,setFree]=useState(false),[mode,setMode]=useSetting<LifeMode>('limit.mode','mistakes');
  const [remaining,setRemaining]=useState(120),[lives,setLives]=useState(5);const undo=useRef<number|null>(null);
  const seenErrors=useRef(new Set<string>());
  const withLives=configuredLives&&!free;
@@ -27,7 +28,9 @@ export function useGameLimits(active:boolean,paused:boolean){
  useEffect(()=>{if(!active||paused||lost||!timed)return;const t=setInterval(()=>setRemaining(n=>Math.max(0,n-1)),1000);return()=>clearInterval(t)},[active,paused,lost,timed]);
  useEffect(()=>{const key=(e:KeyboardEvent)=>{if(!active||paused||!withLives||e.repeat||(e.target as HTMLElement).closest('input,select,textarea'))return;if(e.key==='F8'&&!lost&&manualLives(mode)){e.preventDefault();spend()}if(e.key==='F9'){e.preventDefault();restore()}};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[active,paused,withLives,mode,lost]);
  return {help:active&&!lost&&!paused?{
-  addTime:timed?()=>setRemaining(n=>n>0?n+30:0):undefined,
+  time:{value:timed?remaining:0,change:(n:number)=>{setTimed(n>0);setRemaining(n);if(n)setSeconds(n)}},
+ hearts:{value:withLives?lives:0,change:(n:number)=>{setFree(false);setWithLives(n>0);setLives(n);if(n)setLifeCount(Math.ceil(n));undo.current=null}},
+ addTime:timed?()=>setRemaining(n=>n>0?n+30:0):undefined,
   lives:configuredLives?{enabled:withLives,toggle:()=>setFree(v=>!v)}:undefined
  }:undefined,configuration:{lifeCount,setLifeCount,timed,setTimed,seconds,setSeconds,withLives:configuredLives,setWithLives,mode,setMode},lost,stars:(correct:number,total:number)=>starsForScore(correct,total),reset:()=>{setFree(false);seenErrors.current.clear();clock.reset();setRemaining(seconds);setLives(lifeCount);undo.current=null},mistake:(n=1,event?:string)=>{if(!active||paused||lost||n<=0)return;if(event&&!recordErrors(seenErrors.current,[event]))return;if(withLives&&automaticLives(mode))spend(n)},settings:<Challenges lifeCount={lifeCount} setLifeCount={setLifeCount} timed={timed} setTimed={setTimed} seconds={seconds} setSeconds={setSeconds} lives={configuredLives} setLives={setWithLives} lifeMode={mode} setLifeMode={setMode}/>,status:<>{timed?<RoundTimer remaining={remaining} elapsed={clock.elapsed}/>:clock.status}{withLives&&<LifeControls maximum={lifeCount} lives={lives} mode={mode} disabled={!active||paused||!!lost} onSpend={()=>spend()} onUndo={restore}/>}</>};
 }
