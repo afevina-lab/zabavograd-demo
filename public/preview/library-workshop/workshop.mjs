@@ -47,7 +47,7 @@ if(morph?.name_variants){
   if(list.length)node('p',title+' — '+list.map(x=>x.label).join(', '),b);
  }
 }
-for(const v of [...(morph?.name_variants||[]),...(morph?.diminutive_variants||[])]){
+for(const v of [...(morph?.name_variants||[]),...(morph?.diminutive_paradigms||morph?.diminutive_variants||[]).filter(x=>x.label)]){
  const box=node('details',undefined,b);
  node('summary',v.label,box);
  if(v.entry_id){

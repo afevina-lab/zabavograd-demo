@@ -37,5 +37,5 @@ jobs:
           assert.equal(availableMaterial(people).length,0);
           console.log('Verified',names.length,people.length);
           JS
-          npm ci
+          npm install --no-audit --no-fund --ignore-scripts
           npx tsc --noEmit
