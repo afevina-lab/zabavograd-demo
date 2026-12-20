@@ -7,12 +7,24 @@ const hash=x=>crypto.createHash('sha256').update(x).digest('hex');
 const str=(x,max)=>typeof x==='string'&&x.trim()===x&&x.length>0&&x.length<=max;
 function apply(db,packet,{assetHash,denied=[]}={}){
  assert(packet?.format==='zabavograd-workshop-request-v1'&&str(packet.request_id,100),'Invalid request');
- assert(Array.isArray(packet.operations)&&packet.operations.length>=1&&packet.operations.length<=100,'Expected 1–100 operations');
+ assert(Array.isArray(packet.operations)&&packet.operations.length>=1&&packet.operations.length<=250,'Expected 1–250 operations');
  const next=structuredClone(db),byId=new Map(next.entries.map(e=>[e.id,e])),before=new Map(db.entries.map(e=>[e.id,e])),decisions=[],seen=new Set(),changedIds=new Set();
  const deniedTexts=new Set(denied.map(r=>typeof r.text==='string'?r.text.trim():null).filter(Boolean));
  for(const op of packet.operations){
   assert(/^[a-f0-9]{64}$/.test(op.source_sha256),'Missing source hash');
   const e=byId.get(op.id),original=before.get(op.id);assert(e&&e.lemma===op.lemma&&(e.meaning??null)===(op.meaning??null),'Entry meaning changed '+op.id);
+  if(op.kind==='proposal_decision'){
+   const task=require('./workshop-proposals.cjs').tasks(original,before).find(x=>x.key===op.key);
+   assert(task&&task.proposal===op.expect&&!seen.has(op.key),'Proposal changed or already decided');
+   seen.add(op.key);
+   const {decision,text}=op.value||{};
+   assert(['accept','edit','reject'].includes(decision),'Invalid decision');
+   if(decision==='accept')assert((task.choices||[task.proposal]).includes(text),'Not a proposed value');
+   else if(decision==='edit')assert(str(text,2000),'Empty change');
+   else assert(text===null,'Unexpected rejected value');
+   (e.workshop_decisions??={})[task.key]={type:task.type,title:task.title,proposal:task.proposal,decision,text,request_id:packet.request_id};
+   changedIds.add(e.id);continue
+  }
   if(op.kind==='editorial_decision'){assert(str(op.value,5000),'Invalid note');decisions.push(op);continue}
   if(op.kind==='image_observation'||op.kind==='picture_rejection'){
    const t=op.target,key=op.id+'|'+t.sense_id+'|'+t.variant_id;assert(!seen.has(key),'More than one change to an image: '+key);seen.add(key);
@@ -26,7 +38,7 @@ function apply(db,packet,{assetHash,denied=[]}={}){
     assert(['accept','edit','reject'].includes(review.decision)&&(review.decision==='reject')===(op.kind==='picture_rejection'),'Invalid picture decision');
     assert(Object.keys(review.proposal||{}).length>0,'Missing proposal');
     for(const [field,ids] of Object.entries(review.proposal)){
-     assert(['color','shape'].includes(field)&&Array.isArray(ids)&&ids.length===1&&byId.has(ids[0])&&facet(byId.get(ids[0]))===field,'Invalid proposed attribute');
+     assert(['color','shape'].includes(field)&&Array.isArray(ids)&&ids.length>=1&&ids.length<=20&&ids.every(id=>byId.has(id)&&facet(byId.get(id))===field),'Invalid proposed attribute');
     }
     if(review.decision==='accept')assert(same(review.proposal,op.value),'Proposal changed');
     v.picture_review={asset_sha256:t.asset_sha256,decision:review.decision,proposal:review.proposal,request_id:packet.request_id};
@@ -53,7 +65,7 @@ if(require.main===module){
  const denyPath=path.resolve(__dirname,'../editorial/reviews/riddle-rejection-blocklist.json');
  const denied=fs.existsSync(denyPath)?JSON.parse(fs.readFileSync(denyPath,'utf8')):[];
  const assetHash=src=>{const base=require('./library-import.cjs').assetRoot(src,path.resolve(__dirname,'../public'));return hash(fs.readFileSync(path.join(base,src)))};
- const r=apply(source.db,packet,{assetHash,denied}),changed=writer.verifyUpdate(source.db,r.db,{fields:['illustrations','riddles'],ids:r.changedIds});
+ const r=apply(source.db,packet,{assetHash,denied}),changed=writer.verifyUpdate(source.db,r.db,{fields:['illustrations','riddles','workshop_decisions'],ids:r.changedIds});
  if(changed)writer.stageVerified({db:source.db,manifest:store.load(source.path).manifest,source_sha256:source.sha256},r.db,out,{changed});
  console.log(JSON.stringify({request_id:packet.request_id,changed,manual_decisions:r.decisions.length,source_sha256:source.sha256},null,2));
 }

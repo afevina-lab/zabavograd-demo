@@ -39,7 +39,7 @@ test('manual riddle additions respect exact entry and ten-item cap; note is reta
 test('picture decisions stay on one variant and detect concurrent rejection',async()=>{
  const {apply}=require('../scripts/apply-library-workshop.cjs');
  const {default:proposals}=await import('../public/preview/library-workshop/picture-proposals.mjs');
- const [p,other]=proposals;
+ const p=proposals.find(x=>x.value.color.length===1&&x.value.shape),other={...p,target:{...p.target,variant_id:'other',src:'/assets/other.webp'}};
  assert.equal(p.id,other.id);
  assert.notEqual(p.target.variant_id,other.target.variant_id);
  const variants=[p,other].map(x=>({id:x.target.variant_id,src:x.target.src}));
@@ -62,4 +62,23 @@ test('picture decisions stay on one variant and detect concurrent rejection',asy
  assert.throws(()=>apply(db,packet,options),/Proposal changed/);
  op.review.decision='edit';
  assert.equal(apply(db,packet,options).db.entries[0].illustrations.senses[0].variants[0].visual_observations.facts.length,1);
+});
+
+test('review each precise proposal once, even when one entry has several questions',()=>{
+ const {apply}=require('../scripts/apply-library-workshop.cjs');
+ const entry={id:'a',lemma:'мяч',kind:'word',language:'ru',part_of_speech:'noun',translation_candidates:{en:{status:'needs_review',candidates:[{text:'ball'}]},fr:{status:'needs_review',candidates:[{text:'ballon'}]}}};
+ const db={entries:[entry],relations:[]};
+ const tasks=build(db,'a'.repeat(64)).catalog.rows[0].suggestions;
+ assert.equal(tasks.length,2);
+ const op={id:'a',lemma:'мяч',source_sha256:'a'.repeat(64),kind:'proposal_decision',key:tasks[0].key,expect:'ball',value:{decision:'accept',text:'ball'}};
+ const packet={format:'zabavograd-workshop-request-v1',request_id:'other',operations:[op]};
+ const next=apply(db,packet).db;
+ assert.equal(build(next,op.source_sha256).catalog.rows[0].review,1);
+ assert.throws(()=>apply(next,packet),/already decided/);
+ assert.equal(entry.workshop_decisions,undefined);
+});
+test('review suggestions target distinct pictures',async()=>{
+ const {default:pictures}=await import('../public/preview/library-workshop/picture-proposals.mjs');
+ assert.equal(new Set(pictures.map(p=>p.target.asset_sha256)).size,pictures.length);
+ for(const p of pictures)assert.match(p.target.asset_sha256,/^[a-f0-9]{64}$/);
 });
