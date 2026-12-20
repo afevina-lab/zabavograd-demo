@@ -14,12 +14,24 @@ function apply(db,packet,{assetHash,denied=[]}={}){
   assert(/^[a-f0-9]{64}$/.test(op.source_sha256),'Missing source hash');
   const e=byId.get(op.id),original=before.get(op.id);assert(e&&e.lemma===op.lemma&&(e.meaning??null)===(op.meaning??null),'Entry meaning changed '+op.id);
   if(op.kind==='editorial_decision'){assert(str(op.value,5000),'Invalid note');decisions.push(op);continue}
-  if(op.kind==='image_observation'){
+  if(op.kind==='image_observation'||op.kind==='picture_rejection'){
    const t=op.target,key=op.id+'|'+t.sense_id+'|'+t.variant_id;assert(!seen.has(key),'More than one change to an image: '+key);seen.add(key);
    const get=(entry)=>entry.illustrations?.senses?.find(s=>s.id===t.sense_id)?.variants?.find(v=>v.id===t.variant_id);
    const old=get(original),v=get(e);assert(old&&v&&old.src===t.src,'Image changed '+key);
    assert(same(old.visual_observations??null,op.expect),'Observations changed '+key);
    assert(/^[a-f0-9]{64}$/.test(t.asset_sha256)&&assetHash(t.src)===t.asset_sha256,'Artwork changed '+key);
+   if(op.review||op.kind==='picture_rejection'){
+    const review=op.review;
+    assert(review&&same(old.picture_review??null,review.prior),'Review changed '+key);
+    assert(['accept','edit','reject'].includes(review.decision)&&(review.decision==='reject')===(op.kind==='picture_rejection'),'Invalid picture decision');
+    assert(Object.keys(review.proposal||{}).length>0,'Missing proposal');
+    for(const [field,ids] of Object.entries(review.proposal)){
+     assert(['color','shape'].includes(field)&&Array.isArray(ids)&&ids.length===1&&byId.has(ids[0])&&facet(byId.get(ids[0]))===field,'Invalid proposed attribute');
+    }
+    if(review.decision==='accept')assert(same(review.proposal,op.value),'Proposal changed');
+    v.picture_review={asset_sha256:t.asset_sha256,decision:review.decision,proposal:review.proposal,request_id:packet.request_id};
+    if(op.kind==='picture_rejection'){assert(same(op.value,{}),'Unexpected rejection data');changedIds.add(e.id);continue}
+   }
    const requested=Object.keys(op.value||{});assert(requested.length&&requested.every(f=>['color','shape'].includes(f)),'Unknown image facet');
    const newFacts=[];for(const f of requested){const ids=op.value[f];assert(Array.isArray(ids)&&ids.length<=20&&new Set(ids).size===ids.length,'Invalid values');for(const id of ids){const x=byId.get(id);assert(x&&x.part_of_speech==='adjective'&&x.kind==='word'&&!x.same_lexical_meaning_as&&facet(x)===f,'Invalid attribute '+id);newFacts.push({kind:'attribute',value_id:id,polarity:'present',status:'verified',source:'visual_editorial',subject:'depicted_object',usable_for_generation:true})}}
    const facts=(old.visual_observations?.facts||[]).filter(f=>!newFacts.some(n=>n.kind===f.kind&&n.value_id===f.value_id)&&!(f.kind==='attribute'&&f.polarity==='present'&&f.status==='verified'&&requested.includes(facet(byId.get(f.value_id)))));

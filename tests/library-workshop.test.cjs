@@ -35,3 +35,31 @@ test('manual riddle additions respect exact entry and ten-item cap; note is reta
  assert.throws(()=>apply(next.db,packet),/Riddles changed/);
  assert.throws(()=>apply(db,packet,{denied:[{text:'Кто мурлычет?'}]}),/rejected/);
 });
+
+test('picture decisions stay on one variant and detect concurrent rejection',async()=>{
+ const {apply}=require('../scripts/apply-library-workshop.cjs');
+ const {default:proposals}=await import('../public/preview/library-workshop/picture-proposals.mjs');
+ const [p,other]=proposals;
+ assert.equal(p.id,other.id);
+ assert.notEqual(p.target.variant_id,other.target.variant_id);
+ const variants=[p,other].map(x=>({id:x.target.variant_id,src:x.target.src}));
+ const entry={id:p.id,lemma:p.lemma,meaning:p.meaning,illustrations:{senses:[{id:p.target.sense_id,variants}]}};
+ const attributes=Object.entries(p.value).map(([field,[id]])=>({id,kind:'word',part_of_speech:'adjective',categories:[{path:'Признаки/'+(field==='color'?'Цвета':'Форма')}]}));
+ const db={entries:[entry,...attributes]};
+ const options={assetHash:()=>p.target.asset_sha256};
+ const op={...p,kind:'picture_rejection',source_sha256:'a'.repeat(64),expect:null,value:{},review:{decision:'reject',proposal:p.value,prior:null}};
+ const packet={format:'zabavograd-workshop-request-v1',request_id:'picture',operations:[op]};
+ const rejected=apply(db,packet,options).db;
+ const first=rejected.entries[0].illustrations.senses[0].variants[0];
+ assert.equal(first.visual_observations,undefined);
+ assert.equal(first.picture_review.decision,'reject');
+ assert.throws(()=>apply(rejected,packet,options),/Review changed/);
+ op.kind='image_observation';op.review.decision='accept';op.value=p.value;
+ const result=apply(db,packet,options).db.entries[0].illustrations.senses[0].variants;
+ assert.equal(result[0].visual_observations.facts.length,2);
+ assert.deepEqual(result[1],variants[1]);
+ op.value={color:p.value.color};
+ assert.throws(()=>apply(db,packet,options),/Proposal changed/);
+ op.review.decision='edit';
+ assert.equal(apply(db,packet,options).db.entries[0].illustrations.senses[0].variants[0].visual_observations.facts.length,1);
+});
