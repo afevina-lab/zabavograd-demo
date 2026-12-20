@@ -1,0 +1,33 @@
+name: Resolve workshop suggestions
+on:
+  push:
+    branches: ['library/resolve-20261221']
+permissions:
+  contents: write
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Review and validate
+        run: |
+          node --max-old-space-size=5500 review-run.cjs
+          rsync -a --delete /tmp/modules/ outputs/library-modules/
+          node scripts/export-library.cjs
+          node --test tests/library-workshop.test.cjs
+          node scripts/build-library-workshop.cjs /tmp/checked
+      - name: Stage canonical changes only
+        run: |
+          git fetch --depth=1 origin 0c5a97dfbf53e4a10aa1269e3cf20fbf7f7d5ecc
+          git rm .github/workflows/resolve-review.yml review-run.cjs review-input.json
+          git add outputs/library-modules editorial/reviews/workshop-20261221.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          commit=$(git commit-tree "$(git write-tree)" -p 0c5a97dfbf53e4a10aa1269e3cf20fbf7f7d5ecc -m 'Review workshop translations, relations and phrase patterns')
+          git diff --stat 0c5a97dfbf53e4a10aa1269e3cf20fbf7f7d5ecc "$commit" | tail
+          git push origin "$commit:refs/heads/library/resolved-20261221"
