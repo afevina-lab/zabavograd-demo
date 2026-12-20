@@ -13,7 +13,7 @@
     "entries/shared": 32,
     "relations": 32
   },
-  "source_sha256": "1d31b054f89cfa6e4ed512485dd9d271295a2172e4df99a0fe35adfabfef8ee8",
+  "source_sha256": "4c7077f90167a16d7473a30e58b4ad7b9a36a622a20b5d108d45dfa990f83114",
   "top_keys": [
     "schema_version",
     "model",
@@ -697,128 +697,128 @@
       "bytes": 751773
     },
     "entries/morphology/01.json": {
-      "sha256": "b8e4989210f379c74bdd3fe8b9dcf6c47c04f309f8c2d361d4566ca5e4ef9c21",
-      "bytes": 689979
+      "sha256": "75081d8c97c9e09bef4460f8990db095cef8b1182f9c5ad4e62b30f6b9a05863",
+      "bytes": 689833
     },
     "entries/morphology/02.json": {
-      "sha256": "543f594184fdf13d32c764b5fdf425e0936bab93384207249326083ee638c33f",
-      "bytes": 702322
+      "sha256": "75d50415dae1bfc8e0484c414199923414449cae9ba6e4e631480e8b6a90b52e",
+      "bytes": 706176
     },
     "entries/morphology/03.json": {
       "sha256": "3930b0867c9d17a1a4be846f3dce4f1838b2924eec381b33a4593405647b981d",
       "bytes": 704183
     },
     "entries/morphology/04.json": {
-      "sha256": "633e0e5cf2292e305ac0d3c53e18bc5721c9f859034399b4f950769a3942b398",
-      "bytes": 787812
+      "sha256": "f4f392620c6b61c26918cb3bf1d16f6bbfe4091203a4c3ed923590c101f4cb23",
+      "bytes": 791767
     },
     "entries/morphology/05.json": {
-      "sha256": "1ddd77626568ee88b3f9d8fff022ba08c83e87a650f43788739a125963ba2daa",
-      "bytes": 762033
+      "sha256": "aa9944f986f30d7e67af7e3ecf262173467f2843cf400813878c84687f853a6e",
+      "bytes": 767977
     },
     "entries/morphology/06.json": {
-      "sha256": "843ace7278a0dbfd393b9062c57051936eb149ad5c5888892cb2b3c42303ea3e",
-      "bytes": 756007
+      "sha256": "01d7372f2122b3735a68f7cb98b2ef0be544d1d389f29337ff5a0290ca265ee1",
+      "bytes": 759501
     },
     "entries/morphology/07.json": {
-      "sha256": "0d01c117036b569462a73b3108e095433dd3cf993e567a926c3218cb9da32b36",
-      "bytes": 733297
+      "sha256": "99197f8b843f52fbea440e31640cb42c1649f0f844cf32f9f01f4c84e5005900",
+      "bytes": 737083
     },
     "entries/morphology/08.json": {
-      "sha256": "7ebc518bcbc368827a3dc3bca38da58b0b0edeff44cee5e5803bd0b89cf36167",
-      "bytes": 659127
+      "sha256": "66711da17e4936c52a368707f7f67e232c7278825cbbae504946bbc50916b6cb",
+      "bytes": 665638
     },
     "entries/morphology/09.json": {
-      "sha256": "dd4db8712e00cbbfb16770817ce1786b8c2d8a468129c2379a67777a0b6ba9f7",
-      "bytes": 613968
+      "sha256": "32c83d0a4fea12290c671f67d32adb10cf304af8610e9960343502d6c0543b81",
+      "bytes": 617683
     },
     "entries/morphology/0a.json": {
       "sha256": "26c20d11fe243dc1e570ab34074a1347fed061fe9a7f07d6ba1142b750b1332c",
       "bytes": 705421
     },
     "entries/morphology/0b.json": {
-      "sha256": "6c132560cad4d62a2fca8b238ed4aecb99c6687dbf70b6051d77d00b38d3163a",
-      "bytes": 645573
+      "sha256": "f908e640d81255bcbb82fe8484c3fca8f7bebdb50391b550c99f20f22e39e9ed",
+      "bytes": 649496
     },
     "entries/morphology/0c.json": {
-      "sha256": "80a11cea51208e2865163b9af6ce7dfeb15f5c7466b6fb36bdc9a463d860651a",
-      "bytes": 750201
+      "sha256": "c9550fdba05595fad820821a79569c35020efececab82dd7d809a3c01cf92f41",
+      "bytes": 757902
     },
     "entries/morphology/0d.json": {
-      "sha256": "605d1613f0e7c97f8b2a37d5302b8ab0a50bda476f1c3095b9e062a833ab2d1c",
-      "bytes": 739806
+      "sha256": "253fc6a64be253b02c0648140faa327a686539ae5a28f9ffec87a9012f8b6b11",
+      "bytes": 751924
     },
     "entries/morphology/0e.json": {
-      "sha256": "688a93b647abe2643733134ab37b45dc47fc52c1c1f9ee86173d36c5b04e0d07",
-      "bytes": 738990
+      "sha256": "39357bdc26913803fb6a5e196323def81d150245cd70e5be3e446442989144c2",
+      "bytes": 746824
     },
     "entries/morphology/0f.json": {
-      "sha256": "fbd018579f96a64ec0f1155d90b8bb0e5aafb1ab6bf38ef5166591c1364ac4bb",
-      "bytes": 565797
+      "sha256": "fd2fb8730987e48679a819b0386db669cf6abdc84694b049cece281b9965a3ef",
+      "bytes": 570272
     },
     "entries/morphology/10.json": {
-      "sha256": "7b6ed848b25803239de4589299bca4fcaadbc2485ecdff2a64b66d6d507a68df",
-      "bytes": 773119
+      "sha256": "1bd6dd07ba2b49a68aa2e1b153ed5d2f93f1284511fa8b6aa65623b5093930be",
+      "bytes": 776844
     },
     "entries/morphology/11.json": {
-      "sha256": "bd2fc186b5abd347783ddb4f32f80288daf164c6010a6e336b865552bbe01725",
-      "bytes": 720381
+      "sha256": "0f8559f3e7cc48d6a811a0e137fc1eb88c38696e9c9d23c1558d2c6df232b938",
+      "bytes": 727943
     },
     "entries/morphology/12.json": {
-      "sha256": "9ca2e1e843640340ff82a248af5efda63d7a03f6f847ed8da41ada12514ab2ab",
-      "bytes": 707800
+      "sha256": "bfbefe239a1fd13e1b13b1cbe4ad33d77be326ee3847bab46c333237e8a89009",
+      "bytes": 718280
     },
     "entries/morphology/13.json": {
-      "sha256": "41a7e53dec6b32ce602862482610edd41858955a8a37b9539062cab8ca9ff7a9",
-      "bytes": 730276
+      "sha256": "e45bc12976b739bf5f86ad6d6342adf9e5d360c8fe2ae8e1b3c7c4f2afb74e64",
+      "bytes": 740465
     },
     "entries/morphology/14.json": {
-      "sha256": "4c2374cfe82842a02e455fb61b9b69729216f3c6667e225bcae09f8d94bb0a08",
-      "bytes": 791237
+      "sha256": "d0a830dd9397d239b3a3d4701f99a5b01895131d9a9f174d3ecb3ef4507646c6",
+      "bytes": 791464
     },
     "entries/morphology/15.json": {
-      "sha256": "99b324cf641ce75ed1f042e7bca13a0b8eb82b2acd31715204476fa3b7a7703b",
-      "bytes": 911461
+      "sha256": "eefb9e548eeba5de096161042d4bdd1b029fb7ba2d602a5727db76c46bc48c89",
+      "bytes": 923417
     },
     "entries/morphology/16.json": {
-      "sha256": "eb44c89802be4a93f082a6ac0a5921ee8cf9500732d1ab161989a97039b5c640",
-      "bytes": 686651
+      "sha256": "1eea6717ccef328cd83e27e954a9355348b9f1c95c5bbe034ea6807aece40993",
+      "bytes": 690344
     },
     "entries/morphology/17.json": {
-      "sha256": "4ce6b706ea917d983a5ff329655579fdd848edb63f6e1e54109cbd9fc8add2e1",
-      "bytes": 731874
+      "sha256": "f89d14e243b19bb1d8314469af6f097af6383814889b7299f0b7f933f15e3215",
+      "bytes": 735662
     },
     "entries/morphology/18.json": {
-      "sha256": "4810ed56fe01ee81c56f0fe89951f41e27fe2a624367a7ced876065dcb0bea9e",
-      "bytes": 728697
+      "sha256": "b88ea9a328bc4225a77986a91dff6aa24e8e7045586086a9d9f690f2dfbc92f1",
+      "bytes": 736604
     },
     "entries/morphology/19.json": {
-      "sha256": "ef1978a7875f0543bd06f754ce9faa22783c880d26bc65d96a3b04eba0a350ce",
-      "bytes": 672005
+      "sha256": "a6984e83f063dd673f13e8824d435762c3c5bf4eb51d0e321a92c9a09d08eb6b",
+      "bytes": 677760
     },
     "entries/morphology/1a.json": {
-      "sha256": "df9ad8fa168ddfef15e373d3194c21520df0d1cbb9eb33ac00ff1a4b2b1c30ab",
-      "bytes": 840209
+      "sha256": "f5a51481b7a7162bce19db899cdc6b96f49a5e8b5ecdd10a5941664f2ee08d81",
+      "bytes": 852131
     },
     "entries/morphology/1b.json": {
       "sha256": "335c8dba00680cd9f5a2e62e8ae1d45dee16bacaa1fd694ee0162503024672d1",
       "bytes": 645629
     },
     "entries/morphology/1c.json": {
-      "sha256": "814362f4c8c9453e19d6b812a4f0dc563e1298edc511634b634f6f04ab9d7c39",
-      "bytes": 752651
+      "sha256": "30ee6ff8e31604af1de2a0fa4e772b02fd6ab46844fc824f66f3142bee4dcb51",
+      "bytes": 752212
     },
     "entries/morphology/1d.json": {
-      "sha256": "7e527720b507e24b7b65aea8611408076b30a7b0c2e0a9242e4e82b5f4449c0d",
-      "bytes": 659640
+      "sha256": "90e4afba489dea0420f82856f608d3f9d917b0a66bd27f801c00973894896b44",
+      "bytes": 663710
     },
     "entries/morphology/1e.json": {
-      "sha256": "4aa30244c8f648c1d4f586a47cf314939eee2cbe8490730ca32cffc4810b40f4",
-      "bytes": 683041
+      "sha256": "940748d517a4dad4998ab38890ad997b4068414d06320960bb191cd05ba94308",
+      "bytes": 691096
     },
     "entries/morphology/1f.json": {
-      "sha256": "7a5ac701aa9b50cfeadfa23053a54ec5150d562308a5859132e4ffaf3af1eba4",
-      "bytes": 551970
+      "sha256": "5f7ceab226a3c0a53b1e6ce25e33e8900a992ddc60f7b28e6cb7a1882ff8231b",
+      "bytes": 556040
     },
     "entries/phonetics/00.json": {
       "sha256": "e48740c6fcbb026c43a8073adf88ef58f43b7477c2e7e20dc708231a29972b98",
