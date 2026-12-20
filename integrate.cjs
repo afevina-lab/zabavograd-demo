@@ -1,8 +1,8 @@
 const store=require('./scripts/library-store.cjs'),{db}=store.load('outputs/library-modules'),assert=require('node:assert/strict'),fs=require('fs');
 const groups={},idx=new Map(db.entries.map(e=>[e.id,e]));
 for(const e of db.entries)for(const [k,d] of Object.entries(e.workshop_decisions||{}))if(d.type==='frame'&&d.decision==='reserve')(groups[d.proposal.replace(e.lemma,'V')]??=[]).push(e.lemma);
-const read=ref=>store.load('/tmp/'+ref+'/outputs/library-modules').db.entries;
-const old=read('faa776c2ceca204e2d4dc4da4767e30d5cb818bd'),next=read('0a6eb2559a0350343150636949a667266d9e2313'),diff={},same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const read=ref=>store.load('/tmp/'+ref+'/outputs/library-modules').db;
+const before=read('faa776c2ceca204e2d4dc4da4767e30d5cb818bd'),after=read('0a6eb2559a0350343150636949a667266d9e2313'),old=before.entries,next=after.entries,diff={},same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 console.log('SIZES',old.length,next.length,idx.size);
 for(let i=0;i<old.length;i++){
  const a=old[i],b=next[i],c=idx.get(a.id);assert.equal(a.id,b.id);
@@ -11,6 +11,7 @@ for(let i=0;i<old.length;i++){
  diff[k]=(diff[k]||0)+1;
  if(k in b)c[k]=b[k];else delete c[k];
  }}
+assert.deepEqual(before.categories,db.categories);db.categories=after.categories;
 console.log('DIFF',JSON.stringify(diff));
 
 assert.equal(next.length,old.length);assert.equal(db.entries.length,next.length);

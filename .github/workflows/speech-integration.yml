@@ -26,6 +26,8 @@ jobs:
         run: |
           node scripts/export-library.cjs
           node exercise.mjs
+          node scripts/build-speech-preview.cjs
+          node --test tests/speech-workshop.test.ts
       - name: Check merged names and forms
         run: |
           python -m py_compile scripts/import-familiarity.py
