@@ -9,6 +9,7 @@ export function catalogFor(game:string):Mechanic{return game==='sudoku'||isScene
 export function acceptsSceneTask(game:string,p:TaskPreset){
  if(game==='sudoku')return p.learning.mode!=='exercise';
  if(!isSceneGame(game))return true;
+ if(game==='domino'&&p.learning.mode==='exercise')return p.learning.exercise?.task==='number-quantity';
  if(game==='odd')return p.learning.mode==='lexical'&&!!p.learning.categoryPaths?.length;
  return !['exercise','math'].includes(p.learning.mode);
 }

@@ -143,6 +143,7 @@ export function SettingsLayout({title,conditionTarget,materialLearning,clearTask
   setParts([]);setTopicContext(undefined);setSelectedLabels([]);setStep(null);setHistory([]);
   setChosen(name);setChosenId('saved:'+name);setNote('');
  };
+ const materialScale=album&&(!manualWords||route==='eye')&&!(route==='domino'&&album.standalone)&&<fieldset className="v-difficulty">{album.materialFallback&&<div role="status" className="v-material-difficulty-notice">Из-за недостатка материала добавлены слова более высокой сложности</div>}{manualWords&&route==='eye'&&<small>Для автоподбора. Выбранные вручную слова сохранятся.</small>}<QuantitySlider sliderOnly label="Сложность материала" value={album.material} min={1} max={6} valueText={MATERIAL_DIFFICULTY_LABELS[album.material-1]} onChange={n=>album.chooseMaterial(n as MaterialDifficulty)}/></fieldset>;
  return <div className="v-settings-backdrop" onKeyDown={e=>{if(e.key==='Escape'&&catalog){dismiss();trigger.current?.focus()}}}>
  <section className="v-settings" role="dialog" aria-modal="true" aria-labelledby={titleId} data-settings-game={route}>
  <RestorePrompt/>
@@ -159,6 +160,7 @@ export function SettingsLayout({title,conditionTarget,materialLearning,clearTask
  <div className="v-settings-workspace">
  <section className="v-panel"><PanelTitle>Учебный материал</PanelTitle>
  <Content className={'v-settings-scroll '+contentClassName}>
+ {route==='eye'&&materialScale}
  <Button ref={trigger} tone="secondary" className="v-task-trigger" aria-expanded={catalog} onPointerEnter={e=>{if(!condition&&e.pointerType==='mouse'&&innerWidth>780)open()}} onPointerLeave={leave} onClick={open}><strong>{rootTitle}</strong> ▾</Button>
  {hasTask&&<div className="v-selected-subtopics">{chosenId.startsWith("saved:")?<button aria-label={"Убрать "+chosen} onClick={()=>remove(0)}>{chosen} ×</button>:parts.length?parts.map((p,i)=><button key={p.id} aria-label={"Убрать "+p.title} onClick={()=>remove(i)}><span>{parts.length===1?taskTitle:p.title}</span> <b>×</b></button>):<span>{taskTitle}</span>}</div>}
  {search&&cloneElement(search,{key:chosenId,onPick:p=>choose(p),presets})}
@@ -171,7 +173,7 @@ export function SettingsLayout({title,conditionTarget,materialLearning,clearTask
  </Content></section>
  <section className="v-stage-panel" aria-label="Предпросмотр">
  <div className="v-settings-scroll v-center">
-       {album&&<>{!manualWords&&<fieldset className="v-difficulty">{album.materialFallback&&<div role="status" className="v-material-difficulty-notice">Из-за недостатка материала добавлены слова более высокой сложности</div>}<QuantitySlider sliderOnly label="Сложность материала" value={album.material} min={1} max={6} valueText={MATERIAL_DIFFICULTY_LABELS[album.material-1]} onChange={n=>album.chooseMaterial(n as MaterialDifficulty)}/></fieldset>}<DifficultyField label="Сложность игры" value={album.play} onChange={album.choosePlay}/></>}
+       {album&&<>{route!=='eye'&&materialScale}<DifficultyField label="Сложность игры" value={album.play} onChange={album.choosePlay}/></>}
  {game==='sorting'&&<div className="v-sort-preview" onClickCapture={e=>mark(e.target as HTMLElement)} onChangeCapture={e=>mark(e.target as HTMLElement)}>{sample}</div>}
  {game!=='sorting'&&<div className="v-sample-stage">{sample}</div>}
 

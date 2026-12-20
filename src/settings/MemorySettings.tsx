@@ -34,7 +34,7 @@ export default function MemorySettings({context}:{context:ReturnType<typeof useM
  const centerOptions=active||wordsOnly?undefined:[
   viewOption('Картинка',!centerWord,()=>{setWordOnLeft(true);setMode(leftWord||includesReading(learning)?'word-image':derivedKind?mode:'image-image')}),
   viewOption('Слово',centerWord,()=>{setWordOnLeft(false);setMode(leftWord?'word-word':'word-image')}),
-  ...centerWord?[]:[viewOption('Подпись слова',captions,()=>setCaptions(!captions))]
+  ...centerWord?[]:[viewOption('Подпись слова',captions,()=>setCaptions(!captions),true)]
  ];
  return <SettingsWindow game="Мемори" layout={{
   clearTask:()=>{setLearning(initialLearning);setFilters(defaultFilters)},

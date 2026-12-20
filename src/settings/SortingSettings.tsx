@@ -32,7 +32,7 @@ export default function SortingSettings({context}:{context:ReturnType<typeof use
   })));
   if(!choices)return [];
   if(sameExercise)return choices.map(option=>({...option,selected:option.selected&&groups.every(g=>g.learning.exercise?.presentation===group.learning.exercise?.presentation)}));
-  return choices.map(option=>({...option,label:(index+1)+'. '+groupTitle(group)+' · '+option.label}));
+  return choices.map((option,i)=>({...option,divider:i===0,label:(index+1)+'. '+groupTitle(group)+' · '+option.label}));
  });
  const resizeGroups=(n:number)=>setGroups(gs=>Array.from({length:n},(_,i)=>gs[i]||{...newGroup(i),count:gs[0].count,learning:structuredClone(gs[0].learning),filters:structuredClone(gs[0].filters)}));
  const traySide=(side:number)=><div className="v-sort-side">{groups.map((g,i)=>i%2===side&&<section key={i} className="v-sort-tray">

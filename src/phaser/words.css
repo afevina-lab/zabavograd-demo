@@ -21,7 +21,14 @@
 .word-tile.scene-hit::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:50%;box-shadow:0 -1em 0 -.3em var(--ui-frame-light),1em 0 0 -.3em var(--ui-positive),0 1em 0 -.3em var(--ui-accent),-1em 0 0 -.3em var(--ui-frame-light);animation:scene-hit .33s ease-out both}
 @keyframes scene-hit{from{transform:scale(.55);opacity:1}to{transform:scale(1.3);opacity:0}}
 
-.eye-sheet{box-sizing:border-box;border-radius:50%;background:radial-gradient(circle at 38% 30%,var(--ui-paper) 40%,color-mix(in srgb,var(--ui-paper) 80%,var(--ui-pale)));box-shadow:inset 0 0 0 3px var(--ui-frame-base),inset 0 0 0 6px var(--ui-frame-light),0 3px 6px #0002}
+.eye-sheet{--rim:var(--ui-frame-base);box-sizing:border-box;border-radius:50%;background:radial-gradient(ellipse at 42% 34%,var(--ui-paper) 38%,color-mix(in srgb,var(--ui-paper) 68%,var(--rim)));border:4px solid var(--rim);box-shadow:inset 0 0 0 3px var(--ui-frame-light),inset 0 0 18px #52240924,0 5px 9px #24162442}
+.eye-sheet[data-sheet="1"]{--rim:color-mix(in srgb,var(--ui-frame-base),var(--ui-positive) 58%)}
+.eye-sheet:before{content:"";position:absolute;inset:min(1.75%,7px);border:2px dashed color-mix(in srgb,var(--rim) 56%,transparent);border-radius:50%}
+.eye-sheet:after{content:"◆";position:absolute;top:2%;left:50%;transform:translate(-50%,-50%);line-height:1;color:var(--rim);padding:0 6px;background:var(--ui-paper);border-radius:50%}
+.scene-sample .eye-sheet{border-width:2px}
+.scene-sample .eye-sheet:after{display:none}
+.word-board{inset:0}
+.eye-item .v-game-copy{padding:0}
 .scene-sample>.v-face-trigger{pointer-events:auto}
 .scene-sample>.v-face-menu{overflow-y:auto;max-height:min(65dvh,410px)}
 

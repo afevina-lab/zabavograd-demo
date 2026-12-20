@@ -338,3 +338,11 @@
 .v-cell-grid>div>small,.v-cell-example>small{position:static;display:block;width:94%;height:100%;min-width:0;overflow:hidden}
 .v-settings-title .v-game-menu{color:var(--setup-ink)}
 .v-settings-title .v-game-menu button{padding-inline:8px;font-size:inherit}
+
+.v-face-menu hr{border:0;border-top:2px solid var(--setup-edge);width:94%;margin:5px auto;grid-column:1/-1}
+.v-settings[data-settings-game=eye] .v-panel .v-difficulty{border:0;min-width:0;margin:0;padding:4px 0;order:-1}
+.v-settings[data-settings-game=eye] .v-panel .v-difficulty small{display:block;color:var(--setup-ink)}
+@media(min-width:781px) and (max-height:620px){
+ .v-settings[data-settings-game=eye] .scene-sample{height:clamp(80px,19dvh,118px)}
+ .v-settings[data-settings-game=eye] .v-center{gap:4px}
+}

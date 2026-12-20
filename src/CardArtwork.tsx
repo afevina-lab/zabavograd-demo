@@ -50,7 +50,7 @@ function findArtworkBounds(img:HTMLImageElement):Bounds|null{
   sourceWidth:width,sourceHeight:height};
 }
 
-function autoBounds(src:string):Promise<Bounds|null>{
+export function autoBounds(src:string):Promise<Bounds|null>{
  const cached=boundsCache.get(src);
  if(cached!==undefined)return Promise.resolve(cached);
  const existing=pending.get(src);if(existing)return existing;

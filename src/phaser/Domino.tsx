@@ -13,11 +13,11 @@ import './domino.css';
 
 const dots=[[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]];
 function Half({n,words}:{n:number;words:Word[]}){
- return <span className="bone-half">{words[n]?.variants?.[0]?<CardArtwork image={words[n].variants![0]} label={words[n].label}/>:words.length?<FitCopy game>{words[n].label}</FitCopy>:
+ return <span className="bone-half" data-value={n}>{words[n]?.variants?.[0]?<CardArtwork image={words[n].variants![0]} label={words[n].label}/>:words.length?<FitCopy game>{words[n].label}</FitCopy>:
   dots[n].map(i=><i key={i} style={{gridColumn:i%3+1,gridRow:Math.floor(i/3)+1}}/>)}</span>;
 }
 export function Piece({bone,words}:{bone:Bone;words:Word[]}){
- return <span className="bone"><Half n={bone[0]} words={words}/><Half n={bone[1]} words={words}/></span>;
+ return <span className="bone"><Half n={bone[0]} words={words}/><Half n={bone[1]} words={words[0]?.numericValue===0?[]:words}/></span>;
 }
 type Props={computer:boolean;level:number;table:Table;words:Word[];blocked:boolean;change:(t:Table)=>void;mistake:(key:string)=>void};
 class DominoScene extends Scene{
@@ -48,7 +48,7 @@ class DominoScene extends Scene{
   else change(next);
  }
 }
-function Chain({line,words,play,interactive}:{line:Bone[];words:Word[];play:(side:Side)=>void;interactive:boolean}){
+function Chain({line,words,play,interactive,opening,targets}:{line:Bone[];words:Word[];play:(side:Side)=>void;interactive:boolean;opening?:number;targets?:Side[]}){
  const host=useRef<HTMLDivElement>(null);
  const [bounds,resize]=useState({w:1,h:1});
  useEffect(()=>{
@@ -64,9 +64,9 @@ function Chain({line,words,play,interactive}:{line:Bone[];words:Word[];play:(sid
    </div>;
   })}
   {line.length?(['left','right'] as Side[]).map((side,i)=>
-   <button type="button" className="domino-end" key={side} style={ends[i]} data-chain-end={side}
+   <button type="button" className="domino-end" key={side} style={ends[i]} data-chain-end={side} data-match={targets?.includes(side)||undefined}
     aria-label={i?'В конец цепочки':'В начало цепочки'} disabled={!interactive} onClick={()=>play(side)}>+</button>):
-   <div className="domino-first" data-chain-end="right" aria-label="Первая костяшка">+</div>}
+   <div className="domino-first" data-chain-end="right" aria-label="Первая костяшка">{opening!==undefined&&<Piece bone={[opening,opening]} words={words}/>}</div>}
  </div>;
 }
 export function Domino(props:Props){
@@ -82,37 +82,34 @@ export function Domino(props:Props){
   return ()=>{scene.current=null;game.destroy(true)};
  },[]);
  useEffect(()=>{select(undefined);setError('')},[t]);
+ useEffect(()=>{if(!error)return;const id=setTimeout(()=>setError(''),2100);return ()=>clearTimeout(id)},[error]);
  const computerTurn=props.computer&&t.turn!==0;
  const moves=possible(t),locked=blocked||computerTurn;
  const player=props.computer?0:t.turn;
  const drag=useCardDrag(locked);
  const drop=(i:number,side:Side)=>{
-  if(t.line.length&&!moves.some(m=>m.index===i&&m.side===side)){
-   setError('Проверь, совпадают ли половинки.');select(undefined);
+  if(!moves.some(m=>m.index===i&&m.side===side)){
+   setError(t.line.length?'Проверь, совпадают ли половинки.':'Начни с подсвеченного дубля');select(undefined);
   }
   scene.current?.play(i,side);
  };
  const name=(n:number)=>words[n]?.label??String(n);
  function choose(i:number){
   const valid=moves.filter(m=>m.index===i);
-  if(!valid.length){setError('Эта костяшка не подходит. Сравни оба конца.');props.mistake(t.line.length+'-'+i);return}
+  if(!valid.length){setError(t.line.length?'Сравни оба конца':'Начни с подсвеченного дубля');props.mistake(t.line.length+'-'+i);return}
   if(!t.line.length||valid.length===1){scene.current?.play(i,valid[0].side);return}
   setError('');select(i);
  }
  return <div className="domino-host" ref={host}>{node&&createPortal(<>
-  <div className="domino-info">{props.computer?'Соперник · '+t.hands[1].length:'Игрок '+(player+1)+' · '+t.hands.map(h=>h.length).join(' / ')}　 Базар · {t.stock.length}</div>
-  <Chain line={t.line} words={words} interactive={!locked} play={side=>{
+  <Chain line={t.line} opening={t.opening} targets={selected===undefined?undefined:moves.filter(m=>m.index===selected).map(m=>m.side)} words={words} interactive={!locked} play={side=>{
    if(selected===undefined){setError('Сначала выбери костяшку или перетащи её к знаку «+».');return}
    drop(selected,side);
   }}/>
   <div className="domino-actions" aria-live="polite">
-   {computerTurn?'Ход соперника…':!moves.length?<Button disabled={locked} onClick={()=>change(drawOrPass(t))}>{t.stock.length?'Взять с базара':'Пропустить ход'}</Button>:
-    selected!==undefined?<>{(['left','right'] as Side[]).map(side=><Button key={side} disabled={locked} onClick={()=>scene.current?.play(selected,side)}>
-     {side==='left'?'В начало · '+name(t.line[0][0]):'В конец · '+name(t.line[t.line.length-1][1])}
-    </Button>)}</>:error}
+   {!computerTurn&&!moves.length?<Button disabled={locked} onClick={()=>change(drawOrPass(t))}>{t.stock.length?'Взять с базара':'Пропустить ход'}</Button>:error}
   </div>
   <div className="domino-hand">{t.hands[player].map((bone,i)=>
-   <button data-playable={!locked&&props.level<=2&&moves.some(m=>m.index===i)||undefined} key={bone.join('-')} disabled={locked} aria-label={bone.map(name).join(' — ')} aria-pressed={selected===i} onPointerDown={e=>drag.begin(e,'[data-chain-end],[data-drop-table]',(target,event)=>{
+   <button data-playable={!locked&&(!t.line.length||props.level<=2)&&moves.some(m=>m.index===i)||undefined} key={bone.join('-')} disabled={locked} aria-label={bone.map(name).join(' — ')} aria-pressed={selected===i} onPointerDown={e=>drag.begin(e,'[data-chain-end],[data-drop-table]',(target,event)=>{
      const explicit=target.dataset.chainEnd as Side|undefined;
      if(explicit)return drop(i,explicit);
      const valid=moves.filter(m=>m.index===i);

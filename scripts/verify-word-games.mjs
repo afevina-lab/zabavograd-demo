@@ -50,6 +50,8 @@ export async function verifyWordGames(api){
    await until("document.querySelectorAll('.v-cell-grid>div').length===9");
   }
   if(game==='eye'){
+   await setDifficulty(api,'Сложность материала',6);
+   assert.equal(await evaluate("document.querySelectorAll('input[aria-label=\"Элементов на карте\"]').length"),0);
    await chooseSample(api,'3 на карте');
    await until("document.querySelectorAll('.scene-sample .eye-item').length===6");
    await chooseSample(api,'Слова');
@@ -57,8 +59,8 @@ export async function verifyWordGames(api){
    await chooseSample(api,'Картинки');
    await until("document.querySelectorAll('.scene-sample .eye-item :is(.v-bounded-artwork,.v-artwork)').length===6");
   }else if(game==='domino'){
-   await chooseSample(api,'Точки');
-   await until("document.querySelectorAll('.bone-sample .bone i').length===9");
+   await chooseSample(api,'Слова');
+   assert(!await evaluate("[...document.querySelectorAll('.scene-sample .v-face-menu button')].some(b=>b.textContent==='Точки')"));
    await chooseSample(api,'Картинки');
    await until("document.querySelectorAll('.bone-sample :is(.v-bounded-artwork,.v-artwork)').length===4");
   }
@@ -74,8 +76,12 @@ export async function verifyWordGames(api){
   }
   if(game==='domino'){
    await until("document.querySelectorAll('.domino-hand button').length===7");
-   await drag(api,'.domino-hand button','.domino-first');
-   await until("document.querySelectorAll('.domino-line .bone').length===2");
+   await until("!!document.querySelector('.domino-hand button:enabled')");
+   if(await evaluate("!!document.querySelector('.domino-first')")){
+    assert.equal(await evaluate("document.querySelectorAll('.domino-hand [data-playable]').length"),1);
+    await drag(api,'.domino-hand button[data-playable]','.domino-first');
+   }
+   await until("!!document.querySelector('.domino-line .bone-slot[data-vertical=true]')");
    assert.equal(await evaluate("document.querySelectorAll('.domino-end').length"),2);
    await screenshot(game);continue;
   }
@@ -87,7 +93,7 @@ export async function verifyWordGames(api){
    assert.equal(await evaluate("document.querySelectorAll('.eye-sheet').length"),2);
    assert.equal(await evaluate("document.querySelectorAll('.eye-item .v-card-skin').length"),0);
    assert.equal(words.length,6);
-   assert.equal(await evaluate("getComputedStyle(document.querySelector('.eye-sheet')).borderRadius"),'50%');
+   assert(await evaluate("[...document.querySelectorAll('.eye-sheet')].every(e=>getComputedStyle(e).borderRadius==='50%'&&e.clientWidth===e.clientHeight)"));
    assert.equal(new Set(words).size,words.length-1);
    const correct=words.findIndex((w,i)=>words.indexOf(w)!==i);
    await evaluate("document.querySelector('.v-quick-hint').click()");
@@ -103,6 +109,15 @@ export async function verifyWordGames(api){
   await cmd('Page.reload');
   await until("!!document.querySelector('dialog[open] [data-restore-reset]')");
  }
+ await cmd('Page.navigate',{url:origin+'?game=domino'});
+ await initialSettings(api);
+ await evaluate("document.querySelector('.v-task-search input').focus()");
+ await cmd('Input.insertText',{text:'Число'});
+ const math="[...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent==='Число — количество')";
+ await until('!!('+math+')');await evaluate(math+'.click()');
+ await until("document.querySelectorAll('.bone-sample .bone i').length===9");
+ await chooseSample(api,'Цифры и точки');
+ await until("document.querySelectorAll('.bone-sample .v-game-copy').length===2&&document.querySelectorAll('.bone-sample i').length===6");
  // Long riddles and their answer must stay on the same row, inside the preview.
  await cmd('Page.navigate',{url:origin+'?game=matching'});
  await initialSettings(api);

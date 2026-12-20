@@ -42,7 +42,7 @@ export default function WordGame({kind}:{kind:Kind}){
  return <GameScreen theme={theme} active={playing}>
   {!playing?<SceneSettings setup={setup} start={()=>launch(true)}/>:<>
    <GameToolbar task={domino&&!labels.length?title:title+' · '+selected} tip={task} pause={<IconButton size="toolbar" label="Пауза" icon="Pause" disabled={blocked} onClick={()=>setPaused(true)}/>}
-    status={<><span>{index} / {count}</span>{limits.status}</>}
+    status={<>{domino&&table&&<span className="domino-score" title="Ход и остаток костяшек">{setup.computer?(table.turn?'Ход соперника':'Твой ход'):'Игрок '+(table.turn+1)} · {table.hands.map(h=>h.length).join(':')} · {table.stock.length}</span>}<span>{index} / {count}</span>{limits.status}</>}
     help={{...limits.help,quantity:blocked?undefined:{label:domino?"Партии":"Задания",value:count,min:index+1,max:20,change:setCount}}}/>
    <GameStage theme={theme} celebrate={won} overlay={blocked&&<GameDialog title={paused?'Пауза':limits.lost||(domino?(table?.winner===-1?'Ничья':!setup.computer?'Выиграл игрок '+((table?.winner??0)+1):table?.winner===0?'Ты выиграл!':'Выиграл соперник'):'Готово!')}
     description={domino?'Победы по игрокам · '+wins.join(' / '):'Выполнено заданий — '+index+' из '+count} stars={paused?undefined:limits.stars(domino?(setup.computer?wins[0]:Math.max(...wins)):index,count+errors)}

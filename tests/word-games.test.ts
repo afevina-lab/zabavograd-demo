@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {generate,scatter} from '../src/phaser/wordRounds.ts';
+import {generate,eyeLayout} from '../src/phaser/wordRounds.ts';
 import type {Word} from '../src/material-types.ts';
 
 const pool=Array.from({length:10},(_,i)=>({id:String(i),topic:'Фрукты'} as Word));
@@ -43,19 +43,35 @@ test('Exactly one outsider for all three group sizes',()=>{
   assert.deepEqual(rows[0].filter(w=>w.topic!=='Фрукты').map(w=>w.id),[answer]);
  }
 });
-test('Rotated cards fit and stay apart, including fallback',()=>{
- for(const [w,h] of [[320,240],[250,660],[780,360],[610,610]])for(let run=0;run<100;run++){
-  const points=scatter(w,h,320,run?Math.random:()=>.5);
-  assert.equal(points.length,4);assert.ok(new Set(points.map(p=>p.size)).size>1);assert.ok(points.every(p=>Math.abs(p.angle)<=8));
-  for(const [i,p] of points.entries()){
-   const extent=p.size*1.14;
-   assert.ok(Math.hypot(Math.abs(p.x)+extent/2,Math.abs(p.y)+extent/2)<=Math.min(w,h)/2);
-   assert.ok(Math.abs(p.x)*2+extent<=w&&Math.abs(p.y)*2+extent<=h);
-   for(const q of points.slice(i+1))assert.ok(Math.max(Math.abs(p.x-q.x),Math.abs(p.y-q.y))>=(p.size+q.size)*.57);
+test('Eye: rotated illustrations and long words stay inside a circle without overlapping',()=>{
+ for(const size of [125,300,610])for(let n=3;n<=8;n++)for(let run=0;run<10;run++){
+  const ratios=Array.from({length:n},(_,i)=>run%2?[.55,1,1.8][i%3]:[2,7,3.8][i%3]);
+  const points=eyeLayout(size,ratios,run?Math.random:()=>.5,!!(run%2));
+  assert.equal(points.length,n);
+  const boxes=points.map(p=>{
+   const a=Math.abs(p.angle)*Math.PI/180;
+   const rx=(p.width*Math.cos(a)+p.height*Math.sin(a))/2;
+   const ry=(p.height*Math.cos(a)+p.width*Math.sin(a))/2;
+   assert.ok(Math.hypot(Math.abs(p.x)+rx,Math.abs(p.y)+ry)<=size/2);
+   assert.ok(Math.abs(p.angle)<=8);
+   return {...p,rx,ry};
+  });
+  for(const [i,p] of boxes.entries())for(const q of boxes.slice(i+1)){
+   assert.ok(Math.abs(p.x-q.x)>p.rx+q.rx||Math.abs(p.y-q.y)>p.ry+q.ry);
   }
  }
 });
-
+test('Domino opens only with the designated double, from any seat',()=>{
+ for(const players of [2,3,4])for(let seat=0;seat<players;seat++){
+  const t=deal(()=>(seat+.5)/players,players);
+  assert.equal(t.turn,seat);
+  const options=possible(t);assert.equal(options.length,1);
+  const index=options[0].index;
+  assert.deepEqual(t.hands[seat][index],[t.opening,t.opening]);
+  assert.equal(move(t,(index+1)%t.hands[seat].length,'right'),t);
+  assert.deepEqual(opponent(t).line,[[t.opening,t.opening]]);
+ }
+});
 test('Eye sizes keep one match and carry the second group into the next turn',()=>{
  const source=Array.from({length:20},(_,i)=>({id:String(i)} as Word));
  for(let n=3;n<=8;n++){
@@ -65,9 +81,7 @@ test('Eye sizes keep one match and carry the second group into the next turn',()
    assert.deepEqual(rows.map(row=>row.length),[n,n]);
    if(i)assert.deepEqual(rows[0],steps[i-1].rows[1]);
    assert.deepEqual(rows[0].filter(w=>rows[1].includes(w)).map(w=>w.id),[answer]);
-   const points=scatter(300,300,150,Math.random,n);
-   assert.equal(points.length,n);
-   points.forEach((p,j)=>points.slice(0,j).forEach(q=>assert.ok(Math.max(Math.abs(p.x-q.x),Math.abs(p.y-q.y))>=(p.size+q.size)*.57)));
+
   });
  }
 });

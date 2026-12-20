@@ -22,12 +22,14 @@ export function useSceneSetup(kind:Kind,limits:ReturnType<typeof useGameLimits>,
  const [theme,setTheme]=useTheme(),{words,error}=useLibrary();
  const [opponentMode,setOpponent]=useSetting('opponent','computer');
  const computer=opponentMode==='computer',players=computer?2:Number(opponentMode);
- const [format,setFormat]=useSetting('sceneFormat','images');
+ const [savedFormat,setFormat]=useSetting('sceneFormat','images');
  const [size,setSize]=useSetting('size',4);
  const [learning,setLearning]=useSetting('learning',initialLearning),[filters,setFilters]=useSetting('filters',defaultFilters);
  const [taskName,setTaskName]=useSetting('sceneTask','');
  const [revision,setRevision]=useState(0);
- const images=format==='images',dots=format==='dots';
+ const numeric=kind==='domino'&&learning.mode==='exercise'&&learning.exercise?.task==='number-quantity';
+ const format=numeric?(savedFormat==='mixed'?'mixed':'dots'):savedFormat==='words'?'words':'images';
+ const images=format==='images',dots=numeric;
  const required=kind==='eye'?size*2-1:kind==='odd'?size-1:7;
  const level=learning.gameDifficultyResolved??(learning.gameDifficulty===6?3:learning.gameDifficulty??3);
  const paths=[...(learning.categoryPaths||[]),...(learning.additional||[]).flatMap(rule=>rule.learning.mode==='lexical'?rule.learning.categoryPaths||[]:[])];
@@ -57,6 +59,10 @@ export function useSceneSetup(kind:Kind,limits:ReturnType<typeof useGameLimits>,
   pool.length<required?'Нужно '+required+' '+(images?'картинок':'слов')+', доступно '+pool.length+'. Измените условия или вид материала.':
   kind==='odd'&&!outside.length?'Нет подходящего лишнего элемента. Выберите другую тему.':'');
  function prepare(){
+  if(numeric&&format==='mixed'){
+   const faces:Word[]=Array.from({length:7},(_,n)=>({id:'number-'+n,numericValue:n,label:String(n),topic:null,subcategory:null,position:'',type:null,opposition:[],weight:1,images:0}));
+   return {faces,preview:[],selection:[] as Word[]};
+  }
   if(problem||dots)return {faces:[] as Word[],preview:[],selection:[] as Word[]};
   const source=balancedPick(pool,Math.min(pool.length,kind==='domino'?7:Math.max(required,count*size)),learning);
   const preview=kind==='domino'?[]:generate(kind,source,outside,size);
@@ -81,7 +87,7 @@ export function useSceneSetup(kind:Kind,limits:ReturnType<typeof useGameLimits>,
    }
   }
  },[problem,words,images,kind,required,size]);
- const prepared=useMemo(prepare,[pool,outside,problem,dots,size,count,revision,kind,learning]);
- return {kind,computer,players,level,opponentMode,setOpponent,theme,setTheme,words,filters,setFilters,learning,setLearning,limits,size,setSize,count,setCount,format,setFormat,
+ const prepared=useMemo(prepare,[pool,outside,problem,dots,size,count,revision,kind,learning,format]);
+ return {kind,numeric,computer,players,level,opponentMode,setOpponent,theme,setTheme,words,filters,setFilters,learning,setLearning,limits,size,setSize,count,setCount,format,setFormat,
   ...prepared,editable,example,problem,title,task,selected,setTaskName,prepare,shuffle:()=>setRevision(n=>n+1)};
 }

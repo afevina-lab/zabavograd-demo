@@ -32,30 +32,73 @@ export function generate(kind:Exclude<Kind,'domino'>,pool:Word[],outside:Word[],
  return steps;
 }
 
-// Conservative axis-aligned bounds include the corners after rotation.
-export function scatter(width:number,height:number,preferred:number,random=Math.random,count=4){
- const rows:Record<number,number[]>={3:[1,2],4:[2,2],5:[2,3],6:[2,2,2],7:[2,3,2],8:[3,2,3]};
- const counts=[...(rows[count]??[count])];
- if(random()<.5)counts.reverse();
- const transpose=random()<.5;
- const points:{x:number;y:number;size:number;angle:number}[]=[];
- const radius=Math.min(width,height)/2;
- let y=0;
- for(const n of counts){
-  const sizes=mixPoints(Array.from({length:n},(_,i)=>(1-.24*i/Math.max(1,n-1))*(.91+.09*random())),random);
-  const height=Math.max(...sizes)*1.15;
-  let x=-sizes.reduce((a,b)=>a+b,0)*.575+(random()-.5)*.11;
-  for(const size of sizes){
-   const dx=x+size*.575,dy=y+height/2+(random()-.5)*(height-size*1.15);
-   points.push({x:transpose?dy:dx,y:transpose?dx:dy,size,angle:random()*16-8});
-   x+=size*1.15;
+type Box={x:number;y:number;width:number;height:number;angle:number;rx:number;ry:number;index:number};
+// Grow a random cluster around one item. Try contacts on every side of
+// each placed item, then scale the best cluster to the inscribed circle.
+export function eyeLayout(diameter:number,ratios:number[],random=Math.random,pictures=true){
+ const shapes=ratios.map((ratio,index)=>{
+  const size=.82+random()*.32+.025*(index%3);
+  const height=size/Math.sqrt(ratio),width=height*ratio;
+  const angle=(random()-.5)*(pictures?16:14);
+  const a=Math.abs(angle)*Math.PI/180,cos=Math.cos(a),sin=Math.sin(a);
+  const gap=pictures ? .022 : .065;
+  return {index,width,height,angle,x:0,y:0,
+   rx:(width*cos+height*sin)/2+gap,ry:(height*cos+width*sin)/2+gap};
+ });
+ let best:Box[]=[],radius=Infinity;
+ for(let attempt=0;attempt<24;attempt++){
+  const placed:Box[]=[];
+  for(const item of mixPoints([...shapes],random)){
+   if(!placed.length){placed.push({...item});continue}
+   let choice:Box|undefined,score=Infinity;
+   for(const anchor of placed)for(const side of [-1,1])for(const axis of [0,1]){
+    const dx=anchor.rx+item.rx,dy=anchor.ry+item.ry;
+    for(const offset of [0,(random()-.5)*1.5]){
+     const x=anchor.x+dx*(axis?offset:side),y=anchor.y+dy*(axis?side:offset);
+     if(placed.some(p=>Math.abs(p.x-x)+1e-8<p.rx+item.rx&&Math.abs(p.y-y)+1e-8<p.ry+item.ry))continue;
+     const cost=Math.hypot(Math.abs(x)+item.rx,Math.abs(y)+item.ry)*(.84+.32*random());
+     if(cost<score){score=cost;choice={...item,x,y}}
+    }
+   }
+   if(!choice)break;
+   placed.push(choice);
   }
-  y+=height;
+  if(placed.length!==shapes.length)continue;
+  const cx=(Math.min(...placed.map(p=>p.x-p.rx))+Math.max(...placed.map(p=>p.x+p.rx)))/2;
+  const cy=(Math.min(...placed.map(p=>p.y-p.ry))+Math.max(...placed.map(p=>p.y+p.ry)))/2;
+  for(const p of placed){p.x-=cx;p.y-=cy}
+  const r=Math.max(...placed.map(p=>Math.hypot(Math.abs(p.x)+p.rx,Math.abs(p.y)+p.ry)));
+  if(r<radius){radius=r;best=placed}
  }
- for(const p of points){if(transpose)p.x-=y/2;else p.y-=y/2}
- const extent=Math.max(...points.map(p=>Math.hypot(Math.abs(p.x)+p.size*.573,Math.abs(p.y)+p.size*.573)));
- const scale=Math.min(radius*.98/extent,preferred);
- return mixPoints(points.map(p=>({...p,x:p.x*scale,y:p.y*scale,size:p.size*scale})),random);
+ // Use spare space near the rim. Shift and grow each rotated box only
+ // when every corner and the clearance to all neighbours remain valid.
+ for(let pass=0;pass<4;pass++)for(const p of best){
+  const step=radius*(.12-.025*pass);
+  let move={x:p.x,y:p.y,factor:1};
+  for(let i=0;i<16;i++){
+   const angle=i*Math.PI/8,x=p.x+step*Math.cos(angle),y=p.y+step*Math.sin(angle);
+   const max=Math.min(1.11,1.48/Math.sqrt(p.width*p.height));
+   for(let factor=max;factor>move.factor;factor-=.018){
+    const rx=p.rx*factor,ry=p.ry*factor;
+    if(Math.hypot(Math.abs(x)+rx,Math.abs(y)+ry)>radius)continue;
+    if(best.some(q=>q!==p&&Math.abs(q.x-x)<q.rx+rx&&Math.abs(q.y-y)<q.ry+ry))continue;
+    move={x,y,factor};break;
+   }
+  }
+  p.x=move.x;p.y=move.y;
+  p.rx*=move.factor;p.ry*=move.factor;p.width*=move.factor;p.height*=move.factor;
+ }
+ // Vary the offsets in free space so long labels do not form a column.
+ for(const p of best){
+  for(let trial=0;trial<12;trial++){
+   const x=p.x+(random()-.5)*radius*.55,y=p.y+(random()-.5)*radius*.25;
+   if(Math.hypot(Math.abs(x)+p.rx,Math.abs(y)+p.ry)>radius)continue;
+   if(best.some(q=>q!==p&&Math.abs(q.x-x)<q.rx+p.rx&&Math.abs(q.y-y)<q.ry+p.ry))continue;
+   p.x=x;p.y=y;break;
+  }
+ }
+ const scale=diameter/(2*radius);
+ return best.sort((a,b)=>a.index-b.index).map(p=>({x:p.x*scale,y:p.y*scale,width:p.width*scale,height:p.height*scale,angle:p.angle}));
 }
 function mixPoints<T>(values:T[],random:()=>number){
  for(let i=values.length-1;i>0;i--){

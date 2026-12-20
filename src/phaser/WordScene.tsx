@@ -1,11 +1,11 @@
-import {CardArtwork} from '../CardArtwork.tsx';
+import {CardArtwork,autoBounds} from '../CardArtwork.tsx';
 import {Game,Scene,Scale,AUTO} from 'phaser';
 import {useEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
 import {CardButton} from '../visual/primitives/Card.tsx';
 import {FitCopy} from '../visual/primitives/FitCopy.tsx';
 import {fittedGrid} from '../visual/games/geometry.ts';
-import {scatter,type Kind,type Step} from './wordRounds.ts';
+import {eyeLayout,type Kind,type Step} from './wordRounds.ts';
 
 type Props={pictures:boolean;kind:Exclude<Kind,'domino'>;step:Step;disabled:boolean;choose:(correct:boolean,key:string)=>void};
 type Tile={node:HTMLElement;r:number;c:number;id:string;label:string;step:Step};
@@ -21,7 +21,8 @@ class WordScene extends Scene{
  create(){
   this.ready=true;
   this.scale.on('resize',this.draw,this);
-  this.events.once('shutdown',()=>this.scale.off('resize',this.draw,this));
+  this.events.once('destroy',()=>{this.ready=false;this.revision++});
+  this.events.once('shutdown',()=>{this.ready=false;this.revision++;this.scale.off('resize',this.draw,this)});
   this.draw();
  }
  select(tile:Tile){
@@ -43,9 +44,9 @@ class WordScene extends Scene{
    if(now.step===tile.step&&!now.disabled)now.choose(true,key);
   });
  }
- draw(){
+ async draw(){
   if(!this.ready)return;
-  const {kind,step}=this.current();
+  const {kind,step,pictures}=this.current();
   const {width:w,height:h}=this.scale;
   if(this.drawn===step&&Math.abs(w-this.lastWidth)<1&&Math.abs(h-this.lastHeight)<1)return;
   this.drawn=step;this.lastWidth=w;this.lastHeight=h;
@@ -55,22 +56,36 @@ class WordScene extends Scene{
   const eye=kind==='eye',portrait=w<h;
   const bw=eye&&!portrait?w/2:w,bh=eye&&portrait?h/2:h;
   const grid=fittedGrid(step.rows[0].length,bw-20,bh-20,320);
+  const revision=this.revision;
+  const aspects=new Map<string,number>();
+  if(eye&&pictures){
+   await Promise.all(step.rows.flat().map(async word=>{
+    const v=word.variants?.[0];if(!v)return;
+    const b=v.bounds??await autoBounds(import.meta.env.BASE_URL+v.src.replace(/^\//,''));
+    if(b&&b.height>0&&b.width>0)aspects.set(word.id,b.width/b.height);
+   }));
+   if(!this.ready||this.revision!==revision||!this.sys?.isActive())return;
+  }
   const tiles:Tile[]=[];
+  const measure=document.createElement('canvas').getContext('2d')!;
+  measure.font='700 100px '+getComputedStyle(document.body).fontFamily;
   step.rows.forEach((row,r)=>{
    const cx=eye&&!portrait?bw*(r+.5):w/2,cy=eye&&portrait?bh*(r+.5):h/2;
-   const side=Math.max(1,Math.min(bw,bh)-8);
-   const area=side*.98;
-   const points=eye?scatter(area,area,area*.48,Math.random,row.length):[];
+   const side=Math.max(1,Math.min(bw,bh)*.975);
+   const points=eye?eyeLayout(side-Math.min(30,side*.115),row.map(word=>
+    pictures?Math.min(2.7,Math.max(.4,aspects.get(word.id)??1)):
+     Math.max(1.35,measure.measureText(word.label).width/108)
+   ),Math.random,pictures):[];
    if(eye){
     const node=document.createElement('div');this.nodes.push(node);
-    node.className='eye-sheet';node.style.width=side+'px';node.style.height=side+'px';
+    node.className='eye-sheet';node.style.width=side+'px';node.style.height=side+'px';node.dataset.sheet=String(r);
     this.add.dom(cx,cy,node).setDepth(-1);
     node.setAttribute("aria-hidden","true");
    }
    row.forEach((word,c)=>{
     const i=c,line=Math.floor(i/grid.columns);
     const length=Math.min(grid.columns,row.length-line*grid.columns);
-    const width=eye?points[c].size:grid.size,height=width;
+    const width=eye?points[c].width:grid.size,height=eye?points[c].height:width;
     const x=eye?cx+points[c].x:cx+(i%grid.columns-(length-1)/2)*(width+grid.gap);
     const y=eye?cy+points[c].y:cy+(line-(grid.rows-1)/2)*(height+grid.gap);
     const node=document.createElement('div');this.nodes.push(node);
@@ -81,6 +96,7 @@ class WordScene extends Scene{
      obj.setScale(.86).setAlpha(.1);
      this.tweens.add({targets:obj,scale:1,alpha:1,duration:290,delay:24*c,ease:'Back.easeOut'});
     }
+
     if(eye)obj.setAngle(points[c].angle);
     tiles.push({node,r,c,id:word.id,label:word.label,step});
    });
@@ -98,7 +114,7 @@ export function WordBoard(props:Props){
   scene.current=board;
   const game=new Game({type:AUTO,parent:el,transparent:true,width:el.clientWidth,height:el.clientHeight,
    scale:{mode:Scale.RESIZE},dom:{createContainer:true},audio:{noAudio:true},scene:[board]});
-  return ()=>{scene.current=null;game.destroy(true)};
+  return ()=>{board.ready=false;board.revision++;scene.current=null;game.destroy(true)};
  },[]);
  useEffect(()=>{scene.current?.draw()},[props.step]);
  useEffect(()=>{if(wrong){const t=setTimeout(()=>setWrong(undefined),500);return ()=>clearTimeout(t)}},[wrong]);
@@ -106,7 +122,7 @@ export function WordBoard(props:Props){
   {tiles.map(tile=>{
 
    const image=tile.step.rows[tile.r][tile.c].variants?.[0];
-   const face=props.pictures&&image?<CardArtwork image={image} label={tile.label}/>:<FitCopy game>{tile.label}</FitCopy>;
+   const face=props.pictures&&image?<CardArtwork image={image} label={tile.label}/>:<FitCopy game nowrap={props.kind==='eye'}>{tile.label}</FitCopy>;
    const choose=()=>{
     if(tile.id!==tile.step.answer)setWrong(tile);
     scene.current?.select(tile);

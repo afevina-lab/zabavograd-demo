@@ -32,10 +32,10 @@ export function SceneSettings({setup:c,start}:{setup:ReturnType<typeof useSceneS
  const config=limits.configuration;
  const accepts=useCallback((p:TaskPreset)=>acceptsSceneTask(kind,p),[kind]);
  const step=c.example?.step??preview[0],faces=c.example?.faces??c.faces;
- const dots=format==='dots';
+ const dots=c.numeric;
  const views=pictureOptions(format==='images',v=>setFormat(v?'images':'words'));
- const options=kind==='domino'?[viewOption('Картинки',format==='images',()=>setFormat('images')),viewOption('Слова',format==='words',()=>setFormat('words')),viewOption('Точки',dots,()=>setFormat('dots'))]:
- [...views,...(kind==='eye'?[3,4,5,6,7,8]:[3,4,5]).map(n=>viewOption(kind==='eye'?n+' на карте':n+' в группе',size===n,()=>setSize(n)))];
+ const options=dots?[viewOption('Точки',format==='dots',()=>setFormat('dots')),viewOption('Цифры и точки',format==='mixed',()=>setFormat('mixed'))]:
+ kind==='domino'?views:[...views,...(kind==='eye'?[3,4,5,6,7,8]:[3,4,5]).map(n=>viewOption(kind==='eye'?n+' на карте':n+' в группе',size===n,()=>setSize(n),n===3))];
  return <SettingsFrame port={{
   route:kind,game:'memory',standalone:dots,words,learning,filters,quantity:kind==='eye'?size:count,selection,
   seconds:config.seconds,setSeconds:config.setSeconds,timed:config.timed,lives:config.withLives,lifeCount:config.lifeCount,
@@ -49,9 +49,10 @@ export function SceneSettings({setup:c,start}:{setup:ReturnType<typeof useSceneS
   clearTask:()=>{setLearning(initialLearning);setFilters(defaultFilters);c.setTaskName('')},
   taskSearch:<TaskSearch game="memory" words={words} accept={accepts} onPick={p=>{
    setLearning(p.learning);setFilters({...defaultFilters,...p.filters});c.setTaskName(p.title);
-   if(dots||p.presentation==='words')setFormat(p.presentation==='words'?'words':'images');
+   if(p.learning.exercise?.task==='number-quantity')setFormat('dots');
+   else if(dots||p.presentation==='words')setFormat(p.presentation==='words'?'words':'images');
   }}/>,
-  material:<section className="v-settings-section settings-block" data-setup-section="material">
+  material:dots?<p>Сопоставляйте количества от 0 до 6. Пустая половинка означает ноль.</p>:<section className="v-settings-section settings-block" data-setup-section="material">
    <MaterialSettings game="memory" words={words} f={filters} setF={part=>setFilters(f=>({...f,...part}))} l={learning} setL={setLearning}/>
   </section>,
   sample:<div className="scene-sample" aria-label="Пример задания">{problem&&!c.example?<p>{problem}</p>:kind==='domino'?
@@ -60,17 +61,9 @@ export function SceneSettings({setup:c,start}:{setup:ReturnType<typeof useSceneS
    <ScenePicker name={kind==='eye'?'Вид и количество элементов':kind==='domino'?'Вид костяшек':'Вид и размер группы'} options={options}/>
   </div>,
   rules:<section className="v-settings-section settings-block" data-setup-section="rules">
-   <GameSelect label="Материал на поле" value={format} onChange={setFormat}>
-    <option value="images">Картинки</option><option value="words">Слова</option>
-    {kind==='domino'&&<option value="dots">Классические точки</option>}
-   </GameSelect>
    {kind==='domino'&&<GameSelect label="Соперники" value={c.opponentMode} onChange={c.setOpponent}>
     <option value="computer">С компьютером</option>
     {[2,3,4].map(n=><option key={n} value={n}>{n} игрока на одном устройстве</option>)}
-   </GameSelect>}
-   {kind==='eye'&&<QuantitySlider label="Элементов на карте" min={3} max={8} value={size} onChange={setSize}/>}
-   {kind==='odd'&&<GameSelect label="Вариант" value={String(size)} onChange={v=>setSize(Number(v))}>
-    <option value="3">Третий лишний</option><option value="4">Четвёртый лишний</option><option value="5">Пятый лишний</option>
    </GameSelect>}
    <QuantitySlider label={kind==='domino'?'Количество партий':'Количество заданий'} min={1} max={20} value={count} onChange={setCount}/>
    {limits.settings}
