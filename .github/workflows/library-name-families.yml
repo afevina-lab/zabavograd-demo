@@ -1,0 +1,39 @@
+name: Review name families and dictionary candidates
+on:
+  push:
+    branches: [library/weights-forms-20261220]
+    paths: ['.github/workflows/library-name-families.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: diminutive-candidate
+          run-id: 50646553501
+          github-token: ${{ github.token }}
+          path: /tmp/candidate
+      - run: |
+          pip install pymorphy3==2.0.6 pymorphy3-dicts-ru==2.4.417150.4580142 dawg-python==0.7.2 lxml==5.3.2
+          git clone --no-checkout https://github.com/nsu-ai/russian_g2p.git "$RUNNER_TEMP/g2p"
+          git -C "$RUNNER_TEMP/g2p" checkout --detach 20305523bfe4ccb632c7538e9a5e925bde54b52e
+          echo "PYTHONPATH=$RUNNER_TEMP/g2p:$GITHUB_WORKSPACE/scripts" >> "$GITHUB_ENV"
+      - name: Validate changes in isolation
+        run: |
+          git grep -nE '\.weight *(>|<|===)|\.aliasOf' -- src | cut -c1-150 | head -40 || true
+          python - <<'PY'
+          import json
+          d=json.load(open('/tmp/candidate/diminutive-report.json'))
+          print('PAIRS',' '.join(x['parent']+'-'+x['child'] for x in d['added']))
+          print('REVIEW',[(x['parent'],x['children']) for x in d['review']])
+          PY
