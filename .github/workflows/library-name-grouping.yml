@@ -1,0 +1,77 @@
+name: Personal name grouping candidate
+on:
+  push:
+    branches: [library/weights-forms-20261220]
+    paths: ['.github/workflows/library-name-grouping.yml']
+permissions:
+  contents: read
+jobs:
+  names:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pymorphy3==2.0.6 wordfreq==3.1.1
+      - run: node scripts/library-source.cjs export > /tmp/library.json
+      - name: Group attested name variants and calculate inflections
+        run: |
+          python - <<'PY'
+          import json, pymorphy3
+          from wordfreq import zipf_frequency
+          m=pymorphy3.MorphAnalyzer()
+          groups={
+          'Александр':'Саша Шура Сашенька Сашуля Шурочка','Александра':'Саша Шура Сашенька Сашуля Шурочка',
+          'Алексей':'Алёша Лёша Алёшенька Лёшенька','Анастасия':'Настя Настенька Настюша Ася Асенька',
+          'Анна':'Аня Анечка Аннушка','Андрей':'Андрюша Андрюшенька','Антон':'Антоша Антошка',
+          'Борис':'Боря Боренька','Вадим':'Вадик Вадимка','Валентина':'Валя Валечка Валюша',
+          'Валентин':'Валя Валечка','Валерия':'Лера Лерочка','Валерий':'Валера Валерочка',
+          'Василий':'Вася Васенька Василёк','Вера':'Верочка Верунчик','Виктор':'Витя Витенька',
+          'Виктория':'Вика Викуся Викочка','Владимир':'Вова Вовочка Володя Володенька',
+          'Галина':'Галя Галочка Галюша','Георгий':'Гоша Жора Гошенька','Дарья':'Даша Дашенька Дашуля',
+          'Дмитрий':'Дима Митя Димочка Митенька','Евгений':'Женя Женечка','Евгения':'Женя Женечка',
+          'Екатерина':'Катя Катенька Катюша','Елена':'Лена Леночка Ленуся','Елизавета':'Лиза Лизочка Лизонька',
+          'Иван':'Ваня Ванечка Ванюша','Игорь':'Игорёк Игорёша','Илья':'Илюша Илюшенька',
+          'Ирина':'Ира Ирочка Иришка','Кирилл':'Кирюша Кирюшенька','Константин':'Костя Костенька',
+          'Кристина':'Кристиночка Кристинка','Лариса':'Лара Ларочка','Лев':'Лёва Лёвушка',
+          'Людмила':'Люда Людочка Мила','Максим':'Макс Максимка Максимушка','Маргарита':'Рита Риточка',
+          'Мария':'Маша Маня Машенька Машуля Манечка','Марина':'Мариночка Мариша',
+          'Михаил':'Миша Мишенька Мишутка','Надежда':'Надя Наденька Надюша',
+          'Наталья':'Наташа Наташенька Наточка','Николай':'Коля Коленька Колюша',
+          'Олег':'Олежка Олежек','Ольга':'Оля Оленька Олюшка','Павел':'Паша Пашенька',
+          'Пётр':'Петя Петенька Петруша','Полина':'Поля Полечка Полинка',
+          'Роман':'Рома Ромочка','Светлана':'Света Светочка Светик','Сергей':'Серёжа Серёженька',
+          'София':'Соня Сонечка','Софья':'Соня Сонечка','Татьяна':'Таня Танечка Танюша',
+          'Фёдор':'Федя Феденька','Юлия':'Юля Юленька','Юрий':'Юра Юрочка','Яна':'Яночка'}
+          db=json.load(open('/tmp/library.json'))
+          norm=lambda w:w.casefold()
+          idx={}
+          for e in db['entries']: idx.setdefault(norm(e.get('lemma','')),[]).append(e)
+          def profile(w,gender):
+              ps=[p for p in m.parse(w) if p.tag.POS=='NOUN' and 'Name' in p.tag and p.tag.gender==gender and p.normal_form==norm(w)]
+              if not ps:return {'label':w,'status':'unresolved_name_parse'}
+              p=ps[0]; forms={}
+              for n in ('sing','plur'):
+                  for c in ('nomn','gent','datv','accs','ablt','loct'):
+                      q=p.inflect({n,c})
+                      if q:forms[c+'_'+n]=q.word.capitalize()
+              return {'label':w,'grammemes':str(p.tag),'forms':forms,'zipf':zipf_frequency(w,'ru')}
+          rows=[]; covered=set()
+          for full,variants in groups.items():
+              bases=[e for e in idx.get(norm(full),[]) if any('Name' in p.tag for p in m.parse(full)) and (e.get('lemma','')[:1].isupper() or 'им' in str(e.get('meaning','')).lower())]
+              for e in bases:
+                  ps=[p for p in m.parse(full) if 'Name' in p.tag and p.tag.gender in ('masc','femn')]
+                  if not ps:continue
+                  gender=ps[0].tag.gender
+                  forms=[profile(w,gender) for w in [full]+variants.split()]
+                  rows.append({'id':e['id'],'full':full,'category':'Человек/Имена','exclude_from_game_search':True,'gender':gender,'forms':forms})
+                  covered.add(e['id'])
+          unresolved=[{'id':e['id'],'lemma':e.get('lemma'),'meaning':e.get('meaning')} for e in db['entries'] if e['id'] not in covered and any('Name' in p.tag for p in m.parse(e.get('lemma',''))) and e.get('language')=='ru']
+          json.dump({'groups':rows,'unresolved':unresolved},open('/tmp/name-groups.json','w'),ensure_ascii=False,indent=2)
+          print({'groups':len(rows),'forms':sum(len(r['forms']) for r in rows),'unresolved_entries':len(unresolved)})
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: name-grouping-candidate
+          path: /tmp/name-groups.json
