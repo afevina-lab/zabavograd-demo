@@ -1,4 +1,4 @@
-import proposals from './picture-proposals.mjs';
+import proposals from './picture-proposals.mjs?v=2';
 
 const colors={красный:'#d64038',зелёный:'#66a440',жёлтый:'#ffd33d',синий:'#297ac0',белый:'#fff',оранжевый:'#ff922d',фиолетовый:'#9056b3',бежевый:'#ead3ad',разноцветный:'conic-gradient(#e55342,#ffdf40,#63b355,#489ce0,#e55342)'};
 const facets={color:'Цвет',shape:'Форма'};
@@ -22,6 +22,10 @@ export function initPictures({$,node,button,option,get,getDraft,save,remove,open
   const results=await Promise.allSettled(proposals.map(async p=>{
    const row=index.get(p.id);
    if(row?.lemma!==p.lemma||(row.meaning??null)!==p.meaning)throw Error('Слово изменилось');
+   const info=row.pictureKeys?.find(([sense,id])=>sense===p.target.sense_id&&id===p.target.variant_id);
+   if(info&&info[2]===p.target.asset_sha256&&info[3]===p.target.src&&!info[4]&&!info[5]&&Object.entries(p.value).every(([f,ids])=>ids.every(id=>index.get(id)?.facet===f&&!index.get(id)?.alias))){
+    return {...p,source_sha256:catalog.source_sha256,expect:null,prior:null};
+   }
    if(!cache.has(row.file))cache.set(row.file,get('entries/'+row.file));
    const d=await cache.get(row.file),t=p.target;
    const v=d.entry.illustrations?.senses?.find(s=>s.id===t.sense_id)?.variants?.find(x=>x.id===t.variant_id);
@@ -99,7 +103,16 @@ export function initPictures({$,node,button,option,get,getDraft,save,remove,open
     for(const x of catalog.rows.filter(x=>x.facet===f&&!x.alias))option(el,x.id,x.lemma);
     el.value=p.value[f]?.[0]||'';
    }
-   button('Принять изменения',actions,()=>decide('edit',Object.fromEntries(Object.entries(picks).filter(([,el])=>el.value).map(([f,el])=>[f,[el.value]])))).className='primary';
+   if(picks.color){
+    const extra=node('select',undefined,node('label','Второй цвет',fields));
+    option(extra,'','Не указывать');
+    for(const x of catalog.rows.filter(x=>x.facet==='color'&&!x.alias))option(extra,x.id,x.lemma);
+    extra.value=p.value.color?.[1]||'';picks.extra=extra;
+   }
+   button('Принять изменения',actions,()=>{
+    const colors=[...new Set([picks.color?.value,picks.extra?.value].filter(Boolean))];
+    decide('edit',{...(colors.length?{color:colors}:{}),...(picks.shape?.value?{shape:[picks.shape.value]}:{})});
+   }).className='primary';
    button('Отмена',actions,draw);
   }
   show(p.value);
