@@ -1,0 +1,60 @@
+name: Test visual decisions on canonical entries
+on:
+  push:
+    branches: [library/picture-review-20261220]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          node --test tests/library-workshop.test.cjs
+          node scripts/build-library-workshop.cjs /tmp/verification
+          cp -r /tmp/verification/entries ./
+          cp /tmp/verification/catalog.json .
+          pip install playwright
+          python -m http.server 8123 --bind 127.0.0.1 --directory public >/tmp/workshop-http.log 2>&1 &
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from urllib.parse import unquote,urlparse
+          import json
+          
+          with sync_playwright() as pw:
+           b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+           p=b.new_page(viewport={'width':1100,'height':800})
+           p.on('pageerror',lambda e: print(e))
+           p.route("https://raw.githubusercontent.com/**",lambda r:r.fulfill(path=r.request.url.split('workshop/')[-1],headers={'Access-Control-Allow-Origin':'*'}))
+          
+           p.goto("http://127.0.0.1:8123/preview/library-workshop/#review")
+           p.set_default_timeout(15000)
+           def act(name):p.get_by_role('button',name=name,exact=True).click()
+           p.locator('#pictureReview .primary').wait_for()
+           print(p.locator('#pictureCount').inner_text())
+           assert p.locator('#pictureCount').inner_text()=='Осталось 26 из 26'
+           p.screenshot(path='/tmp/desk.png')
+           act('Принять')
+           act('Изменить')
+           p.locator('#pictureReview select').last.select_option('')
+           act('Принять изменения')
+           act('Отклонить')
+           p.reload()
+           p.locator('#pictureReview .primary').wait_for()
+           act('В черновике · 3')
+           print(p.locator('#pictureReview').inner_text())
+           json.dump(p.evaluate('JSON.parse(localStorage.getItem("zg-library-workshop-draft-v1")).draft'),open('ops.json','w'))
+           act('Вернуть на проверку')
+           act('Ожидают · 24')
+           p.set_viewport_size({'width':390,'height':844})
+           p.locator('#pictureReview .primary').wait_for()
+           print('width',p.evaluate('document.documentElement.scrollWidth'))
+           p.screenshot(path='/tmp/mobile.png')
+           b.close()
+          PY
+          node -e 'require("fs").writeFileSync("/tmp/request.json",JSON.stringify({format:"zabavograd-workshop-request-v1",request_id:"local-test",operations:require("./ops.json")}))'
+          node scripts/apply-library-workshop.cjs /tmp/request.json /tmp/verified
+          node scripts/check-library-v2.cjs --candidate-dir /tmp/verified
