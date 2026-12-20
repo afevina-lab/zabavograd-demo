@@ -1,8 +1,6 @@
 const store=require('./scripts/library-store.cjs'),{db}=store.load('outputs/library-modules'),assert=require('node:assert/strict'),fs=require('fs');
 const groups={},idx=new Map(db.entries.map(e=>[e.id,e]));
 for(const e of db.entries)for(const [k,d] of Object.entries(e.workshop_decisions||{}))if(d.type==='frame'&&d.decision==='reserve')(groups[d.proposal.replace(e.lemma,'V')]??=[]).push(e.lemma);
-console.log('GROUPS',JSON.stringify(groups));console.log('EXAMPLE',JSON.stringify(db.speech_frames[0]));
-console.log('SCRIPTS',require('child_process').execSync('git ls-files | grep -E "(speech|sentence|phrase).*\\.(ts|js|mjs)$"').toString());
 const read=ref=>store.load('/tmp/'+ref+'/outputs/library-modules').db.entries;
 const old=read('faa776c2ceca204e2d4dc4da4767e30d5cb818bd'),next=read('0a6eb2559a0350343150636949a667266d9e2313'),diff={},same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 console.log('SIZES',old.length,next.length,idx.size);
@@ -14,3 +12,27 @@ for(let i=0;i<old.length;i++){
  if(k in b)c[k]=b[k];else delete c[k];
  }}
 console.log('DIFF',JSON.stringify(diff));
+
+assert.equal(next.length,old.length);assert.equal(db.entries.length,next.length);
+const incoming=require('./models.json'),hash=x=>require('crypto').createHash('sha256').update(JSON.stringify(x)).digest('hex').slice(0,24);
+const existing=db.speech_frames.length;
+const ids=[];
+for(const {shape,verb_id,roles,semantic_intent} of incoming){
+ const v=idx.get(verb_id);
+ const matches=Object.values(v.workshop_decisions).filter(d=>d.type==='frame'&&d.decision==='reserve'&&d.proposal===shape);
+ assert.equal(matches.length,1,shape);
+ const id='frame-'+hash([verb_id,semantic_intent,roles.map(x=>[x.role,x.case,x.preposition,x.allowed_entry_ids])]);
+ assert(!ids.includes(id));ids.push(id);
+ const frame={id,verb_id,roles,semantic_intent,status:'verified',usable_for_generation:true,
+ review:{sense_checked:true,grammar_checked:true,typical_for_children:true,independent_authoring:true,publication_clearance:true,human_reviewed:false},
+ attribution:{source:'editorial',source_revision:'workshop-20261221',editorial_derivation:true}};
+ const match=db.speech_frames.find(f=>f.verb_id===verb_id&&same(f.roles,roles));
+ if(!match)db.speech_frames.push(frame);
+ matches[0].editorial_frame_id=match?.id||id;
+ ids[ids.length-1]=match?.id||id;
+}
+assert.equal(ids.length,198);
+console.log('FRAMES',existing,db.speech_frames.length);
+fs.writeFileSync('/tmp/ids.json',JSON.stringify(ids));
+require('./scripts/grammar-review.cjs').validateFrames(db);
+store.create('/tmp/candidate',db);

@@ -20,3 +20,78 @@ jobs:
             git archive "$ref" outputs/library-modules | tar -x -C /tmp/$ref
           done
           node --max-old-space-size=5500 integrate.cjs
+          rsync -a --delete /tmp/candidate/ outputs/library-modules/
+          git restore --source=0a6eb2559a0350343150636949a667266d9e2313 -- scripts/export-library.cjs scripts/form-materials.cjs scripts/import-familiarity.py src/exercise-generator.ts src/learning.ts src/material-policy.ts src/material-selection.ts
+      - name: Exercise all patterns
+        run: |
+          node scripts/export-library.cjs
+          node exercise.mjs
+      - name: Check merged names and forms
+        run: |
+          python -m py_compile scripts/import-familiarity.py
+          node --check public/preview/library-workshop/workshop.mjs
+          node --test tests/library-workshop.test.cjs
+          node scripts/check-library-v2.cjs
+          node --experimental-strip-types --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {createRequire} from 'node:module';
+          import {availableMaterial} from './src/material-policy.ts';
+          const require=createRequire(import.meta.url);
+          const {db,sha256}=require('./scripts/library-source.cjs').readSource();
+          const {catalog}=require('./scripts/build-library-workshop.cjs').build(db,sha256);
+          const names=catalog.rows.filter(r=>r.aliases);
+          assert.equal(names.length,102);
+          assert.equal(names.filter(x=>x.aliases.includes('Саша')).length,2);
+          assert(names.every(x=>x.categories.includes('Человек/Имена')&&x.status.diminutive==='filled'));
+          assert(db.entries.every(e=>e.selection.base_weight>0));
+          const people=require('./public/library.json').filter(w=>w.speechName);
+          assert.equal(people.length,130);
+          assert(people.every(w=>!w.categories.length&&!w.topic));
+          assert.equal(availableMaterial(people,false,false).length,0);
+          assert.equal(availableMaterial(people).length,0);
+          const {validateSoundData}=require('./scripts/library-phonetic-review.cjs');
+          const index=new Map(db.entries.map(e=>[e.id,e]));
+          let missing=0,forms=0,variants=0,cards=0,personal=0;
+          for(const e of db.entries){
+            const d=e.morphology?.data||{};
+            if(d.diminutive_paradigms?.length)cards++;
+            for(const row of [...(d.diminutive_paradigms||[]),...(d.name_variants||[])]){
+              const data=row.entry_id?index.get(row.entry_id).morphology.data:row;
+              const cases=row.entry_id?data.lexical_consensus.forms:data.forms;
+              if(row.style)personal++;else variants++;
+              for(const [role,label] of Object.entries(cases)){
+                if(!/^(nomn|gent|datv|accs|ablt|loct)_/.test(role))continue;
+                forms++;
+                const profile=data.form_profiles?.[role];
+                if(!profile){missing++;console.log('Absent',row.label,role);continue}
+                assert.equal(profile.form_label,label);
+                validateSoundData(profile);
+              }
+            }
+          }
+          const words=require('./public/library.json');
+          const weights=Object.fromEntries(words.map(w=>[w.label,w.weight]));
+          const high=['банан','яблоко','кукла','мяч','кубик','туфля','сапог'];
+          const low=['рот','дорога','воробей','имя'];
+          assert(Math.min(...high.map(l=>weights[l]))>Math.max(...low.map(l=>weights[l])));
+          for(const w of words.filter(w=>high.includes(w.label)||low.includes(w.label)))console.log(w.label,w.weight,w.suggestedForms.diminutive);
+          const invalid=words.flatMap(w=>Object.values(w.formMaterials||{})).filter(f=>!(f.weight>0));
+          console.log('TOTALS',{cards,variants,personal,forms,missing,invalidWeights:invalid.length});
+          assert.equal(missing,0);
+          assert(cards>=669&&personal>=279);
+          assert(db.entries.filter(e=>e.speech_name).every(e=>index.has(e.speech_name.card_id)));
+          assert.equal(invalid.length,0);
+          console.log('Verified',names.length,people.length);
+          JS
+          npm install --no-audit --no-fund --ignore-scripts
+          npx tsc --noEmit
+
+      - name: Stage
+        run: |
+          git rm .github/workflows/speech-integration.yml integrate.cjs models.json exercise.mjs
+          git add outputs/library-modules scripts/export-library.cjs scripts/form-materials.cjs scripts/import-familiarity.py src/exercise-generator.ts src/learning.ts src/material-policy.ts src/material-selection.ts
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          commit=$(git commit-tree "$(git write-tree)" -p c667263150dc813746cca457c46f7b2da5132048 -m 'Connect reviewed speech patterns and integrate name families, weights and diminutives')
+          git diff --stat c667263150dc813746cca457c46f7b2da5132048 "$commit" | tail
+          git push origin "$commit:refs/heads/library/ready-speech-20261221"
