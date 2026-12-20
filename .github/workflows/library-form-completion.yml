@@ -1,0 +1,145 @@
+name: Check families and complete preschool forms
+on:
+  push:
+    branches: [library/weights-forms-20261220]
+    paths: ['.github/workflows/library-form-completion.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          pip install pymorphy3==2.0.6 pymorphy3-dicts-ru==2.4.417150.4580142 dawg-python==0.7.2 lxml==5.3.2
+          git clone --no-checkout https://github.com/nsu-ai/russian_g2p.git "$RUNNER_TEMP/g2p"
+          git -C "$RUNNER_TEMP/g2p" checkout --detach 20305523bfe4ccb632c7538e9a5e925bde54b52e
+          echo "PYTHONPATH=$RUNNER_TEMP/g2p:$GITHUB_WORKSPACE/scripts" >> "$GITHUB_ENV"
+      - name: Validate changes in isolation
+        run: |
+          node scripts/library-source.cjs export > /tmp/db.json
+          python - <<'PY'
+          import json,runpy,pymorphy3,collections
+          from pathlib import Path
+          db=json.load(open('/tmp/db.json'))
+          m=pymorphy3.MorphAnalyzer()
+          a=runpy.run_path('scripts/analyze-pending-words.py')
+          ac,tr=a['g2p_components']()
+          assert ac and tr
+          
+          counts=collections.Counter()
+          cases='nomn gent datv accs ablt loct'.split()
+          issues=[]
+          def profile(w,stress=None):
+           low=w.lower()
+           accent=None
+           if stress:
+            vs=[i for i,c in enumerate(low) if c in a['VOWELS']]
+            if len(vs)>=stress:
+             i=vs[stress-1]+1
+             accent=low[:i]+'+'+low[i:]
+           p=a['g2p_proposal'](low,ac,tr,accent)
+           if p.get('status')!='candidate_needs_review' or not p.get('sound_tokens') or 'V' in p['sound_tokens']:
+            issues.append(w);return None
+           vs=[t for t in p['sound_tokens'] if t in a['SOUND_VOWELS']]
+           if not 1<=p['stress_syllable']<=len(vs):issues.append(w);return None
+           return dict(form_label=w,sound_tokens=p['sound_tokens'],stress_syllable=p['stress_syllable'],syllable_count=len(vs),stressed_vowel=vs[p['stress_syllable']-1],accented=p['accented'],source='nsu-ai/russian_g2p',status='automatic_candidate_needs_review')
+          def variant(w,gender=None,marked=None):
+           low=w.lower()
+           pp=[p for p in m.parse(low) if p.tag.POS=='NOUN' and 'nomn' in p.tag and (not gender or p.tag.gender==gender)]
+           pp.sort(key=lambda p:('Name' in p.tag if gender else 'Name' not in p.tag,p.score),reverse=True)
+           forms={}
+           if pp:
+            for num in (['sing'] if gender else ['sing','plur']):
+             for case in cases:
+              q=pp[0].inflect({num,case})
+              if q:forms[case+'_'+num]=q.word.capitalize() if gender else q.word
+           if gender and (len(forms)!=6 or forms.get('nomn_sing')!=w or ('Name' not in pp[0].tag and low.endswith(('а','я')))):
+            stem=w[:-1]
+            if low.endswith('а'):ends=['а','и' if stem[-1] in 'гкхжчшщ' else 'ы','е','у','ей' if stem[-1] in 'жчшщц' else 'ой','е']
+            elif low.endswith('я'):ends=['я','и','и' if low.endswith('ия') else 'е','ю','ей','и' if low.endswith('ия') else 'е']
+            elif low.endswith('ик'):stem=w;ends=['','а','у','а','ом','е']
+            else:raise ValueError(w)
+            forms={k+'_sing':stem+v for k,v in zip(cases,ends)}
+           if not forms: forms={'nomn_sing':w};counts['partial']+=1;print('PARTIAL',w)
+           if gender and w=='Любовь':forms=dict(zip([k+'_sing' for k in cases],'Любовь Любови Любови Любовь Любовью Любови'.split()))
+           profiles={}
+           for k,v in forms.items():
+            stress=None
+            if marked:
+             stress=sum(c in a['VOWELS'] for c in marked[:next(i for i,c in enumerate(marked) if c.isupper())+1].lower())
+             if w in ('Лев','Пётр','Илья') and k!='nomn_sing':stress=2 if w!='Пётр' else 1
+             if w=='Лев':stress=1
+             if w=='Пётр' and k!='nomn_sing':stress=1
+            p=profile(v,stress)
+            if p:profiles[k]=p
+           counts['profiles']+=len(profiles);counts['cases']+=len(forms)
+           return dict(label=w,forms=forms,form_profiles=profiles,grammemes=['NOUN','Name','anim',gender] if gender else (str(pp[0].tag).replace(',',' ').split() if pp else ['NOUN']),status='suggested')
+          
+          add={"candidate-lex-7ead49e8fb1b5e58727283c0":["рисунок","рисУночек"],"ru-r-080":["телевизор","телевИзорчик"],"ru-noun-extra-20261109-001":["пельмени","пельмЕшки"],"ru-home-20261105-524ccbc8":["чайник","чАйничек"],"ru-home-20261105-444ca938":["чайник","чАйничек"],"ru-home-20261105-e096449e":["часы","чАсики"],"sense-57d9eb1e31825f8567f5994b":["стрелка","стрЕлочка"],"candidate-lex-4c3b81b9c8c76322114066dc":["стрелка","стрЕлочка"],"ru-noun-20261109-0005":["футболка","футбОлочка"],"ru-r-008":["виноград","виногрАдик"],"ru-new-20261102-0056":["поворот","поворОтик"],"lex-v2-d0bfd0bed0b4d0b1d0bed180d0bed0b4d0bed0ba":["подбородок","подборОдочек"],"lex-v2-d0b2d0bdd183d187d0bad0b0":["внучка","внУченька"],"ru-plant-20261104-d0bfd0b5d180d0b5d1863ad181d0bbd0b0d0b4d0bad0b8d0b920d0bed0b2d0bed189d0bdd0bed0b920d0bfd0b5d180d0b5d186":["перец","пЕрчик"],"ru-noun-extra-20261109-006":["кисель","киселЁк"],"ru-editorial-gap-20261123-2ba91fdab4a76ca8":["дверца","двЕрочка"],"ru-noun-extra-20261109-045":["мел","мелОк"],"lex-v2-d0bfd18fd182d0bad0b0":["пятка","пЯточка"],"ru-new-20261108-63afd2043f":["колготки","колгОточки"],"modular-noun-b91626a52dbb2f02267b2b02":["сметана","сметАнка"],"lex-v2-d183d0bbd0b8d182d0bad0b0":["улитка","улИточка"],"image-pack-20261114-89d0807e2016":["шалаш","шалАшик"],"ru-home-20261105-2758eb99":["занавеска","занавЕсочка"],"ru-noun-20261109-0014":["пижама","пижАмка"],"ru-new-20261102-0037":["перчатка","перчАточка"],"ru-noun-20261109-0049":["скрипка","скрИпочка"],"lex-v2-d0bfd0bbd0b5d0bcd18fd0bdd0bdd0b8d0ba":["племянник","племЯнничек"],"ru-home-20261105-442b0155":["вешалка","вЕшалочка"],"candidate-lex-8d55853102664dcb97a5a6ce":["обложка","облОжечка"],"lex-v2-d0b6d0b5d0bbd183d0b4d0bed0ba":["желудок","желУдочек"],"ru-r-add-d0b3d0b8d180d0bbd18fd0bdd0b4d0b0":["гирлянда","гирлЯндочка"],"modular-noun-8f871b39f044ba793fe4c12b":["кормушка","кормУшечка"],"ru-noun-20261109-0009":["плащ","плАщик"],"ru-noun-20261109-0027":["галстук","гАлстучек"],"ru-r-065":["робот","рОботик"],"ru-r-add-d0bfd180d0bed181d182d18bd0bdd18f":["простыня","простЫнка"],"ru-r-add-d180d183d0bbd0bed0bd":["рулон","рулОнчик"],"ru-r-062":["ракушка","ракУшечка"],"ru-r-add-d180d183d0bbd0b5d182":["рулет","рулЕтик"],"ru-r-091":["узор","узОрчик"],"ru-r-add-d188d183d180d183d0bf":["шуруп","шурУпчик"],"ru-r-add-d186d0b8d184d180d0b0":["цифра","цИферка"],"ru-home-20261105-3cc18977":["холодильник","холодИльничек"],"ru-home-20261105-14f98f50":["губка","гУбочка"]}
+          tot=collections.Counter()
+          for e in db['entries']:
+           d=(e.get('morphology') or {}).get('data') or {}
+           if e['id'] in add:
+            base,mark=add[e['id']]
+            assert e['lemma']==base
+            if d.get('diminutive') or d.get('external_diminutive') or (d.get('form_reviews') or {}).get('diminutive',{}).get('status') in ('rejected','disputed'):continue
+            w=mark.lower()
+            v=variant(w);f=v['forms']
+            if w in ['пельмешки','часики','колготочки']:
+             f={k:x for k,x in f.items() if k.endswith('_plur')}
+            if w in ['сметанка','виноградик','киселёк']:
+             f={k:x for k,x in f.items() if k.endswith('_sing')}
+            if len(f)<6 or len(set(f.values()))<3:
+             print('SKIP',w);continue
+            ix=next(i for i,c in enumerate(mark) if c.isupper())
+            stress=sum(c in a['VOWELS'] for c in mark[:ix+1].lower())
+            v['forms']=f
+            v['form_profiles']={k:profile(word,stress) for k,word in f.items()}
+            if not all(v['form_profiles'].values()):print('SKIP',w);continue
+            d['diminutive']=w;d['diminutive_enabled']=True;d['diminutive_review_status']='suggested'
+            d['diminutive_paradigms']=[v]
+            e.setdefault('morphology',{})['data']=d
+            tot['added']+=1
+           if d.get('diminutive_enabled') and d.get('notes'):
+            d['notes']=[x for x in d['notes'] if not x.startswith('Уменьшительная форма пока не выбрана')]
+           for v in d.get('name_variants',[]):
+            if v['label']=='Даниил':
+             v['form_profiles']['nomn_sing']=dict(form_label='Даниил',sound_tokens=['д','а',"н'",'и','и','л'],stress_syllable=3,syllable_count=3,stressed_vowel='и',accented='дании+л',source='editorial_hiatus',status='suggested')
+            if v.get('entry_id'):continue
+            assert len(v['forms'])==len(v['form_profiles'])==6
+            tot['names']+=1
+           if d.get('diminutive_paradigms'):tot['cards']+=1
+           for v in d.get('diminutive_paradigms',[]):
+            tot['variants']+=1
+            for k,word in v['forms'].items():
+             if k not in v['form_profiles'] and v['label'] in ('джинсики','пиджачок'):
+              p=profile(word.replace('дж','ж'),1 if v['label']=='джинсики' else 3)
+              if p:
+               p['form_label']=word;p['accented']=p['accented'].replace('ж','дж',1)
+               p['sound_tokens'].insert(p['sound_tokens'].index('ж'),'д')
+               p['source']='nsu-ai/russian_g2p_with_editorial_dzh_segmentation'
+               v['form_profiles'][k]=p
+             tot['forms']+=1
+             if k in v['form_profiles']:tot['profiles']+=1
+          assert all(e['selection']['base_weight']>0 for e in db['entries'])
+          print('TOTALS',dict(tot))
+          json.dump(db,open('/tmp/new.json','w'),ensure_ascii=False)
+          PY
+          node -e "require('./scripts/validate-library-contract.cjs').validateLibrary(require('/tmp/new.json'))"
+          node scripts/library-store.cjs init /tmp/new.json /tmp/modules
+          node scripts/library-store.cjs inspect /tmp/modules
+          rsync -a --delete /tmp/modules/ outputs/library-modules/
+          node scripts/check-library-v2.cjs
+          git add outputs/library-modules
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git diff --cached --quiet || git commit -m 'Apply validated library changes to working branch'
+          git push origin HEAD:refs/heads/library/weights-forms-20261220
