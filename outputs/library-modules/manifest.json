@@ -13,7 +13,7 @@
     "entries/shared": 32,
     "relations": 32
   },
-  "source_sha256": "2cca021ea980ef16cf83bdc14de757dd3b70a6a10324fe7b04026f7d7913d304",
+  "source_sha256": "1d31b054f89cfa6e4ed512485dd9d271295a2172e4df99a0fe35adfabfef8ee8",
   "top_keys": [
     "schema_version",
     "model",
@@ -693,132 +693,132 @@
       "bytes": 29622
     },
     "entries/morphology/00.json": {
-      "sha256": "62b4fd446c7a8ce43a64a50eb5a3cc91b7d30ecf88016b46fbfdc96a31356bcd",
-      "bytes": 743543
+      "sha256": "353656e298ee3c3abc93aab65d4705f8fc5dd463f62bbb34e483d58da9a5ae17",
+      "bytes": 751773
     },
     "entries/morphology/01.json": {
-      "sha256": "acb07764f3d179569f03672e1bfa80022c0eedaad4bd591632a4b47cccdba462",
-      "bytes": 676089
+      "sha256": "b8e4989210f379c74bdd3fe8b9dcf6c47c04f309f8c2d361d4566ca5e4ef9c21",
+      "bytes": 689979
     },
     "entries/morphology/02.json": {
-      "sha256": "b00c79e0e36260e582e444ac0d101bd64627d00bc3b57169cf1f4c1c3d1e00b4",
-      "bytes": 696721
+      "sha256": "543f594184fdf13d32c764b5fdf425e0936bab93384207249326083ee638c33f",
+      "bytes": 702322
     },
     "entries/morphology/03.json": {
-      "sha256": "4b047941d290263778531b322082fd8d3f2ca52bed1c3b216686b59f24657651",
-      "bytes": 695127
+      "sha256": "3930b0867c9d17a1a4be846f3dce4f1838b2924eec381b33a4593405647b981d",
+      "bytes": 704183
     },
     "entries/morphology/04.json": {
-      "sha256": "8dd0d56eb1d9b2a3596d9786707933df6afab09a738461fa9915ae397920cc66",
-      "bytes": 772982
+      "sha256": "633e0e5cf2292e305ac0d3c53e18bc5721c9f859034399b4f950769a3942b398",
+      "bytes": 787812
     },
     "entries/morphology/05.json": {
-      "sha256": "d0796890bc7ef47ca32e1c8bd5271c350e63861bd7cfdc2540aa24bd2b8ec86b",
-      "bytes": 750578
+      "sha256": "1ddd77626568ee88b3f9d8fff022ba08c83e87a650f43788739a125963ba2daa",
+      "bytes": 762033
     },
     "entries/morphology/06.json": {
-      "sha256": "bc25d4156f7a4fb40e49628170221a8aa926c3614aab9c3e539f394388d90ba6",
-      "bytes": 732521
+      "sha256": "843ace7278a0dbfd393b9062c57051936eb149ad5c5888892cb2b3c42303ea3e",
+      "bytes": 756007
     },
     "entries/morphology/07.json": {
-      "sha256": "b8006adaccaf3a8979f6fb4eca2fa0ffabe29c7ff70cd274df23091cc039b46f",
-      "bytes": 729223
+      "sha256": "0d01c117036b569462a73b3108e095433dd3cf993e567a926c3218cb9da32b36",
+      "bytes": 733297
     },
     "entries/morphology/08.json": {
-      "sha256": "0fb2634aa3ed081516e8327f15758622a68b6d99e240d85b9af3c36b3160162a",
-      "bytes": 651583
+      "sha256": "7ebc518bcbc368827a3dc3bca38da58b0b0edeff44cee5e5803bd0b89cf36167",
+      "bytes": 659127
     },
     "entries/morphology/09.json": {
-      "sha256": "7675c701ddd59df5c44d894b945599f040365c9fad0b462c8f5d46a4f6ec0272",
-      "bytes": 599057
+      "sha256": "dd4db8712e00cbbfb16770817ce1786b8c2d8a468129c2379a67777a0b6ba9f7",
+      "bytes": 613968
     },
     "entries/morphology/0a.json": {
-      "sha256": "3872e8dd84d5a09f5706eb4957de4fb5ab96d9a10ca2ca4a27808cab070723da",
-      "bytes": 686390
+      "sha256": "26c20d11fe243dc1e570ab34074a1347fed061fe9a7f07d6ba1142b750b1332c",
+      "bytes": 705421
     },
     "entries/morphology/0b.json": {
-      "sha256": "e696d0d208c076c2af0fb14d640b1feafe98210d82c30f381210e8cf5fc8087d",
-      "bytes": 632366
+      "sha256": "6c132560cad4d62a2fca8b238ed4aecb99c6687dbf70b6051d77d00b38d3163a",
+      "bytes": 645573
     },
     "entries/morphology/0c.json": {
-      "sha256": "a0bed4f5d09098620c77f327fa9a40f9864487e57fa4b79e75a86a81a12bfd66",
-      "bytes": 734051
+      "sha256": "80a11cea51208e2865163b9af6ce7dfeb15f5c7466b6fb36bdc9a463d860651a",
+      "bytes": 750201
     },
     "entries/morphology/0d.json": {
-      "sha256": "08be659f46a82d826d46c70a14373c22bc7f5d1b225470a64ffc3d474edf3e8a",
-      "bytes": 728984
+      "sha256": "605d1613f0e7c97f8b2a37d5302b8ab0a50bda476f1c3095b9e062a833ab2d1c",
+      "bytes": 739806
     },
     "entries/morphology/0e.json": {
-      "sha256": "4a7478210937ce43121e5fa7794c7c874352eae089620d04d1ebed25dd23004f",
-      "bytes": 716084
+      "sha256": "688a93b647abe2643733134ab37b45dc47fc52c1c1f9ee86173d36c5b04e0d07",
+      "bytes": 738990
     },
     "entries/morphology/0f.json": {
-      "sha256": "431e5a8786a1e6c9a6f6db5aa16726b32a5d71b2d47d4887166befc04b1ef66a",
-      "bytes": 545786
+      "sha256": "fbd018579f96a64ec0f1155d90b8bb0e5aafb1ab6bf38ef5166591c1364ac4bb",
+      "bytes": 565797
     },
     "entries/morphology/10.json": {
-      "sha256": "968cf5c5bb5f4eb1bc0df16e8e3540da3a5c8dc572ff783be080dfb624305663",
-      "bytes": 749569
+      "sha256": "7b6ed848b25803239de4589299bca4fcaadbc2485ecdff2a64b66d6d507a68df",
+      "bytes": 773119
     },
     "entries/morphology/11.json": {
-      "sha256": "13e9e54179c72eebdabd432ee515044bbe5f260f133a5a20db2460f660999045",
-      "bytes": 703347
+      "sha256": "bd2fc186b5abd347783ddb4f32f80288daf164c6010a6e336b865552bbe01725",
+      "bytes": 720381
     },
     "entries/morphology/12.json": {
-      "sha256": "36bb8396b8e644ae6436ae52f9f6bce5c8f76a37dfe2de183a0182009a1bcc74",
-      "bytes": 702346
+      "sha256": "9ca2e1e843640340ff82a248af5efda63d7a03f6f847ed8da41ada12514ab2ab",
+      "bytes": 707800
     },
     "entries/morphology/13.json": {
-      "sha256": "4eb41f7a5c855dfe9c4d8dd79745c0fa19b65bf8fc2db3f7a9bf992f5d3c9e13",
-      "bytes": 714113
+      "sha256": "41a7e53dec6b32ce602862482610edd41858955a8a37b9539062cab8ca9ff7a9",
+      "bytes": 730276
     },
     "entries/morphology/14.json": {
-      "sha256": "44708877e27b6bc131e09d0e5bf7307dc97662df79340d64dc8e2f48137c558a",
-      "bytes": 777892
+      "sha256": "4c2374cfe82842a02e455fb61b9b69729216f3c6667e225bcae09f8d94bb0a08",
+      "bytes": 791237
     },
     "entries/morphology/15.json": {
-      "sha256": "4a96e0cd47e1712dce7623aeaae32c01628d0e664eda174e7ce8a78fac221388",
-      "bytes": 887675
+      "sha256": "99b324cf641ce75ed1f042e7bca13a0b8eb82b2acd31715204476fa3b7a7703b",
+      "bytes": 911461
     },
     "entries/morphology/16.json": {
-      "sha256": "0911d7cbf827979672a4328f980be1051952f9e8475551ea7e77770d6d521812",
-      "bytes": 668222
+      "sha256": "eb44c89802be4a93f082a6ac0a5921ee8cf9500732d1ab161989a97039b5c640",
+      "bytes": 686651
     },
     "entries/morphology/17.json": {
-      "sha256": "4da0b82f98869d0259b6a16e8604687d36d67ad7b7afb319d60e436d21a2d4ed",
-      "bytes": 713011
+      "sha256": "4ce6b706ea917d983a5ff329655579fdd848edb63f6e1e54109cbd9fc8add2e1",
+      "bytes": 731874
     },
     "entries/morphology/18.json": {
-      "sha256": "048f9e014dbb3e920b157649d942a9be5b1051b34093e50813bfb4b714096f52",
-      "bytes": 725139
+      "sha256": "4810ed56fe01ee81c56f0fe89951f41e27fe2a624367a7ced876065dcb0bea9e",
+      "bytes": 728697
     },
     "entries/morphology/19.json": {
-      "sha256": "e28e028846b8629939354bf134fc661d89d789a7caeda4e311d8f024269b8cc9",
-      "bytes": 639950
+      "sha256": "ef1978a7875f0543bd06f754ce9faa22783c880d26bc65d96a3b04eba0a350ce",
+      "bytes": 672005
     },
     "entries/morphology/1a.json": {
-      "sha256": "bcce07c06091335da3e66941bc9cb8aa036bfd323aa0e70c92346aa6e0342b40",
-      "bytes": 812782
+      "sha256": "df9ad8fa168ddfef15e373d3194c21520df0d1cbb9eb33ac00ff1a4b2b1c30ab",
+      "bytes": 840209
     },
     "entries/morphology/1b.json": {
-      "sha256": "ec0518520e4f1c936781bd3ff19f4ce457f811e07ff84763ad1d449edf47ae23",
-      "bytes": 631902
+      "sha256": "335c8dba00680cd9f5a2e62e8ae1d45dee16bacaa1fd694ee0162503024672d1",
+      "bytes": 645629
     },
     "entries/morphology/1c.json": {
-      "sha256": "331423404a88ecb0887f3435bd63fdf0d2f4a5d2ebedfc6dd882d099c3e9b178",
-      "bytes": 716395
+      "sha256": "814362f4c8c9453e19d6b812a4f0dc563e1298edc511634b634f6f04ab9d7c39",
+      "bytes": 752651
     },
     "entries/morphology/1d.json": {
-      "sha256": "aca33d40b8e90be7d3a99a330f53f17cd5cef6bc8f97763d13a1e06c1d8e2016",
-      "bytes": 650964
+      "sha256": "7e527720b507e24b7b65aea8611408076b30a7b0c2e0a9242e4e82b5f4449c0d",
+      "bytes": 659640
     },
     "entries/morphology/1e.json": {
-      "sha256": "0bdccb7931e7fa88f18cb67ebb81792510bb84b63ba8eea935d9b5ae6e7e452a",
-      "bytes": 672504
+      "sha256": "4aa30244c8f648c1d4f586a47cf314939eee2cbe8490730ca32cffc4810b40f4",
+      "bytes": 683041
     },
     "entries/morphology/1f.json": {
-      "sha256": "558b977c68088c95b7a5bb90ffc6a243ca4d604b4a32ebc4bf21e24f5c582fe5",
-      "bytes": 544594
+      "sha256": "7a5ac701aa9b50cfeadfa23053a54ec5150d562308a5859132e4ffaf3af1eba4",
+      "bytes": 551970
     },
     "entries/phonetics/00.json": {
       "sha256": "e48740c6fcbb026c43a8073adf88ef58f43b7477c2e7e20dc708231a29972b98",
