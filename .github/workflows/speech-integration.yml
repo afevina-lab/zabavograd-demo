@@ -1,0 +1,22 @@
+name: Integrate library decisions
+on:
+  push:
+    branches: [library/speech-integration-20261221]
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Compare data
+        run: |
+          git fetch --depth=1 origin 0a6eb2559a0350343150636949a667266d9e2313 faa776c2ceca204e2d4dc4da4767e30d5cb818bd c667263150dc813746cca457c46f7b2da5132048
+          for ref in 0a6eb2559a0350343150636949a667266d9e2313 faa776c2ceca204e2d4dc4da4767e30d5cb818bd; do
+            mkdir /tmp/$ref
+            git archive "$ref" outputs/library-modules | tar -x -C /tmp/$ref
+          done
+          node --max-old-space-size=5500 integrate.cjs
