@@ -54,7 +54,7 @@ export function soundTargetOccurrences(w:Word,s:string,rule:SoundRule):TargetOcc
 export function soundAlternativeExamples(words:Word[],s:string){
  const groups={assimilation:{examples:new Set<string>(),sounds:new Set<string>(),letters:new Set<string>(),count:0},heard:{examples:new Set<string>(),sounds:new Set<string>(),letters:new Set<string>(),count:0},written:{examples:new Set<string>(),sounds:new Set<string>(),letters:new Set<string>(),count:0}};
  const rule={...defaultSoundRule('automation'),allowAssimilation:true,allowLetterMismatch:true,allowWrittenTarget:true};
- for(const w of words){if(w.dataDisputed||w.aliasOf)continue;const found=new Set<keyof typeof groups>();for(const row of soundTargetOccurrences(w,s,rule)){if(!row.alternative)continue;const group=groups[row.alternative];if(group.examples.size<3)group.examples.add(w.label);group.sounds.add(row.sound);if(row.occurrence.letter)group.letters.add(row.occurrence.letter);found.add(row.alternative);}for(const kind of found)groups[kind].count++;}
+ for(const w of words){if(w.speechName||w.dataDisputed||w.aliasOf)continue;const found=new Set<keyof typeof groups>();for(const row of soundTargetOccurrences(w,s,rule)){if(!row.alternative)continue;const group=groups[row.alternative];if(group.examples.size<3)group.examples.add(w.label);group.sounds.add(row.sound);if(row.occurrence.letter)group.letters.add(row.occurrence.letter);found.add(row.alternative);}for(const kind of found)groups[kind].count++;}
  return groups;
 }
 const isSpeechSelection=(l:Learning)=>['automation','differentiation','reading'].includes(l.mode)&&l.sounds.length>0;
@@ -114,6 +114,7 @@ export function containsExcludedSound(w:Word,sound:string):boolean{
  return !sound.endsWith("'")&&Boolean(w.sounds?.[sound+"'"]?.some(o=>o.eligibility==='before_soft_consonant'));
 }
 export function matchesMaterial(w:Word,f:Filters,l:Learning,applyDifficulty=true):boolean {
+ if(w.speechName)return false;
  if(w.syllableParts?.length)return ['reading','automation','differentiation'].includes(l.mode)&&contentKinds(l).includes('syllables')&&w.syllableParts.length===syllableChainLength(l)&&w.syllableParts.every(part=>matchesMaterial(part,f,l,applyDifficulty));
  const long=f.longStructures?longStructure(w.label):-1;
  const structure=long>=0?f.longStructures!.includes(long):w.type===null?f.untyped:f.types.includes(w.type);

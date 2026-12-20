@@ -2,7 +2,7 @@ import {difficultyShares,lexicalShares} from './material-difficulty-profile.ts';
 import type {Word} from './material-types.ts';
 import {canSelectAutomatically} from './material-policy.ts';
 import {withinMaterialLevel} from './material-eligibility.ts';
-const selectable=(w:Word)=>withinMaterialLevel(w)&&(canSelectAutomatically(w)||w.selectionManual&&!w.aliasOf&&!w.dataDisputed);
+const selectable=(w:Word)=>!w.speechName&&withinMaterialLevel(w)&&(canSelectAutomatically(w)||w.selectionManual&&!w.aliasOf&&!w.dataDisputed);
 export const materialSelectionBand=(w:Word):number=>w.selectionProfile?.band??5;
 export const materialSelectionExcess=(w:Word):number=>w.selectionProfile?Math.max(0,w.selectionProfile.band-w.selectionProfile.level):0;
 export function materialFallbackKey(words:readonly Word[],level:number,manual=false):string{
