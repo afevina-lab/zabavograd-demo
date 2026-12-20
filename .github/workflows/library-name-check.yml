@@ -35,6 +35,36 @@ jobs:
           assert(people.every(w=>!w.categories.length&&!w.topic));
           assert.equal(availableMaterial(people,false,false).length,0);
           assert.equal(availableMaterial(people).length,0);
+          const {validateSoundData}=require('./scripts/library-phonetic-review.cjs');
+          const index=new Map(db.entries.map(e=>[e.id,e]));
+          let missing=0,forms=0,variants=0,cards=0,personal=0;
+          for(const e of db.entries){
+            const d=e.morphology?.data||{};
+            if(d.diminutive_paradigms?.length)cards++;
+            for(const row of [...(d.diminutive_paradigms||[]),...(d.name_variants||[])]){
+              const data=row.entry_id?index.get(row.entry_id).morphology.data:row;
+              const cases=row.entry_id?data.lexical_consensus.forms:data.forms;
+              if(row.style)personal++;else variants++;
+              for(const [role,label] of Object.entries(cases)){
+                if(!/^(nomn|gent|datv|accs|ablt|loct)_/.test(role))continue;
+                forms++;
+                const profile=data.form_profiles?.[role];
+                if(!profile){missing++;console.log('Absent',row.label,role);continue}
+                assert.equal(profile.form_label,label);
+                validateSoundData(profile);
+              }
+            }
+          }
+          const words=require('./public/library.json');
+          const weights=Object.fromEntries(words.map(w=>[w.label,w.weight]));
+          const high=['банан','яблоко','кукла','мяч','кубик','туфля','сапог'];
+          const low=['рот','дорога','воробей','имя'];
+          assert(Math.min(...high.map(l=>weights[l]))>Math.max(...low.map(l=>weights[l])));
+          for(const w of words.filter(w=>high.includes(w.label)||low.includes(w.label)))console.log(w.label,w.weight,w.suggestedForms.diminutive);
+          const invalid=words.flatMap(w=>Object.values(w.formMaterials||{})).filter(f=>!(f.weight>0));
+          console.log('TOTALS',{cards,variants,personal,forms,missing,invalidWeights:invalid.length});
+          assert.equal(missing,0);
+          assert.equal(invalid.length,0);
           console.log('Verified',names.length,people.length);
           JS
           npm install --no-audit --no-fund --ignore-scripts

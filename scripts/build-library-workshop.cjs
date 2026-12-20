@@ -31,7 +31,12 @@ function build(db,sha,{assetHash}={}){
   if(family)status.diminutive=family.some(x=>x.style==='affectionate')?'filled':'missing';
   if(!e.speech_name?.card_id||e.speech_name.card_id===e.id)
   rows.push({id:e.id,lemma:family?e.speech_name.family:e.lemma,...(family?{aliases:labels}:{}),meaning:e.meaning??null,pos:e.part_of_speech??null,kind:e.kind,facet:e.part_of_speech==='adjective'?facet(e):null,alias:Boolean(e.same_lexical_meaning_as),weight:e.selection?.base_weight??null,categories:(e.categories||[]).map(x=>x.path),images:v.map(x=>({src:x.src,label:x.label??e.lemma})),status,review,relations:r.length,riddles:rr.length,translations:Object.fromEntries(['en','fr','es','de'].map(l=>[l,e.translations?.[l]?.text??null])),file});
-  details.push([file,{source_sha256:sha,entry:e,relations:r,frames:f,asset_hashes:assetHash?Object.fromEntries(v.map(x=>[x.sense_id+'|'+x.id,assetHash(x.src)])):{}}]);
+  const familyForms=family?.map(x=>{
+   if(!x.entry_id)return x;
+   const source=ids.get(x.entry_id)?.morphology?.data;
+   return {...x,forms:source?.lexical_consensus?.forms,form_profiles:source?.form_profiles};
+  });
+  details.push([file,{source_sha256:sha,entry:e,...(familyForms?{familyForms}:{}),relations:r,frames:f,asset_hashes:assetHash?Object.fromEntries(v.map(x=>[x.sense_id+'|'+x.id,assetHash(x.src)])):{}}]);
  }
  assert.equal(new Set(rows.map(r=>r.file)).size,rows.length);
  return {catalog:{version:1,source_sha256:sha,labels,rows,review_queue:db.review_queue||[],generated_at:new Date().toISOString()},details};

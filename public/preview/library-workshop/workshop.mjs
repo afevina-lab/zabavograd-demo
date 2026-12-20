@@ -47,10 +47,10 @@ if(morph?.name_variants){
   if(list.length)node('p',title+' — '+list.map(x=>x.label).join(', '),b);
  }
 }
-for(const v of [...(morph?.name_variants||[]),...(morph?.diminutive_paradigms||morph?.diminutive_variants||[]).filter(x=>x.label)]){
+for(const v of [...(d.familyForms||morph?.name_variants||[]),...(morph?.diminutive_paradigms||morph?.diminutive_variants||[]).filter(x=>x.label)]){
  const box=node('details',undefined,b);
  node('summary',v.label,box);
- if(v.entry_id){
+ if(v.entry_id&&v.entry_id!==e.id){
   const button=node('button','Открыть исходную запись',box);
   button.onclick=async()=>{const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v.entry_id));const file=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')+'.json';await open({id:v.entry_id,lemma:v.label,file});};
  }
