@@ -24,13 +24,15 @@ function build(db,sha,{assetHash}={}){
   for(const l of ['en','fr','es','de'])status[l]=state(word(e)&&e.language==='ru',language(e,l));
   // Existing data is shown even where the usual applicability rule excludes a field.
   if(rr.length&&rr.some(x=>x.status==='accepted'||x.editorial_review?.status==='accepted'))status.riddles='filled';
-  const review=(e.semantic_review_proposals||[]).length+(e.external_linguistic_proposals||[]).length+Object.values(e.translation_candidates||{}).filter(x=>x?.status==='needs_review').length+(e.phonetic_tags?.review_proposal?1:0);
+  const suggestions=require('./workshop-proposals.cjs').tasks(e,ids),review=suggestions.length;
   const file=crypto.createHash('sha256').update(e.id).digest('hex')+'.json';
-  rows.push({id:e.id,lemma:e.lemma,meaning:e.meaning??null,pos:e.part_of_speech??null,kind:e.kind,facet:e.part_of_speech==='adjective'?facet(e):null,alias:Boolean(e.same_lexical_meaning_as),weight:e.selection?.base_weight??null,categories:(e.categories||[]).map(x=>x.path),images:v.map(x=>({src:x.src,label:x.label??e.lemma})),status,review,relations:r.length,riddles:rr.length,translations:Object.fromEntries(['en','fr','es','de'].map(l=>[l,e.translations?.[l]?.text??null])),file});
+  const pictureKeys=v.map(x=>[x.sense_id,x.id,assetHash?assetHash(x.src):null,x.src,x.picture_review?.decision||null,Boolean(x.visual_observations?.facts?.length)]);
+  rows.push({...(pictureKeys.length?{pictureKeys}:{}),id:e.id,lemma:e.lemma,meaning:e.meaning??null,pos:e.part_of_speech??null,kind:e.kind,facet:e.part_of_speech==='adjective'?facet(e):null,alias:Boolean(e.same_lexical_meaning_as),weight:e.selection?.base_weight??null,categories:(e.categories||[]).map(x=>x.path),images:v.map(x=>({src:x.src,label:x.label??e.lemma})),status,review,...(review?{suggestions}:{}),relations:r.length,riddles:rr.length,translations:Object.fromEntries(['en','fr','es','de'].map(l=>[l,e.translations?.[l]?.text??null])),file});
   details.push([file,{source_sha256:sha,entry:e,relations:r,frames:f,asset_hashes:assetHash?Object.fromEntries(v.map(x=>[x.sense_id+'|'+x.id,assetHash(x.src)])):{}}]);
  }
  assert.equal(new Set(rows.map(r=>r.file)).size,rows.length);
- return {catalog:{version:1,source_sha256:sha,labels,rows,review_queue:db.review_queue||[],generated_at:new Date().toISOString()},details};
+ const appliedRequests=[...new Set(db.entries.flatMap(e=>[...variants(e).map(x=>x.picture_review?.request_id),...Object.values(e.workshop_decisions||{}).map(x=>x.request_id)]).filter(Boolean))];
+ return {catalog:{version:1,appliedRequests,source_sha256:sha,labels,rows,review_queue:db.review_queue||[],generated_at:new Date().toISOString()},details};
 }
 if(require.main===module){
  const out=process.argv[2];if(!out)throw Error('Output directory required');

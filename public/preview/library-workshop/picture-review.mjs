@@ -1,4 +1,4 @@
-import proposals from './picture-proposals.mjs';
+import proposals from './picture-proposals.mjs?v=2';
 
 const colors={красный:'#d64038',зелёный:'#66a440',жёлтый:'#ffd33d',синий:'#297ac0',белый:'#fff',оранжевый:'#ff922d',фиолетовый:'#9056b3',бежевый:'#ead3ad',разноцветный:'conic-gradient(#e55342,#ffdf40,#63b355,#489ce0,#e55342)'};
 const facets={color:'Цвет',shape:'Форма'};
@@ -22,6 +22,10 @@ export function initPictures({$,node,button,option,get,getDraft,save,remove,open
   const results=await Promise.allSettled(proposals.map(async p=>{
    const row=index.get(p.id);
    if(row?.lemma!==p.lemma||(row.meaning??null)!==p.meaning)throw Error('Слово изменилось');
+   const info=row.pictureKeys?.find(([sense,id])=>sense===p.target.sense_id&&id===p.target.variant_id);
+   if(info&&info[2]===p.target.asset_sha256&&info[3]===p.target.src&&!info[4]&&!info[5]&&Object.entries(p.value).every(([f,ids])=>ids.every(id=>index.get(id)?.facet===f&&!index.get(id)?.alias))){
+    return {...p,source_sha256:catalog.source_sha256,expect:null,prior:null};
+   }
    if(!cache.has(row.file))cache.set(row.file,get('entries/'+row.file));
    const d=await cache.get(row.file),t=p.target;
    const v=d.entry.illustrations?.senses?.find(s=>s.id===t.sense_id)?.variants?.find(x=>x.id===t.variant_id);

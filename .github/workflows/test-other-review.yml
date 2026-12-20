@@ -1,0 +1,64 @@
+name: Review queue validation
+on:
+  push:
+    branches: [library/other-review-20261221]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          node --test tests/library-workshop.test.cjs
+          node scripts/build-library-workshop.cjs /tmp/verification
+          cp -r /tmp/verification/entries ./
+          cp /tmp/verification/catalog.json .
+          pip install playwright
+          python -m http.server 8123 --bind 127.0.0.1 --directory public >/tmp/workshop-http.log 2>&1 &
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import json,collections
+          catalog=json.load(open('catalog.json'))
+          print('Tasks',collections.Counter(t['type'] for r in catalog['rows'] for t in r.get('suggestions',[])))
+          assert '2026-12-20T21-17-52-371Z-3ba4ef30' in catalog['appliedRequests']
+          with sync_playwright() as pw:
+           b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+           p=b.new_page(viewport={'width':1100,'height':800})
+           p.on('pageerror',lambda e: print(e))
+           p.route("https://raw.githubusercontent.com/**",lambda r:r.fulfill(path=r.request.url.split('workshop/')[-1],headers={'Access-Control-Allow-Origin':'*'}))
+           p.goto("http://127.0.0.1:8123/preview/library-workshop/#review")
+           p.set_default_timeout(12000)
+           def act(name):p.get_by_role('button',name=name,exact=True).first.click()
+           p.locator('#pictureReview .primary').wait_for()
+           print(p.locator('#pictureCount').inner_text())
+           assert p.locator('#pictureCount').inner_text()=='Осталось 100 из 100'
+           p.locator('#pictureReview .primary').click()
+           p.locator('#otherType').select_option('translation')
+           p.locator('#otherSearch').fill('watermelon')
+           print('Watermelon',p.locator('#queue').inner_text()[:250])
+           p.locator('#queue .primary').first.click()
+           p.locator('#otherSearch').fill('')
+           p.locator('#otherType').select_option('frame')
+           print('Frame',p.locator('#queue').inner_text()[:300])
+           p.locator('#queue .decline').first.click()
+           p.locator('#otherType').select_option('relation')
+           print('Relation',p.locator('#queue').inner_text()[:300])
+           p.locator('#queue').get_by_role('button',name='Изменить',exact=True).first.click()
+           p.locator('#queue textarea').fill('Редакторский вариант')
+           act('Принять изменения')
+           p.reload()
+           p.locator('#pictureReview .primary').wait_for()
+           p.locator('#otherState').select_option('done')
+           assert p.locator('#queue article').count()==3
+           json.dump(p.evaluate('JSON.parse(localStorage.getItem("zg-library-workshop-draft-v1")).draft'),open('ops.json','w'))
+           p.set_viewport_size({'width':390,'height':844})
+           print('width',p.evaluate('document.documentElement.scrollWidth'))
+           b.close()
+          PY
+          node -e 'require("fs").writeFileSync("/tmp/request.json",JSON.stringify({format:"zabavograd-workshop-request-v1",request_id:"local-test",operations:require("./ops.json")}))'
+          node scripts/apply-library-workshop.cjs /tmp/request.json /tmp/verified
+          node scripts/check-library-v2.cjs --candidate-dir /tmp/verified

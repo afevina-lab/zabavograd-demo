@@ -21,6 +21,12 @@
 #pictureReview .decline,#pictureError{color:#993f34}
 #review hr{border:0;border-top:1px solid var(--border)}
 @media(max-width:700px){#pictureReview{grid-template-columns:1fr;padding:12px}.picFrame img{height:170px}}
+#queue{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:14px;margin:18px 0}
+.decisionCard{background:white;border:1px solid var(--border);border-radius:14px;min-width:0;padding:16px;display:flex;flex-direction:column;overflow-wrap:anywhere;gap:12px}
+.decisionCard p{margin:0}.decisionCard .word{font-size:18px}.decisionCard .decline{color:#993f34}
+.proposalText{background:#edf6f1;border-radius:8px;padding:12px;margin-top:auto}
+.proposalText select,.proposalText textarea{width:100%;min-width:0}
+#otherReview select,#otherReview input{max-width:100%}
 </style></head>
 <body><header><h1>Забавоград · Библиотека</h1><span id="source" role="status">Загрузка…</span><div class="spacer"></div><button id="refresh">↻ Обновить данные</button><button id="drafts">Черновик (0)</button><button id="save" class="primary" disabled>Сохранить в GitHub</button></header>
 <main><nav class="tabs"><button data-tab="catalog" aria-pressed="true">Каталог</button><button data-tab="stats" aria-pressed="false">Статистика</button><button data-tab="review" aria-pressed="false">На проверку</button><button data-tab="speech" aria-pressed="false">Генератор речи</button></nav>
@@ -34,7 +40,13 @@
 <p id="pictureError" role="alert"></p>
 <div id="pictureList" aria-label="Рисунки"></div>
 <div id="pictureReview"></div>
-<hr><h2>Другие предложения</h2><p class="hint">Неоднозначные значения, внешние предложения, переводные кандидаты и фонетические предложения. Нажмите на слово для подробностей.</p><button id="reviewWords">Показать слова с предложениями</button><div id="queue"></div></section>
+<hr><section id="otherReview"><h2>Другие предложения</h2>
+<p class="hint">Проверьте каждый вариант отдельно. Нажмите на слово, чтобы увидеть рисунки и все вопросы к нему. Решения сохраняются в черновике. Принятые схемы и связи проходят отдельную проверку перед использованием в играх.</p>
+<div class="picButtons"><input type="search" id="otherSearch" placeholder="Найти слово или вариант" aria-label="Поиск предложений">
+<select id="otherType" aria-label="Раздел проверки"></select>
+<select id="otherState" aria-label="Статус проверки"><option value="pending">Ожидают</option><option value="done">В черновике</option></select>
+<button id="otherPrev">← Назад</button><span id="otherCount" role="status"></span><button id="otherNext">Далее →</button></div>
+<div id="queue"></div><button id="reviewWords">Показать слова в каталоге</button></section></section>
 <section id="speech" class="panel" hidden>
 <div class="speechHead"><div><h2>Словосочетания и предложения</h2><p class="hint">Конструктор по смысловым связям, грамматике и словоформам библиотеки. Готовые предложения не хранятся.</p></div><button id="speechReload">↻ Обновить генератор</button></div>
 <p id="speechSource" class="speechSource" role="status">Откройте вкладку для загрузки.</p>
@@ -63,4 +75,4 @@
 </section>
 </main><dialog id="detail"><div class="dialogHead"><h2 id="heading"></h2><button id="close">Закрыть ×</button></div><p id="identity" class="hint"></p><div id="detailBody"></div></dialog>
 <dialog id="draftDialog"><div class="dialogHead"><h2>Редакторские изменения</h2><button id="closeDraft">Закрыть ×</button></div><p class="notice">Изменения сохраняются в черновике браузера. Для сохранения между устройствами откройте форму GitHub и подтвердите коммит в ветку library/workshop-edits. Это заявки на внесение правок, не изменения опубликованной игры.</p><div id="draftList"></div><button id="copy">Копировать JSON</button> <button id="download">Скачать JSON</button> <button id="commit" class="primary">Открыть форму коммита</button><p><a id="savedLink" target="_blank" rel="noopener">Сохранённые заявки на GitHub</a></p></dialog>
-<script type="module" src="workshop.mjs?v=picture-review"></script></body></html>
+<script type="module" src="workshop.mjs?v=review-2"></script></body></html>
