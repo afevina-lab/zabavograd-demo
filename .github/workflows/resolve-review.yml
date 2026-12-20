@@ -30,4 +30,4 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           commit=$(git commit-tree "$(git write-tree)" -p 0c5a97dfbf53e4a10aa1269e3cf20fbf7f7d5ecc -m 'Review workshop translations, relations and phrase patterns')
           git diff --stat 0c5a97dfbf53e4a10aa1269e3cf20fbf7f7d5ecc "$commit" | tail
-          git push origin "$commit:refs/heads/library/resolved-20261221"
+          git push origin "$commit:refs/heads/library/screened-20261221"

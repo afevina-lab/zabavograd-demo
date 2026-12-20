@@ -35,8 +35,8 @@ for(const [key,[e,t]] of all){
 }
 for(const [id,l,old,val] of extra){
  const e=idx.get(id);assert.equal(e.translations[l].text,old);
- const review=(e.translation_repairs??={})[l]={by:'assistant',reason:'inflection_fragment',text:val};
- replace(e,l,val,review);count('repaired_fragments')
+ const review=(e.translation_repairs??={})[l]={by:'assistant',reason:old.startsWith('-')?'inflection_fragment':/ +[-+]/.test(old)?'inflection_annotation':'sense',text:val};
+ replace(e,l,val,review);count(review.reason)
 }
 for(const e of db.entries)assert.equal(tasks(e,idx).length,0,e.lemma);
 console.log(JSON.stringify(counts));
