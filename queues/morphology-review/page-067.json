@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-642a40bb0a134ae7404cb0bb",
+    "lemma": "фортепиано",
+    "weight": 49.6
+  },
+  {
     "id": "candidate-lex-9087bded046f5f36cfd7d45e",
     "lemma": "сдвинуть",
     "weight": 49.6
@@ -192,11 +197,6 @@
   {
     "id": "candidate-lex-7029c443ed28ebb229e82416",
     "lemma": "похвалить",
-    "weight": 49.3
-  },
-  {
-    "id": "candidate-lex-785b14cb9e40f0bcff706554",
-    "lemma": "трещина",
     "weight": 49.3
   }
 ]

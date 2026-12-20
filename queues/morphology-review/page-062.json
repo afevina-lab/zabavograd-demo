@@ -1,5 +1,10 @@
 [
   {
+    "id": "ru-home-20261105-e3e0c479",
+    "lemma": "гвоздь",
+    "weight": 50.7
+  },
+  {
     "id": "candidate-lex-073cc415074ec80fe7652dc1",
     "lemma": "полежать",
     "weight": 50.68
@@ -192,11 +197,6 @@
   {
     "id": "candidate-lex-0914df3e5aebd7b973aab316",
     "lemma": "зажигать",
-    "weight": 50.45
-  },
-  {
-    "id": "ru-action-20261109-0017",
-    "lemma": "выращивать",
     "weight": 50.45
   }
 ]

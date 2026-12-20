@@ -1,5 +1,10 @@
 [
   {
+    "id": "lex-v2-d0bcd0bbd0b0d0b4d0b5d0bdd0b5d186",
+    "lemma": "младенец",
+    "weight": 52.06
+  },
+  {
     "id": "candidate-lex-123c547b89a9b55583a16b16",
     "lemma": "выучить",
     "weight": 52
@@ -193,10 +198,5 @@
     "id": "candidate-lex-34c6c4c095588cac6d823be5",
     "lemma": "промолчать",
     "weight": 51.74
-  },
-  {
-    "id": "candidate-lex-40b0fd305b39b1d850239dc7",
-    "lemma": "соседний",
-    "weight": 51.7
   }
 ]

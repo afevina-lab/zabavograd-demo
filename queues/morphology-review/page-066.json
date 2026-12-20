@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-e98c356547018e05c7fb96ad",
+    "lemma": "понемногу",
+    "weight": 49.9
+  },
+  {
     "id": "candidate-lex-f7f3033dd8a0be43ad385fdb",
     "lemma": "грузовой",
     "weight": 49.9
@@ -192,11 +197,6 @@
   {
     "id": "candidate-lex-4fdc7b6baf417e7e6e514cba",
     "lemma": "путешественник",
-    "weight": 49.6
-  },
-  {
-    "id": "candidate-lex-642a40bb0a134ae7404cb0bb",
-    "lemma": "фортепиано",
     "weight": 49.6
   }
 ]

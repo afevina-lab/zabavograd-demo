@@ -1,5 +1,20 @@
 [
   {
+    "id": "ru-noun-20261109-0069",
+    "lemma": "поезд",
+    "weight": 69.5
+  },
+  {
+    "id": "ru-noun-extra-20261109-011",
+    "lemma": "печенье",
+    "weight": 69.5
+  },
+  {
+    "id": "candidate-lex-0831c43b9641159b42ada0e2",
+    "lemma": "добавить",
+    "weight": 69.44
+  },
+  {
     "id": "core-lex-42727d0c19c52baa7a1b68cd",
     "lemma": "вокруг",
     "weight": 69.44
@@ -183,20 +198,5 @@
     "id": "core-lex-52f007e35469cbcc0b3e24fd",
     "lemma": "кроме",
     "weight": 68.7
-  },
-  {
-    "id": "ru-action-20261109-0077",
-    "lemma": "купаться",
-    "weight": 68.7
-  },
-  {
-    "id": "ru-home-20261105-aad3efca",
-    "lemma": "одеяло",
-    "weight": 68.7
-  },
-  {
-    "id": "ru-action-20261109-0107",
-    "lemma": "носить",
-    "weight": 68.69
   }
 ]

@@ -1,5 +1,15 @@
 [
   {
+    "id": "useful-20261113-d18fd0bcd0b0",
+    "lemma": "яма",
+    "weight": 59.6
+  },
+  {
+    "id": "candidate-lex-37fc6c1583d15ed549fcbeaf",
+    "lemma": "хоккей",
+    "weight": 59.55
+  },
+  {
     "id": "ru-sem-20261105-f4d50744",
     "lemma": "сухой",
     "weight": 59.53
@@ -188,15 +198,5 @@
     "id": "candidate-lex-f40d303ef67a337a023165bd",
     "lemma": "лишний",
     "weight": 59.3
-  },
-  {
-    "id": "ru-plant-20261104-d0b2d0b8d188d0bdd18f",
-    "lemma": "вишня",
-    "weight": 59.3
-  },
-  {
-    "id": "candidate-lex-61505bfe9671aaf0a8e585e8",
-    "lemma": "отключить",
-    "weight": 59.26
   }
 ]

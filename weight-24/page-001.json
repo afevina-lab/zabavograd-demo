@@ -1,13 +1,13 @@
 [
   {
-    "id": "ru-plant-20261104-d0b1d0b0d0bdd0b0d0bd",
-    "lemma": "банан",
-    "weight": 58.77,
+    "id": "ru-home-20261105-94e8e871",
+    "lemma": "секатор",
+    "weight": 24,
     "kind": "word",
     "pos": "noun",
     "categories": [
-      "Растительный мир и грибы/Фрукты",
-      "Еда и напитки/Фрукты"
+      "Дом и быт/Инструменты/Садовые инструменты",
+      "Игры, творчество и увлечения/Инструменты/Садовые инструменты"
     ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
@@ -27,11 +27,11 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 5,
+      "total": 4,
       "by_type": {
-        "is_a": 1,
-        "part_of": 1,
-        "typically_has_property": 3
+        "typically_has_property": 1,
+        "possibly_has_property": 2,
+        "needs_tool": 1
       },
       "verified": 4,
       "suggested": 0
@@ -39,6 +39,6 @@
     "semantic_review_proposals": 0,
     "external_review_proposals": 0,
     "ambiguous_external_proposals": 0,
-    "illustrations": 1
+    "illustrations": 0
   }
 ]

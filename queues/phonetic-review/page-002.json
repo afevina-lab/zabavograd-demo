@@ -1,5 +1,25 @@
 [
   {
+    "id": "core-lex-99b209f7d0eb82d5ca3eb43f",
+    "lemma": "три",
+    "weight": 86.6
+  },
+  {
+    "id": "candidate-lex-e6fe3fd6d909444b68d58d0b",
+    "lemma": "спасибо",
+    "weight": 86.57
+  },
+  {
+    "id": "core-lex-3fecc134e5cb313a164bf1f2",
+    "lemma": "их",
+    "weight": 86.56
+  },
+  {
+    "id": "candidate-lex-551e4186460c1810ba274351",
+    "lemma": "почему",
+    "weight": 86.5
+  },
+  {
     "id": "ru-attr-20261109-158",
     "lemma": "утром",
     "weight": 86.5
@@ -22,6 +42,11 @@
   {
     "id": "ru-attr-20261109-160",
     "lemma": "ночью",
+    "weight": 86
+  },
+  {
+    "id": "ru-noun-20261109-0017",
+    "lemma": "сапог",
     "weight": 86
   },
   {
@@ -140,6 +165,11 @@
     "weight": 84
   },
   {
+    "id": "ru-noun-20261109-0018",
+    "lemma": "туфля",
+    "weight": 84
+  },
+  {
     "id": "candidate-lex-70cda900e8b428e45aa69069",
     "lemma": "мать",
     "weight": 83.9
@@ -168,35 +198,5 @@
     "id": "lex-v2-d0b3d0bbd0b0d0b7",
     "lemma": "глаз",
     "weight": 83.34
-  },
-  {
-    "id": "ru-attr-20261109-149",
-    "lemma": "здесь",
-    "weight": 83.23
-  },
-  {
-    "id": "candidate-lex-3491c7643f64420ab128c8ab",
-    "lemma": "привет",
-    "weight": 83.2
-  },
-  {
-    "id": "core-lex-359447a6b4f86498a325e25e",
-    "lemma": "что-то",
-    "weight": 83.15
-  },
-  {
-    "id": "ru-action-20261109-0031",
-    "lemma": "делать",
-    "weight": 83.1
-  },
-  {
-    "id": "ru-attr-20261109-128",
-    "lemma": "хорошо",
-    "weight": 83
-  },
-  {
-    "id": "lex-v2-d0b1d0b0d0b1d183d188d0bad0b0",
-    "lemma": "бабушка",
-    "weight": 82.95
   }
 ]

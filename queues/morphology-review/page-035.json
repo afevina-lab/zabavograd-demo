@@ -1,5 +1,15 @@
 [
   {
+    "id": "candidate-lex-1bce171053e70826ba34e5ee",
+    "lemma": "привязать",
+    "weight": 58.67
+  },
+  {
+    "id": "candidate-lex-ef597c7df2ecd3e131e68441",
+    "lemma": "поцелуй",
+    "weight": 58.66
+  },
+  {
     "id": "ru-gen-20261104-insect",
     "lemma": "насекомое",
     "weight": 58.66
@@ -187,16 +197,6 @@
   {
     "id": "candidate-lex-0a42a596a53441f6909543ac",
     "lemma": "ручной",
-    "weight": 58.3
-  },
-  {
-    "id": "candidate-lex-18a7f8a99b6fb60832e0f18c",
-    "lemma": "слегка",
-    "weight": 58.3
-  },
-  {
-    "id": "candidate-lex-71de5b9df8b3d05e6b2f2bad",
-    "lemma": "житель",
     "weight": 58.3
   }
 ]

@@ -150,11 +150,6 @@
     "weight": 88.9
   },
   {
-    "id": "candidate-lex-eaae08642881a3a6f335f342",
-    "lemma": "имя",
-    "weight": 88.53
-  },
-  {
     "id": "ru-new-20261102-0006",
     "lemma": "сегодня",
     "weight": 88.53
@@ -196,6 +191,11 @@
   },
   {
     "id": "core-lex-b3fd8a51adf5c5afc61cadbb",
+    "lemma": "ещё",
+    "weight": 86.9
+  },
+  {
+    "id": "ru-attr-20261109-169",
     "lemma": "ещё",
     "weight": 86.9
   }

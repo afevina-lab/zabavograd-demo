@@ -1,5 +1,20 @@
 [
   {
+    "id": "candidate-lex-0ff5637b0561b603c996375a",
+    "lemma": "широко",
+    "weight": 65.7
+  },
+  {
+    "id": "candidate-lex-cf7051709d4e739593ed4fe7",
+    "lemma": "привести",
+    "weight": 65.7
+  },
+  {
+    "id": "candidate-lex-dea86bdd4c9197eaf5cb889e",
+    "lemma": "недалеко",
+    "weight": 65.7
+  },
+  {
     "id": "ru-home-20261105-314a1d69",
     "lemma": "ноутбук",
     "weight": 65.7
@@ -183,20 +198,5 @@
     "id": "ru-gen-20261104-footwear",
     "lemma": "обувь",
     "weight": 65.2
-  },
-  {
-    "id": "candidate-lex-deb231156755f10ec1819e41",
-    "lemma": "прекратить",
-    "weight": 65.19
-  },
-  {
-    "id": "candidate-lex-80d418352d317e986308cd13",
-    "lemma": "течение",
-    "weight": 65.11
-  },
-  {
-    "id": "candidate-lex-23bc8573d4e6f6b03f55fbb1",
-    "lemma": "движение",
-    "weight": 65.1
   }
 ]

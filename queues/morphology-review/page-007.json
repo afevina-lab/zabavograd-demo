@@ -1,5 +1,30 @@
 [
   {
+    "id": "lex-v2-d0bad0bed188d0bad0b0",
+    "lemma": "кошка",
+    "weight": 74.34
+  },
+  {
+    "id": "candidate-lex-1156fd34ea74c15b19516c4f",
+    "lemma": "сразу",
+    "weight": 74.2
+  },
+  {
+    "id": "ru-action-20261109-0179",
+    "lemma": "рассказывать",
+    "weight": 74.2
+  },
+  {
+    "id": "ru-action-20261109-0001",
+    "lemma": "бегать",
+    "weight": 74.11
+  },
+  {
+    "id": "candidate-lex-9598c07fd2faa6df24011e56",
+    "lemma": "чисто",
+    "weight": 74.1
+  },
+  {
     "id": "candidate-lex-070536ff50d860525b16df28",
     "lemma": "съесть",
     "weight": 74.02
@@ -110,11 +135,6 @@
     "weight": 73.5
   },
   {
-    "id": "ru-plant-20261104-d18fd0b1d0bbd0bed0bad0be",
-    "lemma": "яблоко",
-    "weight": 73.42
-  },
-  {
     "id": "candidate-lex-1f84ae53fadb9f932b3f630b",
     "lemma": "мир",
     "weight": 73.4
@@ -178,25 +198,5 @@
     "id": "candidate-lex-48b29480a6acb79da283db1d",
     "lemma": "вернуться",
     "weight": 73.13
-  },
-  {
-    "id": "ru-gen-20261104-clothes",
-    "lemma": "одежда",
-    "weight": 73.11
-  },
-  {
-    "id": "candidate-lex-9cf46a66397524e3852c64b4",
-    "lemma": "обычно",
-    "weight": 73
-  },
-  {
-    "id": "core-lex-5a4aaa5a3655445b7b1ae9f2",
-    "lemma": "через",
-    "weight": 72.97
-  },
-  {
-    "id": "ru-action-20261109-0128",
-    "lemma": "писать",
-    "weight": 72.86
   }
 ]

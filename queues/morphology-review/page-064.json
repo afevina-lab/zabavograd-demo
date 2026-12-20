@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-eb737284f2781b7f7fb5905d",
+    "lemma": "ранить",
+    "weight": 50.16
+  },
+  {
     "id": "candidate-lex-1c801fabed621db20876faf6",
     "lemma": "плакат",
     "weight": 50.14
@@ -192,11 +197,6 @@
   {
     "id": "core-lex-65bd11b562f7529d4a2b4d02",
     "lemma": "так как",
-    "weight": 50
-  },
-  {
-    "id": "core-lex-717b0b83f7eac7e28f1e82de",
-    "lemma": "тринадцать",
     "weight": 50
   }
 ]

@@ -1,5 +1,15 @@
 [
   {
+    "id": "candidate-lex-2dd5ad713a3086835fe1f977",
+    "lemma": "пятно",
+    "weight": 55.4
+  },
+  {
+    "id": "candidate-lex-30f2361f789fef2b2d397201",
+    "lemma": "грубо",
+    "weight": 55.4
+  },
+  {
     "id": "candidate-lex-394b3f261831f06e0200f9e9",
     "lemma": "меняться",
     "weight": 55.4
@@ -42,11 +52,6 @@
   {
     "id": "ru-noun-20261109-0008",
     "lemma": "пальто",
-    "weight": 55.4
-  },
-  {
-    "id": "ru-noun-20261109-0017",
-    "lemma": "сапог",
     "weight": 55.4
   },
   {
@@ -192,11 +197,6 @@
   {
     "id": "lex-v2-d0bed185d0bed182d0bdd0b8d0ba",
     "lemma": "охотник",
-    "weight": 55.2
-  },
-  {
-    "id": "modular-noun-641eef361c1514d9b6c83401",
-    "lemma": "пузырь",
     "weight": 55.2
   }
 ]

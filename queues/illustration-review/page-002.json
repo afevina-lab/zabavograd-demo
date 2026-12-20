@@ -1,10 +1,5 @@
 [
   {
-    "id": "ru-attr-20261109-169",
-    "lemma": "ещё",
-    "weight": 86.9
-  },
-  {
     "id": "ru-attr-20261109-154",
     "lemma": "сейчас",
     "weight": 86.8
@@ -150,6 +145,16 @@
     "weight": 84
   },
   {
+    "id": "ru-noun-20261109-0018",
+    "lemma": "туфля",
+    "weight": 84
+  },
+  {
+    "id": "ru-service-verb-byt",
+    "lemma": "быть",
+    "weight": 84
+  },
+  {
     "id": "candidate-lex-70cda900e8b428e45aa69069",
     "lemma": "мать",
     "weight": 83.9
@@ -193,10 +198,5 @@
     "id": "ru-action-20261109-0031",
     "lemma": "делать",
     "weight": 83.1
-  },
-  {
-    "id": "core-lex-ab443dfb7bca7e4923c4b4c5",
-    "lemma": "из",
-    "weight": 83.04
   }
 ]

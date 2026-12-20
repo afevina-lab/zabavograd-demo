@@ -3,9 +3,9 @@
   "source": {
     "master": {
       "path": "generated V2 from modules",
-      "sha256": "f73bc682af111975867fcda45d58192edb182ecb0a59d6fef6199210f99044b5",
-      "git_blob": "7720fe9c3a3970cf7fc053cc393a0e0934bd7e73",
-      "bytes": 103959744,
+      "sha256": "772f0ba3c15c294b43a57f503cb87bc6f992aef57595b5d3e3d51e6e8a8c89f2",
+      "git_blob": "4aa5c2c8bfb062bbb4fca30eb977095c7bbd9e31",
+      "bytes": 111313009,
       "mode": "modules"
     },
     "syllables": {
@@ -28,7 +28,7 @@
     }
   },
   "entries": 4734,
-  "categories": 313,
+  "categories": 314,
   "relations": 4615,
   "page_size": 40,
   "pages": [
@@ -52,6 +52,13 @@
       "count": 1,
       "first_id": "core-lex-55ed4ff117e4b571c8331c06",
       "last_id": "core-lex-55ed4ff117e4b571c8331c06"
+    },
+    {
+      "file": "weight-96/page-001.json",
+      "weight": 96,
+      "count": 1,
+      "first_id": "ru-noun-20261109-0031",
+      "last_id": "ru-noun-20261109-0031"
     },
     {
       "file": "weight-95.8/page-001.json",
@@ -80,6 +87,13 @@
       "count": 1,
       "first_id": "ru-attr-20261109-150",
       "last_id": "ru-attr-20261109-150"
+    },
+    {
+      "file": "weight-95/page-001.json",
+      "weight": 95,
+      "count": 1,
+      "first_id": "ru-plant-20261104-d18fd0b1d0bbd0bed0bad0be",
+      "last_id": "ru-plant-20261104-d18fd0b1d0bbd0bed0bad0be"
     },
     {
       "file": "weight-94.29/page-001.json",
@@ -131,6 +145,13 @@
       "last_id": "lex-v2-d0bcd0b0d0bcd0b0"
     },
     {
+      "file": "weight-92/page-001.json",
+      "weight": 92,
+      "count": 1,
+      "first_id": "ru-noun-20261109-0030",
+      "last_id": "ru-noun-20261109-0030"
+    },
+    {
       "file": "weight-91.43/page-001.json",
       "weight": 91.43,
       "count": 1,
@@ -171,6 +192,13 @@
       "count": 2,
       "first_id": "core-lex-149f2a4fe2e919b2fd17a1a3",
       "last_id": "core-lex-db06f4eef11806ee1e919242"
+    },
+    {
+      "file": "weight-90/page-001.json",
+      "weight": 90,
+      "count": 1,
+      "first_id": "ru-plant-20261104-d0b1d0b0d0bdd0b0d0bd",
+      "last_id": "ru-plant-20261104-d0b1d0b0d0bdd0b0d0bd"
     },
     {
       "file": "weight-89.8/page-001.json",
@@ -217,9 +245,9 @@
     {
       "file": "weight-89/page-001.json",
       "weight": 89,
-      "count": 1,
+      "count": 2,
       "first_id": "core-lex-f1f8bd061d9c7c46a99b3022",
-      "last_id": "core-lex-f1f8bd061d9c7c46a99b3022"
+      "last_id": "ru-noun-20261109-0032"
     },
     {
       "file": "weight-88.9/page-001.json",
@@ -231,8 +259,8 @@
     {
       "file": "weight-88.53/page-001.json",
       "weight": 88.53,
-      "count": 2,
-      "first_id": "candidate-lex-eaae08642881a3a6f335f342",
+      "count": 1,
+      "first_id": "ru-new-20261102-0006",
       "last_id": "ru-new-20261102-0006"
     },
     {
@@ -350,9 +378,9 @@
     {
       "file": "weight-86/page-001.json",
       "weight": 86,
-      "count": 2,
+      "count": 3,
       "first_id": "core-lex-bf9bf81adb8ad6847b2d002b",
-      "last_id": "ru-attr-20261109-160"
+      "last_id": "ru-noun-20261109-0017"
     },
     {
       "file": "weight-85.9/page-001.json",
@@ -490,9 +518,9 @@
     {
       "file": "weight-84/page-001.json",
       "weight": 84,
-      "count": 1,
+      "count": 3,
       "first_id": "candidate-lex-ede3fa28ee9400826ca0eb40",
-      "last_id": "candidate-lex-ede3fa28ee9400826ca0eb40"
+      "last_id": "ru-service-verb-byt"
     },
     {
       "file": "weight-83.9/page-001.json",
@@ -581,9 +609,9 @@
     {
       "file": "weight-82.9/page-001.json",
       "weight": 82.9,
-      "count": 2,
+      "count": 1,
       "first_id": "core-lex-dbb4382ac6ed2ff389263e68",
-      "last_id": "ru-r-extra-025"
+      "last_id": "core-lex-dbb4382ac6ed2ff389263e68"
     },
     {
       "file": "weight-82.7/page-001.json",
@@ -1153,13 +1181,6 @@
       "last_id": "lex-v2-d0bad0bed182"
     },
     {
-      "file": "weight-77.22/page-001.json",
-      "weight": 77.22,
-      "count": 1,
-      "first_id": "ru-noun-20261109-0031",
-      "last_id": "ru-noun-20261109-0031"
-    },
-    {
       "file": "weight-77.2/page-001.json",
       "weight": 77.2,
       "count": 4,
@@ -1559,13 +1580,6 @@
       "last_id": "ru-attr-20261109-167"
     },
     {
-      "file": "weight-74.5/page-001.json",
-      "weight": 74.5,
-      "count": 1,
-      "first_id": "ru-r-017",
-      "last_id": "ru-r-017"
-    },
-    {
       "file": "weight-74.47/page-001.json",
       "weight": 74.47,
       "count": 1,
@@ -1638,9 +1652,9 @@
     {
       "file": "weight-74/page-001.json",
       "weight": 74,
-      "count": 3,
+      "count": 4,
       "first_id": "candidate-lex-1ca316ae0e3db3cac692f0b6",
-      "last_id": "ru-home-20261105-83f6f264"
+      "last_id": "ru-r-extra-025"
     },
     {
       "file": "weight-73.9/page-001.json",
@@ -1727,13 +1741,6 @@
       "last_id": "ru-noun-20261109-0079"
     },
     {
-      "file": "weight-73.42/page-001.json",
-      "weight": 73.42,
-      "count": 1,
-      "first_id": "ru-plant-20261104-d18fd0b1d0bbd0bed0bad0be",
-      "last_id": "ru-plant-20261104-d18fd0b1d0bbd0bed0bad0be"
-    },
-    {
       "file": "weight-73.4/page-001.json",
       "weight": 73.4,
       "count": 3,
@@ -1799,9 +1806,9 @@
     {
       "file": "weight-73/page-001.json",
       "weight": 73,
-      "count": 1,
+      "count": 2,
       "first_id": "candidate-lex-9cf46a66397524e3852c64b4",
-      "last_id": "candidate-lex-9cf46a66397524e3852c64b4"
+      "last_id": "image-pack-20261204-teremok"
     },
     {
       "file": "weight-72.97/page-001.json",
@@ -2005,13 +2012,6 @@
       "count": 4,
       "first_id": "candidate-lex-df10246684a89357ff9d05e2",
       "last_id": "ru-action-20261109-0224"
-    },
-    {
-      "file": "weight-71.77/page-001.json",
-      "weight": 71.77,
-      "count": 1,
-      "first_id": "ru-noun-20261109-0030",
-      "last_id": "ru-noun-20261109-0030"
     },
     {
       "file": "weight-71.75/page-001.json",
@@ -2380,9 +2380,23 @@
     {
       "file": "weight-70/page-001.json",
       "weight": 70,
-      "count": 5,
+      "count": 40,
       "first_id": "candidate-lex-e91eb7e00bfb68af6d54c6d9",
-      "last_id": "ru-noun-20261109-0084"
+      "last_id": "ru-speech-name-62633b384608108b739eccf5"
+    },
+    {
+      "file": "weight-70/page-002.json",
+      "weight": 70,
+      "count": 40,
+      "first_id": "ru-speech-name-6acdbb9bcd3bb048972d27b8",
+      "last_id": "ru-speech-name-fa6586622c1f6288c6cd98b9"
+    },
+    {
+      "file": "weight-70/page-003.json",
+      "weight": 70,
+      "count": 5,
+      "first_id": "ru-speech-name-fad611f0385f716f32f6b137",
+      "last_id": "ru-speech-name-fef80f57fce277025612af18"
     },
     {
       "file": "weight-69.96/page-001.json",
@@ -2807,9 +2821,9 @@
     {
       "file": "weight-68/page-001.json",
       "weight": 68,
-      "count": 1,
+      "count": 2,
       "first_id": "candidate-lex-1d831d07306db1735ace6325",
-      "last_id": "candidate-lex-1d831d07306db1735ace6325"
+      "last_id": "ru-r-017"
     },
     {
       "file": "weight-67.94/page-001.json",
@@ -3265,13 +3279,6 @@
       "count": 5,
       "first_id": "candidate-lex-b8285b109fdc0e95aa318bd1",
       "last_id": "ru-r-add-d184d180d183d0bad182"
-    },
-    {
-      "file": "weight-66.13/page-001.json",
-      "weight": 66.13,
-      "count": 1,
-      "first_id": "ru-r-extra-008",
-      "last_id": "ru-r-extra-008"
     },
     {
       "file": "weight-66.11/page-001.json",
@@ -3864,9 +3871,9 @@
     {
       "file": "weight-64/page-001.json",
       "weight": 64,
-      "count": 2,
+      "count": 3,
       "first_id": "candidate-lex-ecf59c427cbc3c37a520b7e3",
-      "last_id": "image-pack-20261114-398c2abb61a2"
+      "last_id": "image-pack-20261204-semena"
     },
     {
       "file": "weight-63.99/page-001.json",
@@ -4354,9 +4361,9 @@
     {
       "file": "weight-62.41/page-001.json",
       "weight": 62.41,
-      "count": 2,
+      "count": 1,
       "first_id": "image-pack-20261209-form-a6b60bfa86709fc90c8e",
-      "last_id": "ru-noun-20261109-0032"
+      "last_id": "image-pack-20261209-form-a6b60bfa86709fc90c8e"
     },
     {
       "file": "weight-62.4/page-001.json",
@@ -4473,9 +4480,9 @@
     {
       "file": "weight-62/page-001.json",
       "weight": 62,
-      "count": 11,
+      "count": 12,
       "first_id": "candidate-lex-2d1009247aae5496ea176713",
-      "last_id": "ru-r-extra-006"
+      "last_id": "ru-r-extra-008"
     },
     {
       "file": "weight-61.99/page-001.json",
@@ -5082,9 +5089,9 @@
     {
       "file": "weight-60/page-001.json",
       "weight": 60,
-      "count": 8,
+      "count": 39,
       "first_id": "candidate-lex-26cd431a1c3f2b1aa323016e",
-      "last_id": "ru-r-090"
+      "last_id": "ru-speech-name-f19979010b147869d2c48e94"
     },
     {
       "file": "weight-59.96/page-001.json",
@@ -5439,7 +5446,7 @@
     {
       "file": "weight-59/page-001.json",
       "weight": 59,
-      "count": 15,
+      "count": 16,
       "first_id": "candidate-lex-0aeadb7847482c657f195647",
       "last_id": "ru-r-extra-020"
     },
@@ -5512,13 +5519,6 @@
       "count": 5,
       "first_id": "candidate-lex-2bdf7738a0064d7ac3936a09",
       "last_id": "ru-attr-20261109-036"
-    },
-    {
-      "file": "weight-58.77/page-001.json",
-      "weight": 58.77,
-      "count": 1,
-      "first_id": "ru-plant-20261104-d0b1d0b0d0bdd0b0d0bd",
-      "last_id": "ru-plant-20261104-d0b1d0b0d0bdd0b0d0bd"
     },
     {
       "file": "weight-58.76/page-001.json",
@@ -6720,7 +6720,7 @@
     {
       "file": "weight-55.4/page-001.json",
       "weight": 55.4,
-      "count": 13,
+      "count": 12,
       "first_id": "candidate-lex-2dd5ad713a3086835fe1f977",
       "last_id": "ru-plant-20261104-d0bed0b4d183d0b2d0b0d0bdd187d0b8d0ba"
     },
@@ -6832,9 +6832,9 @@
     {
       "file": "weight-55/page-001.json",
       "weight": 55,
-      "count": 10,
+      "count": 30,
       "first_id": "candidate-lex-0fa7d3ff63b474713b484f61",
-      "last_id": "ru-sem-20261105-7d0cd70c"
+      "last_id": "ru-speech-name-e7690053d1ea703e23e426f2"
     },
     {
       "file": "weight-54.99/page-001.json",
@@ -9065,7 +9065,7 @@
     {
       "file": "weight-49/page-001.json",
       "weight": 49,
-      "count": 10,
+      "count": 11,
       "first_id": "candidate-lex-41e3a2fdfeadbb0175bcb1e8",
       "last_id": "ru-r-add-d181d0b0d182d183d180d0bd"
     },
@@ -9464,9 +9464,9 @@
     {
       "file": "weight-47.7/page-001.json",
       "weight": 47.7,
-      "count": 9,
+      "count": 8,
       "first_id": "candidate-lex-13257e93a52c5fcc55784fa9",
-      "last_id": "ru-noun-20261109-0018"
+      "last_id": "ru-action-20261109-0068"
     },
     {
       "file": "weight-47.69/page-001.json",
@@ -10948,7 +10948,7 @@
     {
       "file": "weight-43/page-001.json",
       "weight": 43,
-      "count": 4,
+      "count": 5,
       "first_id": "candidate-lex-1c409ea21a8e1f7d0a7e0241",
       "last_id": "lex-v2-d182d180d0b5d0b2d0bed0b3d0b0"
     },
@@ -11263,7 +11263,7 @@
     {
       "file": "weight-42/page-001.json",
       "weight": 42,
-      "count": 4,
+      "count": 5,
       "first_id": "lex-v2-d0bfd0b8d182d0bed0bd",
       "last_id": "ru-action-20261109-0177"
     },
@@ -12766,6 +12766,13 @@
       "last_id": "lex-v2-d182d0bbd18f"
     },
     {
+      "file": "weight-28/page-001.json",
+      "weight": 28,
+      "count": 1,
+      "first_id": "image-pack-20261204-mumiya",
+      "last_id": "image-pack-20261204-mumiya"
+    },
+    {
       "file": "weight-27.9/page-001.json",
       "weight": 27.9,
       "count": 2,
@@ -13032,6 +13039,13 @@
       "last_id": "modular-noun-7c822f029bc5f33aa9626db9"
     },
     {
+      "file": "weight-24/page-001.json",
+      "weight": 24,
+      "count": 1,
+      "first_id": "ru-home-20261105-94e8e871",
+      "last_id": "ru-home-20261105-94e8e871"
+    },
+    {
       "file": "weight-23.7/page-001.json",
       "weight": 23.7,
       "count": 1,
@@ -13079,6 +13093,13 @@
       "count": 1,
       "first_id": "ru-home-20261105-8224c0b5",
       "last_id": "ru-home-20261105-8224c0b5"
+    },
+    {
+      "file": "weight-23/page-001.json",
+      "weight": 23,
+      "count": 1,
+      "first_id": "image-pack-20261204-faraon",
+      "last_id": "image-pack-20261204-faraon"
     },
     {
       "file": "weight-22.79/page-001.json",
@@ -13170,6 +13191,13 @@
       "count": 1,
       "first_id": "ru-plant-20261104-d0b1d180d0bed0bad0bad0bed0bbd0b8",
       "last_id": "ru-plant-20261104-d0b1d180d0bed0bad0bad0bed0bbd0b8"
+    },
+    {
+      "file": "weight-21/page-001.json",
+      "weight": 21,
+      "count": 1,
+      "first_id": "ru-plant-20261104-d0bfd0b0d182d0b8d181d181d0bed0bd",
+      "last_id": "ru-plant-20261104-d0bfd0b0d182d0b8d181d181d0bed0bd"
     },
     {
       "file": "weight-20.3/page-001.json",
@@ -13569,44 +13597,19 @@
       "count": 1,
       "first_id": "ru-plant-20261104-d0b1d0b0d180d185d0b0d182d186d18b",
       "last_id": "ru-plant-20261104-d0b1d0b0d180d185d0b0d182d186d18b"
-    },
-    {
-      "file": "weight-0/page-001.json",
-      "weight": 0,
-      "count": 40,
-      "first_id": "image-pack-20261204-faraon",
-      "last_id": "ru-speech-name-2184253fc46764c9f70042af"
-    },
-    {
-      "file": "weight-0/page-002.json",
-      "weight": 0,
-      "count": 40,
-      "first_id": "ru-speech-name-21a7d5ff4580430b9e55a41c",
-      "last_id": "ru-speech-name-8924313d4a55a037316424fa"
-    },
-    {
-      "file": "weight-0/page-003.json",
-      "weight": 0,
-      "count": 40,
-      "first_id": "ru-speech-name-8d1012596dfdec5f3bf9f1ba",
-      "last_id": "ru-speech-name-de1d299d33f963016afaf698"
-    },
-    {
-      "file": "weight-0/page-004.json",
-      "weight": 0,
-      "count": 21,
-      "first_id": "ru-speech-name-df4e31a6a364c001d21e4c61",
-      "last_id": "ru-speech-name-fef80f57fce277025612af18"
     }
   ],
   "weights": {
-    "0": 141,
     "9": 1,
     "12": 2,
     "16": 1,
+    "21": 1,
+    "23": 1,
+    "24": 1,
     "25": 2,
     "26": 1,
     "27": 9,
+    "28": 1,
     "29": 1,
     "30": 25,
     "33": 1,
@@ -13618,49 +13621,53 @@
     "39": 17,
     "40": 3,
     "41": 5,
-    "42": 4,
-    "43": 4,
+    "42": 5,
+    "43": 5,
     "44": 8,
     "45": 9,
     "46": 8,
     "47": 8,
     "48": 19,
-    "49": 10,
+    "49": 11,
     "50": 55,
     "51": 11,
     "52": 7,
     "53": 9,
     "54": 6,
-    "55": 10,
+    "55": 30,
     "56": 9,
     "57": 12,
     "58": 5,
-    "59": 15,
-    "60": 8,
+    "59": 16,
+    "60": 39,
     "61": 7,
-    "62": 11,
+    "62": 12,
     "63": 3,
-    "64": 2,
+    "64": 3,
     "65": 4,
     "66": 2,
     "67": 6,
-    "68": 1,
+    "68": 2,
     "69": 1,
-    "70": 5,
+    "70": 85,
     "71": 7,
     "72": 2,
-    "73": 1,
-    "74": 3,
+    "73": 2,
+    "74": 4,
     "75": 3,
     "76": 2,
     "77": 1,
     "78": 2,
     "79": 1,
     "83": 1,
-    "84": 1,
+    "84": 3,
     "85": 2,
-    "86": 2,
-    "89": 1,
+    "86": 3,
+    "89": 2,
+    "90": 1,
+    "92": 1,
+    "95": 1,
+    "96": 1,
     "0.1": 1,
     "1.5": 1,
     "1.7": 1,
@@ -14212,7 +14219,7 @@
     "47.64": 1,
     "47.65": 2,
     "47.69": 1,
-    "47.7": 9,
+    "47.7": 8,
     "47.71": 1,
     "47.72": 2,
     "47.73": 1,
@@ -14596,7 +14603,7 @@
     "55.33": 2,
     "55.35": 2,
     "55.39": 1,
-    "55.4": 13,
+    "55.4": 12,
     "55.43": 2,
     "55.46": 2,
     "55.49": 1,
@@ -14765,7 +14772,6 @@
     "58.74": 1,
     "58.75": 1,
     "58.76": 1,
-    "58.77": 1,
     "58.8": 5,
     "58.83": 1,
     "58.85": 2,
@@ -14929,7 +14935,7 @@
     "62.34": 1,
     "62.36": 2,
     "62.4": 5,
-    "62.41": 2,
+    "62.41": 1,
     "62.42": 1,
     "62.43": 1,
     "62.46": 2,
@@ -15080,7 +15086,6 @@
     "66.05": 1,
     "66.1": 9,
     "66.11": 1,
-    "66.13": 1,
     "66.2": 5,
     "66.21": 1,
     "66.28": 2,
@@ -15257,7 +15262,6 @@
     "71.7": 3,
     "71.73": 2,
     "71.75": 1,
-    "71.77": 1,
     "71.8": 4,
     "71.81": 1,
     "71.88": 1,
@@ -15295,7 +15299,6 @@
     "73.32": 1,
     "73.36": 1,
     "73.4": 3,
-    "73.42": 1,
     "73.5": 2,
     "73.6": 5,
     "73.64": 1,
@@ -15318,7 +15321,6 @@
     "74.4": 5,
     "74.46": 2,
     "74.47": 1,
-    "74.5": 1,
     "74.6": 3,
     "74.61": 2,
     "74.64": 1,
@@ -15373,7 +15375,6 @@
     "77.07": 1,
     "77.1": 2,
     "77.2": 4,
-    "77.22": 1,
     "77.23": 1,
     "77.29": 1,
     "77.3": 3,
@@ -15455,7 +15456,7 @@
     "82.52": 1,
     "82.64": 1,
     "82.7": 1,
-    "82.9": 2,
+    "82.9": 1,
     "82.95": 1,
     "83.04": 1,
     "83.1": 1,
@@ -15501,7 +15502,7 @@
     "87.7": 2,
     "88.27": 1,
     "88.4": 1,
-    "88.53": 2,
+    "88.53": 1,
     "88.9": 1,
     "89.1": 1,
     "89.18": 1,
@@ -15573,11 +15574,11 @@
     },
     "selection": {
       "entries": 4734,
-      "value_bytes": 4857495
+      "value_bytes": 4871210
     },
     "categories": {
       "entries": 4734,
-      "value_bytes": 805086
+      "value_bytes": 813146
     },
     "phonetic_tags": {
       "entries": 4734,
@@ -15585,7 +15586,7 @@
     },
     "morphology": {
       "entries": 4734,
-      "value_bytes": 19851953
+      "value_bytes": 22895257
     },
     "illustrations": {
       "entries": 4734,
@@ -15625,7 +15626,7 @@
     },
     "workshop_decisions": {
       "entries": 461,
-      "value_bytes": 974729
+      "value_bytes": 985421
     },
     "translation_repairs": {
       "entries": 309,
@@ -15681,7 +15682,7 @@
     },
     "speech_name": {
       "entries": 130,
-      "value_bytes": 12102
+      "value_bytes": 18862
     }
   },
   "syllable_index_fresh": false,
@@ -15690,7 +15691,6 @@
     "phonetic-gaps": {
       "count": 171,
       "by_weight": {
-        "0": 2,
         "27": 2,
         "39": 4,
         "45": 1,
@@ -15699,8 +15699,9 @@
         "50": 20,
         "52": 1,
         "59": 2,
-        "60": 1,
+        "60": 2,
         "62": 1,
+        "64": 1,
         "86": 1,
         "89": 1,
         "18.5": 1,
@@ -15843,13 +15844,16 @@
     "phonetic-review": {
       "count": 4544,
       "by_weight": {
-        "0": 138,
         "9": 1,
         "12": 2,
         "16": 1,
+        "21": 1,
+        "23": 1,
+        "24": 1,
         "25": 2,
         "26": 1,
         "27": 7,
+        "28": 1,
         "29": 1,
         "30": 10,
         "33": 1,
@@ -15860,48 +15864,53 @@
         "39": 13,
         "40": 3,
         "41": 5,
-        "42": 4,
-        "43": 4,
+        "42": 5,
+        "43": 5,
         "44": 8,
         "45": 8,
         "46": 8,
         "47": 8,
         "48": 18,
-        "49": 9,
+        "49": 10,
         "50": 35,
         "51": 11,
         "52": 6,
         "53": 9,
         "54": 6,
-        "55": 9,
+        "55": 29,
         "56": 9,
         "57": 12,
         "58": 5,
-        "59": 13,
-        "60": 7,
+        "59": 14,
+        "60": 37,
         "61": 7,
-        "62": 10,
+        "62": 11,
         "63": 3,
         "64": 2,
         "65": 4,
         "66": 2,
         "67": 6,
-        "68": 1,
+        "68": 2,
         "69": 1,
-        "70": 5,
+        "70": 85,
         "71": 7,
         "72": 2,
-        "73": 1,
-        "74": 3,
+        "73": 2,
+        "74": 4,
         "75": 2,
         "76": 2,
         "77": 1,
         "78": 2,
         "79": 1,
         "83": 1,
-        "84": 1,
+        "84": 2,
         "85": 2,
-        "86": 1,
+        "86": 2,
+        "89": 1,
+        "90": 1,
+        "92": 1,
+        "95": 1,
+        "96": 1,
         "0.1": 1,
         "1.5": 1,
         "1.7": 1,
@@ -16448,7 +16457,7 @@
         "47.64": 1,
         "47.65": 2,
         "47.69": 1,
-        "47.7": 9,
+        "47.7": 8,
         "47.71": 1,
         "47.72": 2,
         "47.73": 1,
@@ -16829,7 +16838,7 @@
         "55.33": 2,
         "55.35": 2,
         "55.39": 1,
-        "55.4": 13,
+        "55.4": 12,
         "55.43": 2,
         "55.46": 2,
         "55.49": 1,
@@ -16995,7 +17004,6 @@
         "58.74": 1,
         "58.75": 1,
         "58.76": 1,
-        "58.77": 1,
         "58.8": 5,
         "58.83": 1,
         "58.85": 2,
@@ -17155,7 +17163,6 @@
         "62.34": 1,
         "62.36": 2,
         "62.4": 5,
-        "62.41": 1,
         "62.42": 1,
         "62.46": 2,
         "62.47": 1,
@@ -17303,7 +17310,6 @@
         "66.05": 1,
         "66.1": 9,
         "66.11": 1,
-        "66.13": 1,
         "66.2": 5,
         "66.21": 1,
         "66.28": 2,
@@ -17470,7 +17476,6 @@
         "71.7": 3,
         "71.73": 2,
         "71.75": 1,
-        "71.77": 1,
         "71.8": 4,
         "71.81": 1,
         "71.9": 1,
@@ -17505,7 +17510,6 @@
         "73.32": 1,
         "73.36": 1,
         "73.4": 3,
-        "73.42": 1,
         "73.5": 2,
         "73.6": 5,
         "73.64": 1,
@@ -17528,7 +17532,6 @@
         "74.4": 5,
         "74.46": 2,
         "74.47": 1,
-        "74.5": 1,
         "74.6": 3,
         "74.61": 2,
         "74.64": 1,
@@ -17580,7 +17583,6 @@
         "77.07": 1,
         "77.1": 2,
         "77.2": 4,
-        "77.22": 1,
         "77.23": 1,
         "77.29": 1,
         "77.3": 3,
@@ -17651,7 +17653,7 @@
         "82.52": 1,
         "82.64": 1,
         "82.7": 1,
-        "82.9": 2,
+        "82.9": 1,
         "82.95": 1,
         "83.1": 1,
         "83.15": 1,
@@ -17693,7 +17695,7 @@
         "87.6": 1,
         "87.7": 2,
         "88.4": 1,
-        "88.53": 2,
+        "88.53": 1,
         "88.9": 1,
         "89.1": 1,
         "89.18": 1,
@@ -18183,11 +18185,18 @@
     "morphology-gaps": {
       "count": 145,
       "by_weight": {
-        "0": 8,
+        "23": 1,
+        "28": 1,
+        "42": 1,
+        "43": 1,
         "48": 2,
+        "49": 1,
         "59": 1,
+        "60": 1,
         "62": 1,
+        "64": 1,
         "72": 1,
+        "73": 1,
         "1.7": 1,
         "18.6": 1,
         "24.04": 1,
@@ -18318,10 +18327,11 @@
     "morphology-review": {
       "count": 3889,
       "by_weight": {
-        "0": 2,
         "9": 1,
         "12": 1,
         "16": 1,
+        "21": 1,
+        "24": 1,
         "25": 2,
         "26": 1,
         "27": 8,
@@ -18351,7 +18361,7 @@
         "56": 9,
         "57": 9,
         "58": 4,
-        "59": 12,
+        "59": 13,
         "60": 6,
         "61": 7,
         "62": 7,
@@ -18372,10 +18382,14 @@
         "77": 1,
         "78": 2,
         "79": 1,
-        "84": 1,
+        "84": 2,
         "85": 1,
-        "86": 1,
-        "89": 1,
+        "86": 2,
+        "89": 2,
+        "90": 1,
+        "92": 1,
+        "95": 1,
+        "96": 1,
         "0.1": 1,
         "1.5": 1,
         "1.8": 1,
@@ -18852,7 +18866,7 @@
         "47.64": 1,
         "47.65": 1,
         "47.69": 1,
-        "47.7": 9,
+        "47.7": 8,
         "47.71": 1,
         "47.72": 2,
         "47.73": 1,
@@ -19216,7 +19230,7 @@
         "55.33": 2,
         "55.35": 1,
         "55.39": 1,
-        "55.4": 13,
+        "55.4": 12,
         "55.43": 2,
         "55.46": 2,
         "55.49": 1,
@@ -19374,7 +19388,6 @@
         "58.68": 1,
         "58.7": 9,
         "58.74": 1,
-        "58.77": 1,
         "58.8": 3,
         "58.83": 1,
         "58.85": 2,
@@ -19525,7 +19538,6 @@
         "62.34": 1,
         "62.36": 2,
         "62.4": 5,
-        "62.41": 1,
         "62.42": 1,
         "62.43": 1,
         "62.46": 2,
@@ -19815,7 +19827,6 @@
         "71.7": 2,
         "71.73": 2,
         "71.75": 1,
-        "71.77": 1,
         "71.8": 4,
         "71.81": 1,
         "71.88": 1,
@@ -19846,7 +19857,6 @@
         "73.3": 4,
         "73.32": 1,
         "73.4": 3,
-        "73.42": 1,
         "73.5": 2,
         "73.6": 4,
         "73.67": 1,
@@ -19911,7 +19921,6 @@
         "77.07": 1,
         "77.1": 1,
         "77.2": 4,
-        "77.22": 1,
         "77.23": 1,
         "77.29": 1,
         "77.3": 3,
@@ -20020,7 +20029,7 @@
         "87.7": 2,
         "88.27": 1,
         "88.4": 1,
-        "88.53": 2,
+        "88.53": 1,
         "88.9": 1,
         "89.1": 1,
         "89.18": 1,
@@ -20449,9 +20458,9 @@
       ]
     },
     "category-review": {
-      "count": 137,
+      "count": 7,
       "by_weight": {
-        "0": 131,
+        "84": 1,
         "45.2": 1,
         "53.8": 1,
         "56.84": 1,
@@ -20462,29 +20471,18 @@
       "pages": [
         {
           "file": "queues/category-review/page-001.json",
-          "count": 40
-        },
-        {
-          "file": "queues/category-review/page-002.json",
-          "count": 40
-        },
-        {
-          "file": "queues/category-review/page-003.json",
-          "count": 40
-        },
-        {
-          "file": "queues/category-review/page-004.json",
-          "count": 17
+          "count": 7
         }
       ]
     },
     "illustration-review": {
       "count": 3987,
       "by_weight": {
-        "0": 133,
         "9": 1,
         "12": 1,
         "16": 1,
+        "21": 1,
+        "24": 1,
         "25": 1,
         "26": 1,
         "27": 9,
@@ -20510,12 +20508,12 @@
         "52": 6,
         "53": 9,
         "54": 5,
-        "55": 9,
+        "55": 29,
         "56": 8,
         "57": 9,
         "58": 4,
-        "59": 12,
-        "60": 7,
+        "59": 13,
+        "60": 37,
         "61": 7,
         "62": 7,
         "63": 2,
@@ -20524,7 +20522,7 @@
         "66": 2,
         "67": 5,
         "68": 1,
-        "70": 3,
+        "70": 83,
         "71": 4,
         "72": 1,
         "73": 1,
@@ -20534,7 +20532,7 @@
         "77": 1,
         "78": 2,
         "83": 1,
-        "84": 1,
+        "84": 3,
         "85": 2,
         "86": 2,
         "89": 1,
@@ -21015,7 +21013,7 @@
         "47.64": 1,
         "47.65": 2,
         "47.69": 1,
-        "47.7": 9,
+        "47.7": 8,
         "47.71": 1,
         "47.72": 2,
         "47.73": 1,
@@ -22160,7 +22158,7 @@
         "87.6": 1,
         "87.7": 2,
         "88.27": 1,
-        "88.53": 2,
+        "88.53": 1,
         "88.9": 1,
         "89.1": 1,
         "89.18": 1,
@@ -22623,6 +22621,9 @@
         "72": 1,
         "76": 1,
         "77": 1,
+        "89": 1,
+        "92": 1,
+        "96": 1,
         "18.16": 1,
         "18.2": 1,
         "21.22": 1,
@@ -22814,7 +22815,6 @@
         "62.2": 1,
         "62.21": 1,
         "62.4": 1,
-        "62.41": 1,
         "62.46": 1,
         "62.49": 1,
         "62.5": 1,
@@ -22915,7 +22915,6 @@
         "71.46": 1,
         "71.56": 1,
         "71.73": 1,
-        "71.77": 1,
         "71.8": 1,
         "71.91": 1,
         "72.52": 1,
@@ -22941,7 +22940,6 @@
         "76.6": 1,
         "76.84": 1,
         "77.2": 1,
-        "77.22": 1,
         "77.29": 1,
         "77.3": 1,
         "77.75": 1,

@@ -1,5 +1,35 @@
 [
   {
+    "id": "image-pack-20261204-prizrak",
+    "lemma": "призрак",
+    "weight": 43
+  },
+  {
+    "id": "modular-noun-a905fe14867ee0e390d67776",
+    "lemma": "хлопушка",
+    "weight": 42.45
+  },
+  {
+    "id": "modular-noun-0b190d37bf3b7636dc917b41",
+    "lemma": "мопед",
+    "weight": 42
+  },
+  {
+    "id": "candidate-lex-40f8e6cf17f672d92c3cf591",
+    "lemma": "разлив",
+    "weight": 41.7
+  },
+  {
+    "id": "modular-noun-7cf94eaacaee97f59973dc0b",
+    "lemma": "фундук",
+    "weight": 41.7
+  },
+  {
+    "id": "sense-fd94d12ac9b47e7a82e1934c",
+    "lemma": "разлив",
+    "weight": 41.7
+  },
+  {
     "id": "modular-noun-217fa794c9951fbda0e62395",
     "lemma": "подошва",
     "weight": 40.73
@@ -60,6 +90,11 @@
     "weight": 29.8
   },
   {
+    "id": "image-pack-20261204-mumiya",
+    "lemma": "мумия",
+    "weight": 28
+  },
+  {
     "id": "modular-noun-28df67a1f31c4f3c25676f37",
     "lemma": "поилка",
     "weight": 27.9
@@ -75,6 +110,11 @@
     "weight": 24.04
   },
   {
+    "id": "image-pack-20261204-faraon",
+    "lemma": "фараон",
+    "weight": 23
+  },
+  {
     "id": "modular-noun-8ff85ede1dcfddd9d933193d",
     "lemma": "лежанка",
     "weight": 18.6
@@ -83,45 +123,5 @@
     "id": "modular-noun-f575b2da80a798b9cc83e367",
     "lemma": "манжета",
     "weight": 1.7
-  },
-  {
-    "id": "image-pack-20261204-faraon",
-    "lemma": "фараон",
-    "weight": 0
-  },
-  {
-    "id": "image-pack-20261204-mumiya",
-    "lemma": "мумия",
-    "weight": 0
-  },
-  {
-    "id": "image-pack-20261204-prividenie",
-    "lemma": "привидение",
-    "weight": 0
-  },
-  {
-    "id": "image-pack-20261204-prizrak",
-    "lemma": "призрак",
-    "weight": 0
-  },
-  {
-    "id": "image-pack-20261204-semena",
-    "lemma": "семена",
-    "weight": 0
-  },
-  {
-    "id": "image-pack-20261204-teremok",
-    "lemma": "теремок",
-    "weight": 0
-  },
-  {
-    "id": "image-pack-20261204-vorota-futbolnye",
-    "lemma": "футбольные ворота",
-    "weight": 0
-  },
-  {
-    "id": "modular-noun-0b190d37bf3b7636dc917b41",
-    "lemma": "мопед",
-    "weight": 0
   }
 ]

@@ -1,5 +1,25 @@
 [
   {
+    "id": "ru-gen-20261104-clothes",
+    "lemma": "одежда",
+    "weight": 73.11
+  },
+  {
+    "id": "candidate-lex-9cf46a66397524e3852c64b4",
+    "lemma": "обычно",
+    "weight": 73
+  },
+  {
+    "id": "core-lex-5a4aaa5a3655445b7b1ae9f2",
+    "lemma": "через",
+    "weight": 72.97
+  },
+  {
+    "id": "ru-action-20261109-0128",
+    "lemma": "писать",
+    "weight": 72.86
+  },
+  {
     "id": "candidate-lex-6cca682e329573e410efa1a3",
     "lemma": "слишком",
     "weight": 72.8
@@ -178,25 +198,5 @@
     "id": "ru-action-20261109-0224",
     "lemma": "трогать",
     "weight": 71.8
-  },
-  {
-    "id": "ru-noun-20261109-0030",
-    "lemma": "кукла",
-    "weight": 71.77
-  },
-  {
-    "id": "core-lex-eb566f78340074e8941b747b",
-    "lemma": "весь",
-    "weight": 71.75
-  },
-  {
-    "id": "candidate-lex-5f9630608f6df70db12e8e6b",
-    "lemma": "принести",
-    "weight": 71.73
-  },
-  {
-    "id": "ru-action-20261109-0027",
-    "lemma": "гулять",
-    "weight": 71.73
   }
 ]

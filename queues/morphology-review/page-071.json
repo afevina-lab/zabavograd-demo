@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-2059d708107f0fad9b36c0bd",
+    "lemma": "спортзал",
+    "weight": 48.4
+  },
+  {
     "id": "candidate-lex-2ede9905f4329395d6bf959c",
     "lemma": "строка",
     "weight": 48.4
@@ -192,11 +197,6 @@
   {
     "id": "candidate-lex-d19f8085321844eb4f4f94a4",
     "lemma": "хмурый",
-    "weight": 48.1
-  },
-  {
-    "id": "modular-noun-4dc0aff8b16799538d5887ab",
-    "lemma": "ведьма",
     "weight": 48.1
   }
 ]

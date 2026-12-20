@@ -1,5 +1,20 @@
 [
   {
+    "id": "candidate-lex-ce29e8da7f02c90db30c240a",
+    "lemma": "неприятно",
+    "weight": 63.2
+  },
+  {
+    "id": "lex-v2-d0bcd0bed0b7d0b3",
+    "lemma": "мозг",
+    "weight": 63.2
+  },
+  {
+    "id": "ru-gen-20261104-flower-organ",
+    "lemma": "цветок",
+    "weight": 63.2
+  },
+  {
     "id": "ru-plant-20261104-d0b8d0b3d0bed0bbd0bad0b03ad0b8d0b3d0bed0bbd0bad0b020d185d0b2d0bed0b9d0bdd0bed0b3d0be20d180d0b0d181d182d0b5d0bdd0b8d18f",
     "lemma": "иголка",
     "weight": 63.2
@@ -183,20 +198,5 @@
     "id": "candidate-lex-e79e7258a7b19e9cb359c4c1",
     "lemma": "пример",
     "weight": 62.71
-  },
-  {
-    "id": "candidate-lex-2aea0ff849c5df34663576c1",
-    "lemma": "здоровье",
-    "weight": 62.7
-  },
-  {
-    "id": "candidate-lex-48443f793f124c0ea114d0c5",
-    "lemma": "минута",
-    "weight": 62.7
-  },
-  {
-    "id": "candidate-lex-5266d5ba2be00870d599d8cb",
-    "lemma": "возвращаться",
-    "weight": 62.7
   }
 ]

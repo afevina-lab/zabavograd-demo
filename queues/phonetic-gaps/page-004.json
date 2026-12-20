@@ -1,5 +1,15 @@
 [
   {
+    "id": "core-lex-34da0d03f988811026189c76",
+    "lemma": "обо",
+    "weight": 50
+  },
+  {
+    "id": "core-lex-463ba53507b1381b43c100ed",
+    "lemma": "во",
+    "weight": 50
+  },
+  {
     "id": "core-lex-5b02ac2fe7d6cc196a157a54",
     "lemma": "ль",
     "weight": 50
@@ -187,16 +197,6 @@
   {
     "id": "lex-v2-d0bed0bbd0b5d0bdd0b8d185d0b0",
     "lemma": "олениха",
-    "weight": 39
-  },
-  {
-    "id": "lex-v2-d181d183d180d0b8d0bad0b0d182",
-    "lemma": "сурикат",
-    "weight": 39
-  },
-  {
-    "id": "ru-action-20261109-0119",
-    "lemma": "отжимать",
     "weight": 39
   }
 ]

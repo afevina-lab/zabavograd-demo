@@ -20,6 +20,11 @@
     "weight": 96.29
   },
   {
+    "id": "ru-noun-20261109-0031",
+    "lemma": "мяч",
+    "weight": 96
+  },
+  {
     "id": "core-lex-14236504bdebf1c3927e21fd",
     "lemma": "мы",
     "weight": 95.6
@@ -28,6 +33,11 @@
     "id": "ru-attr-20261109-150",
     "lemma": "там",
     "weight": 95.1
+  },
+  {
+    "id": "ru-plant-20261104-d18fd0b1d0bbd0bed0bad0be",
+    "lemma": "яблоко",
+    "weight": 95
   },
   {
     "id": "core-lex-158a5a0b300169c816545345",
@@ -53,6 +63,11 @@
     "id": "lex-v2-d0bcd0b0d0bcd0b0",
     "lemma": "мама",
     "weight": 92.2
+  },
+  {
+    "id": "ru-noun-20261109-0030",
+    "lemma": "кукла",
+    "weight": 92
   },
   {
     "id": "core-lex-bd20c8c178ba15f3595be5e7",
@@ -85,6 +100,11 @@
     "weight": 90.1
   },
   {
+    "id": "ru-plant-20261104-d0b1d0b0d0bdd0b0d0bd",
+    "lemma": "банан",
+    "weight": 90
+  },
+  {
     "id": "core-lex-dc801b971563090f2913f94a",
     "lemma": "его",
     "weight": 89.8
@@ -115,14 +135,14 @@
     "weight": 89.1
   },
   {
+    "id": "ru-noun-20261109-0032",
+    "lemma": "кубик",
+    "weight": 89
+  },
+  {
     "id": "core-lex-5fa406126655c32882cd6cf8",
     "lemma": "вы",
     "weight": 88.9
-  },
-  {
-    "id": "candidate-lex-eaae08642881a3a6f335f342",
-    "lemma": "имя",
-    "weight": 88.53
   },
   {
     "id": "ru-new-20261102-0006",
@@ -178,25 +198,5 @@
     "id": "ru-attr-20261109-154",
     "lemma": "сейчас",
     "weight": 86.8
-  },
-  {
-    "id": "core-lex-99b209f7d0eb82d5ca3eb43f",
-    "lemma": "три",
-    "weight": 86.6
-  },
-  {
-    "id": "candidate-lex-e6fe3fd6d909444b68d58d0b",
-    "lemma": "спасибо",
-    "weight": 86.57
-  },
-  {
-    "id": "core-lex-3fecc134e5cb313a164bf1f2",
-    "lemma": "их",
-    "weight": 86.56
-  },
-  {
-    "id": "candidate-lex-551e4186460c1810ba274351",
-    "lemma": "почему",
-    "weight": 86.5
   }
 ]

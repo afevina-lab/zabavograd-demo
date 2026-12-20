@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-88dd675897fa5167963c0022",
+    "lemma": "давно",
+    "weight": 79.65
+  },
+  {
     "id": "core-lex-f445ea5cbab897a81c3d2a8b",
     "lemma": "между",
     "weight": 79.61
@@ -192,11 +197,6 @@
   {
     "id": "core-lex-bd50ecf5f8aab01e600ae4a5",
     "lemma": "если",
-    "weight": 77.8
-  },
-  {
-    "id": "core-lex-c0e4943ac58b9f29eeec3cfa",
-    "lemma": "кто-то",
     "weight": 77.8
   }
 ]

@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-d383e13fa3dc9702aee4ffd3",
+    "lemma": "мельница",
+    "weight": 48.7
+  },
+  {
     "id": "ru-action-20261109-0096",
     "lemma": "мяукать",
     "weight": 48.7
@@ -192,11 +197,6 @@
   {
     "id": "candidate-lex-1f69e614b19a884c4da9eaa3",
     "lemma": "обещать",
-    "weight": 48.4
-  },
-  {
-    "id": "candidate-lex-2059d708107f0fad9b36c0bd",
-    "lemma": "спортзал",
     "weight": 48.4
   }
 ]

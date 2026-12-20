@@ -1,5 +1,10 @@
 [
   {
+    "id": "ru-action-20261109-0131",
+    "lemma": "плавать",
+    "weight": 53.21
+  },
+  {
     "id": "candidate-lex-26b9643d9a89f36f5ba57d3a",
     "lemma": "наполнить",
     "weight": 53.2
@@ -192,11 +197,6 @@
   {
     "id": "lex-v2-d0b2d0bed180d0bed0b1d18cd191d0bdd0bed0ba",
     "lemma": "воробьёнок",
-    "weight": 52.9
-  },
-  {
-    "id": "ru-action-20261109-0190",
-    "lemma": "сажать",
     "weight": 52.9
   }
 ]

@@ -1,5 +1,15 @@
 [
   {
+    "id": "image-form-bed35ae52270331aad473779",
+    "lemma": "брови",
+    "weight": 62
+  },
+  {
+    "id": "candidate-lex-44d946a9035588db8bc72ca9",
+    "lemma": "канал",
+    "weight": 61.9
+  },
+  {
     "id": "sense-bce6fdaa993f02f68154cc6b",
     "lemma": "канал",
     "weight": 61.9
@@ -53,6 +63,11 @@
     "id": "ru-home-20261105-b00c041",
     "lemma": "зарядное устройство",
     "weight": 60.14
+  },
+  {
+    "id": "image-pack-20261204-vorota-futbolnye",
+    "lemma": "футбольные ворота",
+    "weight": 60
   },
   {
     "id": "lex-v2-d0b7d0bed0bbd0bed182d0b0d18f20d180d18bd0b1d0bad0b0",
@@ -183,20 +198,5 @@
     "id": "modular-noun-77479dac39d86666cbcc4bb9",
     "lemma": "урожай",
     "weight": 53.52
-  },
-  {
-    "id": "modular-noun-95f88c10693dae3dd83bdb4f",
-    "lemma": "ошейник",
-    "weight": 53.3
-  },
-  {
-    "id": "modular-noun-b91626a52dbb2f02267b2b02",
-    "lemma": "сметана",
-    "weight": 53.2
-  },
-  {
-    "id": "lex-v2-d0bcd0bed180d181d0bad0bed0b920d0bad0bed182d0b8d0ba",
-    "lemma": "морской котик",
-    "weight": 52.64
   }
 ]

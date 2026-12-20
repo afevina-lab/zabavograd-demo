@@ -1,5 +1,25 @@
 [
   {
+    "id": "ru-home-20261105-83f6f264",
+    "lemma": "стул",
+    "weight": 74
+  },
+  {
+    "id": "ru-r-extra-025",
+    "lemma": "рот",
+    "weight": 74
+  },
+  {
+    "id": "ru-attr-20261109-123",
+    "lemma": "спокойно",
+    "weight": 73.9
+  },
+  {
+    "id": "ru-home-20261105-6e538a00",
+    "lemma": "туалет",
+    "weight": 73.9
+  },
+  {
     "id": "candidate-lex-84a36b58a78b75dc1412569c",
     "lemma": "важно",
     "weight": 73.89
@@ -95,11 +115,6 @@
     "weight": 73.5
   },
   {
-    "id": "ru-plant-20261104-d18fd0b1d0bbd0bed0bad0be",
-    "lemma": "яблоко",
-    "weight": 73.42
-  },
-  {
     "id": "candidate-lex-1f84ae53fadb9f932b3f630b",
     "lemma": "мир",
     "weight": 73.4
@@ -183,20 +198,5 @@
     "id": "candidate-lex-9cf46a66397524e3852c64b4",
     "lemma": "обычно",
     "weight": 73
-  },
-  {
-    "id": "ru-attr-20261109-003",
-    "lemma": "синий",
-    "weight": 72.9
-  },
-  {
-    "id": "ru-action-20261109-0128",
-    "lemma": "писать",
-    "weight": 72.86
-  },
-  {
-    "id": "candidate-lex-6cca682e329573e410efa1a3",
-    "lemma": "слишком",
-    "weight": 72.8
   }
 ]

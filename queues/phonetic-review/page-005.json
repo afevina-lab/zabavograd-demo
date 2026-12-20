@@ -1,5 +1,30 @@
 [
   {
+    "id": "ru-new-20261102-0066",
+    "lemma": "доктор",
+    "weight": 77.9
+  },
+  {
+    "id": "ru-attr-20261109-171",
+    "lemma": "долго",
+    "weight": 77.81
+  },
+  {
+    "id": "core-lex-563a720e2cf548efec5b287d",
+    "lemma": "только",
+    "weight": 77.8
+  },
+  {
+    "id": "core-lex-bd50ecf5f8aab01e600ae4a5",
+    "lemma": "если",
+    "weight": 77.8
+  },
+  {
+    "id": "core-lex-c0e4943ac58b9f29eeec3cfa",
+    "lemma": "кто-то",
+    "weight": 77.8
+  },
+  {
     "id": "ru-r-add-d183d182d180d0be",
     "lemma": "утро",
     "weight": 77.8
@@ -78,11 +103,6 @@
     "id": "lex-v2-d0bad0bed182",
     "lemma": "кот",
     "weight": 77.23
-  },
-  {
-    "id": "ru-noun-20261109-0031",
-    "lemma": "мяч",
-    "weight": 77.22
   },
   {
     "id": "candidate-lex-3131e663dedf420843e08b52",
@@ -178,25 +198,5 @@
     "id": "ru-r-extra-018",
     "lemma": "круг",
     "weight": 76.7
-  },
-  {
-    "id": "core-lex-fd7c5af74bd0e6512fb44781",
-    "lemma": "десять",
-    "weight": 76.6
-  },
-  {
-    "id": "ru-attr-20261109-142",
-    "lemma": "рядом",
-    "weight": 76.6
-  },
-  {
-    "id": "ru-r-068",
-    "lemma": "рука",
-    "weight": 76.6
-  },
-  {
-    "id": "candidate-lex-3cc96c1e4ede5c3cebb5fa92",
-    "lemma": "голос",
-    "weight": 76.5
   }
 ]

@@ -1,5 +1,15 @@
 [
   {
+    "id": "candidate-lex-1dfe51d64b45c61cef5949fb",
+    "lemma": "старуха",
+    "weight": 59.3
+  },
+  {
+    "id": "lex-v2-d0b2d0bed180d0bed0bd",
+    "lemma": "ворон",
+    "weight": 59.2
+  },
+  {
     "id": "lex-v2-d180d18bd0b1d0b02dd0bcd0b5d187",
     "lemma": "рыба-меч",
     "weight": 59
@@ -187,16 +197,6 @@
   {
     "id": "core-lex-1d5e4fba8c85b4ed628b201e",
     "lemma": "со",
-    "weight": 50
-  },
-  {
-    "id": "core-lex-34da0d03f988811026189c76",
-    "lemma": "обо",
-    "weight": 50
-  },
-  {
-    "id": "core-lex-463ba53507b1381b43c100ed",
-    "lemma": "во",
     "weight": 50
   }
 ]

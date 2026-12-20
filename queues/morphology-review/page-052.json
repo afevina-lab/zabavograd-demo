@@ -1,5 +1,10 @@
 [
   {
+    "id": "core-lex-f9caae68a157368c11cc8232",
+    "lemma": "навстречу",
+    "weight": 53.5
+  },
+  {
     "id": "ru-action-20261109-0087",
     "lemma": "ломаться",
     "weight": 53.5
@@ -193,10 +198,5 @@
     "id": "candidate-lex-eb506ed1fa1b560605f4693d",
     "lemma": "засунуть",
     "weight": 53.24
-  },
-  {
-    "id": "ru-action-20261109-0131",
-    "lemma": "плавать",
-    "weight": 53.21
   }
 ]

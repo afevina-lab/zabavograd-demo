@@ -1,5 +1,15 @@
 [
   {
+    "id": "candidate-lex-e703abbde66993acacb72b45",
+    "lemma": "поход",
+    "weight": 57.94
+  },
+  {
+    "id": "lex-v2-d184d0bed182d0bed0b3d180d0b0d184",
+    "lemma": "фотограф",
+    "weight": 57.91
+  },
+  {
     "id": "candidate-lex-5494e80d2ca4fb07d0776bbd",
     "lemma": "зрение",
     "weight": 57.9
@@ -187,16 +197,6 @@
   {
     "id": "candidate-lex-29d624716bddb503ad120f45",
     "lemma": "поместить",
-    "weight": 57.6
-  },
-  {
-    "id": "candidate-lex-3937bb0c4d6f0dee8c7948fd",
-    "lemma": "позвонить",
-    "weight": 57.6
-  },
-  {
-    "id": "candidate-lex-65e2cda24c6f1d4f075e0dab",
-    "lemma": "крутить",
     "weight": 57.6
   }
 ]

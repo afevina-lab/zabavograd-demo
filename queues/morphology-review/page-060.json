@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-9727df6ff53fc9ac9d91937d",
+    "lemma": "свинина",
+    "weight": 51.15
+  },
+  {
     "id": "candidate-lex-bb55e10bcfdc84024eb4b53a",
     "lemma": "жаркое",
     "weight": 51.13
@@ -192,11 +197,6 @@
   {
     "id": "candidate-lex-384cc97d0a7317d013b17dae",
     "lemma": "краткий",
-    "weight": 50.9
-  },
-  {
-    "id": "candidate-lex-3d5fa18b538fbfd37e2d5e5e",
-    "lemma": "перепутать",
     "weight": 50.9
   }
 ]

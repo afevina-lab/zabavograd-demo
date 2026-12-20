@@ -1,5 +1,20 @@
 [
   {
+    "id": "lex-v2-d0b1d0b0d0b1d0bed187d0bad0b0",
+    "lemma": "бабочка",
+    "weight": 66.7
+  },
+  {
+    "id": "ru-action-20261109-0104",
+    "lemma": "находить",
+    "weight": 66.7
+  },
+  {
+    "id": "ru-plant-20261104-d0bbd183d0ba3ad180d0b5d0bfd187d0b0d182d18bd0b920d0bbd183d0ba2028d0bed0b2d0bed18929",
+    "lemma": "лук",
+    "weight": 66.61
+  },
+  {
     "id": "candidate-lex-7abcab22d47d47d7e2eb8b05",
     "lemma": "волна",
     "weight": 66.6
@@ -183,20 +198,5 @@
     "id": "lex-v2-d0b7d183d0b1",
     "lemma": "зуб",
     "weight": 66.2
-  },
-  {
-    "id": "ru-noun-import-20261115-meshok",
-    "lemma": "мешок",
-    "weight": 66.2
-  },
-  {
-    "id": "candidate-lex-e07f76bc9040885673faf741",
-    "lemma": "предмет",
-    "weight": 66.11
-  },
-  {
-    "id": "candidate-lex-0ceb5724c7a7e0b44a355cd6",
-    "lemma": "наверное",
-    "weight": 66.1
   }
 ]

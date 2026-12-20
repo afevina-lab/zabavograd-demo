@@ -1,13 +1,14 @@
 [
   {
-    "id": "ru-plant-20261104-d18fd0b1d0bbd0bed0bad0be",
-    "lemma": "яблоко",
-    "weight": 73.42,
+    "id": "ru-plant-20261104-d0bfd0b0d182d0b8d181d181d0bed0bd",
+    "lemma": "патиссон",
+    "weight": 21,
     "kind": "word",
     "pos": "noun",
     "categories": [
-      "Растительный мир и грибы/Фрукты",
-      "Еда и напитки/Фрукты"
+      "Растительный мир и грибы/Овощи",
+      "Еда и напитки/Овощи",
+      "Расширенный словарь/Продукты и растения"
     ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
@@ -27,22 +28,16 @@
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 12,
+      "total": 1,
       "by_type": {
-        "is_a": 1,
-        "produces": 1,
-        "same_root": 1,
-        "possibly_has_property": 5,
-        "typical_patient_of": 2,
-        "typically_does": 1,
-        "tool_applies_to": 1
+        "is_a": 1
       },
-      "verified": 11,
+      "verified": 0,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
     "external_review_proposals": 0,
     "ambiguous_external_proposals": 0,
-    "illustrations": 4
+    "illustrations": 0
   }
 ]

@@ -1,5 +1,15 @@
 [
   {
+    "id": "ru-plant-20261104-d0b2d0b8d188d0bdd18f",
+    "lemma": "вишня",
+    "weight": 59.3
+  },
+  {
+    "id": "candidate-lex-61505bfe9671aaf0a8e585e8",
+    "lemma": "отключить",
+    "weight": 59.26
+  },
+  {
     "id": "candidate-lex-750d72ff59063cc6cc34da12",
     "lemma": "высота",
     "weight": 59.23
@@ -185,18 +195,8 @@
     "weight": 59
   },
   {
-    "id": "candidate-lex-f613537774c75ae42984cfb3",
-    "lemma": "спор",
-    "weight": 59
-  },
-  {
-    "id": "lex-v2-d0bcd0bed180d18fd0ba",
-    "lemma": "моряк",
-    "weight": 59
-  },
-  {
-    "id": "lex-v2-d180d18bd0b1d0b02dd0bcd0b5d187",
-    "lemma": "рыба-меч",
+    "id": "candidate-lex-eaae08642881a3a6f335f342",
+    "lemma": "имя",
     "weight": 59
   }
 ]

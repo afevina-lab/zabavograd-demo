@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-9e8d8b4a9b5d07ecf254b7ee",
+    "lemma": "младший",
+    "weight": 70.3
+  },
+  {
     "id": "core-lex-1d06737648ed8a0031c84f41",
     "lemma": "вперёд",
     "weight": 70.3
@@ -75,128 +80,123 @@
     "weight": 70
   },
   {
-    "id": "ru-action-20261109-0146",
-    "lemma": "понимать",
-    "weight": 69.96
+    "id": "ru-speech-name-02c674d92009a724143df42d",
+    "lemma": "Рома",
+    "weight": 70
   },
   {
-    "id": "ru-sem-20261105-62942200",
-    "lemma": "целый",
-    "weight": 69.93
+    "id": "ru-speech-name-032a37196aa949ec5742841c",
+    "lemma": "Женя",
+    "weight": 70
   },
   {
-    "id": "candidate-lex-079aafdb2b90763d303919e0",
-    "lemma": "сыграть",
-    "weight": 69.9
+    "id": "ru-speech-name-0b84e5b1fe9875c7b32af400",
+    "lemma": "Юля",
+    "weight": 70
   },
   {
-    "id": "candidate-lex-66efc1985ba09c3104d4d31e",
-    "lemma": "приятно",
-    "weight": 69.9
+    "id": "ru-speech-name-0cc143bb5068519431c1e091",
+    "lemma": "Кира",
+    "weight": 70
   },
   {
-    "id": "candidate-lex-e08696b842e6b801f5866270",
-    "lemma": "поехать",
-    "weight": 69.9
+    "id": "ru-speech-name-0cc6bb6e8be732d3bc48c0c2",
+    "lemma": "Вася",
+    "weight": 70
   },
   {
-    "id": "ru-action-20261109-0083",
-    "lemma": "летать",
-    "weight": 69.9
+    "id": "ru-speech-name-0e4100c187cb35e32da38a4f",
+    "lemma": "Люба",
+    "weight": 70
   },
   {
-    "id": "ru-new-20261102-0082",
-    "lemma": "кормить",
-    "weight": 69.9
+    "id": "ru-speech-name-0e446d3be674547378301c00",
+    "lemma": "Света",
+    "weight": 70
   },
   {
-    "id": "ru-attr-20261109-018",
-    "lemma": "огромный",
-    "weight": 69.89
+    "id": "ru-speech-name-0e7720b9799fadd674328f3b",
+    "lemma": "Глеб",
+    "weight": 70
   },
   {
-    "id": "ru-action-20261109-0021",
-    "lemma": "выходить",
-    "weight": 69.86
+    "id": "ru-speech-name-0fcaab2005ddc22ab52eaadf",
+    "lemma": "Жора",
+    "weight": 70
   },
   {
-    "id": "candidate-lex-73435a77fc9c0a45820efb68",
-    "lemma": "отсюда",
-    "weight": 69.83
+    "id": "ru-speech-name-1125b9f26ce6a934a6ac7d3a",
+    "lemma": "Зина",
+    "weight": 70
   },
   {
-    "id": "candidate-lex-b2a99fd1f33f02ea92bacab1",
-    "lemma": "глубоко",
-    "weight": 69.8
+    "id": "ru-speech-name-11d2999ab4f08f73b39c33bc",
+    "lemma": "Варя",
+    "weight": 70
   },
   {
-    "id": "core-lex-dd7581e2708bf05e007b7a04",
-    "lemma": "хотя",
-    "weight": 69.8
+    "id": "ru-speech-name-14e41d33fd1639bb0762a1ce",
+    "lemma": "Паша",
+    "weight": 70
   },
   {
-    "id": "ru-new-20261102-0071",
-    "lemma": "герой",
-    "weight": 69.8
+    "id": "ru-speech-name-16c6fd4d0e96aca4387f764a",
+    "lemma": "Петя",
+    "weight": 70
   },
   {
-    "id": "ru-noun-20261109-0067",
-    "lemma": "автомобиль",
-    "weight": 69.8
+    "id": "ru-speech-name-16deed8406c5e0a1a6f9bfe5",
+    "lemma": "Стас",
+    "weight": 70
   },
   {
-    "id": "candidate-lex-7db7f26beff75b5583b76fc1",
-    "lemma": "смерть",
-    "weight": 69.79
+    "id": "ru-speech-name-1859fbc1c7f97511128eed75",
+    "lemma": "Яна",
+    "weight": 70
   },
   {
-    "id": "candidate-lex-57a2a0052866038c347a0054",
-    "lemma": "команда",
-    "weight": 69.7
+    "id": "ru-speech-name-1d11f2ba7f3b3108012ee526",
+    "lemma": "Галя",
+    "weight": 70
   },
   {
-    "id": "candidate-lex-711d7bb26ebc46b522f97023",
-    "lemma": "узнать",
-    "weight": 69.7
+    "id": "ru-speech-name-1e96558df76a1f682ab47e7d",
+    "lemma": "Лера",
+    "weight": 70
   },
   {
-    "id": "candidate-lex-8aca9585816b9d80e0c5a991",
-    "lemma": "постоянно",
-    "weight": 69.7
+    "id": "ru-speech-name-2025701c7045549dbe02863a",
+    "lemma": "Поля",
+    "weight": 70
   },
   {
-    "id": "core-lex-1d5ef0395dfc52d997ed128b",
-    "lemma": "мимо",
-    "weight": 69.7
+    "id": "ru-speech-name-203c3f6f38aa32eee22ec6f5",
+    "lemma": "Ярик",
+    "weight": 70
   },
   {
-    "id": "ru-action-20261109-0012",
-    "lemma": "вставать",
-    "weight": 69.7
+    "id": "ru-speech-name-21a7d5ff4580430b9e55a41c",
+    "lemma": "Таня",
+    "weight": 70
   },
   {
-    "id": "ru-attr-20261109-139",
-    "lemma": "справа",
-    "weight": 69.7
+    "id": "ru-speech-name-254e0e0e0aff12735b3e0dd3",
+    "lemma": "Слава",
+    "weight": 70
   },
   {
-    "id": "candidate-lex-ebb24bc123731620e21cd988",
-    "lemma": "обратно",
-    "weight": 69.63
+    "id": "ru-speech-name-2911c9ac0a36aaf829affc78",
+    "lemma": "Рая",
+    "weight": 70
   },
   {
-    "id": "candidate-lex-be6731ccd51fc6b19c8936b3",
-    "lemma": "пешком",
-    "weight": 69.61
+    "id": "ru-speech-name-2a05c2a735d1434d2540ce9e",
+    "lemma": "Зоя",
+    "weight": 70
   },
   {
-    "id": "ru-attr-20261109-144",
-    "lemma": "близко",
-    "weight": 69.61
-  },
-  {
-    "id": "candidate-lex-53e3d6097bd162ea399b2130",
-    "lemma": "услышать",
-    "weight": 69.6
+    "id": "ru-speech-name-2a2637bdb7a0082b12e9ce75",
+    "lemma": "Наташа",
+    "weight": 70
   }
 ]

@@ -1,5 +1,20 @@
 [
   {
+    "id": "modular-noun-95f88c10693dae3dd83bdb4f",
+    "lemma": "ошейник",
+    "weight": 53.3
+  },
+  {
+    "id": "modular-noun-b91626a52dbb2f02267b2b02",
+    "lemma": "сметана",
+    "weight": 53.2
+  },
+  {
+    "id": "lex-v2-d0bcd0bed180d181d0bad0bed0b920d0bad0bed182d0b8d0ba",
+    "lemma": "морской котик",
+    "weight": 52.64
+  },
+  {
     "id": "image-form-ee1dc3104ee7f8b888502ae0",
     "lemma": "орехи",
     "weight": 52.58
@@ -63,6 +78,11 @@
     "id": "modular-noun-604102caafe6b54355e70b46",
     "lemma": "клетка",
     "weight": 49.2
+  },
+  {
+    "id": "image-pack-20261204-prividenie",
+    "lemma": "привидение",
+    "weight": 49
   },
   {
     "id": "modular-noun-f97043d789e79243b4d9570c",
@@ -178,25 +198,5 @@
     "id": "modular-noun-cc7025dedb001fa7aa5f22db",
     "lemma": "капюшон",
     "weight": 43.4
-  },
-  {
-    "id": "modular-noun-a905fe14867ee0e390d67776",
-    "lemma": "хлопушка",
-    "weight": 42.45
-  },
-  {
-    "id": "candidate-lex-40f8e6cf17f672d92c3cf591",
-    "lemma": "разлив",
-    "weight": 41.7
-  },
-  {
-    "id": "modular-noun-7cf94eaacaee97f59973dc0b",
-    "lemma": "фундук",
-    "weight": 41.7
-  },
-  {
-    "id": "sense-fd94d12ac9b47e7a82e1934c",
-    "lemma": "разлив",
-    "weight": 41.7
   }
 ]

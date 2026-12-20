@@ -1,5 +1,20 @@
 [
   {
+    "id": "ru-noun-import-20261115-meshok",
+    "lemma": "мешок",
+    "weight": 66.2
+  },
+  {
+    "id": "candidate-lex-e07f76bc9040885673faf741",
+    "lemma": "предмет",
+    "weight": 66.11
+  },
+  {
+    "id": "candidate-lex-0ceb5724c7a7e0b44a355cd6",
+    "lemma": "наверное",
+    "weight": 66.1
+  },
+  {
     "id": "candidate-lex-29851b41e828d5846f7b4496",
     "lemma": "линия",
     "weight": 66.1
@@ -183,20 +198,5 @@
     "id": "ru-action-20261109-0015",
     "lemma": "выбирать",
     "weight": 65.71
-  },
-  {
-    "id": "candidate-lex-0ff5637b0561b603c996375a",
-    "lemma": "широко",
-    "weight": 65.7
-  },
-  {
-    "id": "candidate-lex-cf7051709d4e739593ed4fe7",
-    "lemma": "привести",
-    "weight": 65.7
-  },
-  {
-    "id": "candidate-lex-dea86bdd4c9197eaf5cb889e",
-    "lemma": "недалеко",
-    "weight": 65.7
   }
 ]

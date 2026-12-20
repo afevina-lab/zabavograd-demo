@@ -1,5 +1,15 @@
 [
   {
+    "id": "ru-new-20261102-0072",
+    "lemma": "сокровище",
+    "weight": 55.76
+  },
+  {
+    "id": "candidate-lex-4a064e5f85d4d275dfead496",
+    "lemma": "вешать",
+    "weight": 55.74
+  },
+  {
     "id": "candidate-lex-e02584ed5bba17179df0820b",
     "lemma": "баскетбол",
     "weight": 55.72
@@ -188,15 +198,5 @@
     "id": "candidate-lex-e4b8ede6cd520fe588dd5eb6",
     "lemma": "унести",
     "weight": 55.43
-  },
-  {
-    "id": "candidate-lex-2dd5ad713a3086835fe1f977",
-    "lemma": "пятно",
-    "weight": 55.4
-  },
-  {
-    "id": "candidate-lex-30f2361f789fef2b2d397201",
-    "lemma": "грубо",
-    "weight": 55.4
   }
 ]

@@ -1,5 +1,15 @@
 [
   {
+    "id": "candidate-lex-4478ce4b14acf9dc7f8b7bba",
+    "lemma": "подержать",
+    "weight": 57.3
+  },
+  {
+    "id": "candidate-lex-7b48e9ce0e7d46ffad59eb92",
+    "lemma": "утренний",
+    "weight": 57.3
+  },
+  {
     "id": "candidate-lex-9e06203a609a63f2fbe14766",
     "lemma": "сумма",
     "weight": 57.3
@@ -188,15 +198,5 @@
     "id": "ru-sem-20261105-c02aa5dd",
     "lemma": "выключать",
     "weight": 57
-  },
-  {
-    "id": "candidate-lex-dfd73224368dddaf176c7be1",
-    "lemma": "поменять",
-    "weight": 56.99
-  },
-  {
-    "id": "core-lex-bcde97a219f8d8648f4a2877",
-    "lemma": "ведь",
-    "weight": 56.98
   }
 ]

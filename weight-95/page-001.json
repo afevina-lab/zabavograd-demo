@@ -1,13 +1,13 @@
 [
   {
-    "id": "ru-noun-20261109-0031",
-    "lemma": "мяч",
-    "weight": 77.22,
+    "id": "ru-plant-20261104-d18fd0b1d0bbd0bed0bad0be",
+    "lemma": "яблоко",
+    "weight": 95,
     "kind": "word",
     "pos": "noun",
     "categories": [
-      "Игры, творчество и увлечения/Игрушки",
-      "Игры, творчество и увлечения/Спортивный инвентарь"
+      "Растительный мир и грибы/Фрукты",
+      "Еда и напитки/Фрукты"
     ],
     "phonetic": {
       "status": "automatic_candidate_needs_review",
@@ -23,24 +23,26 @@
     },
     "metadata_status": {
       "speech": "automatic_candidate_needs_review",
-      "lexical": "editorial_draft",
-      "forms": "automatic_candidate_needs_review",
-      "prepositions": "pending",
-      "descriptions": "pending"
+      "forms": "automatic_candidate_needs_review"
     },
     "syllable_type": null,
     "relation_counts": {
-      "total": 8,
+      "total": 12,
       "by_type": {
-        "typically_has_property": 2,
-        "typical_patient_of": 6
+        "is_a": 1,
+        "produces": 1,
+        "same_root": 1,
+        "possibly_has_property": 5,
+        "typical_patient_of": 2,
+        "typically_does": 1,
+        "tool_applies_to": 1
       },
-      "verified": 8,
+      "verified": 11,
       "suggested": 0
     },
     "semantic_review_proposals": 0,
-    "external_review_proposals": 2,
-    "ambiguous_external_proposals": 2,
-    "illustrations": 1
+    "external_review_proposals": 0,
+    "ambiguous_external_proposals": 0,
+    "illustrations": 4
   }
 ]

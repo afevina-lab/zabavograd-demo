@@ -85,6 +85,11 @@
     "weight": 64.09
   },
   {
+    "id": "image-pack-20261204-semena",
+    "lemma": "семена",
+    "weight": 64
+  },
+  {
     "id": "core-lex-5bf65ea4fe8bfd6d2169f260",
     "lemma": "ли",
     "weight": 63.75
@@ -140,6 +145,11 @@
     "weight": 60
   },
   {
+    "id": "image-pack-20261204-vorota-futbolnye",
+    "lemma": "футбольные ворота",
+    "weight": 60
+  },
+  {
     "id": "image-pack-20261120-de5275ef5c64",
     "lemma": "дорожный знак",
     "weight": 59.88
@@ -188,15 +198,5 @@
     "id": "lex-v2-d0bcd0b0d0b9d181d0bad0b8d0b920d0b6d183d0ba",
     "lemma": "майский жук",
     "weight": 59.32
-  },
-  {
-    "id": "candidate-lex-1dfe51d64b45c61cef5949fb",
-    "lemma": "старуха",
-    "weight": 59.3
-  },
-  {
-    "id": "lex-v2-d0b2d0bed180d0bed0bd",
-    "lemma": "ворон",
-    "weight": 59.2
   }
 ]

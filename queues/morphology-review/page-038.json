@@ -1,5 +1,15 @@
 [
   {
+    "id": "candidate-lex-3937bb0c4d6f0dee8c7948fd",
+    "lemma": "позвонить",
+    "weight": 57.6
+  },
+  {
+    "id": "candidate-lex-65e2cda24c6f1d4f075e0dab",
+    "lemma": "крутить",
+    "weight": 57.6
+  },
+  {
     "id": "candidate-lex-700419ac659430eb5f9e4591",
     "lemma": "кашель",
     "weight": 57.6
@@ -187,16 +197,6 @@
   {
     "id": "candidate-lex-1ecdfb47e4222d45650c4659",
     "lemma": "праздновать",
-    "weight": 57.3
-  },
-  {
-    "id": "candidate-lex-4478ce4b14acf9dc7f8b7bba",
-    "lemma": "подержать",
-    "weight": 57.3
-  },
-  {
-    "id": "candidate-lex-7b48e9ce0e7d46ffad59eb92",
-    "lemma": "утренний",
     "weight": 57.3
   }
 ]

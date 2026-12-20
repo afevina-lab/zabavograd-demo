@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-40b0fd305b39b1d850239dc7",
+    "lemma": "соседний",
+    "weight": 51.7
+  },
+  {
     "id": "candidate-lex-71876211745946fa9c958c10",
     "lemma": "закопать",
     "weight": 51.7
@@ -193,10 +198,5 @@
     "id": "ru-plant-20261104-d0bcd0b0d0ba",
     "lemma": "мак",
     "weight": 51.5
-  },
-  {
-    "id": "candidate-lex-354eacd2a030640250ed8276",
-    "lemma": "гимн",
-    "weight": 51.49
   }
 ]

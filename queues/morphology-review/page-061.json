@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-3d5fa18b538fbfd37e2d5e5e",
+    "lemma": "перепутать",
+    "weight": 50.9
+  },
+  {
     "id": "candidate-lex-685fd7425cd34bcf37bad266",
     "lemma": "потянуть",
     "weight": 50.9
@@ -192,11 +197,6 @@
   {
     "id": "candidate-lex-cbb70dde2847afc3fcf864bb",
     "lemma": "выспаться",
-    "weight": 50.7
-  },
-  {
-    "id": "ru-home-20261105-e3e0c479",
-    "lemma": "гвоздь",
     "weight": 50.7
   }
 ]

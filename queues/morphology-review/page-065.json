@@ -1,5 +1,10 @@
 [
   {
+    "id": "core-lex-717b0b83f7eac7e28f1e82de",
+    "lemma": "тринадцать",
+    "weight": 50
+  },
+  {
     "id": "core-lex-73eaa53b833294f48f340ad7",
     "lemma": "так что",
     "weight": 50
@@ -192,11 +197,6 @@
   {
     "id": "candidate-lex-d2a32af466f094e493f3cb67",
     "lemma": "осторожность",
-    "weight": 49.9
-  },
-  {
-    "id": "candidate-lex-e98c356547018e05c7fb96ad",
-    "lemma": "понемногу",
     "weight": 49.9
   }
 ]

@@ -1,5 +1,25 @@
 [
   {
+    "id": "core-lex-fd7c5af74bd0e6512fb44781",
+    "lemma": "десять",
+    "weight": 76.6
+  },
+  {
+    "id": "ru-attr-20261109-142",
+    "lemma": "рядом",
+    "weight": 76.6
+  },
+  {
+    "id": "ru-r-068",
+    "lemma": "рука",
+    "weight": 76.6
+  },
+  {
+    "id": "candidate-lex-3cc96c1e4ede5c3cebb5fa92",
+    "lemma": "голос",
+    "weight": 76.5
+  },
+  {
     "id": "candidate-lex-fb7cc13bf1678f4f9ac2e40a",
     "lemma": "теперь",
     "weight": 76.5
@@ -178,25 +198,5 @@
     "id": "ru-action-20261109-0173",
     "lemma": "разговаривать",
     "weight": 75.2
-  },
-  {
-    "id": "ru-attr-20261109-094",
-    "lemma": "последний",
-    "weight": 75.2
-  },
-  {
-    "id": "candidate-lex-c1fd9856e45b2a7dc04b6161",
-    "lemma": "опять",
-    "weight": 75.17
-  },
-  {
-    "id": "ru-noun-extra-20261109-029",
-    "lemma": "снег",
-    "weight": 75.13
-  },
-  {
-    "id": "ru-gen-20261104-bird",
-    "lemma": "птица",
-    "weight": 75.11
   }
 ]

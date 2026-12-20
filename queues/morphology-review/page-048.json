@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-eacd3d4b39bbf30e220b8006",
+    "lemma": "поздравление",
+    "weight": 54.6
+  },
+  {
     "id": "ru-action-20261109-0171",
     "lemma": "разбирать",
     "weight": 54.6
@@ -192,11 +197,6 @@
   {
     "id": "candidate-lex-810960b4b930f261b9e568a0",
     "lemma": "синяк",
-    "weight": 54.3
-  },
-  {
-    "id": "candidate-lex-888cb3feeff3780400ee98c6",
-    "lemma": "пот",
     "weight": 54.3
   }
 ]

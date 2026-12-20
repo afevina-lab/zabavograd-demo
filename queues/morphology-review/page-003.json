@@ -1,5 +1,35 @@
 [
   {
+    "id": "candidate-lex-3491c7643f64420ab128c8ab",
+    "lemma": "привет",
+    "weight": 83.2
+  },
+  {
+    "id": "core-lex-359447a6b4f86498a325e25e",
+    "lemma": "что-то",
+    "weight": 83.15
+  },
+  {
+    "id": "ru-action-20261109-0031",
+    "lemma": "делать",
+    "weight": 83.1
+  },
+  {
+    "id": "core-lex-ab443dfb7bca7e4923c4b4c5",
+    "lemma": "из",
+    "weight": 83.04
+  },
+  {
+    "id": "lex-v2-d0b1d0b0d0b1d183d188d0bad0b0",
+    "lemma": "бабушка",
+    "weight": 82.95
+  },
+  {
+    "id": "core-lex-dbb4382ac6ed2ff389263e68",
+    "lemma": "куда",
+    "weight": 82.9
+  },
+  {
     "id": "candidate-lex-91723f4a781196bd1eacef40",
     "lemma": "место",
     "weight": 82.7
@@ -168,35 +198,5 @@
     "id": "candidate-lex-6eda747421b6476f282a9812",
     "lemma": "песня",
     "weight": 79.69
-  },
-  {
-    "id": "lex-v2-d0bdd0bed181",
-    "lemma": "нос",
-    "weight": 79.67
-  },
-  {
-    "id": "candidate-lex-88dd675897fa5167963c0022",
-    "lemma": "давно",
-    "weight": 79.65
-  },
-  {
-    "id": "core-lex-f445ea5cbab897a81c3d2a8b",
-    "lemma": "между",
-    "weight": 79.61
-  },
-  {
-    "id": "ru-home-20261105-f31fd446",
-    "lemma": "дверь",
-    "weight": 79.56
-  },
-  {
-    "id": "ru-home-20261105-9769581b",
-    "lemma": "стол",
-    "weight": 79.34
-  },
-  {
-    "id": "core-lex-7647183198d834f09a72ddfb",
-    "lemma": "после",
-    "weight": 79.3
   }
 ]

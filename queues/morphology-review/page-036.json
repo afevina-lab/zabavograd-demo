@@ -1,5 +1,15 @@
 [
   {
+    "id": "candidate-lex-18a7f8a99b6fb60832e0f18c",
+    "lemma": "слегка",
+    "weight": 58.3
+  },
+  {
+    "id": "candidate-lex-71de5b9df8b3d05e6b2f2bad",
+    "lemma": "житель",
+    "weight": 58.3
+  },
+  {
     "id": "candidate-lex-7bb8846dd7dc34d9cb81266d",
     "lemma": "стрижка",
     "weight": 58.3
@@ -188,15 +198,5 @@
     "id": "useful-20261113-d0bfd183d185",
     "lemma": "пух",
     "weight": 57.96
-  },
-  {
-    "id": "candidate-lex-e703abbde66993acacb72b45",
-    "lemma": "поход",
-    "weight": 57.94
-  },
-  {
-    "id": "lex-v2-d184d0bed182d0bed0b3d180d0b0d184",
-    "lemma": "фотограф",
-    "weight": 57.91
   }
 ]

@@ -1,5 +1,25 @@
 [
   {
+    "id": "image-pack-20261204-teremok",
+    "lemma": "теремок",
+    "weight": 73
+  },
+  {
+    "id": "ru-attr-20261109-003",
+    "lemma": "синий",
+    "weight": 72.9
+  },
+  {
+    "id": "ru-action-20261109-0128",
+    "lemma": "писать",
+    "weight": 72.86
+  },
+  {
+    "id": "candidate-lex-6cca682e329573e410efa1a3",
+    "lemma": "слишком",
+    "weight": 72.8
+  },
+  {
     "id": "candidate-lex-dacbfbf17b8674a7042e06d3",
     "lemma": "мультфильм",
     "weight": 72.8
@@ -178,25 +198,5 @@
     "id": "lex-v2-d0bcd0b0d0bbd18bd188",
     "lemma": "малыш",
     "weight": 72.04
-  },
-  {
-    "id": "modular-noun-f6ca66210aaf6767a81894c6",
-    "lemma": "лето",
-    "weight": 72
-  },
-  {
-    "id": "ru-action-20261109-0105",
-    "lemma": "начинать",
-    "weight": 72
-  },
-  {
-    "id": "ru-attr-20261109-038",
-    "lemma": "горячий",
-    "weight": 71.91
-  },
-  {
-    "id": "candidate-lex-3a2d8b1c6aed7edc1a203767",
-    "lemma": "выбрать",
-    "weight": 71.9
   }
 ]

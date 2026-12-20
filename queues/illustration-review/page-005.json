@@ -1,5 +1,10 @@
 [
   {
+    "id": "core-lex-c0e4943ac58b9f29eeec3cfa",
+    "lemma": "кто-то",
+    "weight": 77.8
+  },
+  {
     "id": "ru-action-20261109-0214",
     "lemma": "стоять",
     "weight": 77.75
@@ -193,10 +198,5 @@
     "id": "ru-attr-20261109-002",
     "lemma": "чёрный",
     "weight": 75.78
-  },
-  {
-    "id": "ru-attr-20261109-133",
-    "lemma": "трудно",
-    "weight": 75.73
   }
 ]

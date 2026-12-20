@@ -1,5 +1,20 @@
 [
   {
+    "id": "candidate-lex-b1e8663fca7d98f597caa1cf",
+    "lemma": "половина",
+    "weight": 70.15
+  },
+  {
+    "id": "candidate-lex-d5f4673770a8f0f654049691",
+    "lemma": "поведение",
+    "weight": 70.1
+  },
+  {
+    "id": "ru-home-20261105-4079ae16",
+    "lemma": "спички",
+    "weight": 70.1
+  },
+  {
     "id": "ru-noun-20261109-0057",
     "lemma": "сок",
     "weight": 70.1
@@ -183,20 +198,5 @@
     "id": "ru-action-20261109-0217",
     "lemma": "танцевать",
     "weight": 69.5
-  },
-  {
-    "id": "ru-noun-20261109-0069",
-    "lemma": "поезд",
-    "weight": 69.5
-  },
-  {
-    "id": "ru-noun-extra-20261109-011",
-    "lemma": "печенье",
-    "weight": 69.5
-  },
-  {
-    "id": "candidate-lex-0831c43b9641159b42ada0e2",
-    "lemma": "добавить",
-    "weight": 69.44
   }
 ]

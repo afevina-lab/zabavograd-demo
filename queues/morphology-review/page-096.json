@@ -70,6 +70,11 @@
     "weight": 24.14
   },
   {
+    "id": "ru-home-20261105-94e8e871",
+    "lemma": "секатор",
+    "weight": 24
+  },
+  {
     "id": "ru-noun-20261109-0051",
     "lemma": "саксофон",
     "weight": 23.7
@@ -175,6 +180,11 @@
     "weight": 21.11
   },
   {
+    "id": "ru-plant-20261104-d0bfd0b0d182d0b8d181d181d0bed0bd",
+    "lemma": "патиссон",
+    "weight": 21
+  },
+  {
     "id": "lex-v2-d0bfd180d0bed0b3d180d0b0d0bcd0bcd0b8d181d182",
     "lemma": "программист",
     "weight": 20.3
@@ -188,15 +198,5 @@
     "id": "ru-noun-20261109-0076",
     "lemma": "бетономешалка",
     "weight": 20.23
-  },
-  {
-    "id": "lex-v2-d0bad0b0d0bcd0b1d0b0d0bbd0b0",
-    "lemma": "камбала",
-    "weight": 20.2
-  },
-  {
-    "id": "ru-home-20261105-52f9ab6e",
-    "lemma": "ступка",
-    "weight": 19.65
   }
 ]

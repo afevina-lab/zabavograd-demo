@@ -1,5 +1,20 @@
 [
   {
+    "id": "candidate-lex-deb231156755f10ec1819e41",
+    "lemma": "прекратить",
+    "weight": 65.19
+  },
+  {
+    "id": "candidate-lex-80d418352d317e986308cd13",
+    "lemma": "течение",
+    "weight": 65.11
+  },
+  {
+    "id": "candidate-lex-23bc8573d4e6f6b03f55fbb1",
+    "lemma": "движение",
+    "weight": 65.1
+  },
+  {
     "id": "candidate-lex-56bc9679daf166ea22ff7c56",
     "lemma": "обидеть",
     "weight": 65.1
@@ -183,20 +198,5 @@
     "id": "lex-v2-d183d181d18b",
     "lemma": "усы",
     "weight": 64.6
-  },
-  {
-    "id": "ru-action-20261109-0100",
-    "lemma": "называть",
-    "weight": 64.6
-  },
-  {
-    "id": "ru-sem-20261105-86d3d4dc",
-    "lemma": "закрывать",
-    "weight": 64.6
-  },
-  {
-    "id": "candidate-lex-8d9b6071f1bc8281988a3ec3",
-    "lemma": "дважды",
-    "weight": 64.58
   }
 ]

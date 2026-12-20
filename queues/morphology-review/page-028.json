@@ -1,5 +1,15 @@
 [
   {
+    "id": "ru-action-20261109-0159",
+    "lemma": "продолжать",
+    "weight": 61.2
+  },
+  {
+    "id": "candidate-lex-db8cdb9e60a7e836ce756ac6",
+    "lemma": "молчание",
+    "weight": 61.15
+  },
+  {
     "id": "lex-v2-d0bbd18cd0b2d191d0bdd0bed0ba",
     "lemma": "львёнок",
     "weight": 61.14
@@ -187,16 +197,6 @@
   {
     "id": "ru-action-20261109-0032",
     "lemma": "делиться",
-    "weight": 60.8
-  },
-  {
-    "id": "ru-action-20261109-0039",
-    "lemma": "дуть",
-    "weight": 60.8
-  },
-  {
-    "id": "ru-action-20261109-0156",
-    "lemma": "пробовать",
     "weight": 60.8
   }
 ]
