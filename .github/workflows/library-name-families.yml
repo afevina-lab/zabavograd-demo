@@ -1,4 +1,4 @@
-name: Review name families and dictionary candidates
+name: Build name families and inflect diminutives
 on:
   push:
     branches: [library/weights-forms-20261220]
@@ -30,10 +30,231 @@ jobs:
           echo "PYTHONPATH=$RUNNER_TEMP/g2p:$GITHUB_WORKSPACE/scripts" >> "$GITHUB_ENV"
       - name: Validate changes in isolation
         run: |
-          git grep -nE '\.weight *(>|<|===)|\.aliasOf' -- src | cut -c1-150 | head -40 || true
+          node scripts/library-source.cjs export > /tmp/db.json
           python - <<'PY'
-          import json
-          d=json.load(open('/tmp/candidate/diminutive-report.json'))
-          print('PAIRS',' '.join(x['parent']+'-'+x['child'] for x in d['added']))
-          print('REVIEW',[(x['parent'],x['children']) for x in d['review']])
+          import json,runpy,pymorphy3,collections
+          from pathlib import Path
+          db=json.load(open('/tmp/db.json'))
+          m=pymorphy3.MorphAnalyzer()
+          a=runpy.run_path('scripts/analyze-pending-words.py')
+          ac,tr=a['g2p_components']()
+          assert ac and tr
+          names={x[0].capitalize():x for x in [s.split() for s in """глЕб глЕбушка
+          кирИлл кирЮша
+          маргарИта рИточка
+          пАвел пАшенька
+          сергЕй серЁженька
+          лАда лАдушка
+          артЁм тЁмочка
+          веронИка нИкочка
+          лИдия лИдочка
+          семЁн сЁмочка
+          вячеслАв слАвочка
+          ивАн вАнечка
+          лИлия лИлечка
+          алексАндр сАшенька
+          Анна Анечка
+          валЕрий валЕрочка
+          михаИл мИшенька
+          милАна милАночка
+          васИлий вАсенька
+          матвЕй матвЕюшка
+          геОргий гОшенька жОрочка
+          григОрий грИшенька
+          ирИна Ирочка
+          ярослАв ярослАвчик
+          николАй кОлечка
+          мАрк мАркуша
+          светлАна свЕточка
+          вадИм вадИмка
+          оксАна оксАночка
+          раИса рАечка
+          филИпп филИппушка
+          валЕрия лЕрочка
+          тамАра тОмочка
+          захАр захАрка
+          борИс бОренька
+          марИя мАшенька
+          ромАн рОмочка
+          станислАв стАсик
+          платОн платОшка
+          вЕра вЕрочка
+          егОр егОрка
+          олЕг олЕжка
+          алИса алИсочка
+          владИмир вОвочка волОденька
+          Юрий Юрочка
+          антОн антОшка
+          зОя зОенька
+          Ольга Олечка
+          никИта никИтушка
+          валентИна вАлечка
+          дАрья дАшенька
+          елизавЕта лИзонька
+          степАн стЁпочка
+          галИна гАлочка
+          кИра кИрочка
+          дмИтрий дИмочка
+          кристИна кристИночка
+          ульЯна ульЯночка
+          тимофЕй тИмочка
+          алексЕй лЁшенька
+          максИм максИмка
+          руслАн руслАнчик
+          даниИл дАнечка
+          денИс денИска
+          екатерИна кАтенька
+          зинаИда зИночка
+          фЁдор фЕденька
+          Юлия Юлечка
+          пЁтр пЕтенька
+          константИн кОстенька
+          олЕся олЕсенька
+          варвАра вАренька
+          вИктор вИтенька
+          евгЕний жЕнечка
+          ларИса лАрочка
+          надЕжда нАденька
+          натАлья натАшенька
+          татьЯна тАнечка
+          лЕв лЁвушка
+          рОза рОзочка
+          алИна алИночка
+          алексАндра сАшенька
+          валентИн вАлечка
+          леонИд лЁнечка
+          людмИла лЮдочка
+          полИна пОлечка
+          анатОлий тОлечка
+          ильЯ илЮша илЮшенька
+          витАлий витАлечка
+          геннАдий гЕночка
+          любОвь лЮбочка
+          марИна марИночка
+          Яна Яночка
+          андрЕй андрЮша андрЮшенька
+          Ева Евочка
+          Игорь игорЮша
+          ксЕния ксЮшенька
+          софИя сОнечка
+          владислАв влАдик
+          виктОрия вИкочка
+          евгЕния жЕнечка
+          елЕна лЕночка""".splitlines()]}
+          pairs={"ru-plant-20261104-d0b0d0b1d180d0b8d0bad0bed181":["абрикос","абрикосик"],"lex-v2-d0b0d0bad183d0bbd0b0":["акула","акулка"],"ru-noun-extra-20261109-043":["альбом","альбомчик"],"ru-plant-20261104-d0b0d0bdd0b0d0bdd0b0d181":["ананас","ананасик"],"ru-plant-20261104-d0b0d0bfd0b5d0bbd18cd181d0b8d0bd":["апельсин","апельсинчик"],"ru-noun-extra-20261109-010":["батон","батончик"],"lex-v2-d0b1d0b5d0bbd0bad0b0":["белка","белочка"],"ru-home-20261105-fe09e4c3":["бидон","бидончик"],"modular-noun-2aa09085a21f40d5f12da787":["бинт","бинтик"],"ru-home-20261105-ea9cbc4b":["бокал","бокальчик"],"image-pack-20261114-128a960b0fb1":["бочка","бочонок"],"ru-r-add-d0b1d180d0b0d181d0bbd0b5d182":["браслет","браслетик"],"ru-new-20261102-0027":["бутерброд","бутербродик"],"ru-noun-20261109-0021":["валенок","валеночек"],"ru-noun-20261109-0023":["варежка","варежечка"],"ru-noun-extra-20261109-017":["варенье","вареньице"],"ru-noun-extra-20261109-013":["вафля","вафелька"],"ru-noun-20261109-0070":["велосипед","велосипедик"],"ru-home-20261105-1166080b":["веник","веничек"],"ru-plant-20261104-d0b2d0b8d188d0bdd18f":["вишня","вишенка"],"candidate-lex-81f475ac73b6261225f1fedb":["волос","волосок"],"ru-r-extra-006":["ворона","воронушка"],"ru-r-012":["гитара","гитарка"],"modular-noun-f3e407d94948df30b0d8a9cc":["грядка","грядочка"],"lex-v2-d0b4d0b5d0b2d0bed187d0bad0b0":["девочка","девчушка"],"lex-v2-d0b4d0b5d0b4d183d188d0bad0b0":["дедушка","дедуля"],"lex-v2-d0b4d0b5d0bbd18cd184d0b8d0bd":["дельфин","дельфинчик"],"ru-noun-20261109-0089":["деревня","деревенька","деревушка"],"modular-noun-1271a15ab70a3a716fbcb331":["дневник","дневничок"],"lex-v2-d0b4d0bed187d18c":["дочь","дочка","доченька"],"ru-r-add-d0b4d180d183d0b7d18cd18f":["друг","дружок"],"ru-plant-20261104-d0b4d183d0b1":["дуб","дубок"],"useful-20261113-d0b4d18bd0bc":["дым","дымок"],"ru-plant-20261104-d0b4d18bd0bdd18f":["дыня","дынька"],"lex-v2-d0b4d18fd0b4d18f":["дядя","дядюшка","дяденька"],"lex-v2-d0b6d0b5d0bdd0b0":["жена","жёнушка"],"ru-noun-20261109-0010":["жилет","жилетик"],"ru-r-021":["зебра","зеброчка"],"ru-r-022":["зефир","зефирка"],"modular-noun-1c76dc1f7979ef34ee06294d":["зима","зимушка"],"lex-v2-d0b7d0bcd0b5d18f":["змея","змейка"],"ru-home-20261105-316192a1":["зонт","зонтик"],"ru-home-20261105-f993539f":["изба","избушка"],"ru-r-024":["йогурт","йогуртик"],"ru-plant-20261104-d0bad0b0d0bad182d183d181":["кактус","кактусик"],"ru-plant-20261104-d0bad0b0d0bfd183d181d182d0b0":["капуста","капустка"],"ru-new-20261102-0046":["карта","карточка"],"candidate-lex-b624b2da765a4ff898c1abd9":["качели","качельки"],"ru-noun-extra-20261109-014":["кекс","кексик"],"ru-r-add-d0bad0b5d184d0b8d180":["кефир","кефирчик"],"ru-r-extra-014":["ковёр","коврик"],"candidate-lex-69ce9a5b7f7e5b573d146b08":["коляска","колясочка"],"ru-home-20261105-f84c356b":["комод","комодик"],"ru-noun-20261109-0059":["компот","компотик"],"lex-v2-d0bad0bed181d182d18c":["кость","косточка"],"ru-new-20261108-9e891397bc":["кость","косточка"],"candidate-lex-8c2ba3580c51dbd569567c6a":["краска","красочка"],"ru-new-20261102-0016":["крокодил","крокодильчик"],"lex-v2-d0bad180d18bd181d0b0":["крыса","крыска"],"lex-v2-d0bbd0b0d0b4d0bed0bdd18c":["ладонь","ладошка","ладошечка"],"lex-v2-d0bbd0b5d0b1d0b5d0b4d18c":["лебедь","лебёдушка"],"ru-noun-20261109-0091":["лес","лесок"],"modular-noun-f6ca66210aaf6767a81894c6":["лето","летечко"],"ru-plant-20261104-d0bbd0b8d0bcd0bed0bd":["лимон","лимончик"],"ru-home-20261105-993dbbb3":["линейка","линеечка"],"ru-noun-20261109-0044":["лыжа","лыжечка"],"modular-noun-03cf8634624472a060488428":["маска","масочка"],"ru-home-20261105-30af5954":["матрас","матрасик"],"lex-v2-d0bcd0b5d0b4d0b2d0b5d0b4d18c":["медведь","мишка"],"ru-noun-20261109-0096":["море","морюшко"],"ru-r-add-d0bcd0bed180d0bed0b7":["мороз","морозец"],"ru-noun-20261109-0080":["мост","мостик"],"modular-noun-be1529175d30a3c3126c28e2":["мясо","мяско"],"ru-home-20261105-31574f40":["нитка","ниточка"],"ru-home-20261105-62ced432":["ножницы","ножнички"],"ru-home-20261105-aad3efca":["одеяло","одеяльце"],"lex-v2-d0bed0bbd0b5d0bdd18c":["олень","оленюшка"],"modular-noun-8e2b04dc36463383c8d11c2f":["осень","осенька"],"modular-noun-f45af69fe471b36198b4c93b":["открытка","открыточка"],"ru-plant-20261104-d0bfd0b0d0bbd18cd0bcd0b0":["пальма","пальмочка"],"ru-new-20261102-0042":["парта","парточка"],"lex-v2-d0bfd0b0d183d0ba":["паук","паучок"],"ru-pack77-20261125-pismo":["письмо","письмецо"],"ru-noun-20261109-0001":["платье","платьице"],"lex-v2-d0bfd0bbd0b5d187d0be":["плечо","плечико"],"ru-home-20261105-cdcc6283":["подушка","подушечка"],"ru-noun-20261109-0092":["поле","полюшко"],"ru-r-055":["помидор","помидорчик"],"ru-gen-20261104-bird":["птица","птичка"],"ru-noun-20261109-0094":["река","речка"],"ru-r-067":["рубашка","рубашечка"],"ru-r-071":["рыба","рыбка"],"modular-noun-e4b16ee4be9e8cdeab4548ad":["сад","садик"],"ru-home-20261105-9cb8ca12":["свеча","свечка"],"ru-r-add-d181d0b5d181d182d180d0b0":["сестра","сестричка","сестрёнка"],"lex-v2-d181d0b8d0bdd0b8d186d0b0":["синица","синичка"],"candidate-lex-aee58a047fb76e59c7fce3ea":["сказка","сказочка"],"candidate-lex-826c93f71c11af968c50fe15":["слово","словечко"],"lex-v2-d181d0bdd0b5d0b3d0b8d180d18c":["снегирь","снегирёк"],"lex-v2-d181d0bed0b1d0b0d0bad0b0":["собака","собачка"],"lex-v2-d181d0bed0b2d0b0":["сова","совушка"],"ru-noun-20261109-0057":["сок","сочок"],"lex-v2-d181d0bed0bc":["сом","сомик"],"modular-noun-f352565e022a05b4bdc02a07":["сосиска","сосисочка"],"candidate-lex-be0384b7d0d37c76cc7465b3":["столб","столбик"],"modular-noun-8a79120c5418508a5460f079":["стрела","стрелка"],"ru-new-20261102-0010":["сугроб","сугробик"],"candidate-lex-f03ffc0cd79122e3eeb9867e":["сундук","сундучок"],"modular-noun-a5e49b2e7c25389445cc1b93":["таблетка","таблеточка"],"candidate-lex-b55c4a6f3df98d48cd56b318":["танк","танчик"],"ru-new-20261108-abd179e79d":["тапок","тапочек"],"ru-new-20261102-0030":["творог","творожок"],"ru-r-081":["тигр","тигрик"],"ru-r-085":["трактор","тракторчик"],"candidate-lex-8e4f4b8ea9376f96cbb1de77":["тропа","тропинка"],"ru-plant-20261104-d182d18bd0bad0b2d0b0":["тыква","тыковка"],"lex-v2-d182d191d182d18f":["тётя","тётушка"],"candidate-lex-a3f71254d638f34e8af55dfc":["угол","уголок"],"candidate-lex-173be53d3a1322f52be8d0e1":["узел","узелок"],"ru-home-20261105-d616cb35":["утюг","утюжок"],"ru-r-add-d184d0b0d180d182d183d0ba":["фартук","фартучек"],"candidate-lex-fad4649c15cf53d08a5bb74b":["флаг","флажок"],"candidate-lex-e239eda9eee91ee8daf79e56":["хвост","хвостик"],"candidate-lex-a6045c52e3717a9533e4f120":["чаша","чашечка"],"candidate-lex-16671f72226afe221caf457e":["червь","червячок"],"modular-noun-0933c980d18a1e578ec4cf10":["шар","шарик"],"candidate-lex-a67922f5d6fb0cb3506121e1":["шляпа","шляпка"],"candidate-lex-6687d3f9130bc13bb0eebc6f":["шнур","шнурок"],"ru-noun-extra-20261109-015":["шоколад","шоколадка"],"ru-plant-20261104-d18fd0b1d0bbd0bed0bdd18f":["яблоня","яблонька"],"candidate-lex-9e4dd17ada5353ba1c2be4cc":["ёлка","ёлочка"],"ru-new-20261102-0321":["мышь","мышка"],"ru-gen-20261104-flower-organ":["цветок","цветочек"],"ru-plant-20261104-d186d0b2d0b5d182d0bed0ba":["цветок","цветочек"],"ru-new-20261102-0320":["кран","краник"],"ru-sense-20261105-kist-tool":["кисть","кисточка"],"ru-home-20261105-de0741f":["ключ","ключик"],"ru-r-066":["роза","розочка"],"candidate-lex-044c7e29517fb6f509392211":["буква","буковка","буквочка"],"candidate-lex-9511a1002a9415c57ec0ee02":["рассказ","рассказик"],"candidate-lex-490ee1c6d5e4e9857c5ec214":["няня","нянечка"],"candidate-lex-13b5d7c76b5b0e89442de8f7":["год","годик"],"candidate-lex-36840f3d98f071f1ed3200a7":["вещь","вещичка"],"candidate-lex-0a46f49ce0db7120a8d584d7":["зверь","зверёк","зверюшка"],"candidate-lex-5d6df0f79b04e5a1d9a731a9":["ребята","ребятишки"],"candidate-lex-f7ab487c96225fb6c4974058":["час","часик"],"modular-noun-9f93793ced4e91e368f5703e":["деньги","денежки"],"ru-plant-20261104-d180d18fd0b1d0b8d0bdd0b03ad0b4d0b5d180d0b5d0b2d0be20d180d18fd0b1d0b8d0bdd0b0":["рябина","рябинка"],"ru-plant-20261104-d180d18fd0b1d0b8d0bdd0b03ad0bfd0bbd0bed0b4d18b20d180d18fd0b1d0b8d0bdd18b":["рябина","рябинка"],"lex-v2-d0bad0bed188d0bad0b0":["кошка","кошечка"],"lex-v2-d0bad0bed182":["кот","котик"],"lex-v2-d0b7d0b0d18fd186":["заяц","зайчик"],"lex-v2-d0bcd0b0d0bcd0b0":["мама","мамочка"],"lex-v2-d0bfd0b0d0bfd0b0":["папа","папочка"],"lex-v2-d0b1d0b0d0b1d183d188d0bad0b0":["бабушка","бабуля"],"ru-new-20261102-0060":["брат","братик"],"lex-v2-d181d18bd0bd":["сын","сынок"],"ru-r-068":["рука","ручка"],"lex-v2-d0bdd0bed0b3d0b0":["нога","ножка"],"lex-v2-d0bdd0bed181":["нос","носик"],"lex-v2-d0b3d0bbd0b0d0b7":["глаз","глазок"],"lex-v2-d183d185d0be":["ухо","ушко"],"ru-home-20261105-35ae72a6":["окно","окошко"],"ru-home-20261105-8bcb0907":["дом","домик"],"ru-home-20261105-83f6f264":["стул","стульчик"],"ru-home-20261105-9769581b":["стол","столик"],"ru-noun-20261109-0055":["вода","водичка"],"ru-noun-20261109-0056":["молоко","молочко"],"ru-noun-extra-20261109-008":["хлеб","хлебушек"],"ru-noun-extra-20261109-029":["снег","снежок"],"ru-noun-extra-20261109-049":["машина","машинка"],"lex-v2-d0bfd0b5d182d183d185":["петух","петушок"],"lex-v2-d0bbd0b8d181d0b0":["лиса","лисичка"],"ru-r-034":["корова","коровка"],"lex-v2-d0bad0bed0b7d0b0":["коза","козочка"],"lex-v2-d0bed0b2d186d0b0":["овца","овечка"],"ru-noun-extra-20261109-016":["конфета","конфетка"],"ru-r-016":["груша","грушка"],"ru-r-001":["арбуз","арбузик"],"ru-r-046":["морковь","морковка"],"ru-plant-20261104-d0bed0b3d183d180d0b5d186":["огурец","огурчик"],"ru-plant-20261104-d0b3d180d0b8d0b1":["гриб","грибок"],"ru-plant-20261104-d0b4d0b5d180d0b5d0b2d0be":["дерево","деревце"],"ru-plant-20261104-d0bbd0b8d181d1823ad0bbd0b8d181d18220d180d0b0d181d182d0b5d0bdd0b8d18f":["лист","листочек"],"ru-noun-20261109-0017":["сапог","сапожок"],"ru-noun-20261109-0016":["ботинок","ботиночек"],"ru-noun-20261109-0011":["шапка","шапочка"],"ru-noun-20261109-0029":["носок","носочек"],"ru-noun-20261109-0008":["пальто","пальтишко"],"ru-home-20261105-6f1d7df8":["чашка","чашечка"],"ru-home-20261105-5423908":["ложка","ложечка"],"ru-home-20261105-259cc695":["тарелка","тарелочка"],"lex-v2-d0bbd0bed188d0b0d0b4d18c":["лошадь","лошадка"],"lex-v2-d191d0b6":["ёж","ёжик"],"lex-v2-d181d0bbd0bed0bd":["слон","слоник"],"lex-v2-d183d182d0bad0b0":["утка","уточка"],"lex-v2-d0bad183d180d0b8d186d0b0":["курица","курочка"],"ru-r-extra-011":["паровоз","паровозик"],"ru-noun-extra-20261109-048":["самолёт","самолётик"],"ru-r-add-d0bad0bed180d0b0d0b1d0bbd18c":["корабль","кораблик"],"ru-r-006":["ведро","ведёрко"]}
+          entries={e['id']:e for e in db['entries']}
+          report=json.load(open('/tmp/candidate/diminutive-report.json'))
+          external={}
+          for x in report['added']:
+           if x['parent'] in 'чаша блюдо конь газ газета дама могила мир бог война лада кино реклама история форма газ жар трубка привет музыка работа свет лавка сцена край знак дно жир золото лень дело село обои холод уголь морда штука'.split(): continue
+           e=entries[x['id']]
+           assert e['lemma']==x['parent']
+           pairs.setdefault(e['id'],[e['lemma']]).append(x['child'])
+           external[e['id']]=x['child']
+          counts=collections.Counter()
+          cases='nomn gent datv accs ablt loct'.split()
+          issues=[]
+          def profile(w,stress=None):
+           low=w.lower()
+           accent=None
+           if stress:
+            vs=[i for i,c in enumerate(low) if c in a['VOWELS']]
+            if len(vs)>=stress:
+             i=vs[stress-1]+1
+             accent=low[:i]+'+'+low[i:]
+           p=a['g2p_proposal'](low,ac,tr,accent)
+           if p.get('status')!='candidate_needs_review' or not p.get('sound_tokens') or 'V' in p['sound_tokens']:
+            issues.append(w);return None
+           vs=[t for t in p['sound_tokens'] if t in a['SOUND_VOWELS']]
+           if not 1<=p['stress_syllable']<=len(vs):issues.append(w);return None
+           return dict(form_label=w,sound_tokens=p['sound_tokens'],stress_syllable=p['stress_syllable'],syllable_count=len(vs),stressed_vowel=vs[p['stress_syllable']-1],accented=p['accented'],source='nsu-ai/russian_g2p',status='automatic_candidate_needs_review')
+          def variant(w,gender=None,marked=None):
+           low=w.lower()
+           pp=[p for p in m.parse(low) if p.tag.POS=='NOUN' and 'nomn' in p.tag and (not gender or p.tag.gender==gender)]
+           pp.sort(key=lambda p:('Name' in p.tag if gender else 'Name' not in p.tag,p.score),reverse=True)
+           forms={}
+           if pp:
+            for num in (['sing'] if gender else ['sing','plur']):
+             for case in cases:
+              q=pp[0].inflect({num,case})
+              if q:forms[case+'_'+num]=q.word.capitalize() if gender else q.word
+           if gender and (len(forms)!=6 or forms.get('nomn_sing')!=w or ('Name' not in pp[0].tag and low.endswith(('а','я')))):
+            stem=w[:-1]
+            if low.endswith('а'):ends=['а','и' if stem[-1] in 'гкхжчшщ' else 'ы','е','у','ей' if stem[-1] in 'жчшщц' else 'ой','е']
+            elif low.endswith('я'):ends=['я','и','и' if low.endswith('ия') else 'е','ю','ей','и' if low.endswith('ия') else 'е']
+            elif low.endswith('ик'):stem=w;ends=['','а','у','а','ом','е']
+            else:raise ValueError(w)
+            forms={k+'_sing':stem+v for k,v in zip(cases,ends)}
+           if not forms: forms={'nomn_sing':w};counts['partial']+=1;print('PARTIAL',w)
+           if gender and w=='Любовь':forms=dict(zip([k+'_sing' for k in cases],'Любовь Любови Любови Любовь Любовью Любови'.split()))
+           profiles={}
+           for k,v in forms.items():
+            stress=None
+            if marked:
+             stress=sum(c in a['VOWELS'] for c in marked[:next(i for i,c in enumerate(marked) if c.isupper())+1].lower())
+             if w in ('Лев','Пётр','Илья') and k!='nomn_sing':stress=2 if w!='Пётр' else 1
+             if w=='Лев':stress=1
+             if w=='Пётр' and k!='nomn_sing':stress=1
+            p=profile(v,stress)
+            if p:profiles[k]=p
+           counts['profiles']+=len(profiles);counts['cases']+=len(forms)
+           return dict(label=w,forms=forms,form_profiles=profiles,grammemes=['NOUN','Name','anim',gender] if gender else (str(pp[0].tag).replace(',',' ').split() if pp else ['NOUN']),status='suggested')
+          families=collections.defaultdict(list)
+          for e in entries.values():
+           assert e['selection']['base_weight']>0
+           if e.get('speech_name'):
+            n=e['speech_name']
+            families[n['family'],n['gender']].append(e)
+            e['categories']=[dict(path='Человек/Имена',default_selection=False)]
+            e['lexical_eligible_by_default']=False
+          if not any(c['path']=='Человек/Имена' for c in db['categories']):db['categories'].append(dict(path='Человек/Имена',parent_paths=['Человек']))
+          for (full,gender),group in families.items():
+           group.sort(key=lambda e:(e['lemma']!=full,e['speech_name']['style']!='short',e['id']))
+           root=group[0]
+           variants=[]
+           for e in group:
+            n=e['speech_name'];n['card_id']=root['id']
+            variants.append(dict(label=e['lemma'],entry_id=e['id'],style='full' if e['lemma']==full else n['style']))
+           for word in names[full]:
+            w=word.capitalize()
+            if not any(x['label']==w for x in variants):
+             v=variant(w,gender,word)
+             v['style']='full' if w==full else 'short' if w in ('Андрюша','Илюша') else 'affectionate'
+             variants.append(v);counts['new_names']+=1
+           assert any(x['style']=='affectionate' for x in variants),full
+           root['morphology']['data']['name_variants']=variants
+          counts['families']=len(families)
+          for e in entries.values():
+           if e.get('speech_name') or e.get('same_lexical_meaning_as') or e.get('part_of_speech')!='noun':continue
+           d=(e.get('morphology') or {}).get('data') or {}
+           review=(d.get('form_reviews') or {}).get('diminutive') or {}
+           ed=e.get('editorial') or {}
+           if d.get('diminutive_enabled')==False or d.get('diminutive') is False or any(t.get('disputed') or t.get('status') in ['rejected','disputed'] for t in [review,ed]):continue
+           current=d.get('diminutive') or (d.get('external_diminutive') or {}).get('value')
+           options=pairs.get(e['id'],[e['lemma']])
+           assert options[0]==e['lemma']
+           labels=list(dict.fromkeys(x for x in [current]+options[1:] if isinstance(x,str) and x and x!=e['lemma'] and ' ' not in x))
+           if not labels:continue
+           if not current:
+            if external.get(e['id'])==labels[0]:
+             from urllib.parse import quote
+             d['external_diminutive']=dict(value=labels[0],source='Wiktionary contributors via Kaikki/Wiktextract',source_page='https://en.wiktionary.org/wiki/'+quote(labels[0]),license='https://creativecommons.org/licenses/by-sa/4.0/',source_sha256=report['dictionary_sha256'],status='machine_checked')
+            else:d['diminutive']=labels[0]
+            counts['added']+=1
+            d['diminutive_review_status']='suggested'
+           d['diminutive_variants']=[variant(w) for w in labels]
+           counts['noun_cards']+=1
+           e.setdefault('morphology',{})['data']=d
+          print('TOTALS',dict(counts),'unresolved',len(issues),'unique',len(set(issues)),sorted(set(issues))[:60])
+          json.dump(db,open('/tmp/new.json','w'),ensure_ascii=False)
           PY
+          node -e "require('./scripts/validate-library-contract.cjs').validateLibrary(require('/tmp/new.json'))"
+          node scripts/library-store.cjs init /tmp/new.json /tmp/modules
+          node scripts/library-store.cjs inspect /tmp/modules
+          rsync -a --delete /tmp/modules/ outputs/library-modules/
+          node scripts/check-library-v2.cjs
+          git add outputs/library-modules
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git diff --cached --quiet || git commit -m 'Apply validated library changes to working branch'
+          git push origin HEAD:refs/heads/library/weights-forms-20261220
