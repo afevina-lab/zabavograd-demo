@@ -59,7 +59,7 @@ function genusAncestors(id,visited=new Set()){
 const canReadImage=src=>typeof src==='string'&&src.startsWith('/assets/')&&
  !src.includes('..')&&fs.existsSync('public'+src);
 function category(e){
- const all=e.categories.filter(c=>c.default_selection||e.lexical_eligible_by_default===false).map(c=>c.path);
+ const all=e.speech_name?[]:e.categories.filter(c=>c.default_selection||e.lexical_eligible_by_default===false).map(c=>c.path);
  // Primary theme is selected for old game's single-topic UI; full paths are
  // retained as categories for the universal data model.
  const path=(all.sort((a,b)=>b.split('/').length-a.split('/').length||a.localeCompare(b,'ru'))[0]||'');
@@ -104,7 +104,7 @@ const entries=db.entries.map(e=>{
   // Provenance and disputed analyses remain in the editorial source.
   inflections:generated.forms,inflectionStatus:Object.keys(generated.forms).length?'machine_checked':'not_available',
   inflectionAutomaticCounting:!!generated.countForms,countForms:generated.countForms,gender:generated.gender,
-  categories:e.categories.filter(c=>(c.default_selection||e.lexical_eligible_by_default===false)&&!c.path.includes('/Вспомогательные')).map(c=>c.path),
+  categories:e.speech_name?[]:e.categories.filter(c=>(c.default_selection||e.lexical_eligible_by_default===false)&&!c.path.includes('/Вспомогательные')).map(c=>c.path),
   phonemes:tokens.length?tokens.map(t=>t==='й'?"й'":t):null,
   ...cat,position:editorial?.selection_position||'',
   type:editorial?.markova_type??(candidate?(editorial?.markova_type_candidate??e.machine_analysis?.phonetic?.markova_type_candidate??null):null),

@@ -1,0 +1,41 @@
+name: Test name families in workshop and games
+on:
+  push:
+    branches: [library/weights-forms-20261220]
+    paths: ['.github/workflows/library-name-check.yml', 'src/**', 'scripts/**', 'public/preview/library-workshop/**']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          node --check public/preview/library-workshop/workshop.mjs
+          node --test tests/library-workshop.test.cjs
+          node scripts/check-library-v2.cjs
+          node scripts/export-library.cjs
+          node --experimental-strip-types --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {createRequire} from 'node:module';
+          import {availableMaterial} from './src/material-policy.ts';
+          const require=createRequire(import.meta.url);
+          const {db,sha256}=require('./scripts/library-source.cjs').readSource();
+          const {catalog}=require('./scripts/build-library-workshop.cjs').build(db,sha256);
+          const names=catalog.rows.filter(r=>r.aliases);
+          assert.equal(names.length,102);
+          assert.equal(names.filter(x=>x.aliases.includes('Саша')).length,2);
+          assert(names.every(x=>x.categories.includes('Человек/Имена')&&x.status.diminutive==='filled'));
+          assert(db.entries.every(e=>e.selection.base_weight>0));
+          const people=require('./public/library.json').filter(w=>w.speechName);
+          assert.equal(people.length,130);
+          assert(people.every(w=>!w.categories.length&&!w.topic));
+          assert.equal(availableMaterial(people,false,false).length,0);
+          assert.equal(availableMaterial(people).length,0);
+          console.log('Verified',names.length,people.length);
+          JS
+          npm ci
+          npx tsc --noEmit

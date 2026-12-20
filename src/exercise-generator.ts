@@ -34,7 +34,7 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
  const numeric=['composition','neighbors','comparison','parity','number-quantity'].includes(o.task);
  const needsPictures=o.task==='number-quantity'||o.task==='comparison'&&o.quantityPictures;
  const byId=new Map<string,Word>(numeric?[]:universe.map(w=>[w.id,w]));
- const source=numeric&&!needsPictures?[]:words.filter(w=>!w.aliasOf&&!w.dataDisputed&&!w.exercise&&(o.presentation!=='image'||!!w.variants?.length||['cases','tool-action'].includes(o.task))).map(w=>eligibleMaterial(w,policy)).filter((w):w is Word=>!!w);
+ const source=numeric&&!needsPictures?[]:words.filter(w=>!w.speechName&&!w.aliasOf&&!w.dataDisputed&&!w.exercise&&(o.presentation!=='image'||!!w.variants?.length||['cases','tool-action'].includes(o.task))).map(w=>eligibleMaterial(w,policy)).filter((w):w is Word=>!!w);
  const result:Word[]=[],limit=Math.max(o.task==='number-quantity'?1:2,Math.min(o.task==='number-quantity'&&o.game==='matching'?10:['composition','number-quantity'].includes(o.task)?20:1000,o.limit??(o.task==='composition'?7:10))),seed=o.seed??0;
  const add=(w:Word,p:Display,r:Display,suffix='',expected?:boolean,members:Word[]=[])=>{const checked=combineMaterial(w,members,policy);if(checked)result.push(entry(o.task,w.id+suffix,p,r,checked,expected));};
  if(['composition','neighbors','comparison','parity','number-quantity'].includes(o.task)){
@@ -135,7 +135,7 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
      const linked=w.formMaterials?.[form];
      // A confirmed form image takes precedence. An explicit prohibition or
      // consolidation with no suitable image must never fall back to another sense.
-     const candidates=universe.filter(v=>!v.aliasOf&&!v.dataDisputed&&v.label.toLocaleLowerCase('ru')===form.toLocaleLowerCase('ru'));
+     const candidates=universe.filter(v=>!v.speechName&&!v.aliasOf&&!v.dataDisputed&&v.label.toLocaleLowerCase('ru')===form.toLocaleLowerCase('ru'));
      const compatible=(v:Word)=>{
       if(v.meaning&&v.meaning!==w.meaning)return false;
       const a=w.categories||[],b=v.categories||[];
