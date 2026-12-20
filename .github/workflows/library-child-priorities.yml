@@ -1,0 +1,53 @@
+name: Check and apply child vocabulary priorities
+on:
+  push:
+    branches: [library/weights-forms-20261220]
+    paths: ['.github/workflows/library-child-priorities.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate changes in isolation
+        run: |
+          git grep -n -E 'russian_g2p|DAWG-Python' -- .github/workflows | cut -c1-220 | head -20 || true
+          git grep -lE 'speechName|lexicalEligibleByDefault' -- src | head -60 || true
+          git ls-files | grep -E 'library-workshop|speech-name' | head -35 || true
+          node <<'JS'
+          const fs=require('fs'),assert=require('assert/strict'),store=require('./scripts/library-store.cjs');
+          const {db,manifest}=store.load('outputs/library-modules');
+          assert.equal(manifest.source_sha256,'0f66fde558fbd188ff5672d91ad5e7222f12004133a46564ac5f19ded2175247');
+          const priority={рот:74,дорога:68,воробей:62,имя:59,банан:90,яблоко:95,кукла:92,мяч:96,кубик:89,туфля:84,сапог:86};
+          const fallback={'футбольные ворота':60,фараон:23,секатор:24,семена:64,быть:84,призрак:43,мумия:28,привидение:49,теремок:73,мопед:42,патиссон:21};
+          let n=0,zeros=0;
+          for(const e of db.entries){
+           const s=e.selection, old=s.base_weight;
+           if(!old)zeros++;
+           const w=e.speech_name?({full:60,short:70,affectionate:55})[e.speech_name.style]:priority[e.lemma]??(!old?fallback[e.lemma]:undefined);
+           if(w!==undefined){
+             s.child_priority={previous:old,method:e.speech_name?'speech_style':old?'preschool_object_review':'editorial_fallback',status:'suggested',value:w};
+             s.base_weight=w;n++;
+             if(!e.speech_name)console.log(e.lemma,old,w)
+           }
+           assert(Number.isFinite(s.base_weight)&&s.base_weight>0&&s.base_weight<=100,e.id)
+          }
+          assert.equal(n,152);console.log({zeros,n,remaining:0});
+          require('./scripts/validate-library-contract.cjs').validateLibrary(db);
+          fs.writeFileSync('/tmp/new.json',store.snapshot(db));
+          JS
+          node scripts/library-store.cjs init /tmp/new.json /tmp/modules
+          node scripts/library-store.cjs inspect /tmp/modules
+          rsync -a --delete /tmp/modules/ outputs/library-modules/
+          node scripts/check-library-v2.cjs
+          git add outputs/library-modules
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git diff --cached --quiet || git commit -m 'Apply validated library changes to working branch'
+          git push origin HEAD:refs/heads/library/weights-forms-20261220
