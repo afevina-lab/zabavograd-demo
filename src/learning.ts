@@ -66,7 +66,6 @@ function soundRestriction(w:Word,s:string,rule:SoundRule):boolean{
 }
 function sharedTargets(w:Word,l:Learning){return l.sounds.filter(s=>presentTargetCount(w,s,l.rules[s]||defaultSoundRule(l.mode))>0).length;}
 function soundSelectionPriority(w:Word,l:Learning):number{
- if(w.speechName)return false;
  if(w.syllableParts?.length)return Math.max(...w.syllableParts.map(part=>soundSelectionPriority(part,l)));
  if(!isSpeechSelection(l))return 1;
  let score=0;
@@ -115,6 +114,7 @@ export function containsExcludedSound(w:Word,sound:string):boolean{
  return !sound.endsWith("'")&&Boolean(w.sounds?.[sound+"'"]?.some(o=>o.eligibility==='before_soft_consonant'));
 }
 export function matchesMaterial(w:Word,f:Filters,l:Learning,applyDifficulty=true):boolean {
+ if(w.speechName)return false;
  if(w.syllableParts?.length)return ['reading','automation','differentiation'].includes(l.mode)&&contentKinds(l).includes('syllables')&&w.syllableParts.length===syllableChainLength(l)&&w.syllableParts.every(part=>matchesMaterial(part,f,l,applyDifficulty));
  const long=f.longStructures?longStructure(w.label):-1;
  const structure=long>=0?f.longStructures!.includes(long):w.type===null?f.untyped:f.types.includes(w.type);
