@@ -297,7 +297,11 @@ def library_metrics(db: dict[str, Any], aoa: dict[str, float], aoa_sources: dict
         elif isinstance(old, dict) and old.get("status") == "suggested_external_norms" and old != value:
             operations.append({"id": entry["id"], "path": "/selection/familiarity", "expect": {"exists": True, "value": old}, "value": value})
         current_weight = entry.get("selection", {}).get("base_weight")
-        if score is not None and current_weight != score:
+        # Continue updating the external norms independently of teaching priorities.
+        priority = entry.get("selection", {}).get("child_priority") or {}
+        if priority.get("method") in ("preschool_object_review", "speech_style") and current_weight:
+            counts["child_priority_retained"] += 1
+        elif score is not None and score > 0 and current_weight != score:
             operations.append({"id": entry["id"], "path": "/selection/base_weight", "expect": {"exists": True, "value": current_weight}, "value": score})
             counts["base_weight_replaced"] += 1
     summary = {"russian_word_entries": len(entries), "duplicate_lemma_groups_excluded_from_aoa": len(ambiguous), "coverage_counts": dict(counts), "aoa_cumulative_bands": {f"up_to_{age}_years": aoa_band_counts[str(age)] for age in (3, 5, 7, 12)}, "unrestricted_level": len(entries), "unscored_combined_score": len(entries) - counts["composite"], "fallback_priority_retained": len(entries) - counts["composite"]}

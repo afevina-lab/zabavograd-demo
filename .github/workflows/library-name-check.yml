@@ -14,6 +14,7 @@ jobs:
         with:
           node-version: 22
       - run: |
+          python -m py_compile scripts/import-familiarity.py
           node --check public/preview/library-workshop/workshop.mjs
           node --test tests/library-workshop.test.cjs
           node scripts/check-library-v2.cjs
@@ -64,6 +65,8 @@ jobs:
           const invalid=words.flatMap(w=>Object.values(w.formMaterials||{})).filter(f=>!(f.weight>0));
           console.log('TOTALS',{cards,variants,personal,forms,missing,invalidWeights:invalid.length});
           assert.equal(missing,0);
+          assert(cards>=669&&personal>=279);
+          assert(db.entries.filter(e=>e.speech_name).every(e=>index.has(e.speech_name.card_id)));
           assert.equal(invalid.length,0);
           console.log('Verified',names.length,people.length);
           JS
