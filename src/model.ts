@@ -4,7 +4,7 @@ export type {Word,Filters,ImageVariant,MemoryMode,SoundOccurrence} from './mater
 export {pickWords} from './material-selection.ts';
 import {hasROpposition,canSelectAutomatically} from './material-policy.ts';
 export const defaultFilters:Filters={topic:'',subcategory:'',position:'',types:Array.from({length:15},(_,i)=>i+1),untyped:true,noOpposition:false};
-export function filterWords(words:Word[],f:Filters,automatic=true){return words.filter(w=>(!automatic||canSelectAutomatically(w))&&(!f.topic||w.topic===f.topic)&&(!f.subcategory||w.subcategory===f.subcategory)&&(!f.position||w.position===f.position)&&(w.type===null?f.untyped:f.types.includes(w.type))&&(!f.noOpposition||!hasROpposition(w)));}
+export function filterWords(words:Word[],f:Filters,automatic=true){return words.filter(w=>!w.speechName&&(!automatic||canSelectAutomatically(w))&&(!f.topic||w.topic===f.topic)&&(!f.subcategory||w.subcategory===f.subcategory)&&(!f.position||w.position===f.position)&&(w.type===null?f.untyped:f.types.includes(w.type))&&(!f.noOpposition||!hasROpposition(w)));}
 export type Card={key:string;word:Word;face:'word'|'image'|'outline'|'silhouette';image?:ImageVariant};
 export function makeDeck(words:Word[],rng=Math.random,mode:MemoryMode='word-word'){
  const cards:Card[]=words.flatMap(word=>{

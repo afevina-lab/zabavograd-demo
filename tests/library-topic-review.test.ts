@@ -23,10 +23,16 @@ test('published category permission is limited to exact old and new lists',()=>{
 });
 test('all established records have topics; imported unresolved themes are explicitly not lexical material',()=>{
  const db=require('../scripts/library-source.cjs').readSource().db;
+ const names=db.entries.filter(e=>e.speech_name?.usage==='child_speech_participant');
+ assert(names.length>0);
+ for(const e of names){
+  assert(e.selection.base_weight>0);
+  assert(e.categories.some(c=>c.path==='Человек/Имена'));
+ }
  const pending=db.entries.filter(e=>!e.categories.length);
  for(const e of pending){
-  if(e.id==='ru-service-verb-byt'||e.speech_name?.usage==='child_speech_participant'){
-   assert.equal(e.selection.base_weight,0);assert.equal(e.lexical_eligible_by_default,false);assert.equal(e.illustrations.senses.length,0);continue;
+  if(e.id==='ru-service-verb-byt'){
+   assert(e.selection.base_weight>0);assert.equal(e.lexical_eligible_by_default,false);assert.equal(e.illustrations.senses.length,0);continue;
   }
   assert(/^candidate-lex-[a-f0-9]{24}$/.test(e.id),'Established record without topic '+e.id);
   assert.equal(e.editorial?.source,'aoa-lexical-candidates-20261207','Unknown source for unclassified word '+e.id);

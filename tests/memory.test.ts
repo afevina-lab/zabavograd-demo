@@ -1,7 +1,18 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
 import {defaultFilters,filterWords,pickWords,makeDeck,newRound,flip,tick,removeLife,type Word} from '../src/model.ts';
 const words:Word[]=JSON.parse(readFileSync(new URL('../public/library.json',import.meta.url),'utf8'));
-test('filters apply to actual sounds and weights; manual permits zero',()=>{assert.equal(filterWords(words,defaultFilters).length,words.filter(w=>w.weight>0).length);assert.equal(filterWords(words,defaultFilters,false).length,words.length);const filtered=filterWords(words,{...defaultFilters,noOpposition:true});for(const w of ['рояль','Меркурий','дирижёр'])assert(!filtered.some(x=>x.label===w));const fungi=filterWords(words,{...defaultFilters,topic:'Растительный мир и грибы/Грибы',subcategory:''});assert(fungi.some(w=>w.label==='мухомор'));assert(fungi.some(w=>w.label==='белый гриб'));assert(fungi.every(w=>w.categories?.includes('Растительный мир и грибы/Грибы')));});
+test('filters apply to actual sounds and weights; manual permits zero',()=>{
+ const ordinary=words.filter(w=>!w.speechName);
+ assert(ordinary.length<words.length);
+ for(const automatic of [true,false]){
+  const pool=filterWords(words,defaultFilters,automatic);
+  assert(!pool.some(w=>w.speechName));
+  assert.deepEqual(pool.map(w=>w.id),ordinary.filter(w=>!automatic||w.weight>0).map(w=>w.id));
+ }
+ const zero={...ordinary[0],weight:0};
+ assert.deepEqual(filterWords([zero],defaultFilters,false),[zero]);
+ assert.deepEqual(filterWords([zero],defaultFilters),[]);
+ const filtered=filterWords(words,{...defaultFilters,noOpposition:true});for(const w of ['рояль','Меркурий','дирижёр'])assert(!filtered.some(x=>x.label===w));const fungi=filterWords(words,{...defaultFilters,topic:'Растительный мир и грибы/Грибы',subcategory:''});assert(fungi.some(w=>w.label==='мухомор'));assert(fungi.some(w=>w.label==='белый гриб'));assert(fungi.every(w=>w.categories?.includes('Растительный мир и грибы/Грибы')));});
 test('weighted draw without repeats and unavailable amount',()=>{const pool=filterWords(words,defaultFilters);assert.equal(new Set(pickWords(pool,10).map(w=>w.id)).size,10);assert.throws(()=>pickWords(pool,pool.length+1));assert.equal(pickWords([{...pool[0],weight:1},{...pool[1],weight:.3}],1,()=>.95)[0].id,pool[1].id);});
 test('deck contains exactly two copies of each selected word',()=>{const selected=pickWords(words,6),deck=makeDeck(selected);assert.equal(deck.length,12);assert.equal(new Set(deck.map(c=>c.key)).size,12);for(const w of selected)assert.equal(deck.filter(c=>c.word.id===w.id).length,2);});
 test('matching, double-click lock and complete round',()=>{let s=newRound(pickWords(words,3),false,null,7);for(const id of [...new Set(s.deck.map(c=>c.word.id))]){const pair=s.deck.filter(c=>c.word.id===id);s=flip(s,pair[0].key);assert.equal(flip(s,pair[0].key),s);s=flip(s,pair[1].key);}assert.equal(s.phase,'won');assert.equal(s.matched.length,3);assert.equal(s.turns,3);assert.equal(s.lives,7);});
