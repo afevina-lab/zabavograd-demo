@@ -49,15 +49,21 @@ test('Eye: rotated illustrations and long words stay inside a circle without ove
   const points=eyeLayout(size,ratios,run?Math.random:()=>.5,!!(run%2));
   assert.equal(points.length,n);
   const boxes=points.map(p=>{
-   const a=Math.abs(p.angle)*Math.PI/180;
-   const rx=(p.width*Math.cos(a)+p.height*Math.sin(a))/2;
-   const ry=(p.height*Math.cos(a)+p.width*Math.sin(a))/2;
-   assert.ok(Math.hypot(Math.abs(p.x)+rx,Math.abs(p.y)+ry)<=size/2);
-   assert.ok(Math.abs(p.angle)<=8);
-   return {...p,rx,ry};
+   const a=p.angle*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
+   assert.ok(Math.abs(p.angle)<=(run%2?35:7));
+   const corners=[-1,1].flatMap(i=>[-1,1].map(j=>({
+    x:p.x+(i*p.width*c-j*p.height*s)/2,
+    y:p.y+(i*p.width*s+j*p.height*c)/2
+   })));
+   assert.ok(corners.every(v=>Math.hypot(v.x,v.y)<=size/2));
+   return {corners,axes:[[c,s],[-s,c]]};
   });
   for(const [i,p] of boxes.entries())for(const q of boxes.slice(i+1)){
-   assert.ok(Math.abs(p.x-q.x)>p.rx+q.rx||Math.abs(p.y-q.y)>p.ry+q.ry);
+   // The separating axis test uses the actual corners after rotation.
+   assert.ok([...p.axes,...q.axes].some(([x,y])=>{
+    const a=p.corners.map(v=>v.x*x+v.y*y),b=q.corners.map(v=>v.x*x+v.y*y);
+    return Math.max(...a)<Math.min(...b)||Math.max(...b)<Math.min(...a);
+   }));
   }
  }
 });

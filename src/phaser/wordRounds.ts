@@ -39,7 +39,7 @@ export function eyeLayout(diameter:number,ratios:number[],random=Math.random,pic
  const shapes=ratios.map((ratio,index)=>{
   const size=.82+random()*.32+.025*(index%3);
   const height=size/Math.sqrt(ratio),width=height*ratio;
-  const angle=(random()-.5)*(pictures?16:14);
+  const angle=(random()-.5)*(pictures?12:14);
   const a=Math.abs(angle)*Math.PI/180,cos=Math.cos(a),sin=Math.sin(a);
   const gap=pictures ? .022 : .065;
   return {index,width,height,angle,x:0,y:0,
@@ -98,7 +98,14 @@ export function eyeLayout(diameter:number,ratios:number[],random=Math.random,pic
   }
  }
  const scale=diameter/(2*radius);
- return best.sort((a,b)=>a.index-b.index).map(p=>({x:p.x*scale,y:p.y*scale,width:p.width*scale,height:p.height*scale,angle:p.angle}));
+ // Rotate the packed group as one rigid body. Distances and clearance to
+ // the circular rim are preserved. Keep words close to the reading baseline.
+ const tilt=pictures?(random()<.5?-1:1)*(12+random()*17):0;
+ const radians=tilt*Math.PI/180,c=Math.cos(radians),s=Math.sin(radians);
+ return best.sort((a,b)=>a.index-b.index).map(p=>({
+  x:(p.x*c-p.y*s)*scale,y:(p.x*s+p.y*c)*scale,
+  width:p.width*scale,height:p.height*scale,angle:p.angle+tilt
+ }));
 }
 function mixPoints<T>(values:T[],random:()=>number){
  for(let i=values.length-1;i>0;i--){
