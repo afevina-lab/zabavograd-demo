@@ -42,3 +42,9 @@ test('Для исключения нужен один известный отр�
   assert.equal(section({id:name} as TaskPreset),section({id:name+(id==='arithmetic'?':add':':syllables')} as TaskPreset));
  }
 });
+test('В режиме одного места звука исключаются слова с несколькими позициями',()=>{
+ const word={id:'pine',label:'сосна',phonemes:[...'сосна'],weight:100,variants:[],categories:[],type:1,opposition:[]} as unknown as Word;
+ const o={task:'sound-analysis',game:'matching',sound:'с',level:'positions'} as const;
+ assert.equal(generateExerciseWords([word],o).length,1);
+ assert.equal(generateExerciseWords([word],{...o,singlePosition:true}).length,0);
+});

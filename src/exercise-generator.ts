@@ -112,7 +112,7 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
   const first=sounds[0],last=sounds.at(-1),target=o.sound||'с';
   if(o.task==='sound-analysis'&&sounds.length){
    const positions=[...new Set(sounds.flatMap((s,i)=>s===target?[i===0?0:i===sounds.length-1?2:1]:[]))];
-   if((o.level??'positions')==='positions'&&positions.length!==1)continue;
+   if((o.level??'positions')==='positions'&&(!positions.length||o.singlePosition&&positions.length!==1))continue;
    add(w,p,{kind:'sounds',tokens:sounds,level:o.level??'positions',positions,targetSound:target,stress:w.stressSyllable});
   }
   if(o.task==='sound-count'&&sounds.length)add(w,p,text(String(sounds.length)));
@@ -222,7 +222,7 @@ export function exercisePresetOptions(words:Word[],id:string,game:ExerciseOption
  // Forced image tasks must use image data for both availability and the actual preset.
  const presentations:ExerciseOptions['presentation'][]=task.presentations.length===1?task.presentations:task.module==='Математика'||id==='translation'||['synonyms','antonyms'].includes(id)?['word','image']:['image','word'];
  for(const presentation of presentations)for(const level of levels)for(const sound of new Set(sounds)){
-  let options:ExerciseOptions={task:id,game,level,sound,limit:7,limitManual:false,presentation};
+  let options:ExerciseOptions={task:id,game,level,sound,...(id==='sound-analysis'?{singlePosition:true}:{}),limit:7,limitManual:false,presentation};
   let rows=generateExerciseWords(words,options);
   if(isBinaryGame(game)&&isTargetClassification(id)){
    const target=classificationTargets(rows)[0];if(!target)continue;
