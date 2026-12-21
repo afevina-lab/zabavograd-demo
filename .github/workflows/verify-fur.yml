@@ -1,0 +1,40 @@
+name: Verify fur observations
+on:
+  push:
+    branches: [editorial/fur-review-20261221]
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          node --max-old-space-size=6200 <<'JS'
+          const assert=require('node:assert/strict'),fs=require('fs');
+          const {db,sha256}=require('./scripts/library-source.cjs').readSource();
+          assert.equal(sha256,'772f0ba3c15c294b43a57f503cb87bc6f992aef57595b5d3e3d51e6e8a8c89f2');
+          const id='ru-attribute-ryzhiy';
+          assert(!db.entries.some(e=>e.lemma==='рыжий'||e.id===id));
+          db.entries.push({id,lemma:'рыжий',language:'ru',meaning:null,kind:'word',part_of_speech:'adjective',selection:{base_weight:70,scope:'general'},categories:[{path:'Признаки/Цвета',default_selection:true}],morphology:{status:'pending',data:{}},phonetic_tags:{status:'filled_with_explicit_extended_cases',data:{sound_tokens:['р','ы','ж','ы',"й'"],stress_syllable:1,syllable_count:2,stressed_vowel:'ы',stressed_letter:'ы',sound_count:5,consonant_count:3}},illustrations:{senses:[]}});
+          for(const [key,asset] of [["lex-v2-d0b1d0b5d0bbd0bad0b0","f72f99033e096d84466d8edc525576b94edb22d125f8b32b4f429d8da8a2b170"],["lex-v2-d0bbd0b8d181d0b0","ec37559b6edfd85802fa8e647a6c659d2f5edf0d31b0ceb4560bacc345d9c0a2"]]){
+            const entry=db.entries.find(e=>e.id===key);
+            const v=entry.illustrations.senses.flatMap(s=>s.variants).find(v=>v.visual_observations?.asset_sha256===asset);
+            assert.equal(require('crypto').createHash('sha256').update(fs.readFileSync('public'+v.src)).digest('hex'),asset);
+            const f=v.visual_observations.facts.find(f=>f.value_id==='ru-r-add-d0bed180d0b0d0bdd0b6d0b5d0b2d18bd0b9');
+            assert(f);f.value_id=id;
+            v.picture_review={...v.picture_review,decision:'edit',proposal:{color:[id]},request_id:'fur-review-20261221'};
+          }
+          require('./scripts/check-library-v2.cjs').checkLibrary(db);
+          require('./scripts/library-store.cjs').create('outputs/verified-fur',db);
+          JS
+          rsync -a outputs/verified-fur/ outputs/library-modules/
+          node scripts/check-library-v2.cjs
+          node scripts/export-library.cjs
+          git add outputs/library-modules
+          git diff --cached --stat
+          git -c user.name=github-actions -c user.email=github-actions@github.com commit -m "Проверить рыжую окраску белки и лисы"
+          git push origin HEAD:editorial/fur-review-20261221
