@@ -1,3 +1,4 @@
+import {places,containsAt,type Place} from './settings/pedagogy.ts';
 import {effectiveExerciseLimit,MATH_STOPS} from './math-material.ts';
 import {QuantitySlider} from './QuantitySlider.tsx';
 import {ToggleGroup} from './visual/primitives/ToggleGroup.tsx';
@@ -26,6 +27,19 @@ export function ExerciseSettings({words,l,setL,game,groupIndex=0,previewPresenta
   return binaryTarget?classificationTargets(rows):[...new Set(rows.map(w=>w.exercise!.group))];
  },[scopedWords,JSON.stringify(o),game,needsAnswers,binaryTarget,words]);
  useEffect(()=>{if(needsAnswers&&answers.length&&(!o.target||binaryTarget&&!answers.includes(o.target)))update({target:answers[groupIndex%answers.length]});},[game,o.task,answers.join('|'),o.target,needsAnswers,binaryTarget,groupIndex]);
+ const availablePlaces=useMemo(()=>{
+  if(o.task!=='sound-presence'||!isBinaryGame(game))return [];
+  const pool=generateExerciseWords(words,{...o,place:undefined,game});
+  return (Object.keys(places) as Place[]).filter(pos=>{
+   let yes=false,no=false;
+   for(const w of pool){
+    if(l.categoryPaths?.length&&!matchesTopicSelection(w.categories,l.categoryPaths,l.categoryPathsExact))continue;
+    if(containsAt(w.phonemes||[],o.sound||'с',pos))yes=true;else no=true;
+    if(yes&&no)return true;
+   }
+   return false;
+  });
+ },[words,game,o.task,o.sound,o.presentation,l.categoryPaths,l.categoryPathsExact]);
  const modules=[...new Set(tasks.map(t=>t.module))],task=taskById(o.task);
  const soundOptions=useMemo(()=>o.task==='voiced-voiceless'?['б','в','г','д','ж','з']:o.task==='hard-soft'?[...'бвгдзклмнпрстфх']:o.task==='sound-presence'||o.task==='sound-analysis'&&o.level==='positions'?[...new Set(words.flatMap(w=>w.phonemes||[]))].sort((a,b)=>a.localeCompare(b,'ru')):[],[words,o.task,o.level]);
  const numericMax=o.task==='number-quantity'?(game==='matching'?10:20):o.task==='composition'?20:1000,numericMin=o.task==='number-quantity'?1:2;
@@ -33,8 +47,9 @@ export function ExerciseSettings({words,l,setL,game,groupIndex=0,previewPresenta
  {allowTaskSelection&&<GameSelect label="Упражнение" value={o.task} onChange={id=>setL({...l,categoryPaths:undefined,exercise:{...(exercisePresetOptions(words,id,game)||{task:id,game,level:'positions'}),seed:Date.now()%997}})}>{modules.map(module=><optgroup label={module} key={module}>{tasks.filter(t=>t.module===module).map(t=><option key={t.id} value={t.id}>{t.title}</option>)}</optgroup>)}</GameSelect>}
  {o.task&&!compatibleTask(o.task,game)&&<p role="status">Сохранённое упражнение не подходит этой игре. Выберите другое.</p>}
  {needsTasks&&!tasks.length&&<p role="status">Для этой механики пока нет упражнений с подходящими данными.</p>}
+ {availablePlaces.length>0&&<GameSelect label="Где искать звук" value={o.place||'any'} onChange={value=>update({place:value==='any'?undefined:value as Place})}><option value="any">В любой части слова</option>{availablePlaces.map(pos=><option key={pos} value={pos}>{places[pos]}</option>)}</GameSelect>}
  {o.task==='sound-analysis'&&<GameSelect label="Уровень" value={o.level||'positions'} onChange={level=>update({level:level as ExerciseOptions['level'],target:undefined})}><option value="positions">Простой: начало, середина, конец</option><option value="sounds">Средний: каждый звук</option><option value="school">Школьный: слияния</option></GameSelect>}
- {(['sound-presence','hard-soft','voiced-voiceless'].includes(o.task)||o.task==='sound-analysis'&&o.level==='positions')&&<GameSelect label="Целевой звук" value={o.sound||'с'} onChange={sound=>update({sound,target:undefined})}>{soundOptions.map(s=><option key={s} value={s}>{s.toUpperCase()}</option>)}</GameSelect>}
+ {(['sound-presence','hard-soft','voiced-voiceless'].includes(o.task)||o.task==='sound-analysis'&&o.level==='positions')&&<GameSelect label="Целевой звук" value={o.sound||'с'} onChange={sound=>update({sound,target:undefined,place:undefined})}>{soundOptions.map(s=><option key={s} value={s}>{s.toUpperCase()}</option>)}</GameSelect>}
  {o.task==='vowel-consonant'&&<Choice label="Включить гласные второго ряда" checked={!!o.includeIotated} onChange={includeIotated=>update({includeIotated})}/>}
  {o.task==='gender'&&<><GameSelect label="Отображение" value={o.genderDisplay||'gender'} onChange={genderDisplay=>update({genderDisplay:genderDisplay as ExerciseOptions['genderDisplay'],target:undefined})}><option value="gender">Род</option><option value="possessive">Мой, моя, моё, мои</option></GameSelect>{o.genderDisplay==='possessive'&&<Choice label="Включить множественное число" checked={!!o.includePlural} onChange={includePlural=>update({includePlural})}/>}</>}
  {['composition','neighbors','comparison','parity','number-quantity'].includes(o.task)&&<QuantitySlider sliderOnly label={o.task==='composition'?'Состав числа':'Числа до'} min={numericMin} max={numericMax} values={MATH_STOPS} value={Math.max(numericMin,Math.min(numericMax,o.limit??10))} onChange={limit=>update({limit,limitManual:true,target:undefined})}/>}

@@ -1,6 +1,7 @@
+import {supported,objectiveId,describe} from '../../settings/pedagogy.ts';
 import {HoverPanel} from './HoverPanel.tsx';
 import {RestorePrompt} from '../../gamePreferences.tsx';
-import {acceptsSceneTask,catalogFor,sceneNames} from '../../settings/sceneTasks.ts';
+import {catalogFor,sceneNames} from '../../settings/sceneTasks.ts';
 import {useSetting} from '../../gamePreferences.tsx';
 import {SavedPickerContext} from '../../settings/SettingsAlbumContext.tsx';
 import {Children,cloneElement,isValidElement,useEffect,useId,useRef,useMemo,useState,type ComponentProps,type ReactElement,type ReactNode} from 'react';
@@ -45,10 +46,18 @@ export function SettingsLayout({title,conditionTarget,materialLearning,clearTask
  const search=isValidElement(taskSearch)?taskSearch as ReactElement<ComponentProps<typeof TaskSearch>>:null;
  const words=album?.words||search?.props.words||[];
  const game=album?.game||search?.props.game||'memory',catalogData=useTaskCatalog(game);
- const presets=useMemo(()=>catalogData.data?.presets.filter(search?.props.accept||(()=>true))||[],[catalogData.data,search?.props.accept]);
+ const presets=useMemo(()=>catalogData.data?.presets.filter(p=>supported(route,p)&&(!search?.props.accept||search.props.accept(p)))||[],[catalogData.data,search?.props.accept,route]);
  const [ruleHost,setRuleHost]=useState<HTMLDivElement|null>(null);
  const [condition,setCondition]=useState<((p:TaskPreset)=>void)|null>(null);
- const tree=useMemo(()=>catalogData.data?(search?.props.accept?buildTaskCatalog(presets,words,game):catalogData.data.tree):{id:'',title:catalogData.error||'Загружаем учебные задачи…',children:[] as CatalogNode[]},[catalogData.data,catalogData.error,presets,search?.props.accept,words,game]);
+ const rawTree=useMemo(()=>catalogData.data?(search?.props.accept?buildTaskCatalog(presets,words,game):catalogData.data.tree):{id:'',title:catalogData.error||'Загружаем учебные задачи…',children:[] as CatalogNode[]},[catalogData.data,catalogData.error,presets,search?.props.accept,words,game]);
+ const tree=useMemo(()=>{
+  function playable(node:CatalogNode):CatalogNode{
+   const children=node.children.map(playable).filter(child=>child.preset||child.children.length);
+   const preset=node.preset&&supported(route,node.preset)?node.preset:undefined;
+   return {...node,preset,children};
+  }
+  return playable(rawTree);
+ },[rawTree,route]);
  const conditionNodes=useMemo(()=>{
   function compatible(nodes:CatalogNode[]):CatalogNode[]{
    return nodes.flatMap(node=>{
@@ -72,7 +81,9 @@ export function SettingsLayout({title,conditionTarget,materialLearning,clearTask
  const materialSections=material??body??primary,taskSections=task??secondary,ruleSections=rules;
  const choose=(p:TaskPreset,list=[p])=>{setCondition(null);setParts(list);setStep(null);setHistory([]);if(game==='sorting'||libraryNeededForLearning(p.learning))requestLibrary(libraryMaskForLearning(p.learning,game));setTopicContext(p.kind==='topic'&&p.learning.mode==='lexical'&&worldTopic(p.id.slice('category:'.length))?p:undefined);search?.props.onPick(structuredClone(p));album?.taskSelected();setChosen(p.title);setChosenId(p.id);setSelectedLabels([]);setNote('');setCatalog(false);};
 
- const topicActions=useScopedTopicPresets(topicContext,presets,words,!catalog);
+ const scoped=useScopedTopicPresets(topicContext,presets,words,!catalog);
+ const topicActions=scoped.filter(p=>supported(route,p)&&p.count>0);
+ const currentGoal=hasTask&&learning?describe(objectiveId(learning,chosenId),route,learning.mode==='exercise'?learning.exercise:undefined,album?.arrowRoute):null;
  const activeTopicAction=topicContext&&topicActions.find(p=>p.learning.exercise?.task===learning?.exercise?.task);
  const taskTitle=chosen||(learning?.mode==='automation'?'Автоматизация звуков':learning?.mode==='reading'?'Чтение':learning?.mode==='lexical'?'Лексическая тема':learning?.mode==='math'?'Математика':learning?.mode==='exercise'?'Учебное задание':learning?.mode==='structure'?'Слоговая структура':'Выберите учебную задачу');
  const advanceCatalog=(nodes=current.nodes.filter(n=>current.selected.includes(n.id)),state=current)=>{if(!nodes.length)return;
@@ -87,7 +98,7 @@ export function SettingsLayout({title,conditionTarget,materialLearning,clearTask
  const selectAllTopics=()=>{const found:TaskPreset[]=[];const visit=(nodes:CatalogNode[])=>nodes.forEach(n=>{if(isDefaultOffTopic(n.id))return;if(n.preset)found.push(n.preset);else visit(n.children)});visit(current.nodes.filter(n=>n.topic));const unique=[...new Map(found.map(p=>[p.id,p])).values()];if(!unique.length)return;const label=sharedTaskTitle(unique.map(p=>({id:presetPath(p).join('/'),title:p.title,children:[]})),current.title),preset=combineTaskPresets(unique,label);if(preset&&condition){condition({...structuredClone(preset),title:label});dismiss();requestLibrary();return;}if(preset){choose({...preset,title:label},unique);setChosen(label);setSelectedLabels(unique.map(p=>p.title));}};
  useEffect(()=>{const raw=sessionStorage.getItem('zg-settings-task-transfer');if(!raw||!search||!album||!catalogData.data)return;sessionStorage.removeItem('zg-settings-task-transfer');try{const data=JSON.parse(raw) as {game?:string;id:string;learning:TaskPreset['learning'];filters:TaskPreset['filters'];material:MaterialDifficulty|null;play:Difficulty|null;title?:string;labels?:string[]};if(data.game&&data.game!==route)return;const preset=presets.find(p=>p.id===data.id);if(!preset){setCatalog(true);if(data.play)album.choosePlay(data.play);setNote('');return;}search.props.onPick(transferTaskPreset(preset,data.learning,data.filters));album.taskSelected();setChosen(data.title||preset.title);setChosenId(preset.id);setParts([preset]);setSelectedLabels(data.labels||[]);setCatalog(false);setNote('');if(data.material)album.chooseMaterial(data.material);if(data.play)album.choosePlay(data.play);}catch{setNote('');}},[Boolean(search),Boolean(album),Boolean(catalogData.data)]);
  const finishGameChange=(change:NonNullable<typeof gameChange>)=>{if(album)sessionStorage.setItem('zg-settings-task-transfer',JSON.stringify({game:change.game,id:change.targetId||'',title:change.compatible?chosen:'',labels:change.compatible?selectedLabels:[],learning:change.compatible?learning:{mode:'any',sounds:[],rules:{},preferShared:false},filters:change.compatible?album.filters:{},material:change.compatible?album.material:null,play:album.play}));const url=new URL(location.href);url.searchParams.set('game',change.game);location.assign(url)};
- const changeGame=async(game:string)=>{if(game===route)return;let candidates:TaskPreset[];try{candidates=(await loadTaskCatalog(catalogFor(game))).presets.filter(p=>acceptsSceneTask(game,p))}catch{setNote('Не удалось загрузить задачи выбранной игры. Повторите попытку.');return}const target=candidates.find(p=>p.id===chosenId)||candidates.find(p=>p.learning.mode==='exercise'&&p.learning.exercise?.task===learning?.exercise?.task&&learning?.mode==='exercise')||candidates.find(p=>p.learning.mode===learning?.mode&&p.learning.mode!=='exercise'&&(p.learning.mode!=='lexical'||p.learning.categoryPaths?.some(t=>learning?.categoryPaths?.includes(t))))||null,compatible=!hasTask||!!target,removed:string[]=[];if(hasTask&&!target){removed.push('Учебная задача: '+taskTitle);if(selectedLabels.length)removed.push('Подтемы: '+selectedLabels.join(', '));if(learning?.sounds.length)removed.push('Звуки: '+learning.sounds.map(s=>s.toUpperCase()).join(', '));const positions=[...new Set((learning?.sounds||[]).flatMap(s=>learning?.rules?.[s]?.positions||[]))];if(positions.length)removed.push('Позиции звуков: '+positions.join(', '));if(album&&album.filters.types.length<15)removed.push('Слоговые типы: '+album.filters.types.join(', '));if(learning?.excludedSounds?.length)removed.push('Исключённые звуки: '+learning.excludedSounds.join(', '));if(learning?.categoryPaths?.length)removed.push('Тематические ограничения: '+learning.categoryPaths.map(p=>p.split('/').at(-1)).join(', '));}const change={game,targetId:target?.id||null,compatible,removed};if(removed.length)setGameChange(change);else finishGameChange(change)};
+ const changeGame=async(game:string)=>{if(game===route)return;let candidates:TaskPreset[];try{candidates=(await loadTaskCatalog(catalogFor(game))).presets.filter(p=>supported(game,p))}catch{setNote('Не удалось загрузить задачи выбранной игры. Повторите попытку.');return}const target=candidates.find(p=>p.id===chosenId)||candidates.find(p=>p.learning.mode==='exercise'&&p.learning.exercise?.task===learning?.exercise?.task&&learning?.mode==='exercise')||candidates.find(p=>p.learning.mode===learning?.mode&&p.learning.mode!=='exercise'&&(p.learning.mode!=='lexical'||p.learning.categoryPaths?.some(t=>learning?.categoryPaths?.includes(t))))||null,compatible=!hasTask||!!target,removed:string[]=[];if(hasTask&&!target){removed.push('Учебная задача: '+taskTitle);if(selectedLabels.length)removed.push('Подтемы: '+selectedLabels.join(', '));if(learning?.sounds.length)removed.push('Звуки: '+learning.sounds.map(s=>s.toUpperCase()).join(', '));const positions=[...new Set((learning?.sounds||[]).flatMap(s=>learning?.rules?.[s]?.positions||[]))];if(positions.length)removed.push('Позиции звуков: '+positions.join(', '));if(album&&album.filters.types.length<15)removed.push('Слоговые типы: '+album.filters.types.join(', '));if(learning?.excludedSounds?.length)removed.push('Исключённые звуки: '+learning.excludedSounds.join(', '));if(learning?.categoryPaths?.length)removed.push('Тематические ограничения: '+learning.categoryPaths.map(p=>p.split('/').at(-1)).join(', '));}const change={game,targetId:target?.id||null,compatible,removed};if(removed.length)setGameChange(change);else finishGameChange(change)};
 
  const trigger=useRef<HTMLButtonElement>(null),closeTimer=useRef(0);
  const cancelClose=()=>clearTimeout(closeTimer.current);
@@ -164,10 +175,15 @@ export function SettingsLayout({title,conditionTarget,materialLearning,clearTask
  <Button ref={trigger} tone="secondary" className="v-task-trigger" aria-expanded={catalog} onPointerEnter={e=>{if(!condition&&e.pointerType==='mouse'&&innerWidth>780)open()}} onPointerLeave={leave} onClick={open}><strong>{rootTitle}</strong> ▾</Button>
  {hasTask&&<div className="v-selected-subtopics">{chosenId.startsWith("saved:")?<button aria-label={"Убрать "+chosen} onClick={()=>remove(0)}>{chosen} ×</button>:parts.length?parts.map((p,i)=><button key={p.id} aria-label={"Убрать "+p.title} onClick={()=>remove(i)}><span>{parts.length===1?taskTitle:p.title}</span> <b>×</b></button>):<span>{taskTitle}</span>}</div>}
  {search&&cloneElement(search,{key:chosenId,onPick:p=>choose(p),presets})}
- {topicContext&&<label>Задача по теме<SelectControl aria-label="Задача по теме" value={activeTopicAction?.id||'overview'} onChange={e=>{const p=e.target.value==='overview'?topicContext:topicActions.find(x=>x.id===e.target.value);if(!p)return;search?.props.onPick(structuredClone(p));album?.taskSelected();setChosen(e.target.value==='overview'?topicContext.title:topicContext.title+' · '+p.title);setChosenId(p.id);}}><option value="overview">{topicLearningTitle}</option>{topicActions.map(p=><option key={p.id} value={p.id}>{p.title}</option>)}</SelectControl></label>}
+ {topicContext&&!album?.arrowRoute&&<label>Задача по теме<SelectControl aria-label="Задача по теме" value={activeTopicAction?.id||'overview'} onChange={e=>{const p=e.target.value==='overview'?topicContext:topicActions.find(x=>x.id===e.target.value);if(!p)return;search?.props.onPick(structuredClone(p));album?.taskSelected();setChosen(e.target.value==='overview'?topicContext.title:topicContext.title+' · '+p.title);setChosenId(p.id);}}><option value="overview">{route==='odd'?'Исключение лишнего':topicLearningTitle}</option>{topicActions.map(p=><option key={p.id} value={p.id}>{p.title}</option>)}</SelectControl></label>}
  <ConditionContext.Provider value={{host:ruleHost,open:openCondition,target:conditionTarget,exclusions,suggestions:conditionNodes.filter(n=>n.children.length)}}>
   {leading}<SavedPickerContext.Provider value={{available:setSupportsSaved,open:savedOpen,finish:finishSaved}}>{materialSections}</SavedPickerContext.Provider>
  </ConditionContext.Provider>
+ {currentGoal&&<div className="v-material-editor-links" role="group" aria-label="Дополнительные условия" aria-live="polite">
+  <strong>Дополнительные условия</strong>
+  <small>{currentGoal.goal} · {currentGoal.method}</small>
+  <div className="v-rule-choices">{currentGoal.secondary.map(skill=><span className="v-control-button v-button v-button--secondary v-toggle-choice is-selected" key={skill} role="checkbox" aria-checked="true" aria-readonly="true" aria-disabled="true"><span aria-hidden="true">✓ </span>{skill}</span>)}</div>
+ </div>}
  <div ref={setRuleHost} className="v-rule-host"/>
                   {supplementary&&<div className="v-settings-notes">{supplementary}</div>}
  </Content></section>

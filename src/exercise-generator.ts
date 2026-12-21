@@ -1,3 +1,4 @@
+import {containsAt} from './settings/pedagogy.ts';
 import type {Word} from './material-types.ts';
 import type {Learning} from './learning.ts';
 import {blockingTypes,pairsConflict} from './semantic-pair-policy.ts';
@@ -121,7 +122,10 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
   if(o.task==='first-sound'&&first)add(w,p,text('['+first+']'));
   if(o.task==='last-sound'&&last)add(w,p,text('['+last+']'));
   if(o.task==='vowel-consonant'&&first&&(o.includeIotated||!['е','ё','ю','я'].includes(w.label[0]?.toLocaleLowerCase('ru'))))add(w,p,text(vowels.includes(clean(first))?'Гласный':'Согласный'));
-  if(o.task==='sound-presence'&&sounds.length)add(w,p,text(sounds.includes(target)?'Есть звук':'Нет звука'),'',sounds.includes(target));
+  if(o.task==='sound-presence'&&sounds.length){
+   const yes=containsAt(sounds,target,isBinaryGame(o.game)?o.place:undefined);
+   add(w,p,text(yes?'Есть звук':'Нет звука'),'',yes);
+  }
   if(o.task==='hard-soft'&&sounds.length){const hard=sounds.includes(clean(target)),soft=sounds.includes(clean(target)+"'");if(hard!==soft)add(w,p,text(hard?'Твёрдый':'Мягкий'));}
   if(o.task==='voiced-voiceless'&&sounds.length){const pairs:Record<string,string>={б:'п',в:'ф',г:'к',д:'т',ж:'ш',з:'с'},voiced=clean(target),voiceless=pairs[voiced]||'с',a=sounds.some(s=>clean(s)===voiced),b=sounds.some(s=>clean(s)===voiceless);if(a!==b)add(w,p,text(a?'Звонкий':'Глухой'));}
   if(o.task==='one-many'){

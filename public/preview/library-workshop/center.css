@@ -44,3 +44,22 @@
 #hub .issue{padding:11px 0;border-top:1px solid #e4e9e1;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 #hub .issue button{margin-left:auto}
 @media(max-width:700px){#hubNav a{padding:7px;font-size:13px}#hubNav .brand{width:100%}#hub{padding:18px 12px}#hub .panel{padding:14px}#hub .bar{gap:7px}#hub .bar a{width:110px}#hub .grid{gap:9px}#hub .tile{padding:14px}#hub .tile strong{font-size:28px}}
+#hub .expand{display:block;color:#12695d;background:#edf7ef;padding:4px 8px;margin-top:5px;font-size:13px}
+#hub .expand[aria-expanded=true]{background:#18584e;color:white}
+#hub td.subcell{text-align:left;padding:10px;background:#e4ede7}
+#hub .subtasks{position:sticky;left:8px;width:min(1140px,86vw);max-width:100%;font-size:13px}
+#hub .subtasks [role=row]{display:grid;grid-template-columns:1fr 1.15fr 1.6fr 1.2fr 1fr 1.7fr;gap:12px;padding:12px;background:white;border-bottom:1px solid #d5dfd6;overflow-wrap:anywhere}
+#hub .subtasks [role=row]:first-child{background:#21584f;color:white}
+#hub .subtasks small{display:block;margin-top:5px}
+#hub .subtasks .tag{display:inline-block}
+@media(max-width:850px){
+ #hub .subtasks [role=row]{grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+ #hub .subtasks [role=row]:first-child{display:none}
+ #hub .subtasks span[role=cell]:before{display:block;color:#146856;font-weight:bold}
+ #hub .subtasks span:nth-child(1):before{content:"Направление"}
+ #hub .subtasks span:nth-child(2):before{content:"Задача"}
+ #hub .subtasks span:nth-child(3):before{content:"Способ"}
+ #hub .subtasks span:nth-child(4):before{content:"Форма"}
+ #hub .subtasks span:nth-child(5):before{content:"Механика"}
+ #hub .subtasks span:nth-child(6):before{content:"Проверка"}
+}

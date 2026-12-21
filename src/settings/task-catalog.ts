@@ -1,3 +1,4 @@
+import {topicCandidate} from './pedagogy.ts';
 import type {TaskPreset} from '../task-presets.ts';
 import type {Word,ImageVariant} from '../material-types.ts';
 import {worldTopic,vocabularyTopic,topicDisplayTitle,matchesTopicSelection} from './topic-navigation.ts';
@@ -78,9 +79,9 @@ export function scopedTopicPresets(p:TaskPreset,presets:TaskPreset[],words:Word[
  if(!topicPaths.length)return [];
  const result:TaskPreset[]=[];
  const material=words.filter(w=>matchesTopicSelection(w.categories,topicPaths,p.learning.categoryPathsExact));
-   for(const rel of presets.filter(x=>isLexicalRelation(x.learning.exercise?.task||'')&&!['synonyms','antonyms'].includes(x.learning.exercise?.task||''))){
+   for(const rel of presets.filter(x=>x.learning.exercise&&topicCandidate(x.learning.exercise.task,x.learning.exercise.game))){
     const options=rel.learning.exercise!;
-    const rows=generateExerciseWords(material,options);
+    const rows=generateExerciseWords(material,options,undefined,words);
     const groups=[...new Set(rows.map(w=>w.exercise!.group))];
     const bins=options.game==='sorting'?groups.filter(group=>rows.filter(w=>w.exercise!.group===group).length>=2).slice(0,4).map(group=>({name:group,learning:{...rel.learning,categoryPaths:topicPaths,categoryPathsExact:p.learning.categoryPathsExact,exercise:{...options,target:group}},count:Math.min(4,rows.filter(w=>w.exercise!.group===group).length),filters:rel.filters})):undefined;
     const valid=options.game==='sorting'?(bins?.length||0)>=2:isBinaryGame(options.game)?rows.some(w=>w.exercise?.expected===true)&&rows.some(w=>w.exercise?.expected===false):rows.length>=(options.game==='memory'?3:options.game==='matching'?2:1);

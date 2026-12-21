@@ -22,6 +22,9 @@ export async function verifySpeechWorkshop(api,width,height){
   await evaluate("location.hash='audit'");
   await until("!!document.querySelector('#matrix button.ok')");
   assert(await evaluate("document.documentElement.scrollWidth<=innerWidth+2"),'Audit page overflow');
+  await evaluate("document.querySelector('#matrix .expand').click()");
+  assert(await evaluate("document.querySelectorAll('#matrix .subtasks [role=row]').length>1"),'Missing subtask rows');
+  await evaluate("document.querySelector('#matrix .expand').click()");
   await evaluate("document.querySelector('#matrix button.ok').click()");
   await until("document.querySelector('#hubDialog').open");
   await evaluate("document.querySelector('#hubDialog').close();location.hash='quality'");

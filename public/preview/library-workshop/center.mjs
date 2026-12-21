@@ -33,14 +33,49 @@ function overview(){
 }
 const opts=(entries,v)=>entries.map(([key,title])=>'<option value="'+esc(key)+'" '+(key===v?'selected':'')+'>'+esc(title)+'</option>').join('');
 function audit(){
- hub.innerHTML='<h1>Педагогический аудит</h1><p>Матрица покрытия задач · нажмите ячейку, чтобы увидеть материал и путь к заданию.</p><div class="line"><input id="hubFind" aria-label="Поиск задачи" placeholder="Название или код задачи"><select id="hubArea" aria-label="Направление">'+opts([['','Все направления'],...[...new Set(data.rows.map(r=>r.area))].map(a=>[a,a])],area)+'</select><select id="hubGame" aria-label="Игра">'+opts([['','Все игры'],...Object.entries(data.names)],selected)+'</select><select id="hubFilter" aria-label="Статус">'+opts([['','Все статусы'],...Object.entries(states)],filter)+'</select><button id="hubReset">Сбросить</button></div>'+legend()+'<div id="matrix"></div><p>Проверяется один стандартный набор на сочетание. Отметка «В меню» подтверждает доступ к настройке. Для судоку и трёх игр со сценами учитывается фильтр общего каталога. Темы объединены в одну строку.</p>';
+ hub.innerHTML='<h1>Педагогический аудит</h1><p>Раскройте «Подзадачи», чтобы сравнить способы выполнения. Ячейка игры показывает стандартный набор. <a href="https://github.com/afevina-lab/zabavograd-demo/blob/main/docs/PEDAGOGY.md">Методика и резерв ↗</a></p><div class="line"><input id="hubFind" aria-label="Поиск задачи" placeholder="Задача, способ, форма"><select id="hubArea" aria-label="Направление">'+opts([['','Все направления'],...[...new Set(data.rows.map(r=>r.area))].map(a=>[a,a])],area)+'</select><select id="hubGame" aria-label="Игра">'+opts([['','Все игры'],...Object.entries(data.names)],selected)+'</select><select id="hubFilter" aria-label="Статус">'+opts([['','Все статусы'],...Object.entries(states)],filter)+'</select><button id="hubReset">Сбросить</button></div>'+legend()+'<div id="matrix"></div><p>Вариант — один способ в одной механике. Статус ячейки относится к базовой настройке. Для будущих механик смотрите раскрытую таблицу без фильтра игры. Отметка «В меню» подтверждает доступ к настройке. Для судоку и трёх игр со сценами учитывается фильтр общего каталога. Темы объединены в одну строку.</p>';
  const find=hub.querySelector('input');find.value=query;
+ const fold=new Set();
+ const normalize=s=>s.toLowerCase().replaceAll('ё','е').trim();
  function render(){
- const games=selected?[selected]:keys;
- const rows=data.rows.filter(r=>(!area||area===r.area)&&[r.title,r.area,r.id].join(' ').toLowerCase().includes(query.trim().toLowerCase())&&(!filter||games.some(k=>cell(r,k).state===filter)));
- const box=hub.querySelector('#matrix');
- box.innerHTML='<p aria-live="polite">Показано задач — '+rows.length+' из '+data.rows.length+'</p>'+(rows.length?'<div class="viewport"><table><thead><tr><th>Задача</th>'+games.map(k=>'<th>'+esc(data.names[k])+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr><th scope="row">'+esc(r.title)+'<br><small>'+esc(r.area)+'</small></th>'+games.map(k=>{const c=cell(r,k);return '<td><button class="'+c.state+'" data-i="'+i+'" data-game="'+k+'" aria-label="'+esc([r.title,data.names[k],states[c.state]].join(' · '))+'">'+signs[c.state]+' '+(c.n??'')+'</button></td>'}).join('')+'</tr>').join('')+'</tbody></table></div>':'Совпадений нет. Измените условия поиска.');
- box.onclick=e=>{const b=e.target.closest('button');if(b)inspect(rows[b.dataset.i],b.dataset.game)};
+  const games=selected?[selected]:keys;
+  const needle=normalize(query);
+  function details(r){
+   const whole=normalize([r.title,r.area,r.id].join(' ')).includes(needle);
+   return (r.details||[]).filter(d=>(!selected||selected===d.game)&&(!filter||d.state===filter)&&
+    (whole||normalize([d.goal,d.method,d.form,d.need,data.gameLabels?.[d.game],...(d.secondary||[])].join(' ')).includes(needle)));
+  }
+  const rows=data.rows.filter(r=>(!area||area===r.area)&&(filter==='off'?
+    games.some(k=>!r.cells[k])&&normalize(r.title).includes(needle):details(r).length));
+  const box=hub.querySelector('#matrix');
+  function table(r){
+   const list=details(r);
+   if(!list.length)return '<p>Нет предусмотренного способа для выбранного сочетания.</p>';
+   return '<div class="subtasks" role="table" aria-label="Подзадачи">'+
+    '<div role="row">'+['Направление','Задача','Способ выполнения','Форма предъявления','Механика','Проверка и условия'].map(x=>'<b role="columnheader">'+x+'</b>').join('')+'</div>'+
+    list.map(d=>'<div role="row">'+[r.area,r.title,d.goal+' · '+d.method,d.form,data.gameLabels[d.game]].map(v=>'<span role="cell">'+esc(v)+'</span>').join('')+
+    '<span role="cell"><span class="tag '+d.state+'">'+states[d.state]+'</span> '+esc(d.n==null?'':d.n)+'<br>'+esc(d.need||'')+
+    (d.secondary?.length?'<small>'+esc(d.secondary.map(s=>'+ '+s).join(' · '))+'</small>':'')+'</span></div>').join('')+'</div>';
+  }
+  box.innerHTML='<p aria-live="polite">Задач — '+rows.length+' из '+data.rows.length+' · вариантов — '+rows.reduce((n,r)=>n+details(r).length,0)+'</p>'+
+   (rows.length?'<div class="viewport"><table><thead><tr><th>Задача</th>'+games.map(k=>'<th>'+esc(data.names[k])+'</th>').join('')+'</tr></thead><tbody>'+
+    rows.map((r,i)=>{
+     const open=fold.has(r.id);
+     return '<tr><th scope="row">'+esc(r.title)+'<br><small>'+esc(r.area)+'</small><button class="expand" data-row="'+i+'" aria-expanded="'+open+'" aria-controls="sub-'+i+'">'+(open?'▾':'▸')+' Подзадачи · '+details(r).length+'</button></th>'+
+      games.map(k=>{const c=cell(r,k);return '<td><button class="'+c.state+'" data-i="'+i+'" data-game="'+k+'" aria-label="'+esc([r.title,data.names[k],states[c.state]].join(' · '))+'">'+signs[c.state]+' '+(c.n??'')+'</button></td>'}).join('')+
+      '</tr><tr id="sub-'+i+'" '+(open?'':'hidden')+'><td class="subcell" colspan="'+(games.length+1)+'">'+(open?table(r):'')+'</td></tr>';
+    }).join('')+'</tbody></table></div>':'Совпадений нет. Измените условия поиска.');
+  box.onclick=e=>{
+   const b=e.target.closest('button');
+   if(!b)return;
+   if(b.dataset.game)return inspect(rows[b.dataset.i],b.dataset.game);
+   const r=rows[b.dataset.row],tr=document.getElementById(b.getAttribute('aria-controls'));
+   const open=tr.hidden;
+   if(open)fold.add(r.id);else fold.delete(r.id);
+   b.setAttribute('aria-expanded',String(open));b.textContent=(open?'▾':'▸')+' Подзадачи · '+details(r).length;
+   tr.hidden=!open;tr.firstElementChild.innerHTML=open?table(r):'';
+   box.querySelector('.viewport').scrollLeft=0;
+  };
  }
  find.oninput=()=>{query=find.value;render()};
  const [a,g,f]=hub.querySelectorAll('select');
@@ -78,7 +113,7 @@ async function load(){
  error='';data=null;show();
  try{
  const [d,r]=await Promise.all([get('task-catalogs/audit.json'),get('release.json').catch(()=>null)]);
- if(!d.rows?.length||!d.names||!d.revision)throw Error('Некорректный формат отчёта');
+ if(!d.gameLabels||!d.rows?.length||!d.names||!d.revision)throw Error('Некорректный формат отчёта');
  data=d;release=r;keys=Object.keys(d.names);
  tools=[...d.workshops,{path:'workshop/index.html',title:'Мастерская сцен'}].filter((t,i,a)=>a.findIndex(v=>v.path===t.path)===i);
  issues=d.rows.flatMap(row=>keys.filter(k=>['fail','gap'].includes(row.cells[k]?.state)).map(k=>[row,k]));

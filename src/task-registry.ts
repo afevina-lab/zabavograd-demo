@@ -60,7 +60,7 @@ export const learningModes=[['any','Без темы'],['lexical','Лексика
 export function exerciseRuleTitle(o?:ExerciseOptions):string{
  if(!o)return 'Упражнение';
  const sound=o.sound?.toUpperCase();
- if(o.task==='sound-presence'&&sound)return 'Есть ли звук ['+sound+']?';
+ if(o.task==='sound-presence'&&sound)return 'Есть ли звук ['+sound+']'+(o.place&&isBinaryGame(o.game)?' '+({start:'в начале',middle:'в середине',end:'в конце'}[o.place])+' слова':'')+'?';
  if(o.task==='composition')return 'Состав числа '+(o.limit??7);
  if(o.task==='comparison')return 'Верно ли сравнение?';
  const title=taskById(o.task)?.title||'Упражнение';
