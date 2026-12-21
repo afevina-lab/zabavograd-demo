@@ -2,7 +2,7 @@ import {withinMaterialLevel} from './material-eligibility.ts';
 import {pickWords,materialSelectionExcess} from './material-selection.ts';
 import type {Word,Filters} from './material-types.ts';
 import {defaultFilters} from './model.ts';
-import {initialLearning,learningPool,type Learning} from './learning.ts';
+import {initialLearning,learningPool,singleTarget,type Learning} from './learning.ts';
 import {hasMaterial} from './material-policy.ts';
 export type SortGroup={name:string;count:number;learning:Learning;filters:Filters;edited:string[]};
 export const newGroup=(index:number):SortGroup=>({name:'Группа '+(index+1),count:4,learning:structuredClone(initialLearning),filters:structuredClone(defaultFilters),edited:[]});
@@ -21,9 +21,12 @@ export function sortingPools(words:Word[],groups:SortGroup[],exclusions:{learnin
  const banned=new Set(exclusions.flatMap(e=>learningPool(words,e.filters,e.learning,false).map(w=>w.id)));
  const pools=groups.map(g=>learningPool(words,g.filters,{...g.learning,exclusions:[...(g.learning.exclusions||[]),...exclusions]},automatic).filter(w=>!banned.has(w.id)&&!banned.has(w.exercise?.sourceId||'')&&hasMaterial(w,pictures&&g.learning.mode!=='exercise')));
  const soundGroup=(i:number)=>['automation','differentiation'].includes(groups[i].learning.mode)&&groups[i].learning.sounds.length>0;
- const membership=new Map<string,number[]>();
- pools.forEach((pool,i)=>{if(soundGroup(i))for(const word of pool)membership.set(word.id,[...(membership.get(word.id)||[]),i]);});
- return pools.map((pool,i)=>soundGroup(i)?pool.filter(word=>!(membership.get(word.id)||[]).some(j=>j!==i&&groups[j].learning.sounds.every(sound=>!groups[i].learning.sounds.includes(sound)))):pool);
+ const targets=[...new Set(groups.flatMap((g,i)=>soundGroup(i)?g.learning.sounds:[]))];
+ if(targets.length>1)return pools.map((pool,i)=>!soundGroup(i)?pool:pool.filter(word=>{
+  const only=singleTarget(word,targets);
+  return !!only&&groups[i].learning.sounds.includes(only);
+ }));
+ return pools;
 }
 export function makeSorting(pools:Word[][],counts:number[],rng=Math.random):SortItem[]{
  pools=pools.map(p=>p.filter(withinMaterialLevel));

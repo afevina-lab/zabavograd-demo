@@ -35,6 +35,7 @@ const opts=(entries,v)=>entries.map(([key,title])=>'<option value="'+esc(key)+'"
 let view='coverage',tag='';
 const views={tasks:'Задачи',coverage:'Покрытие',rules:'Механики',library:'Возможности библиотеки'};
 function tags(r,d){
+ if(r.id.startsWith('setup:differentiation'))return [d.method];
  if(d.method==='Выполнить маршрут'||d.method==='Следовать по стрелкам')return ['Маршрут','Называние'];
  if(r.id==='foreign-naming')return ['Называние'];
  if(r.id==='figure-name'&&d.game==='transformations')return ['Называние'];

@@ -1,3 +1,4 @@
+import {singleTarget} from '../learning.ts';
 import {usePlayScene} from '../phaser/PlayScene.tsx';
 import {useSetting} from '../gamePreferences.tsx';
 import {useMaterialOmissions} from '../design-system/useMaterialOmissions.ts';
@@ -41,8 +42,8 @@ const universe=useMemo(()=>{
   const combinations=learning.mode==='reading'?materialCandidates([],learning):syllableMode?generateCombinations({...learning,mode:'differentiation',sounds:Object.values(groups).flat(),targetSlots:undefined}):[];
   return [...lexical,...combinations].filter(w=>w.weight>0&&(learning.mode==='exercise'||material!=='pictures'||w.variants?.length));
  },[lexicalUniverse,learning,syllableMode,material]);
-const manualSuitable=useMemo(()=>manualResults.filter(w=>learning.mode==='exercise'||material!=='pictures'||w.variants?.length),[manualResults,learning,material]);
-const suitable=useMemo(()=>automatic.filter(w=>learning.mode==='exercise'||material!=='pictures'||w.variants?.length),[automatic,learning,material]);
+const manualSuitable=useMemo(()=>manualResults.filter(w=>(learning.mode==='exercise'||material!=='pictures'||w.variants?.length)&&(condition!=='material'||learning.mode!=='differentiation'||singleTarget(w,learning.sounds))),[manualResults,learning,material,condition]);
+const suitable=useMemo(()=>automatic.filter(w=>(learning.mode==='exercise'||material!=='pictures'||w.variants?.length)&&(condition!=='material'||learning.mode!=='differentiation'||singleTarget(w,learning.sounds))),[automatic,learning,material,condition]);
 const suitableIds=useMemo(()=>new Set(suitable.map(w=>w.id)),[suitable]);
 const classifiedUniverse=useMemo(()=>condition==='material'&&['automation','differentiation','search'].includes(learning.mode)?universe.filter(w=>learning.searchTarget==='letter'||Boolean(w.phonemes)):condition==='material'&&learning.mode==='structure'?universe.filter(w=>w.type!==null):condition==='material'&&learning.mode==='lexical'?universe.filter(w=>w.categories?.length):universe,[condition,learning,universe]);
 const positives=useMemo(()=>learning.mode==='exercise'?suitable:condition==='material'?suitable.filter(w=>classifiedUniverse.some(c=>c.id===w.id)):condition==='correct'?suitable.filter(w=>/^[а-яё]{2,}$/i.test(w.label)):suitable,[condition,classifiedUniverse,suitableIds,suitable]);

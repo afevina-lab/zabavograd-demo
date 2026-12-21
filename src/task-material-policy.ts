@@ -1,7 +1,7 @@
 import {withinMaterialLevel,eligibleMaterial} from './material-eligibility.ts';
 import {pickWords,materialSelectionExcess} from './material-selection.ts';
 import type {Word} from './material-types.ts';
-import {groups,containsExcludedSound,matchesSound,typicalConfusions,type Learning} from './learning.ts';
+import {groups,singleTarget,containsExcludedSound,matchesSound,typicalConfusions,type Learning} from './learning.ts';
 import {distinctCaptions} from './material-policy.ts';
 import {taskById} from './task-registry.ts';
 /** Images are a pedagogical default only when the task benefits from them.
@@ -43,8 +43,12 @@ export function distractorRank(w:Word,l:Learning):0|1|2|3{
  return 2;
 }
 export function partitionDifferentiation(words:Word[],l:Learning,target:string){
- const rest=l.sounds.filter(s=>s!==target),contains=(w:Word,s:string)=>containsExcludedSound(w,s);
- return {yes:words.filter(w=>matchesSound(w,target,l)&&!rest.some(s=>contains(w,s))),no:words.filter(w=>!contains(w,target)&&rest.some(s=>matchesSound(w,s,l)))};
+ const yes:Word[]=[],no:Word[]=[];
+ for(const word of words){
+  const only=singleTarget(word,l.sounds);
+  if(only&&matchesSound(word,only,l))(only===target?yes:no).push(word);
+ }
+ return {yes,no};
 }
 /** Exact request: exhaust distinct elements before repeating, even with uneven weights. */
 export function pickUniqueMaterial<T>(items:T[],count:number,key:(v:T)=>string,rng=Math.random,weight:(v:T)=>number=()=>1,profile?:(v:T)=>Word|undefined):T[]{

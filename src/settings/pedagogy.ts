@@ -1,3 +1,10 @@
+export function soundAction(route:string,arrows=false,check='none'){
+ if(route==='odd')return 'Исключение';
+ if(route==='sorting')return 'Распределение';
+ if(route==='maze'&&!arrows||route==='conveyor'&&check==='material')return 'Отбор по условию';
+ return 'Называние';
+}
+export const soundHint=(action:string)=>action==='Называние'?'Можно называть слова с несколькими целевыми звуками.':'В каждом слове только один из выбранных звуков. Он может повторяться.';
 import {taskById,compatibleTask,isBinaryGame} from '../task-registry.ts';
 import {acceptsSceneTask,isSceneGame} from './sceneTasks.ts';
 import type {ExerciseOptions,Mechanic} from '../exercise-types.ts';
@@ -30,10 +37,8 @@ export function containsAt(tokens:string[],sound:string,place?:Place){
 export function supported(route:string,p:TaskPreset){
  if(!acceptsSceneTask(route,p))return false;
  const id=p.learning.mode==='exercise'?p.learning.exercise?.task:undefined;
- if(p.perception&&!['memory','matching','eye','domino'].includes(route))return false;
- if(!id)return true;
- if(route==='odd')return id==='figure-name';
- return isSceneGame(route)||route==='sudoku'?route==='domino'&&id==='number-quantity':compatibleTask(id,route as Mechanic);
+ if(!id||isSceneGame(route)||route==='sudoku')return true;
+ return compatibleTask(id,route as Mechanic);
 }
 export function topicCandidate(id:string,game:Mechanic){
  const t=taskById(id);
@@ -67,7 +72,7 @@ const goals:Record<string,string>={
  'setup:perception:outline':'Узнать по контуру','setup:perception:silhouette':'Узнать по силуэту','setup:perception:same':'Найти одинаковые изображения',
  'setup:letters':'Узнать букву','setup:structure':'Воспроизвести слоговую структуру'
 };
-export function describe(id:string,game:string,o?:ExerciseOptions,arrows=false){
+export function describe(id:string,game:string,o?:ExerciseOptions,arrows=false,check='none'){
  const binary=isBinaryGame(game as Mechanic);
  let goal=goals[id]||taskById(id)?.title||'';
  let form=o?.presentation==='image'?'Картинка':'Слово';
@@ -102,6 +107,11 @@ export function describe(id:string,game:string,o?:ExerciseOptions,arrows=false){
  if(id==='speech-count')secondary.push('Количественный счёт');
  if(id==='cause')secondary.push('Установление причинно-следственных связей');
  if(id.startsWith('same-'))secondary.push('Фонематическое сравнение');
+ if(id.startsWith('setup:differentiation')){
+  const method=soundAction(game,arrows,check);
+  const unit=id.endsWith(':syllables')?'слоги':'слова';
+  return {method,form,goal:method==='Называние'?'Произносить '+unit+' с выбранными звуками':'Различать целевые звуки',secondary:[...new Set([...secondary,'Фонематическое сравнение'])]};
+ }
  if(arrows&&id==='figure-rule')return {goal:'Узнавать и называть фигуры',method:'Следовать по стрелкам',form:'Фигуры',secondary:['Зрительное восприятие','Пространственная ориентировка']};
  if(arrows)return {goal:'Следовать инструкции',method:'Выполнить маршрут',form:'Стрелки или буквы направлений',secondary:['Пространственная ориентировка','Последовательность действий']};
  return {goal,method:game==='odd'&&id!=='topics'?'Исключить по условию':methods[game],form,secondary:secondary.filter(Boolean)};

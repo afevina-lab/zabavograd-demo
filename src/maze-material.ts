@@ -1,6 +1,6 @@
 import {eligibleMaterial} from './material-eligibility.ts';
 import type {Word,Filters} from './material-types.ts';
-import {initialLearning,learningPool,type Learning} from './learning.ts';
+import {singleTarget,initialLearning,learningPool,type Learning} from './learning.ts';
 import {alphabet,contentKinds,materialCandidates,readingOptions,textOf} from './reading.ts';
 import {validDistractor} from './task-material-policy.ts';
 import {validConveyorNegative,type ConveyorCard} from './conveyor.ts';
@@ -10,7 +10,7 @@ const card=(w:Word,expected:boolean):ConveyorCard=>({id:w.id,text:w.materialKind
 export function mazeWordPools(words:Word[],filters:Filters,l:Learning,material:'pictures'|'words',mode:MazeMode):{yes:ConveyorCard[];no:ConveyorCard[]}{
  const display=(w:Word)=>material==='words'||l.mode==='exercise'||!!w.variants?.length;
  const kinds=contentKinds(l),r=readingOptions(l),required=l.mode==='reading'&&kinds.includes('letters')?r.required:[];
- const suitable=learningPool(words,filters,l).filter(display).filter(w=>w.materialKind!=='letters'||!required.length||required.includes(textOf(w.label)));
+ const suitable=learningPool(words,filters,l).filter(display).filter(w=>mode!=='rule'||l.mode!=='differentiation'||singleTarget(w,l.sounds)).filter(w=>w.materialKind!=='letters'||!required.length||required.includes(textOf(w.label)));
  if(mode==='arrows'&&l.exercise?.task==='figure-rule')return {yes:suitable.map(w=>card(w,true)),no:[]};
  if(l.mode==='exercise')return {yes:suitable.filter(w=>mode==='arrows'?w.exercise?.expected!==false:w.exercise?.expected===true).map(w=>card(w,true)),no:suitable.filter(w=>w.exercise?.expected===false).map(w=>card(w,false))};
  if(mode==='arrows'||l.mode==='differentiation')return {yes:suitable.map(w=>card(w,true)),no:[]};

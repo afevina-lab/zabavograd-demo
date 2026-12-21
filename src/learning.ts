@@ -110,9 +110,20 @@ export function matchesSound(w:Word,s:string,learning:Learning):boolean{
   });
 }
 export function containsExcludedSound(w:Word,sound:string):boolean{
+ if(w.syllableParts?.length&&w.syllableParts.some(part=>containsExcludedSound(part,sound)))return true;
  if(w.phonemes?.includes(sound)||(w.sounds?.[sound]?.length||0)>0)return true;
  // Contextual softening is not permission to bypass exclusion of the underlying hard sound.
  return !sound.endsWith("'")&&Boolean(w.sounds?.[sound+"'"]?.some(o=>o.eligibility==='before_soft_consonant'));
+}
+// Count selected sound identities across the complete answer, independent of position filters.
+export function singleTarget(w:Word,targets:string[]){
+ let found:string|undefined;
+ for(const s of targets){
+  if(!containsExcludedSound(w,s))continue;
+  if(found&&found!==s)return undefined;
+  found=s;
+ }
+ return found;
 }
 export function matchesMaterial(w:Word,f:Filters,l:Learning,applyDifficulty=true):boolean {
  if(w.speechName)return false;

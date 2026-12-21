@@ -1,4 +1,4 @@
-import {parentTask,describe,places,supported,family} from '../src/settings/pedagogy.ts';
+import {soundHint,parentTask,describe,places,supported,family} from '../src/settings/pedagogy.ts';
 import {learningDirections} from '../src/settings/learning-directions.ts';
 const reserve=readFileSync('docs/PEDAGOGY.md','utf8').split('## Методический резерв')[1].split('## Действующие')[0];
 import {readFileSync,writeFileSync,mkdirSync,readdirSync} from 'node:fs';
@@ -121,6 +121,18 @@ function writeAudit(){
   rows.delete(id);
  }
 
+ for(const [id,r] of rows){
+  if(!id.startsWith('setup:differentiation'))continue;
+  for(const d of [...r.details]){
+   d.need=soundHint(d.method);
+   if(d.game==='maze'||d.game==='conveyor'){
+    const arrows=d.game==='maze';
+    const extra=describe(id,d.game,undefined,arrows,arrows?'none':'material');
+    d.need=(arrows?'По условию':'Без условия')+' · '+d.need;
+    r.details.push({...extra,game:d.game,state:'menu',need:(arrows?'По стрелкам':'По условию')+' · '+soundHint(extra.method)});
+   }
+  }
+ }
  const shapes=rows.get('figure-rule')!;
  shapes.details.push({...describe('figure-rule','maze',undefined,true),game:'maze',state:'menu',need:'По стрелкам · устное называние с педагогом'});
  for(const d of shapes.details)if(d.game==='maze'&&d.state==='ok')d.need='По условию · четырёхугольники, с углами или без углов';

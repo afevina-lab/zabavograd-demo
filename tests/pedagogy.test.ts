@@ -66,3 +66,24 @@ test('Дифференциация требует противопоставле
  assert.ok(!supported('sudoku',{learning:{mode:'math'}} as TaskPreset));
  for(const game of ['eye','domino'])assert.ok(supported(game,{learning:{mode:'any'},perception:'outline'} as TaskPreset));
 });
+
+import {partitionDifferentiation} from '../src/task-material-policy.ts';
+import {initialLearning,learningPool,singleTarget,type Learning} from '../src/learning.ts';
+import {defaultFilters} from '../src/model.ts';
+import {soundAction} from '../src/settings/pedagogy.ts';
+test('При назывании можно сочетать цели, при отборе только одна цель на весь ответ',()=>{
+ const sounds=['с','ш','з'];
+ const l:Learning={...initialLearning,mode:'differentiation',sounds,contentKinds:['words']};
+ const words=['сосна','сушка','шар','зажим','шезлонг','кот'].map(label=>({
+  id:label,label,variants:[],weight:100,position:'',type:1,opposition:[],images:0,topic:null,subcategory:null,phonemes:[...label],
+  sounds:Object.fromEntries(sounds.filter(s=>label.includes(s)).map(s=>[s,[{position:'начало',before:null,after:null}]]))
+ })) as Word[];
+ const named=learningPool(words,defaultFilters,l);
+ assert.ok(named.some(w=>w.label==='сушка'));
+ const split=partitionDifferentiation(words,l,'с');
+ assert.deepEqual(split.yes.map(w=>w.label),['сосна']);
+ assert.deepEqual(split.no.map(w=>w.label),['шар','зажим']);
+ assert.equal(singleTarget({...words[5],syllableParts:[words[0],words[2]]},sounds),undefined);
+ assert.equal(soundAction('maze',true),'Называние');
+ assert.equal(soundAction('conveyor',false,'material'),'Отбор по условию');
+});

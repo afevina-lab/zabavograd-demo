@@ -99,7 +99,7 @@ export function SettingsLayout({title,conditionTarget,materialLearning,clearTask
 
  const scoped=useScopedTopicPresets(topicContext,presets,words,!catalog);
  const topicActions=topicContext?.learning.namingLanguage?[]:scoped.filter(p=>supported(route,p)&&p.count>0);
- const currentGoal=hasTask&&learning?album?.odd?.sound&&!album.odd.figures?{goal:album.odd.sound.includes('-')?'Дифференциация звуков':'Наличие звука',method:'Исключить одно слово по звуковому условию',secondary:['Фонематическое сравнение','Избирательное внимание']}:describe(objectiveId(learning,chosenId),route,learning.mode==='exercise'?learning.exercise:undefined,album?.arrowRoute):null;
+ const currentGoal=hasTask&&learning?album?.odd?.sound&&!album.odd.figures?{goal:album.odd.sound.includes('-')?'Дифференциация звуков':'Наличие звука',method:'Исключить одно слово по звуковому условию',secondary:['Фонематическое сравнение','Избирательное внимание']}:describe(objectiveId(learning,chosenId),route,learning.mode==='exercise'?learning.exercise:undefined,album?.arrowRoute,album?.conveyorCheck):null;
  const basePreset=presets.find(p=>p.id===chosenId);
  const group=basePreset&&section(basePreset);
  const variants=topicContext?topicActions:route==='odd'?[]:group?presets.filter(p=>section(p)===group):[];
