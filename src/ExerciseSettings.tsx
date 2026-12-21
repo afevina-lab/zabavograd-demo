@@ -1,3 +1,4 @@
+import {useSettingsAlbum} from './settings/SettingsAlbumContext.tsx';
 import {geometryRules} from './settings/attributes.ts';
 import {places,containsAt,type Place} from './settings/pedagogy.ts';
 import {effectiveExerciseLimit,MATH_STOPS} from './math-material.ts';
@@ -14,6 +15,7 @@ import type {Learning} from './learning.ts';
 import type {Word} from './material-types.ts';
 import type {ExerciseOptions,Mechanic} from './exercise-types.ts';
 export function ExerciseSettings({words,l,setL,game,groupIndex=0,previewPresentation=false,allowTaskSelection=false}:{words:Word[];l:Learning;setL:(l:Learning)=>void;game:Mechanic;groupIndex?:number;previewPresentation?:boolean;allowTaskSelection?:boolean}){
+ const arrows=useSettingsAlbum()?.arrowRoute;
  const needsTasks=allowTaskSelection||!l.exercise?.task;
  const tasks=useMemo(()=>needsTasks?availableExerciseTasks(words,game):[],[words,game,needsTasks]);
  const raw:ExerciseOptions=l.exercise||exercisePresetOptions(words,tasks[0]?.id||'',game)||{task:'',game,level:'positions',sound:'с'};
@@ -48,7 +50,8 @@ export function ExerciseSettings({words,l,setL,game,groupIndex=0,previewPresenta
  {allowTaskSelection&&<GameSelect label="Упражнение" value={o.task} onChange={id=>setL({...l,categoryPaths:undefined,exercise:{...(exercisePresetOptions(words,id,game)||{task:id,game,level:'positions'}),seed:Date.now()%997}})}>{modules.map(module=><optgroup label={module} key={module}>{tasks.filter(t=>t.module===module).map(t=><option key={t.id} value={t.id}>{t.title}</option>)}</optgroup>)}</GameSelect>}
  {o.task&&!compatibleTask(o.task,game)&&<p role="status">Сохранённое упражнение не подходит этой игре. Выберите другое.</p>}
  {needsTasks&&!tasks.length&&<p role="status">Для этой механики пока нет упражнений с подходящими данными.</p>}
- {o.task==='figure-rule'&&<GameSelect label="Признак фигур" value={o.geometry||'four'} onChange={v=>update({geometry:v as keyof typeof geometryRules})}>{Object.entries(geometryRules).map(([k,v])=><option key={k} value={k}>{v}</option>)}</GameSelect>}
+ {o.task==='figure-rule'&&arrows&&<p>Иди по стрелкам и называй фигуры.</p>}
+ {o.task==='figure-rule'&&!arrows&&<GameSelect label="Признак фигур" value={o.geometry||'four'} onChange={v=>update({geometry:v as keyof typeof geometryRules})}>{Object.entries(geometryRules).map(([k,v])=><option key={k} value={k}>{v}</option>)}</GameSelect>}
  {availablePlaces.length>0&&<GameSelect label="Где искать звук" value={o.place||'any'} onChange={value=>update({place:value==='any'?undefined:value as Place})}><option value="any">В любой части слова</option>{availablePlaces.map(pos=><option key={pos} value={pos}>{places[pos]}</option>)}</GameSelect>}
  {o.task==='sound-analysis'&&<GameSelect label="Уровень" value={o.level||'positions'} onChange={level=>update({level:level as ExerciseOptions['level'],target:undefined})}><option value="positions">Простой: начало, середина, конец</option><option value="sounds">Средний: каждый звук</option><option value="school">Школьный: слияния</option></GameSelect>}
  {(['sound-presence','hard-soft','voiced-voiceless'].includes(o.task)||o.task==='sound-analysis'&&o.level==='positions')&&<GameSelect label="Целевой звук" value={o.sound||'с'} onChange={sound=>update({sound,target:undefined,place:undefined})}>{soundOptions.map(s=><option key={s} value={s}>{s.toUpperCase()}</option>)}</GameSelect>}

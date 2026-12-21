@@ -1,5 +1,4 @@
 import {contrastSide,contrastOptions,shapeMatches,geometryRules,languages} from '../settings/attributes.ts';
-import {generateExerciseWords} from '../exercise-generator.ts';
 import {useMemo,useState} from 'react';
 import {useLibrary} from '../useLibrary.ts';
 import {oddSounds} from '../settings/pedagogy.ts';
@@ -45,7 +44,7 @@ export function useSceneSetup(kind:Kind,limits:ReturnType<typeof useGameLimits>,
  const baseTask=kind==='odd'?tip.replace('слово',images?'изображение':'слово')+' '+selected:tip;
  const themed=useMemo(()=>{
   if(dots||!words.length||learning.mode==='any'&&!taskName&&learning.selectionMode!=='approved')return [];
-  if(figures)return generateExerciseWords([],{task:'figure-rule',game:'conveyor'});
+  if(figures)return learningPool([],filters,{...learning,exercise:{task:'figure-rule',game:'conveyor'}});
   const source=learningPool(words,filters,contrast?{...learning,mode:'any',sounds:[],rules:{}}:learning);
   if(learning.sceneView)return unique(source,true).map(w=>({...w,variants:[{...w.variants![0],sceneView:learning.sceneView}]}));
   return unique(images?source:source.map(w=>({...w,label:readingLabel(w.label,learning),variants:undefined})),images);
