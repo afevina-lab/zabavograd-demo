@@ -32,8 +32,25 @@ function overview(){
  '<div class="grid">'+tile('#review','На проверку','Слова, связи и изображения')+tile('#speech','Генератор речи','Словосочетания и предложения')+tile('#stats','Статистика','Заполнение редакторской библиотеки')+tile(repo+'/blob/main/outputs/IDEAS.md','Планы проекта','Идеи и направления развития')+'</div>';
 }
 const opts=(entries,v)=>entries.map(([key,title])=>'<option value="'+esc(key)+'" '+(key===v?'selected':'')+'>'+esc(title)+'</option>').join('');
+let view='coverage',tag='';
+const views={tasks:'Задачи',coverage:'Покрытие',rules:'Механики',library:'Возможности библиотеки'};
+function tags(r,d){
+ if(d.state==='plan')return [d.method];
+ const possible=data.capabilities[d.game]||[];
+ const supported=data.operations[r.id]||[];
+ if(d.game==='odd')return ['Исключение','Да/нет'];
+ const common=possible.filter(t=>supported.includes(t));
+ return common.length?common:possible.length?possible:[d.method];
+}
+const unique=items=>[...new Set(items.filter(Boolean))];
+const labels={phonemes:'Фонемы',images:'Изображения',syllables:'Слоги',stress:'Ударение',gender:'Род',plural:'Множественное число',offspring:'Детёныши',translation:'Переводы',property:'Признаки',riddles:'Загадки',inflections:'Словоформы',government:'Управление',pictured_shape:'Форма предмета'};
+const needs=r=>unique([...r.requires.map(k=>labels[k]||k),...r.details.filter(d=>d.state==='plan').map(d=>d.need)]);
 function audit(){
  hub.innerHTML='<h1>Педагогический аудит</h1><p>Раскройте «Подзадачи», чтобы сравнить способы выполнения. Ячейка игры показывает стандартный набор. <a href="https://github.com/afevina-lab/zabavograd-demo/blob/main/docs/PEDAGOGY.md">Методика и резерв ↗</a></p><div class="line"><input id="hubFind" aria-label="Поиск задачи" placeholder="Задача, способ, форма"><select id="hubArea" aria-label="Направление">'+opts([['','Все направления'],...[...new Set(data.rows.map(r=>r.area))].map(a=>[a,a])],area)+'</select><select id="hubGame" aria-label="Игра">'+opts([['','Все игры'],...Object.entries(data.names)],selected)+'</select><select id="hubFilter" aria-label="Статус">'+opts([['','Все статусы'],...Object.entries(states)],filter)+'</select><button id="hubReset">Сбросить</button></div>'+legend()+'<div id="matrix"></div><p>Вариант — один способ в одной механике. Статус ячейки относится к базовой настройке. Для будущих механик смотрите раскрытую таблицу без фильтра игры. Отметка «В меню» подтверждает доступ к настройке. Для судоку и трёх игр со сценами учитывается фильтр общего каталога. Темы объединены в одну строку.</p>';
+ const tabs=document.createElement('div');tabs.className='line auditViews';
+ tabs.innerHTML=Object.entries(views).map(([id,title])=>'<button aria-pressed="'+(view===id)+'" data-view="'+id+'">'+title+'</button>').join('');
+ hub.querySelector('h1').after(tabs);
+ tabs.onclick=e=>{if(e.target.dataset.view){view=e.target.dataset.view;audit()}};
  const find=hub.querySelector('input');find.value=query;
  const fold=new Set();
  const normalize=s=>s.toLowerCase().replaceAll('ё','е').trim();
@@ -43,21 +60,57 @@ function audit(){
   function details(r){
    const whole=normalize([r.title,r.area,r.id].join(' ')).includes(needle);
    return (r.details||[]).filter(d=>(!selected||selected===d.game)&&(!filter||d.state===filter)&&
-    (whole||normalize([d.goal,d.method,d.form,d.need,data.gameLabels?.[d.game],...(d.secondary||[])].join(' ')).includes(needle)));
+    (!tag||tag==='Без отдельных требований'&&!needs(r).length||tags(r,d).includes(tag)||needs(r).includes(tag)||r.id===tag)&&
+    (whole||normalize([...tags(r,d),...needs(r),d.goal,d.method,d.form,d.need,data.gameLabels?.[d.game],...(d.secondary||[])].join(' ')).includes(needle)));
   }
   const rows=data.rows.filter(r=>(!area||area===r.area)&&(filter==='off'?
     games.some(k=>!r.cells[k])&&normalize(r.title).includes(needle):details(r).length));
   const box=hub.querySelector('#matrix');
+  const focus=tag?'<button data-clear="1">'+esc(data.rows.find(r=>r.id===tag)?.title||tag)+' ×</button>':'';
+  function connect(e){
+   const b=e.target.closest('button');
+   if(b?.dataset.clear){tag='';render();return true}
+   if(b?.dataset.focus){tag=b.dataset.focus;view='coverage';audit();return true}
+   return false;
+  }
+  if(view!=='coverage'){
+   const groups=new Map();
+   for(const r of rows){
+    for(const d of details(r)){
+     const topics=view==='tasks'?[r.id]:view==='rules'?tags(r,d):needs(r).length?needs(r):['Без отдельных требований'];
+     for(const name of topics){
+      if(!groups.has(name))groups.set(name,[]);
+      groups.get(name).push({r,d});
+     }
+    }
+   }
+   const chips=values=>unique(values).map(v=>'<span>'+esc(v)+'</span>').join('');
+   box.innerHTML=focus+'<p>'+groups.size+' групп · Выберите заголовок, чтобы увидеть покрытие.'+
+    (view==='rules'?' Лабиринт проверяет условие только в режиме «По условию». В режиме «По стрелкам» ребёнок следует маршруту.':'')+'</p><div class="auditList">'+[...groups].map(([key,items])=>{
+    const row=items[0].r;
+    const values=fn=>items.flatMap(({r,d})=>fn(r,d));
+    const sub=values((r,d)=>view==='tasks'?d.goal:r.title);
+    const games=values((r,d)=>d.state==='ok'||d.state==='menu'?data.gameLabels[d.game]:'');
+    const forms=values((r,d)=>d.form);
+    return '<article><small>'+esc(view==='tasks'?row.area:views[view])+'</small><button data-focus="'+esc(key)+'">'+esc(view==='tasks'?row.title:key)+' ↗</button>'+
+     '<div>'+chips(sub)+'</div>'+
+     (view==='tasks'?'<b>Формы и механики</b><div>'+chips([...forms,...values(tags)])+'</div>':'')+
+     (games.some(Boolean)?'<b>Доступно</b><div>'+chips(games)+'</div>':'')+
+     '<div>'+chips(values((r,d)=>states[d.state]))+'</div></article>';
+   }).join('')+'</div>';
+   box.onclick=connect;
+   return;
+  }
   function table(r){
    const list=details(r);
    if(!list.length)return '<p>Нет предусмотренного способа для выбранного сочетания.</p>';
    return '<div class="subtasks" role="table" aria-label="Подзадачи">'+
-    '<div role="row">'+['Направление','Задача','Способ выполнения','Форма предъявления','Механика','Проверка и условия'].map(x=>'<b role="columnheader">'+x+'</b>').join('')+'</div>'+
-    list.map(d=>'<div role="row">'+[r.area,r.title,d.goal+' · '+d.method,d.form,data.gameLabels[d.game]].map(v=>'<span role="cell">'+esc(v)+'</span>').join('')+
+    '<div role="row">'+['Направление','Задача','Способ и правило','Форма предъявления','Механика','Проверка и условия'].map(x=>'<b role="columnheader">'+x+'</b>').join('')+'</div>'+
+    list.map(d=>'<div role="row">'+[r.area,r.title,d.goal+' · '+tags(r,d).join(' / '),d.form,data.gameLabels[d.game]].map(v=>'<span role="cell">'+esc(v)+'</span>').join('')+
     '<span role="cell"><span class="tag '+d.state+'">'+states[d.state]+'</span> '+esc(d.n==null?'':d.n)+'<br>'+esc(d.need||'')+
     (d.secondary?.length?'<small>'+esc(d.secondary.map(s=>'+ '+s).join(' · '))+'</small>':'')+'</span></div>').join('')+'</div>';
   }
-  box.innerHTML='<p aria-live="polite">Задач — '+rows.length+' из '+data.rows.length+' · вариантов — '+rows.reduce((n,r)=>n+details(r).length,0)+'</p>'+
+  box.innerHTML=focus+'<p aria-live="polite">Задач — '+rows.length+' из '+data.rows.length+' · вариантов — '+rows.reduce((n,r)=>n+details(r).length,0)+'</p>'+
    (rows.length?'<div class="viewport"><table><thead><tr><th>Задача</th>'+games.map(k=>'<th>'+esc(data.names[k])+'</th>').join('')+'</tr></thead><tbody>'+
     rows.map((r,i)=>{
      const open=fold.has(r.id);
@@ -66,6 +119,7 @@ function audit(){
       '</tr><tr id="sub-'+i+'" '+(open?'':'hidden')+'><td class="subcell" colspan="'+(games.length+1)+'">'+(open?table(r):'')+'</td></tr>';
     }).join('')+'</tbody></table></div>':'Совпадений нет. Измените условия поиска.');
   box.onclick=e=>{
+   if(connect(e))return;
    const b=e.target.closest('button');
    if(!b)return;
    if(b.dataset.game)return inspect(rows[b.dataset.i],b.dataset.game);
@@ -80,7 +134,7 @@ function audit(){
  find.oninput=()=>{query=find.value;render()};
  const [a,g,f]=hub.querySelectorAll('select');
  a.onchange=()=>{area=a.value;render()};g.onchange=()=>{selected=g.value;history.replaceState(null,'','#audit'+(selected?'/'+selected:''));render()};f.onchange=()=>{filter=f.value;render()};
- hub.querySelector('#hubReset').onclick=()=>{query=area=filter=selected='';history.replaceState(null,'','#audit');audit()};
+ hub.querySelector('#hubReset').onclick=()=>{tag=query=area=filter=selected='';history.replaceState(null,'','#audit');audit()};
  render();
 }
 function quality(){
