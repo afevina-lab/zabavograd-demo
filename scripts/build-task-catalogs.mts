@@ -1,3 +1,5 @@
+import {oddRules} from '../src/settings/oddRules.ts';
+import {matchingTags,setupTags,exerciseEngines} from '../src/settings/compatibility.ts';
 import {soundHint,parentTask,describe,places,supported,family} from '../src/settings/pedagogy.ts';
 import {learningDirections} from '../src/settings/learning-directions.ts';
 const reserve=readFileSync('docs/PEDAGOGY.md','utf8').split('## Методический резерв')[1].split('## Действующие')[0];
@@ -5,7 +7,7 @@ import {readFileSync,writeFileSync,mkdirSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {buildTaskPresets} from '../src/task-presets.ts';
-import {buildTaskCatalog} from '../src/settings/task-catalog.ts';
+import {buildTaskCatalog,isCatalogTask} from '../src/settings/task-catalog.ts';
 import type {Word} from '../src/material-types.ts';
 import type {Mechanic} from '../src/exercise-types.ts';
 import {exerciseTasks,compatibleTask,capabilities,operations} from '../src/task-registry.ts';
@@ -17,9 +19,10 @@ import {existsSync} from 'node:fs';
 const extra=['sudoku',...Object.keys(sceneNames)];
 const names={memory:'Мемори',matching:'Соотнесение',sorting:'Сортировка',conveyor:'Конвейер',transformations:'Превращения',maze:'Лабиринт',sudoku:'Судоку',...sceneNames};
 const reserves:Record<string,string>={'schema-coloring':'Раскрашивание схем','adjective-agreement':'Согласование прилагательных','verb-forms':'Формы глагола','ordinal-count':'Порядковый счёт','number-sequence':'Числовой ряд'};
-type Detail={goal:string,method:string,form:string,game:string,state:string,need?:string,n?:number,secondary?:string[]};
+type Detail={tags?:string[],goal:string,method:string,form:string,game:string,state:string,need?:string,n?:number,secondary?:string[]};
 type Cell={state:string,reason:string,n?:number,unique?:number,groups?:number,sample?:string[],path?:string};
 const options=new Map<string,import('../src/exercise-types.ts').ExerciseOptions>();
+const setup=new Map<string,ReturnType<typeof buildTaskPresets>[number]>();
 const rows=new Map<string,{title:string,area:string,requires:string[],details:Detail[],cells:Record<string,Cell>}>();
 function row(id:string,title:string,area:string,requires:string[]=[]){
  if(area==='Речь'||area==='Фонематические процессы')area='Развитие речи';
@@ -74,8 +77,9 @@ function audit(game:Mechanic,presets:ReturnType<typeof buildTaskPresets>,tree:Re
    }catch(e){r.cells[key]={state:'fail',reason:String(e).slice(0,160)}}
   }
  }
- for(const p of presets.filter(p=>p.id.startsWith('setup:')||p.id.startsWith('category:'))){
+ for(const p of presets.filter(p=>isCatalogTask(p)&&(p.id.startsWith('setup:')||p.id.startsWith('category:')))){
   const topic=p.id.startsWith('category:');
+  setup.set(topic?'topics':p.id,p);
   const r=row(topic?'topics':p.id,topic?'Слова по лексической теме':p.title,topic?'Окружающий мир':presetPath(p)[0]);
   for(const k of targets){
    if(!supported(k,p)||!paths.has(p.id))continue;
@@ -88,6 +92,10 @@ function writeAudit(){
  const naming=row('foreign-naming','Называние по лексической теме','Иностранные языки',['translation','images']);
  for(const [key,c] of Object.entries(rows.get('topics')!.cells)){
   if(key!=='sorting'&&key!=='odd')naming.cells[key]={state:'menu',path:'Иностранные языки / Называние по теме',reason:'Устное называние с педагогом. Для языка нужны минимум три картинки с переводами.'};
+ }
+ for(const id of Object.keys(oddRules)){
+  const r=rows.get(id)!;
+  r.cells.odd={state:'menu',reason:'Внутри темы нужны общий признак и одно известное исключение.'};
  }
  const presence=rows.get('sound-presence')!;
  presence.cells.odd={state:'menu',reason:'Внутри темы нужны слова с заданным звуком и один пример без него. Размер группы от трёх до пяти.'};
@@ -106,7 +114,14 @@ function writeAudit(){
    if(c.state==='plan')continue;
    const opts=options.get(game+':'+id);
    const action=id==='sound-presence'&&game==='odd'?{goal:'Определить наличие звука',method:'Исключить одно слово без заданного звука',form:'Картинки или слова одной темы',secondary:['Фонематическое сравнение','Избирательное внимание']}:describe(id,game,opts);
-   r.details.unshift({...action,game,state:c.state,n:c.n,need:c.state==='gap'||c.state==='fail'?c.reason:undefined});
+   if(game==='odd'&&oddRules[id]){
+    action.goal=oddRules[id].title;
+    action.method='Исключить одно слово по признаку';
+    action.form='Картинки или слова одной темы';
+   }
+   const preset=setup.get(id);
+   const tags=game==='odd'?['Исключение','Да/нет']:preset?setupTags(game,preset):matchingTags(game,operations[id]||[]);
+   r.details.unshift({...action,tags,game,state:c.state,n:c.n,need:c.state==='gap'||c.state==='fail'?c.reason:undefined});
   }
   if(!r.details.length)throw Error('Нет описания '+id);
  }
@@ -138,6 +153,15 @@ function writeAudit(){
  for(const d of shapes.details)if(d.game==='maze'&&d.state==='ok')d.need='По условию · четырёхугольники, с углами или без углов';
  const odd=rows.get('figure-name')!.details.find(d=>d.game==='odd');
  if(odd){odd.method='Исключение';odd.form='Фигуры с углами или четырёхугольники';odd.need='Одна фигура нарушает условие'}
+ for(const [id,r] of rows)for(const d of r.details){
+  if(d.state==='plan')d.tags=[d.method];
+  else if(id==='setup:differentiation')d.tags=[d.method];
+  else if(d.method==='Следовать по стрелкам')d.tags=['Маршрут','Называние'];
+  else if(id==='foreign-naming')d.tags=['Называние'];
+  else if(d.game==='domino'&&id==='number-quantity')d.tags=['Количество на костяшках'];
+  else if(!d.tags?.length)d.tags=matchingTags(d.game,operations[id]||[]);
+  if(!d.tags.length)d.tags=[d.method];
+ }
  const workshops=['preview',''].flatMap(dir=>readdirSync(join('public',dir),{withFileTypes:true}).filter(e=>e.isDirectory()&&/workshop|studio|editor|review/.test(e.name)&&e.name!=='library-workshop').flatMap(e=>{
  const path=join(dir,e.name,'index.html'),file=join('public',path);
  return existsSync(file)?[{path,title:readFileSync(file,'utf8').match(/<title>([^<]+)/i)?.[1]||e.name}]:[];
@@ -147,7 +171,7 @@ function writeAudit(){
  writeFileSync(join(out,'audit.json'),JSON.stringify(report));
 }
 
-const games:Mechanic[]=['memory','matching','sorting','conveyor','transformations','maze'];
+const games=exerciseEngines;
 const input=readFileSync('public/library.json');
 const hash=createHash('sha256').update(input).update(readFileSync('public/preview/library-workshop/material-suggestions.json')).update(reserve).update(readFileSync('scripts/build-task-catalogs.mts'));
 function sources(dir:string){for(const e of readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))){const p=join(dir,e.name);if(e.isDirectory())sources(p);else if(/\.tsx?$/.test(p))hash.update(p).update(readFileSync(p));}}

@@ -33,11 +33,11 @@ export function SceneSettings({setup:c,start}:{setup:ReturnType<typeof useSceneS
  const accepts=useCallback((p:TaskPreset)=>acceptsSceneTask(kind,p),[kind]);
  const step=c.example?.step??preview[0],faces=c.example?.faces??c.faces;
  const dots=c.numeric;
- const views=c.figures||learning.sceneView||learning.namingLanguage?[]:pictureOptions(format==='images',v=>setFormat(v?'images':'words'));
+ const views=learning.contentKinds?.some(k=>k!=='words')||c.figures||learning.sceneView||learning.namingLanguage?[]:pictureOptions(format==='images',v=>setFormat(v?'images':'words'));
  const options=dots?[viewOption('Точки',format==='dots',()=>setFormat('dots')),viewOption('Цифры и точки',format==='mixed',()=>setFormat('mixed'))]:
  kind==='domino'?views:[...views,...(kind==='eye'?[3,4,5,6,7,8]:[3,4,5]).map(n=>viewOption(kind==='eye'?n+' на карте':n+' в группе',size===n,()=>setSize(n),n===3))];
  return <SettingsFrame port={{
-  route:kind,odd:kind==='odd'?{figures:c.figures,contrast:c.contrast,pairs:c.pairs,sound:c.sound,sounds:c.sounds,select:c.setOddSound}:undefined,game:'memory',standalone:dots,words,learning,filters,quantity:kind==='eye'?size:count,selection,
+  route:kind,odd:kind==='odd'?{figures:c.figures,contrast:c.contrast,rules:c.rules,pairs:c.pairs,sound:c.sound,sounds:c.sounds,select:c.setOddSound}:undefined,game:'memory',standalone:dots,words,learning,filters,quantity:kind==='eye'?size:count,selection,
   seconds:config.seconds,setSeconds:config.setSeconds,timed:config.timed,lives:config.withLives,lifeCount:config.lifeCount,
   setMaterialLevel:n=>setLearning(l=>({...l,materialDifficulty:n})),
   setGameProfile:(r,m)=>{

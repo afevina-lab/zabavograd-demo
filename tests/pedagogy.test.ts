@@ -87,3 +87,35 @@ test('При назывании можно сочетать цели, при о�
  assert.equal(soundAction('maze',true),'Называние');
  assert.equal(soundAction('conveyor',false,'material'),'Отбор по условию');
 });
+
+import {isCatalogTask,presetPath} from '../src/settings/task-catalog.ts';
+import {exerciseEngines,mazeMode} from '../src/settings/compatibility.ts';
+import {oddOptions} from '../src/settings/oddRules.ts';
+import {buildTaskPresets} from '../src/task-presets.ts';
+import {objectiveId} from '../src/settings/pedagogy.ts';
+
+test('Уровни и действия не образуют подзадач или отдельных путей в каталоге',()=>{
+ const presets=buildTaskPresets([],'memory').filter(isCatalogTask);
+ for(const id of ['automation','differentiation','reading','arithmetic']){
+  const rows=presets.filter(p=>p.id.startsWith('setup:'+id));
+  assert.equal(rows.length,1);
+  assert.equal(objectiveId({...rows[0].learning,contentKinds:['syllables','words']},rows[0].id),rows[0].id);
+  assert.ok(!presetPath(rows[0]).some(s=>['Слова','Слоги','Несколько действий'].includes(s)));
+ }
+ const math=presets.find(p=>p.id==='setup:arithmetic')!;
+ for(const game of [...exerciseEngines,'eye','domino','odd','sudoku'])assert.equal(supported(game,math),exerciseEngines.some(g=>g===game),game);
+});
+test('В лабиринте режим задаёт способ проверки, смена задачи не оставляет несовместимый режим',()=>{
+ const p={learning:{...initialLearning,mode:'exercise',exercise:{task:'sound-presence',game:'maze'}}} as TaskPreset;
+ assert.equal(supported('maze',p,true),false);
+ assert.equal(supported('maze',p,false),true);
+ assert.equal(mazeMode(p.learning,'arrows'),'rule');
+ assert.equal(mazeMode({...p.learning,exercise:{task:'figure-rule',game:'maze'}},'arrows'),'arrows');
+});
+test('В лишнем неизвестные сведения не могут служить отрицательным ответом',()=>{
+ const words=['сок','сом','сыр','дом',''].map(label=>({label,phonemes:[...label]}));
+ const rule=oddOptions(words,3).find(r=>r.id==='@first-sound:с')!;
+ assert.deepEqual(words.map(rule.side),[1,1,1,-1,0]);
+ assert.ok(!oddOptions(words.slice(0,3),3).length);
+ assert.ok(!oddOptions(words,4).some(r=>r.id===rule.id));
+});

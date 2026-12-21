@@ -34,18 +34,7 @@ function overview(){
 const opts=(entries,v)=>entries.map(([key,title])=>'<option value="'+esc(key)+'" '+(key===v?'selected':'')+'>'+esc(title)+'</option>').join('');
 let view='coverage',tag='';
 const views={tasks:'Задачи',coverage:'Покрытие',rules:'Механики',library:'Возможности библиотеки'};
-function tags(r,d){
- if(r.id.startsWith('setup:differentiation'))return [d.method];
- if(d.method==='Выполнить маршрут'||d.method==='Следовать по стрелкам')return ['Маршрут','Называние'];
- if(r.id==='foreign-naming')return ['Называние'];
- if(r.id==='figure-name'&&d.game==='transformations')return ['Называние'];
- if(d.state==='plan')return [d.method];
- const possible=data.capabilities[d.game]||[];
- const supported=data.operations[r.id]||[];
- if(d.game==='odd')return ['Исключение','Да/нет'];
- const common=possible.filter(t=>supported.includes(t));
- return common.length?common:possible.length?possible:[d.method];
-}
+function tags(r,d){return d.tags?.length?d.tags:[d.method]}
 const unique=items=>[...new Set(items.filter(Boolean))];
 const labels={geometry:'Число углов',phonemes:'Фонемы',images:'Изображения',syllables:'Слоги',stress:'Ударение',gender:'Род',plural:'Множественное число',offspring:'Детёныши',translation:'Переводы',property:'Признаки',riddles:'Загадки',inflections:'Словоформы',government:'Управление',pictured_shape:'Форма предмета'};
 const needs=r=>unique([...r.requires.map(k=>labels[k]||k),...r.details.filter(d=>d.state==='plan').map(d=>d.need)]);

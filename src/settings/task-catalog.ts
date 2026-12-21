@@ -1,3 +1,7 @@
+// Quick presets remain addressable by saved links. Their parameters are not tasks.
+export function isCatalogTask(p:TaskPreset){
+ return !/^setup:(automation|differentiation|reading|arithmetic):/.test(p.id)&&!['phonetic','structure','math'].includes(p.kind||'');
+}
 import {topicCandidate} from './pedagogy.ts';
 import type {TaskPreset} from '../task-presets.ts';
 import type {Word,ImageVariant} from '../material-types.ts';
@@ -10,19 +14,19 @@ import {learningDirections,lexicalSection,grammarSection,topicLearningTitle,isLe
 export type CatalogNode={id:string;title:string;children:CatalogNode[];topic?:boolean;preset?:TaskPreset;unavailableReason?:string;picture?:{image:ImageVariant;label:string}};
 export function presetPath(p:TaskPreset):string[]{
  const l=p.learning;
- if(p.id.startsWith('setup:automation')||p.id.startsWith('setup:differentiation'))return ['Развитие речи','Звукопроизношение',p.id.startsWith('setup:automation')?'Автоматизация':'Дифференциация',p.id.endsWith(':syllables')?'Слоги':'Слова'];
+ if(p.id.startsWith('setup:automation')||p.id.startsWith('setup:differentiation'))return ['Развитие речи','Звукопроизношение',p.id.startsWith('setup:automation')?'Автоматизация':'Дифференциация'];
  if(p.id==='setup:letters')return ['Грамота и чтение','Изучение букв',p.title];
- if(p.id==='setup:reading')return ['Грамота и чтение','Чтение','Слова','Без темы'];
+ if(p.id==='setup:reading')return ['Грамота и чтение','Чтение','Без темы'];
  if(p.id==='setup:reading:syllables')return ['Грамота и чтение','Чтение','Слоги'];
- if(p.id==='setup:structure')return ['Развитие речи','Слоговая структура','Слова'];
- if(p.id==='setup:arithmetic')return ['Математика','Арифметические действия','Несколько действий'];
+ if(p.id==='setup:structure')return ['Развитие речи','Слоговая структура'];
+ if(p.id==='setup:arithmetic')return ['Математика','Арифметические действия'];
  if(p.id.startsWith('setup:arithmetic:'))return ['Математика','Арифметические действия',p.title];
  if(p.perception)return ['Познавательное развитие','Восприятие','Зрительное восприятие',p.title];
  if(p.learning.namingLanguage)return ['Иностранные языки','Называние по теме',...p.id.slice('foreign:'.length).split('/')];
  if(p.id.startsWith('translation:'))return ['Иностранные языки','Лексика',...p.id.slice('translation:'.length).split('/')];
  if(l.exercise?.task==='translation')return ['Иностранные языки','Лексика'];
  if(p.id==='setup:lexical')return ['Развитие речи',lexicalSection,'Расширение словаря','Без темы'];
- if(p.id.startsWith('reading:'))return ['Грамота и чтение','Чтение','Слова',...p.id.slice('reading:'.length).split('/')];
+ if(p.id.startsWith('reading:'))return ['Грамота и чтение','Чтение',...p.id.slice('reading:'.length).split('/')];
  if(l.mode==='lexical'){const topic=p.id.slice('category:'.length),kind=vocabularyTopic(topic);if(kind==='actions'||kind==='attributes')return ['Развитие речи',lexicalSection,'Расширение словаря',kind==='actions'?'Словарь действий':'Словарь признаков',...(topic.includes('/')?topic.split('/').slice(1):['Без темы'])];return ['Окружающий мир',...topic.split('/')];}
  if(l.mode==='reading')return ['Грамота и чтение','Чтение',p.title];
  if(l.mode==='automation'||l.mode==='differentiation')return ['Развитие речи','Звукопроизношение',p.title];
@@ -100,8 +104,8 @@ export function scopedTopicPresets(p:TaskPreset,presets:TaskPreset[],words:Word[
 }
 export function buildTaskCatalog(presets:TaskPreset[],words:Word[],game?:Mechanic):CatalogNode{
  const root:CatalogNode={id:'',title:'Учебные задачи',children:learningDirections.map(title=>({id:title,title,children:[]}))};
- const insert=(p:TaskPreset,path:string[],topic=false,reason?:string)=>{let node=root;for(let i=0;i<path.length;i++){const id=path.slice(0,i+1).join('/');let child=node.children.find(n=>n.id===id);if(!child){child={id,title:topicDisplayTitle(path[i]),children:[]};node.children.push(child)}if(topic&&i>= (path[0]==='Иностранные языки'?2:path[0]==='Окружающий мир'?1:path[0]==='Грамота и чтение'?3:path[3]==='Предметный словарь'||path[3]==='Словарь действий'||path[3]==='Словарь признаков'?4:3)&&path[i]!=='Без темы')child.topic=true;node=child;}if(reason){if(!node.preset)node.unavailableReason=reason;}else {node.preset=p;delete node.unavailableReason;}};
- const displayed=presets.filter(p=>p.id.startsWith('setup:')||!['phonetic','structure','math'].includes(p.kind||''));
+ const insert=(p:TaskPreset,path:string[],topic=false,reason?:string)=>{let node=root;for(let i=0;i<path.length;i++){const id=path.slice(0,i+1).join('/');let child=node.children.find(n=>n.id===id);if(!child){child={id,title:topicDisplayTitle(path[i]),children:[]};node.children.push(child)}if(topic&&i>= (path[0]==='Иностранные языки'?2:path[0]==='Окружающий мир'?1:path[0]==='Грамота и чтение'?2:path[3]==='Предметный словарь'||path[3]==='Словарь действий'||path[3]==='Словарь признаков'?4:3)&&path[i]!=='Без темы')child.topic=true;node=child;}if(reason){if(!node.preset)node.unavailableReason=reason;}else {node.preset=p;delete node.unavailableReason;}};
+ const displayed=presets.filter(isCatalogTask);
  for(const p of displayed){
   if(p.learning.exercise?.task==='translation')continue;
   const path=presetPath(p);insert(p,path,p.kind==='topic');

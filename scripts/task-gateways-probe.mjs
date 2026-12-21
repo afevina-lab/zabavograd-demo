@@ -3,11 +3,13 @@ import assert from 'node:assert/strict';
 export async function verifyTaskGateways(api){
  const {cmd,evaluate,until,origin}=api;
  const button=async text=>{await until('[...document.querySelectorAll(\'.v-task-tile strong\')].some(e=>e.textContent==='+JSON.stringify(text)+')');await evaluate('[...document.querySelectorAll(\'.v-task-tile\')].find(e=>e.querySelector(\'strong\')?.textContent==='+JSON.stringify(text)+').click()')};
- const subtask=async value=>{
-  const field="document.querySelector('select[aria-label=Подзадача]')";
-  await until("!!"+field+"?.querySelector('option[value=\""+value+"\"]')");
-  await evaluate("(()=>{const el="+field+";el.value="+JSON.stringify(value)+";el.dispatchEvent(new Event('change',{bubbles:true}))})()");
-  await until(field+"?.value==="+JSON.stringify(value));
+ const materialChoices=async (label,expected)=>{
+  const choices="Array.from(document.querySelectorAll('.reading-kinds input[type=checkbox]'))";
+  const item=choices+".find(e=>e.closest('label').textContent.trim()==="+JSON.stringify(label)+")";
+  await until("!!"+item);
+  assert(!await evaluate("!!document.querySelector('select[aria-label=Подзадача]')"));
+  await evaluate(item+".click()");
+  await until(choices+".filter(e=>e.checked).length==="+expected);
  };
  const cancel=async selector=>{await evaluate('[...document.querySelectorAll('+JSON.stringify(selector+' button')+')].find(e=>e.textContent.trim()===\'Отмена\').click()')};
  const picker=async (label,selector)=>{
@@ -21,9 +23,9 @@ export async function verifyTaskGateways(api){
  };
  const root=async()=>{await evaluate("document.querySelector('.v-task-trigger').click()");await evaluate("[...document.querySelectorAll('.v-task-path button')].find(e=>e.textContent==='Все задачи').click()")};
  await cmd('Page.navigate',{url:origin+'?game=memory'});await initialSettings(api);await evaluate("document.querySelector('.v-task-trigger').click()");await until("document.querySelectorAll('.v-task-tile').length===8");
- await button('Развитие речи');await button('Звукопроизношение');await button('Автоматизация');await subtask('setup:automation:syllables');await subtask('setup:automation');await picker('Выбор звуков','.v-inline-sound-editor');await root();
- await button('Грамота и чтение');await button('Чтение');await button('Слова');await button('Без темы');await picker('Выбор букв','.v-inline-letter-editor');await root();
- await button('Математика');await button('Арифметические действия');await subtask('setup:arithmetic:add');await subtask('setup:arithmetic');await until("!!document.querySelector('.math-settings')");assert(await evaluate("[...document.querySelectorAll('.math-settings .v-choice')].filter(e=>['Сложение','Вычитание','Умножение','Деление'].includes(e.textContent)).length===4"));
+ await button('Развитие речи');await button('Звукопроизношение');await button('Автоматизация');await materialChoices('Слоги',2);await materialChoices('Слова',1);await materialChoices('Слова',2);await picker('Выбор звуков','.v-inline-sound-editor');await root();
+ await button('Грамота и чтение');await button('Чтение');await button('Без темы');await picker('Выбор букв','.v-inline-letter-editor');await root();
+ await button('Математика');await button('Арифметические действия');await materialChoices('Умножение',3);await materialChoices('Деление',4);await until("!!document.querySelector('.math-settings')");assert(await evaluate("[...document.querySelectorAll('.math-settings .v-choice')].filter(e=>['Сложение','Вычитание','Умножение','Деление'].includes(e.textContent)).length===4"));
  await cmd('Page.navigate',{url:origin+'?game=matching'});await initialSettings(api);await evaluate("document.querySelector('.v-task-trigger').click()");await until("document.querySelectorAll('.v-task-tile').length===8");await button('Математика');await button('Состав числа');
  const slider='input[type=range][aria-label="Состав числа"]';
  await until('!!document.querySelector('+JSON.stringify(slider)+')');

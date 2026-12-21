@@ -1,19 +1,14 @@
+import {matchingTags,exerciseEngines} from './settings/compatibility.ts';
+export {capabilities} from './settings/compatibility.ts';
 import {geometryRules} from './settings/attributes.ts';
 import type {ExerciseTask,Mechanic,ExerciseOptions} from './exercise-types.ts';
 // The engine exposes operations. A task declares only the operations with a real answer generator.
-export const capabilities:Record<string,string[]>={
- memory:['Пара','Совпадение по признаку','Запоминание'],
- matching:['Пара','Совпадение по признаку','Однозначное соответствие'],
- sorting:['Классификация'],transformations:['Воспроизведение'],
- conveyor:['Да/нет'],maze:['Да/нет'],arrows:['Маршрут'],
- odd:['Исключение'],eye:['Совпадение'],domino:['Совпадение'],sudoku:['Ограничения']
-};
 export const operations:Record<string,string[]>={};
 const pair=['Пара','Воспроизведение'];
 const binaryClassify=['Однозначное соответствие','Классификация','Воспроизведение','Да/нет'];
 function engines(id:string,tags:string[]){
  operations[id]=tags;
- return (['memory','matching','transformations','sorting','conveyor'] as Mechanic[]).filter(game=>tags.some(t=>capabilities[game].includes(t)));
+ return exerciseEngines.filter(game=>matchingTags(game,tags).length>0);
 }
 const task=(id:string,module:string,category:string,title:string,tags:string[],requires:string[]=[],status:ExerciseTask['status']='available'):ExerciseTask=>({id,module,category,title,games:engines(id,tags),requires,status,materialParameters:['categoryPaths','sourceId'],assignmentParameters:['target','sound','level','limit','reverse'],displayParameters:['presentation','captions','quantityPictures','heterogeneous'],presentations:['one-many','speech-count','whose-trace','first-sound','last-sound','same-first','same-last'].includes(id)?['image']:['word','image'],answerCheck:'explicit-target'});
 /** One stable task ID; topics are material parameters, and games are compatibility. */
@@ -68,7 +63,7 @@ export const taskById=(id:string)=>exerciseTasks.find(t=>t.id===id);
 export const isBinaryGame=(game:Mechanic)=>game==='conveyor'||game==='maze';
 /** These rules classify only explicit, calculated answers; absence of a lexical fact is not a negative. */
 export const isTargetClassification=(id:string)=>['sound-count','syllable-count','first-sound','last-sound','vowel-consonant','hard-soft','voiced-voiceless','gender','parity'].includes(id);
-export function compatibleTask(id:string,game:Mechanic){const task=taskById(id);return task?.status==='available'&&task.games.includes(game==='maze'?'conveyor':game);}
+export function compatibleTask(id:string,game:Mechanic){const task=taskById(id);return task?.status==='available'&&task.games.includes(game);}
 export const learningModes=[['any','Без темы'],['lexical','Лексика'],['automation','Звуки'],['reading','Чтение'],['structure','Слоговая структура'],['math','Математика'],['exercise','Учебные упражнения'],['saved','Мои наборы']] as const;
 
 /** A yes/no game must state the condition that actually drives its check. */

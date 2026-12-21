@@ -1,3 +1,4 @@
+import {mazeMode} from '../settings/compatibility.ts';
 import {usePlayScene,useSceneDeadline} from '../phaser/PlayScene.tsx';
 import {useSetting} from '../gamePreferences.tsx';
 import {useMaterialOmissions} from '../design-system/useMaterialOmissions.ts';
@@ -24,13 +25,13 @@ export function useMazeController(){
 const {words,omit,restore}=useMaterialOmissions(allWords,learning);
  const [grid,setGrid]=useSetting<MazeGrid>('grid','6x4'),[result,setResult]=useState(false),[launchError,setLaunchError]=useState('');
  const [mode,setMode]=useSetting<MazeMode>('mode','rule'),[arrowPresentation,setArrowPresentation]=useSetting<MazeArrowPresentation>('arrowPresentation','sequential'),[directionDisplay,setDirectionDisplay]=useSetting<MazeDirectionDisplay>('directionDisplay','arrows'),[trackRoute,setTrackRoute]=useSetting('trackRoute',true),[materialOverride,setMaterialOverride]=useState<MazeMaterial|null>(null),[sound,setSound]=useSetting('sound',true),[shuffleKey,setShuffleKey]=useState(0);
- const material=materialOverride??defaultPresentation(learning),setMaterial=(v:MazeMaterial)=>setMaterialOverride(v);
+ const material=learning.contentKinds?.some(k=>k!=='words')?'words':materialOverride??defaultPresentation(learning),setMaterial=(v:MazeMaterial)=>setMaterialOverride(v);
  const [board,setBoard]=useState<MazeBoard<ConveyorCard>|null>(null),[target,setTarget]=useState<string>(),[progress,setProgress]=useState<MazeProgress>(initialMaze),[paused,setPaused]=useState(false),[feedback,setFeedback]=useState<{target:number;correct:boolean}|null>(null);
  const lastRoute=useRef<number[]>([]),current=useRef(progress),locked=useRef(false);current.current=progress;
  const roundPlan=useRoundPlan<Round>('maze'),limits=useGameLimits(!!board&&!progress.finished,paused||!!feedback);
  const dimensions=useMemo(()=>fixedMazeDimensions(grid),[grid]),level=dimensions.columns*dimensions.rows<=12?1:dimensions.columns*dimensions.rows<=23?2:dimensions.columns*dimensions.rows<=32?3:dimensions.columns*dimensions.rows<=41?4:5;
  const touch=typeof window!=='undefined'&&(window.matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0);
- const effectiveMode=learning.mode==='structure'?'arrows':mode;
+ const effectiveMode=mazeMode(learning,mode);
  const {result:materialResult,busy:poolBusy,error:poolError}=useMaterialJob(words,{kind:'maze',filters,learning,material,mode:effectiveMode},'maze',learning.mode!=='math');
  const pools=useMemo<{yes:ConveyorCard[];no:ConveyorCard[];error?:string}>(()=>{try{
   if(learning.mode==='math'){const m=effectiveMathSettings(learning.math,learning.materialDifficulty??6);const cards=arithmeticDeck(200,m.target,true,Math.random,m,learning);return {yes:cards.filter(c=>c.expected),no:cards.filter(c=>!c.expected)}}

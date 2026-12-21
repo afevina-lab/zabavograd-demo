@@ -1,9 +1,5 @@
-export function soundAction(route:string,arrows=false,check='none'){
- if(route==='odd')return 'Исключение';
- if(route==='sorting')return 'Распределение';
- if(route==='maze'&&!arrows||route==='conveyor'&&check==='material')return 'Отбор по условию';
- return 'Называние';
-}
+import {mazeMode,soundAction} from './compatibility.ts';
+export {soundAction} from './compatibility.ts';
 export const soundHint=(action:string)=>action==='Называние'?'Можно называть слова с несколькими целевыми звуками.':'В каждом слове только один из выбранных звуков. Он может повторяться.';
 import {taskById,compatibleTask,isBinaryGame} from '../task-registry.ts';
 import {acceptsSceneTask,isSceneGame} from './sceneTasks.ts';
@@ -34,7 +30,11 @@ export function containsAt(tokens:string[],sound:string,place?:Place){
  if(place==='middle')return tokens.slice(1,-1).includes(sound);
  return tokens.includes(sound);
 }
-export function supported(route:string,p:TaskPreset){
+export function supported(route:string,p:TaskPreset,arrows?:boolean){
+ if(route==='maze'&&arrows!==undefined){
+  const mode=arrows?'arrows':'rule';
+  if(mazeMode(p.learning,mode)!==mode)return false;
+ }
  if(!acceptsSceneTask(route,p))return false;
  const id=p.learning.mode==='exercise'?p.learning.exercise?.task:undefined;
  if(!id||isSceneGame(route)||route==='sudoku')return true;
@@ -48,9 +48,9 @@ export function objectiveId(l:Learning,chosen=''){
  if(l.mode==='exercise')return l.exercise?.task||'';
  if(l.mode==='lexical')return l.namingLanguage?'foreign-naming':'topics';
  if(l.mode==='structure')return 'setup:structure';
- if(l.mode==='reading')return l.contentKinds?.includes('letters')?'setup:letters':l.contentKinds?.includes('syllables')?'setup:reading:syllables':'setup:reading';
- if(l.mode==='automation'||l.mode==='differentiation')return 'setup:'+l.mode+(l.contentKinds?.includes('syllables')?':syllables':'');
- if(l.mode==='math')return chosen.startsWith('setup:arithmetic')?chosen:'setup:arithmetic';
+ if(l.mode==='reading')return chosen==='setup:letters'?'setup:letters':'setup:reading';
+ if(l.mode==='automation'||l.mode==='differentiation')return 'setup:'+l.mode;
+ if(l.mode==='math')return 'setup:arithmetic';
  return chosen.startsWith('setup:perception:')?chosen:'setup:lexical';
 }
 const goals:Record<string,string>={
@@ -76,13 +76,11 @@ export function describe(id:string,game:string,o?:ExerciseOptions,arrows=false,c
  const binary=isBinaryGame(game as Mechanic);
  let goal=goals[id]||taskById(id)?.title||'';
  let form=o?.presentation==='image'?'Картинка':'Слово';
- if(id.startsWith('setup:arithmetic')){goal='Выполнить вычисление';form='Пример и результат'}
+ if(id.startsWith('setup:arithmetic')){goal='Выполнить вычисление';form='Примеры (+, −, ×, ÷) и ответы'}
  if(/^setup:(automation|reading|differentiation)/.test(id)){
-  const units=id.endsWith(':syllables')?'слоги':'слова';
-  goal=id.includes('reading')?'Прочитать '+units:id.includes('automation')?'Произнести '+units+' с заданным звуком':'Различить целевые звуки';
-  form=units==='слоги'?'Слоги':id.includes('reading')?'Написанные слова':'Картинки или слова';
+  goal=id.includes('reading')?'Прочитать материал':id.includes('automation')?'Произнести материал с заданным звуком':'Различить целевые звуки';
+  form=game==='odd'?'Слова одной группы':id.includes('reading')?'Буквы, слоги, слова':'Слоги, слова или их сочетание';
  }
- if(id.startsWith('setup:arithmetic:'))goal=({add:'Сложить',subtract:'Вычесть',multiply:'Умножить',divide:'Разделить'} as Record<string,string>)[id.split(':')[2]]||goal;
  if(id==='topics'||id==='setup:lexical'||id==='setup:structure')form='Картинки или слова';
  if(id==='foreign-naming')form='Картинка и устный ответ';
  if(id==='setup:letters')form='Буквы';
@@ -109,8 +107,7 @@ export function describe(id:string,game:string,o?:ExerciseOptions,arrows=false,c
  if(id.startsWith('same-'))secondary.push('Фонематическое сравнение');
  if(id.startsWith('setup:differentiation')){
   const method=soundAction(game,arrows,check);
-  const unit=id.endsWith(':syllables')?'слоги':'слова';
-  return {method,form,goal:method==='Называние'?'Произносить '+unit+' с выбранными звуками':'Различать целевые звуки',secondary:[...new Set([...secondary,'Фонематическое сравнение'])]};
+  return {method,form,goal:method==='Называние'?'Произносить материал с выбранными звуками':'Различать целевые звуки',secondary:[...new Set([...secondary,'Фонематическое сравнение'])]};
  }
  if(arrows&&id==='figure-rule')return {goal:'Узнавать и называть фигуры',method:'Следовать по стрелкам',form:'Фигуры',secondary:['Зрительное восприятие','Пространственная ориентировка']};
  if(arrows)return {goal:'Следовать инструкции',method:'Выполнить маршрут',form:'Стрелки или буквы направлений',secondary:['Пространственная ориентировка','Последовательность действий']};
@@ -125,12 +122,10 @@ export function section(p:TaskPreset){
  if(p.id.startsWith('setup:perception:'))return 'Зрительное восприятие';
  const id=p.learning.exercise?.task||'';
  if(taskById(id)?.module==='Фонематические процессы')return 'Фонематические процессы';
- if(taskById(id)?.category==='Лексические отношения')return 'Лексические отношения';
+ if(id)return parentTask(family(id),taskById(id)?.category||'');
  return '';
 }
 export function subtaskLabel(p:TaskPreset){
- if(/^setup:(automation|differentiation)/.test(p.id))return p.id.endsWith(':syllables')?'Слоги':'Слова';
- if(p.id==='setup:arithmetic')return 'Несколько действий';
  const id=p.learning.exercise?.task;
  return id&&goals[id]||p.title;
 }

@@ -50,7 +50,7 @@ export function Sudoku(){
  const[learning,setLearning]=useSetting<Learning>('learning',initialLearning),[filters,setFilters]=useSetting<Filters>('filters',defaultFilters);
 const {words:library,omit,restore}=useMaterialOmissions(allWords,learning);
  const[pictureLabels,setPictureLabels]=useSetting('pictureLabels',false);
- const[pictures,setPictures]=useSetting('pictures',false),[manual,setManual]=useState<{source:Word[];ids:string[]}|null>(null),[shuffleKey,setShuffleKey]=useState(0);
+ const[preferredPictures,setPictures]=useSetting('pictures',false),pictures=preferredPictures&&!learning.contentKinds?.some(k=>k!=='words'),[manual,setManual]=useState<{source:Word[];ids:string[]}|null>(null),[shuffleKey,setShuffleKey]=useState(0);
  const[candidateKey,setCandidateKey]=useState(0);
  const candidates=useMemo(()=>{
   const pool=learningPool(library,filters,learning,false);
@@ -119,7 +119,7 @@ const {words:library,omit,restore}=useMaterialOmissions(allWords,learning);
    }}><SettingsWindow game="Судоку" layout={{
   materialLearning:learning,
   clearTask:()=>{setLearning(initialLearning);setFilters(defaultFilters);setManual(null)},
-  sample:<GameSample options={learning.mode!=='math'?pictureOptions(pictures,v=>{setPictures(v);setManual(null)}):undefined} boardOptions={([3,4,6,9] as SudokuSize[]).map(n=>viewOption(n+' × '+n,size===n,()=>setSize(n)))} boardChoices={Object.entries(difficulties).map(([v,label])=>viewOption(label,difficulty===v,()=>setDifficulty(v as SudokuDifficulty)))} caption={pictureLabels} toggle={pictures?()=>setPictureLabels(v=>!v):undefined} game="sudoku" words={selected} mode={pictures?"pictures":"words"} columns={size} rows={size}/>,
+  sample:<GameSample options={learning.mode!=='math'&&!learning.contentKinds?.some(k=>k!=='words')?pictureOptions(pictures,v=>{setPictures(v);setManual(null)}):undefined} boardOptions={([3,4,6,9] as SudokuSize[]).map(n=>viewOption(n+' × '+n,size===n,()=>setSize(n)))} boardChoices={Object.entries(difficulties).map(([v,label])=>viewOption(label,difficulty===v,()=>setDifficulty(v as SudokuDifficulty)))} caption={pictureLabels} toggle={pictures?()=>setPictureLabels(v=>!v):undefined} game="sudoku" words={selected} mode={pictures?"pictures":"words"} columns={size} rows={size}/>,
    taskSearch:<TaskSearch accept={acceptsSudoku} words={library} onPick={preset=>{setLearning(preset.learning);setFilters({...preset.filters||defaultFilters});setManual(null);setCandidateKey(k=>k+1)}}/>,
    contentAs:'main',contentClassName:'sudoku-setup settings',
    primary:<section className="v-settings-section settings-block" data-setup-section="material"><h2>Учебный материал</h2><MaterialSettings required words={library} f={filters} setF={part=>setFilters(value=>({...value,...part}))} l={learning} setL={next=>{setLearning(next);setManual(null)}} textDisplayProvided/></section>,
