@@ -38,13 +38,17 @@ function apply(db,packet,{assetHash,denied=[]}={}){
     assert(['accept','edit','reject'].includes(review.decision)&&(review.decision==='reject')===(op.kind==='picture_rejection'),'Invalid picture decision');
     assert(Object.keys(review.proposal||{}).length>0,'Missing proposal');
     for(const [field,ids] of Object.entries(review.proposal)){
-     assert(['color','shape'].includes(field)&&Array.isArray(ids)&&ids.length>=1&&ids.length<=20&&ids.every(id=>byId.has(id)&&facet(byId.get(id))===field),'Invalid proposed attribute');
+     assert(['color','shape','material'].includes(field)&&Array.isArray(ids)&&ids.length>=1&&ids.length<=20&&ids.every(id=>byId.has(id)&&facet(byId.get(id))===field),'Invalid proposed attribute');
     }
     if(review.decision==='accept')assert(same(review.proposal,op.value),'Proposal changed');
-    v.picture_review={asset_sha256:t.asset_sha256,decision:review.decision,proposal:review.proposal,request_id:packet.request_id};
+    if(review.proposal.material){
+     assert(Object.keys(review.proposal).length===1&&review.proposal.material.length===1,'Expected one material');
+     if(review.decision!=='reject')assert(Object.keys(op.value).length===1&&op.value.material?.length===1,'Choose one material');
+    }
+    v.picture_review={...(review.prior?{previous:review.prior}:{}),asset_sha256:t.asset_sha256,decision:review.decision,proposal:review.proposal,request_id:packet.request_id};
     if(op.kind==='picture_rejection'){assert(same(op.value,{}),'Unexpected rejection data');changedIds.add(e.id);continue}
    }
-   const requested=Object.keys(op.value||{});assert(requested.length&&requested.every(f=>['color','shape'].includes(f)),'Unknown image facet');
+   const requested=Object.keys(op.value||{});assert(requested.length&&requested.every(f=>['color','shape','material'].includes(f)),'Unknown image facet');
    const newFacts=[];for(const f of requested){const ids=op.value[f];assert(Array.isArray(ids)&&ids.length<=20&&new Set(ids).size===ids.length,'Invalid values');for(const id of ids){const x=byId.get(id);assert(x&&x.part_of_speech==='adjective'&&x.kind==='word'&&!x.same_lexical_meaning_as&&facet(x)===f,'Invalid attribute '+id);newFacts.push({kind:'attribute',value_id:id,polarity:'present',status:'verified',source:'visual_editorial',subject:'depicted_object',usable_for_generation:true})}}
    const facts=(old.visual_observations?.facts||[]).filter(f=>!newFacts.some(n=>n.kind===f.kind&&n.value_id===f.value_id)&&!(f.kind==='attribute'&&f.polarity==='present'&&f.status==='verified'&&requested.includes(facet(byId.get(f.value_id)))));
    v.visual_observations={...(old.visual_observations||{}),version:1,asset_sha256:t.asset_sha256,facts:[...facts,...newFacts]};changedIds.add(e.id);

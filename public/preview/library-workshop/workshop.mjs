@@ -1,5 +1,5 @@
 import {otherReview} from './other-review.mjs';
-import {initPictures,samePicture} from './picture-review.mjs?v=2';
+import {initPictures,samePicture} from './picture-review.mjs?v=3';
 import {initSpeechWorkshop} from './speech-workshop.mjs';
 const $=id=>document.getElementById(id);
 const remote='https://raw.githubusercontent.com/afevina-lab/zabavograd-demo/library-index/workshop/';

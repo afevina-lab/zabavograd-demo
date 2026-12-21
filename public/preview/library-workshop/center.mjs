@@ -104,8 +104,7 @@ function audit(){
      '<div>'+chips(values((r,d)=>states[d.state]))+'</div></article>';
    }).join('')+'</div>';
    if(view==='library'&&!selected&&!area&&!filter&&!tag){
-    const cards=data.suggestions.filter(v=>normalize([v.word,v.lemma,v.from,v.form,'материал'].join(' ')).includes(needle));
-    if(cards.length)box.insertAdjacentHTML('afterbegin','<details class="materialOffers"><summary>Из чего сделано · предложения по изображениям ('+cards.length+')</summary><p>Для проверки педагогом. В заданиях эти признаки пока не используются.</p><div class="auditList">'+cards.map(v=>'<article><img loading="lazy" width="100" height="90" style="object-fit:contain" src="'+esc(full(v.src.slice(1)))+'" alt="'+esc(v.word)+'"><p>'+esc(v.word+' — из '+v.from+' — '+v.form)+'</p><small>'+esc(v.review?'Уточнить материал':'Предложено')+'</small></article>').join('')+'</div></details>');
+    box.insertAdjacentHTML('afterbegin','<a class="tile" href="#review">Из чего сделано · проверить изображения в библиотеке →</a>');
    }
    box.onclick=connect;
    return;

@@ -10,7 +10,15 @@ export async function verifySpeechWorkshop(api,width,height){
    const u=String(typeof input==='string'?input:input?.url||input);
    if(u.startsWith('https://raw.githubusercontent.com/afevina-lab/zabavograd-demo/library-index/workshop/')&&u.endsWith('catalog.json')){
     const p=await (await original(new URL('speech-preview.json',location.href))).json();
-    return new Response(JSON.stringify({version:1,source_sha256:p.source_sha256,labels:{},rows:[],review_queue:[],generated_at:'test'}),{headers:{'Content-Type':'application/json'}});
+    const suggestions=await (await original(new URL('material-suggestions.json',location.href))).json();
+    const rows=new Map();
+    for(const v of suggestions){
+     const stub={images:[],categories:[],status:{},review:0,weight:0,relations:0,riddles:0,kind:'word'};
+     if(!rows.has(v.id))rows.set(v.id,{...stub,id:v.id,lemma:v.word,pos:'noun',meaning:v.meaning,pictureKeys:[]});
+     rows.get(v.id).pictureKeys.push([v.sense,v.variant,v.hash,v.src,null,false]);
+     rows.set(v.attribute,{...stub,id:v.attribute,lemma:v.lemma,pos:'adjective',facet:'material'});
+    }
+    return new Response(JSON.stringify({version:1,source_sha256:p.source_sha256,labels:{},rows:[...rows.values()],review_queue:[],generated_at:'test'}),{headers:{'Content-Type':'application/json'}});
    }
    return original(input,init);
   };
@@ -19,6 +27,15 @@ export async function verifySpeechWorkshop(api,width,height){
   await cmd('Page.navigate',{url:origin+'preview/library-workshop/index.html'});
   await until("!!document.querySelector('[data-tab=speech]')&&document.querySelector('#source').textContent.includes('записей')",30000);
   await until("!!document.querySelector('#hub .bar')",15000);
+  await evaluate("location.hash='review'");
+  await until("document.querySelectorAll('#pictureList button').length===14&&!!document.querySelector('#pictureReview button.primary')",15000);
+  assert(await evaluate("document.querySelector('#pictureReview').textContent.includes('стол — из дерева — деревянный')"));
+  await evaluate("document.querySelector('#pictureReview button.primary').click()");
+  await until("document.querySelectorAll('#pictureList button').length===13");
+  await evaluate("document.getElementById('donePics').click()");
+  await evaluate("[...document.querySelectorAll('#pictureReview button')].find(b=>b.textContent==='Вернуть на проверку').click()");
+  await evaluate("document.getElementById('todoPics').click()");
+  await until("document.querySelectorAll('#pictureList button').length===14");
   await evaluate("location.hash='audit'");
   await until("!!document.querySelector('#matrix button.ok')");
   assert(await evaluate("document.documentElement.scrollWidth<=innerWidth+2"),'Audit page overflow');
