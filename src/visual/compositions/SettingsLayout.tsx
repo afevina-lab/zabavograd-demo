@@ -1,4 +1,4 @@
-import {supported,objectiveId,describe} from '../../settings/pedagogy.ts';
+import {supported,objectiveId,describe,section,subtaskLabel,subtaskGroup} from '../../settings/pedagogy.ts';
 import {HoverPanel} from './HoverPanel.tsx';
 import {RestorePrompt} from '../../gamePreferences.tsx';
 import {catalogFor,sceneNames} from '../../settings/sceneTasks.ts';
@@ -20,7 +20,7 @@ import {libraryNeededForLearning,libraryMaskForLearning} from '../../library-req
 import {runtimeHasMask} from '../../design-system/runtime-worker-client.ts';
 import type {Mechanic} from '../../exercise-types.ts';
 import {buildTaskCatalog,combineTaskPresets,sharedTaskTitle,presetPath,transferTaskPreset,type CatalogNode} from '../../settings/task-catalog.ts';
-import {worldTopic,isDefaultOffTopic} from '../../settings/topic-navigation.ts';
+import {isDefaultOffTopic} from '../../settings/topic-navigation.ts';
 import {topicLearningTitle} from '../../settings/learning-directions.ts';
 import {useSettingsAlbum,ConditionContext} from '../../settings/SettingsAlbumContext.tsx';
 import type {MaterialDifficulty} from '../../material-difficulty-profile.ts';
@@ -56,7 +56,22 @@ export function SettingsLayout({title,conditionTarget,materialLearning,clearTask
    const preset=node.preset&&supported(route,node.preset)?node.preset:undefined;
    return {...node,preset,children};
   }
-  return playable(rawTree);
+  function compact(node:CatalogNode):CatalogNode{
+   const children=node.children.map(compact);
+   const options=children.flatMap(child=>child.preset&&!child.children.length?[child.preset]:[]);
+   if(!node.preset&&options.length&&options.length===children.length&&options.every(p=>section(p)===node.title||
+     node.title==='Звуковой анализ'&&section(p)==='Фонематические процессы')){
+    const preset=options.find(p=>p.id==='setup:arithmetic'||p.id==='setup:automation'||p.id==='setup:differentiation')||options[0];
+    return {...node,preset,children:[]};
+   }
+   if(node.title==='Звуковой анализ'){
+    const all=(n:CatalogNode):TaskPreset[]=>n.preset?[n.preset]:n.children.flatMap(all);
+    const list=all(node);
+    if(list.length&&list.every(p=>section(p)==='Фонематические процессы'))return {...node,title:'Фонематические процессы',preset:list[0],children:[]};
+   }
+   return {...node,children};
+  }
+  return compact(playable(rawTree));
  },[rawTree,route]);
  const conditionNodes=useMemo(()=>{
   function compatible(nodes:CatalogNode[]):CatalogNode[]{
@@ -79,12 +94,33 @@ export function SettingsLayout({title,conditionTarget,materialLearning,clearTask
  const manualWords=album?.manualSelection||learning?.selectionMode==='approved'&&!!learning.approvedWordIds?.length;const ready=album?.standalone||hasTask&&!waitingLibrary&&!album?.materialBusy&&!album?.materialError&&(!album||(manualWords||album.material!==null||!!learning?.materialDifficulty)&&(album.game==='maze'||album.play!==null||!!learning?.gameDifficulty));
  useEffect(()=>{if(chosenId)taskMetadata.set(route,{id:chosenId,title:chosen,labels:selectedLabels,parts,topic:topicContext})},[album?.game,chosenId,chosen,selectedLabels,topicContext,parts]);
  const materialSections=material??body??primary,taskSections=task??secondary,ruleSections=rules;
- const choose=(p:TaskPreset,list=[p])=>{setCondition(null);setParts(list);setStep(null);setHistory([]);if(game==='sorting'||libraryNeededForLearning(p.learning))requestLibrary(libraryMaskForLearning(p.learning,game));setTopicContext(p.kind==='topic'&&p.learning.mode==='lexical'&&worldTopic(p.id.slice('category:'.length))?p:undefined);search?.props.onPick(structuredClone(p));album?.taskSelected();setChosen(p.title);setChosenId(p.id);setSelectedLabels([]);setNote('');setCatalog(false);};
+ const choose=(p:TaskPreset,list=[p])=>{setCondition(null);setParts(list);setStep(null);setHistory([]);if(game==='sorting'||libraryNeededForLearning(p.learning))requestLibrary(libraryMaskForLearning(p.learning,game));setTopicContext(p.kind==='topic'&&p.learning.mode==='lexical'?p:undefined);search?.props.onPick(structuredClone(p));album?.taskSelected();setChosen(p.title);setChosenId(p.id);setSelectedLabels([]);setNote('');setCatalog(false);};
 
  const scoped=useScopedTopicPresets(topicContext,presets,words,!catalog);
  const topicActions=scoped.filter(p=>supported(route,p)&&p.count>0);
- const currentGoal=hasTask&&learning?describe(objectiveId(learning,chosenId),route,learning.mode==='exercise'?learning.exercise:undefined,album?.arrowRoute):null;
- const activeTopicAction=topicContext&&topicActions.find(p=>p.learning.exercise?.task===learning?.exercise?.task);
+ const currentGoal=hasTask&&learning?album?.odd?.sound?{goal:'Наличие звука',method:'Исключить одно слово без заданного звука',secondary:['Фонематическое сравнение','Избирательное внимание']}:describe(objectiveId(learning,chosenId),route,learning.mode==='exercise'?learning.exercise:undefined,album?.arrowRoute):null;
+ const basePreset=presets.find(p=>p.id===chosenId);
+ const group=basePreset&&section(basePreset);
+ const variants=topicContext?topicActions:group?presets.filter(p=>section(p)===group):[];
+ const grouped=new Map<string,TaskPreset[]>();
+ for(const variant of variants){
+  const key=subtaskGroup(variant);
+  grouped.set(key,[...(grouped.get(key)||[]),variant]);
+ }
+ const odd=album?.odd;
+ const switchSubtask=(id:string)=>{
+  if(odd){odd.select(id==='overview'?'':id);return}
+  const p=id==='overview'?topicContext:variants.find(x=>x.id===id);
+  if(!p)return;
+  if(!topicContext){
+   const keep=learning&&p.learning.mode===learning.mode&&['automation','differentiation'].includes(learning.mode);
+   choose(keep?{...p,learning:{...learning,contentKinds:p.learning.contentKinds}}:p);
+   setChosen(group||p.title);
+   return;
+  }
+  requestLibrary(libraryMaskForLearning(p.learning,game));
+  search?.props.onPick(structuredClone(p));album?.taskSelected();setChosen(topicContext.title);setChosenId(p.id);
+ };
  const taskTitle=chosen||(learning?.mode==='automation'?'Автоматизация звуков':learning?.mode==='reading'?'Чтение':learning?.mode==='lexical'?'Лексическая тема':learning?.mode==='math'?'Математика':learning?.mode==='exercise'?'Учебное задание':learning?.mode==='structure'?'Слоговая структура':'Выберите учебную задачу');
  const advanceCatalog=(nodes=current.nodes.filter(n=>current.selected.includes(n.id)),state=current)=>{if(!nodes.length)return;
 
@@ -175,7 +211,11 @@ export function SettingsLayout({title,conditionTarget,materialLearning,clearTask
  <Button ref={trigger} tone="secondary" className="v-task-trigger" aria-expanded={catalog} onPointerEnter={e=>{if(!condition&&e.pointerType==='mouse'&&innerWidth>780)open()}} onPointerLeave={leave} onClick={open}><strong>{rootTitle}</strong> ▾</Button>
  {hasTask&&<div className="v-selected-subtopics">{chosenId.startsWith("saved:")?<button aria-label={"Убрать "+chosen} onClick={()=>remove(0)}>{chosen} ×</button>:parts.length?parts.map((p,i)=><button key={p.id} aria-label={"Убрать "+p.title} onClick={()=>remove(i)}><span>{parts.length===1?taskTitle:p.title}</span> <b>×</b></button>):<span>{taskTitle}</span>}</div>}
  {search&&cloneElement(search,{key:chosenId,onPick:p=>choose(p),presets})}
- {topicContext&&!album?.arrowRoute&&<label>Задача по теме<SelectControl aria-label="Задача по теме" value={activeTopicAction?.id||'overview'} onChange={e=>{const p=e.target.value==='overview'?topicContext:topicActions.find(x=>x.id===e.target.value);if(!p)return;search?.props.onPick(structuredClone(p));album?.taskSelected();setChosen(e.target.value==='overview'?topicContext.title:topicContext.title+' · '+p.title);setChosenId(p.id);}}><option value="overview">{route==='odd'?'Исключение лишнего':topicLearningTitle}</option>{topicActions.map(p=><option key={p.id} value={p.id}>{p.title}</option>)}</SelectControl></label>}
+ {hasTask&&!album?.arrowRoute&&(topicContext||variants.length>0)&&<label>Подзадача<SelectControl aria-label="Подзадача" value={odd?.sound||((topicContext&&!learning?.exercise)?'overview':chosenId)} onChange={e=>switchSubtask(e.target.value)}>
+  {topicContext&&<option value="overview">{odd?'Исключение лишнего по теме':topicLearningTitle}</option>}
+  {odd&&odd.sounds.length>0&&<optgroup label="Наличие звука">{odd.sounds.map(s=><option key={s} value={s}>Найди слово без [{s.toUpperCase()}]</option>)}</optgroup>}
+  {[...grouped].map(([label,items])=><optgroup key={label} label={label}>{items.map(p=><option key={p.id} value={p.id}>{subtaskLabel(p)}</option>)}</optgroup>)}
+ </SelectControl></label>}
  <ConditionContext.Provider value={{host:ruleHost,open:openCondition,target:conditionTarget,exclusions,suggestions:conditionNodes.filter(n=>n.children.length)}}>
   {leading}<SavedPickerContext.Provider value={{available:setSupportsSaved,open:savedOpen,finish:finishSaved}}>{materialSections}</SavedPickerContext.Provider>
  </ConditionContext.Provider>

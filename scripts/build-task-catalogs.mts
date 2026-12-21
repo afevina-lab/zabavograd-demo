@@ -8,7 +8,7 @@ import {buildTaskPresets} from '../src/task-presets.ts';
 import {buildTaskCatalog} from '../src/settings/task-catalog.ts';
 import type {Word} from '../src/material-types.ts';
 import type {Mechanic} from '../src/exercise-types.ts';
-import {exerciseTasks,compatibleTask} from '../src/task-registry.ts';
+import {exerciseTasks,compatibleTask,capabilities,operations} from '../src/task-registry.ts';
 import {generateExerciseWords,validExercisePool} from '../src/exercise-generator.ts';
 import {sceneNames} from '../src/settings/sceneTasks.ts';
 import {presetPath} from '../src/settings/task-catalog.ts';
@@ -85,6 +85,8 @@ function audit(game:Mechanic,presets:ReturnType<typeof buildTaskPresets>,tree:Re
  }
 }
 function writeAudit(){
+ const presence=rows.get('sound-presence')!;
+ presence.cells.odd={state:'menu',reason:'Внутри темы нужны слова с заданным звуком и один пример без него. Размер группы от трёх до пяти.'};
  const gameLabels:Record<string,string>={...names,choice:'Выбор ответа',sequence:'Последовательность',construct:'Конструирование'};
  for(const line of reserve.split('\n').filter(l=>/^\| [a-z]/.test(l))){
   const [id,area,title,goal,form,label,need]=line.slice(1,-1).split('|').map(v=>v.trim());
@@ -99,7 +101,8 @@ function writeAudit(){
   for(const [game,c] of Object.entries(r.cells)){
    if(c.state==='plan')continue;
    const opts=options.get(game+':'+id);
-   r.details.unshift({...describe(id,game,opts),game,state:c.state,n:c.n,need:c.state==='gap'||c.state==='fail'?c.reason:undefined});
+   const action=id==='sound-presence'&&game==='odd'?{goal:'Определить наличие звука',method:'Исключить одно слово без заданного звука',form:'Картинки или слова одной темы',secondary:['Фонематическое сравнение','Избирательное внимание']}:describe(id,game,opts);
+   r.details.unshift({...action,game,state:c.state,n:c.n,need:c.state==='gap'||c.state==='fail'?c.reason:undefined});
   }
   if(!r.details.length)throw Error('Нет описания '+id);
  }
@@ -118,7 +121,7 @@ function writeAudit(){
  const path=join(dir,e.name,'index.html'),file=join('public',path);
  return existsSync(file)?[{path,title:readFileSync(file,'utf8').match(/<title>([^<]+)/i)?.[1]||e.name}]:[];
  }));
- const report={revision,names,gameLabels,workshops,words:words.length,illustrated:words.filter(w=>w.variants?.length).length,rows:[...rows].map(([id,r])=>({id,...r}))};
+ const report={revision,names,gameLabels,workshops,capabilities,operations,words:words.length,illustrated:words.filter(w=>w.variants?.length).length,rows:[...rows].map(([id,r])=>({id,...r}))};
  writeFileSync(join(out,'audit.json'),JSON.stringify(report));
 }
 

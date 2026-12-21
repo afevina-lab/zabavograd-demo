@@ -101,3 +101,36 @@ export function describe(id:string,game:string,o?:ExerciseOptions,arrows=false){
  if(arrows)return {goal:'Следовать инструкции',method:'Выполнить маршрут',form:'Стрелки или буквы направлений',secondary:['Пространственная ориентировка','Последовательность действий']};
  return {goal,method:methods[game],form,secondary:secondary.filter(Boolean)};
 }
+
+// A single entrance in the task tree can offer several executable presets.
+export function section(p:TaskPreset){
+ if(/^setup:automation(:|$)/.test(p.id))return 'Автоматизация';
+ if(/^setup:differentiation(:|$)/.test(p.id))return 'Дифференциация';
+ if(/^setup:arithmetic(:|$)/.test(p.id))return 'Арифметические действия';
+ if(p.id.startsWith('setup:perception:'))return 'Зрительное восприятие';
+ const id=p.learning.exercise?.task||'';
+ if(taskById(id)?.module==='Фонематические процессы')return 'Фонематические процессы';
+ if(taskById(id)?.category==='Лексические отношения')return 'Лексические отношения';
+ return '';
+}
+export function subtaskLabel(p:TaskPreset){
+ if(/^setup:(automation|differentiation)/.test(p.id))return p.id.endsWith(':syllables')?'Слоги':'Слова';
+ if(p.id==='setup:arithmetic')return 'Несколько действий';
+ const id=p.learning.exercise?.task;
+ return id&&goals[id]||p.title;
+}
+export function subtaskGroup(p:TaskPreset){
+ const id=p.learning.exercise?.task||'';
+ if(['hard-soft','voiced-voiceless','vowel-consonant','sound-presence'].includes(id))return 'Фонематические представления';
+ if(section(p)==='Фонематические процессы')return 'Фонематический анализ';
+ return taskById(id)?.category||section(p)||'По теме';
+}
+export function oddSounds(words:{phonemes?:readonly string[]|null}[],required:number){
+ const counts=new Map<string,number>();
+ let total=0;
+ for(const w of words)if(w.phonemes?.length){
+  total++;
+  for(const s of new Set(w.phonemes))counts.set(s,(counts.get(s)||0)+1);
+ }
+ return [...counts].filter(([,n])=>n>=required&&n<total).map(([s])=>s).sort();
+}

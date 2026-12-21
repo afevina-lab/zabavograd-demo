@@ -37,7 +37,7 @@ export function SceneSettings({setup:c,start}:{setup:ReturnType<typeof useSceneS
  const options=dots?[viewOption('Точки',format==='dots',()=>setFormat('dots')),viewOption('Цифры и точки',format==='mixed',()=>setFormat('mixed'))]:
  kind==='domino'?views:[...views,...(kind==='eye'?[3,4,5,6,7,8]:[3,4,5]).map(n=>viewOption(kind==='eye'?n+' на карте':n+' в группе',size===n,()=>setSize(n),n===3))];
  return <SettingsFrame port={{
-  route:kind,game:'memory',standalone:dots,words,learning,filters,quantity:kind==='eye'?size:count,selection,
+  route:kind,odd:kind==='odd'?{sound:c.sound,sounds:c.sounds,select:c.setOddSound}:undefined,game:'memory',standalone:dots,words,learning,filters,quantity:kind==='eye'?size:count,selection,
   seconds:config.seconds,setSeconds:config.setSeconds,timed:config.timed,lives:config.withLives,lifeCount:config.lifeCount,
   setMaterialLevel:n=>setLearning(l=>({...l,materialDifficulty:n})),
   setGameProfile:(r,m)=>{
@@ -48,7 +48,7 @@ export function SceneSettings({setup:c,start}:{setup:ReturnType<typeof useSceneS
  <SettingsWindow game={title} layout={{
   clearTask:()=>{setLearning(initialLearning);setFilters(defaultFilters);c.setTaskName('')},
   taskSearch:<TaskSearch game="memory" words={words} accept={accepts} onPick={p=>{
-   setLearning(p.learning);setFilters({...defaultFilters,...p.filters});c.setTaskName(p.title);
+   c.setOddSound('');setLearning(p.learning);setFilters({...defaultFilters,...p.filters});c.setTaskName(p.title);
    if(p.learning.exercise?.task==='number-quantity')setFormat('dots');
    else if(dots||p.presentation==='words')setFormat(p.presentation==='words'?'words':'images');
   }}/>,

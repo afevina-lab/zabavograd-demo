@@ -5,7 +5,7 @@ import {worldTopic,vocabularyTopic,topicDisplayTitle,matchesTopicSelection} from
 import {taskById,exerciseTasks,compatibleTask,isBinaryGame} from '../task-registry.ts';
 import type {Mechanic} from '../exercise-types.ts';
 import {defaultPresentation} from '../task-material-policy.ts';
-import {generateExerciseWords} from '../exercise-generator.ts';
+import {generateExerciseWords,exercisePresetOptions,validExercisePool} from '../exercise-generator.ts';
 import {learningDirections,lexicalSection,grammarSection,topicLearningTitle,isLexicalRelation} from './learning-directions.ts';
 export type CatalogNode={id:string;title:string;children:CatalogNode[];topic?:boolean;preset?:TaskPreset;unavailableReason?:string;picture?:{image:ImageVariant;label:string}};
 export function presetPath(p:TaskPreset):string[]{
@@ -80,13 +80,19 @@ export function scopedTopicPresets(p:TaskPreset,presets:TaskPreset[],words:Word[
  const result:TaskPreset[]=[];
  const material=words.filter(w=>matchesTopicSelection(w.categories,topicPaths,p.learning.categoryPathsExact));
    for(const rel of presets.filter(x=>x.learning.exercise&&topicCandidate(x.learning.exercise.task,x.learning.exercise.game))){
-    const options=rel.learning.exercise!;
-    const rows=generateExerciseWords(material,options,undefined,words);
+    let options=rel.learning.exercise!;
+    let rows=generateExerciseWords(material,options,undefined,words);
+    if(!validExercisePool(rows,options.game)&&taskById(options.task)?.requires.includes('phonemes')){
+     const alternative=exercisePresetOptions(material,options.task,options.game);
+     if(!alternative)continue;
+     options=alternative;
+     rows=generateExerciseWords(material,options,undefined,words);
+    }
     const groups=[...new Set(rows.map(w=>w.exercise!.group))];
     const bins=options.game==='sorting'?groups.filter(group=>rows.filter(w=>w.exercise!.group===group).length>=2).slice(0,4).map(group=>({name:group,learning:{...rel.learning,categoryPaths:topicPaths,categoryPathsExact:p.learning.categoryPathsExact,exercise:{...options,target:group}},count:Math.min(4,rows.filter(w=>w.exercise!.group===group).length),filters:rel.filters})):undefined;
     const valid=options.game==='sorting'?(bins?.length||0)>=2:isBinaryGame(options.game)?rows.some(w=>w.exercise?.expected===true)&&rows.some(w=>w.exercise?.expected===false):rows.length>=(options.game==='memory'?3:options.game==='matching'?2:1);
     if(!valid)continue;
-    const scoped:TaskPreset={...rel,learning:{...rel.learning,categoryPaths:topicPaths,categoryPathsExact:p.learning.categoryPathsExact},count:Math.min(rel.count,rows.length),sorting:bins};
+    const scoped:TaskPreset={...rel,learning:{...rel.learning,exercise:options,categoryPaths:topicPaths,categoryPathsExact:p.learning.categoryPathsExact},count:Math.min(rel.count,rows.length),sorting:bins};
     result.push(scoped);
    }
  return result;

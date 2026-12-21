@@ -63,3 +63,10 @@
  #hub .subtasks span:nth-child(5):before{content:"Механика"}
  #hub .subtasks span:nth-child(6):before{content:"Проверка"}
 }
+#hub .auditViews button[aria-pressed=true]{background:#153e39;color:white}
+#hub .auditList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:12px}
+#hub .auditList article{background:white;border:1px solid #d5e3de;border-radius:16px;padding:17px;min-width:0;overflow-wrap:anywhere}
+#hub .auditList button{display:block;text-align:left;font-size:17px;white-space:normal;margin:7px 0;max-width:100%}
+#hub .auditList article div{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0}
+#hub .auditList article span{background:#edf5f2;color:#23483f;border-radius:9px;padding:5px 8px;font-size:13px;max-width:100%}
+#hub .auditList b{font-size:13px}

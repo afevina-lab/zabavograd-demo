@@ -25,3 +25,20 @@ test('В лабиринте и конвейере место звука меня
  assert.ok(!containsAt(["с'"],'с','start'));
  assert.ok(containsAt(['с','с','с'],'с','middle'));
 });
+
+import {oddSounds,section} from '../src/settings/pedagogy.ts';
+import {compatibleTask,operations} from '../src/task-registry.ts';
+import type {TaskPreset} from '../src/task-presets.ts';
+test('Для исключения нужен один известный отрицательный пример, для пар нельзя повторять да и нет',()=>{
+ const pool=['сосна','нос','оса'].map(label=>({phonemes:[...label]}));
+ assert.deepEqual(oddSounds([...pool,{phonemes:null}],3),[]);
+ assert.deepEqual(oddSounds([...pool,{phonemes:[...'кот']}],3),['с']);
+ assert.equal(compatibleTask('sound-presence','matching'),false);
+ assert.equal(compatibleTask('sound-presence','memory'),false);
+ assert.equal(compatibleTask('sound-presence','maze'),true);
+ assert.ok(operations['one-many'].includes('Пара'));
+ for(const id of ['automation','differentiation','arithmetic']){
+  const name='setup:'+id;
+  assert.equal(section({id:name} as TaskPreset),section({id:name+(id==='arithmetic'?':add':':syllables')} as TaskPreset));
+ }
+});

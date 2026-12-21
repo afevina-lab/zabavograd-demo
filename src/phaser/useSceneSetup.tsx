@@ -1,5 +1,6 @@
 import {useMemo,useState} from 'react';
 import {useLibrary} from '../useLibrary.ts';
+import {oddSounds} from '../settings/pedagogy.ts';
 import {useSetting} from '../gamePreferences.tsx';
 import {useTheme} from '../design-system/useTheme.ts';
 import type {useGameLimits} from '../design-system/GameLimits.tsx';
@@ -36,12 +37,17 @@ export function useSceneSetup(kind:Kind,limits:ReturnType<typeof useGameLimits>,
  const selected=taskName||[...new Set(paths.map(p=>p.split('/').pop()))].slice(0,3).join(', ');
  const [name,tip]=games[kind];
  const title=kind==='odd'?['Третий лишний','Четвёртый лишний','Пятый лишний'][size-3]:name;
- const task=kind==='odd'?tip.replace('слово',images?'изображение':'слово')+' '+selected:tip;
- const pool=useMemo(()=>{
+ const [oddSound,setOddSound]=useSetting('oddSound','');
+ const baseTask=kind==='odd'?tip.replace('слово',images?'изображение':'слово')+' '+selected:tip;
+ const themed=useMemo(()=>{
   if(dots||!words.length||learning.mode==='any'&&!taskName&&learning.selectionMode!=='approved')return [];
   const source=learningPool(words,filters,learning);
   return unique(images?source:source.map(w=>({...w,label:readingLabel(w.label,learning),variants:undefined})),images);
  },[words,filters,learning,images,dots,taskName]);
+ const sounds=useMemo(()=>kind==='odd'?oddSounds(themed,required):[],[kind,themed,required]);
+ const sound=sounds.includes(oddSound)?oddSound:'';
+ const task=sound?'Найди лишнее. В остальных словах есть звук ['+sound.toUpperCase()+'].':baseTask;
+ const pool=useMemo(()=>sound?themed.filter(w=>w.phonemes?.includes(sound)):themed,[themed,sound]);
  const editable=useMemo(()=>{
   if(dots)return [];
   const all=learning.mode==='any'?words:learningPool(words,filters,{...learning,selectionMode:undefined,approvedWordIds:undefined},false);
@@ -50,11 +56,12 @@ export function useSceneSetup(kind:Kind,limits:ReturnType<typeof useGameLimits>,
  const outside=useMemo(()=>{
   if(kind!=='odd'||!pool.length)return [];
 
+  if(sound)return themed.filter(w=>w.phonemes?.length&&!w.phonemes.includes(sound));
   const labels=new Set(pool.map(w=>w.label.toLowerCase()));
   const keys=new Set(pool.map(w=>w.variants?.[0]?.src));
   const alternatives=learningPool(words,filters,{...learning,mode:'any',categoryPaths:undefined,additional:learning.additional?.filter(rule=>rule.learning.mode!=='lexical'),selectionMode:undefined,approvedWordIds:undefined});
   return oddCandidates(unique(alternatives.filter(w=>canSelectAutomatically(w)&&!labels.has(w.label.toLowerCase())&&(!images||!keys.has(w.variants?.[0]?.src))),images),paths,level);
- },[kind,words,pool,images,filters,learning,level]);
+ },[kind,words,pool,images,filters,learning,level,sound,themed]);
  const problem=dots?'':error||(!words.length?'Загружаем библиотеку…':!selected&&!pool.length?'Выберите учебную задачу':
   pool.length<required?'Нужно '+required+' '+(images?'картинок':'слов')+', доступно '+pool.length+'. Измените условия или вид материала.':
   kind==='odd'&&!outside.length?'Нет подходящего лишнего элемента. Выберите другую тему.':'');
@@ -88,6 +95,6 @@ export function useSceneSetup(kind:Kind,limits:ReturnType<typeof useGameLimits>,
   }
  },[problem,words,images,kind,required,size]);
  const prepared=useMemo(prepare,[pool,outside,problem,dots,size,count,revision,kind,learning,format]);
- return {kind,numeric,computer,players,level,opponentMode,setOpponent,theme,setTheme,words,filters,setFilters,learning,setLearning,limits,size,setSize,count,setCount,format,setFormat,
+ return {sounds,sound,setOddSound,kind,numeric,computer,players,level,opponentMode,setOpponent,theme,setTheme,words,filters,setFilters,learning,setLearning,limits,size,setSize,count,setCount,format,setFormat,
   ...prepared,editable,example,problem,title,task,selected,setTaskName,prepare,shuffle:()=>setRevision(n=>n+1)};
 }

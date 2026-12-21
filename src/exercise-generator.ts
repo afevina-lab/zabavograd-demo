@@ -112,7 +112,7 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
   const first=sounds[0],last=sounds.at(-1),target=o.sound||'с';
   if(o.task==='sound-analysis'&&sounds.length){
    const positions=[...new Set(sounds.flatMap((s,i)=>s===target?[i===0?0:i===sounds.length-1?2:1]:[]))];
-   if((o.level??'positions')==='positions'&&!positions.length)continue;
+   if((o.level??'positions')==='positions'&&positions.length!==1)continue;
    add(w,p,{kind:'sounds',tokens:sounds,level:o.level??'positions',positions,targetSound:target,stress:w.stressSyllable});
   }
   if(o.task==='sound-count'&&sounds.length)add(w,p,text(String(sounds.length)));
