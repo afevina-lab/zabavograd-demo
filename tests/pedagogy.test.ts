@@ -139,3 +139,25 @@ test('Для каждого из 15 непустых наборов операц
   assert.equal(new Set(examples.map(w=>w.answer)).size,examples.length);
  }
 });
+
+import {validExercisePool} from '../src/exercise-generator.ts';
+test('Для сортировки по количеству нужны разные изображения в каждой группе',()=>{
+ const words=['мяч','кот','дом'].map(label=>({id:label,label,variants:[{id:label,src:label,depictedCount:1}],weight:100,position:'',type:1,opposition:[],images:1,topic:null,subcategory:null})) as Word[];
+ const o={task:'number-quantity',game:'sorting',limit:3} as const;
+ const pool=generateExerciseWords(words,o);
+ assert.ok(validExercisePool(pool,'sorting'));
+ for(const target of ['1','2','3']){
+  const rows=generateExerciseWords(words,{...o,target});
+  assert.equal(new Set(rows.map(r=>r.id)).size,3);
+  assert.ok(rows.every(r=>r.exercise?.prompt.kind==='quantity'&&r.exercise.prompt.srcs?.length===Number(target)));
+ }
+ assert.ok(!validExercisePool(generateExerciseWords([words[0],words[0]],o),'sorting'));
+});
+test('Отбор признака привязан к варианту изображения, пропуски и противоречия исключаются',()=>{
+ const variants=[['круглый'],['квадратный'],[],['круглый','квадратный']].map((labels,i)=>({src:'v'+i,id:String(i),depictedFacts:labels.map(label=>({id:label,label,facet:'shape',kind:'attribute',polarity:'present'}))}));
+ const word={id:'окно',label:'окно',variants,weight:100,position:'',type:1,opposition:[],images:4,topic:null,subcategory:null} as Word;
+ for(const game of ['maze','conveyor'] as const){
+  const pool=generateExerciseWords([word],{game,task:'property-object',target:'С углами'});
+  assert.deepEqual(pool.map(r=>[r.variants?.[0].src,r.exercise?.expected]),[['v0',false],['v1',true]]);
+ }
+});

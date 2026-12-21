@@ -85,6 +85,7 @@ export function describe(id:string,game:string,o?:ExerciseOptions,arrows=false,c
  if(id==='foreign-naming')form='Картинка и устный ответ';
  if(id==='setup:letters')form='Буквы';
  if(id.startsWith('setup:perception'))form='Пара изображений';
+ if(id==='property-object'&&binary){goal='Отобрать предметы по форме';form='Картинка с проверенной формой'}
  if(id==='sound-presence')goal=binary&&o?.place?'Найти звук '+places[o.place]+' слова':'Определить наличие звука';
  if(id==='sound-analysis'){goal=o?.level==='sounds'?'Определить последовательность звуков':o?.level==='school'?'Разобрать слияния':'Указать позицию звука';form+=' и схема'}
  else if(id==='same-first'||id==='same-last')form='Две картинки';

@@ -62,7 +62,7 @@ export const exerciseTasks:ExerciseTask[]=[
 export const taskById=(id:string)=>exerciseTasks.find(t=>t.id===id);
 export const isBinaryGame=(game:Mechanic)=>game==='conveyor'||game==='maze';
 /** These rules classify only explicit, calculated answers; absence of a lexical fact is not a negative. */
-export const isTargetClassification=(id:string)=>['sound-count','syllable-count','first-sound','last-sound','vowel-consonant','hard-soft','voiced-voiceless','gender','parity'].includes(id);
+export const isTargetClassification=(id:string)=>['property-object','sound-count','syllable-count','first-sound','last-sound','vowel-consonant','hard-soft','voiced-voiceless','gender','parity'].includes(id);
 export function compatibleTask(id:string,game:Mechanic){const task=taskById(id);return task?.status==='available'&&task.games.includes(game);}
 export const learningModes=[['any','Без темы'],['lexical','Лексика'],['automation','Звуки'],['reading','Чтение'],['structure','Слоговая структура'],['math','Математика'],['exercise','Учебные упражнения'],['saved','Мои наборы']] as const;
 

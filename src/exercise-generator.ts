@@ -47,7 +47,14 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
  const add=(w:Word,p:Display,r:Display,suffix='',expected?:boolean,members:Word[]=[])=>{const checked=combineMaterial(w,members,policy);if(checked)result.push(entry(o.task,w.id+suffix,p,r,checked,expected));};
  if(['composition','neighbors','comparison','parity','number-quantity'].includes(o.task)){
   const pictures=source.filter(w=>countingImage(w)).map(w=>({...w,variants:[countingImage(w)!]}));
-  const quantity=(n:number):Display=>{const selected=Array.from({length:Math.max(1,n)},(_,i)=>pictures[o.heterogeneous?(i+seed)%pictures.length:seed%pictures.length]).filter(Boolean);return {kind:'quantity',count:n,srcs:selected.map(w=>w.variants![0].src),labels:selected.map(w=>w.label),seed};};
+  const quantity=(n:number,offset=seed):Display=>{const selected=Array.from({length:Math.max(1,n)},(_,i)=>pictures[((o.heterogeneous?i:0)+offset)%pictures.length]).filter(Boolean);return {kind:'quantity',count:n,srcs:selected.map(w=>w.variants![0].src),labels:selected.map(w=>w.label),seed};};
+  const examples=new Map<string,number>();
+  if(o.game==='sorting'&&o.task==='number-quantity'){
+   for(let i=0;i<pictures.length&&examples.size<8;i++){
+    const index=(i+seed)%pictures.length;
+    examples.set(pictures[index].variants[0].src,index);
+   }
+  }
   for(let n=o.task==='composition'?limit:1;n<=limit;n++){
    const w={...base(String(n)),mathBand:(o.task==='composition'?(n<=3?1:n<=5?2:n<=7?3:n<=9?4:5):o.task==='number-quantity'?(n<=3?1:n<=5?2:n<=7?3:n<=10?4:5):n<=5?1:n<=10?2:n<=20?3:n<=100?4:5) as 1|2|3|4|5};
    if(o.task==='composition'){
@@ -59,7 +66,17 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
    }
    if(o.task==='neighbors'&&n<limit)add(w,text((n-1)+'  ?  '+(n+1)),text(String(n)));
    if(o.task==='parity')add(w,text(String(n)),text(n%2?'Нечётные':'Чётные'));
-   if(o.task==='number-quantity'&&pictures.length&&n<=20){const q=quantity(n);const reverse=o.game==='matching'&&!!o.reverse;add(w,reverse?text(String(n)):q,reverse?q:text(String(n)));}
+   if(o.task==='number-quantity'&&o.game==='sorting'){
+    const seen=new Set<string>();
+    for(const index of examples.values()){
+     const q=quantity(n,index);
+     if(q.kind!=='quantity')continue;
+     const key=JSON.stringify([...(q.srcs||[])].sort());
+     if(seen.has(key))continue;
+     seen.add(key);
+     add(w,q,text(String(n)),':'+index);
+    }
+   }else if(o.task==='number-quantity'&&pictures.length&&n<=20){const q=quantity(n);const reverse=o.game==='matching'&&!!o.reverse;add(w,reverse?text(String(n)):q,reverse?q:text(String(n)));}
    if(o.task==='comparison')for(const other of [Math.max(0,n-1),n,n+1].filter(value=>value<=limit)){
     if(o.quantityPictures&&!pictures.length)continue;
     const sign=n<other?'<':n>other?'>':'=';
@@ -68,6 +85,15 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
     if(o.game==='conveyor')for(const candidate of ['<','=','>'])add(w,{...prompt,operator:candidate},text(candidate===sign?'Да':'Нет'),':'+other+candidate,candidate===sign);
     else add(w,prompt,text(sign),':'+other);
    }
+  }
+ }else if(o.task==='property-object'&&isBinaryGame(o.game)){
+  // Classify only the exact picture. Missing or conflicting annotations cannot answer a yes/no question.
+  const shapes:Record<string,string>={'круглый':'Без углов','овальный':'Без углов','квадратный':'С углами','прямоугольный':'С углами','треугольный':'С углами'};
+  for(const w of source)for(const v of w.variants||[]){
+   const labels=new Set((v.depictedFacts||[]).filter(f=>f.facet==='shape'&&f.kind==='attribute'&&f.polarity==='present').map(f=>shapes[f.label]));
+   const group=[...labels][0];
+   if(labels.size!==1||!group)continue;
+   add({...w,variants:[v]},{kind:'image',src:v.src,label:w.label},text(group),':'+v.id);
   }
  }else if(relationType[o.task]){
   const candidates:Array<{word:Word;target:string;label:string;all:Set<string>;variantId?:string}>=[];
@@ -227,7 +253,7 @@ export function exercisePresetOptions(words:Word[],id:string,game:ExerciseOption
  const sounds=id==='voiced-voiceless'?['б','в','г','д','ж','з']:id==='hard-soft'?['с',...'бвгдзклмнпртфх']:['sound-presence','sound-analysis'].includes(id)?['с',...new Set(words.flatMap(w=>w.phonemes||[]))]:['с'];
  const levels:NonNullable<ExerciseOptions['level']>[]=id==='sound-analysis'?['positions','sounds']:['positions'];
  // Forced image tasks must use image data for both availability and the actual preset.
- const presentations:ExerciseOptions['presentation'][]=task.presentations.length===1?task.presentations:task.module==='Математика'||id==='translation'||['synonyms','antonyms'].includes(id)?['word','image']:['image','word'];
+ const presentations:ExerciseOptions['presentation'][]=id==='property-object'&&isBinaryGame(game)?['image']:task.presentations.length===1?task.presentations:task.module==='Математика'||id==='translation'||['synonyms','antonyms'].includes(id)?['word','image']:['image','word'];
  for(const presentation of presentations)for(const level of levels)for(const sound of new Set(sounds)){
   let options:ExerciseOptions={task:id,game,level,sound,...(id==='sound-analysis'?{singlePosition:true}:{}),limit:7,limitManual:false,presentation};
   let rows=generateExerciseWords(words,options);
