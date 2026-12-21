@@ -2,24 +2,47 @@ import proposals from './picture-proposals.mjs?v=2';
 
 const colors={красный:'#d64038',зелёный:'#66a440',жёлтый:'#ffd33d',синий:'#297ac0',белый:'#fff',оранжевый:'#ff922d',фиолетовый:'#9056b3',бежевый:'#ead3ad',разноцветный:'conic-gradient(#e55342,#ffdf40,#63b355,#489ce0,#e55342)'};
 const facets={color:'Цвет',shape:'Форма'};
+async function materialProposals(){
+ const res=await fetch(new URL('./material-suggestions.json',import.meta.url),{cache:'no-store'});
+ if(!res.ok)throw Error('Не удалось получить предложения по материалам.');
+ const data=await res.json(),counts=new Map();
+ return data.map(v=>{
+  const n=(counts.get(v.id)||0)+1;counts.set(v.id,n);
+  const label=data.some(x=>x.id===v.id&&x.variant!==v.variant)?v.word+' · '+n:v.word;
+  return {id:v.id,lemma:v.word,meaning:v.meaning,label,material:v,target:{sense_id:v.sense,variant_id:v.variant,src:v.src,asset_sha256:v.hash},value:{material:[v.attribute]}};
+ });
+}
 const status={accept:'Принято',edit:'Изменено',reject:'Отклонено'};
 const key=p=>[p.id,p.target.sense_id,p.target.variant_id].join('|');
 export const samePicture=(a,b)=>a.target&&b.target&&key(a)===key(b);
 export function initPictures({$,node,button,option,get,getDraft,save,remove,open,safe}){
+ let materials=true;
  let catalog,index,items=[],selected=0,mode='pending',version=0,loading=false;
  const host=$('pictureReview'),title=$('pictureCount'),list=$('pictureList');
+ function switchGroup(next){
+  materials=next;
+  $('reviewMaterials').setAttribute('aria-pressed',String(next));
+  $('reviewColors').setAttribute('aria-pressed',String(!next));
+  $('pictureHeading').textContent=next?'Материал предмета':'Цвет и форма';
+  if(catalog)reset(catalog);
+ }
+ $('reviewMaterials').onclick=()=>switchGroup(true);
+ $('reviewColors').onclick=()=>switchGroup(false);
  const draftFor=p=>getDraft().find(op=>samePicture(op,p));
  function reset(next){
   catalog=next;index=new Map(next.rows.map(r=>[r.id,r]));
   version++;items=[];selected=0;loading=false;mode='pending';
-  if(!$('review').hidden)load();
+  if(!$('review').hidden)load().catch(safe);
  }
  async function load(){
   if(!catalog||loading)return;
   loading=true;
   const token=version,cache=new Map();
   title.textContent='Сверяем изображения…';list.replaceChildren();host.replaceChildren();
-  const results=await Promise.allSettled(proposals.map(async p=>{
+  $('pictureError').textContent='';
+  const candidates=materials?await materialProposals():proposals;
+  if(token!==version)return;
+  const results=await Promise.allSettled(candidates.map(async p=>{
    const row=index.get(p.id);
    if(row?.lemma!==p.lemma||(row.meaning??null)!==p.meaning)throw Error('Слово изменилось');
    const info=row.pictureKeys?.find(([sense,id])=>sense===p.target.sense_id&&id===p.target.variant_id);
@@ -30,7 +53,7 @@ export function initPictures({$,node,button,option,get,getDraft,save,remove,open
    const d=await cache.get(row.file),t=p.target;
    const v=d.entry.illustrations?.senses?.find(s=>s.id===t.sense_id)?.variants?.find(x=>x.id===t.variant_id);
    if(d.source_sha256!==catalog.source_sha256||d.entry.id!==p.id||v?.src!==t.src||d.asset_hashes?.[t.sense_id+'|'+t.variant_id]!==t.asset_sha256)throw Error('Снимок устарел');
-   if(v.picture_review?.asset_sha256===t.asset_sha256)return null;
+   if(v.picture_review?.asset_sha256===t.asset_sha256&&(!p.material||v.picture_review.proposal?.material))return null;
    const value={};
    for(const [facet,ids] of Object.entries(p.value)){
     if(ids.some(id=>index.get(id)?.facet!==facet||index.get(id).alias))throw Error('Признак изменился');
@@ -76,11 +99,18 @@ export function initPictures({$,node,button,option,get,getDraft,save,remove,open
   button('← Назад',controls,()=>{selected--;draw()}).disabled=selected===0;
   button('Пропустить →',controls,()=>{selected=(selected+1)%rows.length;draw()}).disabled=rows.length===1;
   button('Карточка слова',controls,()=>open(index.get(p.id)));
+  const fieldsByType=p.material?{material:'Материал'}:facets;
+  if(p.material){
+   const info=node('div',undefined,side);
+   node('p',p.lemma+' — из '+p.material.from+' — '+p.material.form,info);
+   if(p.material.review)node('small','Уточните материал по рисунку.',info);
+   side.insertBefore(info,fields);
+  }
   function show(value){
    fields.replaceChildren();
    for(const [f,ids] of Object.entries(value||{})){
     const line=node('p',undefined,fields);
-    node('span',facets[f],line);
+    node('span',fieldsByType[f],line);
     for(const id of ids){
      const label=index.get(id)?.lemma||id;
      const pill=node('b',label,line);
@@ -96,7 +126,7 @@ export function initPictures({$,node,button,option,get,getDraft,save,remove,open
   function edit(){
    fields.replaceChildren();actions.replaceChildren();
    const picks={};
-   for(const [f,name] of Object.entries(facets)){
+   for(const [f,name] of Object.entries(fieldsByType)){
     if(p.expect?.facts?.some(x=>x.status==='verified'&&index.get(x.value_id)?.facet===f))continue;
     const el=node('select',undefined,node('label',name,fields));picks[f]=el;
     option(el,'','Не указывать');
@@ -110,6 +140,7 @@ export function initPictures({$,node,button,option,get,getDraft,save,remove,open
     extra.value=p.value.color?.[1]||'';picks.extra=extra;
    }
    button('Принять изменения',actions,()=>{
+    if(picks.material){decide('edit',picks.material.value?{material:[picks.material.value]}:{});return}
     const colors=[...new Set([picks.color?.value,picks.extra?.value].filter(Boolean))];
     decide('edit',{...(colors.length?{color:colors}:{}),...(picks.shape?.value?{shape:[picks.shape.value]}:{})});
    }).className='primary';

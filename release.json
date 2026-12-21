@@ -1,7 +1,7 @@
 {
-  "source_commit": "17000e08fc5694382b2c7f0df86771a259b0eb4e",
-  "kind": "ui",
-  "builds": 1,
+  "source_commit": "ff729b2cb0b7d1a1592af5fd369b12bd12a16cd0",
+  "kind": "static",
+  "builds": 0,
   "library_checks": 0,
   "data_sha256": {
     "library.json": "bce0e3b8e8a5ae5e4fb37cb8c887cd5aea586ee0548d6636d6311aaa83dfa8aa",
@@ -9,8 +9,8 @@
     "semantic-graph.json": "d2ac744bf01041c07c1f3e43a5e1c66718541eda37123716e57a32256f7dc86e",
     "grammar-frames.json": "60fb40cb12a0c5e401072fdc9f79d31711a4c773fcb18e0fe76ad2f9fd31a2ef",
     "preview/library-workshop/speech-preview.json": "245c8a67b576f38f21ea9f1e8256a0a2eb33c8eb598d4bac1d4212531188075b",
-    "preview/library-workshop/index.html": "449cc315040cc6ba657a066485933e46b9ddae88feab8e09397b0c2cde3ae137",
-    "preview/library-workshop/workshop.mjs": "6bab36471feaac9813f4dfe66d68b85d71a9b73b8be9b1d3ba274e6b541e4a0b",
+    "preview/library-workshop/index.html": "9e8315a1c397defee6a327cd84a6dc516c4686b7846b675ea4358e7115cc0a66",
+    "preview/library-workshop/workshop.mjs": "4c05742468de434a5aa97ed9f32b44056f582fe9f1d980f457a725f92518e33a",
     "preview/library-workshop/speech-workshop.mjs": "85e33669d05c63e5c1f8e5bb4b18351d2c32cfce440142640dbcad3d08c159bf",
     "preview/library-workshop/speech-worker.js": "e2c969b3cc0dc2da4641ebce7b0c251fccc88d43ee86b8b5410dcef0267c1f2b"
   },
