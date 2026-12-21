@@ -1,5 +1,10 @@
 [
   {
+    "id": "lex-v2-d0bed0bbd0b5d0bdd191d0bdd0bed0ba",
+    "lemma": "оленёнок",
+    "weight": 50.8
+  },
+  {
     "id": "ru-attr-20261109-120",
     "lemma": "смело",
     "weight": 50.8
@@ -192,11 +197,6 @@
   {
     "id": "candidate-lex-0d87192457d64932d61e0168",
     "lemma": "тронуть",
-    "weight": 50.5
-  },
-  {
-    "id": "candidate-lex-640b2bc6184bd566a10aac63",
-    "lemma": "ловушка",
     "weight": 50.5
   }
 ]

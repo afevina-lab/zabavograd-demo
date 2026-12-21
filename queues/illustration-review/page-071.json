@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-efcb081dbf6d16ce5eee4ba2",
+    "lemma": "дурной",
+    "weight": 49.1
+  },
+  {
     "id": "core-lex-046afad9e6c4dd15e6d0fa57",
     "lemma": "снаружи",
     "weight": 49.1
@@ -192,11 +197,6 @@
   {
     "id": "core-lex-a3ddce5a54c7efa3c968a9e0",
     "lemma": "вне",
-    "weight": 48.8
-  },
-  {
-    "id": "modular-noun-f7a0b3860459ad011e348a6a",
-    "lemma": "аквариум",
     "weight": 48.8
   }
 ]

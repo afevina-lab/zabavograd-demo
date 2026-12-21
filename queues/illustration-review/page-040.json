@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-bc4ca1d41cfddb36e918afe9",
+    "lemma": "кисло",
+    "weight": 57.86
+  },
+  {
     "id": "candidate-lex-6df3bb4708a1dd09b48d8865",
     "lemma": "инструмент",
     "weight": 57.84
@@ -192,11 +197,6 @@
   {
     "id": "candidate-lex-ce847a6fa15cf993137ec5ad",
     "lemma": "вслух",
-    "weight": 57.6
-  },
-  {
-    "id": "candidate-lex-e9930fbe8ead9fa5a4358238",
-    "lemma": "полчаса",
     "weight": 57.6
   }
 ]

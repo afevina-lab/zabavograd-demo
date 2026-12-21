@@ -1,5 +1,10 @@
 [
   {
+    "id": "core-lex-ef9ac44adc839ff52d9bd443",
+    "lemma": "вправо",
+    "weight": 50
+  },
+  {
     "id": "core-lex-f47776ceb727bc98bf994240",
     "lemma": "сорок",
     "weight": 50
@@ -192,11 +197,6 @@
   {
     "id": "candidate-lex-20091779451ce89b709347b8",
     "lemma": "просмотреть",
-    "weight": 49.7
-  },
-  {
-    "id": "candidate-lex-55910265182cc64c9064299e",
-    "lemma": "природный",
     "weight": 49.7
   }
 ]

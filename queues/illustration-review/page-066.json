@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-4defc4fdd893d94cce825579",
+    "lemma": "вывезти",
+    "weight": 50.3
+  },
+  {
     "id": "candidate-lex-f75c37e8ffd6cf68f408cb8d",
     "lemma": "фантазия",
     "weight": 50.3
@@ -192,11 +197,6 @@
   {
     "id": "core-lex-06d23237633b30c213c61504",
     "lemma": "сто",
-    "weight": 50
-  },
-  {
-    "id": "core-lex-0ba4dbed4012362de615aeb8",
-    "lemma": "не",
     "weight": 50
   }
 ]

@@ -1,5 +1,10 @@
 [
   {
+    "id": "ru-speech-name-d330551058644776a8259e7c",
+    "lemma": "Катя",
+    "weight": 70
+  },
+  {
     "id": "ru-speech-name-dbf2d329e5dd40b3c82ea672",
     "lemma": "Валя",
     "weight": 70
@@ -192,11 +197,6 @@
   {
     "id": "candidate-lex-be6731ccd51fc6b19c8936b3",
     "lemma": "пешком",
-    "weight": 69.61
-  },
-  {
-    "id": "ru-attr-20261109-144",
-    "lemma": "близко",
     "weight": 69.61
   }
 ]

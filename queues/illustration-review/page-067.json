@@ -1,5 +1,10 @@
 [
   {
+    "id": "core-lex-0ba4dbed4012362de615aeb8",
+    "lemma": "не",
+    "weight": 50
+  },
+  {
     "id": "core-lex-0c3522ea420b1106c1e09708",
     "lemma": "то есть",
     "weight": 50
@@ -192,11 +197,6 @@
   {
     "id": "core-lex-e68980403078e795041c86f7",
     "lemma": "как будто",
-    "weight": 50
-  },
-  {
-    "id": "core-lex-ef9ac44adc839ff52d9bd443",
-    "lemma": "вправо",
     "weight": 50
   }
 ]

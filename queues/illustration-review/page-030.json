@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-db8cdb9e60a7e836ce756ac6",
+    "lemma": "молчание",
+    "weight": 61.15
+  },
+  {
     "id": "ru-action-20261109-0003",
     "lemma": "благодарить",
     "weight": 61.14
@@ -193,10 +198,5 @@
     "id": "ru-action-20261109-0180",
     "lemma": "рассматривать",
     "weight": 60.8
-  },
-  {
-    "id": "candidate-lex-1e3a57aac21965503a720940",
-    "lemma": "сорвать",
-    "weight": 60.77
   }
 ]

@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-0f5cceedaf2ce208043e3ab1",
+    "lemma": "поверить",
+    "weight": 54.6
+  },
+  {
     "id": "candidate-lex-3f614e3640a4fe0335cd4df7",
     "lemma": "уборка",
     "weight": 54.6
@@ -193,10 +198,5 @@
     "id": "candidate-lex-f865250fe9ca2c83591fb80b",
     "lemma": "спасение",
     "weight": 54.4
-  },
-  {
-    "id": "candidate-lex-09bb7a108926055eec494eb1",
-    "lemma": "соус",
-    "weight": 54.35
   }
 ]

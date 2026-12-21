@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-fc5a2e67ff12a79b449606eb",
+    "lemma": "стадо",
+    "weight": 51.67
+  },
+  {
     "id": "candidate-lex-f7d74ab35e5cf9fada58cf6a",
     "lemma": "бедность",
     "weight": 51.64
@@ -193,10 +198,5 @@
     "id": "candidate-lex-90e203bf318e856940d077d0",
     "lemma": "семейный",
     "weight": 51.36
-  },
-  {
-    "id": "candidate-lex-873668d32cb226794c78c80b",
-    "lemma": "бокс",
-    "weight": 51.35
   }
 ]

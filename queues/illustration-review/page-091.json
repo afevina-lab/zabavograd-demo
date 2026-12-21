@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-eb69d811e500f532f6f63250",
+    "lemma": "героический",
+    "weight": 41.9
+  },
+  {
     "id": "lex-v2-d0b3d183d181d18bd0bdd18f",
     "lemma": "гусыня",
     "weight": 41.9
@@ -192,11 +197,6 @@
   {
     "id": "candidate-lex-0d13525f1dcc7e707a417511",
     "lemma": "обнаруживать",
-    "weight": 41.1
-  },
-  {
-    "id": "candidate-lex-e4af56b2fde6dbf416a40639",
-    "lemma": "укладывать",
     "weight": 41.1
   }
 ]

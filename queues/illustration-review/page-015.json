@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-f498a6927c4c878ca6dfcf3d",
+    "lemma": "воздух",
+    "weight": 69.05
+  },
+  {
     "id": "candidate-lex-360b4382fffe819d49800d07",
     "lemma": "сила",
     "weight": 69.04
@@ -192,11 +197,6 @@
   {
     "id": "candidate-lex-f680543211dc38cea1ec3c8f",
     "lemma": "фото",
-    "weight": 68.2
-  },
-  {
-    "id": "core-lex-79a5900daed260d6b0628e06",
-    "lemma": "пусть",
     "weight": 68.2
   }
 ]

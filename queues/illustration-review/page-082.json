@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-3245714ef0ba317f7d69ff4c",
+    "lemma": "приготовиться",
+    "weight": 45.6
+  },
+  {
     "id": "candidate-lex-533b90387cdcb27c8bd3f862",
     "lemma": "спаситель",
     "weight": 45.6
@@ -193,10 +198,5 @@
     "id": "candidate-lex-bc585b4ed2b6476acc01d941",
     "lemma": "освещать",
     "weight": 45.37
-  },
-  {
-    "id": "candidate-lex-33b99898dd2cb34c8e8c1cc5",
-    "lemma": "устно",
-    "weight": 45.34
   }
 ]

@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-d1ba213e99bf19a6f56a59f8",
+    "lemma": "порадоваться",
+    "weight": 58.6
+  },
+  {
     "id": "candidate-lex-dc8087176b8ce1db625862ce",
     "lemma": "порадовать",
     "weight": 58.6
@@ -193,10 +198,5 @@
     "id": "candidate-lex-3350d9afd0a95b1d5b999744",
     "lemma": "успешно",
     "weight": 58.26
-  },
-  {
-    "id": "lex-v2-d0b3d183d181d0b5d0bdd0b8d186d0b0",
-    "lemma": "гусеница",
-    "weight": 58.24
   }
 ]

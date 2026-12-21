@@ -1,5 +1,10 @@
 [
   {
+    "id": "core-lex-142fad0233a972c0e0502cf1",
+    "lemma": "некто",
+    "weight": 31.67
+  },
+  {
     "id": "ru-r-add-d18dd181d0bad0b0d0bbd0b0d182d0bed180",
     "lemma": "эскалатор",
     "weight": 31.65
@@ -193,10 +198,5 @@
     "id": "ru-home-20261105-93e6b725",
     "lemma": "вытяжка",
     "weight": 27.1
-  },
-  {
-    "id": "lex-v2-d0bfd0bed0bfd0bed0bbd0b7d0b5d0bdd18c",
-    "lemma": "поползень",
-    "weight": 27
   }
 ]

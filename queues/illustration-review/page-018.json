@@ -1,5 +1,10 @@
 [
   {
+    "id": "ru-action-20261109-0182",
+    "lemma": "расти",
+    "weight": 67
+  },
+  {
     "id": "ru-attr-20261109-103",
     "lemma": "сильный",
     "weight": 67
@@ -193,10 +198,5 @@
     "id": "candidate-lex-c84ce20ee4f3bc1e0f07a9e4",
     "lemma": "наверху",
     "weight": 66.45
-  },
-  {
-    "id": "candidate-lex-75c88b901bc50bc128fe3f15",
-    "lemma": "автор",
-    "weight": 66.44
   }
 ]

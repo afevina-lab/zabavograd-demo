@@ -1,5 +1,10 @@
 [
   {
+    "id": "ru-action-20261109-0200",
+    "lemma": "сморкаться",
+    "weight": 52.83
+  },
+  {
     "id": "ru-attr-20261109-181",
     "lemma": "прохладно",
     "weight": 52.81
@@ -193,10 +198,5 @@
     "id": "candidate-lex-daf93a9f7d430d9a3d818bc5",
     "lemma": "поужинать",
     "weight": 52.55
-  },
-  {
-    "id": "candidate-lex-e3c85100731a8e7c43b5f182",
-    "lemma": "увезти",
-    "weight": 52.53
   }
 ]

@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-64c445a45fdd07c4825d8d27",
+    "lemma": "обучать",
+    "weight": 46.34
+  },
+  {
     "id": "lex-v2-d181d0bfd0b0d181d0b0d182d0b5d0bbd18c",
     "lemma": "спасатель",
     "weight": 46.34
@@ -192,11 +197,6 @@
   {
     "id": "ru-new-20261102-0015",
     "lemma": "родник",
-    "weight": 46
-  },
-  {
-    "id": "ru-new-20261102-0033",
-    "lemma": "люстра",
     "weight": 46
   }
 ]

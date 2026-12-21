@@ -1,5 +1,10 @@
 [
   {
+    "id": "core-lex-79a5900daed260d6b0628e06",
+    "lemma": "пусть",
+    "weight": 68.2
+  },
+  {
     "id": "ru-r-add-d186d0b8d184d180d0b0",
     "lemma": "цифра",
     "weight": 68.2
@@ -193,10 +198,5 @@
     "id": "candidate-lex-74f25f2ae0d9870787a0c2e2",
     "lemma": "поймать",
     "weight": 67.56
-  },
-  {
-    "id": "ru-attr-20261109-180",
-    "lemma": "жарко",
-    "weight": 67.55
   }
 ]

@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-1ba163323f93cb947a7ae8bd",
+    "lemma": "шкура",
+    "weight": 48.5
+  },
+  {
     "id": "candidate-lex-2f9221fc3ae3c4d8430e7578",
     "lemma": "донести",
     "weight": 48.5
@@ -193,10 +198,5 @@
     "id": "candidate-lex-0c3019ba9aa52190feaf9f63",
     "lemma": "выписать",
     "weight": 48.22
-  },
-  {
-    "id": "candidate-lex-0e23869539bcf683cb4dfbd4",
-    "lemma": "скинуть",
-    "weight": 48.2
   }
 ]

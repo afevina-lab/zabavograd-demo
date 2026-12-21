@@ -1,5 +1,10 @@
 [
   {
+    "id": "lex-v2-d0bdd0b5d0b7d0bdd0b0d0bad0bed0bcd0b5d186",
+    "lemma": "незнакомец",
+    "weight": 55.7
+  },
+  {
     "id": "useful-20261113-d0bcd183d0bad0b0",
     "lemma": "мука",
     "weight": 55.7
@@ -193,10 +198,5 @@
     "id": "ru-new-20261102-0073",
     "lemma": "тролль",
     "weight": 55.4
-  },
-  {
-    "id": "ru-sem-20261105-7039f75c",
-    "lemma": "класть",
-    "weight": 55.39
   }
 ]

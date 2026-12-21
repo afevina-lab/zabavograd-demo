@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-0e23869539bcf683cb4dfbd4",
+    "lemma": "скинуть",
+    "weight": 48.2
+  },
+  {
     "id": "candidate-lex-2c6c67686dbdf4c9fa48b692",
     "lemma": "глянуть",
     "weight": 48.2
@@ -193,10 +198,5 @@
     "id": "ru-r-add-d0bfd180d0bed0bfd0b8d181d18c",
     "lemma": "пропись",
     "weight": 48
-  },
-  {
-    "id": "candidate-lex-28944f9824b7948735e23d84",
-    "lemma": "лак",
-    "weight": 47.95
   }
 ]

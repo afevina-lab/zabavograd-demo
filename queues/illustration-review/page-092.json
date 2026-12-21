@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-e4af56b2fde6dbf416a40639",
+    "lemma": "укладывать",
+    "weight": 41.1
+  },
+  {
     "id": "candidate-lex-f448d47ae004d5e42131f353",
     "lemma": "дискотека",
     "weight": 41.1
@@ -192,11 +197,6 @@
   {
     "id": "modular-noun-6bcc1c41c609dde8ed0067f7",
     "lemma": "кузов",
-    "weight": 40.3
-  },
-  {
-    "id": "ru-home-20261105-7df5f2c8",
-    "lemma": "отбеливатель",
     "weight": 40.3
   }
 ]

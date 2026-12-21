@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-8d5efe42b41e21c6c9429ba7",
+    "lemma": "непогода",
+    "weight": 47.63
+  },
+  {
     "id": "candidate-lex-4739689cfa74816b04bccf8d",
     "lemma": "надавить",
     "weight": 47.6
@@ -192,11 +197,6 @@
   {
     "id": "candidate-lex-55ca60cc645c86cf96b7e871",
     "lemma": "замедлить",
-    "weight": 47.3
-  },
-  {
-    "id": "candidate-lex-5701580a35e6e881b06fe39d",
-    "lemma": "отнимать",
     "weight": 47.3
   }
 ]

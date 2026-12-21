@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-32367bfd4a1fa92eddef92d7",
+    "lemma": "платок",
+    "weight": 60.3
+  },
+  {
     "id": "candidate-lex-39547023a7a6dc923bf8e2ae",
     "lemma": "вор",
     "weight": 60.3
@@ -192,11 +197,6 @@
   {
     "id": "ru-home-20261105-b8a6519",
     "lemma": "скотч",
-    "weight": 60
-  },
-  {
-    "id": "ru-speech-name-0eb3914dfadb1d72209295f0",
-    "lemma": "Олег",
     "weight": 60
   }
 ]

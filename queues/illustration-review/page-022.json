@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-22a5580f469f8d63f8f5f24b",
+    "lemma": "заняться",
+    "weight": 64.8
+  },
+  {
     "id": "candidate-lex-279e0de0e4980d01edd9a389",
     "lemma": "настоящее",
     "weight": 64.8
@@ -192,11 +197,6 @@
   {
     "id": "lex-v2-d0b2d0bdd183d0bad0b8",
     "lemma": "внуки",
-    "weight": 64.4
-  },
-  {
-    "id": "ru-noun-extra-20261109-009",
-    "lemma": "булочка",
     "weight": 64.4
   }
 ]

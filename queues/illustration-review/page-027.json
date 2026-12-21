@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-76ff5d17eb7082f77aadd28f",
+    "lemma": "обедать",
+    "weight": 62.42
+  },
+  {
     "id": "candidate-lex-47fd99dd4a387b800650a971",
     "lemma": "причина",
     "weight": 62.4
@@ -193,10 +198,5 @@
     "id": "ru-r-add-d0b1d180d0bed0b2d18c",
     "lemma": "бровь",
     "weight": 62
-  },
-  {
-    "id": "lex-v2-d0bfd0bed0b4d0b1d0bed180d0bed0b4d0bed0ba",
-    "lemma": "подбородок",
-    "weight": 61.99
   }
 ]

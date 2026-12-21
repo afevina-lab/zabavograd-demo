@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-b8721d4bcccfd3c89a111845",
+    "lemma": "жаловаться",
+    "weight": 65.99
+  },
+  {
     "id": "candidate-lex-fa1af36c8b42e808b51b26c3",
     "lemma": "откуда-то",
     "weight": 65.91
@@ -193,10 +198,5 @@
     "id": "ru-attr-20261109-022",
     "lemma": "длинный",
     "weight": 65.5
-  },
-  {
-    "id": "candidate-lex-9d1209dae0483831ad44f7bf",
-    "lemma": "порядок",
-    "weight": 65.42
   }
 ]

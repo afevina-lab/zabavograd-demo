@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-e3c85100731a8e7c43b5f182",
+    "lemma": "увезти",
+    "weight": 52.53
+  },
+  {
     "id": "candidate-lex-0887b33153a19b745cc4130b",
     "lemma": "присутствовать",
     "weight": 52.5
@@ -192,11 +197,6 @@
   {
     "id": "candidate-lex-fe6250bcac1e9c62459e5fc7",
     "lemma": "нанести",
-    "weight": 52.3
-  },
-  {
-    "id": "lex-v2-d0b1d0bbd0b0d0b3d0bed0b4d0b0d180d0bdd0bed181d182d18c",
-    "lemma": "благодарность",
     "weight": 52.3
   }
 ]

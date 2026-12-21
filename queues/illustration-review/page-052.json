@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-09bb7a108926055eec494eb1",
+    "lemma": "соус",
+    "weight": 54.35
+  },
+  {
     "id": "candidate-lex-c253cb275234ce2c41934a82",
     "lemma": "прилететь",
     "weight": 54.32
@@ -192,11 +197,6 @@
   {
     "id": "candidate-lex-a5cfec67aff9e8b4047162c5",
     "lemma": "электричество",
-    "weight": 54.1
-  },
-  {
-    "id": "candidate-lex-de83cdfb37c2dcd4b0b9b0a0",
-    "lemma": "указывать",
     "weight": 54.1
   }
 ]

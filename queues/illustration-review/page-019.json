@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-75c88b901bc50bc128fe3f15",
+    "lemma": "автор",
+    "weight": 66.44
+  },
+  {
     "id": "candidate-lex-593623ccce0060db952eebce",
     "lemma": "желание",
     "weight": 66.41
@@ -192,11 +197,6 @@
   {
     "id": "candidate-lex-b0c31700206232cb786fcdbd",
     "lemma": "пара",
-    "weight": 65.99
-  },
-  {
-    "id": "candidate-lex-b8721d4bcccfd3c89a111845",
-    "lemma": "жаловаться",
     "weight": 65.99
   }
 ]

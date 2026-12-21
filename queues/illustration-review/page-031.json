@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-1e3a57aac21965503a720940",
+    "lemma": "сорвать",
+    "weight": 60.77
+  },
+  {
     "id": "ru-attr-20261109-083",
     "lemma": "зимний",
     "weight": 60.75
@@ -192,11 +197,6 @@
   {
     "id": "candidate-lex-1cac17505e4770ae23319fec",
     "lemma": "заболеть",
-    "weight": 60.3
-  },
-  {
-    "id": "candidate-lex-32367bfd4a1fa92eddef92d7",
-    "lemma": "платок",
     "weight": 60.3
   }
 ]

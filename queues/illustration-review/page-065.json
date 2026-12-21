@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-640b2bc6184bd566a10aac63",
+    "lemma": "ловушка",
+    "weight": 50.5
+  },
+  {
     "id": "candidate-lex-826e37d932abda2efd33fe38",
     "lemma": "срезать",
     "weight": 50.5
@@ -192,11 +197,6 @@
   {
     "id": "candidate-lex-4dae58d657d782ac87bca30b",
     "lemma": "разрушение",
-    "weight": 50.3
-  },
-  {
-    "id": "candidate-lex-4defc4fdd893d94cce825579",
-    "lemma": "вывезти",
     "weight": 50.3
   }
 ]

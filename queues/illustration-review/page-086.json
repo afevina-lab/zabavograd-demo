@@ -1,5 +1,10 @@
 [
   {
+    "id": "lex-v2-d181d0bed0bad0bed0bbd191d0bdd0bed0ba",
+    "lemma": "соколёнок",
+    "weight": 44.32
+  },
+  {
     "id": "candidate-lex-028fe3b72ac71597d48235c3",
     "lemma": "задеть",
     "weight": 44.3
@@ -192,11 +197,6 @@
   {
     "id": "ru-action-20261109-0016",
     "lemma": "выздоравливать",
-    "weight": 44
-  },
-  {
-    "id": "ru-plant-20261104-d181d182d0b5d0b1d0b5d0bbd18c",
-    "lemma": "стебель",
     "weight": 44
   }
 ]

@@ -1,5 +1,10 @@
 [
   {
+    "id": "lex-v2-d188d0bed184d191d180",
+    "lemma": "шофёр",
+    "weight": 44.7
+  },
+  {
     "id": "ru-sem-20261105-bbfb4ec2",
     "lemma": "ржавый",
     "weight": 44.7
@@ -193,10 +198,5 @@
     "id": "candidate-lex-cc3c926237ef301ebfa7ae13",
     "lemma": "качать",
     "weight": 44.36
-  },
-  {
-    "id": "lex-v2-d181d0bed0bad0bed0bbd191d0bdd0bed0ba",
-    "lemma": "соколёнок",
-    "weight": 44.32
   }
 ]

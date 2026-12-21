@@ -1,5 +1,10 @@
 [
   {
+    "id": "ru-speech-name-0eb3914dfadb1d72209295f0",
+    "lemma": "Олег",
+    "weight": 60
+  },
+  {
     "id": "ru-speech-name-11b31409f849a2de72a32930",
     "lemma": "Милана",
     "weight": 60
@@ -192,11 +197,6 @@
   {
     "id": "candidate-lex-3e22f2e1e1bcf8ab54886bff",
     "lemma": "ком",
-    "weight": 59.88
-  },
-  {
-    "id": "candidate-lex-f22246e72b727a42a0e8a53f",
-    "lemma": "расстраиваться",
     "weight": 59.88
   }
 ]

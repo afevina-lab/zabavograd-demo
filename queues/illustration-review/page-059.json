@@ -1,5 +1,10 @@
 [
   {
+    "id": "lex-v2-d0b1d0bbd0b0d0b3d0bed0b4d0b0d180d0bdd0bed181d182d18c",
+    "lemma": "благодарность",
+    "weight": 52.3
+  },
+  {
     "id": "ru-home-20261105-1166080b",
     "lemma": "веник",
     "weight": 52.3
@@ -193,10 +198,5 @@
     "id": "candidate-lex-e43205c99ee856525ea48e6e",
     "lemma": "лапша",
     "weight": 52
-  },
-  {
-    "id": "candidate-lex-2a9739618c181690b0ff64cd",
-    "lemma": "развивать",
-    "weight": 51.99
   }
 ]

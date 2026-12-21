@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-60bed7db277f365349bfd882",
+    "lemma": "речной",
+    "weight": 47
+  },
+  {
     "id": "candidate-lex-b6e5966715e9c56fe6354327",
     "lemma": "рвота",
     "weight": 47
@@ -193,10 +198,5 @@
     "id": "ru-r-add-d0b2d180d0b0d182d0b0d180d18c",
     "lemma": "вратарь",
     "weight": 46.7
-  },
-  {
-    "id": "candidate-lex-36cc67aac834fa612b747f62",
-    "lemma": "станцевать",
-    "weight": 46.68
   }
 ]

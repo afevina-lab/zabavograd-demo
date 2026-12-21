@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-33b99898dd2cb34c8e8c1cc5",
+    "lemma": "устно",
+    "weight": 45.34
+  },
+  {
     "id": "candidate-lex-d68b8b1a47bcf95f1317c516",
     "lemma": "посоветовать",
     "weight": 45.34
@@ -192,11 +197,6 @@
   {
     "id": "candidate-lex-b072e55e8d9b10c3695d7c7d",
     "lemma": "барабанщик",
-    "weight": 45
-  },
-  {
-    "id": "candidate-lex-b8cb9283d2d7b562fe6b8dca",
-    "lemma": "заливать",
     "weight": 45
   }
 ]

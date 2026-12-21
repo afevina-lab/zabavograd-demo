@@ -1,5 +1,10 @@
 [
   {
+    "id": "lex-v2-d0bfd0bed0b4d0b1d0bed180d0bed0b4d0bed0ba",
+    "lemma": "подбородок",
+    "weight": 61.99
+  },
+  {
     "id": "ru-sem-20261105-32bf7ba6",
     "lemma": "пустой",
     "weight": 61.98
@@ -192,11 +197,6 @@
   {
     "id": "candidate-lex-04cfbdb1d88e6b8734f9ff2e",
     "lemma": "приехать",
-    "weight": 61.59
-  },
-  {
-    "id": "candidate-lex-82ff77e3d0bc171a1dc149e0",
-    "lemma": "обманывать",
     "weight": 61.59
   }
 ]

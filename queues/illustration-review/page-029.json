@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-82ff77e3d0bc171a1dc149e0",
+    "lemma": "обманывать",
+    "weight": 61.59
+  },
+  {
     "id": "candidate-lex-9a679475315db18c14bffdfe",
     "lemma": "туда-то",
     "weight": 61.59
@@ -193,10 +198,5 @@
     "id": "sense-99ad73b3f954e3d44eaf8f16",
     "lemma": "предложение",
     "weight": 61.2
-  },
-  {
-    "id": "candidate-lex-db8cdb9e60a7e836ce756ac6",
-    "lemma": "молчание",
-    "weight": 61.15
   }
 ]

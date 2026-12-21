@@ -1,5 +1,10 @@
 [
   {
+    "id": "modular-noun-f7a0b3860459ad011e348a6a",
+    "lemma": "аквариум",
+    "weight": 48.8
+  },
+  {
     "id": "ru-plant-20261104-d182d18ed0bbd18cd0bfd0b0d0bd",
     "lemma": "тюльпан",
     "weight": 48.8
@@ -192,11 +197,6 @@
   {
     "id": "candidate-lex-1a5ad3d36e896fca4ffb5600",
     "lemma": "выгонять",
-    "weight": 48.5
-  },
-  {
-    "id": "candidate-lex-1ba163323f93cb947a7ae8bd",
-    "lemma": "шкура",
     "weight": 48.5
   }
 ]

@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-042d346e7989d50f33e56c61",
+    "lemma": "гордиться",
+    "weight": 51
+  },
+  {
     "id": "candidate-lex-910e0047de1d209b898726d0",
     "lemma": "перевернуть",
     "weight": 51
@@ -192,11 +197,6 @@
   {
     "id": "candidate-lex-e5f44e15d5eda38e0f7732f5",
     "lemma": "зависеть",
-    "weight": 50.8
-  },
-  {
-    "id": "lex-v2-d0bed0bbd0b5d0bdd191d0bdd0bed0ba",
-    "lemma": "оленёнок",
     "weight": 50.8
   }
 ]

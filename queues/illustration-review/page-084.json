@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-b8cb9283d2d7b562fe6b8dca",
+    "lemma": "заливать",
+    "weight": 45
+  },
+  {
     "id": "ru-action-20261109-0158",
     "lemma": "провожать",
     "weight": 45
@@ -192,11 +197,6 @@
   {
     "id": "candidate-lex-5361658e25c32b705af06e4b",
     "lemma": "отделить",
-    "weight": 44.7
-  },
-  {
-    "id": "lex-v2-d188d0bed184d191d180",
-    "lemma": "шофёр",
     "weight": 44.7
   }
 ]

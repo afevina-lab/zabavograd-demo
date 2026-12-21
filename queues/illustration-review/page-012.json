@@ -1,5 +1,10 @@
 [
   {
+    "id": "ru-speech-name-2a2637bdb7a0082b12e9ce75",
+    "lemma": "Наташа",
+    "weight": 70
+  },
+  {
     "id": "ru-speech-name-2bfb197e3d1ed3461321798a",
     "lemma": "Лиля",
     "weight": 70
@@ -192,11 +197,6 @@
   {
     "id": "ru-speech-name-cf25bbc72287c9b1f70eb6f4",
     "lemma": "Лёня",
-    "weight": 70
-  },
-  {
-    "id": "ru-speech-name-d330551058644776a8259e7c",
-    "lemma": "Катя",
     "weight": 70
   }
 ]

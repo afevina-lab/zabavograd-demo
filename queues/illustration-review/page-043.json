@@ -1,5 +1,10 @@
 [
   {
+    "id": "candidate-lex-597f83f964fe1e09459195e3",
+    "lemma": "сырой",
+    "weight": 56.9
+  },
+  {
     "id": "candidate-lex-59fc512222bf902e5785a519",
     "lemma": "зоопарк",
     "weight": 56.9
@@ -193,10 +198,5 @@
     "id": "candidate-lex-8ce911481466eb5226fc8b48",
     "lemma": "доехать",
     "weight": 56.66
-  },
-  {
-    "id": "candidate-lex-db4bd0d8c00c46066c9fd3b7",
-    "lemma": "поменяться",
-    "weight": 56.61
   }
 ]
