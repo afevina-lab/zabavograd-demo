@@ -167,7 +167,7 @@ export function learningPool(words:Word[],f:Filters,l:Learning,automatic=true):W
  // Secondary lexical choices from the catalog use paths, just like the primary topic.
  // Let matchesMaterial apply the union and the common exclusions to both.
  const extraTopics=l.mode==='lexical'?l.additional?.filter(r=>r.learning.mode==='lexical'):undefined;
- const inCategory=(w:Word)=>!l.categoryPaths?.length||matchesTopicSelection(w.categories,l.categoryPaths,l.categoryPathsExact)
+ const inCategory=(w:Word)=>!l.categoryPaths?.length||l.mode==='reading'&&!!w.materialKind||matchesTopicSelection(w.categories,l.categoryPaths,l.categoryPathsExact)
   ||extraTopics?.some(({learning:r})=>matchesTopicSelection(w.categories,r.categoryPaths??[],r.categoryPathsExact))===true;
  if(l.mode==='exercise'){
   if(!l.exercise)return [];

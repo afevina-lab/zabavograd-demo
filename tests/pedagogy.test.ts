@@ -119,3 +119,23 @@ test('В лишнем неизвестные сведения не могут с
  assert.ok(!oddOptions(words.slice(0,3),3).length);
  assert.ok(!oddOptions(words,4).some(r=>r.id===rule.id));
 });
+test('В смешанном чтении по теме сохраняются буквы и слоги, а слова берутся только из темы',()=>{
+ const words=['кот','дом'].map(label=>({id:label,label,variants:[],weight:100,position:'',type:1,opposition:[],images:0,topic:null,subcategory:null,phonemes:[...label],categories:[label]})) as Word[];
+ const l:Learning={...initialLearning,mode:'reading',categoryPaths:['кот'],contentKinds:['syllables','letters','words'],reading:{available:[...'котдма']}};
+ const pool=learningPool(words,defaultFilters,l);
+ assert.ok(pool.some(w=>w.materialKind==='letters'));
+ assert.ok(pool.some(w=>w.materialKind==='syllables'));
+ assert.deepEqual(pool.filter(w=>!w.materialKind).map(w=>w.label),['кот']);
+});
+
+import {mathMaterial} from '../src/math-material.ts';
+test('Для каждого из 15 непустых наборов операций в пределах 20 генератор выдаёт только отмеченные действия',()=>{
+ const keys=['add','subtract','multiply','divide'],signs=['+','−','×','÷'];
+ for(let mask=1;mask<16;mask++){
+  const enabled=(_:string,i:number)=>Boolean(mask&(1<<i));
+  const options=Object.fromEntries(keys.map((k,i)=>[k,enabled(k,i)]));
+  const examples=mathMaterial({...options,target:20},6);
+  assert.deepEqual(new Set(examples.map(w=>w.label.split(' ')[1])),new Set(signs.filter(enabled)));
+  assert.equal(new Set(examples.map(w=>w.answer)).size,examples.length);
+ }
+});

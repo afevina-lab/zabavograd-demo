@@ -10,7 +10,7 @@ import type {Word} from '../src/material-types.ts';
 const words:Word[]=Array.from({length:12},(_,i)=>({id:String(i),label:i<6?'кот':'корова',categories:[i<6?'Животные/Домашние/Кошки':'Животные/Домашние/Коровы'],variants:[{id:'v'+i,src:'test.webp'}],topic:null,subcategory:null,position:'',type:1,opposition:[],weight:50,images:1,syllableCount:i<6?1:3}));
 test('Catalog exposes task gateways and topics without a second pictured sound or letter chooser',()=>{
  const presets=buildTaskPresets(words),tree=buildTaskCatalog(presets,words),ids:string[]=[];
- const visit=(n:ReturnType<typeof buildTaskCatalog>)=>{if(n.id)assert(n.picture?.image.src);if(n.preset)ids.push(n.preset.id);n.children.forEach(visit)};visit(tree);assert.deepEqual([...new Set(ids)].sort(),presets.filter(p=>p.id.startsWith('setup:')||!['phonetic','structure','math'].includes(p.kind||'')).map(p=>p.id).sort());
+ const visit=(n:ReturnType<typeof buildTaskCatalog>)=>{if(n.id)assert(n.picture?.image.src);if(n.preset)ids.push(n.preset.id);n.children.forEach(visit)};visit(tree);assert.deepEqual([...new Set(ids)].sort(),presets.filter(p=>!/^setup:(automation|differentiation|reading|arithmetic):/.test(p.id)&&!['phonetic','structure','math'].includes(p.kind||'')).map(p=>p.id).sort());
 });
 test('Material age filters automatic topics while manual selection retains approved words',()=>{
  const l={...initialLearning,mode:'lexical' as const,categoryPaths:['Животные/Домашние/Коровы']};
@@ -30,7 +30,7 @@ test('Several topics merge into ordinary criteria and use the shared parent titl
 
 test('Multiple sorting topics never introduce an unselected peer category',()=>{const more=[...words,...words.slice(0,3).map((w,i)=>({...w,id:'dog'+i,categories:['Животные/Домашние/Собаки']}))];const p=buildTaskPresets(more,'sorting').filter(p=>['category:Животные/Домашние/Коровы','category:Животные/Домашние/Собаки'].includes(p.id));const merged=combineTaskPresets(p,'Домашние')!;assert.deepEqual(merged.sorting!.map(g=>g.name),['Коровы','Собаки']);assert.equal(sharedTaskTitle([{id:'Окружающий мир/Животный мир/Дикие животные',title:'Дикие животные',children:[]},{id:'Окружающий мир/Животный мир/Животные севера',title:'Животные севера',children:[]}]),'Животные')});
 
-test('Speech subskills are pedagogical goals, not content topics, and standard gateways retain their editors',()=>{const presets=buildTaskPresets(words),t=buildTaskCatalog(presets,words),speech=t.children.find(n=>n.title==='Развитие речи')!;assert(!speech.children.some(n=>['Животные','Признаки','Предметный мир'].includes(n.title)));assert.equal(presets.find(p=>p.id==='setup:automation')?.editor,'sounds');assert.equal(presets.find(p=>p.id==='setup:reading')?.editor,'letters');const arithmetic=t.children.find(n=>n.title==='Математика')!.children.find(n=>n.title==='Арифметические действия')!;assert.equal(arithmetic.children.length,5);const mixed=arithmetic.children.find(n=>n.title==='Несколько действий')?.preset;assert(mixed?.learning.math?.add&&mixed.learning.math.subtract);assert(arithmetic.children.find(n=>n.title==='Умножение')?.preset?.learning.math?.multiply)});
+test('Speech subskills are pedagogical goals, not content topics, and standard gateways retain their editors',()=>{const presets=buildTaskPresets(words),t=buildTaskCatalog(presets,words),speech=t.children.find(n=>n.title==='Развитие речи')!;assert(!speech.children.some(n=>['Животные','Признаки','Предметный мир'].includes(n.title)));assert.equal(presets.find(p=>p.id==='setup:automation')?.editor,'sounds');assert.equal(presets.find(p=>p.id==='setup:reading')?.editor,'letters');const arithmetic=t.children.find(n=>n.title==='Математика')!.children.find(n=>n.title==='Арифметические действия')!;assert.equal(arithmetic.children.length,0);const mixed=arithmetic.preset;assert.equal(mixed?.id,'setup:arithmetic');assert(mixed?.learning.math?.add&&mixed.learning.math.subtract);assert.equal(mixed.editor,'standard')});
 
  test('Revised directions and shared topic entrances retain canonical presets',()=>{const presets=buildTaskPresets(words),tree=buildTaskCatalog(presets,words);assert.deepEqual(tree.children.map(n=>n.title),['Раннее развитие','Окружающий мир','Развитие речи','Грамота и чтение','Математика','Познавательное развитие','Русский язык','Иностранные языки']);const find=(path:string[])=>path.reduce<ReturnType<typeof buildTaskCatalog>|undefined>((node,title)=>node?.children.find(n=>n.title===title),tree);const world=find(['Окружающий мир','Животные','Домашние','Кошки']);const speech=find(['Развитие речи','Лексический строй речи','Расширение словаря','Предметный словарь','Животные','Домашние','Кошки']);assert.equal(world?.preset?.id,'category:Животные/Домашние/Кошки');assert.equal(world?.preset?.id,speech?.preset?.id);assert.equal(find(['Развитие речи','Лексический строй речи','Расширение словаря','Без темы'])?.preset?.learning.mode,'any');assert.equal(find(['Раннее развитие','Первые слова'])?.preset?.learning.materialDifficulty,6);});
 
@@ -55,12 +55,19 @@ test('Topic projection groups hobbies, keeps family separate, and omits optional
  assert(presets.some(p=>p.id==='category:Игры, творчество и увлечения/Увлечения/Рукоделие'));
  assert(presets.some(p=>p.id==='category:Игры, творчество и увлечения/Увлечения/Рыбалка'));
 });
-test('Existing supported sound and reading tasks have separate syllable and word entrances',()=>{
+test('Speech and reading levels are selected within the material editor',()=>{
  const tree=buildTaskCatalog(buildTaskPresets(words),words);
  const find=(path:string[])=>path.reduce<ReturnType<typeof buildTaskCatalog>|undefined>((node,title)=>node?.children.find(n=>n.title===title),tree);
- assert.deepEqual(find(['Развитие речи','Звукопроизношение','Автоматизация','Слоги'])?.preset?.learning.contentKinds,['syllables']);
- assert.deepEqual(find(['Грамота и чтение','Чтение','Слоги'])?.preset?.learning.contentKinds,['syllables']);
- assert.deepEqual(find(['Грамота и чтение','Чтение','Слова','Без темы'])?.preset?.learning.contentKinds,['words']);
+ for(const title of ['Автоматизация','Дифференциация']){
+  const node=find(['Развитие речи','Звукопроизношение',title]);
+  assert.equal(node?.children.length,0);
+  assert.equal(node?.preset?.editor,'sounds');
+  assert.deepEqual(node?.preset?.learning.contentKinds,['words']);
+ }
+ const reading=find(['Грамота и чтение','Чтение'])!;
+ assert(!reading.children.some(n=>['Слоги','Слова'].includes(n.title)));
+ assert.equal(find(['Грамота и чтение','Чтение','Без темы'])?.preset?.id,'setup:reading');
+ assert(reading.children.some(n=>n.topic));
 });
 
 

@@ -198,7 +198,7 @@ export function sharedTaskTitle(nodes:CatalogNode[],fallback='Учебные з�
 /** Transfer learning conditions, not the source game's answer-checking contract. */
 export function transferTaskPreset(preset:TaskPreset,previous:TaskPreset['learning'],filters:TaskPreset['filters']):TaskPreset{
  const target=preset.learning.exercise,source=previous.exercise;
- if(previous.mode!=='exercise'||!source||!target)return {...preset,learning:previous,filters};
+ if(previous.mode!=='exercise'||!source||!target)return {...preset,learning:previous,filters,presentation:previous.contentKinds?.some(k=>k!=='words')?'words':preset.presentation};
  const targetGame=target.game;
  const {game:_game,target:_target,reverse:_reverse,...conditions}=source;
  const exercise={...target,...conditions,...(taskById(target.task)?.presentations.length===1?{presentation:taskById(target.task)!.presentations[0]}:{}),game:targetGame,...(source.sound?{sound:source.sound}:{}),...(targetGame==='matching'&&source.reverse!==undefined?{reverse:source.reverse}:{})};

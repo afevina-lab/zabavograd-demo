@@ -15,6 +15,7 @@ export function ReadingSettings({l,setL,words,textDisplayProvided=false}:{l:Lear
  return <div className="v-reading-settings reading-settings">
 
  <div className="v-reading-kinds reading-kinds" data-field-state={kinds.length?"ready":"required"} aria-invalid={!kinds.length||undefined}>{([...(l.mode==='reading'?[['letters','Буквы']]:[]),['syllables','Слоги'],['words','Слова']] as [ContentKind,string][]).map(([kind,label])=><Choice className="v-choice check" key={kind} label={label} disabled={kinds.length===1&&kinds.includes(kind)} checked={kinds.includes(kind)} onChange={checked=>setL({...l,contentKinds:toggle(kinds,kind,checked) as ContentKind[]})}/>)}</div>
+ {l.mode==='reading'&&!!l.categoryPaths?.length&&kinds.some(k=>k!=='words')&&<p className="v-help-copy">Лексическая тема применяется только к словам.</p>}
  {l.mode==='reading'&&<>{!textDisplayProvided&&<Choice className="v-choice check" kind="switch" label="Разделить на слоги" checked={!!r.splitSyllables} onChange={splitSyllables=>update({splitSyllables})}/>}
  <LearningPicker value={l} commit={setL} label="Выбор букв" icon="Аа" summary={'Доступно '+r.available.length+' из 33 · обязательных '+r.required.length}>
  {(draft,change)=>{
