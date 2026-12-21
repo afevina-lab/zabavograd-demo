@@ -70,3 +70,5 @@
 #hub .auditList article div{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0}
 #hub .auditList article span{background:#edf5f2;color:#23483f;border-radius:9px;padding:5px 8px;font-size:13px;max-width:100%}
 #hub .auditList b{font-size:13px}
+#hub .parentTask th{background:#d9ebe5;color:#153e39;font-weight:700;text-align:left;padding:10px 14px;position:static}
+#hub .materialOffers summary{cursor:pointer;font-weight:650;padding:14px;background:#d9ebe5;color:#153e39;border-radius:12px}

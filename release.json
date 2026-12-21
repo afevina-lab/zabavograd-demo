@@ -1,14 +1,14 @@
 {
-  "source_commit": "266b9a3b5fbb61731ad334c04aa89d7067165a59",
+  "source_commit": "c8da918d4adcb86ddc41e4967022673005bf08c1",
   "kind": "ui",
   "builds": 1,
-  "library_checks": 0,
+  "library_checks": 1,
   "data_sha256": {
-    "library.json": "fc2c04001f88e416f827e8a5d4fd7f789aa7578dd6c295911d525649552d837e",
+    "library.json": "bce0e3b8e8a5ae5e4fb37cb8c887cd5aea586ee0548d6636d6311aaa83dfa8aa",
     "riddles.json": "796f2d6db2b44a8d28a33a90e7da55e91fc2c75ee2409865d0854a0eafa22031",
     "semantic-graph.json": "d2ac744bf01041c07c1f3e43a5e1c66718541eda37123716e57a32256f7dc86e",
     "grammar-frames.json": "60fb40cb12a0c5e401072fdc9f79d31711a4c773fcb18e0fe76ad2f9fd31a2ef",
-    "preview/library-workshop/speech-preview.json": "5dcfb024d151d3afc65e8fd84986e50e506e9a44da9bf8f32182045d3f18a916",
+    "preview/library-workshop/speech-preview.json": "245c8a67b576f38f21ea9f1e8256a0a2eb33c8eb598d4bac1d4212531188075b",
     "preview/library-workshop/index.html": "449cc315040cc6ba657a066485933e46b9ddae88feab8e09397b0c2cde3ae137",
     "preview/library-workshop/workshop.mjs": "6bab36471feaac9813f4dfe66d68b85d71a9b73b8be9b1d3ba274e6b541e4a0b",
     "preview/library-workshop/speech-workshop.mjs": "85e33669d05c63e5c1f8e5bb4b18351d2c32cfce440142640dbcad3d08c159bf",
