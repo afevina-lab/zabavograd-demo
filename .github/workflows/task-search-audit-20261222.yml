@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: npm ci
+      - run: npm install --no-package-lock
       - name: Inspect search and selection integration
         run: |
           git grep -n -E 'findTaskPresets|<TaskSearch|balancedPick|categoryPathsExact|excludedSounds' -- src > task-search-audit.txt
