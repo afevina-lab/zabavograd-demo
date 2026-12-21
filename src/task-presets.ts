@@ -1,3 +1,4 @@
+import {languages,type Language} from './settings/attributes.ts';
 import {publicTopicPath,vocabularyTopic,topicDisplayTitle,mostSpecificCategories,isDefaultOffTopic} from './settings/topic-navigation.ts';
 import {defaultPresentation} from './task-material-policy.ts';
 import type {Mechanic} from './exercise-types.ts';
@@ -7,12 +8,13 @@ import {initialLearning,defaultSoundRule,confirmSoundSelection,groups,type Learn
 import {alphabet,type ContentKind} from './reading.ts';
 import {defaultFilters} from './model.ts';
 import type {Filters,Word} from './material-types.ts';
-export type TaskPreset={perception?:'same'|'outline'|'silhouette';game?:Mechanic;editor?:'sounds'|'letters'|'standard';id:string;title:string;description:string;kind?:'topic'|'phonetic'|'structure'|'math';letter?:string;filters?:Filters;learning:Learning;presentation:'pictures'|'words';count:number;sorting?:{name:string;learning:Learning;count:number;filters?:Filters}[]};
+export type TaskPreset={naming?:Language[];perception?:'same'|'outline'|'silhouette';game?:Mechanic;editor?:'sounds'|'letters'|'standard';id:string;title:string;description:string;kind?:'topic'|'phonetic'|'structure'|'math';letter?:string;filters?:Filters;learning:Learning;presentation:'pictures'|'words';count:number;sorting?:{name:string;learning:Learning;count:number;filters?:Filters}[]};
 const normalize=(value:string)=>value.toLocaleLowerCase('ru').replaceAll('ё','е').replaceAll('’',"'").trim();
 const settings=(types:number[],untyped=false):Filters=>({...defaultFilters,types,untyped});
 export function buildTaskPresets(words:Word[],game:Mechanic='memory'):TaskPreset[]{
  const index=new Map<string,{paths:Set<string>;ids:Set<string>;pictures:Set<string>}>();
  for(const word of words)for(const leaf of mostSpecificCategories(word.categories||[])){const publicPath=publicTopicPath(leaf);if(!publicPath)continue;const parts=publicPath.split('/');for(let n=1;n<=parts.length;n++){const path=parts.slice(0,n).join('/'),node=index.get(path)||{paths:new Set<string>(),ids:new Set<string>(),pictures:new Set<string>()};if(isDefaultOffTopic(leaf)&&!isDefaultOffTopic(path))continue;node.paths.add(leaf);node.ids.add(word.id);if(word.variants?.length)node.pictures.add(word.id);index.set(path,node)}}
+ const byId=new Map(words.map(w=>[w.id,w]));
  const presets:TaskPreset[]=[];
  for(const [path,node] of index){if((!path.includes('/')&&vocabularyTopic(path)==='subjects')||node.ids.size<3)continue;const title=topicDisplayTitle(path),paths=[...node.paths],picture=node.pictures.size>=3,count=Math.min(8,picture?node.pictures.size:node.ids.size),learning:Learning={...initialLearning,mode:'lexical',categoryPaths:paths,categoryPathsExact:true};
   const children=[...index].filter(([p,n])=>!isDefaultOffTopic(p)&&p.startsWith(path+'/')&&p.split('/').length===path.split('/').length+1&&n.pictures.size>=2);
@@ -21,7 +23,10 @@ export function buildTaskPresets(words:Word[],game:Mechanic='memory'):TaskPreset
   for(const candidate of [...children,...peers]){const ids=[...candidate[1].pictures];if(ids.length<2||ids.some(id=>usedPictures.has(id)))continue;bins.push(candidate);ids.forEach(id=>usedPictures.add(id));if(bins.length===4)break;}
   if(bins.length<2&&node.pictures.size>=2&&![...node.pictures].some(id=>usedPictures.has(id))&&!peers.some(([,n])=>[...n.pictures].some(id=>node.pictures.has(id))))bins.push([path,node]);
   const sorting=bins.length>=2?bins.map(([name,n])=>({name:topicDisplayTitle(name),learning:{...initialLearning,mode:'lexical' as const,categoryPaths:[...n.paths],categoryPathsExact:true},count:Math.min(4,n.pictures.size)})):[];
-  presets.push({game,id:'category:'+path,kind:'topic',title,description:path.split('/').slice(0,-1).join(' › ')+' · '+(picture?'Картинки':'Слова')+' · '+(picture?node.pictures.size:node.ids.size),learning,filters:{...defaultFilters},presentation:picture?'pictures':'words',count,...(sorting.length>=2?{sorting}:{} )});
+  const naming=(Object.keys(languages) as Language[]).filter(lang=>[...node.pictures].filter(id=>{
+   const t=byId.get(id)?.translations?.[lang];return t?.text&&!t.disputed;
+  }).length>=3);
+  presets.push({game,naming,id:'category:'+path,kind:'topic',title,description:path.split('/').slice(0,-1).join(' › ')+' · '+(picture?'Картинки':'Слова')+' · '+(picture?node.pictures.size:node.ids.size),learning,filters:{...defaultFilters},presentation:picture?'pictures':'words',count,...(sorting.length>=2?{sorting}:{} )});
   presets.push({id:'reading:'+path,kind:'topic',title:title+' · чтение',description:'Чтение слов по подтеме',learning:{...learning,mode:'reading',contentKinds:['words']},filters:{...defaultFilters},presentation:'words',count:Math.min(8,node.ids.size)});
  }
  const sounds=[...new Set(Object.values(groups).flat())];

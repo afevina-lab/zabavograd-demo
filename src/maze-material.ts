@@ -11,6 +11,7 @@ export function mazeWordPools(words:Word[],filters:Filters,l:Learning,material:'
  const display=(w:Word)=>material==='words'||l.mode==='exercise'||!!w.variants?.length;
  const kinds=contentKinds(l),r=readingOptions(l),required=l.mode==='reading'&&kinds.includes('letters')?r.required:[];
  const suitable=learningPool(words,filters,l).filter(display).filter(w=>w.materialKind!=='letters'||!required.length||required.includes(textOf(w.label)));
+ if(mode==='arrows'&&l.exercise?.task==='figure-rule')return {yes:suitable.map(w=>card(w,true)),no:[]};
  if(l.mode==='exercise')return {yes:suitable.filter(w=>mode==='arrows'?w.exercise?.expected!==false:w.exercise?.expected===true).map(w=>card(w,true)),no:suitable.filter(w=>w.exercise?.expected===false).map(w=>card(w,false))};
  if(mode==='arrows'||l.mode==='differentiation')return {yes:suitable.map(w=>card(w,true)),no:[]};
  const ids=new Set(suitable.map(w=>w.id)),labels=new Set(suitable.map(w=>textOf(w.label)));

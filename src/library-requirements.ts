@@ -13,6 +13,7 @@ export function libraryNeededForLearning(l?:Learning):boolean{
  * rules, manual/saved material and games with multi-group or distractor logic. */
 export function libraryMaskForLearning(l:Learning|undefined,game:string):number{
  if(!l||!['memory','matching'].includes(game)||l.additional?.length||l.exclusions?.length||l.approvedWordIds?.length||l.selectionMode==='approved')return FULL;
+ if(l.namingLanguage)return FULL;
  const speech=PHONETICS|MORPHOLOGY;
  if(l.mode==='any'||l.mode==='lexical')return l.sounds.length||l.excludedSounds?.length?speech:CORE;
  if(['reading','automation','differentiation','search','structure'].includes(l.mode))return speech;

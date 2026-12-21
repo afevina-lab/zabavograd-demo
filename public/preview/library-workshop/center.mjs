@@ -35,6 +35,9 @@ const opts=(entries,v)=>entries.map(([key,title])=>'<option value="'+esc(key)+'"
 let view='coverage',tag='';
 const views={tasks:'Задачи',coverage:'Покрытие',rules:'Механики',library:'Возможности библиотеки'};
 function tags(r,d){
+ if(d.method==='Выполнить маршрут'||d.method==='Следовать по стрелкам')return ['Маршрут','Называние'];
+ if(r.id==='foreign-naming')return ['Называние'];
+ if(r.id==='figure-name'&&d.game==='transformations')return ['Называние'];
  if(d.state==='plan')return [d.method];
  const possible=data.capabilities[d.game]||[];
  const supported=data.operations[r.id]||[];
@@ -43,7 +46,7 @@ function tags(r,d){
  return common.length?common:possible.length?possible:[d.method];
 }
 const unique=items=>[...new Set(items.filter(Boolean))];
-const labels={phonemes:'Фонемы',images:'Изображения',syllables:'Слоги',stress:'Ударение',gender:'Род',plural:'Множественное число',offspring:'Детёныши',translation:'Переводы',property:'Признаки',riddles:'Загадки',inflections:'Словоформы',government:'Управление',pictured_shape:'Форма предмета'};
+const labels={geometry:'Число углов',phonemes:'Фонемы',images:'Изображения',syllables:'Слоги',stress:'Ударение',gender:'Род',plural:'Множественное число',offspring:'Детёныши',translation:'Переводы',property:'Признаки',riddles:'Загадки',inflections:'Словоформы',government:'Управление',pictured_shape:'Форма предмета'};
 const needs=r=>unique([...r.requires.map(k=>labels[k]||k),...r.details.filter(d=>d.state==='plan').map(d=>d.need)]);
 function audit(){
  hub.innerHTML='<h1>Педагогический аудит</h1><p>Раскройте «Подзадачи», чтобы сравнить способы выполнения. Ячейка игры показывает стандартный набор. <a href="https://github.com/afevina-lab/zabavograd-demo/blob/main/docs/PEDAGOGY.md">Методика и резерв ↗</a></p><div class="line"><input id="hubFind" aria-label="Поиск задачи" placeholder="Задача, способ, форма"><select id="hubArea" aria-label="Направление">'+opts([['','Все направления'],...[...new Set(data.rows.map(r=>r.area))].map(a=>[a,a])],area)+'</select><select id="hubGame" aria-label="Игра">'+opts([['','Все игры'],...Object.entries(data.names)],selected)+'</select><select id="hubFilter" aria-label="Статус">'+opts([['','Все статусы'],...Object.entries(states)],filter)+'</select><button id="hubReset">Сбросить</button></div>'+legend()+'<div id="matrix"></div><p>Вариант — один способ в одной механике. Статус ячейки относится к базовой настройке. Для будущих механик смотрите раскрытую таблицу без фильтра игры. Отметка «В меню» подтверждает доступ к настройке. Для судоку и трёх игр со сценами учитывается фильтр общего каталога. Темы объединены в одну строку.</p>';
@@ -58,13 +61,14 @@ function audit(){
   const games=selected?[selected]:keys;
   const needle=normalize(query);
   function details(r){
-   const whole=normalize([r.title,r.area,r.id].join(' ')).includes(needle);
+   const whole=normalize([r.parent,r.title,r.area,r.id].join(' ')).includes(needle);
    return (r.details||[]).filter(d=>(!selected||selected===d.game)&&(!filter||d.state===filter)&&
-    (!tag||tag==='Без отдельных требований'&&!needs(r).length||tags(r,d).includes(tag)||needs(r).includes(tag)||r.id===tag)&&
+    (!tag||tag==='Без отдельных требований'&&!needs(r).length||tags(r,d).includes(tag)||needs(r).includes(tag)||r.parent===tag||r.id===tag)&&
     (whole||normalize([...tags(r,d),...needs(r),d.goal,d.method,d.form,d.need,data.gameLabels?.[d.game],...(d.secondary||[])].join(' ')).includes(needle)));
   }
   const rows=data.rows.filter(r=>(!area||area===r.area)&&(filter==='off'?
     games.some(k=>!r.cells[k])&&normalize(r.title).includes(needle):details(r).length));
+  rows.sort((a,b)=>a.area.localeCompare(b.area,'ru')||a.parent.localeCompare(b.parent,'ru'));
   const box=hub.querySelector('#matrix');
   const focus=tag?'<button data-clear="1">'+esc(data.rows.find(r=>r.id===tag)?.title||tag)+' ×</button>':'';
   function connect(e){
@@ -77,7 +81,7 @@ function audit(){
    const groups=new Map();
    for(const r of rows){
     for(const d of details(r)){
-     const topics=view==='tasks'?[r.id]:view==='rules'?tags(r,d):needs(r).length?needs(r):['Без отдельных требований'];
+     const topics=view==='tasks'?[r.parent]:view==='rules'?tags(r,d):needs(r).length?needs(r):['Без отдельных требований'];
      for(const name of topics){
       if(!groups.has(name))groups.set(name,[]);
       groups.get(name).push({r,d});
@@ -92,12 +96,16 @@ function audit(){
     const sub=values((r,d)=>view==='tasks'?d.goal:r.title);
     const games=values((r,d)=>d.state==='ok'||d.state==='menu'?data.gameLabels[d.game]:'');
     const forms=values((r,d)=>d.form);
-    return '<article><small>'+esc(view==='tasks'?row.area:views[view])+'</small><button data-focus="'+esc(key)+'">'+esc(view==='tasks'?row.title:key)+' ↗</button>'+
+    return '<article><small>'+esc(view==='tasks'?row.area:views[view])+'</small><button data-focus="'+esc(key)+'">'+esc(view==='tasks'?row.parent:key)+' ↗</button>'+
      '<div>'+chips(sub)+'</div>'+
      (view==='tasks'?'<b>Формы и механики</b><div>'+chips([...forms,...values(tags)])+'</div>':'')+
      (games.some(Boolean)?'<b>Доступно</b><div>'+chips(games)+'</div>':'')+
      '<div>'+chips(values((r,d)=>states[d.state]))+'</div></article>';
    }).join('')+'</div>';
+   if(view==='library'&&!selected&&!area&&!filter&&!tag){
+    const cards=data.suggestions.filter(v=>normalize([v.word,v.lemma,v.from,v.form,'материал'].join(' ')).includes(needle));
+    if(cards.length)box.insertAdjacentHTML('afterbegin','<details class="materialOffers"><summary>Из чего сделано · предложения по изображениям ('+cards.length+')</summary><p>Для проверки педагогом. В заданиях эти признаки пока не используются.</p><div class="auditList">'+cards.map(v=>'<article><img loading="lazy" width="100" height="90" style="object-fit:contain" src="'+esc(full(v.src.slice(1)))+'" alt="'+esc(v.word)+'"><p>'+esc(v.word+' — из '+v.from+' — '+v.form)+'</p><small>'+esc(v.review?'Уточнить материал':'Предложено')+'</small></article>').join('')+'</div></details>');
+   }
    box.onclick=connect;
    return;
   }
@@ -114,7 +122,8 @@ function audit(){
    (rows.length?'<div class="viewport"><table><thead><tr><th>Задача</th>'+games.map(k=>'<th>'+esc(data.names[k])+'</th>').join('')+'</tr></thead><tbody>'+
     rows.map((r,i)=>{
      const open=fold.has(r.id);
-     return '<tr><th scope="row">'+esc(r.title)+'<br><small>'+esc(r.area)+'</small><button class="expand" data-row="'+i+'" aria-expanded="'+open+'" aria-controls="sub-'+i+'">'+(open?'▾':'▸')+' Подзадачи · '+details(r).length+'</button></th>'+
+     const family=i&&rows[i-1].parent===r.parent?'':'<tr class="parentTask"><th colspan="'+(games.length+1)+'">'+esc(r.parent)+'</th></tr>';
+     return family+'<tr><th scope="row">'+esc(r.title)+'<br><small>'+esc(r.area)+'</small><button class="expand" data-row="'+i+'" aria-expanded="'+open+'" aria-controls="sub-'+i+'">'+(open?'▾':'▸')+' Подзадачи · '+details(r).length+'</button></th>'+
       games.map(k=>{const c=cell(r,k);return '<td><button class="'+c.state+'" data-i="'+i+'" data-game="'+k+'" aria-label="'+esc([r.title,data.names[k],states[c.state]].join(' · '))+'">'+signs[c.state]+' '+(c.n??'')+'</button></td>'}).join('')+
       '</tr><tr id="sub-'+i+'" '+(open?'':'hidden')+'><td class="subcell" colspan="'+(games.length+1)+'">'+(open?table(r):'')+'</td></tr>';
     }).join('')+'</tbody></table></div>':'Совпадений нет. Измените условия поиска.');

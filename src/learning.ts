@@ -15,7 +15,7 @@ export const positions=['начало','середина','конец','посл
 export type SoundOccurrence=MaterialSoundOccurrence;
 export type SoundPreference='exclude'|'neutral'|'prefer';
 export type SoundRule={allowAssimilation?:boolean;allowLetterMismatch?:boolean;allowWrittenTarget?:boolean;repeatPreference?:SoundPreference;clusterPreference?:SoundPreference;positions:string[];clusters:string[]|null;clusterDirections?:('before'|'after')[];atLeastTwo?:boolean;excludeMultiple?:boolean;searchClusters?:'any'|'only'|'without'};
-export type Learning={riddleSource?:Learning;distractorMode?:'similar'|'varied';gameDifficulty?:1|2|3|4|5|6;gameDifficultyResolved?:1|2|3|4|5;materialDifficulty?:MaterialDifficulty;math?:Partial<MathSettings>;targetSlots?:Partial<Record<Pattern,number[]>>;reading?:Partial<ReadingOptions>;contentKinds?:ContentKind[];syllablePatterns?:Pattern[];syllableChainLength?:number;categoryPaths?:string[];categoryPathsExact?:boolean;exercise?:ExerciseOptions;mode:'exercise'|'any'|'lexical'|'automation'|'differentiation'|'structure'|'search'|'reading'|'math';searchTarget?:'sound'|'letter';sounds:string[];rules:Record<string,SoundRule>;preferShared:boolean;sharedSoundPreference?:SoundPreference;excludedSounds?:string[];exclusionsEdited?:boolean;topics?:string[];subtopics?:Record<string,string[]>;additional?:{learning:Learning;filters:Filters;title?:string}[];exclusions?:{learning:Learning;filters:Filters;excludeBy?:'topic'|'letter'|'sound'|'structure'}[];selectionMode?:'automatic'|'approved';approvedWordIds?:string[]};
+export type Learning={namingLanguage?:import('./settings/attributes.ts').Language;sceneView?:'outline'|'silhouette'|'same';riddleSource?:Learning;distractorMode?:'similar'|'varied';gameDifficulty?:1|2|3|4|5|6;gameDifficultyResolved?:1|2|3|4|5;materialDifficulty?:MaterialDifficulty;math?:Partial<MathSettings>;targetSlots?:Partial<Record<Pattern,number[]>>;reading?:Partial<ReadingOptions>;contentKinds?:ContentKind[];syllablePatterns?:Pattern[];syllableChainLength?:number;categoryPaths?:string[];categoryPathsExact?:boolean;exercise?:ExerciseOptions;mode:'exercise'|'any'|'lexical'|'automation'|'differentiation'|'structure'|'search'|'reading'|'math';searchTarget?:'sound'|'letter';sounds:string[];rules:Record<string,SoundRule>;preferShared:boolean;sharedSoundPreference?:SoundPreference;excludedSounds?:string[];exclusionsEdited?:boolean;topics?:string[];subtopics?:Record<string,string[]>;additional?:{learning:Learning;filters:Filters;title?:string}[];exclusions?:{learning:Learning;filters:Filters;excludeBy?:'topic'|'letter'|'sound'|'structure'}[];selectionMode?:'automatic'|'approved';approvedWordIds?:string[]};
 export const initialLearning:Learning={materialDifficulty:6,mode:'any',sounds:[],rules:{},preferShared:false,excludedSounds:[]};
 export const defaultSoundRule=(mode:Learning['mode']):SoundRule=>({
   positions:mode==='search'?['начало','середина','конец']:['начало','середина','конец','после согласного','перед согласным'],
@@ -136,6 +136,13 @@ export function matchesMaterial(w:Word,f:Filters,l:Learning,applyDifficulty=true
  return soundAllowed&&(primary||other)&&shared&&!(l.exclusions||[]).some(r=>matchesMaterial(w,r.filters,r.learning,false));
 }
 export function learningPool(words:Word[],f:Filters,l:Learning,automatic=true):Word[]{
+ if(l.namingLanguage&&l.mode==='lexical'){
+  const lang=l.namingLanguage;
+  return learningPool(words,f,{...l,namingLanguage:undefined},automatic).flatMap(w=>{
+   const t=w.translations?.[lang];
+   return t?.text&&!t.disputed&&w.variants?.length?[{...w,label:t.text}]:[];
+  });
+ }
  const manual=!automatic||l.selectionMode==='approved';
  const profileLearning=manual?{...l,selectionMode:'approved' as const}:l;
  // Pure arithmetic does not inspect the dictionary at all.

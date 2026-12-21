@@ -30,8 +30,9 @@ export function containsAt(tokens:string[],sound:string,place?:Place){
 export function supported(route:string,p:TaskPreset){
  if(!acceptsSceneTask(route,p))return false;
  const id=p.learning.mode==='exercise'?p.learning.exercise?.task:undefined;
- if(p.perception&&!['memory','matching'].includes(route))return false;
+ if(p.perception&&!['memory','matching','eye','domino'].includes(route))return false;
  if(!id)return true;
+ if(route==='odd')return id==='figure-name';
  return isSceneGame(route)||route==='sudoku'?route==='domino'&&id==='number-quantity':compatibleTask(id,route as Mechanic);
 }
 export function topicCandidate(id:string,game:Mechanic){
@@ -40,7 +41,7 @@ export function topicCandidate(id:string,game:Mechanic){
 }
 export function objectiveId(l:Learning,chosen=''){
  if(l.mode==='exercise')return l.exercise?.task||'';
- if(l.mode==='lexical')return 'topics';
+ if(l.mode==='lexical')return l.namingLanguage?'foreign-naming':'topics';
  if(l.mode==='structure')return 'setup:structure';
  if(l.mode==='reading')return l.contentKinds?.includes('letters')?'setup:letters':l.contentKinds?.includes('syllables')?'setup:reading:syllables':'setup:reading';
  if(l.mode==='automation'||l.mode==='differentiation')return 'setup:'+l.mode+(l.contentKinds?.includes('syllables')?':syllables':'');
@@ -62,7 +63,7 @@ const goals:Record<string,string>={
  synonyms:'Подобрать близкое значение',antonyms:'Подобрать противоположное значение','speech-count':'Согласовать числительное и существительное',
  composition:'Восстановить часть или целое','number-quantity':'Соотнести число и множество',neighbors:'Восстановить соседнее число',
  comparison:'Сравнить величины',parity:'Определить чётность','figure-name':'Узнать фигуру','object-shape':'Определить форму предмета',
- translation:'Подобрать перевод',topics:'Ознакомление и закрепление','setup:lexical':'Назвать знакомый предмет',
+ 'foreign-naming':'Назвать изображение на иностранном языке','figure-rule':'Отбирать фигуры по признаку',translation:'Подобрать перевод',topics:'Ознакомление и закрепление','setup:lexical':'Назвать знакомый предмет',
  'setup:perception:outline':'Узнать по контуру','setup:perception:silhouette':'Узнать по силуэту','setup:perception:same':'Найти одинаковые изображения',
  'setup:letters':'Узнать букву','setup:structure':'Воспроизвести слоговую структуру'
 };
@@ -78,6 +79,7 @@ export function describe(id:string,game:string,o?:ExerciseOptions,arrows=false){
  }
  if(id.startsWith('setup:arithmetic:'))goal=({add:'Сложить',subtract:'Вычесть',multiply:'Умножить',divide:'Разделить'} as Record<string,string>)[id.split(':')[2]]||goal;
  if(id==='topics'||id==='setup:lexical'||id==='setup:structure')form='Картинки или слова';
+ if(id==='foreign-naming')form='Картинка и устный ответ';
  if(id==='setup:letters')form='Буквы';
  if(id.startsWith('setup:perception'))form='Пара изображений';
  if(id==='sound-presence')goal=binary&&o?.place?'Найти звук '+places[o.place]+' слова':'Определить наличие звука';
@@ -87,10 +89,12 @@ export function describe(id:string,game:string,o?:ExerciseOptions,arrows=false){
  else if(id==='riddles')form='Загадка и отгадка';
  else if(id==='number-quantity'||id==='speech-count')form=game==='domino'?'Точки или цифры':id==='speech-count'?'Множество и словосочетание':o?.reverse?'Число → множество':'Множество → число';
  else if(['comparison','neighbors','composition','parity'].includes(id))form='Числа или числовая схема';
- else if(['figure-name','object-shape'].includes(id))form='Фигура и название или предмет';
+ else if(['figure-name','object-shape','figure-rule'].includes(id))form='Фигура и название или предмет';
  else if(o&&!binary)form+=game==='sorting'?' и признаки групп':' и ответ';
  if(o?.reverse&&id!=='number-quantity')form+=' · обратный порядок';
- if(game==='odd')goal='Выделить общий признак и исключить лишнее';
+ if(game==='odd'&&id==='figure-name')goal='Исключить фигуру по числу углов';
+ else if(game==='odd'&&id==='setup:differentiation')goal='Различить пару звуков';
+ else if(game==='odd'&&id!=='foreign-naming')goal='Выделить общий признак и исключить лишнее';
  const secondary=[skills[game]];
  if(/картин|изображ|фигур|схем/i.test(form)||['eye','sudoku'].includes(game))secondary.push('Зрительное восприятие');
  if(id==='riddles')secondary.push('Выделение существенных признаков');
@@ -98,8 +102,9 @@ export function describe(id:string,game:string,o?:ExerciseOptions,arrows=false){
  if(id==='speech-count')secondary.push('Количественный счёт');
  if(id==='cause')secondary.push('Установление причинно-следственных связей');
  if(id.startsWith('same-'))secondary.push('Фонематическое сравнение');
+ if(arrows&&id==='figure-rule')return {goal:'Узнавать и называть фигуры',method:'Следовать по стрелкам',form:'Фигуры',secondary:['Зрительное восприятие','Пространственная ориентировка']};
  if(arrows)return {goal:'Следовать инструкции',method:'Выполнить маршрут',form:'Стрелки или буквы направлений',secondary:['Пространственная ориентировка','Последовательность действий']};
- return {goal,method:methods[game],form,secondary:secondary.filter(Boolean)};
+ return {goal,method:game==='odd'&&id!=='topics'?'Исключить по условию':methods[game],form,secondary:secondary.filter(Boolean)};
 }
 
 // A single entrance in the task tree can offer several executable presets.
@@ -134,3 +139,30 @@ export function oddSounds(words:{phonemes?:readonly string[]|null}[],required:nu
  }
  return [...counts].filter(([,n])=>n>=required&&n<total).map(([s])=>s).sort();
 }
+
+const families:Record<string,string>={
+ 'Фонематические представления':'vowel-consonant hard-soft voiced-voiceless sound-presence pairs',
+ 'Фонематический анализ':'first-sound last-sound sound-count sound-analysis sound-order sound-total',
+ 'Фонематический синтез':'sound-blend sound-change',
+ 'Слоговая структура и ударение':'syllable-count syllable-schema stressed-vowel setup:structure syllable-change',
+ 'Автоматизация звуков':'setup:automation setup:automation:syllables automation-phrases',
+ 'Дифференциация звуков':'setup:differentiation setup:differentiation:syllables contrast-phrases',
+ 'Словоизменение':'one-many gender cases many-gen verb-forms',
+ 'Словообразование':'diminutive possessive relative prefix',
+ 'Согласование':'adjective-agreement speech-count',
+ 'Лексические отношения':'part-whole whose-trace dwelling nutrition voice offspring produces purpose source-product profession-tool property-object made-of object-action tool-action riddles',
+ 'Значения слов':'synonyms antonyms classes setup:lexical',
+ 'Связная речь':'story sentence dialogue errors',
+ 'Геометрические фигуры':'figure-name figure-rule object-shape geometry',
+ 'Число и счёт':'number-quantity neighbors comparison parity composition quantity ordinal-count number-sequence equal-sets',
+ 'Арифметические действия':'setup:arithmetic setup:arithmetic:add setup:arithmetic:subtract setup:arithmetic:multiply setup:arithmetic:divide equations math-story',
+ 'Зрительное восприятие':'setup:perception:same setup:perception:outline setup:perception:silhouette missing visual-noise',
+ 'Логическое мышление':'logic analogy cause',
+ 'Чтение':'setup:reading setup:reading:syllables syllable-merge word-build phrase-read meaning reading-fluency',
+ 'Буквы и звуки':'setup:letters letter-shape letter-sound',
+ 'Представления об окружающем мире':'topics family animals chicks habitat plants growth professions house clothes transport weather safety social',
+ 'Иностранная лексика':'foreign-naming translation articles foreign-forms',
+ 'Орфография':'dictionary spelling signs',
+ 'Раннее развитие':'early-recognition early-sensory early-action early-speech early-amount early-space early-sound'
+};
+export const parentTask=(id:string,title:string)=>Object.keys(families).find(k=>families[k].split(' ').includes(id))||title;

@@ -1,3 +1,5 @@
+import {contrastSide,contrastOptions,shapeMatches,geometryRules,languages} from '../settings/attributes.ts';
+import {generateExerciseWords} from '../exercise-generator.ts';
 import {useMemo,useState} from 'react';
 import {useLibrary} from '../useLibrary.ts';
 import {oddSounds} from '../settings/pedagogy.ts';
@@ -29,7 +31,9 @@ export function useSceneSetup(kind:Kind,limits:ReturnType<typeof useGameLimits>,
  const [taskName,setTaskName]=useSetting('sceneTask','');
  const [revision,setRevision]=useState(0);
  const numeric=kind==='domino'&&learning.mode==='exercise'&&learning.exercise?.task==='number-quantity';
- const format=numeric?(savedFormat==='mixed'?'mixed':'dots'):savedFormat==='words'?'words':'images';
+ const figures=kind==='odd'&&learning.exercise?.task==='figure-name';
+ const contrast=kind==='odd'&&learning.mode==='differentiation';
+ const format=figures||learning.sceneView||learning.namingLanguage?'images':numeric?(savedFormat==='mixed'?'mixed':'dots'):savedFormat==='words'?'words':'images';
  const images=format==='images',dots=numeric;
  const required=kind==='eye'?size*2-1:kind==='odd'?size-1:7;
  const level=learning.gameDifficultyResolved??(learning.gameDifficulty===6?3:learning.gameDifficulty??3);
@@ -41,13 +45,19 @@ export function useSceneSetup(kind:Kind,limits:ReturnType<typeof useGameLimits>,
  const baseTask=kind==='odd'?tip.replace('слово',images?'изображение':'слово')+' '+selected:tip;
  const themed=useMemo(()=>{
   if(dots||!words.length||learning.mode==='any'&&!taskName&&learning.selectionMode!=='approved')return [];
-  const source=learningPool(words,filters,learning);
+  if(figures)return generateExerciseWords([],{task:'figure-rule',game:'conveyor'});
+  const source=learningPool(words,filters,contrast?{...learning,mode:'any',sounds:[],rules:{}}:learning);
+  if(learning.sceneView)return unique(source,true).map(w=>({...w,variants:[{...w.variants![0],sceneView:learning.sceneView}]}));
   return unique(images?source:source.map(w=>({...w,label:readingLabel(w.label,learning),variants:undefined})),images);
- },[words,filters,learning,images,dots,taskName]);
- const sounds=useMemo(()=>kind==='odd'?oddSounds(themed,required):[],[kind,themed,required]);
+ },[words,filters,learning,images,dots,taskName,contrast,figures]);
+ const pairs=useMemo(()=>kind==='odd'&&!figures&&!learning.namingLanguage?contrastOptions(themed,required):[],[kind,figures,learning.namingLanguage,themed,required]);
+ const sounds=useMemo(()=>kind==='odd'&&!contrast&&!figures&&!learning.namingLanguage?oddSounds(themed,required):[],[kind,contrast,figures,learning.namingLanguage,themed,required]);
  const sound=sounds.includes(oddSound)?oddSound:'';
- const task=sound?'Найди лишнее. В остальных словах есть звук ['+sound.toUpperCase()+'].':baseTask;
- const pool=useMemo(()=>sound?themed.filter(w=>w.phonemes?.includes(sound)):themed,[themed,sound]);
+ const pair=pairs.includes(oddSound)?oddSound:contrast?pairs[0]||'':'';
+ const geometry=figures&&oddSound==='angles'?'angles':'four';
+ const instruction=learning.namingLanguage?'Назови на иностранном языке ('+languages[learning.namingLanguage]+'). ':'';
+ const task=figures?'Найди лишнюю фигуру. Остальные — '+geometryRules[geometry].toLowerCase()+'.':pair?'Найди слово со звуком ['+pair.split('-')[1].toUpperCase()+']. В остальных — ['+pair.split('-')[0].toUpperCase()+'].':sound?'Найди лишнее. В остальных словах есть звук ['+sound.toUpperCase()+'].':instruction+baseTask;
+ const pool=useMemo(()=>figures?themed.filter(w=>w.exercise?.prompt.kind==='shape'&&shapeMatches(w.exercise.prompt.shape,geometry)):pair?themed.filter(w=>contrastSide(w.phonemes,pair)===1):sound?themed.filter(w=>w.phonemes?.includes(sound)):themed,[themed,sound,figures,geometry,pair]);
  const editable=useMemo(()=>{
   if(dots)return [];
   const all=learning.mode==='any'?words:learningPool(words,filters,{...learning,selectionMode:undefined,approvedWordIds:undefined},false);
@@ -56,13 +66,15 @@ export function useSceneSetup(kind:Kind,limits:ReturnType<typeof useGameLimits>,
  const outside=useMemo(()=>{
   if(kind!=='odd'||!pool.length)return [];
 
+  if(figures)return themed.filter(w=>w.exercise?.prompt.kind==='shape'&&!shapeMatches(w.exercise.prompt.shape,geometry));
+  if(pair)return themed.filter(w=>contrastSide(w.phonemes,pair)===-1);
   if(sound)return themed.filter(w=>w.phonemes?.length&&!w.phonemes.includes(sound));
   const labels=new Set(pool.map(w=>w.label.toLowerCase()));
   const keys=new Set(pool.map(w=>w.variants?.[0]?.src));
   const alternatives=learningPool(words,filters,{...learning,mode:'any',categoryPaths:undefined,additional:learning.additional?.filter(rule=>rule.learning.mode!=='lexical'),selectionMode:undefined,approvedWordIds:undefined});
   return oddCandidates(unique(alternatives.filter(w=>canSelectAutomatically(w)&&!labels.has(w.label.toLowerCase())&&(!images||!keys.has(w.variants?.[0]?.src))),images),paths,level);
- },[kind,words,pool,images,filters,learning,level,sound,themed]);
- const problem=dots?'':error||(!words.length?'Загружаем библиотеку…':!selected&&!pool.length?'Выберите учебную задачу':
+ },[kind,words,pool,images,filters,learning,level,sound,themed,pair,figures,geometry]);
+ const problem=contrast&&!pair?'Нет однозначной пары звуков для этой группы':dots?'':error||(!words.length?'Загружаем библиотеку…':!selected&&!pool.length?'Выберите учебную задачу':
   pool.length<required?'Нужно '+required+' '+(images?'картинок':'слов')+', доступно '+pool.length+'. Измените условия или вид материала.':
   kind==='odd'&&!outside.length?'Нет подходящего лишнего элемента. Выберите другую тему.':'');
  function prepare(){
@@ -95,6 +107,6 @@ export function useSceneSetup(kind:Kind,limits:ReturnType<typeof useGameLimits>,
   }
  },[problem,words,images,kind,required,size]);
  const prepared=useMemo(prepare,[pool,outside,problem,dots,size,count,revision,kind,learning,format]);
- return {sounds,sound,setOddSound,kind,numeric,computer,players,level,opponentMode,setOpponent,theme,setTheme,words,filters,setFilters,learning,setLearning,limits,size,setSize,count,setCount,format,setFormat,
+ return {figures,contrast,pairs,sounds,sound:figures?geometry:pair||sound,setOddSound,kind,numeric,computer,players,level,opponentMode,setOpponent,theme,setTheme,words,filters,setFilters,learning,setLearning,limits,size,setSize,count,setCount,format,setFormat,
   ...prepared,editable,example,problem,title,task,selected,setTaskName,prepare,shuffle:()=>setRevision(n=>n+1)};
 }

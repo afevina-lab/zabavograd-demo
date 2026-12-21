@@ -18,6 +18,7 @@ export function presetPath(p:TaskPreset):string[]{
  if(p.id==='setup:arithmetic')return ['Математика','Арифметические действия','Несколько действий'];
  if(p.id.startsWith('setup:arithmetic:'))return ['Математика','Арифметические действия',p.title];
  if(p.perception)return ['Познавательное развитие','Восприятие','Зрительное восприятие',p.title];
+ if(p.learning.namingLanguage)return ['Иностранные языки','Называние по теме',...p.id.slice('foreign:'.length).split('/')];
  if(p.id.startsWith('translation:'))return ['Иностранные языки','Лексика',...p.id.slice('translation:'.length).split('/')];
  if(l.exercise?.task==='translation')return ['Иностранные языки','Лексика'];
  if(p.id==='setup:lexical')return ['Развитие речи',lexicalSection,'Расширение словаря','Без темы'];
@@ -38,7 +39,7 @@ export function presetPath(p:TaskPreset):string[]{
  if(task?.module==='Фонематические процессы')return ['Грамота и чтение','Подготовка к обучению грамоте',...soundAnalysisPath(task.id,p.title)];
  if(task?.module==='Грамота')return ['Грамота и чтение','Подготовка к обучению грамоте',task.category,p.title];
  if(task?.module==='Математика'){
-  const paths:Record<string,string[]>={'composition':['Состав числа'],'number-quantity':['Количество и счёт','Число и количество'],'neighbors':['Числа и числовой ряд','Соседи числа'],'parity':['Числа и числовой ряд','Чётные и нечётные числа'],'comparison':['Сравнение','Числа и количество предметов'],'figure-name':['Геометрия','Плоские фигуры'],'object-shape':['Геометрия','Форма предмета']};
+  const paths:Record<string,string[]>={'composition':['Состав числа'],'number-quantity':['Количество и счёт','Число и количество'],'neighbors':['Числа и числовой ряд','Соседи числа'],'parity':['Числа и числовой ряд','Чётные и нечётные числа'],'comparison':['Сравнение','Числа и количество предметов'],'figure-rule':['Геометрия','Фигуры по признаку'],'figure-name':['Геометрия','Плоские фигуры'],'object-shape':['Геометрия','Форма предмета']};
   return ['Математика',...(paths[task.id]||[task.category,p.title])];
  }
  return [task?.module||'Развитие речи',task?.category||'Учебные задачи',p.title];
@@ -126,6 +127,11 @@ export function buildTaskCatalog(presets:TaskPreset[],words:Word[],game?:Mechani
   }
  }
  // Foreign vocabulary follows the same topic tree as the word library.
+ for(const topic of displayed.filter(p=>p.id.startsWith('category:')&&p.naming?.length&&p.learning.mode==='lexical'&&p.game!=='sorting')){
+  const path=topic.id.slice('category:'.length);
+  const naming={...topic,id:'foreign:'+path,learning:{...topic.learning,namingLanguage:topic.naming![0]}};
+  insert(naming,presetPath(naming),true);
+ }
  const translation=displayed.find(p=>p.learning.exercise?.task==='translation');
  if(translation){
   for(const topic of presets.filter(p=>p.id.startsWith('category:')&&p.learning.mode==='lexical')){
@@ -171,7 +177,13 @@ export function combineTaskPresets(presets:TaskPreset[],title:string):TaskPreset
  if(presets.some(p=>p.kind!=='topic')||(!translations&&!presets.every(p=>['lexical','reading'].includes(p.learning.mode))))return null;
  if(presets.some(p=>p.kind!==first.kind||JSON.stringify(p.learning.contentKinds)!==JSON.stringify(first.learning.contentKinds)))return null;
  if(!presets.every(p=>Boolean(p.learning.categoryPathsExact)===Boolean(first.learning.categoryPathsExact)))return null;
- const merged=structuredClone(first);merged.title=title;merged.learning.categoryPaths=[...new Set(presets.flatMap(p=>p.learning.categoryPaths||[]))];merged.learning.sounds=[...new Set(presets.flatMap(p=>p.learning.sounds))];merged.learning.rules=Object.assign({},...presets.map(p=>p.learning.rules));merged.learning.excludedSounds=[...new Set(presets.flatMap(p=>p.learning.excludedSounds||[]))].filter(s=>!merged.learning.sounds.includes(s));
+ const merged=structuredClone(first);
+ merged.naming=first.naming?.filter(lang=>presets.every(p=>p.naming?.includes(lang)));
+ if(first.learning.namingLanguage){
+  if(!merged.naming?.length)return null;
+  merged.learning.namingLanguage=merged.naming[0];
+ }
+ merged.title=title;merged.learning.categoryPaths=[...new Set(presets.flatMap(p=>p.learning.categoryPaths||[]))];merged.learning.sounds=[...new Set(presets.flatMap(p=>p.learning.sounds))];merged.learning.rules=Object.assign({},...presets.map(p=>p.learning.rules));merged.learning.excludedSounds=[...new Set(presets.flatMap(p=>p.learning.excludedSounds||[]))].filter(s=>!merged.learning.sounds.includes(s));
  merged.sorting=presets.length>1?presets.map(p=>({name:p.title,learning:structuredClone(p.learning),count:Math.max(2,Math.min(4,p.count)),filters:p.filters})):undefined;
  return merged;
 }

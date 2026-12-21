@@ -33,11 +33,11 @@ export function SceneSettings({setup:c,start}:{setup:ReturnType<typeof useSceneS
  const accepts=useCallback((p:TaskPreset)=>acceptsSceneTask(kind,p),[kind]);
  const step=c.example?.step??preview[0],faces=c.example?.faces??c.faces;
  const dots=c.numeric;
- const views=pictureOptions(format==='images',v=>setFormat(v?'images':'words'));
+ const views=c.figures||learning.sceneView||learning.namingLanguage?[]:pictureOptions(format==='images',v=>setFormat(v?'images':'words'));
  const options=dots?[viewOption('Точки',format==='dots',()=>setFormat('dots')),viewOption('Цифры и точки',format==='mixed',()=>setFormat('mixed'))]:
  kind==='domino'?views:[...views,...(kind==='eye'?[3,4,5,6,7,8]:[3,4,5]).map(n=>viewOption(kind==='eye'?n+' на карте':n+' в группе',size===n,()=>setSize(n),n===3))];
  return <SettingsFrame port={{
-  route:kind,odd:kind==='odd'?{sound:c.sound,sounds:c.sounds,select:c.setOddSound}:undefined,game:'memory',standalone:dots,words,learning,filters,quantity:kind==='eye'?size:count,selection,
+  route:kind,odd:kind==='odd'?{figures:c.figures,contrast:c.contrast,pairs:c.pairs,sound:c.sound,sounds:c.sounds,select:c.setOddSound}:undefined,game:'memory',standalone:dots,words,learning,filters,quantity:kind==='eye'?size:count,selection,
   seconds:config.seconds,setSeconds:config.setSeconds,timed:config.timed,lives:config.withLives,lifeCount:config.lifeCount,
   setMaterialLevel:n=>setLearning(l=>({...l,materialDifficulty:n})),
   setGameProfile:(r,m)=>{
@@ -48,11 +48,11 @@ export function SceneSettings({setup:c,start}:{setup:ReturnType<typeof useSceneS
  <SettingsWindow game={title} layout={{
   clearTask:()=>{setLearning(initialLearning);setFilters(defaultFilters);c.setTaskName('')},
   taskSearch:<TaskSearch game="memory" words={words} accept={accepts} onPick={p=>{
-   c.setOddSound('');setLearning(p.learning);setFilters({...defaultFilters,...p.filters});c.setTaskName(p.title);
+   c.setOddSound('');setLearning({...p.learning,sceneView:p.perception});setFilters({...defaultFilters,...p.filters});c.setTaskName(p.title);
    if(p.learning.exercise?.task==='number-quantity')setFormat('dots');
    else if(dots||p.presentation==='words')setFormat(p.presentation==='words'?'words':'images');
   }}/>,
-  material:dots?<p>Сопоставляйте количества от 0 до 6. Пустая половинка означает ноль.</p>:<section className="v-settings-section settings-block" data-setup-section="material">
+  material:c.figures||c.contrast?<p>{c.task}</p>:dots?<p>Сопоставляйте количества от 0 до 6. Пустая половинка означает ноль.</p>:<section className="v-settings-section settings-block" data-setup-section="material">
    <MaterialSettings game="memory" words={words} f={filters} setF={part=>setFilters(f=>({...f,...part}))} l={learning} setL={setLearning}/>
   </section>,
   sample:<div className="scene-sample" aria-label="Пример задания">{problem&&!c.example?<p>{problem}</p>:kind==='domino'?
@@ -71,7 +71,7 @@ export function SceneSettings({setup:c,start}:{setup:ReturnType<typeof useSceneS
   task:<p>{c.task}</p>,
   appearance:<section className="v-settings-section settings-block" data-setup-section="appearance"><ThemePicker theme={c.theme} setTheme={c.setTheme}/></section>,
   footer:<><SetupPreview message={problem||undefined} actions={<><IconButton label="Перемешать состав" icon="Shuffle" onClick={c.shuffle} disabled={dots}/>
-    {!dots&&<WordPicker words={c.editable} selected={learning.approvedWordIds??selection.filter(w=>c.editable.some(v=>v.id===w.id)).map(w=>w.id)} max={kind==='domino'?7:100} onConfirm={ids=>setLearning(l=>({...l,selectionMode:ids.length?'approved':undefined,approvedWordIds:ids}))}/>}</>}>
+    {!dots&&!c.figures&&<WordPicker words={c.editable} selected={learning.approvedWordIds??selection.filter(w=>c.editable.some(v=>v.id===w.id)).map(w=>w.id)} max={kind==='domino'?7:100} onConfirm={ids=>setLearning(l=>({...l,selectionMode:ids.length?'approved':undefined,approvedWordIds:ids}))}/>}</>}>
    <MaterialSummary items={dots?[]:selection.map(w=>({label:w.label}))}/>
   </SetupPreview><button className="v-control-button v-button v-button--primary primary" data-size="launch" disabled={!!problem} onClick={start}>Начать игру</button></>
  }}/>

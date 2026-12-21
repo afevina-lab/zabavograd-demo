@@ -1,3 +1,4 @@
+import {languages,type Language} from '../../settings/attributes.ts';
 import {supported,objectiveId,describe,section,subtaskLabel,subtaskGroup} from '../../settings/pedagogy.ts';
 import {HoverPanel} from './HoverPanel.tsx';
 import {RestorePrompt} from '../../gamePreferences.tsx';
@@ -52,7 +53,7 @@ export function SettingsLayout({title,conditionTarget,materialLearning,clearTask
  const rawTree=useMemo(()=>catalogData.data?(search?.props.accept?buildTaskCatalog(presets,words,game):catalogData.data.tree):{id:'',title:catalogData.error||'Загружаем учебные задачи…',children:[] as CatalogNode[]},[catalogData.data,catalogData.error,presets,search?.props.accept,words,game]);
  const tree=useMemo(()=>{
   function playable(node:CatalogNode):CatalogNode{
-   const children=node.children.map(playable).filter(child=>child.preset||child.children.length);
+   const children=node.children.filter(n=>route!=='odd'||n.title!=='Называние по теме').map(playable).filter(child=>child.preset||child.children.length);
    const preset=node.preset&&supported(route,node.preset)?node.preset:undefined;
    return {...node,preset,children};
   }
@@ -97,11 +98,11 @@ export function SettingsLayout({title,conditionTarget,materialLearning,clearTask
  const choose=(p:TaskPreset,list=[p])=>{setCondition(null);setParts(list);setStep(null);setHistory([]);if(game==='sorting'||libraryNeededForLearning(p.learning))requestLibrary(libraryMaskForLearning(p.learning,game));setTopicContext(p.kind==='topic'&&p.learning.mode==='lexical'?p:undefined);search?.props.onPick(structuredClone(p));album?.taskSelected();setChosen(p.title);setChosenId(p.id);setSelectedLabels([]);setNote('');setCatalog(false);};
 
  const scoped=useScopedTopicPresets(topicContext,presets,words,!catalog);
- const topicActions=scoped.filter(p=>supported(route,p)&&p.count>0);
- const currentGoal=hasTask&&learning?album?.odd?.sound?{goal:'Наличие звука',method:'Исключить одно слово без заданного звука',secondary:['Фонематическое сравнение','Избирательное внимание']}:describe(objectiveId(learning,chosenId),route,learning.mode==='exercise'?learning.exercise:undefined,album?.arrowRoute):null;
+ const topicActions=topicContext?.learning.namingLanguage?[]:scoped.filter(p=>supported(route,p)&&p.count>0);
+ const currentGoal=hasTask&&learning?album?.odd?.sound&&!album.odd.figures?{goal:album.odd.sound.includes('-')?'Дифференциация звуков':'Наличие звука',method:'Исключить одно слово по звуковому условию',secondary:['Фонематическое сравнение','Избирательное внимание']}:describe(objectiveId(learning,chosenId),route,learning.mode==='exercise'?learning.exercise:undefined,album?.arrowRoute):null;
  const basePreset=presets.find(p=>p.id===chosenId);
  const group=basePreset&&section(basePreset);
- const variants=topicContext?topicActions:group?presets.filter(p=>section(p)===group):[];
+ const variants=topicContext?topicActions:route==='odd'?[]:group?presets.filter(p=>section(p)===group):[];
  const grouped=new Map<string,TaskPreset[]>();
  for(const variant of variants){
   const key=subtaskGroup(variant);
@@ -109,6 +110,10 @@ export function SettingsLayout({title,conditionTarget,materialLearning,clearTask
  }
  const odd=album?.odd;
  const switchSubtask=(id:string)=>{
+  if(topicContext&&id.startsWith('lang:')){
+   const p={...topicContext,learning:{...topicContext.learning,namingLanguage:id.slice(5) as Language}};
+   requestLibrary(libraryMaskForLearning(p.learning,game));search?.props.onPick(structuredClone(p));album?.taskSelected();setChosenId(p.id);return;
+  }
   if(odd){odd.select(id==='overview'?'':id);return}
   const p=id==='overview'?topicContext:variants.find(x=>x.id===id);
   if(!p)return;
@@ -211,8 +216,11 @@ export function SettingsLayout({title,conditionTarget,materialLearning,clearTask
  <Button ref={trigger} tone="secondary" className="v-task-trigger" aria-expanded={catalog} onPointerEnter={e=>{if(!condition&&e.pointerType==='mouse'&&innerWidth>780)open()}} onPointerLeave={leave} onClick={open}><strong>{rootTitle}</strong> ▾</Button>
  {hasTask&&<div className="v-selected-subtopics">{chosenId.startsWith("saved:")?<button aria-label={"Убрать "+chosen} onClick={()=>remove(0)}>{chosen} ×</button>:parts.length?parts.map((p,i)=><button key={p.id} aria-label={"Убрать "+p.title} onClick={()=>remove(i)}><span>{parts.length===1?taskTitle:p.title}</span> <b>×</b></button>):<span>{taskTitle}</span>}</div>}
  {search&&cloneElement(search,{key:chosenId,onPick:p=>choose(p),presets})}
- {hasTask&&!album?.arrowRoute&&(topicContext||variants.length>0)&&<label>Подзадача<SelectControl aria-label="Подзадача" value={odd?.sound||((topicContext&&!learning?.exercise)?'overview':chosenId)} onChange={e=>switchSubtask(e.target.value)}>
-  {topicContext&&<option value="overview">{odd?'Исключение лишнего по теме':topicLearningTitle}</option>}
+ {hasTask&&!album?.arrowRoute&&(topicContext||variants.length>0||odd?.figures||odd?.contrast)&&<label>Подзадача<SelectControl aria-label="Подзадача" value={learning?.namingLanguage?'lang:'+learning.namingLanguage:odd?.sound||((topicContext&&!learning?.exercise)?'overview':chosenId)} onChange={e=>switchSubtask(e.target.value)}>
+   {odd?.figures&&<><option value="four">Четырёхугольники</option><option value="angles">Фигуры с углами</option></>}
+  {topicContext&&!topicContext.learning.namingLanguage&&<option value="overview">{odd?'Исключение лишнего по теме':topicLearningTitle}</option>}
+  {!!topicContext?.naming?.length&&game!=='sorting'&&route!=='odd'&&<optgroup label="Называние по теме">{topicContext.naming.map(lang=><option key={lang} value={'lang:'+lang}>{languages[lang]}</option>)}</optgroup>}
+  {odd&&odd.pairs.length>0&&<optgroup label="Дифференциация звуков">{odd.pairs.map(pair=><option key={pair} value={pair}>{pair.toUpperCase().replace('-',' — ')} · лишний [{pair.split('-')[1].toUpperCase()}]</option>)}</optgroup>}
   {odd&&odd.sounds.length>0&&<optgroup label="Наличие звука">{odd.sounds.map(s=><option key={s} value={s}>Найди слово без [{s.toUpperCase()}]</option>)}</optgroup>}
   {[...grouped].map(([label,items])=><optgroup key={label} label={label}>{items.map(p=><option key={p.id} value={p.id}>{subtaskLabel(p)}</option>)}</optgroup>)}
  </SelectControl></label>}

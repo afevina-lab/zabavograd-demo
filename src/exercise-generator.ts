@@ -1,3 +1,4 @@
+import {shapeMatches} from './settings/attributes.ts';
 import {containsAt} from './settings/pedagogy.ts';
 import type {Word} from './material-types.ts';
 import type {Learning} from './learning.ts';
@@ -27,6 +28,10 @@ const relationType:Record<string,string[]>={'part-whole':['part_of'],'whose-trac
 const figures:Record<string,string>={'круг':'circle','квадрат':'square','треугольник':'triangle','прямоугольник':'rectangle','овал':'oval','ромб':'rhombus','трапеция':'trapezoid','пятиугольник':'pentagon','шестиугольник':'hexagon'};
 export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDifficulty?:1|2|3|4|5,universe:Word[]=words,learning?:Learning):Word[]{
  if(!compatibleTask(o.task,o.game))return [];
+ if(o.task==='figure-rule')return Object.entries(figures).map(([label,shape],i)=>{
+  const yes=shapeMatches(shape,o.geometry||'four');
+  return {...entry(o.task,shape,{kind:'shape',shape,color:'#358e9d'},text(yes?'Да':'Нет'),base('geometry-'+i),yes),label};
+ });
  // Sound identification and same-sound pairs must not require reading letters or words.
  if(['first-sound','last-sound','same-first','same-last'].includes(o.task)&&o.presentation!=='image')o={...o,presentation:'image'};
  // A rule-based maze uses the same explicit true/false material contract as Conveyor.

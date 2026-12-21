@@ -1,4 +1,4 @@
-import {describe,places,supported,family} from '../src/settings/pedagogy.ts';
+import {parentTask,describe,places,supported,family} from '../src/settings/pedagogy.ts';
 import {learningDirections} from '../src/settings/learning-directions.ts';
 const reserve=readFileSync('docs/PEDAGOGY.md','utf8').split('## Методический резерв')[1].split('## Действующие')[0];
 import {readFileSync,writeFileSync,mkdirSync,readdirSync} from 'node:fs';
@@ -85,6 +85,10 @@ function audit(game:Mechanic,presets:ReturnType<typeof buildTaskPresets>,tree:Re
  }
 }
 function writeAudit(){
+ const naming=row('foreign-naming','Называние по лексической теме','Иностранные языки',['translation','images']);
+ for(const [key,c] of Object.entries(rows.get('topics')!.cells)){
+  if(key!=='sorting'&&key!=='odd')naming.cells[key]={state:'menu',path:'Иностранные языки / Называние по теме',reason:'Устное называние с педагогом. Для языка нужны минимум три картинки с переводами.'};
+ }
  const presence=rows.get('sound-presence')!;
  presence.cells.odd={state:'menu',reason:'Внутри темы нужны слова с заданным звуком и один пример без него. Размер группы от трёх до пяти.'};
  const gameLabels:Record<string,string>={...names,choice:'Выбор ответа',sequence:'Последовательность',construct:'Конструирование'};
@@ -117,17 +121,23 @@ function writeAudit(){
   rows.delete(id);
  }
 
+ const shapes=rows.get('figure-rule')!;
+ shapes.details.push({...describe('figure-rule','maze',undefined,true),game:'maze',state:'menu',need:'По стрелкам · устное называние с педагогом'});
+ for(const d of shapes.details)if(d.game==='maze'&&d.state==='ok')d.need='По условию · четырёхугольники, с углами или без углов';
+ const odd=rows.get('figure-name')!.details.find(d=>d.game==='odd');
+ if(odd){odd.method='Исключение';odd.form='Фигуры с углами или четырёхугольники';odd.need='Одна фигура нарушает условие'}
  const workshops=['preview',''].flatMap(dir=>readdirSync(join('public',dir),{withFileTypes:true}).filter(e=>e.isDirectory()&&/workshop|studio|editor|review/.test(e.name)&&e.name!=='library-workshop').flatMap(e=>{
  const path=join(dir,e.name,'index.html'),file=join('public',path);
  return existsSync(file)?[{path,title:readFileSync(file,'utf8').match(/<title>([^<]+)/i)?.[1]||e.name}]:[];
  }));
- const report={revision,names,gameLabels,workshops,capabilities,operations,words:words.length,illustrated:words.filter(w=>w.variants?.length).length,rows:[...rows].map(([id,r])=>({id,...r}))};
+ const suggestions=JSON.parse(readFileSync('public/preview/library-workshop/material-suggestions.json','utf8'));
+ const report={revision,suggestions,names,gameLabels,workshops,capabilities,operations,words:words.length,illustrated:words.filter(w=>w.variants?.length).length,rows:[...rows].map(([id,r])=>({id,parent:parentTask(id,r.title),...r}))};
  writeFileSync(join(out,'audit.json'),JSON.stringify(report));
 }
 
 const games:Mechanic[]=['memory','matching','sorting','conveyor','transformations','maze'];
 const input=readFileSync('public/library.json');
-const hash=createHash('sha256').update(input).update(reserve).update(readFileSync('scripts/build-task-catalogs.mts'));
+const hash=createHash('sha256').update(input).update(readFileSync('public/preview/library-workshop/material-suggestions.json')).update(reserve).update(readFileSync('scripts/build-task-catalogs.mts'));
 function sources(dir:string){for(const e of readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))){const p=join(dir,e.name);if(e.isDirectory())sources(p);else if(/\.tsx?$/.test(p))hash.update(p).update(readFileSync(p));}}
 sources('src');
 const revision=hash.digest('hex'),out='public/task-catalogs';

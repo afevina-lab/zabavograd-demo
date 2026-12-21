@@ -2,7 +2,7 @@ import {useCardDrag} from '../design-system/useCardDrag.tsx';
 import {chainLayout} from './domino.ts';
 import type {CSSProperties} from 'react';
 import type {Word} from '../model.ts';
-import {CardArtwork} from '../CardArtwork.tsx';
+import {SceneArtwork} from './SceneArtwork.tsx';
 import {Game,Scene,Scale,AUTO} from 'phaser';
 import {useEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
@@ -13,7 +13,7 @@ import './domino.css';
 
 const dots=[[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]];
 function Half({n,words}:{n:number;words:Word[]}){
- return <span className="bone-half" data-value={n}>{words[n]?.variants?.[0]?<CardArtwork image={words[n].variants![0]} label={words[n].label}/>:words.length?<FitCopy game>{words[n].label}</FitCopy>:
+ return <span className="bone-half" data-value={n}>{words[n]?.variants?.[0]?<SceneArtwork image={words[n].variants![0]} label={words[n].label}/>:words.length?<FitCopy game>{words[n].label}</FitCopy>:
   dots[n].map(i=><i key={i} style={{gridColumn:i%3+1,gridRow:Math.floor(i/3)+1}}/>)}</span>;
 }
 export function Piece({bone,words}:{bone:Bone;words:Word[]}){

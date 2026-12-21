@@ -1,4 +1,6 @@
-import {CardArtwork,autoBounds} from '../CardArtwork.tsx';
+import {ExerciseFace} from '../ExerciseFace.tsx';
+import {SceneArtwork} from './SceneArtwork.tsx';
+import {autoBounds} from '../CardArtwork.tsx';
 import {Game,Scene,Scale,AUTO} from 'phaser';
 import {useEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
@@ -122,7 +124,8 @@ export function WordBoard(props:Props){
   {tiles.map(tile=>{
 
    const image=tile.step.rows[tile.r][tile.c].variants?.[0];
-   const face=props.pictures&&image?<CardArtwork image={image} label={tile.label}/>:<FitCopy game nowrap={props.kind==='eye'}>{tile.label}</FitCopy>;
+   const word=tile.step.rows[tile.r][tile.c];
+   const face=word.exercise?.task==='figure-rule'?<ExerciseFace word={word}/>:props.pictures&&image?<SceneArtwork image={image} label={tile.label}/>:<FitCopy game nowrap={props.kind==='eye'}>{tile.label}</FitCopy>;
    const choose=()=>{
     if(tile.id!==tile.step.answer)setWrong(tile);
     scene.current?.select(tile);

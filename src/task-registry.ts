@@ -1,3 +1,4 @@
+import {geometryRules} from './settings/attributes.ts';
 import type {ExerciseTask,Mechanic,ExerciseOptions} from './exercise-types.ts';
 // The engine exposes operations. A task declares only the operations with a real answer generator.
 export const capabilities:Record<string,string[]>={
@@ -57,6 +58,7 @@ export const exerciseTasks:ExerciseTask[]=[
  task('neighbors','Математика','Числа','Соседи числа',['Однозначное соответствие','Воспроизведение']),
  task('comparison','Математика','Сравнение','Больше — меньше — равно',['Классификация','Да/нет','Воспроизведение']),
  task('parity','Математика','Числа','Чётные и нечётные',['Классификация','Да/нет']),
+ task('figure-rule','Математика','Форма','Фигуры по признаку',['Да/нет'],['geometry']),
  task('figure-name','Математика','Форма','Фигура — название',[...pair,'Классификация']),
  task('object-shape','Математика','Форма','Форма предмета — фигура',[...pair,'Классификация'],['pictured_shape']),
  task('translation','Иностранные языки','Лексика','Перевод слов',pair,['translation']),
@@ -75,6 +77,7 @@ export function exerciseRuleTitle(o?:ExerciseOptions):string{
  const sound=o.sound?.toUpperCase();
  if(o.task==='sound-presence'&&sound)return 'Есть ли звук ['+sound+']'+(o.place&&isBinaryGame(o.game)?' '+({start:'в начале',middle:'в середине',end:'в конце'}[o.place])+' слова':'')+'?';
  if(o.task==='composition')return 'Состав числа '+(o.limit??7);
+ if(o.task==='figure-rule')return geometryRules[o.geometry||'four'];
  if(o.task==='comparison')return 'Верно ли сравнение?';
  const title=taskById(o.task)?.title||'Упражнение';
  if(!isTargetClassification(o.task)||!o.target)return title;

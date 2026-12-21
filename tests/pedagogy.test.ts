@@ -48,3 +48,21 @@ test('В режиме одного места звука исключаются 
  assert.equal(generateExerciseWords([word],o).length,1);
  assert.equal(generateExerciseWords([word],{...o,singlePosition:true}).length,0);
 });
+
+import {contrastSide,contrastOptions} from '../src/settings/attributes.ts';
+import {supported,parentTask} from '../src/settings/pedagogy.ts';
+test('Фигуры по числу углов. Круг и пятиугольник не входят в четвёрки',()=>{
+ const rows=generateExerciseWords([],{task:'figure-rule',game:'maze',geometry:'four'});
+ assert.deepEqual(rows.filter(w=>w.exercise?.expected).map(w=>w.label).sort(),['квадрат','прямоугольник','ромб','трапеция'].sort());
+ const corners=generateExerciseWords([],{task:'figure-rule',game:'maze',geometry:'angles'});
+ assert.deepEqual(corners.filter(w=>!w.exercise?.expected).map(w=>w.label),['круг','овал']);
+ assert.equal(parentTask('figure-rule',''),parentTask('figure-name',''));
+});
+test('Дифференциация требует противопоставления, судоку не проверяет арифметику',()=>{
+ assert.equal(contrastSide(['с','ш'],'с-ш'),0);
+ assert.equal(contrastSide(['к'],'с-ш'),0);
+ assert.equal(contrastSide(['ш'],'с-ш'),-1);
+ assert.ok(contrastOptions(['сом','осы','нос','шар'].map(w=>({phonemes:[...w]})),3).includes('с-ш'));
+ assert.ok(!supported('sudoku',{learning:{mode:'math'}} as TaskPreset));
+ for(const game of ['eye','domino'])assert.ok(supported(game,{learning:{mode:'any'},perception:'outline'} as TaskPreset));
+});
