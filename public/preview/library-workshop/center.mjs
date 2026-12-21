@@ -1,0 +1,88 @@
+const hub=document.querySelector('#hub'), lib=document.querySelector('#libraryPane');
+const repo='https://github.com/afevina-lab/zabavograd-demo';
+const states={ok:'Набор проверен',menu:'В меню',gap:'Нет набора или пути',fail:'Ошибка',plan:'В резерве',off:'Вне механики'};
+const signs={ok:'✓',menu:'○',gap:'!',fail:'×',plan:'◇',off:'–'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const full=s=>new URL('../../'+s,location.href).href;
+const get=async path=>{const r=await fetch(full(path),{cache:'no-store'});if(!r.ok)throw Error(path+' · HTTP '+r.status);return r.json()};
+const tile=(href,title,hint,num='')=>'<a class="tile" href="'+esc(href)+'">'+(num!==''?'<strong>'+num+'</strong>':'')+'<b>'+esc(title)+' ↗</b><small>'+esc(hint)+'</small></a>';
+const legend=()=>'<div class="line">'+Object.keys(states).map(k=>'<span class="tag '+k+'">'+signs[k]+' '+states[k]+'</span>').join('')+'</div>';
+const link=(url,title)=>'<a target="_blank" rel="noopener" href="'+esc(url)+'">'+esc(title)+' ↗</a>';
+const dialog=document.createElement('dialog');dialog.id='hubDialog';document.body.append(dialog);
+let data,release,error,keys=[],issues=[],tools=[],route,selected='',query='',area='',filter='';
+function cell(row,key){return row.cells[key]||{state:'off',reason:'Правила реестра или фильтр сцены не предлагают эту комбинацию.'}}
+function inspect(row,key){
+ const c=cell(row,key);
+ dialog.innerHTML='<form method="dialog"><button style="float:right">Закрыть</button></form><small>'+esc(data.names[key])+'</small><h2>'+esc(row.title)+'</h2><b>'+states[c.state]+'</b><p>'+esc(c.reason)+'</p>'+
+ (c.n!=null?'<p>'+ (c.unique!=null?'Элементов '+c.n+' · уникальных пар '+c.unique+' · групп '+c.groups:'Тем '+c.n)+'</p>':'')+
+ (c.sample?.length?'<p>Примеры<br>'+esc(c.sample.join(' • '))+'</p>':'')+
+ (row.requires.length?'<p>Поля библиотеки<br>'+esc(row.requires.join(', '))+'</p>':'')+
+ (c.path?'<p>Путь в каталоге<br>'+esc(c.path.split('/').join(' → '))+'</p>':'')+
+ '<small>'+esc(row.id)+'</small><p>'+link(full('?game='+key),'Открыть настройки игры')+'</p>';
+ dialog.showModal();
+}
+function overview(){
+ const count=k=>data.rows.filter(r=>r.cells[k]?.state==='ok').length;
+ const active=data.rows.filter(r=>Object.values(r.cells).some(c=>['ok','menu'].includes(c.state))).length;
+ return '<h1>Обзор проекта</h1><p>Забавоград · '+keys.length+' игр · '+(release?link(repo+'/commit/'+release.source_commit,'Версия '+release.source_commit.slice(0,8)):'Нет сведений о выпуске')+'</p>'+
+ '<div class="grid">'+tile('#catalog','Словарные записи',data.illustrated+' с иллюстрациями в игровой выгрузке',data.words)+tile('#audit','Задачи в каталогах','Хотя бы в одной игре',active+' / '+data.rows.length)+tile('#quality','Требуют внимания','Пробелы и ошибки проверки',issues.length)+tile('#tools','Мастерские','Все инструменты проекта',tools.length+1)+'</div>'+
+ '<section class="panel"><h2>Покрытие по играм</h2><p>Зелёный показывает проверенные наборы, синий — доступные настройки. Шкала охватывает все '+data.rows.length+' задач, включая резерв и несовместимые.</p>'+
+ keys.map(k=>{const n=count(k),m=data.rows.filter(r=>r.cells[k]?.state==='menu').length;
+ return '<div class="bar"><a href="#audit/'+k+'">'+esc(data.names[k])+'</a><div class="track"><span class="ok" style="width:'+100*n/data.rows.length+'%"></span><span class="menu" style="width:'+100*m/data.rows.length+'%"></span></div><b>'+n+' + '+m+'</b></div>'}).join('')+'</section>'+
+ '<div class="grid">'+tile('#review','На проверку','Слова, связи и изображения')+tile('#speech','Генератор речи','Словосочетания и предложения')+tile('#stats','Статистика','Заполнение редакторской библиотеки')+tile(repo+'/blob/main/outputs/IDEAS.md','Планы проекта','Идеи и направления развития')+'</div>';
+}
+const opts=(entries,v)=>entries.map(([key,title])=>'<option value="'+esc(key)+'" '+(key===v?'selected':'')+'>'+esc(title)+'</option>').join('');
+function audit(){
+ hub.innerHTML='<h1>Педагогический аудит</h1><p>Матрица покрытия задач · нажмите ячейку, чтобы увидеть материал и путь к заданию.</p><div class="line"><input id="hubFind" aria-label="Поиск задачи" placeholder="Название или код задачи"><select id="hubArea" aria-label="Направление">'+opts([['','Все направления'],...[...new Set(data.rows.map(r=>r.area))].map(a=>[a,a])],area)+'</select><select id="hubGame" aria-label="Игра">'+opts([['','Все игры'],...Object.entries(data.names)],selected)+'</select><select id="hubFilter" aria-label="Статус">'+opts([['','Все статусы'],...Object.entries(states)],filter)+'</select><button id="hubReset">Сбросить</button></div>'+legend()+'<div id="matrix"></div><p>Проверяется один стандартный набор на сочетание. Отметка «В меню» подтверждает доступ к настройке. Для судоку и трёх игр со сценами учитывается фильтр общего каталога. Темы объединены в одну строку.</p>';
+ const find=hub.querySelector('input');find.value=query;
+ function render(){
+ const games=selected?[selected]:keys;
+ const rows=data.rows.filter(r=>(!area||area===r.area)&&[r.title,r.area,r.id].join(' ').toLowerCase().includes(query.trim().toLowerCase())&&(!filter||games.some(k=>cell(r,k).state===filter)));
+ const box=hub.querySelector('#matrix');
+ box.innerHTML='<p aria-live="polite">Показано задач — '+rows.length+' из '+data.rows.length+'</p>'+(rows.length?'<div class="viewport"><table><thead><tr><th>Задача</th>'+games.map(k=>'<th>'+esc(data.names[k])+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr><th scope="row">'+esc(r.title)+'<br><small>'+esc(r.area)+'</small></th>'+games.map(k=>{const c=cell(r,k);return '<td><button class="'+c.state+'" data-i="'+i+'" data-game="'+k+'" aria-label="'+esc([r.title,data.names[k],states[c.state]].join(' · '))+'">'+signs[c.state]+' '+(c.n??'')+'</button></td>'}).join('')+'</tr>').join('')+'</tbody></table></div>':'Совпадений нет. Измените условия поиска.');
+ box.onclick=e=>{const b=e.target.closest('button');if(b)inspect(rows[b.dataset.i],b.dataset.game)};
+ }
+ find.oninput=()=>{query=find.value;render()};
+ const [a,g,f]=hub.querySelectorAll('select');
+ a.onchange=()=>{area=a.value;render()};g.onchange=()=>{selected=g.value;history.replaceState(null,'','#audit'+(selected?'/'+selected:''));render()};f.onchange=()=>{filter=f.value;render()};
+ hub.querySelector('#hubReset').onclick=()=>{query=area=filter=selected='';history.replaceState(null,'','#audit');audit()};
+ render();
+}
+function quality(){
+ const pairs=data.rows.flatMap(r=>Object.values(r.cells)).filter(c=>c.state==='ok');
+ const repeated=pairs.filter(c=>c.unique<c.n);
+ hub.innerHTML='<h1>Контроль качества</h1><p>Снимок сборки '+esc(data.revision.slice(0,12))+' · '+link(repo+'/actions/workflows/visual-publish.yml','Проверки GitHub Actions')+'</p><div class="grid">'+tile('#audit','Наборы прошли проверку','По правилам генератора',pairs.length)+tile('#audit','Пробелы и ошибки','Совместимые сочетания',issues.length)+tile('#stats','Без иллюстраций','В игровой выгрузке',data.words-data.illustrated)+tile('#review','Наборы с повторами','Совпадают опора и ответ',repeated.length)+'</div><section class="panel"><h2>Что проверить</h2>'+
+ (issues.length?issues.map(([r,k],i)=>'<div class="issue"><b>'+esc(r.title)+'</b> · '+esc(data.names[k])+' · '+esc(r.cells[k].reason)+'<button data-index="'+i+'">Подробнее</button></div>').join(''):'Ошибок и пробелов среди проверяемых сочетаний не найдено.')+'</section><p>Проверяются наличие материала, структура пар, достаточность набора для механики и доступность в каталоге. Повтор пары сам по себе допустим. Смысловую однозначность, все комбинации фильтров и прохождение раунда этот отчёт не подтверждает.</p><button id="hubReload">Обновить отчёт</button>';
+ hub.querySelectorAll('[data-index]').forEach(b=>b.onclick=()=>inspect(...issues[b.dataset.index]));hub.querySelector('#hubReload').onclick=load;
+}
+function show(){
+ const [page,key]=location.hash.slice(1).split('/');
+ route=page||'overview';
+ if(route==='otherReview')route='review';
+ const library=['catalog','review','stats','speech'].includes(route);
+ lib.hidden=!library;hub.hidden=library;
+ document.querySelectorAll('#hubNav a:not(.brand)').forEach(a=>{if(a.hash==='#'+(library&&route!=='speech'?'catalog':route))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(library){lib.querySelector('[data-tab="'+route+'"]').click();return}
+ if(route==='tools'){
+ const t=tools[Number(key)];
+ hub.innerHTML=t?'<div class="line"><a href="#tools">← Все мастерские</a>'+link(full(t.path),'В отдельном окне')+'</div><iframe title="'+esc(t.title)+'" src="'+esc(full(t.path))+'"></iframe>':'<h1>Мастерские</h1><div class="grid">'+tile('#catalog','Библиотека','Каталог, статистика и проверка')+tools.map((t,i)=>tile('#tools/'+i,t.title,'Открыть в центре')).join('')+'</div>';return
+ }
+ if(!data){hub.innerHTML=error?'<h2>Отчёт недоступен</h2><p>'+esc(error)+'</p><button>Повторить</button>':'Загружаем сводку…';if(error)hub.querySelector('button').onclick=load;return}
+ if(route==='audit'){selected=keys.includes(key)?key:'';audit()}
+ else if(route==='quality')quality();
+ else hub.innerHTML=overview();
+}
+lib.querySelector('.tabs').addEventListener('click',e=>{if(e.target.dataset.tab)history.replaceState(null,'','#'+e.target.dataset.tab)});
+window.addEventListener('hashchange',show);
+async function load(){
+ error='';data=null;show();
+ try{
+ const [d,r]=await Promise.all([get('task-catalogs/audit.json'),get('release.json').catch(()=>null)]);
+ if(!d.rows?.length||!d.names||!d.revision)throw Error('Некорректный формат отчёта');
+ data=d;release=r;keys=Object.keys(d.names);
+ tools=[...d.workshops,{path:'workshop/index.html',title:'Мастерская сцен'}].filter((t,i,a)=>a.findIndex(v=>v.path===t.path)===i);
+ issues=d.rows.flatMap(row=>keys.filter(k=>['fail','gap'].includes(row.cells[k]?.state)).map(k=>[row,k]));
+ }catch(e){error=e.message;data=null}
+ show();
+}
+load();

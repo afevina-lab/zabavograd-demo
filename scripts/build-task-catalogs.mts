@@ -5,6 +5,73 @@ import {buildTaskPresets} from '../src/task-presets.ts';
 import {buildTaskCatalog} from '../src/settings/task-catalog.ts';
 import type {Word} from '../src/material-types.ts';
 import type {Mechanic} from '../src/exercise-types.ts';
+import {exerciseTasks,compatibleTask} from '../src/task-registry.ts';
+import {generateExerciseWords,validExercisePool} from '../src/exercise-generator.ts';
+import {sceneNames,acceptsSceneTask} from '../src/settings/sceneTasks.ts';
+import {presetPath} from '../src/settings/task-catalog.ts';
+import {existsSync} from 'node:fs';
+
+const extra=['sudoku',...Object.keys(sceneNames)];
+const names={memory:'Мемори',matching:'Соотнесение',sorting:'Сортировка',conveyor:'Конвейер',transformations:'Превращения',maze:'Лабиринт',sudoku:'Судоку',...sceneNames};
+const reserves:Record<string,string>={'schema-coloring':'Раскрашивание схем','adjective-agreement':'Согласование прилагательных','verb-forms':'Формы глагола','ordinal-count':'Порядковый счёт','number-sequence':'Числовой ряд'};
+type Cell={state:string,reason:string,n?:number,unique?:number,groups?:number,sample?:string[],path?:string};
+const rows=new Map<string,{title:string,area:string,requires:string[],cells:Record<string,Cell>}>();
+function row(id:string,title:string,area:string,requires:string[]=[]){
+ if(!rows.has(id))rows.set(id,{title,area,requires,cells:{}});
+ return rows.get(id)!;
+}
+function audit(game:Mechanic,presets:ReturnType<typeof buildTaskPresets>,tree:ReturnType<typeof buildTaskCatalog>){
+ const paths=new Map<string,string>();
+ function visit(node:typeof tree){
+  const p=node.preset;
+  if(p && !node.unavailableReason){
+   const key=p.learning.exercise?.task||p.id;
+   if(!paths.has(key))paths.set(key,node.id);
+  }
+  node.children.forEach(visit);
+ }
+ visit(tree);
+ const targets=game==='memory'?[game,...extra]:[game];
+ for(const t of exerciseTasks){
+  const r=row(t.id,reserves[t.id]||t.title,t.module,t.requires);
+  const preset=presets.find(p=>p.id==='exercise:'+t.id);
+  for(const key of targets){
+   if(t.status!=='available'){r.cells[key]={state:'plan',reason:'Задача в резерве реестра'};continue}
+   if(key!==game){
+    if(preset&&acceptsSceneTask(key,preset))r.cells[key]={state:'menu',reason:'Допускается фильтром сцены',path:paths.get(t.id)};
+    continue;
+   }
+   if(!compatibleTask(t.id,game))continue;
+   const opts=preset?.learning.exercise;
+   if(!opts){r.cells[key]={state:'gap',reason:'Для совместимой игры нет готового набора'};continue}
+   try{
+    const pool=generateExerciseWords(words,opts);
+    const unique=new Set(pool.map(w=>JSON.stringify([w.exercise?.prompt,w.exercise?.response]))).size;
+    const valid=pool.every(w=>w.exercise?.prompt&&w.exercise.response)&&validExercisePool(pool,game);
+    const path=paths.get(t.id);
+    r.cells[key]={state:valid?(path?'ok':'gap'):'fail',reason:!valid?'Набор не прошёл правила игры':path?'Генератор собрал допустимый набор':'Есть материал, нет пути в дереве',n:pool.length,unique,groups:new Set(pool.map(w=>w.exercise?.group)).size,path,sample:[...new Set(pool.map(w=>w.label).filter(Boolean))].slice(0,4)};
+   }catch(e){r.cells[key]={state:'fail',reason:String(e).slice(0,160)}}
+  }
+ }
+ for(const p of presets.filter(p=>p.id.startsWith('setup:')||p.id.startsWith('category:'))){
+  const topic=p.id.startsWith('category:');
+  const r=row(topic?'topics':p.id,topic?'Слова по лексической теме':p.title,topic?'Окружающий мир':presetPath(p)[0]);
+  for(const k of targets){
+   if(!acceptsSceneTask(k,p)||!paths.has(p.id))continue;
+   const prev=r.cells[k];
+   r.cells[k]={state:'menu',reason:topic?'Тем в каталоге':'Доступна настройка материала',n:topic?(prev?.n||0)+1:undefined,path:topic?'Окружающий мир':paths.get(p.id)};
+  }
+ }
+}
+function writeAudit(){
+ const workshops=['preview',''].flatMap(dir=>readdirSync(join('public',dir),{withFileTypes:true}).filter(e=>e.isDirectory()&&/workshop|studio|editor|review/.test(e.name)&&e.name!=='library-workshop').flatMap(e=>{
+ const path=join(dir,e.name,'index.html'),file=join('public',path);
+ return existsSync(file)?[{path,title:readFileSync(file,'utf8').match(/<title>([^<]+)/i)?.[1]||e.name}]:[];
+ }));
+ const report={revision,names,workshops,words:words.length,illustrated:words.filter(w=>w.variants?.length).length,rows:[...rows].map(([id,r])=>({id,...r}))};
+ writeFileSync(join(out,'audit.json'),JSON.stringify(report));
+}
+
 const games:Mechanic[]=['memory','matching','sorting','conveyor','transformations','maze'];
 const input=readFileSync('public/library.json');
 const hash=createHash('sha256').update(input).update(readFileSync('scripts/build-task-catalogs.mts'));
@@ -13,13 +80,16 @@ sources('src');
 const revision=hash.digest('hex'),out='public/task-catalogs';
 mkdirSync(out,{recursive:true});
 function current(game:Mechanic){try{return JSON.parse(readFileSync(join(out,game+'.json'),'utf8')).revision===revision}catch{return false}}
-if(games.every(current)){console.log('Task catalogs already current');process.exit(0)}
+if(games.every(current)&&existsSync(join(out,'audit.json'))){console.log('Task catalogs already current');process.exit(0)}
 const words=JSON.parse(input.toString()) as Word[];
 for(const game of games){const started=performance.now(),presets=buildTaskPresets(words,game),tree=buildTaskCatalog(presets,words,game);
  // Navigation artwork needs only the rendering fields, not grammatical facts,
  // image-linked relations or editorial context. Preserve all preset conditions.
  function compact(node:typeof tree){if(node.picture){const {id,src,bounds}=node.picture.image;node.picture={label:node.picture.label,image:{id,src,...(bounds?{bounds}:{})}};}node.children.forEach(compact);}
+ audit(game,presets,tree);
  compact(tree);
  const payload=JSON.stringify({schema:1,game,revision,presets,tree});
  writeFileSync(join(out,game+'.json'),payload);console.log('Task catalog '+game+': '+presets.length+' presets, '+Buffer.byteLength(payload)+' bytes, '+Math.round(performance.now()-started)+' ms');
 }
+
+writeAudit();

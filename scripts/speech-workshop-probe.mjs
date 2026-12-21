@@ -18,7 +18,15 @@ export async function verifySpeechWorkshop(api,width,height){
  try{
   await cmd('Page.navigate',{url:origin+'preview/library-workshop/index.html'});
   await until("!!document.querySelector('[data-tab=speech]')&&document.querySelector('#source').textContent.includes('записей')",30000);
-  await evaluate("document.querySelector('[data-tab=speech]').click()");
+  await until("!!document.querySelector('#hub .bar')",15000);
+  await evaluate("location.hash='audit'");
+  await until("!!document.querySelector('#matrix button.ok')");
+  assert(await evaluate("document.documentElement.scrollWidth<=innerWidth+2"),'Audit page overflow');
+  await evaluate("document.querySelector('#matrix button.ok').click()");
+  await until("document.querySelector('#hubDialog').open");
+  await evaluate("document.querySelector('#hubDialog').close();location.hash='quality'");
+  await until("!!document.querySelector('#hubReload')");
+  await evaluate("location.hash='speech'");
   await until("!document.querySelector('#speechGenerate').disabled&&document.querySelector('#speechSounds button')",30000);
   assert(await evaluate("document.querySelector('#speechSource').textContent.includes('Редакторский кандидат')"),'Expanded candidate failed to load');
   await evaluate("(()=>{const e=document.querySelector('#speechMax');e.value='2';e.dispatchEvent(new Event('input'));document.querySelector('#speechLimit').value='20';document.querySelector('#speechGenerate').click()})()");
