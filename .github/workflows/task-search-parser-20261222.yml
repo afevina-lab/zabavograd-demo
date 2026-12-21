@@ -1,0 +1,79 @@
+name: Task search logical parser
+on:
+  push:
+    paths:
+      - '.github/workflows/task-search-parser-20261222.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Generate parser candidate
+        run: |
+          mkdir -p candidate
+          cat > candidate/task-query.mjs <<'EOF'
+          // Syntax layer only: AND retains mandatory group coverage.
+          export function parseTaskQuery(input) {
+            const tokens = input.toLowerCase().replaceAll('ё','е').replaceAll('’',"'").match(/[а-яa-z0-9]+(?:['-][а-яa-z0-9]*)?|[(),]/gu) || [];
+            let i=0;
+            const peek=()=>tokens[i];
+            const or=new Set(['или','либо','or']);
+            const and=new Set(['и','также','and',',']);
+            const not=new Set(['не','без','кроме','not']);
+            function atom(){
+              if(not.has(peek())){i++;return {op:'not',child:atom()};}
+              if(peek()==='('){i++;const child=expr();if(peek()!==')')throw Error('Незакрытая группа');i++;return child;}
+              const terms=[];
+              while(i<tokens.length&&!or.has(peek())&&!and.has(peek())&&!not.has(peek())&&!['(',')'].includes(peek()))terms.push(tokens[i++]);
+              if(!terms.length)throw Error('Ожидалось условие');
+              return {op:'term',text:terms.join(' ')};
+            }
+            function conjunction(){
+              const children=[atom()];
+              while(i<tokens.length&&peek()!==')'&&!or.has(peek())){
+                if(and.has(peek()))i++;
+                children.push(atom());
+              }
+              return children.length===1?children[0]:{op:'and',children};
+            }
+            function expr(){
+              const children=[conjunction()];
+              while(or.has(peek())){i++;children.push(conjunction());}
+              return children.length===1?children[0]:{op:'or',children};
+            }
+            if(!tokens.length)return null;
+            const result=expr();
+            if(i!==tokens.length)throw Error('Неожиданный токен');
+            return result;
+          }
+          EOF
+          cat > candidate/task-query.test.mjs <<'EOF'
+          import test from 'node:test';
+          import assert from 'node:assert/strict';
+          import {parseTaskQuery as parse} from './task-query.mjs';
+          test('multiple mandatory conditions and exclusion',()=>{
+            const q=parse('1 и 2 и 3 не 4');
+            assert.equal(q.op,'and');
+            assert.deepEqual(q.children.map(x=>x.op),['term','term','term','not']);
+          });
+          test('explicit alternatives and grouping',()=>{
+            const q=parse('(овощи или фрукты) и звук р');
+            assert.equal(q.op,'and');
+            assert.equal(q.children[0].op,'or');
+          });
+          test('topic conjunction remains mandatory',()=>{
+            assert.equal(parse('овощи и фрукты').op,'and');
+          });
+          test('invalid input',()=>assert.throws(()=>parse('р и')));
+          EOF
+          node --test candidate/task-query.test.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: task-query-parser-candidate
+          path: candidate/
