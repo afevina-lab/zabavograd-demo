@@ -13,7 +13,7 @@
     "entries/shared": 32,
     "relations": 32
   },
-  "source_sha256": "772f0ba3c15c294b43a57f503cb87bc6f992aef57595b5d3e3d51e6e8a8c89f2",
+  "source_sha256": "5795e523f05992472a8d726cd20aade478b3c3872ce86d359120e510114fdf99",
   "top_keys": [
     "schema_version",
     "model",
@@ -32,7 +32,7 @@
     "service_sections",
     "riddle_catalog"
   ],
-  "entries": 4734,
+  "entries": 4735,
   "relations": 4615,
   "categories": 314,
   "files": {
@@ -45,8 +45,8 @@
       "bytes": 51377
     },
     "entry-order.json": {
-      "sha256": "484f6e1c958454169afb81f4f343b6d8bb6d663b09dbc88596701c6ceca0f051",
-      "bytes": 1350651
+      "sha256": "4e19e2b120372668aa76b9ee4d0116a77b72f358cf502f13257e5536f838343a",
+      "bytes": 1350818
     },
     "relation-order.json": {
       "sha256": "9ad4a3b93b3a3b9070257fa7855e5c59d562389672ea7a0c1fffcea7a3e4e62f",
@@ -285,8 +285,8 @@
       "bytes": 439208
     },
     "entries/core/1a.json": {
-      "sha256": "0216a8e5d7e04aa481304331948cf3f115d6d32125ae95bdeb29a34a4b9466ed",
-      "bytes": 470388
+      "sha256": "c4e8b60ffa2e1c01befab020effb2324e95c7b6610911da04461c099a6562b1c",
+      "bytes": 470652
     },
     "entries/core/1b.json": {
       "sha256": "5da7c212cb11cf9ecb457ecd845d62ef7a8b5cc4e81b4d62972d2bae0f6fd261",
@@ -365,8 +365,8 @@
       "bytes": 45048
     },
     "entries/illustrations/0e.json": {
-      "sha256": "c21dc6041834aed5c67e6e0c8fd24634ceb6dd394b944d5ce54776e890ed6189",
-      "bytes": 35431
+      "sha256": "3e151d90000a603aa2fa8ce02740b2f12ff0900ff1cc9d27f915a2c20f98fbad",
+      "bytes": 35363
     },
     "entries/illustrations/0f.json": {
       "sha256": "19e11554c1d9f76462baff861d174fc12895cef8440af04cfc2f637af2a8ffe6",
@@ -413,12 +413,12 @@
       "bytes": 34420
     },
     "entries/illustrations/1a.json": {
-      "sha256": "5b29f9ae4f7284d5fa83a322cad5f33b18fc24643ea21147df5ae7e215f9118a",
-      "bytes": 44898
+      "sha256": "09df23c72fe77a696603486bedb2ff94572915f2d3196a89ae11673fdcb3e8bc",
+      "bytes": 44969
     },
     "entries/illustrations/1b.json": {
-      "sha256": "04c1e97376ed616d2c15284846c0fe370fbd39fc1c4c2f0d7afdcce46a84dc24",
-      "bytes": 35190
+      "sha256": "359c5bd47f78e14b69e7026e666c5505257984b33decab9ea7a4a4c9c9b7db2e",
+      "bytes": 35122
     },
     "entries/illustrations/1c.json": {
       "sha256": "8c089460316e9d2b926af420ea9e1cd4cf82a35dde118f8e1f39fecee726d1c6",
@@ -797,8 +797,8 @@
       "bytes": 679489
     },
     "entries/morphology/1a.json": {
-      "sha256": "58ab5c1155d0ce1313ce6d9e57fe3a0458778bd8dd211072992d0125ef682457",
-      "bytes": 866198
+      "sha256": "133422fb083d8681c1b5442525c4ea04c9ad8506027e35a08b5b098d8311bede",
+      "bytes": 866283
     },
     "entries/morphology/1b.json": {
       "sha256": "335c8dba00680cd9f5a2e62e8ae1d45dee16bacaa1fd694ee0162503024672d1",
@@ -925,8 +925,8 @@
       "bytes": 106656
     },
     "entries/phonetics/1a.json": {
-      "sha256": "65b2b9856f47ab064762e0872b0456d67e112d1bc7d2f9608e24a161cc4092f8",
-      "bytes": 120380
+      "sha256": "34385e30b717dde7d571086f5df54aceae20922db94b62d3ce20b2b1bf9a0439",
+      "bytes": 120658
     },
     "entries/phonetics/1b.json": {
       "sha256": "755e285a48f60cdb5a5568e015f632b0e435180cfef8144d188cf93096898a5c",
