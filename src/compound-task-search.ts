@@ -169,11 +169,39 @@ if(conditions<2&&!explicitMode)return null;
  }
  return result;
 }
+export function catalogSorting(query:string,words:Word[],presets:TaskPreset[],accept:(p:TaskPreset)=>boolean):TaskPreset[]{
+ const input=norm(query);
+ const range=input.match(/(?:до|в пределах)\s*(\d+)$/u);
+ const limit=range?Number(range[1]):undefined;
+ const body=range?input.slice(0,range.index).trim():input;
+ const tokens=body.split(/\s+/u).filter(t=>t!=='и');
+ const results:TaskPreset[]=[];
+ for(const base of presets.filter(p=>p.sorting&&p.sorting.length>=2&&accept(p))){
+  const groups=base.sorting!;
+  const selected:typeof groups=[];
+  let i=0;
+  while(i<tokens.length){
+   const g=groups.filter(g=>!selected.includes(g)).sort((a,b)=>b.name.length-a.name.length).find(g=>{
+    const name=norm(g.name).split(/\s+/u);
+    return name.every((t,j)=>tokens[i+j]===t);
+   });
+   if(!g)break;
+   selected.push(g);i+=norm(g.name).split(/\s+/u).length;
+  }
+  if(i!==tokens.length||selected.length<2)continue;
+  if(limit!==undefined&&(!Number.isInteger(limit)||limit<1||limit>1000||selected.some(g=>!g.learning.exercise||!['composition','neighbors','comparison','parity','number-quantity'].includes(g.learning.exercise.task))))continue;
+  const sorting=selected.map(g=>({...g,count:3,learning:limit===undefined?g.learning:{...g.learning,exercise:{...g.learning.exercise!,limit,limitManual:true}}}));
+  try{const pools=sortingPools(words,sorting.map(g=>({...g,filters:g.filters||defaultFilters,edited:[]})),[],base.presentation==='pictures');makeSorting(pools,sorting.map(g=>g.count),()=>0.5);}catch{continue;}
+  const p:TaskPreset={...base,id:'catalog-sorting:'+base.id+':'+input,title:'Сортировка · '+sorting.map(g=>g.name).join(' / '),description:base.title+' · '+query,sorting,count:sorting.length*3};
+  if(accept(p))results.push(p);
+ }
+ return results;
+}
 export function suggestCompoundTasks(query:string,words:Word[],presets:TaskPreset[],accept:(p:TaskPreset)=>boolean,game:Mechanic):TaskPreset[]|null{
  const exact=compoundTasks(query,words,presets,accept,game);
  const input=norm(query);
  const tail=input.match(/(?:^|\s)([а-я0-9']+)$/u)?.[1];
- const candidates:TaskPreset[]=[...(exact||[])];
+ const candidates:TaskPreset[]=[...(exact||[]),...(game==='sorting'?catalogSorting(query,words,presets,accept):[])];
  if(tail&&tail.length>=2){
   const names=[...new Set(presets.flatMap(p=>[norm(p.title),...(p.sorting||[]).map(g=>norm(g.name))]))];
   for(const name of names.filter(n=>n.startsWith(tail)&&n!==tail).slice(0,8)){
