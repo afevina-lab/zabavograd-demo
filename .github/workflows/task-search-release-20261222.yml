@@ -1,0 +1,19 @@
+name: Confirm search release source
+on:
+  push:
+    paths:
+      - '.github/workflows/task-search-release-20261222.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm integrated search source
+        run: |
+          grep -q soundPosition src/query-constraints.ts
+          grep -q soundCluster src/query-constraints.ts
+          grep -q structureType src/query-constraints.ts
+          git log -1 --oneline
