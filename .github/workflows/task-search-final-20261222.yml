@@ -1,0 +1,115 @@
+name: Task search final runtime gate
+on:
+  push:
+    paths:
+      - '.github/workflows/task-search-final-20261222.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  runtime:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-package-lock
+      - name: Assemble candidate and runtime constraint adapter
+        run: |
+          mkdir -p candidate
+          python - <<'PY'
+          from pathlib import Path
+          for stage,name in [('parser','task-query'),('semantics','task-semantics'),('compose','task-compose'),('material','task-material')]:
+              source=Path(f'.github/workflows/task-search-{stage}-20261222.yml').read_text()
+              code=source.split(f"cat > candidate/{name}.mjs <<'EOF'\n",1)[1].split('\n          EOF',1)[0]
+              Path(f'candidate/{name}.mjs').write_text('\n'.join(line[10:] for line in code.splitlines())+'\n')
+          p=Path('src/learning.ts')
+          s=p.read_text().replace('export type Learning={','export type Learning={queryConstraint?:QueryConstraint;')
+          s="import {queryMatches,queryBalancedPick,type QueryConstraint} from './query-constraints.ts';\n"+s
+          s=s.replace('const candidates=source.filter(w=>selected(w)', 'const candidates=source.filter(w=>(!l.queryConstraint||queryMatches(w,l.queryConstraint,l))&&selected(w)')
+          s=s.replace(' const eligible=pool.filter(withinMaterialLevel),level=materialLevel(l);',' const eligible=pool.filter(withinMaterialLevel),level=materialLevel(l);\n if(l.queryConstraint)return queryBalancedPick(eligible,count,l.queryConstraint,l,rng);')
+          p.write_text(s)
+          PY
+          cat > src/query-constraints.ts <<'EOF'
+          import type {Word} from './material-types.ts';
+          import {matchesSound,containsExcludedSound,type Learning} from './learning.ts';
+          import {matchesTopicSelection} from './settings/topic-navigation.ts';
+          export type QueryConstraint={kind:'and'|'or';children:QueryConstraint[]}|{kind:'not';child:QueryConstraint}|{kind:'topic';paths:string[]}|{kind:'sound'|'letter';value:string}|{kind:'syllableCount';value:number}|{kind:'coverage';children:QueryConstraint[]};
+          export function queryMatches(w:Word,q:QueryConstraint,l:Learning):boolean{
+            switch(q.kind){
+              case 'and':return q.children.every(c=>queryMatches(w,c,l));
+              case 'or':case 'coverage':return q.children.some(c=>queryMatches(w,c,l));
+              case 'not':return q.child.kind==='sound'?!!w.phonemes&&!containsExcludedSound(w,q.child.value):!queryMatches(w,q.child,l);
+              case 'topic':return matchesTopicSelection(w.categories,q.paths,true);
+              case 'sound':return matchesSound(w,q.value,l);
+              case 'letter':return w.label.toLowerCase().includes(q.value);
+              case 'syllableCount':return w.syllableCount===q.value;
+            }
+          }
+          export function queryBalancedPick(pool:Word[],count:number,q:QueryConstraint,l:Learning,rng:()=>number):Word[]{
+            const eligible=pool.filter(w=>queryMatches(w,q,l));
+            const coverage=q.kind==='coverage'?[q]:q.kind==='and'?q.children.filter(c=>c.kind==='coverage'):[];
+            const groups=coverage.reduce<QueryConstraint[][]>((a,c)=>a.flatMap(g=>c.children.map(x=>[...g,x])),[[]]);
+            const slots=Array.from({length:count},(_,i)=>groups[i%groups.length]);
+            if(count<groups.length)throw Error('Недостаточно карточек для всех групп');
+            const owners=new Map<string,number>(),assigned=new Map<number,Word>();
+            const shuffled=eligible.map(w=>({w,r:rng()})).sort((a,b)=>a.r-b.r).map(x=>x.w);
+            function allocate(i:number,seen:Set<string>):boolean{
+              for(const w of shuffled){
+                const id=w.formOf??w.id;
+                if(seen.has(id)||!slots[i].every(c=>queryMatches(w,c,l)))continue;
+                seen.add(id);const old=owners.get(id);
+                if(old===undefined||allocate(old,seen)){owners.set(id,i);assigned.set(i,w);return true;}
+              }
+              return false;
+            }
+            for(let i=0;i<count;i++)if(!allocate(i,new Set()))throw Error('Недостаточно материала для всех условий');
+            return Array.from({length:count},(_,i)=>assigned.get(i)!);
+          }
+          EOF
+      - run: npm run build
+      - name: Full runtime library checks
+        run: |
+          cat > candidate/full-library.mjs <<'EOF'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {validateRuntimeLibrary} from '../src/library-loader.ts';
+          import {initialLearning,learningPool,balancedPick} from '../src/learning.ts';
+          import {defaultFilters} from '../src/model.ts';
+          import {topicIndex} from './task-semantics.mjs';
+          import {queryMatches} from '../src/query-constraints.ts';
+          const paths=['dist/library.json','public/library.json','library.json'];
+          let words;
+          for(const p of paths){try{words=validateRuntimeLibrary(JSON.parse(fs.readFileSync(p,'utf8')));break}catch{}}
+          assert(words?.length>1000,'Full runtime library required');
+          const index=topicIndex(words);
+          const topic=t=>({kind:'topic',paths:[...(index.get(t)||[])]});
+          const sound=value=>({kind:'sound',value});
+          const animal={kind:'and',children:[topic('животные'),sound('р'),{kind:'not',child:sound('л')},{kind:'syllableCount',value:3}]};
+          const food={kind:'and',children:[{kind:'coverage',children:[topic('овощи'),topic('фрукты')]},sound('р')]};
+          const alternative={kind:'or',children:[topic('овощи'),topic('фрукты')]};
+          for(const [name,q] of [['animal',animal],['food',food],['alternative',alternative]]){
+            for(const mode of ['lexical','reading','automation']){
+              const l={...initialLearning,mode,queryConstraint:q,contentKinds:['words'],sounds:mode==='automation'?['р']:[]};
+              const pool=learningPool(words,defaultFilters,l);
+              assert(pool.every(w=>queryMatches(w,q,l)));
+              let sample=[],reason='';
+              try{sample=balancedPick(pool,6,l)}catch(e){reason=e.message}
+              assert(sample.every(w=>queryMatches(w,q,l)));
+              if(name==='food'&&sample.length)for(const t of ['овощи','фрукты'])assert.equal(sample.filter(w=>queryMatches(w,topic(t),l)).length,3);
+              console.log(JSON.stringify({name,mode,library:words.length,pool:pool.length,sample:sample.map(w=>w.label),reason}));
+            }
+          }
+          EOF
+          node --experimental-strip-types candidate/full-library.mjs | tee candidate/full-library-report.jsonl
+      - run: npm test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-search-runtime-review
+          path: |
+            candidate/
+            src/query-constraints.ts
+            src/learning.ts
+            dist/
