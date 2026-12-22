@@ -1,0 +1,82 @@
+name: Integrate phonetic search parameters
+on:
+  push:
+    paths:
+      - '.github/workflows/task-search-position-20261222.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Bind position and cluster to target sound
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('src/query-constraints.ts')
+          s=p.read_text().replace("|{kind:'structureType';value:number}","|{kind:'soundPosition';sound:string;position:string}|{kind:'soundCluster';sound:string;value:boolean}|{kind:'structureType';value:number}")
+          s=s.replace("case 'structureType':","case 'soundPosition':return (w.sounds?.[q.sound]||[]).some(o=>o.position===q.position);\n    case 'soundCluster':return (w.sounds?.[q.sound]||[]).some(o=>Boolean(o.cluster||o.before||o.after)===q.value);\n    case 'structureType':")
+          p.write_text(s)
+          p=Path('src/compound-task-search.ts')
+          s=p.read_text()
+          s=s.replace("const peek=()=>tokens[i];","let lastSound:string|undefined;\n const peek=()=>tokens[i];")
+          marker="  if(not()){i++;return {kind:'not',child:atom()};}"
+          assert marker in s
+          s=s.replace(marker,"""  if(lastSound){
+           const phrase=tokens.slice(i,i+2).join(' ');
+           const positionLabels:Record<string,string>={'в начале':'начало','в середине':'середина','в конце':'конец'};
+           if(positionLabels[phrase]){
+            const label=positionLabels[phrase];
+            const positions=[...new Set(words.flatMap(w=>(w.sounds?.[lastSound!]||[]).map(o=>o.position)))];
+            const position=positions.find(p=>norm(p).startsWith(label.slice(0,4)));
+            if(!position)throw Error();
+            i+=2;conditions++;return {kind:'soundPosition',sound:lastSound,position};
+           }
+           if(['без стечения','со стечением','с стечением'].includes(phrase)){
+            i+=2;conditions++;return {kind:'soundCluster',sound:lastSound,value:phrase!=='без стечения'};
+           }
+          }
+          """+marker)
+          s=s.replace("i++;conditions++;return {kind:'sound',value:v};","i++;conditions++;lastSound=v;return {kind:'sound',value:v};")
+          p.write_text(s)
+          PY
+      - run: npm install --no-package-lock
+      - run: npm test
+      - run: npm run build
+      - name: Check phonetic constraints against canonical library
+        run: |
+          cat > position-check.mts <<'EOF'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          import {buildTaskPresets} from './src/task-presets.ts';
+          import {compoundTasks} from './src/compound-task-search.ts';
+          import {learningPool} from './src/learning.ts';
+          import {defaultFilters} from './src/model.ts';
+          const words=JSON.parse(readFileSync('public/library.json','utf8'));
+          const presets=buildTaskPresets(words,'memory');
+          for(const q of ['р в начале','р в конце','р без стечения','р со стечением']){
+           const rows=compoundTasks(q,words,presets,()=>true,'memory');
+           assert.ok(rows?.length,q);
+           for(const p of rows){
+            const pool=learningPool(words,p.filters||defaultFilters,p.learning);
+            assert.ok(pool.length>=p.count,q);
+            console.log(q,p.title,pool.length);
+           }
+          }
+          EOF
+          node --experimental-strip-types position-check.mts
+      - name: Persist verified changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/query-constraints.ts src/compound-task-search.ts
+          git diff --cached --quiet && exit 0
+          git commit -m "Bind phonetic position and cluster search to target sound"
+          git push origin HEAD:main
