@@ -12,7 +12,7 @@ async function drag(api,from,to){
  console.log('Drag target',await hit(b),await api.evaluate("document.querySelector('[data-card-dragging]')?.className"));
  await mouse('mouseReleased',b,0);
 }
-async function chooseSample(api,label){
+async function chooseSample(api,label,kind='lexical'){
  const {cmd,evaluate,until}=api;
  const trigger="document.querySelector('.scene-sample .v-face-trigger')";
  await until('!!'+trigger);
@@ -23,11 +23,15 @@ async function chooseSample(api,label){
  await until('!!('+choice+')');
  const entries=await evaluate("[...document.querySelectorAll('.scene-sample .v-face-menu:popover-open button')].map(e=>({label:e.textContent,disabled:e.getAttribute('aria-disabled')==='true',reason:e.title}))");
  const formats=['Картинка','Слово','Силуэт','Контур','Зашумлённое изображение','Слоговая схема','Звуковая схема','Число','Количество'];
+ if(kind==='lexical'){
  for(const label of formats)assert(entries.some(e=>e.label===label),'Missing shared format: '+label);
  for(const entry of entries.filter(e=>formats.includes(e.label)&&!['Картинка','Слово'].includes(e.label)))assert(entry.disabled&&entry.reason,'Unavailable format must have a reason: '+entry.label);
  await evaluate("[...document.querySelectorAll('.scene-sample .v-face-menu:popover-open button')].find(e=>e.textContent==='Зашумлённое изображение').click()");
  assert(await evaluate("!!document.querySelector('.scene-sample .v-face-menu:popover-open')"),'Disabled choice must not change the format or close the menu');
 
+ }else{
+ assert(entries.some(e=>e.label===label&&!e.disabled),'Missing numeric domino format: '+label);
+ }
  await evaluate(choice+'.click()');
  await until("!document.querySelector('.scene-sample .v-face-menu:popover-open')");
 }
@@ -123,7 +127,7 @@ export async function verifyWordGames(api){
  const math="[...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent==='Число — количество')";
  await until('!!('+math+')');await evaluate(math+'.click()');
  await until("document.querySelectorAll('.bone-sample .bone i').length===9");
- await chooseSample(api,'Цифры и точки');
+ await chooseSample(api,'Цифры и точки','numeric');
  await until("document.querySelectorAll('.bone-sample .v-game-copy').length===2&&document.querySelectorAll('.bone-sample i').length===6");
  // Long riddles and their answer must stay on the same row, inside the preview.
  await cmd('Page.navigate',{url:origin+'?game=matching'});
