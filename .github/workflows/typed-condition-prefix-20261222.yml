@@ -51,6 +51,14 @@ jobs:
           # Do not append unconfigured fallback presets after a compound interpretation succeeds.
           start=s.index('export function suggestCompoundTasks(')
           s=s[:start]+s[start:].replace('if(exact===null){','if(exact===null&&candidates.length===0){').replace("if(game==='sorting'&&exact===null){","if(game==='sorting'&&exact===null&&candidates.length===0){")
+          # Typed markers take precedence over task titles such as "Звуки · Чтение".
+          s=s.replace("  const t=peek();","  const t=peek();\n  if(/^звук(?:ом|а|и)?$/.test(t||'')){explicitSound=true;i++;const v=sound(peek());if(!soundSet.has(v))throw Error();i++;conditions++;lastSound=v;return {kind:'sound',value:v};}")
+          s=s.replace("const labels=[...new Set(names.map(norm))].map(name=>name.split(", "const labels=[...new Set(names.map(norm))].filter(name=>!name.includes('·')).map(name=>name.split(")
+          start=s.index('export function suggestCompoundTasks(')
+          head,tail=s[:start],s[start:]
+          tail=tail.replace(" const input=norm(query);"," const input=norm(query);\n const typedSound=input.split(/\\s+/u).some(t=>t.length>=2&&['звук','звуки','звука','звуком'].some(v=>v.startsWith(t)));")
+          tail=tail.replace("return candidates.length?[...new Map(candidates.map(p=>[p.id,p])).values()].slice(0,12):exact;","const valid=candidates.filter(p=>!typedSound||p.learning.mode!=='reading');return valid.length?[...new Map(valid.map(p=>[p.id,p])).values()].slice(0,12):typedSound?[]:exact;")
+          s=head+tail
           p.write_text(s)
           PY
       - run: npm install --no-package-lock
