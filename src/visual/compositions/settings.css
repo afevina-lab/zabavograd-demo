@@ -81,8 +81,9 @@
 .v-face-menu{position:fixed;width:max-content;text-shadow:none;-webkit-text-stroke:0;inset:auto;margin:0;padding:6px;border:1px solid var(--setup-edge);border-radius:14px;max-height:calc(100dvh - 16px);max-width:calc(100vw - 16px);background:var(--setup-paper);color:var(--setup-ink);box-shadow:0 6px 20px #21160544;font:750 15px/1.2 var(--v-font-display)}
 .v-face-menu>strong{display:block;white-space:nowrap;padding:6px 12px;font-size:14px;text-align:center;border-bottom:1px solid var(--setup-edge);margin-bottom:4px}
 .v-face-menu button{display:block;width:100%;padding:9px 13px;border:0;border-radius:9px;color:inherit;background:transparent;cursor:pointer;text-align:left;font:inherit}
+.v-face-menu button[aria-disabled=true]{opacity:.45;cursor:not-allowed}
 .v-face-menu button[aria-pressed=true]{background:var(--setup-accent);color:var(--setup-paper)}
-.v-face-menu button:not([aria-pressed=true]):is(:hover,:focus-visible){background:var(--setup-tint)}
+.v-face-menu button:not([aria-pressed=true],[aria-disabled=true]):is(:hover,:focus-visible){background:var(--setup-tint)}
 .v-sample[data-sample=memory] .v-card-surface:is(:hover,:has(.v-face-menu:popover-open)){transform:translate(-50%,-50%) translate(var(--lift,0%),-12%) scale(1.035);z-index:3}
 .v-sample:is([data-sample=matching],[data-sample=transformations]){gap:6%}
 .v-sample:is([data-sample=maze],[data-sample=sudoku]){gap:7%}

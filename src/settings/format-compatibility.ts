@@ -1,21 +1,43 @@
-import {formatOptions,type FormatId} from './format-registry.ts';
-import {taskById} from '../task-registry.ts';
+import {formatOptions,formatMaterial,lexicalFormats,type FormatId,type ExercisePresentation,exerciseFormats} from './format-registry.ts';
+import {exercisePresentations,isBinaryGame} from '../task-registry.ts';
 import {learningPool,type Learning} from '../learning.ts';
+import {includesSyllables} from '../reading.ts';
 import type {Word,Filters} from '../material-types.ts';
-export function compatibleFormats(l:Learning, supported:readonly FormatId[]):FormatId[]{
- const task=l.mode==='exercise'?taskById(l.exercise?.task||''):undefined;
- const allowed:readonly FormatId[]=task?task.presentations:l.mode==='math'?['word','number']:l.mode==='reading'?['word']:['image','word','outline','silhouette'];
+import {validExercisePool} from '../exercise-generator.ts';
+
+export function compatibleFormats(l:Learning,supported:readonly FormatId[]):FormatId[]{
+ const allowed:readonly FormatId[]=l.mode==='exercise'&&l.exercise?exercisePresentations(l.exercise):l.mode==='math'?['number']:includesSyllables(l)?['word']:lexicalFormats;
  return supported.filter(id=>allowed.includes(id));
 }
-export function formatMaterial(words:Word[],id:FormatId):Word[]{
- if(['image','outline','silhouette'].includes(id))return words.filter(w=>!!w.variants?.length);
- if(id==='sounds')return words.filter(w=>!!w.phonemes?.length);
- if(id==='syllables')return words.filter(w=>!!w.syllableCount);
- if(id==='number')return words.filter(w=>w.numericValue!==undefined);
- return words;
+
+export function materialFormatOptions(words:Word[],allowed:readonly FormatId[],minimum=1){
+ return formatOptions(allowed,id=>formatMaterial(words,id).length>=minimum);
 }
-export function taskFormatOptions(words:Word[],f:Filters,l:Learning,supported:readonly FormatId[],minimum=1){
+
+// Cache complete candidate configurations, not the currently displayed selection.
+// A topic, target, language, exclusion, difficulty or requested count changes the key.
+const cache=new WeakMap<Word[],Map<string,ReturnType<typeof formatOptions>>>();
+export function taskFormatOptions(words:Word[],f:Filters,l:Learning,supported:readonly FormatId[]=exerciseFormats,minimum=1){
+ const key=JSON.stringify([f,l,supported,minimum]);
+ let entries=cache.get(words);
+ if(!entries){entries=new Map();cache.set(words,entries);}
+ const previous=entries.get(key);if(previous)return previous;
  const allowed=compatibleFormats(l,supported);
- const pool=learningPool(words,f,l);
- return formatOptions(allowed,id=>!allowed.includes(id)||formatMaterial(pool,id).length>=minimum);
+ const options=formatOptions(allowed,id=>{
+  if(l.mode!=='exercise'||!l.exercise)return formatMaterial(learningPool(words,f,l),id).length>=minimum;
+  if(!isExercisePresentation(id))return false;
+  const exercise={...l.exercise,presentation:id};
+  const rows=learningPool(words,f,{...l,exercise});
+  // A sorting group's target deliberately limits it to one answer class.
+  if(exercise.game==='sorting'&&exercise.target)return rows.length>=minimum;
+  if(isBinaryGame(exercise.game)&&!exercise.target&&rows.every(w=>w.exercise?.expected===undefined))
+   return new Set(rows.map(w=>w.exercise?.group)).size>=2&&rows.length>=minimum;
+  return rows.length>=minimum&&validExercisePool(rows,exercise.game);
+ });
+ if(entries.size>=64)entries.clear();
+ entries.set(key,options);
+ return options;
 }
+function isExercisePresentation(id:FormatId):id is ExercisePresentation{return (exerciseFormats as readonly FormatId[]).includes(id);}
+
+export {exercisePresentations,resolveExercisePresentation} from '../task-registry.ts';

@@ -26,7 +26,7 @@ export function GameSample({boardOptions,boardChoices,navigationOptions,exercise
     onClick={e=>{e.preventDefault();e.stopPropagation();toggle()}}>{caption?<CaptionText>{label(w)}</CaptionText>:'+ подпись'}</button>
     :columns&&caption?<small><FitCopy game>{label(w)}</FitCopy></small>:caption&&<small><CaptionText>{label(w)}</CaptionText></small>}</>;
  }
- if(!first&&!cells?.length&&!columns&&exerciseOptions?.length)return <div className="v-sample" data-sample={game}><CardSurface className="v-sample-face"><SamplePicker name="Материал задания" options={exerciseOptions}/>Нет материала</CardSurface></div>;
+ if(!first&&!cells?.length&&!columns&&(exerciseOptions?.length||options?.length))return <div className="v-sample" data-sample={game}><CardSurface className="v-sample-face"><SamplePicker name="Материал задания" options={exerciseOptions||options||[]}/>Нет материала</CardSurface></div>;
  if(!first&&!cells?.length&&!columns)return <div className="v-sample">{text||'Выберите учебный материал'}</div>;
  const picker=(name:string,choices=options)=>{
   if(exerciseOptions&&name!=='Рубашка карточки')return <SamplePicker name="Материал задания" options={game==='sorting'&&options?[...options,...exerciseOptions.map((o,i)=>({...o,divider:i===0||o.divider}))]:exerciseOptions}/>;

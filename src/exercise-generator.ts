@@ -6,7 +6,7 @@ import type {Learning} from './learning.ts';
 import {blockingTypes,pairsConflict} from './semantic-pair-policy.ts';
 import {eligibleMaterial,combineMaterial,formMaterial} from './material-eligibility.ts';
 import type {Display,ExerciseOptions} from './exercise-types.ts';
-import {compatibleTask,exerciseTasks,isBinaryGame,isTargetClassification} from './task-registry.ts';
+import {compatibleTask,exerciseTasks,isBinaryGame,isTargetClassification,exercisePresentations,resolveExercisePresentation} from './task-registry.ts';
 const vowels='аэоуыи',clean=(s:string)=>s.replace(/[’']/g,'');
 const text=(value:string):Display=>({kind:'text',text:value});
 export function displayText(d:Display):string{
@@ -35,14 +35,15 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
   const source=attachMaterialProfile({...base('geometry-'+i),mathBand:shape==='pentagon'||shape==='hexagon'?3:1},policy);
   return {...entry(o.task,shape,{kind:'shape',shape,color:'#358e9d'},text(yes?'Да':'Нет'),source,yes),label};
  });
- // Sound identification and same-sound pairs must not require reading letters or words.
- if(['first-sound','last-sound','same-first','same-last'].includes(o.task)&&o.presentation!=='image')o={...o,presentation:'image'};
+ // Use the same variable-face policy as the settings and task catalog.
+ const presentation=resolveExercisePresentation(o);
+ if(presentation!==o.presentation)o={...o,presentation};
  // A rule-based maze uses the same explicit true/false material contract as Conveyor.
  if(o.game==='maze')return generateExerciseWords(words,{...o,game:'conveyor'},materialDifficulty,universe,learning);
  const numeric=['composition','neighbors','comparison','parity','number-quantity'].includes(o.task);
  const needsPictures=o.task==='number-quantity'||o.task==='comparison'&&o.quantityPictures;
  const byId=new Map<string,Word>(numeric?[]:universe.map(w=>[w.id,w]));
- const source=numeric&&!needsPictures?[]:words.filter(w=>!w.speechName&&!w.aliasOf&&!w.dataDisputed&&!w.exercise&&(o.presentation!=='image'||!!w.variants?.length||['cases','tool-action'].includes(o.task))).map(w=>eligibleMaterial(w,policy)).filter((w):w is Word=>!!w);
+ const source=numeric&&!needsPictures?[]:words.filter(w=>!w.speechName&&!w.aliasOf&&!w.dataDisputed&&!w.exercise&&(o.presentation!=='image'||!!w.variants?.length||['figure-name','tool-action'].includes(o.task))).map(w=>eligibleMaterial(w,policy)).filter((w):w is Word=>!!w);
  const result:Word[]=[],limit=Math.max(o.task==='number-quantity'?1:2,Math.min(o.task==='number-quantity'&&o.game==='matching'?10:['composition','number-quantity'].includes(o.task)?20:1000,o.limit??(o.task==='composition'?7:10))),seed=o.seed??0;
  const add=(w:Word,p:Display,r:Display,suffix='',expected?:boolean,members:Word[]=[])=>{const checked=combineMaterial(w,members,policy);if(checked)result.push(entry(o.task,w.id+suffix,p,r,checked,expected));};
  if(['composition','neighbors','comparison','parity','number-quantity'].includes(o.task)){
@@ -253,7 +254,9 @@ export function exercisePresetOptions(words:Word[],id:string,game:ExerciseOption
  const sounds=id==='voiced-voiceless'?['б','в','г','д','ж','з']:id==='hard-soft'?['с',...'бвгдзклмнпртфх']:['sound-presence','sound-analysis'].includes(id)?['с',...new Set(words.flatMap(w=>w.phonemes||[]))]:['с'];
  const levels:NonNullable<ExerciseOptions['level']>[]=id==='sound-analysis'?['positions','sounds']:['positions'];
  // Forced image tasks must use image data for both availability and the actual preset.
- const presentations:ExerciseOptions['presentation'][]=id==='property-object'&&isBinaryGame(game)?['image']:task.presentations.length===1?task.presentations:task.module==='Математика'||id==='translation'||['synonyms','antonyms'].includes(id)?['word','image']:['image','word'];
+ const allowed=exercisePresentations({task:id,game});
+ const preference=task.module==='Математика'||id==='translation'||['synonyms','antonyms'].includes(id)?['word','image']:['image','word'];
+ const presentations=allowed.slice().sort((a,b)=>preference.indexOf(a)-preference.indexOf(b));
  for(const presentation of presentations)for(const level of levels)for(const sound of new Set(sounds)){
   let options:ExerciseOptions={task:id,game,level,sound,...(id==='sound-analysis'?{singlePosition:true}:{}),limit:7,limitManual:false,presentation};
   let rows=generateExerciseWords(words,options);

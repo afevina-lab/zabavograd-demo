@@ -1,6 +1,7 @@
 import {matchingTags,exerciseEngines} from './settings/compatibility.ts';
 export {capabilities} from './settings/compatibility.ts';
 import {geometryRules} from './settings/attributes.ts';
+import type {ExercisePresentation} from './settings/format-registry.ts';
 import type {ExerciseTask,Mechanic,ExerciseOptions} from './exercise-types.ts';
 // The engine exposes operations. A task declares only the operations with a real answer generator.
 export const operations:Record<string,string[]>={};
@@ -10,7 +11,12 @@ function engines(id:string,tags:string[]){
  operations[id]=tags;
  return exerciseEngines.filter(game=>matchingTags(game,tags).length>0);
 }
-const task=(id:string,module:string,category:string,title:string,tags:string[],requires:string[]=[],status:ExerciseTask['status']='available'):ExerciseTask=>({id,module,category,title,games:engines(id,tags),requires,status,materialParameters:['categoryPaths','sourceId'],assignmentParameters:['target','sound','level','limit','reverse'],displayParameters:['presentation','captions','quantityPictures','heterogeneous'],presentations:['one-many','speech-count','whose-trace','first-sound','last-sound','same-first','same-last'].includes(id)?['image']:['word','image'],answerCheck:'explicit-target'});
+function presentations(id:string):ExercisePresentation[]{
+ if(['one-many','speech-count','whose-trace','first-sound','last-sound','same-first','same-last','object-shape','figure-name'].includes(id))return ['image'];
+ if(id==='cases')return ['word'];
+ return ['word','image'];
+}
+const task=(id:string,module:string,category:string,title:string,tags:string[],requires:string[]=[],status:ExerciseTask['status']='available'):ExerciseTask=>({id,module,category,title,games:engines(id,tags),requires,status,materialParameters:['categoryPaths','sourceId'],assignmentParameters:['target','sound','level','limit','reverse'],displayParameters:['presentation','captions','quantityPictures','heterogeneous'],presentations:presentations(id),answerCheck:'explicit-target'});
 /** One stable task ID; topics are material parameters, and games are compatibility. */
 export const exerciseTasks:ExerciseTask[]=[
  task('sound-analysis','Фонематические процессы','Звуковой анализ','Звуковой анализ',['Однозначное соответствие','Классификация','Воспроизведение'],['phonemes']),
@@ -82,4 +88,18 @@ export function exerciseRuleTitle(o?:ExerciseOptions):string{
  if(o.task==='syllable-count')return 'Количество слогов: '+o.target;
  if(['hard-soft','voiced-voiceless'].includes(o.task)&&sound)return 'Звук ['+sound+']: '+o.target;
  return title+': '+o.target;
+}
+
+/** The presentation switch changes the variable face of an exercise, not its fixed answer.
+ * A sound-analysis answer, for instance, stays a sound scheme in both presentations. */
+export function exercisePresentations(o:Pick<ExerciseOptions,'task'|'game'>):readonly ExercisePresentation[]{
+ const task=taskById(o.task);
+ if(!task||!compatibleTask(o.task,o.game))return [];
+ if(o.task==='property-object'&&isBinaryGame(o.game)||o.task==='translation'&&o.game==='matching')return ['image'];
+ return task.presentations;
+}
+
+export function resolveExercisePresentation(o:ExerciseOptions):ExercisePresentation|undefined{
+ const allowed=exercisePresentations(o);
+ return allowed.includes(o.presentation??'word')?o.presentation??'word':allowed[0];
 }

@@ -1,15 +1,21 @@
-import {formatLabel} from './format-registry.ts';
+import {exerciseFormats} from './format-registry.ts';
+import {resolveExercisePresentation,taskFormatOptions} from './format-compatibility.ts';
 import type {Learning} from '../learning.ts';
+import type {Word,Filters} from '../material-types.ts';
 import {taskById} from '../task-registry.ts';
 
-export function exerciseViews(learning:Learning,change:(next:Learning)=>void){
+export function exerciseViews(words:Word[],filters:Filters,learning:Learning,change:(next:Learning)=>void,minimum=1){
  const exercise=learning.exercise;
  if(learning.mode!=='exercise'||!exercise)return;
  const task=taskById(exercise.task);
- if(!task||task.module==='Математика'||task.presentations.length!==2)return;
- return task.presentations.map(presentation=>({
-  label:formatLabel(presentation),
-  selected:(exercise.presentation??'word')===presentation,
-  choose:()=>change({...learning,exercise:{...exercise,presentation,target:undefined}})
+ // Numeric/geometry faces are currently configured by their dedicated renderer.
+ if(!task||task.module==='Математика')return;
+ return taskFormatOptions(words,filters,learning,exerciseFormats,minimum).map(option=>({
+  id:option.id,label:option.label,reason:option.reason,
+  selected:resolveExercisePresentation(exercise)===option.id,
+  choose:()=>{
+   if(!option.reason&&(option.id==='image'||option.id==='word'))
+    change({...learning,exercise:{...exercise,presentation:option.id}});
+  }
  }));
 }

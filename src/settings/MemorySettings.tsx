@@ -1,7 +1,8 @@
-import {formatLabel} from './format-registry.ts';
+import {materialFormatOptions} from './format-compatibility.ts';
+import {lexicalFormats,type FormatId} from './format-registry.ts';
 import {exerciseViews} from './exerciseViews.ts';
 import {MaterialSummary} from '../design-system/MaterialSummary.tsx';
-import {viewOption} from '../visual/compositions/SamplePicker.tsx';
+import {viewOption,formatViews} from '../visual/compositions/SamplePicker.tsx';
 import {initialLearning} from '../learning.ts';
 import {GameSample} from '../visual/compositions/GameSample.tsx';
 import { TaskSearch } from "../TaskSearch.tsx";
@@ -21,25 +22,29 @@ import { MaterialSettings } from "../MaterialSettings.tsx";
 import type {useMemoryController} from '../game-controllers/MemoryController.tsx';
 export default function MemorySettings({context}:{context:ReturnType<typeof useMemoryController>}){
  const {readPrefs,prefs,formatTime,lifeCount,setLifeCount,lifeMode,setLifeMode,stageRef,cameraRef,board,setBoard,requestedMode,setMode,captions,setCaptions,learning,setLearning,settingsOpen,setSettingsOpen,mode,derivedKind,gameRoot,deal,setDeal,soundOn,setSoundOn,roundPlan,rounds,setRounds,sessionStats,playSound,nextRound,words,loadError,filters,setFilters,pairs,setPairs,theme,setTheme,preview,setPreview,timed,setTimed,seconds,setSeconds,withLives,setWithLives,selectionOverride,setSelectionOverride,round,setRound,paused,setPaused,previewLeft,setPreviewLeft,showPicker,setShowPicker,chosen,setChosen,search,setSearch,message,setMessage,pairAnimating,setPairAnimating,matchedKey,undo,pausedRef,rawPool,rawManualPool,prepared,manualPool,pool,automaticSelection,overrideCurrent,selection,manual,cardCount,best,active,setFilter,launchMemory,start,shuffle,openPicker}=context;
- const {backStyle,setBackStyle,wordOnLeft,setWordOnLeft}=context;
- const wordsOnly=learning.mode==='math'||learning.mode==='exercise'||includesSyllables(learning);
+ const {automatic,backStyle,setBackStyle,wordOnLeft,setWordOnLeft}=context;
+ const wordsOnly=learning.mode==='math'||learning.mode==='exercise';
  const leftWord=mode==='word-word'||mode==='word-image'&&wordOnLeft;
  const centerWord=mode==='word-word'||mode==='word-image'&&!wordOnLeft;
- const leftOptions=active||wordsOnly?undefined:[
-  viewOption('Картинка',!leftWord&&!derivedKind,()=>{setWordOnLeft(false);setMode(centerWord||includesReading(learning)?'word-image':'image-image')}),
-  viewOption('Слово',leftWord,()=>{setWordOnLeft(true);setMode(centerWord?'word-word':'word-image')}),
-  ...includesReading(learning)?[]:[
-   viewOption(formatLabel('silhouette'),mode==='image-silhouette',()=>setMode('image-silhouette')),
-   viewOption(formatLabel('outline'),mode==='image-outline',()=>setMode('image-outline'))]
- ];
+ const selectedLeft:FormatId=leftWord?'word':derivedKind==='outline'?'outline':derivedKind==='silhouette'?'silhouette':'image';
+ const selectedCenter:FormatId=centerWord?'word':'image';
+ const leftAllowed=includesSyllables(learning)?['word'] as const:includesReading(learning)?['image','word'] as const:lexicalFormats;
+ const centerAllowed=includesSyllables(learning)?['word'] as const:derivedKind?['image'] as const:['image','word'] as const;
+ const leftOptions=active||wordsOnly?undefined:formatViews(materialFormatOptions(automatic,leftAllowed,3),selectedLeft,v=>{
+  if(v==='image'){setWordOnLeft(false);setMode(centerWord||includesReading(learning)?'word-image':'image-image')}
+  else if(v==='word'){setWordOnLeft(true);setMode(centerWord?'word-word':'word-image')}
+  else if(v==='silhouette'||v==='outline'){setMode(v==='silhouette'?'image-silhouette':'image-outline')}
+ });
  const centerOptions=active||wordsOnly?undefined:[
-  viewOption('Картинка',!centerWord,()=>{setWordOnLeft(true);setMode(leftWord||includesReading(learning)?'word-image':derivedKind?mode:'image-image')}),
-  viewOption('Слово',centerWord,()=>{setWordOnLeft(false);setMode(leftWord?'word-word':'word-image')}),
+  ...formatViews(materialFormatOptions(automatic,centerAllowed,3),selectedCenter,v=>{
+   if(v==='image'){setWordOnLeft(true);setMode(leftWord||includesReading(learning)?'word-image':derivedKind?mode:'image-image')}
+   else if(v==='word'){setWordOnLeft(false);setMode(leftWord?'word-word':'word-image')}
+  }),
   ...centerWord?[]:[viewOption('Подпись слова',captions,()=>setCaptions(!captions),true)]
  ];
  return <SettingsWindow game="Мемори" layout={{
   clearTask:()=>{setLearning(initialLearning);setFilters(defaultFilters)},
-  sample:<GameSample exerciseOptions={active?undefined:exerciseViews(learning,setLearning)} game="memory" words={selection} mode={mode} caption={captions}
+  sample:<GameSample exerciseOptions={active?undefined:exerciseViews(words,filters,learning,setLearning,3)} game="memory" words={selection} mode={mode} caption={captions}
    options={leftOptions} centerOptions={centerOptions} wordOnLeft={wordOnLeft}
    toggle={!active&&!wordsOnly&&!centerWord?()=>setCaptions(!captions):undefined}
    backStyle={backStyle} backOptions={active?undefined:(['numbers','colors','shapes'] as const).map((value,i)=>viewOption(['Числа','Цвета','Фигуры'][i],backStyle===value,()=>setBackStyle(value)))}/>,

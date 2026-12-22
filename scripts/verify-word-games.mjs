@@ -21,6 +21,13 @@ async function chooseSample(api,label){
  await cmd('Input.dispatchMouseEvent',{type:'mouseMoved',...point});
  const choice="[...document.querySelectorAll('.scene-sample .v-face-menu:popover-open button')].find(e=>e.textContent==="+JSON.stringify(label)+")";
  await until('!!('+choice+')');
+ const entries=await evaluate("[...document.querySelectorAll('.scene-sample .v-face-menu:popover-open button')].map(e=>({label:e.textContent,disabled:e.getAttribute('aria-disabled')==='true',reason:e.title}))");
+ const formats=['Картинка','Слово','Силуэт','Контур','Зашумлённое изображение','Слоговая схема','Звуковая схема','Число','Количество'];
+ for(const label of formats)assert(entries.some(e=>e.label===label),'Missing shared format: '+label);
+ for(const entry of entries.filter(e=>formats.includes(e.label)&&!['Картинка','Слово'].includes(e.label)))assert(entry.disabled&&entry.reason,'Unavailable format must have a reason: '+entry.label);
+ await evaluate("[...document.querySelectorAll('.scene-sample .v-face-menu:popover-open button')].find(e=>e.textContent==='Зашумлённое изображение').click()");
+ assert(await evaluate("!!document.querySelector('.scene-sample .v-face-menu:popover-open')"),'Disabled choice must not change the format or close the menu');
+
  await evaluate(choice+'.click()');
  await until("!document.querySelector('.scene-sample .v-face-menu:popover-open')");
 }
@@ -54,14 +61,14 @@ export async function verifyWordGames(api){
    assert.equal(await evaluate("document.querySelectorAll('input[aria-label=\"Элементов на карте\"]').length"),0);
    await chooseSample(api,'3 на карте');
    await until("document.querySelectorAll('.scene-sample .eye-item').length===6");
-   await chooseSample(api,'Слова');
+   await chooseSample(api,'Слово');
    await until("document.querySelectorAll('.scene-sample .eye-item .v-game-copy').length===6");
-   await chooseSample(api,'Картинки');
+   await chooseSample(api,'Картинка');
    await until("document.querySelectorAll('.scene-sample .eye-item :is(.v-bounded-artwork,.v-artwork)').length===6");
   }else if(game==='domino'){
-   await chooseSample(api,'Слова');
+   await chooseSample(api,'Слово');
    assert(!await evaluate("[...document.querySelectorAll('.scene-sample .v-face-menu button')].some(b=>b.textContent==='Точки')"));
-   await chooseSample(api,'Картинки');
+   await chooseSample(api,'Картинка');
    await until("document.querySelectorAll('.bone-sample :is(.v-bounded-artwork,.v-artwork)').length===4");
   }
   await until('!!'+play);

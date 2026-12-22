@@ -1,5 +1,6 @@
 import {conditionAvailable} from './settings/condition-registry.ts';
-import {formatOptions} from './settings/format-registry.ts';
+import {taskFormatOptions,resolveExercisePresentation} from './settings/format-compatibility.ts';
+import {defaultFilters} from './model.ts';
 import {useSettingsAlbum} from './settings/SettingsAlbumContext.tsx';
 import {geometryRules} from './settings/attributes.ts';
 import {places,containsAt,type Place} from './settings/pedagogy.ts';
@@ -14,9 +15,9 @@ import {CategoryPicker} from './CategoryPicker.tsx';
 import {availableExerciseTasks,generateExerciseWords,countingImage,classificationTargets,exercisePresetOptions} from './exercise-generator.ts';
 import {taskById,compatibleTask,isBinaryGame,isTargetClassification} from './task-registry.ts';
 import type {Learning} from './learning.ts';
-import type {Word} from './material-types.ts';
+import type {Word,Filters} from './material-types.ts';
 import type {ExerciseOptions,Mechanic} from './exercise-types.ts';
-export function ExerciseSettings({words,l,setL,game,groupIndex=0,previewPresentation=false,allowTaskSelection=false}:{words:Word[];l:Learning;setL:(l:Learning)=>void;game:Mechanic;groupIndex?:number;previewPresentation?:boolean;allowTaskSelection?:boolean}){
+export function ExerciseSettings({words,f=defaultFilters,l,setL,game,groupIndex=0,previewPresentation=false,allowTaskSelection=false}:{words:Word[];f?:Filters;l:Learning;setL:(l:Learning)=>void;game:Mechanic;groupIndex?:number;previewPresentation?:boolean;allowTaskSelection?:boolean}){
  const arrows=useSettingsAlbum()?.arrowRoute;
  const needsTasks=allowTaskSelection||!l.exercise?.task;
  const tasks=useMemo(()=>needsTasks?availableExerciseTasks(words,game):[],[words,game,needsTasks]);
@@ -69,7 +70,7 @@ export function ExerciseSettings({words,l,setL,game,groupIndex=0,previewPresenta
  {binaryTarget&&!answers.length&&<p role="status">Недостаточно материала для двух вариантов ответа.</p>}
  {game==='sorting'&&<GameSelect label="Группа ответов" value={o.target||answers[0]||''} onChange={target=>update({target})}>{answers.map(answer=><option key={answer} value={answer}>{answer}</option>)}</GameSelect>}
  {game==='conveyor'&&o.task==='comparison'&&<p>Оцениваем показанное сравнение: верно или неверно.</p>}
- {!(binaryTarget&&o.task==='property-object')&&!previewPresentation&&task?.module!=='Математика'&&task&&<GameSelect label="Материал задания" value={o.presentation||'word'} onChange={presentation=>update({presentation:presentation as ExerciseOptions['presentation'],target:undefined})}>{formatOptions(task.presentations).map(p=><option key={p.id} value={p.id} disabled={!!p.reason} title={p.reason}>{p.label}{p.reason?' — '+p.reason:''}</option>)}</GameSelect>}
+ {!previewPresentation&&task?.module!=='Математика'&&task&&<GameSelect label="Материал задания" value={resolveExercisePresentation(o)||'word'} onChange={presentation=>update({presentation:presentation as ExerciseOptions['presentation']})}>{taskFormatOptions(words,f,{...l,exercise:{...raw,game}}).map(p=><option key={p.id} value={p.id} disabled={!!p.reason} title={p.reason}>{p.label}{p.reason?' — '+p.reason:''}</option>)}</GameSelect>}
  {o.task==='translation'?<section><strong>Лексические темы</strong><CategoryPicker words={words} selected={l.categoryPaths||[]} onChange={categoryPaths=>setL({...l,categoryPaths,categoryPathsExact:true})}/></section>:task?.module!=='Математика'&&<details><summary>Лексическая тема — необязательно</summary><CategoryPicker words={words} selected={l.categoryPaths||[]} onChange={categoryPaths=>setL({...l,categoryPaths,categoryPathsExact:true})}/></details>}
  </div>;
 }

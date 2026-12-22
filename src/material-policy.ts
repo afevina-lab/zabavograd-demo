@@ -1,10 +1,11 @@
+import {hasFormatMaterial} from './settings/format-registry.ts';
 import type {Word} from './material-types.ts';
 
 /** Historical aliases are references, not selectable material. */
 export function isCanonicalMaterial(word:Word):boolean {return !word.speechName&&!word.aliasOf&&!word.dataDisputed;}
 /** Availability is independent of teaching eligibility and random selection weight. */
 export function hasMaterial(word:Word,pictures=false):boolean {
- return isCanonicalMaterial(word)&&(!pictures||Boolean(word.variants?.length));
+ return isCanonicalMaterial(word)&&(!pictures||hasFormatMaterial(word,'image'));
 }
 export function canSelectAutomatically(word:Word):boolean {
  return isCanonicalMaterial(word)&&Number.isFinite(word.weight)&&word.weight>0;

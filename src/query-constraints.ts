@@ -1,5 +1,6 @@
 import type {Word} from './material-types.ts';
-import {matchesSound,containsExcludedSound,type Learning} from './learning.ts';
+import {matchesSound,containsExcludedSound} from './sound-selection.ts';
+import type {Learning} from './learning.ts';
 import {matchesTopicSelection} from './settings/topic-navigation.ts';
 export type QueryConstraint={kind:'and'|'or';children:QueryConstraint[]}|{kind:'not';child:QueryConstraint}|{kind:'topic';paths:string[]}|{kind:'sound'|'letter';value:string}|{kind:'soundPosition';sound:string;position:string}|{kind:'soundCluster';sound:string;value:boolean}|{kind:'structureType';value:number}|{kind:'syllableCount';value:number}|{kind:'coverage';children:QueryConstraint[]};
 export function queryMatches(w:Word,q:QueryConstraint,l:Learning):boolean{

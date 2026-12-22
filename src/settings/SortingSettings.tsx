@@ -1,4 +1,5 @@
 import {MaterialExclusions} from '../MaterialExclusions.tsx';
+import {taskFormatOptions} from './format-compatibility.ts';
 import {exerciseViews} from './exerciseViews.ts';
 import {MaterialSummary} from '../design-system/MaterialSummary.tsx';
 import {pictureOptions} from '../visual/compositions/SamplePicker.tsx';
@@ -26,12 +27,15 @@ export default function SortingSettings({context}:{context:ReturnType<typeof use
  const sameExercise=groups.every(g=>g.learning.mode==='exercise'&&g.learning.exercise?.task===groups[0].learning.exercise?.task);
  const groupViews=groups.flatMap((group,index)=>{
   if(sameExercise&&index>0)return [];
-  const choices=exerciseViews(group.learning,next=>setGroups(current=>current.map((item,i)=>!sameExercise&&i!==index?item:{
+  const choices=exerciseViews(words,group.filters,group.learning,next=>setGroups(current=>current.map((item,i)=>!sameExercise&&i!==index?item:{
    ...item,learning:{...item.learning,exercise:{...item.learning.exercise!,presentation:next.exercise!.presentation}},
    edited:[...new Set([...item.edited,'learning.exercise'])]
-  })));
+  })),group.count);
   if(!choices)return [];
-  if(sameExercise)return choices.map(option=>({...option,selected:option.selected&&groups.every(g=>g.learning.exercise?.presentation===group.learning.exercise?.presentation)}));
+  if(sameExercise)return choices.map(option=>{
+   const reason=option.reason||groups.slice(1).map(g=>taskFormatOptions(words,g.filters,g.learning,undefined,g.count).find(o=>o.id===option.id)?.reason).find(Boolean);
+   return {...option,reason,choose:()=>{if(!reason)option.choose()},selected:option.selected&&groups.every(g=>g.learning.exercise?.presentation===group.learning.exercise?.presentation)};
+  });
   return choices.map((option,i)=>({...option,divider:i===0,label:(index+1)+'. '+groupTitle(group)+' · '+option.label}));
  });
  const resizeGroups=(n:number)=>setGroups(gs=>Array.from({length:n},(_,i)=>gs[i]||{...newGroup(i),count:gs[0].count,learning:structuredClone(gs[0].learning),filters:structuredClone(gs[0].filters)}));

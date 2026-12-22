@@ -128,6 +128,7 @@ export async function auditResourceBuild({root=process.cwd(),output=resolve(root
   const sharedCss=results.filter(probe=>probe.source.endsWith('.css')).map(probe=>probe.source);
   sharedCss.forEach(file=>emitted.add(file)); // CSS is inlined by Vite rather than a JS module.
   const consumers=Object.keys(baseline.graph.modules).filter(id=>/^src\/(?:settings\/.*Settings|game-controllers\/.*Controller|phaser\/.*|TaskSearch|MaterialSettings|ExerciseSettings|main|Matching|Sorting|Conveyor|Transformations|Maze|Sudoku)\.tsx$/.test(id));
+  assert(emitted.has('src/settings/format-compatibility.ts'),'Shared format compatibility is missing from emitted code');
   const matrix=Object.fromEntries(consumers.sort().map(consumer=>{const dependencies=reach(baseline.graph.modules,consumer);return [consumer,resources.filter(resource=>dependencies.has(resource)&&emitted.has(resource))]}));
   const report={source_commit:sourceCommit,source_files_sha256:Object.fromEntries(resources.map(file=>[file,createHash('sha256').update(readFileSync(resolve(root,file))).digest('hex')])),base:'/zabavograd-demo/',scope:'Emitted module graph, generated task catalogues/workers and compiled CSS/JS propagation. Does not prove every runtime option or screen is connected.',probes:results,css_bindings:bindings,shared_application_css:[...new Set(sharedCss)],consumer_resources:matrix,resources_not_emitted:resources.filter(resource=>!emitted.has(resource))};
   json(resolve(output,'mutation-results.json'),report);
