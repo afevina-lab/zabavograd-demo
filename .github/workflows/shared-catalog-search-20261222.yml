@@ -1,0 +1,89 @@
+name: Unify search and navigation catalog
+on:
+  push:
+    paths:
+      - '.github/workflows/shared-catalog-search-20261222.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Replace independent topic indexing
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('src/settings/task-catalog.ts')
+          s=p.read_text()
+          s+="""
+
+          /** Search aliases are projections of the same navigation nodes and presets. */
+          export function catalogTopicIndex(root:CatalogNode):Map<string,Set<string>>{
+           const result=new Map<string,Set<string>>();
+           const norm=(s:string)=>s.toLowerCase().replaceAll('ё','е').trim();
+           function visit(node:CatalogNode):Set<string>{
+            const paths=new Set(node.preset?.learning.categoryPaths||[]);
+            for(const child of node.children)for(const path of visit(child))paths.add(path);
+            if(node.topic&&paths.size){
+             const key=norm(node.title),existing=result.get(key)||new Set<string>();
+             for(const path of paths)existing.add(path);
+             result.set(key,existing);
+            }
+            return paths;
+           }
+           visit(root);return result;
+          }
+          """
+          p.write_text(s)
+          p=Path('src/compound-task-search.ts')
+          s=p.read_text()
+          s="import {buildTaskCatalog,catalogTopicIndex} from './settings/task-catalog.ts';\n"+s
+          start=s.index(' const index=new Map<string,Set<string>>();')
+          end=s.index(' const tokens=input.match',start)
+          s=s[:start]+" const index=catalogTopicIndex(buildTaskCatalog(presets,words,game));\n"+s[end:]
+          p.write_text(s)
+          PY
+      - run: npm install --no-package-lock
+      - run: npm test
+      - run: npm run build
+      - name: Verify shared catalog projection
+        run: |
+          cat > shared-catalog-check.mts <<'EOF'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          import {buildTaskPresets} from './src/task-presets.ts';
+          import {buildTaskCatalog,catalogTopicIndex} from './src/settings/task-catalog.ts';
+          import {compoundTasks} from './src/compound-task-search.ts';
+          const words=JSON.parse(readFileSync('public/library.json','utf8'));
+          const presets=buildTaskPresets(words,'matching');
+          const index=catalogTopicIndex(buildTaskCatalog(presets,words,'matching'));
+          assert.ok(index.size>20);
+          console.log('Bird topic labels:',[...index.keys()].filter(k=>/птиц|зим/.test(k)));
+          for(const [name,paths] of index){
+           assert.ok(paths.size,name);
+          }
+          for(const q of ['животные звук р','звук р животные']){
+           const rows=compoundTasks(q,words,presets,()=>true,'matching');
+           assert.ok(rows?.length,q);
+          }
+          const a=compoundTasks('зимующие птицы звук р',words,presets,()=>true,'matching');
+          const b=compoundTasks('звук р зимующие птицы',words,presets,()=>true,'matching');
+          assert.deepEqual(a?.map(p=>p.learning.mode).sort(),b?.map(p=>p.learning.mode).sort());
+          assert.ok(index.has('зимующие птицы'),'Missing shared navigation topic: зимующие птицы');
+          assert.ok(a!==null&&b!==null,'Shared topic must parse in both orders');
+          EOF
+          node --experimental-strip-types shared-catalog-check.mts
+      - name: Persist tested implementation
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/settings/task-catalog.ts src/compound-task-search.ts
+          git commit -m "Use navigation catalog as source of search topic aliases"
+          git push origin HEAD:main
