@@ -37,8 +37,13 @@ export function matchesReading(w:Word,l:Learning){
 }
 export function includesReading(l:Learning):boolean{return l.mode==='reading'||(l.additional||[]).some(r=>includesReading(r.learning));}
 export function includesSyllables(l:Learning):boolean{return (['reading','automation','differentiation'].includes(l.mode)&&contentKinds(l).some(k=>k==='syllables'||k==='letters'))||(l.additional||[]).some(r=>includesSyllables(r.learning));}
+/** Text is mandatory for reading, including nested additional conditions. */
+export function compatibleReadingDisplay(mode:string,l:Learning):string{
+ if(includesSyllables(l))return 'word-word';
+ return includesReading(l)&&!mode.split('-').includes('word')?'word-word':mode;
+}
 export function compatibleMemoryMode(mode:MemoryMode,l:Learning):MemoryMode{
- return l.mode==='math'||l.mode==='exercise'?'word-word':includesSyllables(l)?'word-word':includesReading(l)&&mode.startsWith('image-')?'word-word':mode;
+ return l.mode==='math'||l.mode==='exercise'?'word-word':compatibleReadingDisplay(mode,l) as MemoryMode;
 }
 
 // These are pronounced teaching combinations, not lexical phonetic analyses.

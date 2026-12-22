@@ -69,3 +69,12 @@ test('a sorting presentation preserves the explicit group target',()=>{
  assert.equal(next.exercise?.target,'3');
  assert.deepEqual(learningPool(words,defaultFilters,next).map(w=>w.exercise?.sourceId),['кот']);
 });
+
+import {compatibleReadingDisplay,compatibleMemoryMode} from '../src/reading.ts';
+test('reading requires a textual face in restored pair configurations',()=>{
+ const l:Learning={...initialLearning,mode:'reading'};
+ assert.equal(compatibleReadingDisplay('image-image',l),'word-word');
+ assert.equal(compatibleReadingDisplay('word-image',l),'word-image');
+ assert.equal(compatibleMemoryMode('image-silhouette',l),'word-word');
+ assert.equal(compatibleReadingDisplay('image-image',initialLearning),'image-image');
+});
