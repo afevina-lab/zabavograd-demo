@@ -1,0 +1,73 @@
+name: Archive completed work
+on:
+  push:
+    paths:
+      - '.github/workflows/archive-completed-work-20261222.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          archive() {
+            local branch="$1" sha="$2" tag="archive/completed-20261222/$1"
+            local actual
+            actual=$(git ls-remote origin "refs/heads/$branch" | cut -f1)
+            if [ -z "$actual" ]; then return; fi
+            test "$actual" = "$sha"
+            git push origin "$sha:refs/tags/$tag"
+            test "$(git ls-remote origin "refs/tags/$tag" | cut -f1)" = "$sha"
+            git push --force-with-lease="refs/heads/$branch:$sha" origin ":refs/heads/$branch"
+          }
+          archive 'editorial/fur-review-20261221' 'b656e14e8a7fb9be353889cd1f2d757c2f00abdb'
+          archive 'library/other-review-20261221' '2a459e71649de85cc4a7cb24bdcf26806885f28a'
+          archive 'library/picture-review-20261220' 'ab0818d28e16ea80fb81fd3d4edcf6a54db9d8d7'
+          archive 'library/ready-speech-20261221' 'cb056993b1255ad1210ed3b2c93120d5523c42d7'
+          archive 'library/resolve-20261221' '71d0a26576d72368bcfc7c4df4e7e95e6e0e6f3d'
+          archive 'library/resolved-20261221' '7164352ea093625bb81d88ed6940d11bc8960534'
+          archive 'library/screened-20261221' '6c6da866b1132f6ea2f49158d43d06604631d7f4'
+          archive 'library/speech-integration-20261221' 'db69a82fb109f0ae30204b58482e26e9ab031069'
+          archive 'library/weights-forms-20261220' '0a6eb2559a0350343150636949a667266d9e2313'
+          archive 'library/workshop-candidate/2026-12-20T21-17-52-371Z-3ba4ef30' '3a0969037bbdeb66fad8c1b73ee0193194dfb25d'
+          archive 'library/workshop-candidate/2026-12-20T21-44-57-251Z-4f607eef' 'c3d83cfcfd9d29b876f1841b6ea83aae61667fe9'
+          archive 'library/workshop-edits' '802339ff620e6cb924c4cc8dfb7de04e29aba79d'
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -- '.github/workflows/architecture-consistency-audit-20261222.yml'
+          git rm -- '.github/workflows/branch-content-audit-20261219.yml'
+          git rm -- '.github/workflows/branch-deep-audit-20261219.yml'
+          git rm -- '.github/workflows/catalog-prefix-search-20261222.yml'
+          git rm -- '.github/workflows/cleanup-merged-branches-20261219.yml'
+          git rm -- '.github/workflows/cleanup-merged-branches-stage2-20261219.yml'
+          git rm -- '.github/workflows/library-consolidation-20261219.yml'
+          git rm -- '.github/workflows/pending-release-audit-20261222.yml'
+          git rm -- '.github/workflows/shared-catalog-search-20261222.yml'
+          git rm -- '.github/workflows/shared-condition-format-registry-20261222.yml'
+          git rm -- '.github/workflows/shared-format-compatibility-20261222.yml'
+          git rm -- '.github/workflows/task-search-audit-20261222.yml'
+          git rm -- '.github/workflows/task-search-catalog-completion-20261222.yml'
+          git rm -- '.github/workflows/task-search-compose-20261222.yml'
+          git rm -- '.github/workflows/task-search-final-20261222.yml'
+          git rm -- '.github/workflows/task-search-integration-20261222.yml'
+          git rm -- '.github/workflows/task-search-material-20261222.yml'
+          git rm -- '.github/workflows/task-search-math-20261222.yml'
+          git rm -- '.github/workflows/task-search-math-release-20261222.yml'
+          git rm -- '.github/workflows/task-search-order-types-20261222.yml'
+          git rm -- '.github/workflows/task-search-parser-20261222.yml'
+          git rm -- '.github/workflows/task-search-position-20261222.yml'
+          git rm -- '.github/workflows/task-search-regression-20261222.yml'
+          git rm -- '.github/workflows/task-search-release-20261222.yml'
+          git rm -- '.github/workflows/task-search-semantics-20261222.yml'
+          git rm -- '.github/workflows/task-search-typed-conditions-20261222.yml'
+          git rm -- '.github/workflows/task-search-universal-sorting-20261222.yml'
+          git rm -- '.github/workflows/typed-condition-prefix-20261222.yml'
+          git rm -- .github/workflows/archive-completed-work-20261222.yml
+          git commit -m "Retire completed one-off workflows after archiving working branches"
+          git push origin HEAD:main
