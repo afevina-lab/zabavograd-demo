@@ -16,11 +16,11 @@
 .v-rule-host:empty{display:none}
 .v-rule-heading,.v-rule-choices{display:flex;align-items:center;gap:5px}
 .v-rule-heading{justify-content:space-between}
-.v-rule-heading>.v-icon-button{--v-icon-size:30px;--v-icon-padding:0;font:800 21px/1 Nunito,sans-serif}
-.v-rule-choices{flex-wrap:wrap;padding:3px 4px 1px 0;font:700 13px/1.3 Nunito,sans-serif}
+.v-rule-heading>.v-icon-button{--v-icon-size:30px;--v-icon-padding:0;font:800 21px/1 var(--v-font-display)}
+.v-rule-choices{flex-wrap:wrap;padding:3px 4px 1px 0;font:700 13px/1.3 var(--v-font-display)}
 .v-rule-choices>.v-outline-option{font:inherit;padding:3px 6px}
 .v-rule-chip{max-width:calc(100% - 6px);overflow-wrap:anywhere}
 .v-rule-chip button{cursor:pointer;background:none;padding:0;border:none;font:inherit;color:inherit}
-.v-rule-chip .v-rule-remove{color:white;background:var(--ui-required);font:bold 15px/17px Nunito,sans-serif}
+.v-rule-chip .v-rule-remove{color:white;background:var(--ui-required);font:bold 15px/17px var(--v-font-display)}
 .v-exclusions{border-top:1px solid var(--setup-edge);padding-top:4px}
 .v-rule-choices [aria-expanded=true]{border-color:var(--setup-accent);color:var(--setup-ink)}

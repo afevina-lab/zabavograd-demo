@@ -3,10 +3,12 @@ on:
   push:
     paths:
       - '.github/workflows/resource-propagation-audit.yml'
+      - 'scripts/audit-resource-build.mjs'
+      - 'scripts/verify-resource-propagation-browser.mjs'
+      - 'tests/resource-build-audit.test.mjs'
   workflow_dispatch:
 permissions:
   contents: read
-  actions: read
 jobs:
   audit:
     runs-on: ubuntu-latest
@@ -14,60 +16,35 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-      - uses: actions/download-artifact@v4
-        with:
-          name: shared-resource-audit
-          run-id: 51111934514
-          github-token: ${{ github.token }}
-          path: audit-baseline
-      - name: Classify previous findings
+          node-version: 24
+      - name: Inventory the same checkout that will be built
+        run: python3 scripts/audit-resource-dependencies.py
+      - run: npm install --no-package-lock --no-audit --no-fund
+      - name: Install image preparation tools
+        run: python3 -m pip install --disable-pip-version-check pillow
+      - name: Verify mutation safeguards
+        run: node --test tests/resource-build-audit.test.mjs tests/visual-style-contract.test.mjs
+      - name: Generate the current runtime and check types
+        run: |
+          node scripts/sync-runtime.cjs
+          node node_modules/typescript/bin/tsc --noEmit
+      - name: Verify dependencies in baseline and mutated production bundles
+        run: |
+          node scripts/audit-resource-build.mjs --browser
+          cat audit-stage2/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Enforce existing visual architecture contracts
+        if: always()
+        shell: bash
         run: |
           mkdir -p audit-stage2
-          python3 - <<'PY'
-          import json, pathlib, collections, re
-          d=json.loads(pathlib.Path('audit-baseline/dependencies.json').read_text())
-          groups=collections.defaultdict(list)
-          for f in d['review_candidates']:
-              p=f['file']
-              area='foundation' if '/foundation/' in p else 'primitive' if '/primitives/' in p else 'phaser' if '/phaser/' in p else 'composition' if '/compositions/' in p else 'consumer'
-              groups[area+'/'+f['kind']].append(f)
-          report={'groups':dict(groups),'cycles':d['cycles'],'unreferenced':[k for k,v in d['resource_consumers'].items() if not v],'duplicate_tokens':d['token_definitions'],'consumer_matrix':d['consumer_resources']}
-          pathlib.Path('audit-stage2/classification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
-          for k,v in sorted(groups.items()): print(k,len(v))
-          for p in pathlib.Path('audit-baseline').glob('*.txt'):
-              print(p.name,p.read_text().splitlines()[-1])
-          PY
-      - run: npm install --no-audit --no-fund
-      - name: Baseline and isolated mutation builds
-        run: |
-          set -e
-          npm run build > audit-stage2/baseline-build.log 2>&1
-          python3 - <<'PY'
-          import pathlib,re,json,subprocess
-          out=pathlib.Path('audit-stage2')
-          probes=[]
-          cases=[('format-label','src/settings/format-registry.ts',r"Картинка",'AUDIT_FORMAT_MARKER'),('task-label','src/task-registry.ts',r'Чётные и нечётные','AUDIT_TASK_MARKER')]
-          for name,file,pattern,marker in cases:
-              p=pathlib.Path(file)
-              original=p.read_text()
-              modified,n=re.subn(pattern,marker,original,count=1)
-              if not n:
-                  probes.append({'probe':name,'status':'not-found'});continue
-              try:
-                  p.write_text(modified)
-                  with (out/(name+'.log')).open('w') as log:
-                      result=subprocess.run(['npm','run','build'],stdout=log,stderr=subprocess.STDOUT)
-                  matches=[str(f) for f in pathlib.Path('dist').rglob('*') if f.is_file() and f.suffix in ('.js','.css','.html') and marker in f.read_text(errors='ignore')]
-                  probes.append({'probe':name,'build_exit':result.returncode,'bundle_matches':matches,'scope':'bundle propagation only; not browser verification'})
-              finally:
-                  p.write_text(original)
-          (out/'mutation-results.json').write_text(json.dumps(probes,ensure_ascii=False,indent=2))
-          print(json.dumps(probes,ensure_ascii=False))
-          PY
-          git diff --exit-code -- src
+          status=0
+          node scripts/check-visual-architecture.mjs > audit-stage2/visual-contract.txt 2>&1 || status=$?
+          cat audit-stage2/visual-contract.txt
+          exit "$status"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: resource-propagation-audit
-          path: audit-stage2/
+          path: |
+            audit/
+            audit-stage2/

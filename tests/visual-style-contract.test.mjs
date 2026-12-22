@@ -11,3 +11,10 @@ test('compositions cannot resize a button by ancestor selector',()=>{assert.thro
 test('same owner can extend a selector without reassigning properties',()=>{assert.equal(validateVisualStyles([css('a.css','.v-input{width:100%}.v-input{min-height:44px}')]).rules,2)});
 test('same owner cannot silently assign the same property twice',()=>{assert.throws(()=>validateVisualStyles([css('a.css','.v-input{height:52px}.v-input{height:44px}')]),/Repeated selector/)});
 test('reset and foundation can use the same selector in declared different layers',()=>{assert.equal(validateVisualStyles([{...css('reset.css','.v-root{box-sizing:border-box}'),layer:'reset'},{...css('tokens.css','.v-root{font-size:16px}'),layer:'foundation'}]).rules,2)});
+
+test('diagnostic collection reports every violation without relaxing the default gate',()=>{
+ const entries=[css('a.css','.v-button{height:52px!important;height:44px}')],violations=[];
+ validateVisualStyles(entries,{onViolation:message=>violations.push(message)});
+ assert.equal(violations.length,2);
+ assert.throws(()=>validateVisualStyles(entries),/Priority patch/);
+});
