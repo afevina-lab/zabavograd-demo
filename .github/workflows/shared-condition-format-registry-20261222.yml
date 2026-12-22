@@ -1,0 +1,116 @@
+name: Integrate shared condition and format registries
+on:
+  push:
+    paths:
+      - '.github/workflows/shared-condition-format-registry-20261222.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          cat > src/settings/format-registry.ts <<'EOF'
+          export const formats={
+           image:{label:'Картинка',implemented:true},
+           word:{label:'Слово',implemented:true},
+           outline:{label:'Контур',implemented:true},
+           silhouette:{label:'Силуэт',implemented:true},
+           noise:{label:'Зашумлённое изображение',implemented:false},
+           sounds:{label:'Звуковая схема',implemented:true},
+           syllables:{label:'Слоговая схема',implemented:true},
+           number:{label:'Число',implemented:true},
+           quantity:{label:'Количество',implemented:true}
+          } as const;
+          export type FormatId=keyof typeof formats;
+          export const formatLabel=(id:FormatId)=>formats[id].label;
+          export const lexicalFormats=['image','word','outline','silhouette'] as const;
+          export const exerciseFormats=['word','image'] as const;
+          export function formatAvailability(id:FormatId,allowed:readonly FormatId[],hasMaterial=true){
+           return !formats[id].implemented?'Формат пока не реализован':!allowed.includes(id)?'Не поддерживается выбранной задачей':!hasMaterial?'Недостаточно материала':undefined;
+          }
+          EOF
+          cat > src/settings/condition-registry.ts <<'EOF'
+          import {conditionVocabulary} from './condition-vocabulary.ts';
+          import {taskById} from '../task-registry.ts';
+          import type {Learning} from '../learning.ts';
+          const wordConditions=['sound','letter','position','cluster','structure','syllables','topic'] as const;
+          const numericTasks=new Set(['composition','neighbors','comparison','parity','number-quantity']);
+          export const conditions=[...conditionVocabulary,{id:'topic',labels:['Лексическая тема']},{id:'language',labels:['Язык']},{id:'article',labels:['С артиклем']},{id:'geometry',labels:['Признак фигур']}] as const;
+          export function conditionIds(l:Learning):readonly string[]{
+           if(l.mode==='math')return ['arithmetic','range','answer','zero'];
+           if(l.mode==='exercise'){
+            const t=l.exercise?.task||'';
+            if(!taskById(t))return [];
+            if(numericTasks.has(t))return ['range'];
+            if(t==='figure-rule')return ['geometry'];
+            if(t==='figure-name')return [];
+            if(t==='translation')return [...wordConditions,'language','article'];
+            return wordConditions;
+           }
+           return wordConditions;
+          }
+          export const conditionAvailable=(l:Learning,id:string)=>conditionIds(l).includes(id);
+          export const registeredConditionLabels=()=>conditions.flatMap(c=>[...c.labels]);
+          EOF
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('src/compound-task-search.ts')
+          s=p.read_text().replace("import {conditionLabels} from './settings/condition-vocabulary.ts';","import {registeredConditionLabels as conditionLabels} from './settings/condition-registry.ts';")
+          p.write_text(s)
+          p=Path('src/settings/exerciseViews.ts')
+          s=p.read_text()
+          s="import {formatLabel} from './format-registry.ts';\n"+s
+          s=s.replace("presentation==='image'?'Картинка':'Слово'","formatLabel(presentation)")
+          p.write_text(s)
+          p=Path('src/ExerciseSettings.tsx')
+          s=p.read_text()
+          s="import {conditionAvailable} from './settings/condition-registry.ts';\nimport {formatLabel} from './settings/format-registry.ts';\n"+s
+          s=s.replace("['composition','neighbors','comparison','parity','number-quantity'].includes(o.task)&&<QuantitySlider","conditionAvailable(l,'range')&&<QuantitySlider")
+          s=s.replace('<option value="word">Слово</option><option value="image">Картинка</option>','{task.presentations.map(p=><option key={p} value={p}>{formatLabel(p)}</option>)}')
+          p.write_text(s)
+          p=Path('src/settings/MatchingSettings.tsx')
+          s=p.read_text()
+          s="import {formatLabel,lexicalFormats} from './format-registry.ts';\n"+s
+          s=s.replace("['image','word','outline','silhouette'].map(v=>viewOption(({image:'Картинка',word:'Слово',outline:'Контур',silhouette:'Силуэт'} as Record<string,string>)[v]","lexicalFormats.map(v=>viewOption(formatLabel(v)")
+          p.write_text(s)
+          p=Path('src/settings/MemorySettings.tsx')
+          s=p.read_text()
+          s="import {formatLabel} from './format-registry.ts';\n"+s
+          s=s.replace("viewOption('Силуэт',","viewOption(formatLabel('silhouette'),").replace("viewOption('Контур',","viewOption(formatLabel('outline'),")
+          p.write_text(s)
+          PY
+      - run: npm install --no-package-lock
+      - run: npm test
+      - run: npm run build
+      - name: Verify registry coverage
+        run: |
+          cat > registry-check.mts <<'EOF'
+          import assert from 'node:assert/strict';
+          import {exerciseTasks} from './src/task-registry.ts';
+          import {initialLearning} from './src/learning.ts';
+          import {conditions,conditionIds} from './src/settings/condition-registry.ts';
+          import {formats,formatAvailability} from './src/settings/format-registry.ts';
+          for(const task of exerciseTasks.filter(t=>t.status==='available')){
+           const ids=conditionIds({...initialLearning,mode:'exercise',exercise:{task:task.id,game:task.games[0]}});
+           assert.ok(ids.every(id=>conditions.some(c=>c.id===id)),task.id);
+           assert.ok(task.presentations.every(p=>p in formats),task.id);
+          }
+          assert.ok(formatAvailability('noise',['noise']));
+          assert.equal(formatAvailability('image',['image']),undefined);
+          assert.ok(formatAvailability('outline',['word']));
+          EOF
+          node --experimental-strip-types registry-check.mts
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/settings/format-registry.ts src/settings/condition-registry.ts src/compound-task-search.ts src/settings/exerciseViews.ts src/ExerciseSettings.tsx src/settings/MatchingSettings.tsx src/settings/MemorySettings.tsx
+          git commit -m "Connect shared condition and format registries to existing consumers"
+          git push origin HEAD:main
