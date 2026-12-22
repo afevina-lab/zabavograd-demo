@@ -16,6 +16,9 @@ function n(e, r, i) {
 		case "topic": return t(e.categories, r.paths, !0);
 		case "sound": return J(e, r.value, i);
 		case "letter": return e.label.toLowerCase().includes(r.value);
+		case "soundPosition": return (e.sounds?.[r.sound] || []).some((e) => e.position === r.position);
+		case "soundCluster": return (e.sounds?.[r.sound] || []).some((e) => !!(e.cluster || e.before || e.after) === r.value);
+		case "structureType": return e.type === r.value;
 		case "syllableCount": return e.syllableCount === r.value;
 	}
 }
@@ -1746,7 +1749,7 @@ function Z(e, r, i, a = !0) {
 		...i.riddleSource,
 		materialDifficulty: i.materialDifficulty,
 		riddleSource: void 0
-	}, a).filter((e) => e.riddles?.length) : e.filter((e) => d(e) && p(e)).map(u).filter(w), {
+	}, a).filter((e) => e.riddles?.length) : e.filter((e) => d(e) && p(e) && (!i.queryConstraint || n(e, i.queryConstraint, i))).map(u).filter(w), {
 		...i.exercise,
 		limit: Ue(i.exercise, o ? 6 : v(i))
 	}, o || v(i) === 6 ? void 0 : v(i), e, s).filter(w) : [];
