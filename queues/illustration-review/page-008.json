@@ -1,40 +1,5 @@
 [
   {
-    "id": "ru-action-20261109-0081",
-    "lemma": "лежать",
-    "weight": 73.19
-  },
-  {
-    "id": "ru-noun-20261109-0062",
-    "lemma": "каша",
-    "weight": 73.17
-  },
-  {
-    "id": "candidate-lex-48b29480a6acb79da283db1d",
-    "lemma": "вернуться",
-    "weight": 73.13
-  },
-  {
-    "id": "ru-gen-20261104-clothes",
-    "lemma": "одежда",
-    "weight": 73.11
-  },
-  {
-    "id": "candidate-lex-9cf46a66397524e3852c64b4",
-    "lemma": "обычно",
-    "weight": 73
-  },
-  {
-    "id": "core-lex-5a4aaa5a3655445b7b1ae9f2",
-    "lemma": "через",
-    "weight": 72.97
-  },
-  {
-    "id": "ru-attr-20261109-003",
-    "lemma": "синий",
-    "weight": 72.9
-  },
-  {
     "id": "ru-action-20261109-0128",
     "lemma": "писать",
     "weight": 72.86
@@ -198,5 +163,40 @@
     "id": "lex-v2-d0bcd0b0d0bbd18bd188",
     "lemma": "малыш",
     "weight": 72.04
+  },
+  {
+    "id": "ru-action-20261109-0105",
+    "lemma": "начинать",
+    "weight": 72
+  },
+  {
+    "id": "ru-attr-20261109-038",
+    "lemma": "горячий",
+    "weight": 71.91
+  },
+  {
+    "id": "candidate-lex-3a2d8b1c6aed7edc1a203767",
+    "lemma": "выбрать",
+    "weight": 71.9
+  },
+  {
+    "id": "core-lex-008f5613ad830ae8e853d911",
+    "lemma": "же",
+    "weight": 71.88
+  },
+  {
+    "id": "candidate-lex-df10246684a89357ff9d05e2",
+    "lemma": "горячо",
+    "weight": 71.8
+  },
+  {
+    "id": "core-lex-5bfb9ee51902cd9a4f8eef2f",
+    "lemma": "вниз",
+    "weight": 71.8
+  },
+  {
+    "id": "ru-action-20261109-0224",
+    "lemma": "трогать",
+    "weight": 71.8
   }
 ]

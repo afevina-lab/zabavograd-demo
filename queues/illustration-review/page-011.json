@@ -1,45 +1,5 @@
 [
   {
-    "id": "candidate-lex-9e8d8b4a9b5d07ecf254b7ee",
-    "lemma": "младший",
-    "weight": 70.3
-  },
-  {
-    "id": "core-lex-1d06737648ed8a0031c84f41",
-    "lemma": "вперёд",
-    "weight": 70.3
-  },
-  {
-    "id": "ru-action-20261109-0047",
-    "lemma": "забывать",
-    "weight": 70.3
-  },
-  {
-    "id": "ru-new-20261102-0118",
-    "lemma": "понедельник",
-    "weight": 70.3
-  },
-  {
-    "id": "candidate-lex-244c8a3ddfde1bc360df8447",
-    "lemma": "лечь",
-    "weight": 70.27
-  },
-  {
-    "id": "candidate-lex-4d87d1e7c22274a46e5ff752",
-    "lemma": "сложно",
-    "weight": 70.26
-  },
-  {
-    "id": "candidate-lex-c071ba30a52e031fca879190",
-    "lemma": "поиграть",
-    "weight": 70.2
-  },
-  {
-    "id": "ru-new-20261102-0124",
-    "lemma": "воскресенье",
-    "weight": 70.2
-  },
-  {
     "id": "candidate-lex-f84391709a3bc2b22f43731c",
     "lemma": "победа",
     "weight": 70.19
@@ -77,11 +37,6 @@
   {
     "id": "ru-home-20261105-4766e3b0",
     "lemma": "ручка",
-    "weight": 70
-  },
-  {
-    "id": "ru-home-20261105-5a7d5589",
-    "lemma": "ключ",
     "weight": 70
   },
   {
@@ -197,6 +152,51 @@
   {
     "id": "ru-speech-name-2a05c2a735d1434d2540ce9e",
     "lemma": "Зоя",
+    "weight": 70
+  },
+  {
+    "id": "ru-speech-name-2a2637bdb7a0082b12e9ce75",
+    "lemma": "Наташа",
+    "weight": 70
+  },
+  {
+    "id": "ru-speech-name-2bfb197e3d1ed3461321798a",
+    "lemma": "Лиля",
+    "weight": 70
+  },
+  {
+    "id": "ru-speech-name-2d713d17c1109dd01d824f0a",
+    "lemma": "Маша",
+    "weight": 70
+  },
+  {
+    "id": "ru-speech-name-3090f9d900191e031d76a747",
+    "lemma": "Лёша",
+    "weight": 70
+  },
+  {
+    "id": "ru-speech-name-3e7354c0a916b28d407f84e2",
+    "lemma": "Володя",
+    "weight": 70
+  },
+  {
+    "id": "ru-speech-name-3ec43cbbded7c97921bee5f0",
+    "lemma": "Миша",
+    "weight": 70
+  },
+  {
+    "id": "ru-speech-name-42fbd1f79ead83c0a6cc5206",
+    "lemma": "Дима",
+    "weight": 70
+  },
+  {
+    "id": "ru-speech-name-47f8582e185f1caec468f980",
+    "lemma": "Боря",
+    "weight": 70
+  },
+  {
+    "id": "ru-speech-name-4bc69370b82652a9055fe8c0",
+    "lemma": "Ника",
     "weight": 70
   }
 ]

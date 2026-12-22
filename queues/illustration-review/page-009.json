@@ -1,40 +1,5 @@
 [
   {
-    "id": "ru-action-20261109-0105",
-    "lemma": "начинать",
-    "weight": 72
-  },
-  {
-    "id": "ru-attr-20261109-038",
-    "lemma": "горячий",
-    "weight": 71.91
-  },
-  {
-    "id": "candidate-lex-3a2d8b1c6aed7edc1a203767",
-    "lemma": "выбрать",
-    "weight": 71.9
-  },
-  {
-    "id": "core-lex-008f5613ad830ae8e853d911",
-    "lemma": "же",
-    "weight": 71.88
-  },
-  {
-    "id": "candidate-lex-df10246684a89357ff9d05e2",
-    "lemma": "горячо",
-    "weight": 71.8
-  },
-  {
-    "id": "core-lex-5bfb9ee51902cd9a4f8eef2f",
-    "lemma": "вниз",
-    "weight": 71.8
-  },
-  {
-    "id": "ru-action-20261109-0224",
-    "lemma": "трогать",
-    "weight": 71.8
-  },
-  {
     "id": "core-lex-eb566f78340074e8941b747b",
     "lemma": "весь",
     "weight": 71.75
@@ -198,5 +163,40 @@
     "id": "candidate-lex-bd07067e9c84836c1778f576",
     "lemma": "трусы",
     "weight": 71.12
+  },
+  {
+    "id": "candidate-lex-e39eff66d610eae99697847f",
+    "lemma": "крик",
+    "weight": 71.1
+  },
+  {
+    "id": "ru-attr-20261109-089",
+    "lemma": "детский",
+    "weight": 71.1
+  },
+  {
+    "id": "ru-noun-20261109-0085",
+    "lemma": "магазин",
+    "weight": 71.06
+  },
+  {
+    "id": "lex-v2-d180d0b5d0b1d191d0bdd0bed0ba",
+    "lemma": "ребёнок",
+    "weight": 71
+  },
+  {
+    "id": "ru-action-20261109-0086",
+    "lemma": "ложиться",
+    "weight": 71
+  },
+  {
+    "id": "ru-action-20261109-0246",
+    "lemma": "читать",
+    "weight": 71
+  },
+  {
+    "id": "ru-attr-20261109-030",
+    "lemma": "круглый",
+    "weight": 71
   }
 ]

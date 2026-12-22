@@ -1,15 +1,5 @@
 [
   {
-    "id": "candidate-lex-88dd675897fa5167963c0022",
-    "lemma": "давно",
-    "weight": 79.65
-  },
-  {
-    "id": "core-lex-f445ea5cbab897a81c3d2a8b",
-    "lemma": "между",
-    "weight": 79.61
-  },
-  {
     "id": "ru-attr-20261109-065",
     "lemma": "добрый",
     "weight": 79.5
@@ -150,11 +140,6 @@
     "weight": 78.26
   },
   {
-    "id": "modular-noun-35a4a967463d32d5a5a78d34",
-    "lemma": "Дед Мороз",
-    "weight": 78.16
-  },
-  {
     "id": "ru-attr-20261109-110",
     "lemma": "плохой",
     "weight": 78.1
@@ -198,5 +183,20 @@
     "id": "core-lex-bd50ecf5f8aab01e600ae4a5",
     "lemma": "если",
     "weight": 77.8
+  },
+  {
+    "id": "core-lex-c0e4943ac58b9f29eeec3cfa",
+    "lemma": "кто-то",
+    "weight": 77.8
+  },
+  {
+    "id": "ru-action-20261109-0214",
+    "lemma": "стоять",
+    "weight": 77.75
+  },
+  {
+    "id": "candidate-lex-e2f476cc55874597b5f96f3b",
+    "lemma": "дед",
+    "weight": 77.7
   }
 ]

@@ -120,11 +120,6 @@
     "weight": 80.98
   },
   {
-    "id": "candidate-lex-7d93d6c6522c781854998e3d",
-    "lemma": "город",
-    "weight": 80.9
-  },
-  {
     "id": "candidate-lex-c7f521c02a6526d53dbe7816",
     "lemma": "показать",
     "weight": 80.84
@@ -137,11 +132,6 @@
   {
     "id": "core-lex-410263afb219734ae786e4a5",
     "lemma": "тот",
-    "weight": 80.7
-  },
-  {
-    "id": "modular-noun-9f93793ced4e91e368f5703e",
-    "lemma": "деньги",
     "weight": 80.7
   },
   {
@@ -198,5 +188,15 @@
     "id": "candidate-lex-6eda747421b6476f282a9812",
     "lemma": "песня",
     "weight": 79.69
+  },
+  {
+    "id": "candidate-lex-88dd675897fa5167963c0022",
+    "lemma": "давно",
+    "weight": 79.65
+  },
+  {
+    "id": "core-lex-f445ea5cbab897a81c3d2a8b",
+    "lemma": "между",
+    "weight": 79.61
   }
 ]

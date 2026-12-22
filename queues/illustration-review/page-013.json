@@ -1,50 +1,5 @@
 [
   {
-    "id": "ru-speech-name-d330551058644776a8259e7c",
-    "lemma": "Катя",
-    "weight": 70
-  },
-  {
-    "id": "ru-speech-name-dbf2d329e5dd40b3c82ea672",
-    "lemma": "Валя",
-    "weight": 70
-  },
-  {
-    "id": "ru-speech-name-dd50c2ab0ecb0d2f05b9ab7e",
-    "lemma": "Гена",
-    "weight": 70
-  },
-  {
-    "id": "ru-speech-name-dd781361e98fe74c058f807b",
-    "lemma": "Лена",
-    "weight": 70
-  },
-  {
-    "id": "ru-speech-name-de1d299d33f963016afaf698",
-    "lemma": "Сёма",
-    "weight": 70
-  },
-  {
-    "id": "ru-speech-name-dfd666a726faca4e1699b4b4",
-    "lemma": "Коля",
-    "weight": 70
-  },
-  {
-    "id": "ru-speech-name-e612162da6903a3e5c3551a0",
-    "lemma": "Даша",
-    "weight": 70
-  },
-  {
-    "id": "ru-speech-name-e8377104f11bf42d72f6c7ce",
-    "lemma": "Соня",
-    "weight": 70
-  },
-  {
-    "id": "ru-speech-name-efc22e7c8c165292b32bb0e9",
-    "lemma": "Лиза",
-    "weight": 70
-  },
-  {
     "id": "ru-speech-name-f701667fb0a1429da07e6a25",
     "lemma": "Женя",
     "weight": 70
@@ -198,5 +153,50 @@
     "id": "candidate-lex-be6731ccd51fc6b19c8936b3",
     "lemma": "пешком",
     "weight": 69.61
+  },
+  {
+    "id": "ru-attr-20261109-144",
+    "lemma": "близко",
+    "weight": 69.61
+  },
+  {
+    "id": "candidate-lex-53e3d6097bd162ea399b2130",
+    "lemma": "услышать",
+    "weight": 69.6
+  },
+  {
+    "id": "candidate-lex-720680590861e1dd60787d3e",
+    "lemma": "мусор",
+    "weight": 69.6
+  },
+  {
+    "id": "candidate-lex-a3f71254d638f34e8af55dfc",
+    "lemma": "угол",
+    "weight": 69.6
+  },
+  {
+    "id": "candidate-lex-e70ecf750acf621da0bccf77",
+    "lemma": "главный",
+    "weight": 69.6
+  },
+  {
+    "id": "ru-attr-20261109-127",
+    "lemma": "неправильно",
+    "weight": 69.6
+  },
+  {
+    "id": "candidate-lex-f79dd02319c2ae2c6bf8de1d",
+    "lemma": "передать",
+    "weight": 69.59
+  },
+  {
+    "id": "candidate-lex-266d100f6ad880c64fd934fa",
+    "lemma": "заниматься",
+    "weight": 69.51
+  },
+  {
+    "id": "ru-action-20261109-0127",
+    "lemma": "петь",
+    "weight": 69.51
   }
 ]

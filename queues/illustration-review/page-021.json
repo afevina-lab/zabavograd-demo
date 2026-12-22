@@ -1,90 +1,5 @@
 [
   {
-    "id": "candidate-lex-9d1209dae0483831ad44f7bf",
-    "lemma": "порядок",
-    "weight": 65.42
-  },
-  {
-    "id": "candidate-lex-e9b334511b7012cb01566618",
-    "lemma": "неплохо",
-    "weight": 65.41
-  },
-  {
-    "id": "candidate-lex-6c8cc51bd529780ef68116e3",
-    "lemma": "платить",
-    "weight": 65.4
-  },
-  {
-    "id": "candidate-lex-a00cc084a9b46f8f96764b5a",
-    "lemma": "рана",
-    "weight": 65.4
-  },
-  {
-    "id": "ru-action-20261109-0149",
-    "lemma": "приглашать",
-    "weight": 65.4
-  },
-  {
-    "id": "ru-new-20261102-0122",
-    "lemma": "пятница",
-    "weight": 65.4
-  },
-  {
-    "id": "ru-new-20261102-0117",
-    "lemma": "декабрь",
-    "weight": 65.39
-  },
-  {
-    "id": "ru-sem-20261105-cd915596",
-    "lemma": "чистый",
-    "weight": 65.39
-  },
-  {
-    "id": "ru-noun-20261109-0089",
-    "lemma": "деревня",
-    "weight": 65.31
-  },
-  {
-    "id": "candidate-lex-39fee96e6dd305d5a56e1437",
-    "lemma": "поездка",
-    "weight": 65.3
-  },
-  {
-    "id": "candidate-lex-7bde002b59d3702c31cc8e65",
-    "lemma": "танец",
-    "weight": 65.3
-  },
-  {
-    "id": "candidate-lex-90e7c9c39dfd95a4e404f45d",
-    "lemma": "построить",
-    "weight": 65.3
-  },
-  {
-    "id": "ru-new-20261102-0113",
-    "lemma": "август",
-    "weight": 65.25
-  },
-  {
-    "id": "ru-sem-20261105-f209457e",
-    "lemma": "включать",
-    "weight": 65.23
-  },
-  {
-    "id": "candidate-lex-215e8469f3415aa653d6a83d",
-    "lemma": "отдых",
-    "weight": 65.2
-  },
-  {
-    "id": "candidate-lex-b4839e8f5a1d702ee9466485",
-    "lemma": "ложь",
-    "weight": 65.2
-  },
-  {
-    "id": "ru-gen-20261104-footwear",
-    "lemma": "обувь",
-    "weight": 65.2
-  },
-  {
     "id": "ru-r-add-d0bed180d0b0d0bdd0b6d0b5d0b2d18bd0b9",
     "lemma": "оранжевый",
     "weight": 65.2
@@ -198,5 +113,90 @@
     "id": "candidate-lex-133e22d5ec42a5813f625554",
     "lemma": "знак",
     "weight": 64.8
+  },
+  {
+    "id": "candidate-lex-22a5580f469f8d63f8f5f24b",
+    "lemma": "заняться",
+    "weight": 64.8
+  },
+  {
+    "id": "candidate-lex-279e0de0e4980d01edd9a389",
+    "lemma": "настоящее",
+    "weight": 64.8
+  },
+  {
+    "id": "candidate-lex-360f0235ea2014c23c29d667",
+    "lemma": "прыгнуть",
+    "weight": 64.8
+  },
+  {
+    "id": "candidate-lex-53393c0eeb23ce902860f83b",
+    "lemma": "обучение",
+    "weight": 64.8
+  },
+  {
+    "id": "ru-action-20261109-0116",
+    "lemma": "отвечать",
+    "weight": 64.8
+  },
+  {
+    "id": "ru-r-add-d0b3d180d0bed0bc",
+    "lemma": "гром",
+    "weight": 64.8
+  },
+  {
+    "id": "candidate-lex-cada15e8fddc6572f2127d6a",
+    "lemma": "перейти",
+    "weight": 64.79
+  },
+  {
+    "id": "candidate-lex-dc869dc6b34d91232a05924a",
+    "lemma": "игровой",
+    "weight": 64.76
+  },
+  {
+    "id": "candidate-lex-dca7d9107369b06ebddd97e5",
+    "lemma": "победить",
+    "weight": 64.75
+  },
+  {
+    "id": "ru-new-20261102-0109",
+    "lemma": "апрель",
+    "weight": 64.75
+  },
+  {
+    "id": "candidate-lex-e824554fefcb642e277e9506",
+    "lemma": "центр",
+    "weight": 64.7
+  },
+  {
+    "id": "candidate-lex-f731af468c123a22d8eeec31",
+    "lemma": "познакомиться",
+    "weight": 64.69
+  },
+  {
+    "id": "candidate-lex-65c1b130d1be04855216eb96",
+    "lemma": "дитя",
+    "weight": 64.61
+  },
+  {
+    "id": "candidate-lex-345e6b8ff234476e6285a6f5",
+    "lemma": "научиться",
+    "weight": 64.6
+  },
+  {
+    "id": "candidate-lex-57d142689756cfc595d070d5",
+    "lemma": "меч",
+    "weight": 64.6
+  },
+  {
+    "id": "lex-v2-d183d181d18b",
+    "lemma": "усы",
+    "weight": 64.6
+  },
+  {
+    "id": "modular-noun-47335d405c9ace5983323ced",
+    "lemma": "рис",
+    "weight": 64.6
   }
 ]

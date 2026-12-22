@@ -1,65 +1,5 @@
 [
   {
-    "id": "core-lex-79a5900daed260d6b0628e06",
-    "lemma": "пусть",
-    "weight": 68.2
-  },
-  {
-    "id": "ru-r-add-d186d0b8d184d180d0b0",
-    "lemma": "цифра",
-    "weight": 68.2
-  },
-  {
-    "id": "candidate-lex-b966f7b49540307dc561d196",
-    "lemma": "вид",
-    "weight": 68.16
-  },
-  {
-    "id": "ru-noun-20261109-0080",
-    "lemma": "мост",
-    "weight": 68.16
-  },
-  {
-    "id": "ru-home-20261105-589c7243",
-    "lemma": "потолок",
-    "weight": 68.15
-  },
-  {
-    "id": "ru-r-add-d0bad0b2d0b0d180d182d0b8d180d0b0",
-    "lemma": "квартира",
-    "weight": 68.13
-  },
-  {
-    "id": "candidate-lex-c05415ef85807f540a1297d9",
-    "lemma": "поставить",
-    "weight": 68.1
-  },
-  {
-    "id": "candidate-lex-d610fa703799bee6e807ad08",
-    "lemma": "смешно",
-    "weight": 68.1
-  },
-  {
-    "id": "candidate-lex-e479f558898dd06973a189b4",
-    "lemma": "верх",
-    "weight": 68.1
-  },
-  {
-    "id": "lex-v2-d181d182d0b0d180d0b8d0ba",
-    "lemma": "старик",
-    "weight": 68.1
-  },
-  {
-    "id": "ru-attr-20261109-035",
-    "lemma": "прямой",
-    "weight": 68.1
-  },
-  {
-    "id": "ru-r-add-d0b7d0b0d0b2d182d180d0b0d0ba",
-    "lemma": "завтрак",
-    "weight": 68.1
-  },
-  {
     "id": "candidate-lex-c85465b189324480227655fd",
     "lemma": "здание",
     "weight": 68.04
@@ -185,11 +125,6 @@
     "weight": 67.6
   },
   {
-    "id": "modular-noun-e9693d582998baffb250aed3",
-    "lemma": "Снегурочка",
-    "weight": 67.6
-  },
-  {
     "id": "candidate-lex-fda52e82756a83a357b17e30",
     "lemma": "газета",
     "weight": 67.57
@@ -198,5 +133,70 @@
     "id": "candidate-lex-74f25f2ae0d9870787a0c2e2",
     "lemma": "поймать",
     "weight": 67.56
+  },
+  {
+    "id": "ru-attr-20261109-180",
+    "lemma": "жарко",
+    "weight": 67.55
+  },
+  {
+    "id": "ru-plant-20261104-d180d0b0d181d182d0b5d0bdd0b8d0b5",
+    "lemma": "растение",
+    "weight": 67.53
+  },
+  {
+    "id": "ru-r-add-d184d0bed182d0bed0b3d180d0b0d184d0b8d18f",
+    "lemma": "фотография",
+    "weight": 67.53
+  },
+  {
+    "id": "candidate-lex-1d163d4d6632707175994ea8",
+    "lemma": "сломать",
+    "weight": 67.5
+  },
+  {
+    "id": "candidate-lex-2cc6a393566aa9d829dfe58b",
+    "lemma": "дружба",
+    "weight": 67.5
+  },
+  {
+    "id": "ru-action-20261109-0114",
+    "lemma": "одеваться",
+    "weight": 67.5
+  },
+  {
+    "id": "ru-action-20261109-0241",
+    "lemma": "хотеть",
+    "weight": 67.5
+  },
+  {
+    "id": "ru-attr-20261109-165",
+    "lemma": "часто",
+    "weight": 67.49
+  },
+  {
+    "id": "modular-noun-12b8ac91ffa3728225326545",
+    "lemma": "новогодняя ёлка",
+    "weight": 67.48
+  },
+  {
+    "id": "modular-noun-aa2c4f3d944d0fe7b97d65b3",
+    "lemma": "праздничный колпак",
+    "weight": 67.48
+  },
+  {
+    "id": "ru-home-20261105-d5ab07eb",
+    "lemma": "гель для душа",
+    "weight": 67.48
+  },
+  {
+    "id": "candidate-lex-300bdccb903bcf495ae53fed",
+    "lemma": "грязь",
+    "weight": 67.4
+  },
+  {
+    "id": "candidate-lex-d62e3835e8fc934a995edd4a",
+    "lemma": "однажды",
+    "weight": 67.4
   }
 ]

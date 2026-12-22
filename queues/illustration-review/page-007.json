@@ -1,30 +1,5 @@
 [
   {
-    "id": "candidate-lex-c811d25a6e79e67757496525",
-    "lemma": "сесть",
-    "weight": 74.4
-  },
-  {
-    "id": "ru-attr-20261109-174",
-    "lemma": "сильно",
-    "weight": 74.4
-  },
-  {
-    "id": "candidate-lex-dd13b5d35adc375b53441a30",
-    "lemma": "встать",
-    "weight": 74.36
-  },
-  {
-    "id": "candidate-lex-1156fd34ea74c15b19516c4f",
-    "lemma": "сразу",
-    "weight": 74.2
-  },
-  {
-    "id": "ru-action-20261109-0179",
-    "lemma": "рассказывать",
-    "weight": 74.2
-  },
-  {
     "id": "ru-attr-20261109-166",
     "lemma": "сначала",
     "weight": 74.2
@@ -198,5 +173,30 @@
     "id": "ru-noun-20261109-0092",
     "lemma": "поле",
     "weight": 73.2
+  },
+  {
+    "id": "ru-action-20261109-0081",
+    "lemma": "лежать",
+    "weight": 73.19
+  },
+  {
+    "id": "candidate-lex-48b29480a6acb79da283db1d",
+    "lemma": "вернуться",
+    "weight": 73.13
+  },
+  {
+    "id": "candidate-lex-9cf46a66397524e3852c64b4",
+    "lemma": "обычно",
+    "weight": 73
+  },
+  {
+    "id": "core-lex-5a4aaa5a3655445b7b1ae9f2",
+    "lemma": "через",
+    "weight": 72.97
+  },
+  {
+    "id": "ru-attr-20261109-003",
+    "lemma": "синий",
+    "weight": 72.9
   }
 ]

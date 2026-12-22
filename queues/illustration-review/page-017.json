@@ -1,75 +1,5 @@
 [
   {
-    "id": "ru-attr-20261109-180",
-    "lemma": "жарко",
-    "weight": 67.55
-  },
-  {
-    "id": "ru-plant-20261104-d180d0b0d181d182d0b5d0bdd0b8d0b5",
-    "lemma": "растение",
-    "weight": 67.53
-  },
-  {
-    "id": "ru-r-add-d184d0bed182d0bed0b3d180d0b0d184d0b8d18f",
-    "lemma": "фотография",
-    "weight": 67.53
-  },
-  {
-    "id": "candidate-lex-1d163d4d6632707175994ea8",
-    "lemma": "сломать",
-    "weight": 67.5
-  },
-  {
-    "id": "candidate-lex-2cc6a393566aa9d829dfe58b",
-    "lemma": "дружба",
-    "weight": 67.5
-  },
-  {
-    "id": "candidate-lex-3010410d5aa619e73d05d1d6",
-    "lemma": "стекло",
-    "weight": 67.5
-  },
-  {
-    "id": "ru-action-20261109-0114",
-    "lemma": "одеваться",
-    "weight": 67.5
-  },
-  {
-    "id": "ru-action-20261109-0241",
-    "lemma": "хотеть",
-    "weight": 67.5
-  },
-  {
-    "id": "ru-attr-20261109-165",
-    "lemma": "часто",
-    "weight": 67.49
-  },
-  {
-    "id": "modular-noun-12b8ac91ffa3728225326545",
-    "lemma": "новогодняя ёлка",
-    "weight": 67.48
-  },
-  {
-    "id": "modular-noun-aa2c4f3d944d0fe7b97d65b3",
-    "lemma": "праздничный колпак",
-    "weight": 67.48
-  },
-  {
-    "id": "ru-home-20261105-d5ab07eb",
-    "lemma": "гель для душа",
-    "weight": 67.48
-  },
-  {
-    "id": "candidate-lex-300bdccb903bcf495ae53fed",
-    "lemma": "грязь",
-    "weight": 67.4
-  },
-  {
-    "id": "candidate-lex-d62e3835e8fc934a995edd4a",
-    "lemma": "однажды",
-    "weight": 67.4
-  },
-  {
     "id": "core-lex-0755c342bbf36348cbe960b0",
     "lemma": "любой",
     "weight": 67.4
@@ -198,5 +128,75 @@
     "id": "candidate-lex-ed499edc380f7de64b68bfa7",
     "lemma": "спросить",
     "weight": 67
+  },
+  {
+    "id": "ru-action-20261109-0182",
+    "lemma": "расти",
+    "weight": 67
+  },
+  {
+    "id": "ru-attr-20261109-103",
+    "lemma": "сильный",
+    "weight": 67
+  },
+  {
+    "id": "ru-attr-20261109-135",
+    "lemma": "красиво",
+    "weight": 67
+  },
+  {
+    "id": "ru-gen-20261104-furniture",
+    "lemma": "мебель",
+    "weight": 67
+  },
+  {
+    "id": "modular-noun-52f587b04d8dd80d4cb97048",
+    "lemma": "лекарство",
+    "weight": 66.99
+  },
+  {
+    "id": "ru-attr-20261109-007",
+    "lemma": "фиолетовый",
+    "weight": 66.95
+  },
+  {
+    "id": "modular-noun-e4b16ee4be9e8cdeab4548ad",
+    "lemma": "сад",
+    "weight": 66.93
+  },
+  {
+    "id": "candidate-lex-ac4dc195c8472d3da5e04364",
+    "lemma": "убежать",
+    "weight": 66.9
+  },
+  {
+    "id": "ru-action-20261109-0118",
+    "lemma": "отдыхать",
+    "weight": 66.9
+  },
+  {
+    "id": "ru-attr-20261109-039",
+    "lemma": "холодный",
+    "weight": 66.9
+  },
+  {
+    "id": "ru-sem-20261105-ba58b1c2",
+    "lemma": "мокрый",
+    "weight": 66.9
+  },
+  {
+    "id": "ru-sem-20261105-f1de7375",
+    "lemma": "мягкий",
+    "weight": 66.9
+  },
+  {
+    "id": "candidate-lex-6c7386af441966e7ae6fea41",
+    "lemma": "сладко",
+    "weight": 66.89
+  },
+  {
+    "id": "candidate-lex-7dfa1ead14c3b9a61f8d475c",
+    "lemma": "подарить",
+    "weight": 66.86
   }
 ]

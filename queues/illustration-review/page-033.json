@@ -1,95 +1,5 @@
 [
   {
-    "id": "ru-speech-name-0eb3914dfadb1d72209295f0",
-    "lemma": "Олег",
-    "weight": 60
-  },
-  {
-    "id": "ru-speech-name-11b31409f849a2de72a32930",
-    "lemma": "Милана",
-    "weight": 60
-  },
-  {
-    "id": "ru-speech-name-147ce05a6811439f1695bfcf",
-    "lemma": "Матвей",
-    "weight": 60
-  },
-  {
-    "id": "ru-speech-name-162e2bd0e1368bffeb578e77",
-    "lemma": "Платон",
-    "weight": 60
-  },
-  {
-    "id": "ru-speech-name-1a5cd46632723a7f6967dab5",
-    "lemma": "Алина",
-    "weight": 60
-  },
-  {
-    "id": "ru-speech-name-1f293c6c21d27c9ca7bcc750",
-    "lemma": "Вадим",
-    "weight": 60
-  },
-  {
-    "id": "ru-speech-name-37846c7190f2945c8c0863ec",
-    "lemma": "Артём",
-    "weight": 60
-  },
-  {
-    "id": "ru-speech-name-3901f82bb0bb8b587369180b",
-    "lemma": "Антон",
-    "weight": 60
-  },
-  {
-    "id": "ru-speech-name-4150a0e242959327c4452d8a",
-    "lemma": "Вячеслав",
-    "weight": 60
-  },
-  {
-    "id": "ru-speech-name-46770ee5c9aaebadb3ee353e",
-    "lemma": "Егор",
-    "weight": 60
-  },
-  {
-    "id": "ru-speech-name-4dcbe2048cad353e75d32ab1",
-    "lemma": "Кирилл",
-    "weight": 60
-  },
-  {
-    "id": "ru-speech-name-5fa156f651f6b1c4a4088eea",
-    "lemma": "Никита",
-    "weight": 60
-  },
-  {
-    "id": "ru-speech-name-60901e283e6d569155c79e45",
-    "lemma": "Андрей",
-    "weight": 60
-  },
-  {
-    "id": "ru-speech-name-6a0845ff4170c579c04e8671",
-    "lemma": "Василий",
-    "weight": 60
-  },
-  {
-    "id": "ru-speech-name-786b06565d612f1f57c711ca",
-    "lemma": "Илья",
-    "weight": 60
-  },
-  {
-    "id": "ru-speech-name-786d03ce6739a270141ef548",
-    "lemma": "Денис",
-    "weight": 60
-  },
-  {
-    "id": "ru-speech-name-8924313d4a55a037316424fa",
-    "lemma": "Григорий",
-    "weight": 60
-  },
-  {
-    "id": "ru-speech-name-8d1012596dfdec5f3bf9f1ba",
-    "lemma": "Олеся",
-    "weight": 60
-  },
-  {
     "id": "ru-speech-name-9951ba7fb146ee04b147a54c",
     "lemma": "Сергей",
     "weight": 60
@@ -198,5 +108,95 @@
     "id": "candidate-lex-3e22f2e1e1bcf8ab54886bff",
     "lemma": "ком",
     "weight": 59.88
+  },
+  {
+    "id": "candidate-lex-f22246e72b727a42a0e8a53f",
+    "lemma": "расстраиваться",
+    "weight": 59.88
+  },
+  {
+    "id": "ru-attr-20261109-097",
+    "lemma": "разный",
+    "weight": 59.85
+  },
+  {
+    "id": "candidate-lex-0e6eb0cca641b65b147997a4",
+    "lemma": "проехать",
+    "weight": 59.81
+  },
+  {
+    "id": "ru-sem-20261105-d5613d0a",
+    "lemma": "варить",
+    "weight": 59.81
+  },
+  {
+    "id": "candidate-lex-72333e6fdc4185ced974bda3",
+    "lemma": "переодеться",
+    "weight": 59.8
+  },
+  {
+    "id": "candidate-lex-831fc67f1e00b553943ee86d",
+    "lemma": "вина",
+    "weight": 59.8
+  },
+  {
+    "id": "candidate-lex-918b3ed1007e159c88be761b",
+    "lemma": "покормить",
+    "weight": 59.8
+  },
+  {
+    "id": "candidate-lex-b950f0094ac161926ddfb5d4",
+    "lemma": "звонить",
+    "weight": 59.8
+  },
+  {
+    "id": "candidate-lex-de912fd46d9d886a8949003e",
+    "lemma": "участок",
+    "weight": 59.8
+  },
+  {
+    "id": "candidate-lex-ef683058bba751def6822d60",
+    "lemma": "лента",
+    "weight": 59.8
+  },
+  {
+    "id": "ru-attr-20261109-175",
+    "lemma": "слабо",
+    "weight": 59.8
+  },
+  {
+    "id": "ru-sem-20261105-dc3979a9",
+    "lemma": "печь",
+    "weight": 59.79
+  },
+  {
+    "id": "candidate-lex-883f28ec9be0f125fb8f065e",
+    "lemma": "прекрасный",
+    "weight": 59.77
+  },
+  {
+    "id": "candidate-lex-7ffe81a80c351b0e076a6d14",
+    "lemma": "стихотворение",
+    "weight": 59.75
+  },
+  {
+    "id": "candidate-lex-9e24f10573d42545c0d72340",
+    "lemma": "пение",
+    "weight": 59.74
+  },
+  {
+    "id": "candidate-lex-ff5bda814d9366533dfcaf7a",
+    "lemma": "собственный",
+    "weight": 59.73
+  },
+  {
+    "id": "candidate-lex-e60d3b2669993379338e0bc6",
+    "lemma": "увеличение",
+    "weight": 59.71
+  },
+  {
+    "id": "candidate-lex-35e088195bb9b753fb76b3e2",
+    "lemma": "солнечно",
+    "weight": 59.7
   }
 ]

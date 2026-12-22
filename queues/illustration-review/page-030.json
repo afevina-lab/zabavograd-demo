@@ -1,90 +1,5 @@
 [
   {
-    "id": "candidate-lex-db8cdb9e60a7e836ce756ac6",
-    "lemma": "молчание",
-    "weight": 61.15
-  },
-  {
-    "id": "ru-action-20261109-0003",
-    "lemma": "благодарить",
-    "weight": 61.14
-  },
-  {
-    "id": "candidate-lex-0ce940209f85c425bbf08273",
-    "lemma": "крепкий",
-    "weight": 61.12
-  },
-  {
-    "id": "candidate-lex-4c5d9c1c4c3d761093f8667f",
-    "lemma": "особенный",
-    "weight": 61.12
-  },
-  {
-    "id": "candidate-lex-6b3bd1bbed473ddd1725a3c3",
-    "lemma": "награда",
-    "weight": 61.1
-  },
-  {
-    "id": "candidate-lex-d20aa25f4cf6c657bfe72ceb",
-    "lemma": "повернуть",
-    "weight": 61.1
-  },
-  {
-    "id": "modular-noun-683ac6a96f662a5b2135ddb9",
-    "lemma": "гнездо",
-    "weight": 61.1
-  },
-  {
-    "id": "ru-action-20261109-0196",
-    "lemma": "скучать",
-    "weight": 61.1
-  },
-  {
-    "id": "ru-r-add-d0b4d18bd180d0b0",
-    "lemma": "дыра",
-    "weight": 61.1
-  },
-  {
-    "id": "lex-v2-d181d0bbd0b5d0b7d0b0",
-    "lemma": "слеза",
-    "weight": 61.07
-  },
-  {
-    "id": "ru-action-20261109-0227",
-    "lemma": "убегать",
-    "weight": 61.03
-  },
-  {
-    "id": "candidate-lex-0824ceb5f6e9948170245256",
-    "lemma": "большинство",
-    "weight": 61
-  },
-  {
-    "id": "candidate-lex-477b6e0a0ebfc74baae49cdb",
-    "lemma": "внимательно",
-    "weight": 61
-  },
-  {
-    "id": "candidate-lex-7a9479b59c948ad6ee837eb7",
-    "lemma": "пугать",
-    "weight": 61
-  },
-  {
-    "id": "core-lex-2cf3b01c0d72a9b62fc2ce26",
-    "lemma": "будто",
-    "weight": 61
-  },
-  {
-    "id": "lex-v2-d0bad0b8d181d182d18c",
-    "lemma": "кисть",
-    "weight": 61
-  },
-  {
-    "id": "ru-action-20261109-0186",
-    "lemma": "решать",
-    "weight": 61
-  },
-  {
     "id": "ru-action-20261109-0248",
     "lemma": "шагать",
     "weight": 61
@@ -150,11 +65,6 @@
     "weight": 60.84
   },
   {
-    "id": "candidate-lex-9e4dd17ada5353ba1c2be4cc",
-    "lemma": "ёлка",
-    "weight": 60.83
-  },
-  {
     "id": "candidate-lex-a578782f0295c52e8b0490a4",
     "lemma": "ныть",
     "weight": 60.82
@@ -198,5 +108,95 @@
     "id": "ru-action-20261109-0180",
     "lemma": "рассматривать",
     "weight": 60.8
+  },
+  {
+    "id": "candidate-lex-1e3a57aac21965503a720940",
+    "lemma": "сорвать",
+    "weight": 60.77
+  },
+  {
+    "id": "ru-attr-20261109-083",
+    "lemma": "зимний",
+    "weight": 60.75
+  },
+  {
+    "id": "candidate-lex-32f76bb1a135826d4675ecd2",
+    "lemma": "догнать",
+    "weight": 60.74
+  },
+  {
+    "id": "candidate-lex-c42c3c4d9bffa459174d8001",
+    "lemma": "отличный",
+    "weight": 60.74
+  },
+  {
+    "id": "candidate-lex-1c35ae93acbcea0f09212f7c",
+    "lemma": "минус",
+    "weight": 60.73
+  },
+  {
+    "id": "candidate-lex-dbc820a517cd7428ca9b01cf",
+    "lemma": "царство",
+    "weight": 60.73
+  },
+  {
+    "id": "candidate-lex-36374c2e216a27ef041c5ce8",
+    "lemma": "тьма",
+    "weight": 60.7
+  },
+  {
+    "id": "candidate-lex-4a3a9443dbd1191496e76876",
+    "lemma": "болезнь",
+    "weight": 60.7
+  },
+  {
+    "id": "candidate-lex-4d1f1c55883d0dd318766832",
+    "lemma": "свободно",
+    "weight": 60.7
+  },
+  {
+    "id": "candidate-lex-7694f6b153f39c21e4b422b9",
+    "lemma": "вечерний",
+    "weight": 60.7
+  },
+  {
+    "id": "ru-noun-extra-20261109-027",
+    "lemma": "музей",
+    "weight": 60.7
+  },
+  {
+    "id": "candidate-lex-2d51365c55067f89013b7164",
+    "lemma": "конкурс",
+    "weight": 60.69
+  },
+  {
+    "id": "candidate-lex-53fe18ae7e2b4ba76e37bd5d",
+    "lemma": "важный",
+    "weight": 60.69
+  },
+  {
+    "id": "candidate-lex-017f319c29c7288e5c7d5b84",
+    "lemma": "помощник",
+    "weight": 60.61
+  },
+  {
+    "id": "candidate-lex-854c1f5d2bade905393a32d5",
+    "lemma": "война",
+    "weight": 60.6
+  },
+  {
+    "id": "candidate-lex-94c5de809a1bc37789587c4e",
+    "lemma": "похоже",
+    "weight": 60.6
+  },
+  {
+    "id": "candidate-lex-be0384b7d0d37c76cc7465b3",
+    "lemma": "столб",
+    "weight": 60.6
+  },
+  {
+    "id": "candidate-lex-f939b9f0dcf23c03932b34af",
+    "lemma": "идея",
+    "weight": 60.6
   }
 ]

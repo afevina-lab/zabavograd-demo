@@ -1,95 +1,5 @@
 [
   {
-    "id": "candidate-lex-32367bfd4a1fa92eddef92d7",
-    "lemma": "платок",
-    "weight": 60.3
-  },
-  {
-    "id": "candidate-lex-39547023a7a6dc923bf8e2ae",
-    "lemma": "вор",
-    "weight": 60.3
-  },
-  {
-    "id": "candidate-lex-89eeb611021ef9ded2aa7ac4",
-    "lemma": "забота",
-    "weight": 60.3
-  },
-  {
-    "id": "candidate-lex-948805e0c0e4be624d2e502d",
-    "lemma": "порвать",
-    "weight": 60.3
-  },
-  {
-    "id": "modular-noun-374e698c130d296aaac78f26",
-    "lemma": "колбаса",
-    "weight": 60.3
-  },
-  {
-    "id": "candidate-lex-52dd5323a2ef8ec4cb58b703",
-    "lemma": "уход",
-    "weight": 60.29
-  },
-  {
-    "id": "candidate-lex-b55c4a6f3df98d48cd56b318",
-    "lemma": "танк",
-    "weight": 60.27
-  },
-  {
-    "id": "ru-plant-20261104-d0bad0b0d188d182d0b0d0bd",
-    "lemma": "каштан",
-    "weight": 60.26
-  },
-  {
-    "id": "ru-plant-20261104-d180d18fd0b1d0b8d0bdd0b03ad0b4d0b5d180d0b5d0b2d0be20d180d18fd0b1d0b8d0bdd0b0",
-    "lemma": "рябина",
-    "weight": 60.26
-  },
-  {
-    "id": "candidate-lex-dcbc8d932f2cdf89894bbdf1",
-    "lemma": "отойти",
-    "weight": 60.25
-  },
-  {
-    "id": "candidate-lex-9dca23c2e8cb86d968574ec5",
-    "lemma": "везде",
-    "weight": 60.23
-  },
-  {
-    "id": "ru-new-20261102-0078",
-    "lemma": "игрок",
-    "weight": 60.22
-  },
-  {
-    "id": "candidate-lex-0a6eb4ad4bc94e4d007c5b40",
-    "lemma": "звон",
-    "weight": 60.2
-  },
-  {
-    "id": "candidate-lex-18d24ef015a8f02ee19fca3d",
-    "lemma": "задать",
-    "weight": 60.2
-  },
-  {
-    "id": "candidate-lex-bf4523ebe28b3872bd66dfe7",
-    "lemma": "обойти",
-    "weight": 60.2
-  },
-  {
-    "id": "candidate-lex-ff5e3adc6dc27bd2cdcf923e",
-    "lemma": "убивать",
-    "weight": 60.2
-  },
-  {
-    "id": "modular-noun-f8f3d2c774368db36bb49912",
-    "lemma": "грецкий орех",
-    "weight": 60.2
-  },
-  {
-    "id": "ru-action-20261109-0069",
-    "lemma": "кидать",
-    "weight": 60.2
-  },
-  {
     "id": "ru-action-20261109-0168",
     "lemma": "работать",
     "weight": 60.2
@@ -197,6 +107,96 @@
   {
     "id": "ru-home-20261105-b8a6519",
     "lemma": "скотч",
+    "weight": 60
+  },
+  {
+    "id": "ru-speech-name-0eb3914dfadb1d72209295f0",
+    "lemma": "Олег",
+    "weight": 60
+  },
+  {
+    "id": "ru-speech-name-11b31409f849a2de72a32930",
+    "lemma": "Милана",
+    "weight": 60
+  },
+  {
+    "id": "ru-speech-name-147ce05a6811439f1695bfcf",
+    "lemma": "Матвей",
+    "weight": 60
+  },
+  {
+    "id": "ru-speech-name-162e2bd0e1368bffeb578e77",
+    "lemma": "Платон",
+    "weight": 60
+  },
+  {
+    "id": "ru-speech-name-1a5cd46632723a7f6967dab5",
+    "lemma": "Алина",
+    "weight": 60
+  },
+  {
+    "id": "ru-speech-name-1f293c6c21d27c9ca7bcc750",
+    "lemma": "Вадим",
+    "weight": 60
+  },
+  {
+    "id": "ru-speech-name-37846c7190f2945c8c0863ec",
+    "lemma": "Артём",
+    "weight": 60
+  },
+  {
+    "id": "ru-speech-name-3901f82bb0bb8b587369180b",
+    "lemma": "Антон",
+    "weight": 60
+  },
+  {
+    "id": "ru-speech-name-4150a0e242959327c4452d8a",
+    "lemma": "Вячеслав",
+    "weight": 60
+  },
+  {
+    "id": "ru-speech-name-46770ee5c9aaebadb3ee353e",
+    "lemma": "Егор",
+    "weight": 60
+  },
+  {
+    "id": "ru-speech-name-4dcbe2048cad353e75d32ab1",
+    "lemma": "Кирилл",
+    "weight": 60
+  },
+  {
+    "id": "ru-speech-name-5fa156f651f6b1c4a4088eea",
+    "lemma": "Никита",
+    "weight": 60
+  },
+  {
+    "id": "ru-speech-name-60901e283e6d569155c79e45",
+    "lemma": "Андрей",
+    "weight": 60
+  },
+  {
+    "id": "ru-speech-name-6a0845ff4170c579c04e8671",
+    "lemma": "Василий",
+    "weight": 60
+  },
+  {
+    "id": "ru-speech-name-786b06565d612f1f57c711ca",
+    "lemma": "Илья",
+    "weight": 60
+  },
+  {
+    "id": "ru-speech-name-786d03ce6739a270141ef548",
+    "lemma": "Денис",
+    "weight": 60
+  },
+  {
+    "id": "ru-speech-name-8924313d4a55a037316424fa",
+    "lemma": "Григорий",
+    "weight": 60
+  },
+  {
+    "id": "ru-speech-name-8d1012596dfdec5f3bf9f1ba",
+    "lemma": "Олеся",
     "weight": 60
   }
 ]

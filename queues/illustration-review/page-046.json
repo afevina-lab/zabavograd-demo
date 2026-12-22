@@ -1,105 +1,5 @@
 [
   {
-    "id": "candidate-lex-2f58192cfc1c51c3e19573a2",
-    "lemma": "особый",
-    "weight": 55.9
-  },
-  {
-    "id": "candidate-lex-7cd47c9fdce1888cf358f2b2",
-    "lemma": "спеть",
-    "weight": 55.9
-  },
-  {
-    "id": "candidate-lex-c7e18410f031020f3f7baf99",
-    "lemma": "лай",
-    "weight": 55.9
-  },
-  {
-    "id": "candidate-lex-e3dc19a16dd358db8298a722",
-    "lemma": "близкий",
-    "weight": 55.9
-  },
-  {
-    "id": "candidate-lex-ecf36d51b95a27cca960c997",
-    "lemma": "серебро",
-    "weight": 55.9
-  },
-  {
-    "id": "candidate-lex-fe80773d8ca2dd4c9848bff0",
-    "lemma": "сарай",
-    "weight": 55.9
-  },
-  {
-    "id": "ru-action-20261109-0167",
-    "lemma": "пытаться",
-    "weight": 55.9
-  },
-  {
-    "id": "ru-sem-20261105-3565ef12",
-    "lemma": "чинить",
-    "weight": 55.9
-  },
-  {
-    "id": "ru-sem-20261105-b0dfa4bb",
-    "lemma": "складывать",
-    "weight": 55.9
-  },
-  {
-    "id": "candidate-lex-0537ae5771109a0b4cd5bad5",
-    "lemma": "набор",
-    "weight": 55.89
-  },
-  {
-    "id": "candidate-lex-e1a1a358cd28ba57ba14b089",
-    "lemma": "новость",
-    "weight": 55.89
-  },
-  {
-    "id": "ru-noun-extra-20261109-045",
-    "lemma": "мел",
-    "weight": 55.87
-  },
-  {
-    "id": "candidate-lex-54702fce3ce03f38e590739d",
-    "lemma": "прощание",
-    "weight": 55.86
-  },
-  {
-    "id": "ru-home-20261105-9d374cdb",
-    "lemma": "светильник",
-    "weight": 55.86
-  },
-  {
-    "id": "candidate-lex-8c842570307ecdd4d236d090",
-    "lemma": "битва",
-    "weight": 55.85
-  },
-  {
-    "id": "ru-sem-20261105-cc0abd",
-    "lemma": "доставать",
-    "weight": 55.85
-  },
-  {
-    "id": "candidate-lex-2787fcc64aa59b58c2482649",
-    "lemma": "свисток",
-    "weight": 55.83
-  },
-  {
-    "id": "candidate-lex-2b47d8d60846c4b6c11947ae",
-    "lemma": "слепой",
-    "weight": 55.8
-  },
-  {
-    "id": "candidate-lex-681c2986e183459836e69283",
-    "lemma": "сказочный",
-    "weight": 55.8
-  },
-  {
-    "id": "candidate-lex-68ae7a28b1c0a42117060824",
-    "lemma": "укусить",
-    "weight": 55.8
-  },
-  {
     "id": "candidate-lex-9a67a160adcd272f3f9bb2fe",
     "lemma": "подобрать",
     "weight": 55.8
@@ -198,5 +98,105 @@
     "id": "candidate-lex-d45cc96ba17d525f3c9377aa",
     "lemma": "тратить",
     "weight": 55.7
+  },
+  {
+    "id": "lex-v2-d0bdd0b5d0b7d0bdd0b0d0bad0bed0bcd0b5d186",
+    "lemma": "незнакомец",
+    "weight": 55.7
+  },
+  {
+    "id": "useful-20261113-d0bcd183d0bad0b0",
+    "lemma": "мука",
+    "weight": 55.7
+  },
+  {
+    "id": "candidate-lex-54bf23567cb1c2ba60d77ec8",
+    "lemma": "украсть",
+    "weight": 55.68
+  },
+  {
+    "id": "candidate-lex-7e9b9f3b110bad386d9b06e9",
+    "lemma": "воздушный",
+    "weight": 55.67
+  },
+  {
+    "id": "candidate-lex-77f834d1b96981ca358a6473",
+    "lemma": "клад",
+    "weight": 55.65
+  },
+  {
+    "id": "candidate-lex-1a15aefbaa0e7705c21b8d14",
+    "lemma": "произойти",
+    "weight": 55.63
+  },
+  {
+    "id": "ru-attr-20261109-117",
+    "lemma": "аккуратно",
+    "weight": 55.63
+  },
+  {
+    "id": "ru-home-20261105-c69c01e1",
+    "lemma": "игровая приставка",
+    "weight": 55.61
+  },
+  {
+    "id": "ru-home-20261105-ce7981",
+    "lemma": "системный блок",
+    "weight": 55.61
+  },
+  {
+    "id": "candidate-lex-31a0997b548f71ab68c9b540",
+    "lemma": "надеть",
+    "weight": 55.6
+  },
+  {
+    "id": "candidate-lex-412929986a84f813b66698d2",
+    "lemma": "кинотеатр",
+    "weight": 55.6
+  },
+  {
+    "id": "candidate-lex-655044542fb2cc84b643fc70",
+    "lemma": "касаться",
+    "weight": 55.6
+  },
+  {
+    "id": "candidate-lex-ad876c90a431c56c74a0180f",
+    "lemma": "космос",
+    "weight": 55.6
+  },
+  {
+    "id": "candidate-lex-ed3c68f6198a570d1f2a126d",
+    "lemma": "жирный",
+    "weight": 55.6
+  },
+  {
+    "id": "lex-v2-d0bfd18fd182d0bad0b0",
+    "lemma": "пятка",
+    "weight": 55.6
+  },
+  {
+    "id": "ru-action-20261109-0178",
+    "lemma": "раскрашивать",
+    "weight": 55.6
+  },
+  {
+    "id": "ru-sem-20261105-9c5ea90d",
+    "lemma": "твёрдый",
+    "weight": 55.6
+  },
+  {
+    "id": "candidate-lex-d7bacc322a2676d7faebbac4",
+    "lemma": "стесняться",
+    "weight": 55.59
+  },
+  {
+    "id": "candidate-lex-cc3b6e5ff957372636938242",
+    "lemma": "винить",
+    "weight": 55.55
+  },
+  {
+    "id": "candidate-lex-4b074657ddd2669090028e81",
+    "lemma": "разбивать",
+    "weight": 55.53
   }
 ]

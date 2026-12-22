@@ -1,90 +1,5 @@
 [
   {
-    "id": "candidate-lex-f58779464af462c0228252b5",
-    "lemma": "бок",
-    "weight": 63.3
-  },
-  {
-    "id": "candidate-lex-fad811fe01304333fc332539",
-    "lemma": "поцеловать",
-    "weight": 63.3
-  },
-  {
-    "id": "candidate-lex-0c4bd63f78929120ed88eccb",
-    "lemma": "коротко",
-    "weight": 63.26
-  },
-  {
-    "id": "candidate-lex-fffeeaf1d281ede71f9e46ae",
-    "lemma": "участвовать",
-    "weight": 63.25
-  },
-  {
-    "id": "ru-action-20261109-0026",
-    "lemma": "готовиться",
-    "weight": 63.25
-  },
-  {
-    "id": "candidate-lex-0691dc41b12ae0855a5ffde2",
-    "lemma": "конь",
-    "weight": 63.22
-  },
-  {
-    "id": "candidate-lex-4dc40dfbfd893013c599421d",
-    "lemma": "милый",
-    "weight": 63.2
-  },
-  {
-    "id": "candidate-lex-afefc38d94de9935f1f8ae7e",
-    "lemma": "волшебный",
-    "weight": 63.2
-  },
-  {
-    "id": "candidate-lex-ce29e8da7f02c90db30c240a",
-    "lemma": "неприятно",
-    "weight": 63.2
-  },
-  {
-    "id": "lex-v2-d0bcd0bed0b7d0b3",
-    "lemma": "мозг",
-    "weight": 63.2
-  },
-  {
-    "id": "ru-attr-20261109-107",
-    "lemma": "правильный",
-    "weight": 63.2
-  },
-  {
-    "id": "ru-gen-20261104-flower-organ",
-    "lemma": "цветок",
-    "weight": 63.2
-  },
-  {
-    "id": "ru-plant-20261104-d0b8d0b3d0bed0bbd0bad0b03ad0b8d0b3d0bed0bbd0bad0b020d185d0b2d0bed0b9d0bdd0bed0b3d0be20d180d0b0d181d182d0b5d0bdd0b8d18f",
-    "lemma": "иголка",
-    "weight": 63.2
-  },
-  {
-    "id": "ru-r-extra-013",
-    "lemma": "двор",
-    "weight": 63.2
-  },
-  {
-    "id": "candidate-lex-ab46572870a715ef81df132d",
-    "lemma": "провести",
-    "weight": 63.19
-  },
-  {
-    "id": "candidate-lex-e2c6a9bd8f9f5bc197ad30b1",
-    "lemma": "опасный",
-    "weight": 63.16
-  },
-  {
-    "id": "candidate-lex-2fbd31e6e2a6cb1cd80e1ac6",
-    "lemma": "ремонт",
-    "weight": 63.15
-  },
-  {
     "id": "ru-action-20261109-0094",
     "lemma": "мыться",
     "weight": 63.15
@@ -198,5 +113,90 @@
     "id": "ru-action-20261109-0238",
     "lemma": "учить",
     "weight": 62.8
+  },
+  {
+    "id": "ru-new-20261102-0112",
+    "lemma": "июль",
+    "weight": 62.8
+  },
+  {
+    "id": "lex-v2-d0bcd183d185d0b0",
+    "lemma": "муха",
+    "weight": 62.79
+  },
+  {
+    "id": "candidate-lex-861fdd9f9f3937970f2e3d72",
+    "lemma": "защитник",
+    "weight": 62.77
+  },
+  {
+    "id": "ru-editorial-gap-20261123-5c3fa7dc418a782c",
+    "lemma": "хранить",
+    "weight": 62.73
+  },
+  {
+    "id": "candidate-lex-648d447a14f707a1fc9a0e60",
+    "lemma": "сезон",
+    "weight": 62.71
+  },
+  {
+    "id": "candidate-lex-7800d0c36480cb9fdd04d31f",
+    "lemma": "точка",
+    "weight": 62.71
+  },
+  {
+    "id": "candidate-lex-e79e7258a7b19e9cb359c4c1",
+    "lemma": "пример",
+    "weight": 62.71
+  },
+  {
+    "id": "candidate-lex-2aea0ff849c5df34663576c1",
+    "lemma": "здоровье",
+    "weight": 62.7
+  },
+  {
+    "id": "candidate-lex-48443f793f124c0ea114d0c5",
+    "lemma": "минута",
+    "weight": 62.7
+  },
+  {
+    "id": "candidate-lex-5266d5ba2be00870d599d8cb",
+    "lemma": "возвращаться",
+    "weight": 62.7
+  },
+  {
+    "id": "candidate-lex-9331f07fdb20c1a7678770a8",
+    "lemma": "попытка",
+    "weight": 62.7
+  },
+  {
+    "id": "candidate-lex-d6a2dbd284488871829d018f",
+    "lemma": "грязно",
+    "weight": 62.7
+  },
+  {
+    "id": "candidate-lex-dc985ec285569f4211cc2d90",
+    "lemma": "продавать",
+    "weight": 62.7
+  },
+  {
+    "id": "candidate-lex-fc2150571d40135bb7d383fe",
+    "lemma": "подняться",
+    "weight": 62.7
+  },
+  {
+    "id": "lex-v2-d0bcd183d0b7d18bd0bad0b0d0bdd182",
+    "lemma": "музыкант",
+    "weight": 62.7
+  },
+  {
+    "id": "ru-new-20261102-0083",
+    "lemma": "собирать",
+    "weight": 62.7
+  },
+  {
+    "id": "ru-new-20261102-0120",
+    "lemma": "среда",
+    "weight": 62.7
   }
 ]

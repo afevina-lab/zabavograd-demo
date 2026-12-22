@@ -1,65 +1,5 @@
 [
   {
-    "id": "candidate-lex-f498a6927c4c878ca6dfcf3d",
-    "lemma": "воздух",
-    "weight": 69.05
-  },
-  {
-    "id": "candidate-lex-360b4382fffe819d49800d07",
-    "lemma": "сила",
-    "weight": 69.04
-  },
-  {
-    "id": "candidate-lex-883866e9d2e25d69836c277f",
-    "lemma": "выпить",
-    "weight": 68.93
-  },
-  {
-    "id": "candidate-lex-77330cc41f2aa99a192ad922",
-    "lemma": "попить",
-    "weight": 68.9
-  },
-  {
-    "id": "candidate-lex-9a9dc1e5d180a30f2c5d4a22",
-    "lemma": "какой-нибудь",
-    "weight": 68.9
-  },
-  {
-    "id": "candidate-lex-b35778077dc4c413a7ad0ce6",
-    "lemma": "отнести",
-    "weight": 68.9
-  },
-  {
-    "id": "candidate-lex-205abcd6a605ced48ae11e18",
-    "lemma": "чужой",
-    "weight": 68.8
-  },
-  {
-    "id": "candidate-lex-ecc642649a3de181aef90847",
-    "lemma": "убрать",
-    "weight": 68.8
-  },
-  {
-    "id": "candidate-lex-242a70689ab44ac753f78e6a",
-    "lemma": "как-нибудь",
-    "weight": 68.74
-  },
-  {
-    "id": "ru-action-20261109-0030",
-    "lemma": "двигать",
-    "weight": 68.72
-  },
-  {
-    "id": "candidate-lex-666eb3d98cc894722865ba15",
-    "lemma": "шарик",
-    "weight": 68.7
-  },
-  {
-    "id": "core-lex-52f007e35469cbcc0b3e24fd",
-    "lemma": "кроме",
-    "weight": 68.7
-  },
-  {
     "id": "ru-action-20261109-0077",
     "lemma": "купаться",
     "weight": 68.7
@@ -198,5 +138,65 @@
     "id": "candidate-lex-f680543211dc38cea1ec3c8f",
     "lemma": "фото",
     "weight": 68.2
+  },
+  {
+    "id": "core-lex-79a5900daed260d6b0628e06",
+    "lemma": "пусть",
+    "weight": 68.2
+  },
+  {
+    "id": "ru-r-add-d186d0b8d184d180d0b0",
+    "lemma": "цифра",
+    "weight": 68.2
+  },
+  {
+    "id": "candidate-lex-b966f7b49540307dc561d196",
+    "lemma": "вид",
+    "weight": 68.16
+  },
+  {
+    "id": "ru-noun-20261109-0080",
+    "lemma": "мост",
+    "weight": 68.16
+  },
+  {
+    "id": "ru-home-20261105-589c7243",
+    "lemma": "потолок",
+    "weight": 68.15
+  },
+  {
+    "id": "ru-r-add-d0bad0b2d0b0d180d182d0b8d180d0b0",
+    "lemma": "квартира",
+    "weight": 68.13
+  },
+  {
+    "id": "candidate-lex-c05415ef85807f540a1297d9",
+    "lemma": "поставить",
+    "weight": 68.1
+  },
+  {
+    "id": "candidate-lex-d610fa703799bee6e807ad08",
+    "lemma": "смешно",
+    "weight": 68.1
+  },
+  {
+    "id": "candidate-lex-e479f558898dd06973a189b4",
+    "lemma": "верх",
+    "weight": 68.1
+  },
+  {
+    "id": "lex-v2-d181d182d0b0d180d0b8d0ba",
+    "lemma": "старик",
+    "weight": 68.1
+  },
+  {
+    "id": "ru-attr-20261109-035",
+    "lemma": "прямой",
+    "weight": 68.1
+  },
+  {
+    "id": "ru-r-add-d0b7d0b0d0b2d182d180d0b0d0ba",
+    "lemma": "завтрак",
+    "weight": 68.1
   }
 ]
