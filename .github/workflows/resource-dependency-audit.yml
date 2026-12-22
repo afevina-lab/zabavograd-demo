@@ -14,7 +14,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm ci
       - name: Inventory dependency paths and local overrides
         run: |
           mkdir -p audit
@@ -61,6 +60,8 @@ jobs:
           pathlib.Path('audit/report.md').write_text('\n'.join(report))
           print('\n'.join(report[:5]))
           PY
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
       - name: Existing architecture contracts
         run: |
           set +e
