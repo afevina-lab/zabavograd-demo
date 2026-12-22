@@ -1,0 +1,1 @@
+import{gn as e}from"./difficulty-DyubHB93.js";function t(t,n){let r=t.exercise;if(t.mode!==`exercise`||!r)return;let i=e(r.task);if(i&&i.module!==`Математика`&&i.presentations.length===2)return i.presentations.map(e=>({label:e===`image`?`Картинка`:`Слово`,selected:(r.presentation??`word`)===e,choose:()=>n({...t,exercise:{...r,presentation:e,target:void 0}})}))}export{t};

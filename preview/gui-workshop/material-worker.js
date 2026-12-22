@@ -1,111 +1,124 @@
-// src/syllable-structure.ts
+// src/settings/topic-navigation.ts
 function e(e) {
+	let t = [...new Set(e)];
+	return t.filter((e) => !t.some((t) => t !== e && t.startsWith(e + "/")));
+}
+function t(t, n, r = !1) {
+	return r ? e(t || []).some((e) => n.includes(e)) : (t || []).some((e) => n.some((t) => e === t || e.startsWith(t + "/")));
+}
+// src/query-constraints.ts
+function n(e, r, i) {
+	switch (r.kind) {
+		case "and": return r.children.every((t) => n(e, t, i));
+		case "or":
+		case "coverage": return r.children.some((t) => n(e, t, i));
+		case "not": return r.child.kind === "sound" ? !!e.phonemes && !Y(e, r.child.value) : !n(e, r.child, i);
+		case "topic": return t(e.categories, r.paths, !0);
+		case "sound": return J(e, r.value, i);
+		case "letter": return e.label.toLowerCase().includes(r.value);
+		case "syllableCount": return e.syllableCount === r.value;
+	}
+}
+// src/syllable-structure.ts
+function r(e) {
 	let t = e.toLowerCase().replaceAll("́", "");
 	if (!/^[а-яё]+$/.test(t) || (t.match(/[аеёиоуыэюя]/g)?.length ?? 0) < 5) return -1;
 	let n = t.replace(/[ьъ]/g, "").match(/[бвгджзйклмнпрстфхцчшщ]{2,}/g)?.length ?? 0, r = !/[аеёиоуыэюя]$/.test(t);
 	return n >= 2 ? 4 : n ? r ? 3 : 2 : +!!r;
 }
-// src/settings/topic-navigation.ts
-function t(e) {
-	let t = [...new Set(e)];
-	return t.filter((e) => !t.some((t) => t !== e && t.startsWith(e + "/")));
-}
-function n(e, n, r = !1) {
-	return r ? t(e || []).some((e) => n.includes(e)) : (e || []).some((e) => n.some((t) => e === t || e.startsWith(t + "/")));
-}
 // src/speech-difficulty.ts
-var r = /* @__PURE__ */ new Set([
+var i = /* @__PURE__ */ new Set([
 	"а",
 	"о",
 	"у",
 	"ы",
 	"э",
 	"и"
-]), i = (e) => e.toLocaleLowerCase("ru").replace(/[’ь]/g, "'").replace(/^[йчщ]$/u, (e) => e + "'"), a = /* @__PURE__ */ new Set([
+]), a = (e) => e.toLocaleLowerCase("ru").replace(/[’ь]/g, "'").replace(/^[йчщ]$/u, (e) => e + "'"), o = /* @__PURE__ */ new Set([
 	"с",
 	"с'",
 	"з",
 	"з'",
 	"л'"
-]), o = /* @__PURE__ */ new Set([
+]), s = /* @__PURE__ */ new Set([
 	"ц",
 	"ш",
 	"ж",
 	"ч'",
 	"щ'",
 	"л"
-]), s = /* @__PURE__ */ new Set(["р", "р'"]);
-function c(e) {
-	let t = i(e);
-	return s.has(t) ? 4 : o.has(t) ? 3 : a.has(t) ? 2 : 1;
-}
+]), c = /* @__PURE__ */ new Set(["р", "р'"]);
 function l(e) {
+	let t = a(e);
+	return c.has(t) ? 4 : s.has(t) ? 3 : o.has(t) ? 2 : 1;
+}
+function u(e) {
 	let t = [[]];
-	for (let n of e) n === " " || n === "-" ? t.at(-1).length && t.push([]) : t.at(-1).push(i(n));
+	for (let n of e) n === " " || n === "-" ? t.at(-1).length && t.push([]) : t.at(-1).push(a(n));
 	let n = t.filter((e) => e.length).map((e) => {
-		let t = e.filter((e) => r.has(e)).length;
+		let t = e.filter((e) => i.has(e)).length;
 		if (!t) return null;
-		let n = 0, i = [];
-		for (let t of [...e, "а"]) r.has(t) ? (n > 1 && i.push(n), n = 0) : n++;
-		let a = !r.has(e.at(-1)), o = i.length, s = i.some((e) => e >= 3);
+		let n = 0, r = [];
+		for (let t of [...e, "а"]) i.has(t) ? (n > 1 && r.push(n), n = 0) : n++;
+		let a = !i.has(e.at(-1)), o = r.length, s = r.some((e) => e >= 3);
 		return o ? t >= 5 ? 5 : t === 4 ? o === 1 && !s ? 4 : 5 : t === 3 ? s || o >= 3 ? 5 : o === 1 && !a ? 3 : 4 : s ? o >= 2 ? 5 : 4 : o === 1 ? 3 : o === 2 ? 4 : 5 : t <= 2 && !a ? 1 : t <= 2 || t === 3 && !a ? 2 : t === 3 ? 3 : 4;
 	});
 	return !n.length || n.some((e) => e === null) ? null : Math.max(...n.map((e) => e));
 }
-function u(e, t = []) {
+function d(e, t = []) {
 	if (!e.phonemes?.length) return null;
-	let n = e.phonemes.map(i), r = new Set(t.map(i)), a = l(n);
-	if (a === null) return null;
-	let o = n.filter((e) => e !== " " && e !== "-" && !r.has(e)), s = Math.max(1, ...o.map(c)), u = n.filter((e) => r.has(e)).length, d = o.filter((e) => c(e) > 1).length;
-	return Math.min(5, Math.max(s, a) + +(u >= 2 || d >= 2));
+	let n = e.phonemes.map(a), r = new Set(t.map(a)), i = u(n);
+	if (i === null) return null;
+	let o = n.filter((e) => e !== " " && e !== "-" && !r.has(e)), s = Math.max(1, ...o.map(l)), c = n.filter((e) => r.has(e)).length, d = o.filter((e) => l(e) > 1).length;
+	return Math.min(5, Math.max(s, i) + +(c >= 2 || d >= 2));
 }
-function d(e) {
+function f(e) {
 	return e === "prototype" ? 1 : e === "typical" || e === void 0 ? 2 : e === "atypical" ? 4 : e === "conditional" ? 5 : 2;
 }
-function f(e, t) {
+function p(e, t) {
 	let n = e.categoryTypicality;
 	if (!n) return null;
 	let r = t.categoryPaths?.length ? t.categoryPaths : t.topics?.length ? t.topics : [];
 	if (!r.length) return null;
 	let i = Object.entries(n).filter(([e]) => r.some((t) => e === t || e.startsWith(t + "/")));
-	return i.length ? Math.min(...i.map(([, e]) => d(e))) : null;
+	return i.length ? Math.min(...i.map(([, e]) => f(e))) : null;
 }
-function p(e, t) {
+function m(e, t) {
 	let n = t.materialDifficulty;
 	if (!n || t.selectionMode === "approved" || n >= 5) return !0;
 	if (t.mode === "automation" || t.mode === "differentiation") {
-		let r = u(e, t.sounds);
+		let r = d(e, t.sounds);
 		return r !== null && r <= n;
 	}
 	if (t.mode === "lexical") {
-		let r = f(e, t);
+		let r = p(e, t);
 		return r === null || r <= n;
 	}
 	return !0;
 }
 // src/reading-phenomena.ts
-var m = "аэоуыиеёюя", h = "бвгджзйклмнпрстфхцчшщ";
-function g(e, t) {
+var h = "аэоуыиеёюя", g = "бвгджзйклмнпрстфхцчшщ";
+function _(e, t) {
 	if (!t?.length) return null;
-	let n = [...e.toLocaleLowerCase("ru").replace(/\u0301/g, "")], r = t.map((e) => e.replace(/[’']/g, "")), i = n.filter((e) => m.includes(e)), a = r.filter((e) => "аэоуыи".includes(e)), o = {
+	let n = [...e.toLocaleLowerCase("ru").replace(/\u0301/g, "")], r = t.map((e) => e.replace(/[’']/g, "")), i = n.filter((e) => h.includes(e)), a = r.filter((e) => "аэоуыи".includes(e)), o = {
 		е: "э",
 		ё: "о",
 		ю: "у",
 		я: "а"
-	}, s = i.length !== a.length || i.some((e, t) => "оея".includes(e) && (o[e] || e) !== a[t]), c = n.filter((e, t) => "еёюя".includes(e) && (t === 0 || m.includes(n[t - 1]) || "ьъ".includes(n[t - 1]))).length, l = r.filter((e) => h.includes(e)).filter((e) => e === "й" && c ? (c--, !1) : !0), u = n.filter((e) => h.includes(e));
+	}, s = i.length !== a.length || i.some((e, t) => "оея".includes(e) && (o[e] || e) !== a[t]), c = n.filter((e, t) => "еёюя".includes(e) && (t === 0 || h.includes(n[t - 1]) || "ьъ".includes(n[t - 1]))).length, l = r.filter((e) => g.includes(e)).filter((e) => e === "й" && c ? (c--, !1) : !0), u = n.filter((e) => g.includes(e));
 	return {
 		vowelReduction: s,
 		consonantChange: l.length !== u.length || u.some((e, t) => e !== l[t])
 	};
 }
 // src/material-difficulty-profile.ts
-var _ = (e) => e.materialDifficulty ?? 6, v = [
+var v = (e) => e.materialDifficulty ?? 6, y = [
 	[2, 4],
 	[3, 5],
 	[4, 7],
 	[5, 9],
 	[7, Infinity]
-], y = {
+], b = {
 	VV: 1,
 	CV: 1,
 	VC: 2,
@@ -118,21 +131,21 @@ var _ = (e) => e.materialDifficulty ?? 6, v = [
 	CVCC: 5,
 	VCCC: 5
 };
-function b(e) {
+function x(e) {
 	if (e.materialKind === "letters") return 1;
-	if (e.materialKind === "syllables") return y[e.syllablePattern || ""] ?? 5;
-	let t = [...e.label.normalize("NFC").replace(/\u0301/g, "")].length, n = e.readingPhenomena ?? g(e.label, e.phonemes), r = /[бвгджзйклмнпрстфхцчшщ]{2}/iu.test(e.label);
+	if (e.materialKind === "syllables") return b[e.syllablePattern || ""] ?? 5;
+	let t = [...e.label.normalize("NFC").replace(/\u0301/g, "")].length, n = e.readingPhenomena ?? _(e.label, e.phonemes), r = /[бвгджзйклмнпрстфхцчшщ]{2}/iu.test(e.label);
 	return t <= 4 && !r && n && !n.vowelReduction && !n.consonantChange ? 1 : t <= 5 && !r && n && !n.vowelReduction && !n.consonantChange ? 2 : t >= 7 && (t >= 10 || /[бвгджзйклмнпрстфхцчшщ]{3}/iu.test(e.label) || r && n?.consonantChange && n?.vowelReduction) ? 5 : t <= 7 ? 3 : t <= 9 ? 4 : 5;
 }
-function x(e) {
+function S(e) {
 	let t = e.acquisitionAge, n = typeof t == "number" && Number.isFinite(t) ? t <= 3 ? 1 : t <= 5 ? 2 : t <= 7 ? 3 : t <= 12 ? 4 : 5 : 1, r = e.weight >= 75 ? 1 : e.weight >= 55 ? 2 : e.weight >= 35 ? 3 : e.weight >= 15 ? 4 : 5;
 	return Math.max(n, r);
 }
 function ee(e, t) {
-	return Math.max(x(e), f(e, t) ?? 1);
+	return Math.max(S(e), p(e, t) ?? 1);
 }
-function S(e, t) {
-	let n = _(t);
+function C(e, t) {
+	let n = v(t);
 	if (n === 6 || t.selectionMode === "approved") {
 		let { selectionProfile: n, selectionManual: r, ...i } = e;
 		return t.selectionMode === "approved" ? {
@@ -143,10 +156,10 @@ function S(e, t) {
 	let r = [t, ...(t.additional || []).map((e) => e.learning)], i = r.filter((e) => e.mode === "automation" || e.mode === "differentiation"), a = r.filter((e) => e.mode === "lexical"), o = r.some((e) => e.mode === "reading"), s = [];
 	e.exercise && e.selectionProfile?.level === n && s.push(e.selectionProfile.band);
 	let c = !e.materialKind && !e.mathBand && !["math"].includes(t.mode);
-	c && s.push(x(e));
-	for (let t of i) s.push(u(e, t.sounds) ?? 5);
+	c && s.push(S(e));
+	for (let t of i) s.push(d(e, t.sounds) ?? 5);
 	for (let t of a) s.push(ee(e, t));
-	return o && s.push(b(e)), c && t.mode === "exercise" && t.categoryPaths?.length && s.push(f(e, t) ?? 1), c && t.mode === "exercise" && [
+	return o && s.push(x(e)), c && t.mode === "exercise" && t.categoryPaths?.length && s.push(p(e, t) ?? 1), c && t.mode === "exercise" && [
 		"sound-analysis",
 		"sound-count",
 		"first-sound",
@@ -159,7 +172,7 @@ function S(e, t) {
 		"syllable-schema",
 		"same-first",
 		"same-last"
-	].includes(t.exercise?.task || "") && s.push(l(e.phonemes || []) ?? 5), r.some((e) => e.mode === "structure") && s.push(e.phonemes?.length ? l(e.phonemes) ?? 5 : 5), e.mathBand && s.push(e.mathBand), s.length ? {
+	].includes(t.exercise?.task || "") && s.push(u(e.phonemes || []) ?? 5), r.some((e) => e.mode === "structure") && s.push(e.phonemes?.length ? u(e.phonemes) ?? 5 : 5), e.mathBand && s.push(e.mathBand), s.length ? {
 		...e,
 		selectionManual: void 0,
 		selectionProfile: {
@@ -173,10 +186,10 @@ function S(e, t) {
 function te(e) {
 	return !e.speechName && !e.aliasOf && !e.dataDisputed;
 }
-function C(e) {
+function ne(e) {
 	return te(e) && Number.isFinite(e.weight) && e.weight > 0;
 }
-function ne(e) {
+function re(e) {
 	return e.phonemes === null ? !0 : e.phonemes ? e.phonemes.some((e) => [
 		"р'",
 		"л",
@@ -185,10 +198,10 @@ function ne(e) {
 		"й'"
 	].includes(e)) : e.opposition.length > 0;
 }
-function re(e, t = !1) {
+function ie(e, t = !1) {
 	return t ? e.taskWeights?.lexical_topic ?? e.weight : e.weight;
 }
-function ie(e) {
+function ae(e) {
 	let t = /* @__PURE__ */ new Map();
 	for (let n of e) {
 		let e = n.label.normalize("NFC").toLowerCase(), r = t.get(e);
@@ -207,8 +220,8 @@ var w = (e) => {
 	][t.level - 1]) && t.band <= Math.min(5, t.level + 1);
 };
 function T(e, t) {
-	let n = S(e, t);
-	return te(n) && (t.selectionMode === "approved" || C(n)) && w(n) ? n : null;
+	let n = C(e, t);
+	return te(n) && (t.selectionMode === "approved" || ne(n)) && w(n) ? n : null;
 }
 function E(e, t) {
 	if (t === e.label) return e;
@@ -228,7 +241,7 @@ function E(e, t) {
 		selectionProfile: void 0
 	};
 }
-function ae(e, t, n) {
+function oe(e, t, n) {
 	let r = [e, ...t].map((e) => T(e, n));
 	if (r.some((e) => !e)) return null;
 	let i = r.flatMap((e) => e?.selectionProfile ? [e.selectionProfile] : []).reduce((e, t) => !e || t.band > e.band ? t : e, void 0), a = r.flatMap((e) => typeof e?.acquisitionAge == "number" ? [e.acquisitionAge] : []);
@@ -240,7 +253,7 @@ function ae(e, t, n) {
 	};
 }
 // src/settings/attributes.ts
-var oe = {
+var se = {
 	circle: 0,
 	oval: 0,
 	triangle: 3,
@@ -251,13 +264,13 @@ var oe = {
 	pentagon: 5,
 	hexagon: 6
 };
-function se(e, t) {
-	let n = oe[e];
+function ce(e, t) {
+	let n = se[e];
 	return t === "four" ? n === 4 : t === "angles" ? n > 0 : t === "round" && n === 0;
 }
 [...[..."бвгдзклмнпрстфх"].map((e) => e + "-" + e + "'")];
 // src/settings/compatibility.ts
-var ce = {
+var le = {
 	memory: [
 		"Пара",
 		"Совпадение по признаку",
@@ -279,7 +292,7 @@ var ce = {
 	sudoku: ["Ограничения"]
 }, D = ["Называние", "Вычисление"];
 [...D], [...D], [...D], [...D];
-var le = [
+var ue = [
 	"memory",
 	"matching",
 	"transformations",
@@ -287,26 +300,26 @@ var le = [
 	"conveyor",
 	"maze"
 ];
-function ue(e, t, n = !1) {
-	let r = ce[e === "maze" && n ? "arrows" : e] || [];
+function de(e, t, n = !1) {
+	let r = le[e === "maze" && n ? "arrows" : e] || [];
 	return t.filter((e) => r.includes(e));
 }
 // src/task-registry.ts
-var de = {}, O = ["Пара", "Воспроизведение"], k = [
+var fe = {}, O = ["Пара", "Воспроизведение"], pe = [
 	"Однозначное соответствие",
 	"Классификация",
 	"Воспроизведение",
 	"Да/нет"
 ];
-function fe(e, t) {
-	return de[e] = t, le.filter((e) => ue(e, t).length > 0);
+function me(e, t) {
+	return fe[e] = t, ue.filter((e) => de(e, t).length > 0);
 }
-var A = (e, t, n, r, i, a = [], o = "available") => ({
+var k = (e, t, n, r, i, a = [], o = "available") => ({
 	id: e,
 	module: t,
 	category: n,
 	title: r,
-	games: fe(e, i),
+	games: me(e, i),
 	requires: a,
 	status: o,
 	materialParameters: ["categoryPaths", "sourceId"],
@@ -333,101 +346,101 @@ var A = (e, t, n, r, i, a = [], o = "available") => ({
 		"same-last"
 	].includes(e) ? ["image"] : ["word", "image"],
 	answerCheck: "explicit-target"
-}), pe = [
-	A("sound-analysis", "Фонематические процессы", "Звуковой анализ", "Звуковой анализ", [
+}), he = [
+	k("sound-analysis", "Фонематические процессы", "Звуковой анализ", "Звуковой анализ", [
 		"Однозначное соответствие",
 		"Классификация",
 		"Воспроизведение"
 	], ["phonemes"]),
-	A("sound-count", "Фонематические процессы", "Звуковой анализ", "Количество звуков", [
+	k("sound-count", "Фонематические процессы", "Звуковой анализ", "Количество звуков", [
 		"Однозначное соответствие",
 		"Классификация",
 		"Воспроизведение",
 		"Да/нет"
 	], ["phonemes"]),
-	A("syllable-count", "Грамота", "Слоговой анализ", "Количество слогов", [
+	k("syllable-count", "Грамота", "Слоговой анализ", "Количество слогов", [
 		"Однозначное соответствие",
 		"Классификация",
 		"Воспроизведение",
 		"Да/нет"
 	], ["syllables"]),
-	A("syllable-schema", "Грамота", "Слоговой анализ", "Схема слогов и ударения", [
+	k("syllable-schema", "Грамота", "Слоговой анализ", "Схема слогов и ударения", [
 		"Однозначное соответствие",
 		"Классификация",
 		"Воспроизведение"
 	], ["syllables"]),
-	A("stressed-vowel", "Грамота", "Ударение", "Ударный гласный — слово", [...O, "Классификация"], ["stress"]),
-	A("first-sound", "Фонематические процессы", "Звуки слова", "Определение первого звука", ["Да/нет"], ["phonemes"]),
-	A("last-sound", "Фонематические процессы", "Звуки слова", "Определение последнего звука", ["Да/нет"], ["phonemes"]),
-	A("same-first", "Фонематические процессы", "Звуки слова", "Подбор слов с одинаковым первым звуком", ["Совпадение по признаку", "Воспроизведение"], ["phonemes"]),
-	A("same-last", "Фонематические процессы", "Звуки слова", "Подбор слов с одинаковым последним звуком", ["Совпадение по признаку", "Воспроизведение"], ["phonemes"]),
-	A("vowel-consonant", "Фонематические процессы", "Классификация звуков", "Гласный или согласный", k, ["phonemes"]),
-	A("hard-soft", "Фонематические процессы", "Дифференциация", "Твёрдый или мягкий", k, ["phonemes"]),
-	A("voiced-voiceless", "Фонематические процессы", "Дифференциация", "Звонкий или глухой", k, ["phonemes"]),
-	A("sound-presence", "Фонематические процессы", "Дифференциация", "Наличие звука", [
+	k("stressed-vowel", "Грамота", "Ударение", "Ударный гласный — слово", [...O, "Классификация"], ["stress"]),
+	k("first-sound", "Фонематические процессы", "Звуки слова", "Определение первого звука", ["Да/нет"], ["phonemes"]),
+	k("last-sound", "Фонематические процессы", "Звуки слова", "Определение последнего звука", ["Да/нет"], ["phonemes"]),
+	k("same-first", "Фонематические процессы", "Звуки слова", "Подбор слов с одинаковым первым звуком", ["Совпадение по признаку", "Воспроизведение"], ["phonemes"]),
+	k("same-last", "Фонематические процессы", "Звуки слова", "Подбор слов с одинаковым последним звуком", ["Совпадение по признаку", "Воспроизведение"], ["phonemes"]),
+	k("vowel-consonant", "Фонематические процессы", "Классификация звуков", "Гласный или согласный", pe, ["phonemes"]),
+	k("hard-soft", "Фонематические процессы", "Дифференциация", "Твёрдый или мягкий", pe, ["phonemes"]),
+	k("voiced-voiceless", "Фонематические процессы", "Дифференциация", "Звонкий или глухой", pe, ["phonemes"]),
+	k("sound-presence", "Фонематические процессы", "Дифференциация", "Наличие звука", [
 		"Классификация",
 		"Воспроизведение",
 		"Да/нет"
 	], ["phonemes"]),
-	A("one-many", "Речь", "Словоизменение", "Один — много", O, ["plural", "images"]),
-	A("diminutive", "Речь", "Словообразование", "Назови ласково", O, ["diminutive", "images"]),
-	A("gender", "Речь", "Словоизменение", "Род и число", [
+	k("one-many", "Речь", "Словоизменение", "Один — много", O, ["plural", "images"]),
+	k("diminutive", "Речь", "Словообразование", "Назови ласково", O, ["diminutive", "images"]),
+	k("gender", "Речь", "Словоизменение", "Род и число", [
 		"Классификация",
 		"Воспроизведение",
 		"Да/нет"
 	], ["gender"]),
-	A("part-whole", "Речь", "Лексические отношения", "Часть — целое", [...O, "Классификация"], ["part_of"]),
-	A("whose-trace", "Речь", "Лексические отношения", "Кто оставил след?", [...O, "Классификация"], ["images", "belongs_to"]),
-	A("dwelling", "Речь", "Лексические отношения", "Кто где живёт", [...O, "Классификация"], ["dwells_in"]),
-	A("nutrition", "Речь", "Лексические отношения", "Кто чем питается", [...O, "Классификация"], ["eats"]),
-	A("voice", "Речь", "Лексические отношения", "Кто как голос подаёт", O, ["typical_voice", "verb_form"]),
-	A("offspring", "Речь", "Лексические отношения", "Кто чей детёныш", O, ["offspring"]),
-	A("produces", "Речь", "Лексические отношения", "Кто что даёт", O, ["produces"]),
-	A("purpose", "Речь", "Лексические отношения", "Что для чего", O, ["used_for"]),
-	A("source-product", "Речь", "Лексические отношения", "Что из чего получают", [...O, "Классификация"], ["made_from"]),
-	A("profession-tool", "Речь", "Лексические отношения", "Кому что нужно", [...O, "Классификация"], ["needs_tool"]),
-	A("property-object", "Речь", "Лексические отношения", "Признак — предмет", [
+	k("part-whole", "Речь", "Лексические отношения", "Часть — целое", [...O, "Классификация"], ["part_of"]),
+	k("whose-trace", "Речь", "Лексические отношения", "Кто оставил след?", [...O, "Классификация"], ["images", "belongs_to"]),
+	k("dwelling", "Речь", "Лексические отношения", "Кто где живёт", [...O, "Классификация"], ["dwells_in"]),
+	k("nutrition", "Речь", "Лексические отношения", "Кто чем питается", [...O, "Классификация"], ["eats"]),
+	k("voice", "Речь", "Лексические отношения", "Кто как голос подаёт", O, ["typical_voice", "verb_form"]),
+	k("offspring", "Речь", "Лексические отношения", "Кто чей детёныш", O, ["offspring"]),
+	k("produces", "Речь", "Лексические отношения", "Кто что даёт", O, ["produces"]),
+	k("purpose", "Речь", "Лексические отношения", "Что для чего", O, ["used_for"]),
+	k("source-product", "Речь", "Лексические отношения", "Что из чего получают", [...O, "Классификация"], ["made_from"]),
+	k("profession-tool", "Речь", "Лексические отношения", "Кому что нужно", [...O, "Классификация"], ["needs_tool"]),
+	k("property-object", "Речь", "Лексические отношения", "Признак — предмет", [
 		...O,
 		"Классификация",
 		"Да/нет"
 	], ["property"]),
-	A("riddles", "Речь", "Лексические отношения", "Загадки", ["Однозначное соответствие", "Воспроизведение"], ["riddles"]),
-	A("made-of", "Речь", "Лексические отношения", "Из чего сделано", [...O, "Классификация"], ["made_of"]),
-	A("object-action", "Речь", "Лексические отношения", "Кто что делает", [...O, "Классификация"], ["typically_does"]),
-	A("tool-action", "Речь", "Лексические отношения", "Чем выполняют действие", [...O, "Классификация"], ["purpose_of"]),
-	A("cases", "Речь", "Словоизменение", "Употребление падежных форм", ["Однозначное соответствие", "Воспроизведение"], ["government", "inflections"]),
-	A("synonyms", "Речь", "Значения слов", "Синонимы", O, ["synonym"]),
-	A("antonyms", "Речь", "Значения слов", "Антонимы", O, ["antonym"]),
-	A("speech-count", "Речь", "Словоизменение", "Посчитай", ["Воспроизведение"], [
+	k("riddles", "Речь", "Лексические отношения", "Загадки", ["Однозначное соответствие", "Воспроизведение"], ["riddles"]),
+	k("made-of", "Речь", "Лексические отношения", "Из чего сделано", [...O, "Классификация"], ["made_of"]),
+	k("object-action", "Речь", "Лексические отношения", "Кто что делает", [...O, "Классификация"], ["typically_does"]),
+	k("tool-action", "Речь", "Лексические отношения", "Чем выполняют действие", [...O, "Классификация"], ["purpose_of"]),
+	k("cases", "Речь", "Словоизменение", "Употребление падежных форм", ["Однозначное соответствие", "Воспроизведение"], ["government", "inflections"]),
+	k("synonyms", "Речь", "Значения слов", "Синонимы", O, ["synonym"]),
+	k("antonyms", "Речь", "Значения слов", "Антонимы", O, ["antonym"]),
+	k("speech-count", "Речь", "Словоизменение", "Посчитай", ["Воспроизведение"], [
 		"count_forms",
 		"gender",
 		"images"
 	]),
-	A("composition", "Математика", "Числа", "Состав числа", [
+	k("composition", "Математика", "Числа", "Состав числа", [
 		"Однозначное соответствие",
 		"Воспроизведение",
 		"Да/нет"
 	]),
-	A("number-quantity", "Математика", "Числа", "Число — количество", [...O, "Классификация"], ["images"]),
-	A("neighbors", "Математика", "Числа", "Соседи числа", ["Однозначное соответствие", "Воспроизведение"]),
-	A("comparison", "Математика", "Сравнение", "Больше — меньше — равно", [
+	k("number-quantity", "Математика", "Числа", "Число — количество", [...O, "Классификация"], ["images"]),
+	k("neighbors", "Математика", "Числа", "Соседи числа", ["Однозначное соответствие", "Воспроизведение"]),
+	k("comparison", "Математика", "Сравнение", "Больше — меньше — равно", [
 		"Классификация",
 		"Да/нет",
 		"Воспроизведение"
 	]),
-	A("parity", "Математика", "Числа", "Чётные и нечётные", ["Классификация", "Да/нет"]),
-	A("figure-rule", "Математика", "Форма", "Фигуры по признаку", ["Да/нет"], ["geometry"]),
-	A("figure-name", "Математика", "Форма", "Фигура — название", [...O, "Классификация"]),
-	A("object-shape", "Математика", "Форма", "Форма предмета — фигура", [...O, "Классификация"], ["pictured_shape"]),
-	A("translation", "Иностранные языки", "Лексика", "Перевод слов", O, ["translation"]),
+	k("parity", "Математика", "Числа", "Чётные и нечётные", ["Классификация", "Да/нет"]),
+	k("figure-rule", "Математика", "Форма", "Фигуры по признаку", ["Да/нет"], ["geometry"]),
+	k("figure-name", "Математика", "Форма", "Фигура — название", [...O, "Классификация"]),
+	k("object-shape", "Математика", "Форма", "Форма предмета — фигура", [...O, "Классификация"], ["pictured_shape"]),
+	k("translation", "Иностранные языки", "Лексика", "Перевод слов", O, ["translation"]),
 	...[
 		"schema-coloring",
 		"adjective-agreement",
 		"verb-forms",
 		"ordinal-count",
 		"number-sequence"
-	].map((e) => A(e, "Резерв", "Запланировано", e, [], [], "disabled"))
-], me = (e) => pe.find((t) => t.id === e), j = (e) => e === "conveyor" || e === "maze", he = (e) => [
+	].map((e) => k(e, "Резерв", "Запланировано", e, [], [], "disabled"))
+], ge = (e) => he.find((t) => t.id === e), A = (e) => e === "conveyor" || e === "maze", _e = (e) => [
 	"property-object",
 	"sound-count",
 	"syllable-count",
@@ -439,16 +452,16 @@ var A = (e, t, n, r, i, a = [], o = "available") => ({
 	"gender",
 	"parity"
 ].includes(e);
-function ge(e, t) {
-	let n = me(e);
+function ve(e, t) {
+	let n = ge(e);
 	return n?.status === "available" && n.games.includes(t);
 }
 // src/settings/pedagogy.ts
-function _e(e, t, n) {
+function ye(e, t, n) {
 	return n === "start" ? e[0] === t : n === "end" ? e.at(-1) === t : n === "middle" ? e.slice(1, -1).includes(t) : e.includes(t);
 }
 // src/semantic-pair-policy.ts
-var ve = /* @__PURE__ */ new Set([
+var be = /* @__PURE__ */ new Set([
 	"eats",
 	"feeds_on",
 	"part_of",
@@ -461,24 +474,24 @@ var ve = /* @__PURE__ */ new Set([
 	"typically_has_property",
 	"typically_does",
 	"purpose_of"
-]), ye = (e) => /* @__PURE__ */ new Set([
+]), xe = (e) => /* @__PURE__ */ new Set([
 	...e,
 	...e.includes("typically_has_property") ? ["possibly_has_property"] : [],
 	...e.includes("typically_does") ? ["possibly_does", "typical_voice"] : []
-]), be = (e, t) => t === e || t.startsWith(e + "/");
-function xe(e, t, n, r) {
+]), Se = (e, t) => t === e || t.startsWith(e + "/");
+function Ce(e, t, n, r) {
 	if (e.target === t || e.all.has(t)) return !0;
-	let i = r.get(t), a = new Set(i?.genusAncestors?.map((e) => e.id) || []), o = n.some((e) => ve.has(e));
+	let i = r.get(t), a = new Set(i?.genusAncestors?.map((e) => e.id) || []), o = n.some((e) => be.has(e));
 	if (o && [...e.all].some((e) => a.has(e))) return !0;
-	let s = ye(n);
-	for (let n of e.word.pairExclusions || []) if (s.has(n.type) && (n.targetIds.includes(t) || o && n.targetIds.some((e) => a.has(e)) || i?.categories?.some((e) => n.targetCategories.some((t) => be(t, e))))) return !0;
+	let s = xe(n);
+	for (let n of e.word.pairExclusions || []) if (s.has(n.type) && (n.targetIds.includes(t) || o && n.targetIds.some((e) => a.has(e)) || i?.categories?.some((e) => n.targetCategories.some((t) => Se(t, e))))) return !0;
 	return !1;
 }
-function Se(e, t, n, r) {
-	return e.target === t.target || xe(e, t.target, n, r) || xe(t, e.target, n, r);
+function we(e, t, n, r) {
+	return e.target === t.target || Ce(e, t.target, n, r) || Ce(t, e.target, n, r);
 }
 // src/exercise-generator.ts
-var Ce = "аэоуыи", M = (e) => e.replace(/[’']/g, ""), N = (e) => ({
+var j = "аэоуыи", M = (e) => e.replace(/[’']/g, ""), N = (e) => ({
 	kind: "text",
 	text: e
 });
@@ -490,7 +503,7 @@ function P(e) {
 			"Начало",
 			"Середина",
 			"Конец"
-		][e]).join(", ") : e.tokens.map((e) => Ce.includes(M(e)) ? "🟥" : e.endsWith("'") || [
+		][e]).join(", ") : e.tokens.map((e) => j.includes(M(e)) ? "🟥" : e.endsWith("'") || [
 			"ч",
 			"щ",
 			"й"
@@ -502,7 +515,7 @@ function P(e) {
 		case "shape": return e.shape;
 	}
 }
-function we(e) {
+function Te(e) {
 	return e.kind === "quantity" ? JSON.stringify([
 		e.kind,
 		e.count,
@@ -524,7 +537,7 @@ var F = (e) => ({
 	src: e.variants[0].src,
 	label: e.label
 } : N(e.label);
-function Te(e, t, n, r, i, a) {
+function R(e, t, n, r, i, a) {
 	return {
 		...i || F(t),
 		id: "exercise:" + e + ":" + t,
@@ -591,7 +604,7 @@ var Oe = {
 	шестиугольник: "hexagon"
 };
 function Ae(e, t, n, r = e, i) {
-	if (!ge(t.task, t.game)) return [];
+	if (!ve(t.task, t.game)) return [];
 	let a = i ?? {
 		mode: "exercise",
 		sounds: [],
@@ -601,12 +614,12 @@ function Ae(e, t, n, r = e, i) {
 		exercise: t
 	};
 	if (t.task === "figure-rule") return Object.entries(ke).map(([e, n], r) => {
-		let i = se(n, t.geometry || "four"), o = S({
+		let i = ce(n, t.geometry || "four"), o = C({
 			...F("geometry-" + r),
 			mathBand: n === "pentagon" || n === "hexagon" ? 3 : 1
 		}, a);
 		return {
-			...Te(t.task, n, {
+			...R(t.task, n, {
 				kind: "shape",
 				shape: n,
 				color: "#358e9d"
@@ -633,8 +646,8 @@ function Ae(e, t, n, r = e, i) {
 		"parity",
 		"number-quantity"
 	].includes(t.task), s = t.task === "number-quantity" || t.task === "comparison" && t.quantityPictures, c = new Map(o ? [] : r.map((e) => [e.id, e])), l = o && !s ? [] : e.filter((e) => !e.speechName && !e.aliasOf && !e.dataDisputed && !e.exercise && (t.presentation !== "image" || !!e.variants?.length || ["cases", "tool-action"].includes(t.task))).map((e) => T(e, a)).filter((e) => !!e), u = [], d = Math.max(t.task === "number-quantity" ? 1 : 2, Math.min(t.task === "number-quantity" && t.game === "matching" ? 10 : ["composition", "number-quantity"].includes(t.task) ? 20 : 1e3, t.limit ?? (t.task === "composition" ? 7 : 10))), f = t.seed ?? 0, p = (e, n, r, i = "", o, s = []) => {
-		let c = ae(e, s, a);
-		c && u.push(Te(t.task, e.id + i, n, r, c, o));
+		let c = oe(e, s, a);
+		c && u.push(R(t.task, e.id + i, n, r, c, o));
 	};
 	if ([
 		"composition",
@@ -717,7 +730,7 @@ function Ae(e, t, n, r = e, i) {
 				else p(a, o, N(r), ":" + n);
 			}
 		}
-	} else if (t.task === "property-object" && j(t.game)) {
+	} else if (t.task === "property-object" && A(t.game)) {
 		let e = {
 			круглый: "Без углов",
 			овальный: "Без углов",
@@ -739,7 +752,7 @@ function Ae(e, t, n, r = e, i) {
 	} else if (Oe[t.task]) {
 		let e = [];
 		for (let r of l) {
-			let i = Oe[t.task], a = (r.relations || []).filter((e) => i.includes(e.type)), o = ye(i), s = new Set((r.relations || []).filter((e) => o.has(e.type)).map((e) => e.targetId)), c = (e) => {
+			let i = Oe[t.task], a = (r.relations || []).filter((e) => i.includes(e.type)), o = xe(i), s = new Set((r.relations || []).filter((e) => o.has(e.type)).map((e) => e.targetId)), c = (e) => {
 				let t = (e.scopedRelations || []).filter((e) => e.direction === "forward" && o.has(e.type)).map((e) => e.target_id);
 				for (let n of e.lexicalContext || []) (i.includes("part_of") && n.role === "part_of" || i.includes("belongs_to") && n.role === "belongs_to" && r.label === "след") && n.target_id && t.push(n.target_id);
 				return t;
@@ -791,8 +804,8 @@ function Ae(e, t, n, r = e, i) {
 		for (let r of e) {
 			let e = c.get(r.target);
 			if (!e && n && n < 5 && a.selectionMode !== "approved") continue;
-			let o = ae(r.word, e ? [E(e, r.label)] : [], a);
-			if (!o || (r.word = o, ["memory", "matching"].includes(t.game) && i.some((e) => e.word.id === r.word.id && e.variantId === r.variantId)) || ["memory", "matching"].includes(t.game) && i.some((e) => Se(e, r, Oe[t.task], c))) continue;
+			let o = oe(r.word, e ? [E(e, r.label)] : [], a);
+			if (!o || (r.word = o, ["memory", "matching"].includes(t.game) && i.some((e) => e.word.id === r.word.id && e.variantId === r.variantId)) || ["memory", "matching"].includes(t.game) && i.some((e) => we(e, r, Oe[t.task], c))) continue;
 			i.push(r);
 			let s = L(r.word, t), l = t.task === "tool-action" && t.presentation === "image" && e?.variants?.[0] ? {
 				kind: "image",
@@ -800,12 +813,12 @@ function Ae(e, t, n, r = e, i) {
 				label: e.label
 			} : N(r.label), d = !!t.reverse != (t.task === "property-object");
 			if (t.game === "sorting") {
-				let e = Te(t.task, d ? r.target : r.word.id + (r.variantId ? ":" + r.variantId : ""), d ? l : s, d ? s : l, r.word);
+				let e = R(t.task, d ? r.target : r.word.id + (r.variantId ? ":" + r.variantId : ""), d ? l : s, d ? s : l, r.word);
 				e.exercise.sourceId = d ? r.target : r.word.id, u.push(e);
 			} else p(r.word, d ? l : s, d ? s : l, ":" + r.target + (r.variantId ? ":" + r.variantId : ""));
 		}
 	} else for (let e of l) {
-		let n = L(e, t), i = e.phonemes || [], a = e.syllableCount ?? i.filter((e) => Ce.includes(M(e))).length, o = i[0], s = i.at(-1), l = t.sound || "с";
+		let n = L(e, t), i = e.phonemes || [], a = e.syllableCount ?? i.filter((e) => j.includes(M(e))).length, o = i[0], s = i.at(-1), l = t.sound || "с";
 		if (t.task === "sound-analysis" && i.length) {
 			let r = [...new Set(i.flatMap((e, t) => e === l ? [t === 0 ? 0 : t === i.length - 1 ? 2 : 1] : []))];
 			if ((t.level ?? "positions") === "positions" && (!r.length || t.singlePosition && r.length !== 1)) continue;
@@ -831,8 +844,8 @@ function Ae(e, t, n, r = e, i) {
 			"ё",
 			"ю",
 			"я"
-		].includes(e.label[0]?.toLocaleLowerCase("ru"))) && p(e, n, N(Ce.includes(M(o)) ? "Гласный" : "Согласный")), t.task === "sound-presence" && i.length) {
-			let r = _e(i, l, j(t.game) ? t.place : void 0);
+		].includes(e.label[0]?.toLocaleLowerCase("ru"))) && p(e, n, N(j.includes(M(o)) ? "Гласный" : "Согласный")), t.task === "sound-presence" && i.length) {
+			let r = ye(i, l, A(t.game) ? t.place : void 0);
 			p(e, n, N(r ? "Есть звук" : "Нет звука"), "", r);
 		}
 		if (t.task === "hard-soft" && i.length) {
@@ -1000,7 +1013,7 @@ function Ae(e, t, n, r = e, i) {
 			o && p(a, L(a, t), L(o, t), ":" + n, void 0, [o]);
 		}
 	}
-	let m = j(t.game) && he(t.task) ? u.map((e) => ({
+	let m = A(t.game) && _e(t.task) ? u.map((e) => ({
 		...e,
 		exercise: {
 			...e.exercise,
@@ -1010,14 +1023,14 @@ function Ae(e, t, n, r = e, i) {
 	if (t.game === "memory" || t.game === "matching") {
 		let e = /* @__PURE__ */ new Set(), t = /* @__PURE__ */ new Set();
 		return m.filter((n) => {
-			let r = we(n.exercise.prompt), i = we(n.exercise.response);
+			let r = Te(n.exercise.prompt), i = Te(n.exercise.response);
 			return e.has(r) || t.has(i) ? !1 : (e.add(r), t.add(i), !0);
 		});
 	}
 	return m;
 }
 // src/math-material.ts
-var R = {
+var z = {
 	includeZero: !0,
 	kind: "examples",
 	target: 10,
@@ -1040,12 +1053,12 @@ var R = {
 	400,
 	500,
 	1e3
-], Me = 1e3;
-function Ne(e = {}) {
+], B = 1e3;
+function Me(e = {}) {
 	let t = {
-		...R,
+		...z,
 		...e
-	}, n = Math.max(1, Math.min(Me, Number.isFinite(t.target) ? Math.trunc(t.target) : R.target)), r = Math.max(1, Math.min(n, Number.isFinite(t.from) ? Math.trunc(t.from) : 2)), i = t.includeZero !== !1, a = [];
+	}, n = Math.max(1, Math.min(B, Number.isFinite(t.target) ? Math.trunc(t.target) : z.target)), r = Math.max(1, Math.min(n, Number.isFinite(t.from) ? Math.trunc(t.from) : 2)), i = t.includeZero !== !1, a = [];
 	if (t.kind === "composition") for (let e = r; e <= n; e++) for (let t = +!i; t <= e - +!i; t++) a.push([e + " = " + t + " + ?", e - t]);
 	else {
 		if (!t.add && !t.subtract && !t.multiply && !t.divide) return [];
@@ -1080,9 +1093,9 @@ function Ne(e = {}) {
 		a.length = 0;
 		let e = n;
 		for (let r = 0; r <= Math.min(32, n); r++) t.add && (i || r > 0 && e - r > 0) && a.push([r + " + " + (e - r), e]);
-		for (let n = +!i; n <= Math.min(32, Me - e); n++) t.subtract && a.push([e + n + " − " + n, e]);
+		for (let n = +!i; n <= Math.min(32, B - e); n++) t.subtract && a.push([e + n + " − " + n, e]);
 		if (t.multiply) for (let t = 1; t <= Math.min(32, e); t++) e % t === 0 && a.push([t + " × " + e / t, e]);
-		if (t.divide) for (let t = 1; t <= Math.min(32, Math.floor(Me / e)); t++) a.push([e * t + " ÷ " + t, e]);
+		if (t.divide) for (let t = 1; t <= Math.min(32, Math.floor(B / e)); t++) a.push([e * t + " ÷ " + t, e]);
 	}
 	let o = Math.max(0, Math.min(n, Math.trunc(t.from ?? 0))), s = a.filter(([e, n]) => (t.kind !== "examples" || n >= o) && (i || n !== 0 && !/(^|\D)0(\D|$)/.test(e))), c = /* @__PURE__ */ new Map();
 	for (let e of s) {
@@ -1102,33 +1115,33 @@ function Ne(e = {}) {
 		images: 0
 	}));
 }
-var Pe = 998001;
+var Ne = 998001;
 [...je];
-var Fe = [
+var Pe = [
 	5,
 	10,
 	20,
 	100,
 	1e3
-], Ie = [
+], Fe = [
 	3,
 	5,
 	7,
 	9,
 	10
 ];
-function Le(e = {}, t = 6) {
+function Ie(e = {}, t = 6) {
 	let n = Math.min(5, t) - 1, r = {
-		...R,
+		...z,
 		...e
-	}, i = r.kind === "composition" ? Ie[n] : r.multiply && t >= 5 ? Pe : r.multiply && t === 4 ? 8991 : r.divide && t >= 4 ? 999 : Fe[n];
+	}, i = r.kind === "composition" ? Fe[n] : r.multiply && t >= 5 ? Ne : r.multiply && t === 4 ? 8991 : r.divide && t >= 4 ? 999 : Pe[n];
 	return {
 		...r,
 		target: e.target ?? i,
 		from: e.from ?? (r.kind === "composition" ? 2 : 0)
 	};
 }
-var Re = (e) => e <= 5 ? 1 : e <= 10 ? 2 : e <= 20 ? 3 : e <= 100 ? 4 : 5, ze = (e, t) => e <= 3 || t <= 3 ? 1 : [
+var Le = (e) => e <= 5 ? 1 : e <= 10 ? 2 : e <= 20 ? 3 : e <= 100 ? 4 : 5, Re = (e, t) => e <= 3 || t <= 3 ? 1 : [
 	4,
 	5,
 	10
@@ -1136,17 +1149,17 @@ var Re = (e) => e <= 5 ? 1 : e <= 10 ? 2 : e <= 20 ? 3 : e <= 100 ? 4 : 5, ze = 
 	4,
 	5,
 	10
-].includes(t) ? 2 : 3, Be = (e) => e <= 3 ? 1 : e <= 5 ? 2 : e <= 7 ? 3 : e <= 9 ? 4 : 5;
-function Ve(e, t, n, r = !1) {
+].includes(t) ? 2 : 3, ze = (e) => e <= 3 ? 1 : e <= 5 ? 2 : e <= 7 ? 3 : e <= 9 ? 4 : 5;
+function Be(e, t, n, r = !1) {
 	let i = Math.max(e, t, n), a = i > 10 && (r ? Math.floor(e / 10) !== Math.floor(n / 10) && t % 10 > e % 10 : e % 10 + t % 10 >= 10);
-	return Math.max(Re(i), a ? 3 : 1);
+	return Math.max(Le(i), a ? 3 : 1);
 }
-function He(e = {}, t) {
-	if (t === void 0 && !(e.target && e.target > 1e3)) return Ne(e);
+function Ve(e = {}, t) {
+	if (t === void 0 && !(e.target && e.target > 1e3)) return Me(e);
 	let n = t ?? 6, r = {
-		...R,
+		...z,
 		...e
-	}, i = Math.max(1, Math.min(Pe, e.target ?? (r.answerOnly ? Le(e, n).target : r.kind === "composition" ? 10 : r.multiply ? 998001 : 1e3))), a = Math.max(0, Math.min(i, e.from ?? (r.kind === "composition" ? 2 : 0))), o = r.includeZero !== !1, s = /* @__PURE__ */ new Map();
+	}, i = Math.max(1, Math.min(Ne, e.target ?? (r.answerOnly ? Ie(e, n).target : r.kind === "composition" ? 10 : r.multiply ? 998001 : 1e3))), a = Math.max(0, Math.min(i, e.from ?? (r.kind === "composition" ? 2 : 0))), o = r.includeZero !== !1, s = /* @__PURE__ */ new Map();
 	function c(e, t, n) {
 		t < a || t > i || r.answerOnly && t !== i || !o && (t === 0 || /(^|\D)0(\D|$)/.test(e)) || s.set(e, {
 			label: e,
@@ -1159,7 +1172,7 @@ function He(e = {}, t) {
 		s.set(n, {
 			label: n,
 			answer: e - t,
-			band: Be(e)
+			band: ze(e)
 		});
 	}
 	else {
@@ -1177,12 +1190,12 @@ function He(e = {}, t) {
 			];
 			for (let n of new Set(e.filter((e) => e >= 0 && e <= t))) {
 				let e = t - n;
-				r.add && c(n + " + " + e, t, Ve(n, e, t)), r.subtract && c(t + " − " + n, e, Ve(t, n, e, !0));
+				r.add && c(n + " + " + e, t, Be(n, e, t)), r.subtract && c(t + " − " + n, e, Be(t, n, e, !0));
 			}
 		}
 		if (r.multiply || r.divide) {
 			for (let e = 1; e <= 10; e++) for (let t = 1; t <= 10; t++) {
-				let n = ze(e, t);
+				let n = Re(e, t);
 				r.multiply && c(e + " × " + t, e * t, n), r.divide && c(e * t + " ÷ " + e, t, e <= 3 ? 1 : [
 					4,
 					5,
@@ -1232,7 +1245,7 @@ function He(e = {}, t) {
 			if (r.answerOnly && r.multiply) {
 				for (let e = 1; e <= 999; e++) if (i % e === 0 && i / e <= 999) {
 					let t = i / e;
-					c(e + " × " + t, i, e <= 10 && t <= 10 ? ze(e, t) : Math.min(e, t) < 10 ? 4 : 5);
+					c(e + " × " + t, i, e <= 10 && t <= 10 ? Re(e, t) : Math.min(e, t) < 10 ? 4 : 5);
 				}
 			}
 		}
@@ -1308,7 +1321,7 @@ function He(e = {}, t) {
 		mathBand: n
 	}));
 }
-function Ue(e, t = 6) {
+function He(e, t = 6) {
 	if (e.task === "number-quantity" && e.game === "matching") return Math.max(1, Math.min(10, e.limit !== void 0 && e.limitManual !== !1 ? e.limit : [
 		3,
 		5,
@@ -1318,7 +1331,7 @@ function Ue(e, t = 6) {
 	][Math.min(5, t) - 1]));
 	if (e.limit !== void 0 && e.limitManual !== !1) return e.limit;
 	let n = Math.min(5, t) - 1;
-	return e.task === "composition" ? Ie[n] : e.task === "number-quantity" || e.task === "comparison" && e.quantityPictures ? [
+	return e.task === "composition" ? Fe[n] : e.task === "number-quantity" || e.task === "comparison" && e.quantityPictures ? [
 		3,
 		5,
 		7,
@@ -1328,13 +1341,13 @@ function Ue(e, t = 6) {
 		"neighbors",
 		"comparison",
 		"parity"
-	].includes(e.task) ? Fe[n] : e.limit;
+	].includes(e.task) ? Pe[n] : e.limit;
 }
-function We(e, t = 6) {
-	return e.limit !== void 0 && e.limitManual !== !1 || e.task === "composition" ? Ue(e, t) : Ue(e, 6);
+function Ue(e, t = 6) {
+	return e.limit !== void 0 && e.limitManual !== !1 || e.task === "composition" ? He(e, t) : He(e, 6);
 }
 // src/reading.ts
-var Ge = [..."аеёиоуыэюя"], z = [..."бвгджзйклмнпрстфхцчшщ"], Ke = [..."абвгдеёжзийклмнопрстуфхцчшщъыьэюя"], qe = {
+var We = [..."аеёиоуыэюя"], V = [..."бвгджзйклмнпрстфхцчшщ"], Ge = [..."абвгдеёжзийклмнопрстуфхцчшщъыьэюя"], Ke = {
 	VV: "Гласный + гласный",
 	CV: "Прямые: согласный + гласный",
 	VC: "Обратные: гласный + согласный",
@@ -1346,10 +1359,10 @@ var Ge = [..."аеёиоуыэюя"], z = [..."бвгджзйклмнпрстф�
 	CCVC: "Два согласных + гласный + согласный",
 	CVCC: "Согласный + гласный + два согласных",
 	VCCC: "Гласный + три согласных"
-}, Je = (e) => e.normalize("NFC").toLocaleLowerCase("ru").replace(/\u0301/g, ""), B = (e) => {
-	let t = _(e), n = e.mode === "reading" && t < 6 ? v[Math.min(4, t - 1)] : [1, Infinity], r = e.mode === "reading" && t <= 2;
+}, qe = (e) => e.normalize("NFC").toLocaleLowerCase("ru").replace(/\u0301/g, ""), Je = (e) => {
+	let t = v(e), n = e.mode === "reading" && t < 6 ? y[Math.min(4, t - 1)] : [1, Infinity], r = e.mode === "reading" && t <= 2;
 	return {
-		available: Ke,
+		available: Ge,
 		required: [],
 		min: n[0],
 		max: n[1],
@@ -1360,21 +1373,21 @@ var Ge = [..."аеёиоуыэюя"], z = [..."бвгджзйклмнпрстф�
 		...e.reading,
 		...t > 2 ? { withoutConsonantChanges: !1 } : {}
 	};
-}, V = (e) => e.contentKinds ?? ["words"], Ye = (e) => (e.syllablePatterns ?? (e.mode === "reading" ? Object.keys(qe) : ["CV", "VC"])).filter((t) => !(e.reading?.excludeClusters && t.includes("CC"))), Xe = (e) => RegExp("[" + z.join("") + "]{2}").test(Je(e));
+}, H = (e) => e.contentKinds ?? ["words"], Ye = (e) => (e.syllablePatterns ?? (e.mode === "reading" ? Object.keys(Ke) : ["CV", "VC"])).filter((t) => !(e.reading?.excludeClusters && t.includes("CC"))), Xe = (e) => RegExp("[" + V.join("") + "]{2}").test(qe(e));
 function Ze(e, t) {
 	let n = {
-		...B(t),
+		...Je(t),
 		min: t.reading?.min ?? 1,
 		max: t.reading?.max ?? Infinity,
 		excludeClusters: t.reading?.excludeClusters ?? !1,
 		withoutVowelReduction: t.reading?.withoutVowelReduction ?? !1,
-		withoutConsonantChanges: _(t) <= 2 && (t.reading?.withoutConsonantChanges ?? !1)
-	}, r = Je(e.label), i = [...r], a = e.readingPhenomena ?? g(e.label, e.phonemes);
+		withoutConsonantChanges: v(t) <= 2 && (t.reading?.withoutConsonantChanges ?? !1)
+	}, r = qe(e.label), i = [...r], a = e.readingPhenomena ?? _(e.label, e.phonemes);
 	return !e.materialKind && (n.withoutVowelReduction && (!a || a.vowelReduction) || n.withoutConsonantChanges && (!a || a.consonantChange)) ? !1 : /^[а-яё]+$/.test(r) && i.every((e) => n.available.includes(e)) && (e.materialKind === "letters" || n.required.every((e) => i.includes(e))) && (!n.excludeClusters || !Xe(r)) && (!!e.materialKind || i.length >= n.min && i.length <= n.max);
 }
 function Qe(e) {
 	if (/[еяёю]/.test(e) || /[жшц][и]|[чщй][ыэ]|[гкх][ы]/.test(e)) return null;
-	let t = [...e], n = t.map((e, n) => z.includes(e) && ([
+	let t = [...e], n = t.map((e, n) => V.includes(e) && ([
 		"ч",
 		"щ",
 		"й"
@@ -1386,15 +1399,15 @@ function Qe(e) {
 	if (r.includes(t.at(-1))) return null;
 	for (let e = 0; e < t.length - 1; e++) {
 		let n = t[e], a = t[e + 1];
-		if (z.includes(n) && z.includes(a) && (r.includes(n) && i.includes(a) || i.includes(n) && r.replace("в", "").includes(a))) return null;
+		if (V.includes(n) && V.includes(a) && (r.includes(n) && i.includes(a) || i.includes(n) && r.replace("в", "").includes(a))) return null;
 	}
 	let a = {};
 	return n.forEach((e, r) => {
-		let i = t[r], o = r > 0 && z.includes(t[r - 1]) ? n[r - 1] : null, s = r < t.length - 1 && z.includes(t[r + 1]) ? n[r + 1] : null, c = !(z.includes(i) && s?.endsWith("'"));
+		let i = t[r], o = r > 0 && V.includes(t[r - 1]) ? n[r - 1] : null, s = r < t.length - 1 && V.includes(t[r + 1]) ? n[r + 1] : null, c = !(V.includes(i) && s?.endsWith("'"));
 		(a[e] ??= []).push({
 			position: r === 0 ? "начало" : r === t.length - 1 ? "конец" : "середина",
-			before: z.includes(i) ? o : null,
-			after: z.includes(i) ? s : null,
+			before: V.includes(i) ? o : null,
+			after: V.includes(i) ? s : null,
 			index: r,
 			letter: i,
 			letterIndex: r,
@@ -1410,10 +1423,10 @@ function $e(e) {
 		"reading",
 		"automation",
 		"differentiation"
-	].includes(e.mode) || !V(e).includes("syllables")) return [];
-	let t = e.mode === "reading" ? B(e).available : Ke, n = {
-		C: z.filter((e) => t.includes(e)),
-		V: Ge.filter((e) => t.includes(e))
+	].includes(e.mode) || !H(e).includes("syllables")) return [];
+	let t = e.mode === "reading" ? Je(e).available : Ge, n = {
+		C: V.filter((e) => t.includes(e)),
+		V: We.filter((e) => t.includes(e))
 	}, r = [];
 	for (let t of Ye(e)) {
 		let i = [""];
@@ -1477,7 +1490,7 @@ function tt(e, t) {
 	return [...r.values()];
 }
 function nt(e, t) {
-	let n = [...t.mode === "reading" && V(t).includes("letters") ? B(t).available.map((e) => ({
+	let n = [...t.mode === "reading" && H(t).includes("letters") ? Je(t).available.map((e) => ({
 		id: "letter:" + e,
 		label: e,
 		materialKind: "letters",
@@ -1516,7 +1529,7 @@ function ot(e) {
 	return t.map((e, t) => (a.has(t) ? "-" : "") + e).join("");
 }
 // src/learning.ts
-var H = {
+var U = {
 	"Ранний онтогенез": [
 		"м",
 		"м'",
@@ -1576,7 +1589,7 @@ var H = {
 	rules: {},
 	preferShared: !1,
 	excludedSounds: []
-}, U = (e) => ({
+}, W = (e) => ({
 	positions: e === "search" ? [
 		"начало",
 		"середина",
@@ -1592,13 +1605,13 @@ var H = {
 	clusterDirections: ["before", "after"],
 	atLeastTwo: !1,
 	searchClusters: "any"
-}), W = (e) => !!(e.before || e.after), ct = (e) => e.eligibility === void 0 || e.eligibility === "eligible";
-function G(e, t, n) {
-	if (!W(e)) return !1;
+}), G = (e) => !!(e.before || e.after), ct = (e) => e.eligibility === void 0 || e.eligibility === "eligible";
+function lt(e, t, n) {
+	if (!G(e)) return !1;
 	let r = n.clusterDirections || ["before", "after"], i = (e.before && r.includes("before") ? [e.before + t] : []).concat(e.after && r.includes("after") ? [t + e.after] : []);
 	return i.length === 0 ? !1 : n.clusters === null || i.some((e) => n.clusters.includes(e));
 }
-var lt = {
+var ut = {
 	б: "п",
 	п: "б",
 	в: "ф",
@@ -1611,10 +1624,10 @@ var lt = {
 	ш: "ж",
 	з: "с",
 	с: "з"
-}, K = (e) => e.replace(/'/g, ""), ut = (e) => {
-	let t = lt[K(e)];
+}, K = (e) => e.replace(/'/g, ""), dt = (e) => {
+	let t = ut[K(e)];
 	return t ? t + (e.endsWith("'") ? "'" : "") : null;
-}, dt = (e) => "бвгдзклмнпрстфх".includes(K(e)) ? e.endsWith("'") ? K(e) : e + "'" : null, ft = (e) => e.eligibility === "letter_sound_mismatch" && e.alignment === "aligned" && !!e.letter;
+}, ft = (e) => "бвгдзклмнпрстфх".includes(K(e)) ? e.endsWith("'") ? K(e) : e + "'" : null, pt = (e) => e.eligibility === "letter_sound_mismatch" && e.alignment === "aligned" && !!e.letter;
 function q(e, t, n) {
 	let r = [];
 	for (let i of e.sounds?.[t] || []) ct(i) ? r.push({
@@ -1624,49 +1637,49 @@ function q(e, t, n) {
 		sound: t,
 		occurrence: i,
 		alternative: "assimilation"
-	}) : n.allowLetterMismatch && ft(i) && r.push({
+	}) : n.allowLetterMismatch && pt(i) && r.push({
 		sound: t,
 		occurrence: i,
 		alternative: "heard"
 	});
-	let i = dt(t);
+	let i = ft(t);
 	if (n.allowAssimilation && i) for (let n of e.sounds?.[i] || []) n.eligibility === "before_soft_consonant" && n.alignment === "aligned" && n.letter === K(t) && r.push({
 		sound: i,
 		occurrence: n,
 		alternative: "assimilation"
 	});
-	let a = ut(t);
-	if (n.allowWrittenTarget && a) for (let n of e.sounds?.[a] || []) ft(n) && n.letter === K(t) && r.push({
+	let a = dt(t);
+	if (n.allowWrittenTarget && a) for (let n of e.sounds?.[a] || []) pt(n) && n.letter === K(t) && r.push({
 		sound: a,
 		occurrence: n,
 		alternative: "written"
 	});
 	return r;
 }
-var pt = (e) => [
+var mt = (e) => [
 	"automation",
 	"differentiation",
 	"reading"
-].includes(e.mode) && e.sounds.length > 0, mt = (e, t, n) => Math.max(e.sounds?.[t]?.length || 0, q(e, t, n).length);
-function ht(e, t, n) {
-	return !(n.repeatPreference === "exclude" && mt(e, t, n) > 1 || n.clusterPreference === "exclude" && [...e.sounds?.[t] || [], ...q(e, t, n).map((e) => e.occurrence)].some(W));
-}
-function gt(e, t) {
-	return t.sounds.filter((n) => mt(e, n, t.rules[n] || U(t.mode)) > 0).length;
+].includes(e.mode) && e.sounds.length > 0, ht = (e, t, n) => Math.max(e.sounds?.[t]?.length || 0, q(e, t, n).length);
+function gt(e, t, n) {
+	return !(n.repeatPreference === "exclude" && ht(e, t, n) > 1 || n.clusterPreference === "exclude" && [...e.sounds?.[t] || [], ...q(e, t, n).map((e) => e.occurrence)].some(G));
 }
 function _t(e, t) {
-	if (e.syllableParts?.length) return Math.max(...e.syllableParts.map((e) => _t(e, t)));
-	if (!pt(t)) return 1;
+	return t.sounds.filter((n) => ht(e, n, t.rules[n] || W(t.mode)) > 0).length;
+}
+function vt(e, t) {
+	if (e.syllableParts?.length) return Math.max(...e.syllableParts.map((e) => vt(e, t)));
+	if (!mt(t)) return 1;
 	let n = 0;
 	for (let r of t.sounds) {
-		let i = t.rules[r] || U(t.mode), a = q(e, r, i);
-		i.repeatPreference === "prefer" && a.length > 1 && n++, i.clusterPreference === "prefer" && a.some((e) => G(e.occurrence, e.sound, i)) && n++;
+		let i = t.rules[r] || W(t.mode), a = q(e, r, i);
+		i.repeatPreference === "prefer" && a.length > 1 && n++, i.clusterPreference === "prefer" && a.some((e) => lt(e.occurrence, e.sound, i)) && n++;
 	}
-	return t.sharedSoundPreference === "prefer" && gt(e, t) > 1 && n++, 1 + Math.min(3, n);
+	return t.sharedSoundPreference === "prefer" && _t(e, t) > 1 && n++, 1 + Math.min(3, n);
 }
-function vt(e, t, n) {
-	if (e.syllableParts?.length) return e.syllableParts.some((e) => vt(e, t, n));
-	let r = n.mode === "search", i = n.rules[t] || U(n.mode);
+function J(e, t, n) {
+	if (e.syllableParts?.length) return e.syllableParts.some((e) => J(e, t, n));
+	let r = n.mode === "search", i = n.rules[t] || W(n.mode);
 	if (r && n.searchTarget === "letter") {
 		let n = e.letters?.[t] || [];
 		return i.atLeastTwo && n.length < 2 ? !1 : n.some((e) => i.positions.includes(e.position || ""));
@@ -1675,77 +1688,77 @@ function vt(e, t, n) {
 		sound: t,
 		occurrence: e
 	})) : q(e, t, i);
-	return i.repeatPreference === void 0 && i.atLeastTwo && o.length < 2 || i.repeatPreference === void 0 && i.excludeMultiple && a.length >= 2 || !r && !ht(e, t, i) ? !1 : r ? o.some(({ occurrence: e }) => !(!i.positions.includes(e.position) || i.searchClusters === "only" && !W(e) || i.searchClusters === "without" && W(e) || i.searchClusters === "only" && !G(e, t, i))) : o.some(({ sound: e, occurrence: t }) => W(t) ? (i.positions.includes("стечения") || i.positions.includes("после согласного") && !!t.before || i.positions.includes("перед согласным") && !!t.after) && G(t, e, i) : i.positions.includes(t.position));
+	return i.repeatPreference === void 0 && i.atLeastTwo && o.length < 2 || i.repeatPreference === void 0 && i.excludeMultiple && a.length >= 2 || !r && !gt(e, t, i) ? !1 : r ? o.some(({ occurrence: e }) => !(!i.positions.includes(e.position) || i.searchClusters === "only" && !G(e) || i.searchClusters === "without" && G(e) || i.searchClusters === "only" && !lt(e, t, i))) : o.some(({ sound: e, occurrence: t }) => G(t) ? (i.positions.includes("стечения") || i.positions.includes("после согласного") && !!t.before || i.positions.includes("перед согласным") && !!t.after) && lt(t, e, i) : i.positions.includes(t.position));
 }
-function J(e, t) {
-	return e.syllableParts?.length && e.syllableParts.some((e) => J(e, t)) || e.phonemes?.includes(t) || (e.sounds?.[t]?.length || 0) > 0 ? !0 : !t.endsWith("'") && !!e.sounds?.[t + "'"]?.some((e) => e.eligibility === "before_soft_consonant");
+function Y(e, t) {
+	return e.syllableParts?.length && e.syllableParts.some((e) => Y(e, t)) || e.phonemes?.includes(t) || (e.sounds?.[t]?.length || 0) > 0 ? !0 : !t.endsWith("'") && !!e.sounds?.[t + "'"]?.some((e) => e.eligibility === "before_soft_consonant");
 }
-function Y(t, r, i, a = !0) {
-	if (t.speechName) return !1;
-	if (t.syllableParts?.length) return [
+function X(e, n, i, a = !0) {
+	if (e.speechName) return !1;
+	if (e.syllableParts?.length) return [
 		"reading",
 		"automation",
 		"differentiation"
-	].includes(i.mode) && V(i).includes("syllables") && t.syllableParts.length === et(i) && t.syllableParts.every((e) => Y(e, r, i, a));
-	let o = r.longStructures ? e(t.label) : -1, s = o >= 0 ? r.longStructures.includes(o) : t.type === null ? r.untyped : r.types.includes(t.type), c = i.topics ?? (r.topic ? [r.topic] : []), l = i.categoryPaths === void 0 ? c.length > 0 && c.some((e) => t.topic === e && (!i.subtopics?.[e]?.length || i.subtopics[e].includes(t.subcategory || ""))) : n(t.categories, i.categoryPaths, i.categoryPathsExact), u = ([
+	].includes(i.mode) && H(i).includes("syllables") && e.syllableParts.length === et(i) && e.syllableParts.every((e) => X(e, n, i, a));
+	let o = n.longStructures ? r(e.label) : -1, s = o >= 0 ? n.longStructures.includes(o) : e.type === null ? n.untyped : n.types.includes(e.type), c = i.topics ?? (n.topic ? [n.topic] : []), l = i.categoryPaths === void 0 ? c.length > 0 && c.some((t) => e.topic === t && (!i.subtopics?.[t]?.length || i.subtopics[t].includes(e.subcategory || ""))) : t(e.categories, i.categoryPaths, i.categoryPathsExact), u = ([
 		"reading",
 		"automation",
 		"differentiation"
-	].includes(i.mode) ? V(i).includes(t.materialKind || "words") && (t.materialKind !== "syllables" || Ye(i).includes(t.syllablePattern)) : !t.materialKind) && (i.mode === "reading" ? Ze(t, i) && (!!t.materialKind || s) && (!!t.materialKind || !i.sounds.length || i.sounds.some((e) => vt(t, e, i))) : i.mode === "any" ? !0 : i.mode === "lexical" ? l : i.mode === "structure" ? s : (t.materialKind === "syllables" || s) && i.sounds.some((e) => vt(t, e, i))), d = (i.exclusionsEdited === !1 ? [] : i.excludedSounds || []).filter((e) => !i.sounds.includes(e)), f = (i.mode === "reading" && !i.sounds.length || !d.length || !!t.phonemes && !d.some((e) => J(t, e))) && (!pt(i) || i.sounds.every((e) => ht(t, e, i.rules[e] || U(i.mode))) && (i.sharedSoundPreference !== "exclude" || gt(t, i) < 2)), m = u && (!r.noOpposition || i.mode !== "automation" || i.sounds[0] !== "р" || !ne(t)), h = (e) => e === "automation" || e === "differentiation", g = (e) => i.mode === "lexical" && h(e.mode) || h(i.mode) && e.mode === "lexical", _ = (e) => ({
+	].includes(i.mode) ? H(i).includes(e.materialKind || "words") && (e.materialKind !== "syllables" || Ye(i).includes(e.syllablePattern)) : !e.materialKind) && (i.mode === "reading" ? Ze(e, i) && (!!e.materialKind || s) && (!!e.materialKind || !i.sounds.length || i.sounds.some((t) => J(e, t, i))) : i.mode === "any" ? !0 : i.mode === "lexical" ? l : i.mode === "structure" ? s : (e.materialKind === "syllables" || s) && i.sounds.some((t) => J(e, t, i))), d = (i.exclusionsEdited === !1 ? [] : i.excludedSounds || []).filter((e) => !i.sounds.includes(e)), f = (i.mode === "reading" && !i.sounds.length || !d.length || !!e.phonemes && !d.some((t) => Y(e, t))) && (!mt(i) || i.sounds.every((t) => gt(e, t, i.rules[t] || W(i.mode))) && (i.sharedSoundPreference !== "exclude" || _t(e, i) < 2)), p = u && (!n.noOpposition || i.mode !== "automation" || i.sounds[0] !== "р" || !re(e)), h = (e) => e === "automation" || e === "differentiation", g = (e) => i.mode === "lexical" && h(e.mode) || h(i.mode) && e.mode === "lexical", _ = (e) => ({
 		...e,
 		materialDifficulty: i.materialDifficulty ?? e.materialDifficulty,
 		selectionMode: i.selectionMode ?? e.selectionMode
-	}), v = i.additional || [], y = v.filter((e) => !g(e.learning)), b = v.filter((e) => g(e.learning)), x = m && (!a || p(t, {
+	}), v = i.additional || [], y = v.filter((e) => !g(e.learning)), b = v.filter((e) => g(e.learning)), x = p && (!a || m(e, {
 		...i,
 		topics: c
-	})), ee = y.some((e) => Y(t, e.filters, _(e.learning), a)), S = !b.length || b.some((e) => Y(t, e.filters, _(e.learning), a));
-	return f && (x || ee) && S && !(i.exclusions || []).some((e) => Y(t, e.filters, e.learning, !1));
+	})), S = y.some((t) => X(e, t.filters, _(t.learning), a)), ee = !b.length || b.some((t) => X(e, t.filters, _(t.learning), a));
+	return f && (x || S) && ee && !(i.exclusions || []).some((t) => X(e, t.filters, t.learning, !1));
 }
-function X(e, t, r, i = !0) {
-	if (r.namingLanguage && r.mode === "lexical") {
-		let n = r.namingLanguage;
-		return X(e, t, {
-			...r,
+function Z(e, r, i, a = !0) {
+	if (i.namingLanguage && i.mode === "lexical") {
+		let t = i.namingLanguage;
+		return Z(e, r, {
+			...i,
 			namingLanguage: void 0
-		}, i).flatMap((e) => {
-			let t = e.translations?.[n];
-			return t?.text && !t.disputed && e.variants?.length ? [{
+		}, a).flatMap((e) => {
+			let n = e.translations?.[t];
+			return n?.text && !n.disputed && e.variants?.length ? [{
 				...e,
-				label: t.text
+				label: n.text
 			}] : [];
 		});
 	}
-	let a = !i || r.selectionMode === "approved", o = a ? {
-		...r,
+	let o = !a || i.selectionMode === "approved", s = o ? {
+		...i,
 		selectionMode: "approved"
-	} : r;
-	if (r.mode === "math") return He(r.math, a ? 6 : _(r)).map((e) => S(e, o)).filter(w);
-	if (r.mode === "exercise" && r.exercise && ([
+	} : i;
+	if (i.mode === "math") return Ve(i.math, o ? 6 : v(i)).map((e) => C(e, s)).filter(w);
+	if (i.mode === "exercise" && i.exercise && ([
 		"composition",
 		"neighbors",
 		"parity"
-	].includes(r.exercise.task) || r.exercise.task === "comparison" && !r.exercise.quantityPictures)) return Ae([], {
-		...r.exercise,
-		limit: We(r.exercise, a ? 6 : _(r))
-	}, a || _(r) === 6 ? void 0 : _(r), [], o).filter(w);
-	let s = new Map(e.filter((e) => e.aliasOf).map((e) => [e.id, e.aliasOf])), c = r.selectionMode === "approved" ? new Set((r.approvedWordIds || []).map((e) => s.get(e) ?? e)) : null, l = (e) => S(e, o), u = (e) => te(e) && (!c || c.has(e.formOf ?? e.id)) && (a || C(e)), d = r.mode === "lexical" ? r.additional?.filter((e) => e.learning.mode === "lexical") : void 0, f = (e) => !r.categoryPaths?.length || r.mode === "reading" && !!e.materialKind || n(e.categories, r.categoryPaths, r.categoryPathsExact) || d?.some(({ learning: t }) => n(e.categories, t.categoryPaths ?? [], t.categoryPathsExact)) === !0;
-	if (r.mode === "exercise") return r.exercise ? Ae(r.exercise.task === "riddles" && r.riddleSource ? X(e, t, {
-		...r.riddleSource,
-		materialDifficulty: r.materialDifficulty,
+	].includes(i.exercise.task) || i.exercise.task === "comparison" && !i.exercise.quantityPictures)) return Ae([], {
+		...i.exercise,
+		limit: Ue(i.exercise, o ? 6 : v(i))
+	}, o || v(i) === 6 ? void 0 : v(i), [], s).filter(w);
+	let c = new Map(e.filter((e) => e.aliasOf).map((e) => [e.id, e.aliasOf])), l = i.selectionMode === "approved" ? new Set((i.approvedWordIds || []).map((e) => c.get(e) ?? e)) : null, u = (e) => C(e, s), d = (e) => te(e) && (!l || l.has(e.formOf ?? e.id)) && (o || ne(e)), f = i.mode === "lexical" ? i.additional?.filter((e) => e.learning.mode === "lexical") : void 0, p = (e) => !i.categoryPaths?.length || i.mode === "reading" && !!e.materialKind || t(e.categories, i.categoryPaths, i.categoryPathsExact) || f?.some(({ learning: n }) => t(e.categories, n.categoryPaths ?? [], n.categoryPathsExact)) === !0;
+	if (i.mode === "exercise") return i.exercise ? Ae(i.exercise.task === "riddles" && i.riddleSource ? Z(e, r, {
+		...i.riddleSource,
+		materialDifficulty: i.materialDifficulty,
 		riddleSource: void 0
-	}, i).filter((e) => e.riddles?.length) : e.filter((e) => u(e) && f(e)).map(l).filter(w), {
-		...r.exercise,
-		limit: We(r.exercise, a ? 6 : _(r))
-	}, a || _(r) === 6 ? void 0 : _(r), e, o).filter(w) : [];
-	let p = [
+	}, a).filter((e) => e.riddles?.length) : e.filter((e) => d(e) && p(e)).map(u).filter(w), {
+		...i.exercise,
+		limit: Ue(i.exercise, o ? 6 : v(i))
+	}, o || v(i) === 6 ? void 0 : v(i), e, s).filter(w) : [];
+	let m = [
 		"reading",
 		"automation",
 		"differentiation",
 		"structure",
 		"search"
-	], m = p.includes(r.mode) || r.additional?.some((e) => p.includes(e.learning.mode)), h = new Map(e.filter((e) => !e.aliasOf).map((e) => [e.id, e])), g = e.filter((e) => e.aliasOf && e.formRole && h.has(e.aliasOf)).flatMap((e) => {
-		let t = h.get(e.aliasOf);
-		return !m && (!["any", "lexical"].includes(r.mode) || t.variants?.length || !e.variants?.length) ? [] : [{
+	], h = m.includes(i.mode) || i.additional?.some((e) => m.includes(e.learning.mode)), g = new Map(e.filter((e) => !e.aliasOf).map((e) => [e.id, e])), _ = e.filter((e) => e.aliasOf && e.formRole && g.has(e.aliasOf)).flatMap((e) => {
+		let t = g.get(e.aliasOf);
+		return !h && (!["any", "lexical"].includes(i.mode) || t.variants?.length || !e.variants?.length) ? [] : [{
 			...e,
 			aliasOf: void 0,
 			formOf: t.id,
@@ -1754,20 +1767,20 @@ function X(e, t, r, i = !0) {
 			topic: t.topic,
 			subcategory: t.subcategory
 		}];
-	}), v = nt([...e, ...g], r), y = et(r), b = (y > 1 && [
+	}), y = nt([...e, ..._], i), b = et(i), x = (b > 1 && [
 		"reading",
 		"automation",
 		"differentiation"
-	].includes(r.mode) && V(r).includes("syllables") ? [...v.filter((e) => e.materialKind !== "syllables"), ...tt(v.filter((e) => e.materialKind === "syllables" && f(e) && Y(e, t, r, !1)), y)] : v).filter((e) => u(e) && f(e) && Y(e, t, r, !1)).map(l).filter(w).map((e) => r.mode === "lexical" || r.additional?.some((e) => e.learning.mode === "lexical") ? {
+	].includes(i.mode) && H(i).includes("syllables") ? [...y.filter((e) => e.materialKind !== "syllables"), ...tt(y.filter((e) => e.materialKind === "syllables" && p(e) && X(e, r, i, !1)), b)] : y).filter((e) => (!i.queryConstraint || n(e, i.queryConstraint, i)) && d(e) && p(e) && X(e, r, i, !1)).map(u).filter(w).map((e) => i.mode === "lexical" || i.additional?.some((e) => e.learning.mode === "lexical") ? {
 		...e,
-		weight: re(e, !0)
-	} : e).filter((e) => a || C(e)), x = /* @__PURE__ */ new Map();
-	for (let e of b) {
-		let t = e.formOf ?? e.id, n = x.get(t);
-		(!n || !n.variants?.length && e.variants?.length || !!n.variants?.length == !!e.variants?.length && e.weight > n.weight) && x.set(t, e);
+		weight: ie(e, !0)
+	} : e).filter((e) => o || ne(e)), S = /* @__PURE__ */ new Map();
+	for (let e of x) {
+		let t = e.formOf ?? e.id, n = S.get(t);
+		(!n || !n.variants?.length && e.variants?.length || !!n.variants?.length == !!e.variants?.length && e.weight > n.weight) && S.set(t, e);
 	}
-	return [...x.values()].map((e) => {
-		let t = _t(e, r);
+	return [...S.values()].map((e) => {
+		let t = vt(e, i);
 		return t > 1 ? {
 			...e,
 			selectionPriority: t
@@ -1921,9 +1934,9 @@ var yt = {
 		"в'"
 	]
 }, bt = [
-	...H.Свистящие,
-	...H.Шипящие,
-	...H.Соноры
+	...U.Свистящие,
+	...U.Шипящие,
+	...U.Соноры
 ], xt = {
 	с: ["ж"],
 	"с'": ["ж"],
@@ -1940,11 +1953,11 @@ var yt = {
 };
 function St(e) {
 	let t = [...yt[e] || [], ...xt[e] || []];
-	return H.Шипящие.includes(e) && t.push(...H.Свистящие), [...new Set(t)].filter((t) => t !== e);
+	return U.Шипящие.includes(e) && t.push(...U.Свистящие), [...new Set(t)].filter((t) => t !== e);
 }
 function Ct(e) {
 	let t = St(e);
-	return H.Свистящие.includes(e) && t.push("р", "р'", "л"), (H["Ранний онтогенез"].includes(e) || H.Гласные.includes(e)) && t.push(...bt), [...new Set(t)].filter((t) => t !== e);
+	return U.Свистящие.includes(e) && t.push("р", "р'", "л"), (U["Ранний онтогенез"].includes(e) || U.Гласные.includes(e)) && t.push(...bt), [...new Set(t)].filter((t) => t !== e);
 }
 function wt(e, t, n) {
 	let r = n ? e.mode === "automation" ? [t] : [.../* @__PURE__ */ new Set([...e.sounds, t])] : e.sounds.filter((e) => e !== t), i = e.exclusionsEdited === !0 || e.exclusionsEdited === void 0 && !!e.excludedSounds?.length, a = (i ? e.excludedSounds || [] : [...new Set(r.flatMap(Ct))]).filter((e) => !r.includes(e));
@@ -2018,18 +2031,18 @@ async function kt(e, t) {
 	if (!n.ok) throw Error("Не удалось загрузить данные: " + n.status);
 	return n.json();
 }
-var Z = /* @__PURE__ */ new Map();
-function At(e) {
-	let t = Z.get(e);
+var At = /* @__PURE__ */ new Map();
+function jt(e) {
+	let t = At.get(e);
 	return t || (t = kt(e).catch((t) => {
-		throw Z.delete(e), t;
-	}), Z.set(e, t)), t;
+		throw At.delete(e), t;
+	}), At.set(e, t)), t;
 }
-async function jt(e, t, n = 15) {
+async function Mt(e, t, n = 15) {
 	let r = new URL(".", e).href;
 	try {
-		let e = await At(r + "library-index.json"), i = await Promise.all(Et.filter(([, e]) => n & e).map(async ([e]) => {
-			let t = await At(r + "library-sections/" + e + ".json");
+		let e = await jt(r + "library-index.json"), i = await Promise.all(Et.filter(([, e]) => n & e).map(async ([e]) => {
+			let t = await jt(r + "library-sections/" + e + ".json");
 			if (t.section !== e) throw Error("Incorrect runtime section");
 			return t;
 		}));
@@ -2050,23 +2063,23 @@ var Q = {
 	noOpposition: !1
 };
 // src/task-material-policy.ts
-function Mt(e, t) {
-	return (t.exclusionsEdited === !1 ? [] : t.excludedSounds || []).filter((e) => !t.sounds.includes(e)).some((t) => J(e, t)) ? !1 : t.mode === "lexical" ? !(e.categories || []).some((e) => (t.categoryPaths?.length ? t.categoryPaths : t.topics || []).some((t) => e === t || e.startsWith(t + "/") || t.startsWith(e + "/"))) : ![
+function Nt(e, t) {
+	return (t.exclusionsEdited === !1 ? [] : t.excludedSounds || []).filter((e) => !t.sounds.includes(e)).some((t) => Y(e, t)) ? !1 : t.mode === "lexical" ? !(e.categories || []).some((e) => (t.categoryPaths?.length ? t.categoryPaths : t.topics || []).some((t) => e === t || e.startsWith(t + "/") || t.startsWith(e + "/"))) : ![
 		"automation",
 		"search",
 		"differentiation"
-	].includes(t.mode) || !t.sounds.some((n) => t.searchTarget === "letter" ? !!e.letters?.[n]?.length : J(e, n));
+	].includes(t.mode) || !t.sounds.some((n) => t.searchTarget === "letter" ? !!e.letters?.[n]?.length : Y(e, n));
 }
-var Nt = (e, t) => {
+var Pt = (e, t) => {
 	let n = 0;
 	for (; n < e.length && n < t.length && e[n] === t[n];) n++;
 	return n;
 };
-function Pt(e, t) {
+function Ft(e, t) {
 	if (t.mode === "lexical") {
 		let n = t.categoryPaths?.length ? t.categoryPaths : t.topics || [], r = n.filter((e) => !n.some((t) => t !== e && e.startsWith(t + "/"))), i = 3;
 		for (let t of r) for (let n of e.categories || []) {
-			let e = t.split("/"), r = n.split("/"), a = Nt(e, r), o = a >= 2 && a === e.length - 1 && a < r.length ? 0 : a >= 2 ? 1 : a === 1 ? 2 : 3;
+			let e = t.split("/"), r = n.split("/"), a = Pt(e, r), o = a >= 2 && a === e.length - 1 && a < r.length ? 0 : a >= 2 ? 1 : a === 1 ? 2 : 3;
 			i = Math.min(i, o);
 		}
 		return i;
@@ -2075,27 +2088,27 @@ function Pt(e, t) {
 		"automation",
 		"search",
 		"differentiation"
-	].includes(t.mode) && t.searchTarget !== "letter" ? [...new Set(Object.values(H).filter((e) => e.some((e) => t.sounds.includes(e))).flat().filter((e) => !t.sounds.includes(e)))].some((t) => J(e, t)) ? 0 : t.sounds.flatMap(St).some((t) => J(e, t)) ? 1 : 2 : 2;
+	].includes(t.mode) && t.searchTarget !== "letter" ? [...new Set(Object.values(U).filter((e) => e.some((e) => t.sounds.includes(e))).flat().filter((e) => !t.sounds.includes(e)))].some((t) => Y(e, t)) ? 0 : t.sounds.flatMap(St).some((t) => Y(e, t)) ? 1 : 2 : 2;
 }
 // src/conveyor.ts
-function Ft(e, t) {
+function It(e, t) {
 	return [
 		"automation",
 		"differentiation",
 		"search"
-	].includes(t.mode) ? t.searchTarget === "letter" ? !t.sounds.some((t) => !!e.letters?.[t]?.length) : !t.sounds.some((t) => J(e, t)) : !0;
+	].includes(t.mode) ? t.searchTarget === "letter" ? !t.sounds.some((t) => !!e.letters?.[t]?.length) : !t.sounds.some((t) => Y(e, t)) : !0;
 }
 // src/workshop-material-worker.ts
-var $ = globalThis, It, Lt = (e) => It ??= jt(e).catch((e) => {
-	throw It = void 0, e;
-}), Rt = (e) => e?.split("/").pop();
-function zt(e) {
+var $ = globalThis, Lt, Rt = (e) => Lt ??= Mt(e).catch((e) => {
+	throw Lt = void 0, e;
+}), zt = (e) => e?.split("/").pop();
+function Bt(e) {
 	let t = e.exercise?.prompt, n = e.exercise?.response, r = t?.kind === "text" ? t.text : t?.kind === "image" ? t.label : e.label, i = t?.kind === "image" ? t.src : t ? void 0 : e.variants?.[0]?.src;
 	return {
 		id: e.id,
 		word: r,
 		syllables: ot(r),
-		image: Rt(i),
+		image: zt(i),
 		answer: n?.kind === "text" ? n.text : e.answer,
 		prompt: t,
 		response: n,
@@ -2107,7 +2120,7 @@ $.onmessage = (e) => {
 	let t = e.data;
 	(async () => {
 		try {
-			let e = await Lt(t.url), n = t.presets[0];
+			let e = await Rt(t.url), n = t.presets[0];
 			if (!n) throw Error("Учебная задача не выбрана");
 			let r = {
 				...structuredClone(n.learning),
@@ -2130,7 +2143,7 @@ $.onmessage = (e) => {
 					"середина",
 					"конец"
 				][t.pos], n = {
-					...U(r.mode),
+					...W(r.mode),
 					...e ? { positions: [e] } : {}
 				}, i = r.mode === "differentiation" && r.sounds.length > 1 ? [t.sounds, ...r.sounds.slice(1).filter((e) => e !== t.sounds)] : [t.sounds];
 				r = Tt({
@@ -2151,33 +2164,33 @@ $.onmessage = (e) => {
 				additional: [...r.additional || [], ...i(t.additional)],
 				exclusions: [...r.exclusions || [], ...i(t.exclusions)]
 			};
-			let a = t.groupRules?.length ? [...new Map(t.groupRules.flatMap((n) => X(e, n.filters || Q, {
+			let a = t.groupRules?.length ? [...new Map(t.groupRules.flatMap((n) => Z(e, n.filters || Q, {
 				...n.learning,
 				materialDifficulty: t.level,
 				additional: [...n.learning.additional || [], ...i(t.additional)],
 				exclusions: [...n.learning.exclusions || [], ...i(t.exclusions)]
-			})).map((e) => [e.id, e])).values()] : X(e, n.filters || Q, r), o = r.mode !== "math" && r.mode !== "exercise" && !r.contentKinds?.includes("letters"), s = a.filter((e) => {
+			})).map((e) => [e.id, e])).values()] : Z(e, n.filters || Q, r), o = r.mode !== "math" && r.mode !== "exercise" && !r.contentKinds?.includes("letters"), s = a.filter((e) => {
 				if (!o) return !0;
 				let n = e.label.length, r = e.syllableCount ?? (e.label.match(/[аеёиоуыэюя]/gi) || []).length;
 				return n >= t.min && n <= t.max && r >= t.syllMin && r <= t.syllMax;
-			}), c = ie(t.presentation === "pictures" && r.mode !== "math" && r.mode !== "exercise" ? s.filter((e) => e.variants?.length) : s).sort((e, t) => (e.selectionProfile?.band ?? 6) - (t.selectionProfile?.band ?? 6) || t.weight - e.weight);
+			}), c = ae(t.presentation === "pictures" && r.mode !== "math" && r.mode !== "exercise" ? s.filter((e) => e.variants?.length) : s).sort((e, t) => (e.selectionProfile?.band ?? 6) - (t.selectionProfile?.band ?? 6) || t.weight - e.weight);
 			if (t.singleGroup && t.groupRules?.length === 1) {
 				let n = t.groupRules[0], r = {
 					...n.learning,
 					materialDifficulty: t.level,
 					additional: [...n.learning.additional || [], ...i(t.additional)],
 					exclusions: [...n.learning.exclusions || [], ...i(t.exclusions)]
-				}, a = n.filters || Q, o = new Set(X(e, a, r, !1).map((e) => e.id)), s = new Set((r.exclusions || []).flatMap((t) => X(e, t.filters, t.learning, !1).map((e) => e.id))), l = X(e, a, {
+				}, a = n.filters || Q, o = new Set(Z(e, a, r, !1).map((e) => e.id)), s = new Set((r.exclusions || []).flatMap((t) => Z(e, t.filters, t.learning, !1).map((e) => e.id))), l = Z(e, a, {
 					...st,
 					materialDifficulty: t.level,
 					contentKinds: r.contentKinds,
 					additional: i(t.additional),
 					exclusions: i(t.exclusions)
-				}), u = new Set(c.map((e) => e.label.toLocaleLowerCase("ru"))), d = ie(l.filter((e) => !o.has(e.id) && !s.has(e.id) && !u.has(e.label.toLocaleLowerCase("ru")) && Ft(e, r) && Mt(e, r) && (r.mode !== "lexical" || !!e.categories?.length) && (![
+				}), u = new Set(c.map((e) => e.label.toLocaleLowerCase("ru"))), d = ae(l.filter((e) => !o.has(e.id) && !s.has(e.id) && !u.has(e.label.toLocaleLowerCase("ru")) && It(e, r) && Nt(e, r) && (r.mode !== "lexical" || !!e.categories?.length) && (![
 					"automation",
 					"differentiation",
 					"search"
-				].includes(r.mode) || r.searchTarget === "letter" || !!e.phonemes) && (r.mode !== "structure" || e.type != null) && (t.presentation !== "pictures" || !!e.variants?.length) && e.label.length >= t.min && e.label.length <= t.max && (e.syllableCount ?? (e.label.match(/[аеёиоуыэюя]/gi) || []).length) >= t.syllMin && (e.syllableCount ?? (e.label.match(/[аеёиоуыэюя]/gi) || []).length) <= t.syllMax).map((e) => T(e, r)).filter((e) => !!e)).sort((e, t) => Pt(e, r) - Pt(t, r) || t.weight - e.weight);
+				].includes(r.mode) || r.searchTarget === "letter" || !!e.phonemes) && (r.mode !== "structure" || e.type != null) && (t.presentation !== "pictures" || !!e.variants?.length) && e.label.length >= t.min && e.label.length <= t.max && (e.syllableCount ?? (e.label.match(/[аеёиоуыэюя]/gi) || []).length) >= t.syllMin && (e.syllableCount ?? (e.label.match(/[аеёиоуыэюя]/gi) || []).length) <= t.syllMax).map((e) => T(e, r)).filter((e) => !!e)).sort((e, t) => Ft(e, r) - Ft(t, r) || t.weight - e.weight);
 				if (![
 					"lexical",
 					"automation",
@@ -2202,10 +2215,10 @@ $.onmessage = (e) => {
 				}
 				let f = [];
 				for (let e = 0; e < Math.max(c.length, d.length); e++) e < c.length && f.push({
-					...zt(c[e]),
+					...Bt(c[e]),
 					matchesGroup: !0
 				}), e < d.length && f.push({
-					...zt(d[e]),
+					...Bt(d[e]),
 					matchesGroup: !1
 				});
 				$.postMessage({
@@ -2216,7 +2229,7 @@ $.onmessage = (e) => {
 			}
 			$.postMessage({
 				id: t.id,
-				rows: c.map(zt)
+				rows: c.map(Bt)
 			});
 		} catch (e) {
 			$.postMessage({
