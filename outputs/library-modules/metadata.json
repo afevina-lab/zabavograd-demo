@@ -22043,6 +22043,19 @@
             }
           ],
           "instruction": null
+        },
+        {
+          "id": "ag-chistim-zuby",
+          "title": "Чистим зубы",
+          "images": [
+            {
+              "src": "/assets/articulation/ag-chistim-zuby.webp",
+              "sha256": "219c92aed9b627f7a1664072ec502bf7f02bc42131643568ca0fce3d00dbb3ca",
+              "format": "webp",
+              "original_sha256": "c650663f01f8a0d02094a59aac0cafc2a60be74770a105ef0d9fd5a8184a3ec9"
+            }
+          ],
+          "instruction": null
         }
       ]
     }
