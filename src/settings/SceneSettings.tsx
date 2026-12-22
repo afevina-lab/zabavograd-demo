@@ -1,3 +1,4 @@
+import {numericPairOptions} from './format-registry.ts';
 import {requiresTextMaterial} from '../reading.ts';
 import {WordPicker} from '../WordPicker.tsx';
 import {IconButton} from '../visual/primitives/Buttons.tsx';
@@ -35,7 +36,7 @@ export function SceneSettings({setup:c,start}:{setup:ReturnType<typeof useSceneS
  const step=c.example?.step??preview[0],faces=c.example?.faces??c.faces;
  const dots=c.numeric;
  const views=learning.contentKinds?.some(k=>k!=='words')||c.figures||learning.sceneView||learning.namingLanguage?[]:pictureOptions(format==='images',v=>setFormat(v?'images':'words'),requiresTextMaterial(learning));
- const options=dots?[viewOption('Точки',format==='dots',()=>setFormat('dots')),viewOption('Цифры и точки',format==='mixed',()=>setFormat('mixed'))]:
+ const options=dots?numericPairOptions().map(o=>viewOption(o.label,format===o.id,()=>setFormat(o.id))):
  kind==='domino'?views:[...views,...(kind==='eye'?[3,4,5,6,7,8]:[3,4,5]).map(n=>viewOption(kind==='eye'?n+' на карте':n+' в группе',size===n,()=>setSize(n),n===3))];
  return <SettingsFrame port={{
   route:kind,odd:kind==='odd'?{figures:c.figures,contrast:c.contrast,rules:c.rules,pairs:c.pairs,sound:c.sound,sounds:c.sounds,select:c.setOddSound}:undefined,game:'memory',standalone:dots,words,learning,filters,quantity:kind==='eye'?size:count,selection,

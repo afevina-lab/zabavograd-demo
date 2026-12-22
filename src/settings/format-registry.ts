@@ -38,3 +38,10 @@ export function hasFormatMaterial(w:Word,id:FormatId):boolean{
  }
 }
 export function formatMaterial(words:Word[],id:FormatId):Word[]{return words.filter(w=>hasFormatMaterial(w,id));}
+
+/** Composite numeric presentations use the same registered face identifiers. */
+export const numericPairFormats={dots:['quantity','quantity'],mixed:['number','quantity']} as const satisfies Record<string,readonly FormatId[]>;
+export type NumericPairFormat=keyof typeof numericPairFormats;
+export const numericPairLabel=(id:NumericPairFormat):string=>id==='dots'?'Точки':'Цифры и точки';
+export function resolveNumericPairFormat(value:string):NumericPairFormat{return Object.prototype.hasOwnProperty.call(numericPairFormats,value)?value as NumericPairFormat:'dots';}
+export function numericPairOptions(){return (Object.keys(numericPairFormats) as NumericPairFormat[]).map(id=>({id,label:numericPairLabel(id),faces:numericPairFormats[id]}));}

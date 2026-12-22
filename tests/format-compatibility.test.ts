@@ -88,3 +88,12 @@ test('shared task format compatibility depends on the other faces',()=>{
  assert.match(taskFormatOptions(words,defaultFilters,l,supported).find(o=>o.id==='image')?.reason||'',/текстовый материал/);
  assert.equal(taskFormatOptions(words,defaultFilters,l,supported,1,['word']).find(o=>o.id==='image')?.reason,undefined);
 });
+
+import {numericPairFormats,numericPairOptions,resolveNumericPairFormat} from '../src/settings/format-registry.ts';
+test('numeric domino uses registered composite faces and restores only supported modes',()=>{
+ assert.deepEqual(numericPairFormats.mixed,['number','quantity']);
+ assert.deepEqual(numericPairFormats.dots,['quantity','quantity']);
+ assert.deepEqual(numericPairOptions().map(o=>o.id),['dots','mixed']);
+ assert.equal(resolveNumericPairFormat('images'),'dots');
+ assert.equal(resolveNumericPairFormat('mixed'),'mixed');
+});
