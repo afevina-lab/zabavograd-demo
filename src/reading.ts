@@ -37,6 +37,8 @@ export function matchesReading(w:Word,l:Learning){
 }
 export function includesReading(l:Learning):boolean{return l.mode==='reading'||(l.additional||[]).some(r=>includesReading(r.learning));}
 export function includesSyllables(l:Learning):boolean{return (['reading','automation','differentiation'].includes(l.mode)&&contentKinds(l).some(k=>k==='syllables'||k==='letters'))||(l.additional||[]).some(r=>includesSyllables(r.learning));}
+export function requiresTextMaterial(l:Learning):boolean{return includesReading(l)||includesSyllables(l);}
+export function compatibleSinglePresentation<T extends string>(requested:T,l:Learning,text:T):T{return requiresTextMaterial(l)?text:requested;}
 /** Text is mandatory for reading, including nested additional conditions. */
 export function compatibleReadingDisplay(mode:string,l:Learning):string{
  if(includesSyllables(l))return 'word-word';

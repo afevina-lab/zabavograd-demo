@@ -1,3 +1,4 @@
+import {requiresTextMaterial} from '../reading.ts';
 import {WordPicker} from '../WordPicker.tsx';
 import {IconButton} from '../visual/primitives/Buttons.tsx';
 import {SamplePicker,viewOption,pictureOptions} from '../visual/compositions/SamplePicker.tsx';
@@ -33,7 +34,7 @@ export function SceneSettings({setup:c,start}:{setup:ReturnType<typeof useSceneS
  const accepts=useCallback((p:TaskPreset)=>acceptsSceneTask(kind,p),[kind]);
  const step=c.example?.step??preview[0],faces=c.example?.faces??c.faces;
  const dots=c.numeric;
- const views=learning.contentKinds?.some(k=>k!=='words')||c.figures||learning.sceneView||learning.namingLanguage?[]:pictureOptions(format==='images',v=>setFormat(v?'images':'words'));
+ const views=learning.contentKinds?.some(k=>k!=='words')||c.figures||learning.sceneView||learning.namingLanguage?[]:pictureOptions(format==='images',v=>setFormat(v?'images':'words'),requiresTextMaterial(learning));
  const options=dots?[viewOption('Точки',format==='dots',()=>setFormat('dots')),viewOption('Цифры и точки',format==='mixed',()=>setFormat('mixed'))]:
  kind==='domino'?views:[...views,...(kind==='eye'?[3,4,5,6,7,8]:[3,4,5]).map(n=>viewOption(kind==='eye'?n+' на карте':n+' в группе',size===n,()=>setSize(n),n===3))];
  return <SettingsFrame port={{

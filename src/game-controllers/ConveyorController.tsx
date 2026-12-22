@@ -8,7 +8,7 @@ import { playGameSound, useGameSoundOutcome, setGameSound, resetSoundCombo } fro
 import { useGameViewport, enterGameViewport } from "../design-system/useGameViewport.ts";
 import { useGameLimits } from "../design-system/GameLimits.tsx";
 import { MOTION } from "../design-system/motion.ts";
-import { contentKinds, generateCombinations, materialCandidates } from "../reading.ts";
+import { compatibleSinglePresentation, contentKinds, generateCombinations, materialCandidates } from "../reading.ts";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLibrary } from "../useLibrary.ts";
 import {useLearningJob} from "../design-system/useMaterialJob.ts";
@@ -26,7 +26,8 @@ const [task,setTask]=useSetting('task','naming');
 const [mathKind,setMathKind]=useSetting<'examples'|'composition'>('mathKind','examples'),[add,setAdd]=useSetting('add',true),[subtract,setSubtract]=useSetting('subtract',true),[multiply,setMultiply]=useSetting('multiply',false),[divide,setDivide]=useSetting('divide',false),[includeZero,setIncludeZero]=useSetting('includeZero',true);
 const [sound,setSound]=useSetting('sound',true),[captions,setCaptions]=useSetting('captions',false);
 const [slow,setSlow]=useState(false),[stopCenter,setStopCenter]=useState(true);
-const [material,setMaterial]=useSetting('material','pictures'),[condition,setCondition]=useSetting('condition','none'),[level,setLevel]=useSetting<ConveyorLevel>('level','easy');
+const [requestedMaterial,setMaterial]=useSetting('material','pictures'),[condition,setCondition]=useSetting('condition','none'),[level,setLevel]=useSetting<ConveyorLevel>('level','easy');
+const material=learning.mode==='math'?requestedMaterial:compatibleSinglePresentation(requestedMaterial,learning,'words');
 const [count,setCount]=useSetting('count',12),[max,setMax]=useSetting('max',10);
 const [deck,setDeck]=useState<ConveyorCard[]>([]),[state,setState]=useState<ConveyorState|null>(null),[paused,setPaused]=useState(false),[message,setMessage]=useState('');
 const limits=useGameLimits(!!state&&!state.finished,paused);

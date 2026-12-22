@@ -1,3 +1,4 @@
+import {requiresTextMaterial} from '../reading.ts';
 import {mazeMode} from '../settings/compatibility.ts';
 import {usePlayScene,useSceneDeadline} from '../phaser/PlayScene.tsx';
 import {useSetting} from '../gamePreferences.tsx';
@@ -25,7 +26,7 @@ export function useMazeController(){
 const {words,omit,restore}=useMaterialOmissions(allWords,learning);
  const [grid,setGrid]=useSetting<MazeGrid>('grid','6x4'),[result,setResult]=useState(false),[launchError,setLaunchError]=useState('');
  const [mode,setMode]=useSetting<MazeMode>('mode','rule'),[arrowPresentation,setArrowPresentation]=useSetting<MazeArrowPresentation>('arrowPresentation','sequential'),[directionDisplay,setDirectionDisplay]=useSetting<MazeDirectionDisplay>('directionDisplay','arrows'),[trackRoute,setTrackRoute]=useSetting('trackRoute',true),[materialOverride,setMaterialOverride]=useState<MazeMaterial|null>(null),[sound,setSound]=useSetting('sound',true),[shuffleKey,setShuffleKey]=useState(0);
- const material=learning.contentKinds?.some(k=>k!=='words')?'words':materialOverride??defaultPresentation(learning),setMaterial=(v:MazeMaterial)=>setMaterialOverride(v);
+ const material=requiresTextMaterial(learning)||learning.contentKinds?.some(k=>k!=='words')?'words':materialOverride??defaultPresentation(learning),setMaterial=(v:MazeMaterial)=>setMaterialOverride(v);
  const [board,setBoard]=useState<MazeBoard<ConveyorCard>|null>(null),[target,setTarget]=useState<string>(),[progress,setProgress]=useState<MazeProgress>(initialMaze),[paused,setPaused]=useState(false),[feedback,setFeedback]=useState<{target:number;correct:boolean}|null>(null);
  const lastRoute=useRef<number[]>([]),current=useRef(progress),locked=useRef(false);current.current=progress;
  const roundPlan=useRoundPlan<Round>('maze'),limits=useGameLimits(!!board&&!progress.finished,paused||!!feedback);

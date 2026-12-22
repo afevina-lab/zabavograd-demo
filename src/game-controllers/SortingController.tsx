@@ -1,3 +1,4 @@
+import {requiresTextMaterial} from '../reading.ts';
 import {usePlayScene} from '../phaser/PlayScene.tsx';
 import {useSetting} from '../gamePreferences.tsx';
 import {useMaterialOmissions} from '../design-system/useMaterialOmissions.ts';
@@ -30,7 +31,8 @@ const [groups,setGroups]=useSetting('groups',[newGroup(0),newGroup(1)]),[exclusi
 const {words,omit,restore}=useMaterialOmissions(allWords,groups);
 const [theme,setTheme]=useTheme();
 const [categoryStep,setCategoryStep]=useState<number|null>(null);
-const [pictures,setPictures]=useSetting('pictures',true),[checkingMode,setCheckingMode]=useSetting('checkingMode','instant'),[display,setDisplay]=useSetting('display','row');
+const [requestedPictures,setPictures]=useSetting('pictures',true),[checkingMode,setCheckingMode]=useSetting('checkingMode','instant'),[display,setDisplay]=useSetting('display','row');
+const pictures=requestedPictures&&!groups.some(g=>requiresTextMaterial(g.learning));
 const [lifeCount,setLifeCount]=useSetting('lifeCount',5);
 const [timed,setTimed]=useSetting('timed',false),[seconds,setSeconds]=useSetting('seconds',120),[configuredLives,setWithLives]=useSetting('configuredLives',false),[free,setFree]=useState(false),[remaining,setRemaining]=useState(120),[lives,setLives]=useState(5);
 const [items,setItems]=useState<SortItem[]>([]),[placements,setPlacements]=useState<Record<string,number>>({}),[selected,setSelected]=useState<string|null>(null),[wrong,setWrong]=useState<string[]>([]);

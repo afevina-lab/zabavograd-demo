@@ -8,7 +8,7 @@ import {useTheme} from '../design-system/useTheme.ts';
 import type {useGameLimits} from '../design-system/GameLimits.tsx';
 import {learningPool,initialLearning,balancedPick} from '../learning.ts';
 import {defaultFilters,type Word} from '../model.ts';
-import {readingLabel} from '../reading.ts';
+import {readingLabel,requiresTextMaterial} from '../reading.ts';
 import {canSelectAutomatically} from '../material-policy.ts';
 import {games,generate,oddCandidates,type Kind} from './wordRounds.ts';
 
@@ -33,7 +33,7 @@ export function useSceneSetup(kind:Kind,limits:ReturnType<typeof useGameLimits>,
  const numeric=kind==='domino'&&learning.mode==='exercise'&&learning.exercise?.task==='number-quantity';
  const figures=kind==='odd'&&learning.exercise?.task==='figure-name';
  const contrast=kind==='odd'&&learning.mode==='differentiation';
- const format=figures||learning.sceneView||learning.namingLanguage?'images':numeric?(savedFormat==='mixed'?'mixed':'dots'):savedFormat==='words'||learning.contentKinds?.some(k=>k!=='words')?'words':'images';
+ const format=figures||learning.sceneView||learning.namingLanguage?'images':numeric?(savedFormat==='mixed'?'mixed':'dots'):savedFormat==='words'||requiresTextMaterial(learning)||learning.contentKinds?.some(k=>k!=='words')?'words':'images';
  const images=format==='images',dots=numeric;
  const required=kind==='eye'?size*2-1:kind==='odd'?size-1:7;
  const level=learning.gameDifficultyResolved??(learning.gameDifficulty===6?3:learning.gameDifficulty??3);
