@@ -65,7 +65,7 @@ export function compoundTasks(query:string,words:Word[],presets:TaskPreset[],acc
  if(targets.length>1)q=all([...top.filter(c=>c.kind!=='sound'),{kind:'coverage',children:positiveSounds}]);
  const topicName=(c:Q)=>c.kind==='topic'?[...index].find(([,paths])=>paths.size===c.paths.length&&c.paths.every(p=>paths.has(p)))?.[0]||'Тема':'';
  const upper=(s:string)=>s.charAt(0).toUpperCase()+s.slice(1);
- const speechLearning=(sounds:string[],constraint:Q):Learning=>({...confirmSoundSelection({...initialLearning,mode:sounds.length>1?'differentiation':'automation',contentKinds:['words']},sounds),queryConstraint:constraint,excludedSounds:[],exclusionsEdited:true});
+ const speechLearning=(sounds:string[],constraint:Q):Learning=>({...confirmSoundSelection({...initialLearning,mode:sounds.length>1?'differentiation':'automation',contentKinds:['words'],sounds}),queryConstraint:constraint,excludedSounds:[],exclusionsEdited:true});
  const lexicalLearning=(constraint:Q):Learning=>({...initialLearning,mode:'any',queryConstraint:constraint});
  if(game==='sorting'){
   const groups=targets.length>1?positiveSounds:topicGroups;
