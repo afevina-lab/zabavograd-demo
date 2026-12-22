@@ -1,0 +1,92 @@
+name: Task search material validation
+on:
+  push:
+    paths:
+      - '.github/workflows/task-search-material-20261222.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  material:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-package-lock
+      - name: Generate material validation candidate
+        run: |
+          mkdir -p candidate
+          python - <<'PY'
+          from pathlib import Path
+          for stage,name in [('parser','task-query'),('semantics','task-semantics'),('compose','task-compose')]:
+              source=Path(f'.github/workflows/task-search-{stage}-20261222.yml').read_text()
+              code=source.split(f"cat > candidate/{name}.mjs <<'EOF'\n",1)[1].split('\n          EOF',1)[0]
+              Path(f'candidate/{name}.mjs').write_text('\n'.join(line[10:] for line in code.splitlines())+'\n')
+          PY
+          cat > candidate/task-material.mjs <<'EOF'
+          import {learningPool,matchesSound,containsExcludedSound} from '../src/learning.ts';
+          import {matchesTopicSelection} from '../src/settings/topic-navigation.ts';
+          export function validateCandidate(row,words){
+            const {preset:p,constraints:c}=row;
+            const pool=learningPool(words,p.filters,p.learning).filter(w=>{
+              if(p.presentation==='pictures'&&!w.variants?.length)return false;
+              if(c.syllableCounts.length&&!c.syllableCounts.every(n=>w.syllableCount===n))return false;
+              if(c.excludedSounds.length&&(!w.phonemes||c.excludedSounds.some(s=>containsExcludedSound(w,s))))return false;
+              if(c.letters.some(s=>!w.label.toLowerCase().includes(s)))return false;
+              if(c.sounds.length&&!c.sounds.some(s=>matchesSound(w,s,p.learning)))return false;
+              return true;
+            });
+            const groups=c.topics.map(t=>({title:t.title,words:pool.filter(w=>matchesTopicSelection(w.categories,t.paths,true))}));
+            if(c.sounds.length>1)for(const s of c.sounds)groups.push({title:s,words:pool.filter(w=>matchesSound(w,s,p.learning))});
+            if(!groups.length)groups.push({title:'material',words:pool});
+            const count=p.count;
+            if(count<groups.length||pool.length<count)return null;
+            // Allocate unique canonical IDs to mandatory group quotas using augmenting paths.
+            const slots=Array.from({length:count},(_,i)=>groups[i%groups.length]);
+            const owners=new Map(),assigned=new Map();
+            function allocate(i,seen){
+              for(const w of slots[i].words){
+                const id=w.formOf||w.id;
+                if(seen.has(id))continue;
+                seen.add(id);
+                const old=owners.get(id);
+                if(old===undefined||allocate(old,seen)){owners.set(id,i);assigned.set(i,w);return true;}
+              }
+              return false;
+            }
+            for(let i=0;i<slots.length;i++)if(!allocate(i,new Set()))return null;
+            return {...row,materialCount:pool.length,groups:groups.map(g=>({title:g.title,count:g.words.length})),sample:[...assigned.values()],ready:false};
+          }
+          export function rankCandidates(rows,words){
+            return rows.map(r=>validateCandidate(r,words)).filter(Boolean).sort((a,b)=>Math.min(b.materialCount,30)-Math.min(a.materialCount,30));
+          }
+          EOF
+          cat > candidate/task-material.test.mjs <<'EOF'
+          import test from 'node:test';
+          import assert from 'node:assert/strict';
+          import {validateCandidate} from './task-material.mjs';
+          import {initialLearning} from '../src/learning.ts';
+          import {defaultFilters} from '../src/model.ts';
+          const word=(id,topic,n=3)=>({id,label:id,topic:null,subcategory:null,position:'',type:null,opposition:[],weight:100,images:null,categories:[topic],syllableCount:n,phonemes:['а']});
+          const row={preset:{learning:{...initialLearning,mode:'lexical',categoryPaths:['A','B'],categoryPathsExact:true},filters:{...defaultFilters},presentation:'words',count:4},constraints:{topics:[{title:'A',paths:['A']},{title:'B',paths:['B']}],sounds:[],excludedSounds:[],letters:[],syllableCounts:[3]}};
+          test('balanced unique groups and strict syllable count',()=>{
+            const words=[word('a1','A'),word('a2','A'),word('a3','A'),word('b1','B'),word('b2','B'),word('b3','B',2)];
+            const result=validateCandidate(row,words);
+            assert(result);
+            assert.equal(result.sample.filter(w=>w.categories.includes('A')).length,2);
+            assert.equal(result.sample.filter(w=>w.categories.includes('B')).length,2);
+            assert(result.sample.every(w=>w.syllableCount===3));
+            assert.equal(new Set(result.sample.map(w=>w.id)).size,4);
+          });
+          test('no silent relaxation of insufficient group',()=>{
+            assert.equal(validateCandidate(row,[word('a1','A'),word('a2','A'),word('a3','A'),word('b1','B')]),null);
+          });
+          EOF
+          node --experimental-strip-types --test candidate/task-material.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: task-search-material-candidate
+          path: candidate/
