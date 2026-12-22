@@ -1,12 +1,14 @@
-import {initialLearning,learningPool,balancedPick,groups,type Learning} from './learning.ts';
+import {initialLearning,learningPool,balancedPick,groups,confirmSoundSelection,type Learning} from './learning.ts';
 import {defaultFilters} from './model.ts';
 import {publicTopicPath,topicDisplayTitle,mostSpecificCategories,isDefaultOffTopic} from './settings/topic-navigation.ts';
 import type {Word} from './material-types.ts';
 import type {TaskPreset} from './task-presets.ts';
 import type {QueryConstraint as Q} from './query-constraints.ts';
+import {sortingPools,makeSorting} from './sorting.ts';
+import type {Mechanic} from './exercise-types.ts';
 const norm=(s:string)=>s.toLowerCase().replaceAll('ё','е').replaceAll('’',"'").trim();
 const soundSet=new Set(Object.values(groups).flat());
-export function compoundTasks(query:string,words:Word[],presets:TaskPreset[],accept:(p:TaskPreset)=>boolean):TaskPreset[]|null{
+export function compoundTasks(query:string,words:Word[],presets:TaskPreset[],accept:(p:TaskPreset)=>boolean,game:Mechanic='memory'):TaskPreset[]|null{
  const input=norm(query);
  const index=new Map<string,Set<string>>();
  for(const w of words)for(const leaf of mostSpecificCategories(w.categories||[])){
@@ -47,23 +49,46 @@ export function compoundTasks(query:string,words:Word[],presets:TaskPreset[],acc
   const children=[atom()];
   while(i<tokens.length&&peek()!==')'&&!or()){if(and())i++;children.push(atom());}
   const topics=children.filter(c=>c.kind==='topic');
-  const rest=children.filter(c=>c.kind!=='topic');
+  const rest:Q[]=children.filter(c=>c.kind!=='topic');
   if(topics.length>1)rest.push({kind:'coverage',children:topics});else rest.push(...topics);
   return rest.length===1?rest[0]:{kind:'and',children:rest};
  }
  function expr():Q{const children=[conjunction()];while(or()){i++;children.push(conjunction());}return children.length===1?children[0]:{kind:'or',children};}
  let q:Q;try{q=expr();if(i!==tokens.length)throw Error();}catch{return null;}
+ const top=q.kind==='and'?q.children:[q];
+ const positiveSounds=top.filter((c):c is Extract<Q,{kind:'sound'|'letter'}>=>c.kind==='sound');
+ const targets=[...new Set(positiveSounds.map(c=>c.value))];
+ const coverage=top.find(c=>c.kind==='coverage');
+ const topicGroups=coverage?.kind==='coverage'?coverage.children:top.filter(c=>c.kind==='topic');
+ const common=top.filter(c=>c!==coverage&&c.kind!=='topic'&&c.kind!=='sound');
+ const all=(children:Q[]):Q=>children.length===1?children[0]:{kind:'and',children};
+ if(targets.length>1)q=all([...top.filter(c=>c.kind!=='sound'),{kind:'coverage',children:positiveSounds}]);
+ const topicName=(c:Q)=>c.kind==='topic'?[...index].find(([,paths])=>paths.size===c.paths.length&&c.paths.every(p=>paths.has(p)))?.[0]||'Тема':'';
+ const upper=(s:string)=>s.charAt(0).toUpperCase()+s.slice(1);
+ const speechLearning=(sounds:string[],constraint:Q):Learning=>({...confirmSoundSelection({...initialLearning,mode:sounds.length>1?'differentiation':'automation',contentKinds:['words']},sounds),queryConstraint:constraint,excludedSounds:[],exclusionsEdited:true});
+ const lexicalLearning=(constraint:Q):Learning=>({...initialLearning,mode:'any',queryConstraint:constraint});
+ if(game==='sorting'){
+  const groups=targets.length>1?positiveSounds:topicGroups;
+  if(groups.length<2)return null;
+  const sorting=groups.map(c=>{
+   const isSound=c.kind==='sound';
+   const constraint=all([c,...common,...(isSound?topicGroups.length?[{kind:'or',children:topicGroups} as Q]:[]:positiveSounds)]);
+   return {name:isSound?c.value.toUpperCase():upper(topicName(c)),learning:isSound?speechLearning([c.value],constraint):targets.length?speechLearning(targets,constraint):lexicalLearning(constraint),count:3,filters:{...defaultFilters}};
+  });
+  const pools=sortingPools(words,sorting.map(g=>({...g,edited:[]})),[],true);
+  try{makeSorting(pools,sorting.map(g=>g.count),()=>0.5);}catch{return [];}
+  const p:TaskPreset={id:'compound:sorting:'+input,title:(targets.length>1?'Дифференциация':'Сортировка')+' · '+sorting.map(g=>g.name).join(' / '),description:'Группы: '+sorting.map(g=>g.name).join(' · ')+' · '+query,game,learning:targets.length?speechLearning(targets,q):lexicalLearning(q),sorting,presentation:'pictures',count:sorting.reduce((n,g)=>n+g.count,0),filters:{...defaultFilters}};
+  return accept(p)?[p]:[];
+ }
  if(conditions<2&&!explicitMode)return null;
- const has=(q:Q,k:Q['kind']):boolean=>q.kind===k||('children'in q&&q.children.some(c=>has(c,k)));
- const modes:Learning['mode'][]=explicitMode?[explicitMode]:[...(has(q,'sound')?['automation' as const]:[]),'reading',...(has(q,'topic')?['lexical' as const]:[])];
+ const modes:Learning['mode'][]=targets.length>1?['differentiation']:explicitMode?[explicitMode]:[...(targets.length?['automation' as const]:[]),'reading',...(topicGroups.length?['lexical' as const]:[])];
  const titles:Partial<Record<Learning['mode'],string>>={automation:'Автоматизация',differentiation:'Дифференциация',reading:'Чтение',lexical:'Окружающий мир'};
  const result:TaskPreset[]=[];
  for(const mode of modes){
-  if(mode==='differentiation'||mode==='automation'&&!has(q,'sound')||mode!=='reading'&&has(q,'letter'))continue;
-  const base=presets.find(p=>p.learning.mode===mode&&accept(p)&&!p.sorting?.length)||presets.find(p=>p.learning.mode===mode&&accept(p));
-  if(!base||base.game==='sorting')continue;
-  // Query constraint is authoritative; avoid inherited unrelated topic and sound defaults.
-  const l:Learning={...initialLearning,mode:mode==='automation'?'any':mode,contentKinds:['words'],queryConstraint:q,exclusionsEdited:true};
+  if((mode==='automation'||mode==='differentiation')&&!targets.length)continue;
+  const base=presets.find(p=>p.learning.mode===mode&&accept(p));
+  if(!base)continue;
+  const l:Learning=mode==='automation'||mode==='differentiation'?speechLearning(targets,q):{...initialLearning,mode:mode==='lexical'?'any':mode,contentKinds:['words'],queryConstraint:q,exclusionsEdited:true};
   const presentation=mode==='reading'?'words':'pictures';
   const pool=learningPool(words,defaultFilters,l).filter(w=>presentation==='words'||!!w.variants?.length);
   let count=Math.min(6,pool.length);
@@ -73,4 +98,23 @@ export function compoundTasks(query:string,words:Word[],presets:TaskPreset[],acc
   if(accept(p))result.push(p);
  }
  return result;
+}
+export function suggestCompoundTasks(query:string,words:Word[],presets:TaskPreset[],accept:(p:TaskPreset)=>boolean,game:Mechanic):TaskPreset[]|null{
+ const exact=compoundTasks(query,words,presets,accept,game);
+ const input=norm(query);
+ const tail=input.match(/(?:^|\s)([а-я0-9']+)$/u)?.[1];
+ const candidates:TaskPreset[]=[...(exact||[])];
+ if(tail&&tail.length>=2){
+  const names=[...new Set(presets.filter(p=>p.kind==='topic'&&p.learning.mode==='lexical').map(p=>norm(p.title)))];
+  for(const name of names.filter(n=>n.startsWith(tail)&&n!==tail).slice(0,8)){
+   const completed=input.slice(0,-tail.length)+name;
+   const rows=compoundTasks(completed,words,presets,accept,game);
+   if(rows)candidates.push(...rows);
+  }
+ }
+ if(game==='sorting'&&exact===null){
+  const nearby=presets.filter(p=>p.sorting?.length&&accept(p)&&p.sorting.some(g=>norm(g.name).startsWith(input)));
+  candidates.push(...nearby.slice(0,6));
+ }
+ return candidates.length?[...new Map(candidates.map(p=>[p.id,p])).values()].slice(0,12):exact;
 }
