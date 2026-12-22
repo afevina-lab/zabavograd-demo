@@ -48,6 +48,9 @@ jobs:
           s=s.replace('if(protectedToken(tokens[i]))return;','')
           s=s.replace('!protectedToken(tokens[i+n])&&label[n].startsWith(tokens[i+n])','(protectedToken(tokens[i+n])?label[n]===tokens[i+n]:label[n].startsWith(tokens[i+n]))')
           s=s.replace("if(!n||label.join(' ')===tokens.slice(i,i+n).join(' '))continue;","if(!n||!tokens.slice(i,i+n).some(t=>!protectedToken(t))||label.join(' ')===tokens.slice(i,i+n).join(' '))continue;")
+          # Do not append unconfigured fallback presets after a compound interpretation succeeds.
+          start=s.index('export function suggestCompoundTasks(')
+          s=s[:start]+s[start:].replace('if(exact===null){','if(exact===null&&candidates.length===0){').replace("if(game==='sorting'&&exact===null){","if(game==='sorting'&&exact===null&&candidates.length===0){")
           p.write_text(s)
           PY
       - run: npm install --no-package-lock
@@ -69,7 +72,7 @@ jobs:
           const presets=buildTaskPresets(words,'matching');
           const rows=suggestCompoundTasks('зимующие зв р',words,presets,()=>true,'matching');
           assert.ok(rows?.some(p=>p.id.startsWith('compound:automation:')), 'Expected composed automation task');
-          assert.ok(rows?.every(p=>p.learning.mode!=='reading'));
+          assert.ok(rows?.every(p=>p.learning.mode!=='reading'&&p.learning.queryConstraint),JSON.stringify(rows?.map(p=>({id:p.id,mode:p.learning.mode}))));
           EOF
           node --experimental-strip-types condition-check.mts
       - run: |
