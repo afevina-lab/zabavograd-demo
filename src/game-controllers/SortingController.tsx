@@ -32,7 +32,7 @@ const {words,omit,restore}=useMaterialOmissions(allWords,groups);
 const [theme,setTheme]=useTheme();
 const [categoryStep,setCategoryStep]=useState<number|null>(null);
 const [requestedPictures,setPictures]=useSetting('pictures',true),[checkingMode,setCheckingMode]=useSetting('checkingMode','instant'),[display,setDisplay]=useSetting('display','row');
-const pictures=requestedPictures&&!groups.some(g=>requiresTextMaterial(g.learning));
+const pictures=requestedPictures&&!groups.some(g=>g.learning.mode==='math'||requiresTextMaterial(g.learning));
 const [lifeCount,setLifeCount]=useSetting('lifeCount',5);
 const [timed,setTimed]=useSetting('timed',false),[seconds,setSeconds]=useSetting('seconds',120),[configuredLives,setWithLives]=useSetting('configuredLives',false),[free,setFree]=useState(false),[remaining,setRemaining]=useState(120),[lives,setLives]=useState(5);
 const [items,setItems]=useState<SortItem[]>([]),[placements,setPlacements]=useState<Record<string,number>>({}),[selected,setSelected]=useState<string|null>(null),[wrong,setWrong]=useState<string[]>([]);

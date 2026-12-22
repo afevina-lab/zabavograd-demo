@@ -27,7 +27,7 @@ const [mathKind,setMathKind]=useSetting<'examples'|'composition'>('mathKind','ex
 const [sound,setSound]=useSetting('sound',true),[captions,setCaptions]=useSetting('captions',false);
 const [slow,setSlow]=useState(false),[stopCenter,setStopCenter]=useState(true);
 const [requestedMaterial,setMaterial]=useSetting('material','pictures'),[condition,setCondition]=useSetting('condition','none'),[level,setLevel]=useSetting<ConveyorLevel>('level','easy');
-const material=learning.mode==='math'?requestedMaterial:compatibleSinglePresentation(requestedMaterial,learning,'words');
+const material=learning.mode==='math'?'math':condition==='correct'?'words':compatibleSinglePresentation(requestedMaterial==='math'?'pictures':requestedMaterial,learning,'words');
 const [count,setCount]=useSetting('count',12),[max,setMax]=useSetting('max',10);
 const [deck,setDeck]=useState<ConveyorCard[]>([]),[state,setState]=useState<ConveyorState|null>(null),[paused,setPaused]=useState(false),[message,setMessage]=useState('');
 const limits=useGameLimits(!!state&&!state.finished,paused);
@@ -107,6 +107,6 @@ function answer(yes:boolean){const current=latest.current;if(!current||paused||c
 useEffect(()=>{const handler=(e:KeyboardEvent)=>{if((e.target as HTMLElement).closest('input,select,textarea,button')||e.repeat)return;if(e.key==='ArrowRight'){e.preventDefault();answer(true)}if(e.key==='ArrowLeft'){e.preventDefault();answer(false)}};window.addEventListener('keydown',handler);return()=>window.removeEventListener('keydown',handler)});
 const active=state?conveyorTarget(state):undefined;
 useGameViewport(!!state);
-return {poolBusy,poolError,runtime,quantity,omit,restore,words,error,theme,setTheme,learning,setLearning,filters,setFilters,task,setTask,mathKind,setMathKind,add,setAdd,subtract,setSubtract,multiply,setMultiply,divide,setDivide,includeZero,setIncludeZero,sound,setSound,captions,setCaptions,material,setMaterial,condition,setCondition,level,setLevel,slow,setSlow,stopCenter,setStopCenter,count,setCount,max,setMax,deck,setDeck,state,setState,paused,setPaused,message,setMessage,limits,shuffleKey,setShuffleKey,manualIds,setManualIds,latest,syllableMode,universe,suitable,suitableIds,classifiedUniverse,positives,negatives,manualSuitable,manualNegatives,legal,preparation,loadRound,start,answer:(yes:boolean)=>runtime.dispatch?.(()=>answer(yes)),active};
+return {poolBusy,poolError,automatic,manualResults,runtime,quantity,omit,restore,words,error,theme,setTheme,learning,setLearning,filters,setFilters,task,setTask,mathKind,setMathKind,add,setAdd,subtract,setSubtract,multiply,setMultiply,divide,setDivide,includeZero,setIncludeZero,sound,setSound,captions,setCaptions,material,setMaterial,condition,setCondition,level,setLevel,slow,setSlow,stopCenter,setStopCenter,count,setCount,max,setMax,deck,setDeck,state,setState,paused,setPaused,message,setMessage,limits,shuffleKey,setShuffleKey,manualIds,setManualIds,latest,syllableMode,universe,suitable,suitableIds,classifiedUniverse,positives,negatives,manualSuitable,manualNegatives,legal,preparation,loadRound,start,answer:(yes:boolean)=>runtime.dispatch?.(()=>answer(yes)),active};
 }
 

@@ -111,6 +111,6 @@ export function useSceneSetup(kind:Kind,limits:ReturnType<typeof useGameLimits>,
   }
  },[problem,words,images,kind,required,size]);
  const prepared=useMemo(prepare,[pool,outside,problem,dots,size,count,revision,kind,learning,format]);
- return {figures,contrast,pairs,sounds,rules,sound:figures?geometry:rule?.id||pair||sound,setOddSound,kind,numeric,computer,players,level,opponentMode,setOpponent,theme,setTheme,words,filters,setFilters,learning,setLearning,limits,size,setSize,count,setCount,format,setFormat,
+ return {figures,contrast,pairs,sounds,rules,sound:figures?geometry:rule?.id||pair||sound,setOddSound,kind,numeric,required,computer,players,level,opponentMode,setOpponent,theme,setTheme,words,filters,setFilters,learning,setLearning,limits,size,setSize,count,setCount,format,setFormat,
   ...prepared,editable,example,problem,title,task,selected,setTaskName,prepare,shuffle:()=>setRevision(n=>n+1)};
 }

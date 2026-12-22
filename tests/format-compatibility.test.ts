@@ -97,3 +97,24 @@ test('numeric domino uses registered composite faces and restores only supported
  assert.equal(resolveNumericPairFormat('images'),'dots');
  assert.equal(resolveNumericPairFormat('mixed'),'mixed');
 });
+
+import {compatibleFormatOptions,faceFormatOptions} from '../src/settings/format-compatibility.ts';
+import {basicFaceFormats} from '../src/settings/format-registry.ts';
+test('shared single-face policy intersects group requirements, including nested reading',()=>{
+ const reading:Learning={...initialLearning,mode:'reading',contentKinds:['words']};
+ const nested:Learning={...initialLearning,mode:'lexical',additional:[{learning:reading,filters:defaultFilters}]};
+ const examined:string[]=[];
+ const result=compatibleFormatOptions([initialLearning,nested],basicFaceFormats,id=>{examined.push(id);return true});
+ assert.deepEqual(result.map(o=>o.id),Object.keys(formats));
+ assert.deepEqual(examined,['word'],'never test material for a pedagogically forbidden face');
+ assert.match(result.find(o=>o.id==='image')!.reason!,/текстовый материал/);
+ assert.equal(result.find(o=>o.id==='word')!.reason,undefined);
+ for(const row of result.filter(o=>o.id!=='word'))assert(row.reason);
+});
+test('a single-face material change recalculates both available and unavailable formats',()=>{
+ const all=faceFormatOptions(words,initialLearning,basicFaceFormats,[],2);
+ const narrowed=faceFormatOptions(words.slice(2),initialLearning,basicFaceFormats,[],2);
+ assert.equal(all.find(o=>o.id==='image')!.reason,undefined);
+ assert.match(narrowed.find(o=>o.id==='image')!.reason!,/Недостаточно/);
+ assert.equal(narrowed.find(o=>o.id==='word')!.reason,undefined);
+});

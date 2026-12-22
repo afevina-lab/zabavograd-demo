@@ -51,4 +51,25 @@ export async function verifyTaskGateways(api){
  await until('document.querySelector('+JSON.stringify(quantitySlider)+').getAttribute("aria-valuetext")==="10"');
  await evaluate("[...document.querySelectorAll('[aria-label=\"Направление задания\"] button')].find(e=>e.textContent==='Число → количество').click()");
  assert(await evaluate("document.querySelector('[aria-label=\"Направление задания\"] button[aria-pressed=true]').textContent==='Число → количество'"));
+ // Single-face games must not fall back to picture-only reading, including
+ // when an unavailable picture format is clicked.
+ for(const game of ['sudoku','conveyor']){
+  await cmd('Page.navigate',{url:origin+'?game='+game});await initialSettings(api);
+  await evaluate("document.querySelector('.v-task-trigger').click()");await button('Грамота и чтение');await button('Чтение');await button('Без темы');
+  const scope=game==='sudoku'?'.v-cell-example':'.v-conveyor-preview-card';
+  const trigger=scope+' .v-face-trigger';
+  await until('!!document.querySelector('+JSON.stringify(trigger)+')');
+  await evaluate('document.querySelector('+JSON.stringify(trigger)+').click()');
+  const selector=scope+' .v-face-menu:popover-open button';
+  await until('document.querySelectorAll('+JSON.stringify(selector)+').length>=9');
+  const choices=await evaluate('[...document.querySelectorAll('+JSON.stringify(selector)+')].map(e=>({label:e.textContent,disabled:e.getAttribute("aria-disabled")==="true",reason:e.title,selected:e.getAttribute("aria-pressed")==="true"}))');
+  for(const label of ['Картинка','Слово','Силуэт','Контур','Зашумлённое изображение','Слоговая схема','Звуковая схема','Число','Количество'])assert(choices.some(c=>c.label===label),game+' missing '+label);
+  const picture=choices.find(c=>c.label==='Картинка');
+  assert(picture.disabled&&picture.reason.includes('текстовый материал'),game+' allows picture-only reading');
+  assert(choices.find(c=>c.label==='Слово').selected,game+' must select text');
+  await evaluate('[...document.querySelectorAll('+JSON.stringify(selector)+')].find(e=>e.textContent==="Картинка").click()');
+  assert(await evaluate('!!document.querySelector('+JSON.stringify(scope+' .v-face-menu:popover-open')+')'),game+' disabled choice was applied');
+  await evaluate('document.querySelector('+JSON.stringify(scope+' .v-face-menu:popover-open')+').hidePopover()');
+ }
+
 }

@@ -12,6 +12,7 @@ export const formats={
 } as const;
 export type FormatId=keyof typeof formats;
 export const formatLabel=(id:FormatId):string=>formats[id].label;
+export const basicFaceFormats=['image','word'] as const;
 export const lexicalFormats=['image','word','outline','silhouette'] as const;
 export const exerciseFormats=['word','image'] as const;
 export type ExercisePresentation=typeof exerciseFormats[number];

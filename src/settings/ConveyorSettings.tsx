@@ -1,5 +1,9 @@
+import {ConveyorFace} from '../ConveyorFace.tsx';
 import {ConveyorPreview} from '../visual/compositions/ConveyorPreview.tsx';
-import {pictureOptions} from '../visual/compositions/SamplePicker.tsx';
+import {formatViews} from '../visual/compositions/SamplePicker.tsx';
+import {compatibleFormatOptions} from './format-compatibility.ts';
+import {basicFaceFormats,formatMaterial} from './format-registry.ts';
+import {exerciseViews} from './exerciseViews.ts';
 import {GameSample} from '../visual/compositions/GameSample.tsx';
 import { TaskSearch } from "../TaskSearch.tsx";
 import { SelectControl } from "../design-system/SelectControl.tsx";
@@ -23,9 +27,14 @@ const speeds:ConveyorLevel[]=['very-slow','slow','easy','medium','hard'];
 import type {useConveyorController} from '../game-controllers/ConveyorController.tsx';
 export default function ConveyorSettings({context}:{context:ReturnType<typeof useConveyorController>}){
  const {words,error,theme,setTheme,learning,setLearning,filters,setFilters,task,setTask,mathKind,setMathKind,add,setAdd,subtract,setSubtract,multiply,setMultiply,divide,setDivide,includeZero,setIncludeZero,sound,setSound,captions,setCaptions,material,setMaterial,condition,setCondition,level,setLevel,stopCenter,setStopCenter,count,setCount,max,setMax,deck,setDeck,state,setState,paused,setPaused,message,setMessage,limits,shuffleKey,setShuffleKey,manualIds,setManualIds,latest,syllableMode,universe,suitable,suitableIds,classifiedUniverse,positives,negatives,manualSuitable,manualNegatives,legal,preparation,loadRound,start,answer,active}=context;
+ const lexicalOptions=learning.mode!=='exercise'&&learning.mode!=='math'?compatibleFormatOptions([learning],condition==='correct'?['word']:basicFaceFormats,id=>{
+  const source=manualIds?context.manualResults.filter(w=>manualIds.includes(w.id)):context.automatic;
+  return formatMaterial(source,id).length>=count;
+ }):undefined;
+ const views=lexicalOptions?formatViews(lexicalOptions,material==='pictures'?'image':'word',id=>setMaterial(id==='image'?'pictures':'words')):exerciseViews(words,filters,learning,setLearning,2);
  return <SettingsWindow game="Конвейер" layout={{
-  clearTask:()=>{setLearning(initialLearning);setFilters(defaultFilters);setTask('naming');setManualIds(null)},
-  sample:<ConveyorPreview theme={theme} words={preparation.deck.flatMap(v=>v.word?[v.word]:v.selectionWord?[v.selectionWord]:[])} word={preparation.deck[0]?.word||preparation.deck[0]?.selectionWord} text={preparation.deck[0]?.text} material={material} captions={captions} setCaptions={setCaptions} setMaterial={setMaterial} level={level} stopCenter={stopCenter}/> ,
+  clearTask:()=>{setLearning(initialLearning);setFilters(defaultFilters);setTask('naming');setMaterial('pictures');setCondition('none');setManualIds(null)},
+  sample:<ConveyorPreview cards={preparation.deck.map(card=><ConveyorFace key={card.id} card={card} learning={learning} material={material} captions={captions} toggleCaption={()=>setCaptions(!captions)}/>)} options={views} level={level} stopCenter={stopCenter}/> ,
  taskSearch:<TaskSearch game="conveyor" words={words} onPick={preset=>{setTask(preset.learning.mode==='automation'||preset.learning.mode==='differentiation'?'sounds':preset.learning.mode==='any'?'naming':preset.learning.mode);setLearning(preset.learning);setFilters({...preset.filters||defaultFilters});setMaterial(preset.learning.mode==='math'?'math':preset.presentation);setCondition('none');setManualIds(null);setMathKind(preset.learning.math?.kind||'examples');setMax(preset.learning.math?.target||10);setAdd(preset.learning.math?.add!==false);setSubtract(!!preset.learning.math?.subtract);setMultiply(!!preset.learning.math?.multiply);setDivide(!!preset.learning.math?.divide);setCount(preset.count)}}/>,
  contentAs:"section",contentClassName:"settings conveyor-settings",
  material:<><section className="v-settings-section settings-block" data-setup-section="material">

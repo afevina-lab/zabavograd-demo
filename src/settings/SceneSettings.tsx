@@ -1,8 +1,9 @@
 import {numericPairOptions} from './format-registry.ts';
-import {requiresTextMaterial} from '../reading.ts';
+import {taskFormatOptions} from './format-compatibility.ts';
+import {basicFaceFormats} from './format-registry.ts';
 import {WordPicker} from '../WordPicker.tsx';
 import {IconButton} from '../visual/primitives/Buttons.tsx';
-import {SamplePicker,viewOption,pictureOptions} from '../visual/compositions/SamplePicker.tsx';
+import {SamplePicker,viewOption,formatViews,type ViewOption} from '../visual/compositions/SamplePicker.tsx';
 import {useSettingsAlbum} from './SettingsAlbumContext.tsx';
 import {useCallback} from 'react';
 import {SettingsFrame} from './GameSettings.tsx';
@@ -22,7 +23,7 @@ import type {useSceneSetup} from '../phaser/useSceneSetup.tsx';
 import {WordBoard} from '../phaser/WordScene.tsx';
 import {Piece} from '../phaser/Domino.tsx';
 
-function ScenePicker({name,options}:{name:string;options:ReturnType<typeof pictureOptions>}){
+function ScenePicker({name,options}:{name:string;options:ViewOption[]}){
  const album=useSettingsAlbum();
  return <SamplePicker name={name} options={options.map(option=>({
   ...option,choose:()=>{if(/^\d/.test(option.label))album?.markManualGame('quantity');option.choose()}
@@ -35,7 +36,7 @@ export function SceneSettings({setup:c,start}:{setup:ReturnType<typeof useSceneS
  const accepts=useCallback((p:TaskPreset)=>acceptsSceneTask(kind,p),[kind]);
  const step=c.example?.step??preview[0],faces=c.example?.faces??c.faces;
  const dots=c.numeric;
- const views=learning.contentKinds?.some(k=>k!=='words')||c.figures||learning.sceneView||learning.namingLanguage?[]:pictureOptions(format==='images',v=>setFormat(v?'images':'words'),requiresTextMaterial(learning));
+ const views=c.figures||learning.sceneView||learning.namingLanguage||dots?[]:formatViews(taskFormatOptions(words,filters,learning,basicFaceFormats,c.required),format==='images'?'image':'word',id=>setFormat(id==='image'?'images':'words'));
  const options=dots?numericPairOptions().map(o=>viewOption(o.label,format===o.id,()=>setFormat(o.id))):
  kind==='domino'?views:[...views,...(kind==='eye'?[3,4,5,6,7,8]:[3,4,5]).map(n=>viewOption(kind==='eye'?n+' на карте':n+' в группе',size===n,()=>setSize(n),n===3))];
  return <SettingsFrame port={{
