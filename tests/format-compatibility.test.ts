@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {formats,formatMaterial,formatOptions} from '../src/settings/format-registry.ts';
-import {exercisePresentations,materialFormatOptions,taskFormatOptions} from '../src/settings/format-compatibility.ts';
+import {compatibleFormats,exercisePresentations,materialFormatOptions,taskFormatOptions} from '../src/settings/format-compatibility.ts';
 import {exerciseViews} from '../src/settings/exerciseViews.ts';
 import {generateExerciseWords,exercisePresetOptions} from '../src/exercise-generator.ts';
 import {initialLearning,learningPool,type Learning} from '../src/learning.ts';
@@ -77,4 +77,14 @@ test('reading requires a textual face in restored pair configurations',()=>{
  assert.equal(compatibleReadingDisplay('word-image',l),'word-image');
  assert.equal(compatibleMemoryMode('image-silhouette',l),'word-word');
  assert.equal(compatibleReadingDisplay('image-image',initialLearning),'image-image');
+});
+
+test('shared task format compatibility depends on the other faces',()=>{
+ const l:Learning={...initialLearning,mode:'reading'};
+ const supported=['image','word','outline','silhouette'] as const;
+ assert.deepEqual(compatibleFormats(l,supported),['word']);
+ assert.deepEqual(compatibleFormats(l,supported,['word']),[...supported]);
+ assert.deepEqual(compatibleFormats(l,supported,['image']),['word']);
+ assert.match(taskFormatOptions(words,defaultFilters,l,supported).find(o=>o.id==='image')?.reason||'',/текстовый материал/);
+ assert.equal(taskFormatOptions(words,defaultFilters,l,supported,1,['word']).find(o=>o.id==='image')?.reason,undefined);
 });
