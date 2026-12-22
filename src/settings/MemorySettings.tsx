@@ -1,3 +1,4 @@
+import {formatLabel} from './format-registry.ts';
 import {exerciseViews} from './exerciseViews.ts';
 import {MaterialSummary} from '../design-system/MaterialSummary.tsx';
 import {viewOption} from '../visual/compositions/SamplePicker.tsx';
@@ -28,8 +29,8 @@ export default function MemorySettings({context}:{context:ReturnType<typeof useM
   viewOption('Картинка',!leftWord&&!derivedKind,()=>{setWordOnLeft(false);setMode(centerWord||includesReading(learning)?'word-image':'image-image')}),
   viewOption('Слово',leftWord,()=>{setWordOnLeft(true);setMode(centerWord?'word-word':'word-image')}),
   ...includesReading(learning)?[]:[
-   viewOption('Силуэт',mode==='image-silhouette',()=>setMode('image-silhouette')),
-   viewOption('Контур',mode==='image-outline',()=>setMode('image-outline'))]
+   viewOption(formatLabel('silhouette'),mode==='image-silhouette',()=>setMode('image-silhouette')),
+   viewOption(formatLabel('outline'),mode==='image-outline',()=>setMode('image-outline'))]
  ];
  const centerOptions=active||wordsOnly?undefined:[
   viewOption('Картинка',!centerWord,()=>{setWordOnLeft(true);setMode(leftWord||includesReading(learning)?'word-image':derivedKind?mode:'image-image')}),

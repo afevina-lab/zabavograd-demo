@@ -1,4 +1,4 @@
-import {conditionLabels} from './settings/condition-vocabulary.ts';
+import {registeredConditionLabels as conditionLabels} from './settings/condition-registry.ts';
 import {buildTaskCatalog,catalogTopicIndex} from './settings/task-catalog.ts';
 import {initialLearning,learningPool,balancedPick,groups,confirmSoundSelection,type Learning} from './learning.ts';
 import {defaultFilters} from './model.ts';
