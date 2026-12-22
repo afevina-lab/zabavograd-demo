@@ -8,8 +8,45 @@ import {sortingPools,makeSorting} from './sorting.ts';
 import type {Mechanic} from './exercise-types.ts';
 const norm=(s:string)=>s.toLowerCase().replaceAll('ё','е').replaceAll('’',"'").trim();
 const soundSet=new Set(Object.values(groups).flat());
+function mathTasks(input:string,words:Word[],presets:TaskPreset[],accept:(p:TaskPreset)=>boolean,game:Mechanic):TaskPreset[]|null{
+ const operations={add:/сложени[ея]/u.test(input),subtract:/вычитани[ея]/u.test(input),multiply:/умножени[ея]/u.test(input),divide:/делени[ея]/u.test(input)};
+ const arithmetic=Object.values(operations).some(Boolean);
+ const numeric=presets.filter(p=>p.learning.mode==='exercise'&&['composition','neighbors','comparison','parity','number-quantity'].includes(p.learning.exercise?.task||'')&&accept(p));
+ const base=numeric.filter(p=>input.startsWith(norm(p.title))).sort((a,b)=>b.title.length-a.title.length)[0];
+ if(!arithmetic&&!base)return null;
+ const range=input.match(/(?:от|с)\s*(\d+)\s*до\s*(\d+)/u);
+ const upper=input.match(/(?:до|в пределах)\s*(\d+)/u);
+ const answer=input.match(/(?:ответ|результат)\s*(?:равен\s*)?(\d+)/u);
+ const zero=/без нул[яей]/u.test(input);
+ const target=Number(answer?.[1]||range?.[2]||upper?.[1]||0);
+ const from=range?Number(range[1]):undefined;
+ if(!target||target>998001||from!==undefined&&from>target)return null;
+ if(arithmetic){
+  if(game==='sorting')return null;
+  const remainder=input.replace(/сложени[ея]|вычитани[ея]|умножени[ея]|делени[ея]|(?:от|с)\s*\d+\s*до\s*\d+|(?:до|в пределах)\s*\d+|(?:ответ|результат)\s*(?:равен\s*)?\d+|без нул[яей]|\bи\b/gu,' ').replace(/(?:^|\s)и(?=\s|$)/gu,' ').trim();
+  if(remainder)return [];
+  const template=presets.find(p=>p.learning.mode==='math'&&accept(p));
+  if(!template)return [];
+  const learning:Learning={...template.learning,math:{kind:'examples',...operations,target,from,includeZero:!zero,answerOnly:!!answer}};
+  const pool=learningPool(words,defaultFilters,learning);
+  const count=Math.min(6,pool.length);
+  if(count<3)return [];
+  const p:TaskPreset={...template,editor:undefined,id:'compound:math:'+input,title:upperFirst(input),description:pool.length+' подходящих примеров',learning,count};
+  return accept(p)?[p]:[];
+ }
+ if(!base||!base.learning.exercise||from!==undefined||answer||zero||target>1000)return [];
+ const rest=input.slice(norm(base.title).length).replace(/(?:до|в пределах)\s*\d+/u,'').trim();
+ if(rest)return [];
+ const learning:Learning={...base.learning,exercise:{...base.learning.exercise,limit:target,limitManual:true}};
+ const pool=learningPool(words,base.filters||defaultFilters,learning);
+ if(pool.length<3)return [];
+ const p:TaskPreset={...base,id:'compound:numeric:'+input,title:upperFirst(input),learning,count:Math.min(base.count,pool.length)};
+ return accept(p)?[p]:[];
+}
+const upperFirst=(s:string)=>s.charAt(0).toUpperCase()+s.slice(1);
 export function compoundTasks(query:string,words:Word[],presets:TaskPreset[],accept:(p:TaskPreset)=>boolean,game:Mechanic='memory'):TaskPreset[]|null{
  const input=norm(query);
+ const math=mathTasks(input,words,presets,accept,game);if(math!==null)return math;
  const index=new Map<string,Set<string>>();
  for(const w of words)for(const leaf of mostSpecificCategories(w.categories||[])){
   const path=publicTopicPath(leaf);if(!path)continue;
@@ -97,7 +134,7 @@ if(t==='тип'&&/^\d+$/.test(tokens[i+1]||'')){i+=2;conditions++;return {kind:'
   if(groups.length<2)return null;
   const sorting=groups.map(c=>{
    const isSound=c.kind==='sound';
-   const constraint=all([c,...common,...(isSound?topicGroups.length?[{kind:'or',children:topicGroups} as Q]:[]:positiveSounds)]);
+   const constraint=all([c,...common.filter(x=>!isSound||!('sound' in x)||x.sound===c.value),...(isSound?topicGroups.length?[{kind:'or',children:topicGroups} as Q]:[]:positiveSounds)]);
    return {name:isSound?c.value.toUpperCase():upper(topicName(c)),learning:isSound?speechLearning([c.value],constraint):targets.length?speechLearning(targets,constraint):lexicalLearning(constraint),count:3,filters:{...defaultFilters}};
   });
   const pools=sortingPools(words,sorting.map(g=>({...g,edited:[]})),[],true);
