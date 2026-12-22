@@ -1,0 +1,64 @@
+name: Integrate typed search conditions
+on:
+  push:
+    paths:
+      - '.github/workflows/task-search-typed-conditions-20261222.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Extend typed conditions and exercise source selection
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('src/query-constraints.ts')
+          s=p.read_text().replace("|{kind:'syllableCount';value:number}","|{kind:'structureType';value:number}|{kind:'syllableCount';value:number}")
+          s=s.replace("case 'syllableCount':","case 'structureType':return w.type===q.value;\n    case 'syllableCount':")
+          p.write_text(s)
+          p=Path('src/compound-task-search.ts')
+          s=p.read_text()
+          s=s.replace("let i=0,explicitMode:","let exerciseBase:TaskPreset|undefined;\n let i=0,explicitMode:")
+          s=s.replace("const t=peek();","""const t=peek();
+          for(const p of presets.filter(p=>p.learning.mode==='exercise'&&accept(p)).sort((a,b)=>b.title.length-a.title.length)){
+           const parts=norm(p.title).match(/[а-яa-z0-9]+/gu)||[];
+           if(parts.length&&parts.every((v,j)=>tokens[i+j]===v)&&i+parts.length<tokens.length){
+            exerciseBase=p;i+=parts.length;return atom();
+           }
+          }
+          if(/^\\d+$/.test(t||'')&&tokens[i+1]==='тип'){i+=2;conditions++;return {kind:'structureType',value:Number(t)};}
+          if(t==='тип'&&/^\\d+$/.test(tokens[i+1]||'')){i+=2;conditions++;return {kind:'structureType',value:Number(tokens[i-1])};}
+          """)
+          s=s.replace("if(conditions<2&&!explicitMode)return null;","""if(exerciseBase&&game!=='sorting'){
+           const base:TaskPreset=exerciseBase;
+           const learning:Learning={...base.learning,queryConstraint:q};
+           const pool=learningPool(words,base.filters||defaultFilters,learning);
+           if(pool.length<3)return [];
+           const p={...base,id:'compound:exercise:'+input,title:base.title+' · '+query,learning,count:Math.min(base.count,pool.length)};
+           return accept(p)?[p]:[];
+          }
+          if(conditions<2&&!explicitMode)return null;""")
+          p.write_text(s)
+          p=Path('src/learning.ts')
+          s=p.read_text().replace("words.filter(w=>selected(w)&&inCategory(w)).map(profile)","words.filter(w=>selected(w)&&inCategory(w)&&(!l.queryConstraint||queryMatches(w,l.queryConstraint,l))).map(profile)")
+          p.write_text(s)
+          PY
+      - run: npm install --no-package-lock
+      - run: npm test
+      - run: npm run build
+      - name: Persist verified changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/query-constraints.ts src/compound-task-search.ts src/learning.ts
+          git diff --cached --quiet && exit 0
+          git commit -m "Compose typed syllable structure and exercise source conditions"
+          git push origin HEAD:main
