@@ -14,6 +14,12 @@ export function materialFormatOptions(words:Word[],allowed:readonly FormatId[],m
  return formatOptions(allowed,id=>formatMaterial(words,id).length>=minimum);
 }
 
+/** Shared face selector: mechanics supply supported formats, not pedagogical restrictions. */
+export function faceFormatOptions(words:Word[],l:Learning,supported:readonly FormatId[],otherFaces:readonly FormatId[],minimum=1){
+ const options=materialFormatOptions(words,compatibleFormats(l,supported,otherFaces),minimum);
+ return options.map(o=>requiresTextMaterial(l)&&o.id!=='word'&&supported.includes(o.id)&&!otherFaces.includes('word')&&formats[o.id].implemented?{...o,reason:'Для задания необходим текстовый материал'}:o);
+}
+
 // Cache complete candidate configurations, not the currently displayed selection.
 // A topic, target, language, exclusion, difficulty or requested count changes the key.
 const cache=new WeakMap<Word[],Map<string,ReturnType<typeof formatOptions>>>();

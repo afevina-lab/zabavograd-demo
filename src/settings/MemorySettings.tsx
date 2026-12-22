@@ -1,4 +1,4 @@
-import {materialFormatOptions} from './format-compatibility.ts';
+import {faceFormatOptions} from './format-compatibility.ts';
 import {lexicalFormats,type FormatId} from './format-registry.ts';
 import {exerciseViews} from './exerciseViews.ts';
 import {MaterialSummary} from '../design-system/MaterialSummary.tsx';
@@ -28,15 +28,15 @@ export default function MemorySettings({context}:{context:ReturnType<typeof useM
  const centerWord=mode==='word-word'||mode==='word-image'&&!wordOnLeft;
  const selectedLeft:FormatId=leftWord?'word':derivedKind==='outline'?'outline':derivedKind==='silhouette'?'silhouette':'image';
  const selectedCenter:FormatId=centerWord?'word':'image';
- const leftAllowed=includesSyllables(learning)?['word'] as const:includesReading(learning)?['image','word'] as const:lexicalFormats;
- const centerAllowed=includesSyllables(learning)?['word'] as const:derivedKind?['image'] as const:['image','word'] as const;
- const leftOptions=active||wordsOnly?undefined:formatViews(materialFormatOptions(automatic,leftAllowed,3),selectedLeft,v=>{
+ const leftAllowed=includesReading(learning)?['image','word'] as const:lexicalFormats;
+ const centerAllowed=derivedKind?['image'] as const:['image','word'] as const;
+ const leftOptions=active||wordsOnly?undefined:formatViews(faceFormatOptions(automatic,learning,leftAllowed,[selectedCenter],3),selectedLeft,v=>{
   if(v==='image'){setWordOnLeft(false);setMode(centerWord||includesReading(learning)?'word-image':'image-image')}
   else if(v==='word'){setWordOnLeft(true);setMode(centerWord?'word-word':'word-image')}
   else if(v==='silhouette'||v==='outline'){setMode(v==='silhouette'?'image-silhouette':'image-outline')}
  });
  const centerOptions=active||wordsOnly?undefined:[
-  ...formatViews(materialFormatOptions(automatic,centerAllowed,3),selectedCenter,v=>{
+  ...formatViews(faceFormatOptions(automatic,learning,centerAllowed,[selectedLeft],3),selectedCenter,v=>{
    if(v==='image'){setWordOnLeft(true);setMode(leftWord||includesReading(learning)?'word-image':derivedKind?mode:'image-image')}
    else if(v==='word'){setWordOnLeft(false);setMode(leftWord?'word-word':'word-image')}
   }),

@@ -1,6 +1,6 @@
 import {includesReading,includesSyllables} from '../reading.ts';
 import {lexicalFormats} from './format-registry.ts';
-import {materialFormatOptions} from './format-compatibility.ts';
+import {faceFormatOptions} from './format-compatibility.ts';
 import {exerciseViews} from './exerciseViews.ts';
 import {viewOption,formatViews} from '../visual/compositions/SamplePicker.tsx';
 import {initialLearning} from '../learning.ts';
@@ -27,10 +27,10 @@ export default function MatchingSettings({context}:{context:ReturnType<typeof us
  const {roundPlan,words,error,families,familyError,learning,setLearning,filters,setFilters,theme,setTheme,mode,setMode,size,setSize,count,setCount,manual,setManual,session,setSession,bank,setBank,placements,setPlacements,selected,setSelected,message,setMessage,paused,setPaused,checkMode,setCheckMode,verdict,setVerdict,finished,setFinished,captions,setCaptions,limits,drag,displayMode,setDisplayMode,groupDialog,available,manualCandidates,manualDisplayCandidates,kind,captionMode,visualWords,manualVisualWords,prepared,busy,shuffleKey,setShuffleKey,chosenGroups,setChosenGroups,familyCandidates,familyAvailable,candidates,displayCandidates,selectedGroups,groups,maxCount,setupError,placed,remaining,complete,loadRound,start,place,check,retry,remove,resize}=context;
  return <SettingsWindow game="Соотнесение" layout={{
   clearTask:()=>{setLearning(initialLearning);setFilters(defaultFilters)},
-  sample:<GameSample exerciseOptions={exerciseViews(words,filters,learning,setLearning,2)} options={learning.mode!=='math'&&learning.mode!=='exercise'?formatViews(materialFormatOptions(available,includesSyllables(learning)?['word']:includesReading(learning)?(displayMode.endsWith('-word')?['word','image']:['word']):lexicalFormats,1),kind==='outline'?'outline':kind==='silhouette'?'silhouette':displayMode.startsWith('word-')?'word':'image',v=>{
+  sample:<GameSample exerciseOptions={exerciseViews(words,filters,learning,setLearning,2)} options={learning.mode!=='math'&&learning.mode!=='exercise'?formatViews(faceFormatOptions(available,learning,includesReading(learning)?['word','image']:lexicalFormats,[displayMode.endsWith('-word')?'word':'image'],1),kind==='outline'?'outline':kind==='silhouette'?'silhouette':displayMode.startsWith('word-')?'word':'image',v=>{
    setMode(v==='outline'?'outline':v==='silhouette'?'shadow':'reading');
    setDisplayMode((v==='word'?'word':'image')+'-'+(kind?'image':displayMode.split('-')[1]));
-  }):undefined} centerOptions={learning.mode!=='math'&&learning.mode!=='exercise'?formatViews(materialFormatOptions(available,includesSyllables(learning)?['word']:includesReading(learning)&&!displayMode.startsWith('word-')?['word']:kind?['image']:['image','word']),kind?'image':displayMode.endsWith('-word')?'word':'image',v=>{
+  }):undefined} centerOptions={learning.mode!=='math'&&learning.mode!=='exercise'?formatViews(faceFormatOptions(available,learning,kind?['image']:['image','word'],[displayMode.startsWith('word-')?'word':'image']),kind?'image':displayMode.endsWith('-word')?'word':'image',v=>{
    if(!kind)setDisplayMode(displayMode.split('-')[0]+'-'+v);
   }):undefined} game="matching" words={groups[0]?.elements.map(e=>e.word)||[]} mode={groups[0]?.elements.map(e=>e.appearance).join('-')||displayMode} caption={captions&&displayMode==='image-image'&&!kind} toggle={learning.mode!=='math'&&learning.mode!=='exercise'&&!kind&&displayMode==='image-image'?()=>setCaptions(!captions):undefined}/>,
  taskSearch:<TaskSearch game="matching" words={words} onPick={preset=>{setLearning(preset.learning);setFilters({...preset.filters||defaultFilters});setMode(preset.perception==='outline'?'outline':preset.perception==='silhouette'?'shadow':'reading');setSize(2);setDisplayMode(preset.presentation==='pictures'?'image-image':'word-word');setChosenGroups(null);setCount(Math.max(1,Math.min(20,preset.count)))}}/>,
