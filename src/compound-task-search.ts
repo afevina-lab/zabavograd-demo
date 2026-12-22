@@ -1,3 +1,4 @@
+import {buildTaskCatalog,catalogTopicIndex} from './settings/task-catalog.ts';
 import {initialLearning,learningPool,balancedPick,groups,confirmSoundSelection,type Learning} from './learning.ts';
 import {defaultFilters} from './model.ts';
 import {publicTopicPath,topicDisplayTitle,mostSpecificCategories,isDefaultOffTopic} from './settings/topic-navigation.ts';
@@ -47,16 +48,7 @@ const upperFirst=(s:string)=>s.charAt(0).toUpperCase()+s.slice(1);
 export function compoundTasks(query:string,words:Word[],presets:TaskPreset[],accept:(p:TaskPreset)=>boolean,game:Mechanic='memory'):TaskPreset[]|null{
  const input=norm(query);
  const math=mathTasks(input,words,presets,accept,game);if(math!==null)return math;
- const index=new Map<string,Set<string>>();
- for(const w of words)for(const leaf of mostSpecificCategories(w.categories||[])){
-  const path=publicTopicPath(leaf);if(!path)continue;
-  const parts=path.split('/');
-  for(let i=1;i<=parts.length;i++){
-   const parent=parts.slice(0,i).join('/');
-   if(isDefaultOffTopic(leaf)&&!isDefaultOffTopic(parent))continue;
-   const title=norm(topicDisplayTitle(parent));const set=index.get(title)||new Set<string>();set.add(leaf);index.set(title,set);
-  }
- }
+ const index=catalogTopicIndex(buildTaskCatalog(presets,words,game));
  const tokens=input.match(/[а-яa-z0-9]+(?:'[а-я]*)?|[(),]/gu)||[];
  if(!tokens.length)return null;
  let exerciseBase:TaskPreset|undefined;

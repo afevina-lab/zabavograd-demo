@@ -206,3 +206,21 @@ export function transferTaskPreset(preset:TaskPreset,previous:TaskPreset['learni
  const sorting=preset.sorting?.map(bin=>({...bin,learning:{...learning,exercise:{...exercise,target:bin.learning.exercise?.target}}}));
  return {...preset,learning,filters,...(sorting?{sorting}:{})};
 }
+
+
+/** Search aliases are projections of the same navigation nodes and presets. */
+export function catalogTopicIndex(root:CatalogNode):Map<string,Set<string>>{
+ const result=new Map<string,Set<string>>();
+ const norm=(s:string)=>s.toLowerCase().replaceAll('ё','е').trim();
+ function visit(node:CatalogNode):Set<string>{
+  const paths=new Set(node.preset?.learning.categoryPaths||[]);
+  for(const child of node.children)for(const path of visit(child))paths.add(path);
+  if(node.topic&&paths.size){
+   const key=norm(node.title),existing=result.get(key)||new Set<string>();
+   for(const path of paths)existing.add(path);
+   result.set(key,existing);
+  }
+  return paths;
+ }
+ visit(root);return result;
+}
