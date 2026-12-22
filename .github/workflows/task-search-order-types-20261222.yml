@@ -32,6 +32,18 @@ jobs:
           marker=" const modes:Learning['mode'][]="
           assert marker in s
           s=s.replace(marker," const asLetters=(c:Q):Q=>c.kind==='sound'?{kind:'letter',value:c.value.replace(\"'\",'')}:c.kind==='not'?{...c,child:asLetters(c.child)}:'children' in c?{...c,children:c.children.map(asLetters)}:c;\n"+marker)
+          # Index canonical catalog labels as well as library paths.
+          marker=" const tokens=input.match"
+          assert marker in s
+          s=s.replace(marker,""" for(const p of presets){
+           const paths=p.learning.categoryPaths;
+           if(!paths?.length)continue;
+           const title=norm(p.title.split(' · ')[0]);
+           const set=index.get(title)||new Set<string>();
+           for(const path of paths)set.add(path);
+           index.set(title,set);
+          }
+          """+marker,1)
           # Explicit sound constraints must not be bypassed by generic fallback.
           s=s.replace("if(exact===null){\n  const wordsInQuery","if(exact===null&&!/звук(?:ом|а|и|ами|ов)?\\s/u.test(input)){\n  const wordsInQuery")
           p.write_text(s)
