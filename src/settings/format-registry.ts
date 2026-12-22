@@ -16,3 +16,9 @@ export const exerciseFormats=['word','image'] as const;
 export function formatAvailability(id:FormatId,allowed:readonly FormatId[],hasMaterial=true){
  return !formats[id].implemented?'Формат пока не реализован':!allowed.includes(id)?'Не поддерживается выбранной задачей':!hasMaterial?'Недостаточно материала':undefined;
 }
+
+export function formatOptions(allowed:readonly FormatId[],hasMaterial:(id:FormatId)=>boolean=()=>true){
+ return (Object.keys(formats) as FormatId[]).map(id=>({
+  id,label:formatLabel(id),reason:formatAvailability(id,allowed,hasMaterial(id))
+ }));
+}

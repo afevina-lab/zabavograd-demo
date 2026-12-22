@@ -1,5 +1,5 @@
 import {conditionAvailable} from './settings/condition-registry.ts';
-import {formatLabel} from './settings/format-registry.ts';
+import {formatOptions} from './settings/format-registry.ts';
 import {useSettingsAlbum} from './settings/SettingsAlbumContext.tsx';
 import {geometryRules} from './settings/attributes.ts';
 import {places,containsAt,type Place} from './settings/pedagogy.ts';
@@ -69,7 +69,7 @@ export function ExerciseSettings({words,l,setL,game,groupIndex=0,previewPresenta
  {binaryTarget&&!answers.length&&<p role="status">Недостаточно материала для двух вариантов ответа.</p>}
  {game==='sorting'&&<GameSelect label="Группа ответов" value={o.target||answers[0]||''} onChange={target=>update({target})}>{answers.map(answer=><option key={answer} value={answer}>{answer}</option>)}</GameSelect>}
  {game==='conveyor'&&o.task==='comparison'&&<p>Оцениваем показанное сравнение: верно или неверно.</p>}
- {!(binaryTarget&&o.task==='property-object')&&!previewPresentation&&task?.module!=='Математика'&&task?.presentations.length===2&&<GameSelect label="Материал задания" value={o.presentation||'word'} onChange={presentation=>update({presentation:presentation as ExerciseOptions['presentation'],target:undefined})}>{task.presentations.map(p=><option key={p} value={p}>{formatLabel(p)}</option>)}</GameSelect>}
+ {!(binaryTarget&&o.task==='property-object')&&!previewPresentation&&task?.module!=='Математика'&&task&&<GameSelect label="Материал задания" value={o.presentation||'word'} onChange={presentation=>update({presentation:presentation as ExerciseOptions['presentation'],target:undefined})}>{formatOptions(task.presentations).map(p=><option key={p.id} value={p.id} disabled={!!p.reason} title={p.reason}>{p.label}{p.reason?' — '+p.reason:''}</option>)}</GameSelect>}
  {o.task==='translation'?<section><strong>Лексические темы</strong><CategoryPicker words={words} selected={l.categoryPaths||[]} onChange={categoryPaths=>setL({...l,categoryPaths,categoryPathsExact:true})}/></section>:task?.module!=='Математика'&&<details><summary>Лексическая тема — необязательно</summary><CategoryPicker words={words} selected={l.categoryPaths||[]} onChange={categoryPaths=>setL({...l,categoryPaths,categoryPathsExact:true})}/></details>}
  </div>;
 }
