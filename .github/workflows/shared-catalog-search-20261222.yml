@@ -20,6 +20,10 @@ jobs:
         run: |
           python - <<'PY'
           from pathlib import Path
+          p=Path('src/settings/topic-navigation.ts')
+          s=p.read_text()
+          s=s.replace("'Животный мир':'Животные',","'Животный мир':'Животные','Зимующие и оседлые':'Зимующие птицы',")
+          p.write_text(s)
           p=Path('src/settings/task-catalog.ts')
           s=p.read_text()
           s+="""
@@ -77,13 +81,13 @@ jobs:
           const b=compoundTasks('звук р зимующие птицы',words,presets,()=>true,'matching');
           assert.deepEqual(a?.map(p=>p.learning.mode).sort(),b?.map(p=>p.learning.mode).sort());
           assert.ok(index.has('зимующие птицы'),'Missing shared navigation topic: зимующие птицы');
-          assert.ok(a!==null&&b!==null,'Shared topic must parse in both orders');
+          assert.ok(Array.isArray(a)&&Array.isArray(b),'Shared topic must parse in both orders');
           EOF
           node --experimental-strip-types shared-catalog-check.mts
       - name: Persist tested implementation
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/settings/task-catalog.ts src/compound-task-search.ts
+          git add src/settings/task-catalog.ts src/settings/topic-navigation.ts src/compound-task-search.ts
           git commit -m "Use navigation catalog as source of search topic aliases"
           git push origin HEAD:main
