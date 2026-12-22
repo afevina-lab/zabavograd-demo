@@ -1,0 +1,99 @@
+name: Integrate mathematical search conditions
+on:
+  push:
+    paths:
+      - '.github/workflows/task-search-math-20261222.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Extend existing task composer
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('src/compound-task-search.ts')
+          s=p.read_text()
+          marker="export function compoundTasks("
+          pos=s.index(marker)
+          s=s[:pos]+"""function mathTasks(input:string,words:Word[],presets:TaskPreset[],accept:(p:TaskPreset)=>boolean,game:Mechanic):TaskPreset[]|null{
+           const operations={add:/сложени[ея]/u.test(input),subtract:/вычитани[ея]/u.test(input),multiply:/умножени[ея]/u.test(input),divide:/делени[ея]/u.test(input)};
+           const arithmetic=Object.values(operations).some(Boolean);
+           const numeric=presets.filter(p=>p.learning.mode==='exercise'&&['composition','neighbors','comparison','parity','number-quantity'].includes(p.learning.exercise?.task||'')&&accept(p));
+           const base=numeric.filter(p=>input.startsWith(norm(p.title))).sort((a,b)=>b.title.length-a.title.length)[0];
+           if(!arithmetic&&!base)return null;
+           const range=input.match(/(?:от|с)\\s*(\\d+)\\s*до\\s*(\\d+)/u);
+           const upper=input.match(/(?:до|в пределах)\\s*(\\d+)/u);
+           const answer=input.match(/(?:ответ|результат)\\s*(?:равен\\s*)?(\\d+)/u);
+           const zero=/без нул[яей]/u.test(input);
+           const target=Number(answer?.[1]||range?.[2]||upper?.[1]||0);
+           const from=range?Number(range[1]):undefined;
+           if(!target||target>998001||from!==undefined&&from>target)return null;
+           if(arithmetic){
+            if(game==='sorting')return null;
+            const remainder=input.replace(/сложени[ея]|вычитани[ея]|умножени[ея]|делени[ея]|(?:от|с)\\s*\\d+\\s*до\\s*\\d+|(?:до|в пределах)\\s*\\d+|(?:ответ|результат)\\s*(?:равен\\s*)?\\d+|без нул[яей]|\\bи\\b/gu,' ').replace(/(?:^|\\s)и(?=\\s|$)/gu,' ').trim();
+            if(remainder)return [];
+            const template=presets.find(p=>p.learning.mode==='math'&&accept(p));
+            if(!template)return [];
+            const learning:Learning={...template.learning,math:{kind:'examples',...operations,target,from,includeZero:!zero,answerOnly:!!answer}};
+            const pool=learningPool(words,defaultFilters,learning);
+            const count=Math.min(6,pool.length);
+            if(count<3)return [];
+            const p:TaskPreset={...template,editor:undefined,id:'compound:math:'+input,title:upperFirst(input),description:pool.length+' подходящих примеров',learning,count};
+            return accept(p)?[p]:[];
+           }
+           if(!base||!base.learning.exercise||from!==undefined||answer||zero||target>1000)return [];
+           const rest=input.slice(norm(base.title).length).replace(/(?:до|в пределах)\\s*\\d+/u,'').trim();
+           if(rest)return [];
+           const learning:Learning={...base.learning,exercise:{...base.learning.exercise,limit:target,limitManual:true}};
+           const pool=learningPool(words,base.filters||defaultFilters,learning);
+           if(pool.length<3)return [];
+           const p:TaskPreset={...base,id:'compound:numeric:'+input,title:upperFirst(input),learning,count:Math.min(base.count,pool.length)};
+           return accept(p)?[p]:[];
+          }
+          const upperFirst=(s:string)=>s.charAt(0).toUpperCase()+s.slice(1);
+          """+s[pos:]
+          s=s.replace(" const input=norm(query);"," const input=norm(query);\n const math=mathTasks(input,words,presets,accept,game);if(math!==null)return math;",1)
+          # Apply sound-local qualifiers only to their corresponding sorting group.
+          s=s.replace("const constraint=all([c,...common,...","const constraint=all([c,...common.filter(x=>!isSound||!('sound' in x)||x.sound===c.value),...")
+          p.write_text(s)
+          PY
+      - run: npm install --no-package-lock
+      - run: npm test
+      - run: npm run build
+      - name: Verify composed arithmetic queries
+        run: |
+          cat > math-search-check.mts <<'EOF'
+          import assert from 'node:assert/strict';
+          import {compoundTasks} from './src/compound-task-search.ts';
+          import {initialLearning,learningPool} from './src/learning.ts';
+          import {defaultFilters} from './src/model.ts';
+          const presets=[{id:'math',title:'Сложение',description:'',learning:{...initialLearning,mode:'math' as const},presentation:'words' as const,count:6}];
+          for(const q of ['сложение до 10 без нуля','сложение и вычитание от 3 до 10','вычитание до 20']){
+           const rows=compoundTasks(q,[],presets,()=>true,'memory');
+           assert.ok(rows?.length,q);
+           for(const p of rows){
+            const pool=learningPool([],defaultFilters,p.learning);
+            assert.ok(pool.length>=p.count);
+            assert.ok(pool.every(w=>Number(w.answer)<=p.learning.math!.target!));
+            if(q.includes('без нуля'))assert.ok(pool.every(w=>!/(^|\D)0(\D|$)/.test(w.label)));
+            if(q.includes('от 3'))assert.ok(pool.every(w=>Number(w.answer)>=3));
+           }
+          }
+          EOF
+          node --experimental-strip-types math-search-check.mts
+      - name: Persist verified source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/compound-task-search.ts
+          git commit -m "Compose mathematical search conditions and local sound group qualifiers"
+          git push origin HEAD:main
