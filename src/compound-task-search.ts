@@ -105,12 +105,21 @@ export function suggestCompoundTasks(query:string,words:Word[],presets:TaskPrese
  const tail=input.match(/(?:^|\s)([а-я0-9']+)$/u)?.[1];
  const candidates:TaskPreset[]=[...(exact||[])];
  if(tail&&tail.length>=2){
-  const names=[...new Set(presets.filter(p=>p.kind==='topic'&&p.learning.mode==='lexical').map(p=>norm(p.title)))];
+  const names=[...new Set(presets.flatMap(p=>[norm(p.title),...(p.sorting||[]).map(g=>norm(g.name))]))];
   for(const name of names.filter(n=>n.startsWith(tail)&&n!==tail).slice(0,8)){
    const completed=input.slice(0,-tail.length)+name;
    const rows=compoundTasks(completed,words,presets,accept,game);
    if(rows)candidates.push(...rows);
   }
+ }
+ if(exact===null){
+  const wordsInQuery=input.split(/\s+/).filter(Boolean);
+  const ranked=presets.filter(accept).map(p=>{
+   const fields=[p.title,p.description,...(p.sorting||[]).map(g=>g.name)].map(norm);
+   const score=fields.some(f=>f.startsWith(input))?100:wordsInQuery.every(t=>fields.some(f=>f.split(/[^а-яa-z0-9']+/u).some(w=>w.startsWith(t))))?50:0;
+   return {p,score};
+  }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
+  candidates.push(...ranked.slice(0,12).map(x=>x.p));
  }
  if(game==='sorting'&&exact===null){
   const nearby=presets.filter(p=>p.sorting?.length&&accept(p)&&p.sorting.some(g=>norm(g.name).startsWith(input)));
