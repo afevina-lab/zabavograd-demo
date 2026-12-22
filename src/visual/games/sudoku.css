@@ -28,8 +28,8 @@
 @media(max-width:600px){.sudoku-play-content{gap:4px;padding:4px}.sudoku-grid{width:min(78vw,72vh);max-height:calc(100% - 112px);border-radius:10px}.sudoku-cell{padding:1px}.sudoku-palette{gap:4px;max-height:92px}.sudoku-choice{width:clamp(32px,9vw,46px);height:clamp(32px,9vw,46px);border-radius:8px}.sudoku-clear{min-width:58px;padding-inline:6px;font-size:11px}}
 @media(max-height:500px){.sudoku-play-content{gap:2px}.sudoku-grid{width:min(65vh,calc(100vw - 24px));max-height:calc(100% - 94px)}.sudoku-notice{min-height:20px}.sudoku-palette{max-height:70px}.sudoku-choice{width:36px;height:36px}}
 
-.sudoku-cell[data-card-drop-hover]{outline:3px solid var(--setup-ink);outline-offset:-4px;background:var(--setup-tint)}
-.sudoku-choice[data-card-dragging]{background:var(--setup-paper);border-radius:var(--v-card-radius)}
+.sudoku-cell[data-card-drop-hover]{outline:3px solid var(--ui-accent);outline-offset:-4px;background:var(--ui-pale)}
+.sudoku-choice[data-card-dragging]{background:var(--ui-paper);border-radius:var(--v-card-radius);box-shadow:0 6px 16px #0003}
 
 .sudoku-stage .zg-play-content{container-type:size}
 @container (min-aspect-ratio: 6/5) and (min-width: 580px){
@@ -44,8 +44,6 @@
 .sudoku-choice{user-select:none;touch-action:none}
 .sudoku-choice *{pointer-events:none}
 .sudoku-palette:has([data-card-dragging]){overflow:visible}
-.sudoku-choice[data-card-dragging]{background:var(--ui-paper);box-shadow:0 6px 16px #0003}
-.sudoku-cell[data-card-drop-hover]{outline-color:var(--ui-accent);background:var(--ui-pale)}
 
 .sudoku-cell{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);overflow:hidden}
 .sudoku-cell:has(>small){grid-template-rows:minmax(0,3fr) minmax(0,1fr)}
