@@ -1,0 +1,131 @@
+name: Import December 22 illustrations
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-images-20261222.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: image-import-20261222
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Fetch and verify the staged WebP files
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin 156c2105481531681431760fa44abc07cc34c65d
+          cat > "$RUNNER_TEMP/spec.json" <<'JSON'
+          {"spec":[{"name":"щелкунчик","slug":"schelkunchik","sha256":"44e1a306908c6ed6dcb6e93f632d9493d6957abb9508385dc921811b0fa20ec6","rows":[{"id":"candidate-lex-937d15ca0285fe01b6eabbd7","lemma":"щелкунчик","meaning":null}]},{"name":"дед мороз","slug":"ded-moroz","sha256":"2b183a1231d584d1f8e43d763dd095b3ab377ad82d56b1a20991c79c1077797c","rows":[{"id":"modular-noun-35a4a967463d32d5a5a78d34","lemma":"Дед Мороз","meaning":"Традиционный сказочный персонаж новогоднего праздника."}]},{"name":"снегурочка","slug":"snegurochka","sha256":"cd622916ad6894d007c48bdc7962c0044906f6a140a30e6bf70ccb65a906d7a0","rows":[{"id":"modular-noun-e9693d582998baffb250aed3","lemma":"Снегурочка","meaning":"Традиционный сказочный персонаж, спутница Деда Мороза."}]},{"name":"ёлочный шар","slug":"yolochnyy-shar","sha256":"5713625a122efa5718294cd53a21c9053704321050d9f2bb148f16b30859169d","type":"NEW"},{"name":"ёлочная игрушка","slug":"yolochnaya-igrushka","sha256":"9d394c0e2e5da7ac90f8aeb393777f148947da327dd93414924cce4a0ef3b025","rows":[{"id":"modular-noun-8a18dc72abd8141b06230674","lemma":"ёлочная игрушка","meaning":"Украшение, которое вешают на новогоднюю ёлку."}]},{"name":"оленёнок","slug":"olenenok","sha256":"33b723bc2df78d66ff5c5990eb1eef3dc40c90dc4eba34ad6cce368acc0ac5a2","rows":[{"id":"lex-v2-d0bed0bbd0b5d0bdd191d0bdd0bed0ba","lemma":"оленёнок","meaning":null}]},{"name":"лосёнок","slug":"losyonok","sha256":"7a832de62d731882b55f7af780a07312097f3ae2d6b6fa4d29b765584cc89685","rows":[{"id":"lex-v2-d0bbd0bed181d191d0bdd0bed0ba","lemma":"лосёнок","meaning":null}]},{"name":"колесо","slug":"koleso","sha256":"4cef8ad8a3823df726fbc585c144f68e8aecf44720866af84e61ae389e80c616","rows":[{"id":"modular-noun-f0dd6315c85b71c705f426c6","lemma":"колесо","meaning":"Круглая вращающаяся часть транспортного средства."}]},{"name":"шарик красный","slug":"sharik-krasnyy","sha256":"e6037636c405ec5ce05381110d95b2b28903f9bc668465b9e359595e49ee2fa5","rows":[{"id":"candidate-lex-666eb3d98cc894722865ba15","lemma":"шарик","meaning":null}]},{"name":"шарик зелёный","slug":"sharik-zelyonyy","sha256":"e7dc58486cac3def1b7233c61c370d443949ba071ec57f7355144b8d37d3c232","rows":[{"id":"candidate-lex-666eb3d98cc894722865ba15","lemma":"шарик","meaning":null}]},{"name":"шарик жёлтый","slug":"sharik-zhyoltyy","sha256":"bae26096db04614bc182e07cc227df1d56f04eebd4b8f9cfc770131ced5ede7a","rows":[{"id":"candidate-lex-666eb3d98cc894722865ba15","lemma":"шарик","meaning":null}]},{"name":"стекло","slug":"steklo","sha256":"d65e9f698d484e88911db3a34210940ad9b932cab471e98fd0d489b0d55ca149","rows":[{"id":"candidate-lex-3010410d5aa619e73d05d1d6","lemma":"стекло","meaning":"прозрачный твёрдый материал"}]},{"name":"ёлка","slug":"yolka","sha256":"7fa4508401ddd2c0292b94b42256b6308a621863bf51e07a313e630611dc1c07","rows":[{"id":"candidate-lex-9e4dd17ada5353ba1c2be4cc","lemma":"ёлка","meaning":null}]},{"name":"колпак","slug":"kolpak","sha256":"af958967a7c800a77c52b7d7db137b440bbf64ec7fd0dc14e86297abaf43a1fb","rows":[{"id":"modular-noun-4c9cfa152d345bc1258e5f5c","lemma":"колпак","meaning":"Праздничный конический головной убор."}]},{"name":"король","slug":"korol","sha256":"0f964d47440ebadffe3218da841b468df2eb854eac1be790072cf5e62f155fd3","rows":[{"id":"ru-new-20261102-0070","lemma":"король","meaning":null}]},{"name":"река","slug":"reka","sha256":"3281523f01c802dd11a347161432b52c33e410a58e5b0955e73fd7aee8ec3a12","rows":[{"id":"ru-noun-20261109-0094","lemma":"река","meaning":null}]},{"name":"кальмар","slug":"kalmar","sha256":"4411b932a6db697ef275adfe7df43bbc72749e99edfd2ef9a0fc8d9ad51e9e9f","rows":[{"id":"ru-r-add-d0bad0b0d0bbd18cd0bcd0b0d180","lemma":"кальмар","meaning":null}]},{"name":"валик","slug":"valik","sha256":"167a2046fec4d28994e92c65884c9ddd0e3d7e4ce670aa93e73a6e11ebba75b1","rows":[{"id":"ru-home-20261105-c55d6a2a","lemma":"валик","meaning":null}]},{"name":"скалка","slug":"skalka","sha256":"33fc7e18f6e1233c8dade7acb30a13becc345b80d198341c43710744f6dc775f","rows":[{"id":"ru-home-20261105-5c29513b","lemma":"скалка","meaning":null}]},{"name":"тяпка","slug":"tyapka","sha256":"9202f99a2f97ab85cdc53a4e10f41594a671bc41d53a575c73a1d22c6a8f51c0","rows":[{"id":"ru-home-20261105-e09cc867","lemma":"тяпка","meaning":null}]},{"name":"рулетка","slug":"ruletka","sha256":"52dee6b4c1eb7eca0b3cfab357b82e43d52ffc7e29fbb1fbca88a001cdeddf2b","rows":[{"id":"ru-home-20261105-13068448","lemma":"рулетка","meaning":null}]},{"name":"сороконожка","slug":"sorokonozhka","sha256":"a7415577197132cf16152d1c24cb4e9f0128d927e1d526089cffaf77ff6f4e84","rows":[{"id":"lex-v2-d181d0bed180d0bed0bad0bed0bdd0bed0b6d0bad0b0","lemma":"сороконожка","meaning":null}]},{"name":"скорпион","slug":"skorpion","sha256":"d5efcb41fa6e8c65d14ba26cd326ed27000a2f7e8fc933584d3cb03ec0f4af5e","rows":[{"id":"lex-v2-d181d0bad0bed180d0bfd0b8d0bed0bd","lemma":"скорпион","meaning":null}]},{"name":"гиена","slug":"giena","sha256":"ee75d1bc81c25c6d0af5adf48713ea8d668cec226a94b2c62f8239e6225d329b","rows":[{"id":"lex-v2-d0b3d0b8d0b5d0bdd0b0","lemma":"гиена","meaning":null}]},{"name":"кобра","slug":"kobra","sha256":"a8fb66bb1069767aad5314453ef035c3855e8e44b42ca24fb9094b9a3c87ab05","rows":[{"id":"ru-r-029","lemma":"кобра","meaning":null}]},{"name":"колонка","slug":"kolonka","sha256":"f9712e28ae11e9c14791dace79b1402cc3e63d49b9e584ba0a203ecebad1495e","rows":[{"id":"ru-home-20261105-81603ef3","lemma":"колонка","meaning":null}]},{"name":"леопард","slug":"leopard","sha256":"0ef999031a62e3099f0996eec984a7e3641a9171aff2ed3a52e428a7999894ff","rows":[{"id":"ru-new-20261102-0018","lemma":"леопард","meaning":null}]},{"name":"грабли","slug":"grabli","sha256":"6c640b9be9c3537237042e0f0c1c4961f9ad2f4971b706ffe998adba678e7af7","rows":[{"id":"ru-r-add-d0b3d180d0b0d0b1d0bbd0b8","lemma":"грабли","meaning":null}]},{"name":"скелет","slug":"skelet","sha256":"b7f5da086748e57c0d2c4d5236851dced392787da74a6dd4f1812e4485614db1","rows":[{"id":"lex-v2-d181d0bad0b5d0bbd0b5d182","lemma":"скелет","meaning":null}]},{"name":"медуза","slug":"meduza","sha256":"f7e77dbf9d83804484f77a0707eb9fe6a63bfdd550d4cf096ca1b9f1fdf3c9dd","rows":[{"id":"lex-v2-d0bcd0b5d0b4d183d0b7d0b0","lemma":"медуза","meaning":null}]},{"name":"кормушка","slug":"kormushka","sha256":"80d60114d9a97c62ba0bd8694788b8d536ce172c4be6416045567bbafb63333e","rows":[{"id":"modular-noun-8f871b39f044ba793fe4c12b","lemma":"кормушка","meaning":"Приспособление, в которое кладут корм птицам или животным."}]},{"name":"лак","slug":"lak-dlya-nogtey","sha256":"5369281c527a1fa9081489ca3780cdb269a79ec5cf055e31b0dda845ef231bea","rows":[{"id":"candidate-lex-28944f9824b7948735e23d84","lemma":"лак","meaning":"лак для ногтей"}]},{"name":"мельница","slug":"melnitsa","sha256":"9f5a29d7e71984389d87ba8d7a1687db8e76bfc0ec0362edbf438b24e1ba5ee6","rows":[{"id":"candidate-lex-d383e13fa3dc9702aee4ffd3","lemma":"мельница","meaning":null}]},{"name":"мёд","slug":"myod","sha256":"8ac32a570b0b4316b8440840bb1522c9f94f001a1619cee9d04ec62c3fc205e5","rows":[{"id":"ru-editorial-gap-20261123-e443e93fdf99178f","lemma":"мёд","meaning":"мёд, который производят пчёлы"}]},{"name":"фермер","slug":"fermer","sha256":"5f44d79d7fafc0863105e2f4cfd2f110d97c1e0ae2115bc78be9e540624c1d72","rows":[{"id":"ru-r-add-d184d0b5d180d0bcd0b5d180","lemma":"фермер","meaning":null}]},{"name":"ферма","slug":"ferma","sha256":"a630653a07bc25c31a2578226ce46f706cfd7a76afe1664f89674370f32511bb","rows":[{"id":"ru-noun-20261109-0090","lemma":"ферма","meaning":"сельскохозяйственная ферма"}]},{"name":"ученик","slug":"uchenik","sha256":"50f7c4fd54514ffd665ef1f9fe178b09a3fe84f9bcc7ebc79be9e6ea7f7da998","rows":[{"id":"modular-noun-79a2b0fa18b77d1eac2311e4","lemma":"ученик","meaning":"Ребёнок, который учится в школе."},{"id":"candidate-lex-4c9c5272a05aa0aa3cfd99f0","lemma":"школьник","meaning":null}]},{"name":"гитарист","slug":"gitarist","sha256":"37eed644877c9383632a9d0081249e5f8f3730a83aaf0ae8547c484bca41d934","rows":[{"id":"candidate-lex-e48d4076379f32614bdb783d","lemma":"гитарист","meaning":null}]},{"name":"скрипач","slug":"skripach","sha256":"51cf698db516c21acc798fedb78f5ca17527493b6bff4a3b32631ade18074590","rows":[{"id":"candidate-lex-60793d6d4a6581435b8d4d89","lemma":"скрипач","meaning":null}]},{"name":"пианист","slug":"pianist","sha256":"939edbb4da25243764cdfd7ae0ae70ae6856c8669cca46395e5c83640b0c6ea4","rows":[{"id":"candidate-lex-1ca8247e9395c89754fb0c23","lemma":"пианист","meaning":null}]},{"name":"балалайка","slug":"balalayka","sha256":"747961d3614536cf6a9b8142ac50d689bf25088d73f8d2ecb431a03679c4b389","rows":[{"id":"ru-noun-20261109-0054","lemma":"балалайка","meaning":null}]},{"name":"гармошка","slug":"garmoshka","sha256":"e1857946bb21709cacfa0f047566209735b0c24becb2830bdb061879cbeb87c4","rows":[{"id":"ru-noun-20261109-0053","lemma":"гармошка","meaning":"ручная гармоника"}]},{"name":"АГ Чистим зубы","slug":"ag-chistim-zuby","sha256":"219c92aed9b627f7a1664072ec502bf7f02bc42131643568ca0fce3d00dbb3ca","type":"SERVICE"},{"name":"зубная паста","slug":"zubnaya-pasta","sha256":"8782536800e0395abbd6dc1f601c110ef3b42ed9b6648381b2a474538fb6ebc2","rows":[{"id":"ru-home-20261105-4a814f4","lemma":"зубная паста","meaning":null}]},{"name":"антилопа","slug":"antilopa","sha256":"964700b19d1fc51f44e8407752b4b49a4933581769536a841ab876e0050d462f","rows":[{"id":"lex-v2-d0b0d0bdd182d0b8d0bbd0bed0bfd0b0","lemma":"антилопа","meaning":null}]},{"name":"макака","slug":"makaka","sha256":"2680e8c333c70dadb3d29fd761cec1cdf1ec6ff8753f8492f29e15ae2288bb11","type":"NEW"},{"name":"горилла","slug":"gorilla","sha256":"6d8cd8db030a3e37212efe95f9ed9b1380d43906ddb1e806a24727c535c7ef2e","rows":[{"id":"lex-v2-d0b3d0bed180d0b8d0bbd0bbd0b0","lemma":"горилла","meaning":null}]},{"name":"шимпанзе","slug":"shimpanze","sha256":"cd9cd4ffd1b4a2d5e0cadd00e51290eb7c9e1c64d73ad6987a6e967f180d3d90","rows":[{"id":"lex-v2-d188d0b8d0bcd0bfd0b0d0bdd0b7d0b5","lemma":"шимпанзе","meaning":null}]},{"name":"город","slug":"gorod","sha256":"4732e27cde68d2dd4bbea90b0a6a48e9e3f921991979b1397553217a64ec6e39","rows":[{"id":"candidate-lex-7d93d6c6522c781854998e3d","lemma":"город","meaning":null}]},{"name":"деньги","slug":"dengi","sha256":"ef08400b363a687e05e3af5bc5a64ff29ce103826026c05bef7e634e0448b013","rows":[{"id":"modular-noun-9f93793ced4e91e368f5703e","lemma":"деньги","meaning":"Средство оплаты товаров и услуг."}]},{"name":"месяц","slug":"mesyats-luna","sha256":"02c4518f8e37e4ba832db3fdeee92ea3e5f6947340b72acc116fd4f4fe4bb057","type":"NEW"},{"name":"каша","slug":"kasha","sha256":"55d103fc07954cd7267d3274b6be9307ebfd7cb621ae0f06cf676f0eb920d14c","rows":[{"id":"ru-noun-20261109-0062","lemma":"каша","meaning":null}]},{"name":"одежда","slug":"odezhda","sha256":"a995925eec1e299c03f6f94388bc9feb3c3d48936519fc3132134b47cf3a386a","rows":[{"id":"ru-gen-20261104-clothes","lemma":"одежда","meaning":null}]},{"name":"сливочное масло","slug":"slivochnoe-maslo","sha256":"5f8400554f352817cb355425abaaba679edda4597ecd91c6d3063aa72bb66ad9","rows":[{"id":"modular-noun-ab646207248436f800da9248","lemma":"сливочное масло","meaning":"Молочный продукт, который намазывают на хлеб и используют при приготовлении еды."}]},{"name":"гаечный ключ","slug":"gaechnyy-klyuch","sha256":"915a6300080fbad5328401803b110e9d0b4bac11abd913c7b25f95274922f899","rows":[{"id":"ru-home-20261105-5a7d5589","lemma":"ключ","meaning":"Гаечный ключ — инструмент для гайки."}]},{"name":"печенье","slug":"pechene","sha256":"90c809b1ae4b0effbeada4e19773125c0c904f360384b50cdf7775d6c7d3b023","rows":[{"id":"ru-noun-extra-20261109-011","lemma":"печенье","meaning":null}]},{"name":"гроза","slug":"groza","sha256":"1b47c3475347dbfa127a2a3df6a45b5a7a0f4482aa03a05a313ed5d355cb224e","rows":[{"id":"ru-new-20261102-0009","lemma":"гроза","meaning":null}]}],"additions":{"ёлочный шар":{"meaning":"Шарообразное украшение для новогодней ёлки.","category":"Общество и окружающая среда/Праздники и события/Праздничные атрибуты","weight":50},"макака":{"meaning":"Обезьяна рода макак.","category":"Животный мир/Дикие животные/Жарких стран и других регионов","weight":30},"месяц":{"meaning":"Луна в форме видимого серпа.","category":"Природа и окружающий мир/Космос/Космические объекты","weight":50}},"color":{"sharik-krasnyy":"ru-r-add-d0bad180d0b0d181d0bdd18bd0b9","sharik-zelyonyy":"ru-attr-20261109-005","sharik-zhyoltyy":"ru-attr-20261109-006"},"stage":"156c2105481531681431760fa44abc07cc34c65d"}
+          JSON
+          python -m pip install --disable-pip-version-check Pillow
+          python - "$RUNNER_TEMP/spec.json" "$RUNNER_TEMP/images" <<'PY'
+          import os,sys,json,subprocess,hashlib,io
+          from PIL import Image
+          cfg=json.load(open(sys.argv[1])); dest=sys.argv[2];os.mkdir(dest)
+          assert len(cfg['spec'])==57
+          for row in cfg['spec']:
+              name=row['slug']+'.webp'
+              raw=subprocess.check_output(['git','show',cfg['stage']+':editorial/requests/media/'+name])
+              assert hashlib.sha256(raw).hexdigest()==row['sha256'],name
+              with Image.open(io.BytesIO(raw)) as im:
+                  assert im.format=='WEBP' and im.n_frames==1 and max(im.size)<=2048
+                  im.load()
+                  lo,hi=im.convert('RGBA').getchannel('A').getextrema()
+                  assert lo==0 and hi>0,name
+              with open(os.path.join(dest,name),'xb') as f:f.write(raw)
+          PY
+      - name: Prepare and validate the canonical candidate
+        run: |
+          set -euo pipefail
+          test ! -f editorial/reports/image-import-20261222.json
+          cat > .import-images-20261222.cjs <<'NODE'
+          const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
+          const store=require('./scripts/library-store.cjs'),source=require('./scripts/library-source.cjs').readSource(),db=source.db;
+          const registry=JSON.parse(fs.readFileSync('outputs/image-library.json','utf8'));
+          const cfg=JSON.parse(fs.readFileSync(process.argv[2],'utf8')),input=process.argv[3],candidate=process.argv[4];
+          const report={source_sha256:source.sha256,stage_commit:cfg.stage,linked:[],new_entries:[],pending:[],service:[]};
+          const sha=b=>crypto.createHash('sha256').update(b).digest('hex'),json=x=>JSON.stringify(x,null,2)+'\n';
+          const ids=new Map(db.entries.map(e=>[e.id,e])),categories=new Set(db.categories.map(c=>c.path));
+          const hashes=new Set([...db.entries.flatMap(e=>(e.illustrations?.senses||[]).flatMap(s=>s.variants||[])),...registry.senses.flatMap(s=>s.variants||[])].map(v=>v.sha256).filter(Boolean));
+          const touched=new Set();
+          for(const row of cfg.spec){
+           const {name,slug}=row;const bytes=fs.readFileSync(path.join(input,slug+'.webp')),digest=sha(bytes);assert.equal(digest,row.sha256);
+           const src=row.type==='SERVICE'?'/assets/articulation/ag-chistim-zuby.webp':'/assets/words/batch-20261222-'+slug+'.webp';
+           assert(!fs.existsSync('public'+src),'Asset collision '+src);assert(!hashes.has(digest),'Image already present '+name);hashes.add(digest);
+           fs.mkdirSync(path.dirname('public'+src),{recursive:true});fs.writeFileSync('public'+src,bytes,{flag:'wx'});
+           const a={src,sha256:digest,format:'webp'};
+           if(row.type==='SERVICE'){
+            const section=db.service_sections.articulation_gymnastics;
+            assert(!section.exercises.some(x=>x.id===slug),'Existing exercise '+slug);
+            const exercise={id:slug,title:'Чистим зубы',images:[{...a,original_sha256:'c650663f01f8a0d02094a59aac0cafc2a60be74770a105ef0d9fd5a8184a3ec9'}],instruction:null};
+            section.exercises.push(exercise);report.service.push(exercise);
+            fs.writeFileSync('public/articulation-gymnastics.json',json(section));continue;
+           }
+           let targets=row.rows;
+           if(row.type==='NEW'){
+            const conf=cfg.additions[name],id='image-batch-20261222-noun-'+slug;
+            assert(conf&&categories.has(conf.category)&&!ids.has(id));
+            const existing=db.entries.filter(e=>e.lemma.toLowerCase()===name.toLowerCase());
+            if(name==='месяц')assert(existing.length===1&&existing[0].id==='candidate-lex-3d56bf93e0dbc74a0e94cdb0','Check existing month senses');else assert.equal(existing.length,0,'Existing noun '+name);
+            const e={id,lemma:name,meaning:conf.meaning,language:'ru',kind:'word',part_of_speech:'noun',selection:{base_weight:conf.weight,scope:'general',weight_source:'owner-image-batch-20261222'},lexical_eligible_by_default:true,categories:[{path:conf.category,default_selection:true}],phonetic_tags:{status:'pending_automatic_analysis',data:{}},morphology:{status:'pending_automatic_analysis',data:{}},illustrations:{policy:'illustration_planned',planned_variants:1,art_status:'not_assigned',senses:[]},legacy_source:null,editorial:{source:'owner-image-batch-20261222',status:'needs_review',note:'Новое словарное значение по предоставленной автором иллюстрации; фонетика и морфология ожидают автоматического анализа.'}};
+            db.entries.push(e);ids.set(id,e);targets=[{id,lemma:name,meaning:conf.meaning}];report.new_entries.push({id,lemma:name,meaning:conf.meaning,category:conf.category});
+           }
+           assert(targets?.length);
+           for(const [i,target] of targets.entries()){
+            const e=ids.get(target.id);assert(e&&e.kind==='word'&&!e.same_lexical_meaning_as,'Target missing/alias '+target.id);assert.equal(e.lemma,target.lemma);assert.equal(e.meaning??null,target.meaning??null);
+            e.illustrations??={policy:'illustration_planned',planned_variants:1,art_status:'not_assigned',senses:[]};
+            const senses=e.illustrations.senses??=[];assert(senses.length<=1,'Ambiguous illustration senses '+e.id);
+            let sense=senses[0];if(!sense){sense={id:e.id+'-batch-20261222-sense',word_id:e.id,label:e.lemma,meaning:e.meaning??e.lemma,topic:null,subcategory:null,variants:[]};senses.push(sense);}
+            const variant={id:'batch-20261222-'+slug+(i?'-schoolboy':''),label:name==='ёлка'?'ёлка (новогодняя)':i?'школьник':name,...a,source:'owner-image-batch-20261222',review_note:'Иллюстрация из предоставленного автором архива, сопоставлена с целевым словом.'};
+            const value_id=cfg.color[slug];if(value_id)variant.visual_observations={version:1,asset_sha256:digest,facts:[{kind:'attribute',value_id,polarity:'present',status:'verified',source:'visual_editorial',subject:'depicted_object',usable_for_generation:true}]};
+            assert(!sense.variants.some(v=>v.id===variant.id||v.src===src));sense.variants.push(variant);
+            e.illustrations.art_status='assigned';e.illustrations.planned_variants=Math.max(e.illustrations.planned_variants??0,sense.variants.length);
+            const reg=registry.senses.find(s=>s.id===sense.id);if(reg){assert.equal(reg.word_id,e.id);reg.variants.push(structuredClone(variant));}else registry.senses.push(structuredClone(sense));
+            touched.add(e.id);report.linked.push({name,entry_id:e.id,lemma:e.lemma,meaning:e.meaning??null,sense_id:sense.id,variant_id:variant.id,...a});
+           }
+          }
+          assert.equal(report.linked.length,57);assert.equal(report.service.length,1);assert.equal(report.new_entries.length,3);
+          fs.writeFileSync('outputs/image-library.json',json(registry));
+          require('./scripts/check-library-v2.cjs').checkLibrary(db);
+          const manifest=store.create(candidate,db);report.result_source_sha256=manifest.source_sha256;report.changed_entries=touched.size;
+          fs.mkdirSync('editorial/reports',{recursive:true});fs.mkdirSync('editorial/image-batches',{recursive:true});
+          fs.writeFileSync('editorial/reports/image-import-20261222.json',json(report));
+          fs.writeFileSync('editorial/image-batches/20261222.json',json({images:report.linked,source:'owner-image-batch-20261222'}));
+          console.log(JSON.stringify({linked:report.linked.length,unique_entries:touched.size,service:report.service.length,new_entries:report.new_entries,source_sha256:manifest.source_sha256},null,2));
+          NODE
+          node .import-images-20261222.cjs "$RUNNER_TEMP/spec.json" "$RUNNER_TEMP/images" "$RUNNER_TEMP/candidate"
+          rm .import-images-20261222.cjs
+          rm -rf outputs/library-modules
+          mv "$RUNNER_TEMP/candidate" outputs/library-modules
+          node scripts/check-library-v2.cjs
+          node scripts/sync-runtime.cjs
+      - name: Save import report
+        uses: actions/upload-artifact@v4
+        with:
+          name: image-import-20261222-report
+          path: editorial/reports/image-import-20261222.json
+      - name: Commit validated data and request the standard publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin main
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          git add -A -- outputs/library-modules outputs/image-library.json editorial/image-batches/20261222.json editorial/reports/image-import-20261222.json public/assets/words public/assets/articulation public/articulation-gymnastics.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Import 57 reviewed WebP illustrations and bind exact lexical meanings'
+          git push origin HEAD:main
+          gh workflow run visual-publish.yml --ref main
