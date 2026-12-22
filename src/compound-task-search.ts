@@ -25,12 +25,27 @@ export function compoundTasks(query:string,words:Word[],presets:TaskPreset[],acc
  let exerciseBase:TaskPreset|undefined;
  let i=0,explicitMode:Learning['mode']|undefined,conditions=0;
  const topics=[...index].sort((a,b)=>b[0].length-a[0].length);
+ let lastSound:string|undefined;
  const peek=()=>tokens[i];
  const or=()=>['или','либо','or'].includes(peek());
  const and=()=>['и','также','and',','].includes(peek());
  const not=()=>['без','не','кроме','not'].includes(peek());
  const sound=(s:string)=>s?.length===2&&s.endsWith('ь')?s[0]+"'":s;
  function atom():Q{
+  if(lastSound){
+ const phrase=tokens.slice(i,i+2).join(' ');
+ const positionLabels:Record<string,string>={'в начале':'начало','в середине':'середина','в конце':'конец'};
+ if(positionLabels[phrase]){
+  const label=positionLabels[phrase];
+  const positions=[...new Set(words.flatMap(w=>(w.sounds?.[lastSound!]||[]).map(o=>o.position)))];
+  const position=positions.find(p=>norm(p).startsWith(label.slice(0,4)));
+  if(!position)throw Error();
+  i+=2;conditions++;return {kind:'soundPosition',sound:lastSound,position};
+ }
+ if(['без стечения','со стечением','с стечением'].includes(phrase)){
+  i+=2;conditions++;return {kind:'soundCluster',sound:lastSound,value:phrase!=='без стечения'};
+ }
+}
   if(not()){i++;return {kind:'not',child:atom()};}
   if(peek()==='('){i++;const q=expr();if(peek()!==')')throw Error();i++;return q;}
   while(['со','с','по','слова','словами'].includes(peek()))i++;
@@ -53,7 +68,7 @@ if(t==='тип'&&/^\d+$/.test(tokens[i+1]||'')){i+=2;conditions++;return {kind:'
   if(/^\d+$/.test(t)&&/^слог(?:а|ов)?$/.test(tokens[i+1]||'')){i+=2;conditions++;return {kind:'syllableCount',value:Number(t)};}
   if(/^букв(?:а|ой|у|ы)$/.test(t)){i++;const v=peek();if(!/^[а-я]$/.test(v||''))throw Error();i++;conditions++;return {kind:'letter',value:v};}
   if(/^звук(?:ом|а|и)?$/.test(t)||t==='на')i++;
-  const v=sound(peek());if(!soundSet.has(v))throw Error();i++;conditions++;return {kind:'sound',value:v};
+  const v=sound(peek());if(!soundSet.has(v))throw Error();i++;conditions++;lastSound=v;return {kind:'sound',value:v};
  }
  function conjunction():Q{
   const children=[atom()];
