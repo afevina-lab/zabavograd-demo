@@ -45,6 +45,9 @@ jobs:
           s=s.replace("if(/^звук(?:ом|а|и)?$/.test(t)||t==='на')i++;","if(/^звук(?:ом|а|и)?$/.test(t)){explicitSound=true;i++;}else if(t==='на')i++;")
           s=s.replace('if(conditions<2&&!explicitMode)return null;','if(conditions<2&&!explicitMode&&!explicitSound&&!explicitLetter)return null;')
           s=s.replace(" for(const mode of modes){"," for(const mode of modes){\n  if(explicitSound&&mode==='reading'||explicitLetter&&(mode==='automation'||mode==='differentiation'))continue;")
+          s=s.replace('if(protectedToken(tokens[i]))return;','')
+          s=s.replace('!protectedToken(tokens[i+n])&&label[n].startsWith(tokens[i+n])','(protectedToken(tokens[i+n])?label[n]===tokens[i+n]:label[n].startsWith(tokens[i+n]))')
+          s=s.replace("if(!n||label.join(' ')===tokens.slice(i,i+n).join(' '))continue;","if(!n||!tokens.slice(i,i+n).some(t=>!protectedToken(t))||label.join(' ')===tokens.slice(i,i+n).join(' '))continue;")
           p.write_text(s)
           PY
       - run: npm install --no-package-lock
@@ -59,7 +62,7 @@ jobs:
           import {catalogQueryCompletions,suggestCompoundTasks} from './src/compound-task-search.ts';
           import {buildTaskPresets} from './src/task-presets.ts';
           const names=[...conditionLabels(),'Зимующие птицы'];
-          for(const [q,expected] of [['зимующ зв р','зимующие птицы звук р'],['бук р','буква р'],['р в нач','р в начале'],['р 3 сл','р 3 слога'],['слож до 10','сложение до 10']]){
+          for(const [q,expected] of [['зимующ зв р','зимующие птицы звук р'],['бук р','буква р'],['р в нач','р в начале'],['р без стеч','р без стечения'],['р 3 сл','р 3 слога'],['слож до 10','сложение до 10']]){
            assert.ok(catalogQueryCompletions(q,names).includes(expected),q);
           }
           const words=JSON.parse(readFileSync('public/library.json','utf8'));
