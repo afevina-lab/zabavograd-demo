@@ -1,3 +1,4 @@
+import {conditionLabels} from './settings/condition-vocabulary.ts';
 import {buildTaskCatalog,catalogTopicIndex} from './settings/task-catalog.ts';
 import {initialLearning,learningPool,balancedPick,groups,confirmSoundSelection,type Learning} from './learning.ts';
 import {defaultFilters} from './model.ts';
@@ -52,7 +53,7 @@ export function compoundTasks(query:string,words:Word[],presets:TaskPreset[],acc
  const tokens=input.match(/[а-яa-z0-9]+(?:'[а-я]*)?|[(),]/gu)||[];
  if(!tokens.length)return null;
  let exerciseBase:TaskPreset|undefined;
- let i=0,explicitMode:Learning['mode']|undefined,conditions=0;
+ let i=0,explicitMode:Learning['mode']|undefined,conditions=0,explicitSound=false,explicitLetter=false;
  const topics=[...index].sort((a,b)=>b[0].length-a[0].length);
  let lastSound:string|undefined;
  const peek=()=>tokens[i];
@@ -79,6 +80,7 @@ export function compoundTasks(query:string,words:Word[],presets:TaskPreset[],acc
   if(peek()==='('){i++;const q=expr();if(peek()!==')')throw Error();i++;return q;}
   while(['со','с','по','слова','словами'].includes(peek()))i++;
   const t=peek();
+  if(/^звук(?:ом|а|и)?$/.test(t||'')){explicitSound=true;i++;const v=sound(peek());if(!soundSet.has(v))throw Error();i++;conditions++;lastSound=v;return {kind:'sound',value:v};}
 for(const p of presets.filter(p=>p.learning.mode==='exercise'&&accept(p)).sort((a,b)=>b.title.length-a.title.length)){
  const parts=norm(p.title).match(/[а-яa-z0-9]+/gu)||[];
  if(parts.length&&parts.every((v,j)=>tokens[i+j]===v)&&i+parts.length<tokens.length){
@@ -95,8 +97,8 @@ if(t==='тип'&&/^\d+$/.test(tokens[i+1]||'')){i+=2;conditions++;return {kind:'
   if(t==='окружающий'&&tokens[i+1]==='мир'){explicitMode='lexical';i+=2;return atom();}
   for(const [title,paths] of topics){const parts=title.match(/[а-яa-z0-9]+/gu)||[];if(parts.length&&parts.every((p,j)=>tokens[i+j]===p)){i+=parts.length;conditions++;return {kind:'topic',paths:[...paths]};}}
   if(/^\d+$/.test(t)&&/^слог(?:а|ов)?$/.test(tokens[i+1]||'')){i+=2;conditions++;return {kind:'syllableCount',value:Number(t)};}
-  if(/^букв(?:а|ой|у|ы)$/.test(t)){i++;const v=peek();if(!/^[а-я]$/.test(v||''))throw Error();i++;conditions++;return {kind:'letter',value:v};}
-  if(/^звук(?:ом|а|и)?$/.test(t)||t==='на')i++;
+  if(/^букв(?:а|ой|у|ы)$/.test(t)){explicitLetter=true;i++;const v=peek();if(!/^[а-я]$/.test(v||''))throw Error();i++;conditions++;return {kind:'letter',value:v};}
+  if(/^звук(?:ом|а|и)?$/.test(t)){explicitSound=true;i++;}else if(t==='на')i++;
   const v=sound(peek());if(!soundSet.has(v))throw Error();i++;conditions++;lastSound=v;return {kind:'sound',value:v};
  }
  function conjunction():Q{
@@ -142,11 +144,12 @@ if(t==='тип'&&/^\d+$/.test(tokens[i+1]||'')){i+=2;conditions++;return {kind:'
  const p={...base,id:'compound:exercise:'+input,title:base.title+' · '+query,learning,count:Math.min(base.count,pool.length)};
  return accept(p)?[p]:[];
 }
-if(conditions<2&&!explicitMode)return null;
+if(conditions<2&&!explicitMode&&!explicitSound&&!explicitLetter)return null;
  const modes:Learning['mode'][]=targets.length>1?['differentiation']:explicitMode?[explicitMode]:[...(targets.length?['automation' as const]:[]),'reading',...(topicGroups.length?['lexical' as const]:[])];
  const titles:Partial<Record<Learning['mode'],string>>={automation:'Автоматизация',differentiation:'Дифференциация',reading:'Чтение',lexical:'Окружающий мир'};
  const result:TaskPreset[]=[];
  for(const mode of modes){
+  if(explicitSound&&mode==='reading'||explicitLetter&&(mode==='automation'||mode==='differentiation'))continue;
   if((mode==='automation'||mode==='differentiation')&&!targets.length)continue;
   const base=presets.find(p=>p.learning.mode===mode&&accept(p));
   if(!base)continue;
@@ -192,18 +195,18 @@ export function catalogSorting(query:string,words:Word[],presets:TaskPreset[],ac
 // Expand catalog labels at any token boundary, preserving every other condition.
 export function catalogQueryCompletions(query:string,names:readonly string[],limit=48):string[]{
  const tokens=norm(query).split(/\s+/u).filter(Boolean);
- const labels=[...new Set(names.map(norm))].map(name=>name.split(/\s+/u));
+ const labels=[...new Set(names.map(norm))].filter(name=>!name.includes('·')).map(name=>name.split(/\s+/u));
  const results=new Set<string>();
  const protectedToken=(t:string)=>t.length<2||/^[0-9]+$/.test(t)||['звук','звуки','звука','звуком','буква','буквы','буквой','букву','без','не','или','либо','и','на','до','тип','слога','слогов','слог','в','со','с','по'].includes(t);
  function walk(i:number,out:string[]){
   if(results.size>=limit)return;
   if(i===tokens.length){results.add(out.join(' '));return;}
   walk(i+1,[...out,tokens[i]]);
-  if(protectedToken(tokens[i]))return;
+  
   for(const label of labels){
    let n=0;
-   while(n<label.length&&i+n<tokens.length&&!protectedToken(tokens[i+n])&&label[n].startsWith(tokens[i+n]))n++;
-   if(!n||label.join(' ')===tokens.slice(i,i+n).join(' '))continue;
+   while(n<label.length&&i+n<tokens.length&&(protectedToken(tokens[i+n])?label[n]===tokens[i+n]:label[n].startsWith(tokens[i+n])))n++;
+   if(!n||!tokens.slice(i,i+n).some(t=>!protectedToken(t))||label.join(' ')===tokens.slice(i,i+n).join(' '))continue;
    walk(i+n,[...out,...label]);
    if(results.size>=limit)return;
   }
@@ -213,10 +216,11 @@ export function catalogQueryCompletions(query:string,names:readonly string[],lim
 export function suggestCompoundTasks(query:string,words:Word[],presets:TaskPreset[],accept:(p:TaskPreset)=>boolean,game:Mechanic):TaskPreset[]|null{
  const exact=compoundTasks(query,words,presets,accept,game);
  const input=norm(query);
+ const typedSound=input.split(/\s+/u).some(t=>t.length>=2&&['звук','звуки','звука','звуком'].some(v=>v.startsWith(t)));
  const candidates:TaskPreset[]=[...(exact||[]),...(game==='sorting'?catalogSorting(query,words,presets,accept):[])];
  if(!exact?.length){
   const catalog=buildTaskCatalog(presets,words,game);
-  const names=[...catalogTopicIndex(catalog).keys(),...presets.flatMap(p=>[p.title,...(p.sorting||[]).map(g=>g.name)])];
+  const names=[...conditionLabels(),...catalogTopicIndex(catalog).keys(),...presets.flatMap(p=>[p.title,...(p.sorting||[]).map(g=>g.name)])];
   for(const completed of catalogQueryCompletions(query,names)){
    const rows=compoundTasks(completed,words,presets,accept,game);
    if(rows)candidates.push(...rows);
@@ -224,7 +228,7 @@ export function suggestCompoundTasks(query:string,words:Word[],presets:TaskPrese
    if(candidates.length>=12)break;
   }
  }
- if(exact===null){
+ if(exact===null&&candidates.length===0){
   const wordsInQuery=input.split(/\s+/).filter(Boolean);
   const ranked=presets.filter(accept).map(p=>{
    const fields=[p.title,p.description,...(p.sorting||[]).map(g=>g.name)].map(norm);
@@ -233,9 +237,9 @@ export function suggestCompoundTasks(query:string,words:Word[],presets:TaskPrese
   }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
   candidates.push(...ranked.slice(0,12).map(x=>x.p));
  }
- if(game==='sorting'&&exact===null){
+ if(game==='sorting'&&exact===null&&candidates.length===0){
   const nearby=presets.filter(p=>p.sorting?.length&&accept(p)&&p.sorting.some(g=>norm(g.name).startsWith(input)));
   candidates.push(...nearby.slice(0,6));
  }
- return candidates.length?[...new Map(candidates.map(p=>[p.id,p])).values()].slice(0,12):exact;
+ const valid=candidates.filter(p=>!typedSound||p.learning.mode!=='reading');return valid.length?[...new Map(valid.map(p=>[p.id,p])).values()].slice(0,12):typedSound?[]:exact;
 }
