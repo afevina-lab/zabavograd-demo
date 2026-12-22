@@ -189,17 +189,39 @@ export function catalogSorting(query:string,words:Word[],presets:TaskPreset[],ac
  }
  return results;
 }
+// Expand catalog labels at any token boundary, preserving every other condition.
+export function catalogQueryCompletions(query:string,names:readonly string[],limit=48):string[]{
+ const tokens=norm(query).split(/\s+/u).filter(Boolean);
+ const labels=[...new Set(names.map(norm))].map(name=>name.split(/\s+/u));
+ const results=new Set<string>();
+ const protectedToken=(t:string)=>t.length<2||/^[0-9]+$/.test(t)||['звук','звуки','звука','звуком','буква','буквы','буквой','букву','без','не','или','либо','и','на','до','тип','слога','слогов','слог','в','со','с','по'].includes(t);
+ function walk(i:number,out:string[]){
+  if(results.size>=limit)return;
+  if(i===tokens.length){results.add(out.join(' '));return;}
+  walk(i+1,[...out,tokens[i]]);
+  if(protectedToken(tokens[i]))return;
+  for(const label of labels){
+   let n=0;
+   while(n<label.length&&i+n<tokens.length&&!protectedToken(tokens[i+n])&&label[n].startsWith(tokens[i+n]))n++;
+   if(!n||label.join(' ')===tokens.slice(i,i+n).join(' '))continue;
+   walk(i+n,[...out,...label]);
+   if(results.size>=limit)return;
+  }
+ }
+ walk(0,[]);results.delete(norm(query));return [...results];
+}
 export function suggestCompoundTasks(query:string,words:Word[],presets:TaskPreset[],accept:(p:TaskPreset)=>boolean,game:Mechanic):TaskPreset[]|null{
  const exact=compoundTasks(query,words,presets,accept,game);
  const input=norm(query);
- const tail=input.match(/(?:^|\s)([а-я0-9']+)$/u)?.[1];
  const candidates:TaskPreset[]=[...(exact||[]),...(game==='sorting'?catalogSorting(query,words,presets,accept):[])];
- if(tail&&tail.length>=2){
-  const names=[...new Set(presets.flatMap(p=>[norm(p.title),...(p.sorting||[]).map(g=>norm(g.name))]))];
-  for(const name of names.filter(n=>n.startsWith(tail)&&n!==tail).slice(0,8)){
-   const completed=input.slice(0,-tail.length)+name;
+ if(!exact?.length){
+  const catalog=buildTaskCatalog(presets,words,game);
+  const names=[...catalogTopicIndex(catalog).keys(),...presets.flatMap(p=>[p.title,...(p.sorting||[]).map(g=>g.name)])];
+  for(const completed of catalogQueryCompletions(query,names)){
    const rows=compoundTasks(completed,words,presets,accept,game);
    if(rows)candidates.push(...rows);
+   if(game==='sorting')candidates.push(...catalogSorting(completed,words,presets,accept));
+   if(candidates.length>=12)break;
   }
  }
  if(exact===null){
