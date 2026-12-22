@@ -217,7 +217,8 @@ export function suggestCompoundTasks(query:string,words:Word[],presets:TaskPrese
  const exact=compoundTasks(query,words,presets,accept,game);
  const input=norm(query);
  const typedSound=input.split(/\s+/u).some(t=>t.length>=2&&['звук','звуки','звука','звуком'].some(v=>v.startsWith(t)));
- const candidates:TaskPreset[]=[...(exact||[]),...(game==='sorting'?catalogSorting(query,words,presets,accept):[])];
+ const direct=presets.filter(p=>accept(p)&&norm(p.title)===input);
+ const candidates:TaskPreset[]=[...direct,...(exact||[]),...(game==='sorting'?catalogSorting(query,words,presets,accept):[])];
  if(!exact?.length){
   const catalog=buildTaskCatalog(presets,words,game);
   const names=[...conditionLabels(),...catalogTopicIndex(catalog).keys(),...presets.flatMap(p=>[p.title,...(p.sorting||[]).map(g=>g.name)])];

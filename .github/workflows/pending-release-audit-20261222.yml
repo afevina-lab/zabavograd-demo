@@ -23,7 +23,11 @@ jobs:
             printf '\n=== %s ===\n' "$ref" >> release-audit/branches.txt
             git rev-list --left-right --count origin/main..."$ref" >> release-audit/branches.txt
             git log --right-only --cherry-pick --oneline origin/main..."$ref" >> release-audit/branches.txt
-            git diff --stat origin/main..."$ref" >> release-audit/branches.txt
+            if git merge-base origin/main "$ref" >/dev/null; then
+              git diff --stat origin/main..."$ref" >> release-audit/branches.txt
+            else
+              echo "Independent history; requires separate review" >> release-audit/branches.txt
+            fi
           done
           cat release-audit/branches.txt
       - uses: actions/upload-artifact@v4
