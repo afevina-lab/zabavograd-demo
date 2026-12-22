@@ -1,0 +1,85 @@
+name: Shared format compatibility
+on:
+  push:
+    paths:
+      - '.github/workflows/shared-format-compatibility-20261222.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          cat >> src/settings/format-registry.ts <<'EOF'
+
+          export function formatOptions(allowed:readonly FormatId[],hasMaterial:(id:FormatId)=>boolean=()=>true){
+           return (Object.keys(formats) as FormatId[]).map(id=>({
+            id,label:formatLabel(id),reason:formatAvailability(id,allowed,hasMaterial(id))
+           }));
+          }
+          EOF
+          cat > src/settings/format-compatibility.ts <<'EOF'
+          import {formatOptions,type FormatId} from './format-registry.ts';
+          import {taskById} from '../task-registry.ts';
+          import {learningPool,type Learning} from '../learning.ts';
+          import type {Word,Filters} from '../material-types.ts';
+          export function compatibleFormats(l:Learning, supported:readonly FormatId[]):FormatId[]{
+           const task=l.mode==='exercise'?taskById(l.exercise?.task||''):undefined;
+           const allowed:readonly FormatId[]=task?task.presentations:l.mode==='math'?['word','number']:l.mode==='reading'?['word']:['image','word','outline','silhouette'];
+           return supported.filter(id=>allowed.includes(id));
+          }
+          export function formatMaterial(words:Word[],id:FormatId):Word[]{
+           if(['image','outline','silhouette'].includes(id))return words.filter(w=>!!w.variants?.length);
+           if(id==='sounds')return words.filter(w=>!!w.phonemes?.length);
+           if(id==='syllables')return words.filter(w=>!!w.syllableCount);
+           if(id==='number')return words.filter(w=>w.numericValue!==undefined);
+           return words;
+          }
+          export function taskFormatOptions(words:Word[],f:Filters,l:Learning,supported:readonly FormatId[],minimum=1){
+           const allowed=compatibleFormats(l,supported);
+           const pool=learningPool(words,f,l);
+           return formatOptions(allowed,id=>!allowed.includes(id)||formatMaterial(pool,id).length>=minimum);
+          }
+          EOF
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('src/ExerciseSettings.tsx')
+          s=p.read_text()
+          s=s.replace("import {formatLabel} from './settings/format-registry.ts';","import {formatOptions} from './settings/format-registry.ts';")
+          s=s.replace("{task.presentations.map(p=><option key={p} value={p}>{formatLabel(p)}</option>)}","{formatOptions(task.presentations).map(p=><option key={p.id} value={p.id} disabled={!!p.reason} title={p.reason}>{p.label}{p.reason?' — '+p.reason:''}</option>)}")
+          s=s.replace("task?.presentations.length===2&&<GameSelect","task&&<GameSelect")
+          p.write_text(s)
+          PY
+      - run: npm install --no-package-lock
+      - run: npm test
+      - run: npm run build
+      - name: Check shared compatibility
+        run: |
+          cat > format-check.mts <<'EOF'
+          import assert from 'node:assert/strict';
+          import {formatOptions,formats} from './src/settings/format-registry.ts';
+          import {compatibleFormats,formatMaterial} from './src/settings/format-compatibility.ts';
+          import {initialLearning} from './src/learning.ts';
+          const ids=Object.keys(formats);
+          const options=formatOptions(['word','image'],id=>id!=='image');
+          assert.equal(options.length,ids.length);
+          assert.equal(options.find(x=>x.id==='word')?.reason,undefined);
+          assert.ok(options.find(x=>x.id==='image')?.reason);
+          assert.ok(options.find(x=>x.id==='outline')?.reason);
+          assert.deepEqual(compatibleFormats({...initialLearning,mode:'reading'},['image','word']),['word']);
+          assert.equal(formatMaterial([],'outline').length,0);
+          EOF
+          node --experimental-strip-types format-check.mts
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/settings/format-registry.ts src/settings/format-compatibility.ts src/ExerciseSettings.tsx
+          git commit -m "Centralize format compatibility and expose unavailable exercise formats"
+          git push origin HEAD:main
