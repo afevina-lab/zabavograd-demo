@@ -1,0 +1,17 @@
+name: Confirm mathematical search release
+on:
+  push:
+    paths:
+      - '.github/workflows/task-search-math-release-20261222.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          grep -q 'function mathTasks' src/compound-task-search.ts
+          grep -q 'limitManual:true' src/compound-task-search.ts
+          git log -1 --oneline
