@@ -1,0 +1,48 @@
+name: Audit shared task architecture
+on:
+  push:
+    paths:
+      - '.github/workflows/architecture-consistency-audit-20261222.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: architecture-consistency-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Inventory independent registries and consumers
+        run: |
+          mkdir -p audit
+          git rev-parse HEAD > audit/source.txt
+          git ls-files src tests scripts > audit/files.txt
+          git grep -nEi 'silhouette|outline|noise|presentation|contentKinds|sceneView' -- src > audit/formats.txt || true
+          git grep -nEi 'additional|exclusions|queryConstraint|compatib|acceptPreset' -- src > audit/conditions.txt || true
+          git grep -nEi 'reading|foreign|language|math|composition|parity' -- src/settings src/TaskSearch.tsx src/task-presets.ts src/learning.ts > audit/task-branches.txt || true
+          git grep -nEi 'learningPool|balancedPick|sortingPools|buildTaskPresets|suggestCompoundTasks' -- src tests > audit/consumers.txt || true
+          cat > audit/acceptance.md <<'EOF'
+          # Architecture migration acceptance criteria
+          - Shared task, condition, representation, mechanic and relation registries; library is factual source.
+          - One compatibility calculation consumed by menu, search, settings, selection, preview and game.
+          - Stable visible format list with disabled reasons and bidirectional recalculation.
+          - Reading levels independent of lexical topics; distinguish explicit sound and letter conditions.
+          - Reuse task families for foreign languages only where language data and processing exist; no listening.
+          - Compact shared additional conditions and exclusions; recommendations are not silently mandatory.
+          - Mathematics uses shared conditions and exclusions, including range, crossing ten, zero, operands, geometry and patterns where supported.
+          - Sorting groups remain within compatible parent task.
+          - Remove redundant implementations only after parity tests.
+          - Test menu/search/preview/game consistency and automatic exposure of newly registered capabilities.
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: architecture-inventory
+          path: audit
+      - run: npm install --no-package-lock
+      - run: npm test
+      - run: npm run build
