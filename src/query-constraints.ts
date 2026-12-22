@@ -1,7 +1,7 @@
 import type {Word} from './material-types.ts';
 import {matchesSound,containsExcludedSound,type Learning} from './learning.ts';
 import {matchesTopicSelection} from './settings/topic-navigation.ts';
-export type QueryConstraint={kind:'and'|'or';children:QueryConstraint[]}|{kind:'not';child:QueryConstraint}|{kind:'topic';paths:string[]}|{kind:'sound'|'letter';value:string}|{kind:'syllableCount';value:number}|{kind:'coverage';children:QueryConstraint[]};
+export type QueryConstraint={kind:'and'|'or';children:QueryConstraint[]}|{kind:'not';child:QueryConstraint}|{kind:'topic';paths:string[]}|{kind:'sound'|'letter';value:string}|{kind:'structureType';value:number}|{kind:'syllableCount';value:number}|{kind:'coverage';children:QueryConstraint[]};
 export function queryMatches(w:Word,q:QueryConstraint,l:Learning):boolean{
   switch(q.kind){
     case 'and':return q.children.every(c=>queryMatches(w,c,l));
@@ -10,6 +10,7 @@ export function queryMatches(w:Word,q:QueryConstraint,l:Learning):boolean{
     case 'topic':return matchesTopicSelection(w.categories,q.paths,true);
     case 'sound':return matchesSound(w,q.value,l);
     case 'letter':return w.label.toLowerCase().includes(q.value);
+    case 'structureType':return w.type===q.value;
     case 'syllableCount':return w.syllableCount===q.value;
   }
 }

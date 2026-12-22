@@ -22,6 +22,7 @@ export function compoundTasks(query:string,words:Word[],presets:TaskPreset[],acc
  }
  const tokens=input.match(/[а-яa-z0-9]+(?:'[а-я]*)?|[(),]/gu)||[];
  if(!tokens.length)return null;
+ let exerciseBase:TaskPreset|undefined;
  let i=0,explicitMode:Learning['mode']|undefined,conditions=0;
  const topics=[...index].sort((a,b)=>b[0].length-a[0].length);
  const peek=()=>tokens[i];
@@ -34,6 +35,15 @@ export function compoundTasks(query:string,words:Word[],presets:TaskPreset[],acc
   if(peek()==='('){i++;const q=expr();if(peek()!==')')throw Error();i++;return q;}
   while(['со','с','по','слова','словами'].includes(peek()))i++;
   const t=peek();
+for(const p of presets.filter(p=>p.learning.mode==='exercise'&&accept(p)).sort((a,b)=>b.title.length-a.title.length)){
+ const parts=norm(p.title).match(/[а-яa-z0-9]+/gu)||[];
+ if(parts.length&&parts.every((v,j)=>tokens[i+j]===v)&&i+parts.length<tokens.length){
+  exerciseBase=p;i+=parts.length;return atom();
+ }
+}
+if(/^\d+$/.test(t||'')&&tokens[i+1]==='тип'){i+=2;conditions++;return {kind:'structureType',value:Number(t)};}
+if(t==='тип'&&/^\d+$/.test(tokens[i+1]||'')){i+=2;conditions++;return {kind:'structureType',value:Number(tokens[i-1])};}
+
   if(!t)throw Error();
   if(/^автоматизац|^дифференциац|^чтени/.test(t)){
    explicitMode=t.startsWith('автомат')?'automation':t.startsWith('дифф')?'differentiation':'reading';i++;return atom();
@@ -80,7 +90,15 @@ export function compoundTasks(query:string,words:Word[],presets:TaskPreset[],acc
   const p:TaskPreset={id:'compound:sorting:'+input,title:(targets.length>1?'Дифференциация':'Сортировка')+' · '+sorting.map(g=>g.name).join(' / '),description:'Группы: '+sorting.map(g=>g.name).join(' · ')+' · '+query,game,learning:targets.length?speechLearning(targets,q):lexicalLearning(q),sorting,presentation:'pictures',count:sorting.reduce((n,g)=>n+g.count,0),filters:{...defaultFilters}};
   return accept(p)?[p]:[];
  }
- if(conditions<2&&!explicitMode)return null;
+ if(exerciseBase){
+ const base:TaskPreset=exerciseBase;
+ const learning:Learning={...base.learning,queryConstraint:q};
+ const pool=learningPool(words,base.filters||defaultFilters,learning);
+ if(pool.length<3)return [];
+ const p={...base,id:'compound:exercise:'+input,title:base.title+' · '+query,learning,count:Math.min(base.count,pool.length)};
+ return accept(p)?[p]:[];
+}
+if(conditions<2&&!explicitMode)return null;
  const modes:Learning['mode'][]=targets.length>1?['differentiation']:explicitMode?[explicitMode]:[...(targets.length?['automation' as const]:[]),'reading',...(topicGroups.length?['lexical' as const]:[])];
  const titles:Partial<Record<Learning['mode'],string>>={automation:'Автоматизация',differentiation:'Дифференциация',reading:'Чтение',lexical:'Окружающий мир'};
  const result:TaskPreset[]=[];
