@@ -37,10 +37,10 @@ function mathTasks(input:string,words:Word[],presets:TaskPreset[],accept:(p:Task
   const p:TaskPreset={...template,editor:undefined,id:'compound:math:'+input,title:upperFirst(input),description:pool.length+' подходящих примеров',learning,count};
   return accept(p)?[p]:[];
  }
- if(!base||!base.learning.exercise||from!==undefined||answer||zero||target>1000)return [];
- const rest=input.slice(norm(base.title).length).replace(/(?:до|в пределах)\s*\d+/u,'').trim();
+ if(!base||!base.learning.exercise||answer||zero||target>1000)return [];
+ const rest=input.slice(norm(base.title).length).replace(/(?:от|с)\s*\d+\s*до\s*\d+|(?:до|в пределах)\s*\d+/u,'').trim();
  if(rest)return [];
- const learning:Learning={...base.learning,exercise:{...base.learning.exercise,limit:target,limitManual:true}};
+ const learning:Learning={...base.learning,exercise:{...base.learning.exercise,from,limit:target,limitManual:true}};
  const pool=learningPool(words,base.filters||defaultFilters,learning);
  if(pool.length<3)return [];
  const p:TaskPreset={...base,id:'compound:numeric:'+input,title:upperFirst(input),learning,count:Math.min(base.count,pool.length)};

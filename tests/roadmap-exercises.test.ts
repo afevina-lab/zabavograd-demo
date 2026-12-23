@@ -104,3 +104,12 @@ test('composition covers every missing part and bounded tasks keep every shown n
  for(const row of generateExerciseWords([],{task:'neighbors',game:'transformations',limit:5}))assert([...row.label.matchAll(/\d+/g)].every(m=>Number(m[0])<=5));
  const plain={...initialLearning,mode:'reading' as const,materialDifficulty:2 as const,reading:{available:[...'абвгдеёжзийклмнопрстуфхцчшщъыьэюя'],required:[],min:2,max:30,excludeClusters:false,withoutConsonantChanges:true}};assert.equal(matchesReading(word('мягкий',["м'",'а','х',"к'",'и',"й'"]),plain),false);
 });
+test('numeric exercise ranges constrain every generated and displayed number',()=>{
+ const composition=generateExerciseWords([],{task:'composition',game:'matching',from:5,limit:7});
+ assert.deepEqual(new Set(composition.map(row=>row.exercise?.prompt.kind==='composition'&&row.exercise.prompt.whole)),new Set([5,6,7]));
+ const neighbors=generateExerciseWords([],{task:'neighbors',game:'transformations',from:5,limit:9});
+ assert(neighbors.length);assert(neighbors.every(row=>[...row.label.matchAll(/\d+/g)].every(match=>Number(match[0])>=5&&Number(match[0])<=9)));
+ const comparisons=generateExerciseWords([],{task:'comparison',game:'transformations',from:5,limit:9});
+ assert(comparisons.length);assert(comparisons.every(row=>{const prompt=row.exercise?.prompt;return prompt?.kind==='comparison'&&prompt.left>=5&&prompt.right>=5&&prompt.left<=9&&prompt.right<=9}));
+ assert.deepEqual(generateExerciseWords([],{task:'parity',game:'sorting',from:5,limit:9}).map(row=>Number(row.label)).sort((a,b)=>a-b),[5,6,7,8,9]);
+});

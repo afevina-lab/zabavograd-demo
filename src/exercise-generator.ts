@@ -44,7 +44,10 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
  const needsPictures=o.task==='number-quantity'||o.task==='comparison'&&o.quantityPictures;
  const byId=new Map<string,Word>(numeric?[]:universe.map(w=>[w.id,w]));
  const source=numeric&&!needsPictures?[]:words.filter(w=>!w.speechName&&!w.aliasOf&&!w.dataDisputed&&!w.exercise&&(o.presentation!=='image'||!!w.variants?.length||['figure-name','tool-action'].includes(o.task))).map(w=>eligibleMaterial(w,policy)).filter((w):w is Word=>!!w);
- const result:Word[]=[],limit=Math.max(o.task==='number-quantity'?1:2,Math.min(o.task==='number-quantity'&&o.game==='matching'?10:['composition','number-quantity'].includes(o.task)?20:1000,o.limit??(o.task==='composition'?7:10))),seed=o.seed??0;
+ const minimum=o.task==='composition'?2:1;
+ const limit=Math.max(minimum,Math.min(o.task==='number-quantity'&&o.game==='matching'?10:['composition','number-quantity'].includes(o.task)?20:1000,o.limit??(o.task==='composition'?7:10)));
+ const from=Math.max(minimum,Math.min(limit,o.from??(o.task==='composition'?limit:minimum)));
+ const result:Word[]=[],seed=o.seed??0;
  // Never generate an answer based on quantities that the renderer would truncate.
  if(o.task==='comparison'&&o.quantityPictures&&limit>MAX_QUANTITY_ITEMS)return [];
  const add=(w:Word,p:Display,r:Display,suffix='',expected?:boolean,members:Word[]=[])=>{const checked=combineMaterial(w,members,policy);if(checked)result.push(entry(o.task,w.id+suffix,p,r,checked,expected));};
@@ -59,12 +62,12 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
     examples.set(pictures[index].variants[0].src,index);
    }
   }
-  for(let n=o.task==='composition'?limit:1;n<=limit;n++){
+  for(let n=o.task==='neighbors'?Math.max(from+1,2):from;n<=limit;n++){
    const w={...base(String(n)),mathBand:(o.task==='composition'?(n<=3?1:n<=5?2:n<=7?3:n<=9?4:5):o.task==='number-quantity'?(n<=3?1:n<=5?2:n<=7?3:n<=10?4:5):n<=5?1:n<=10?2:n<=20?3:n<=100?4:5) as 1|2|3|4|5};
    if(o.task==='composition'){
     for(let a=1;a<n;a++){
      if(o.game==='conveyor'){
-      for(const valid of [true,false]){const b=n-a+(valid?0:1),expected=a+b===(o.limit??7);add(w,{kind:'composition',whole:null,parts:[a,b]},text(expected?'Да':'Нет'),':'+a+':'+b,expected);}
+      for(const valid of [true,false]){const b=n-a+(valid?0:1),expected=a+b===n;add(w,{kind:'composition',whole:null,parts:[a,b]},text(expected?'Да':'Нет'),':'+a+':'+b,expected);}
      }else{const missing=(a+seed)%2;add(w,{kind:'composition',whole:n,parts:missing?[n-a,null]:[null,n-a]},text(String(a)),':'+a);}
     }
    }
@@ -81,7 +84,7 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
      add(w,q,text(String(n)),':'+index);
     }
    }else if(o.task==='number-quantity'&&pictures.length&&n<=20){const q=quantity(n);const reverse=o.game==='matching'&&!!o.reverse;add(w,reverse?text(String(n)):q,reverse?q:text(String(n)));}
-   if(o.task==='comparison')for(const other of [Math.max(0,n-1),n,n+1].filter(value=>value<=limit)){
+   if(o.task==='comparison')for(const other of [Math.max(from,n-1),n,n+1].filter(value=>value>=from&&value<=limit)){
     if(o.quantityPictures&&!pictures.length)continue;
     const sign=n<other?'<':n>other?'>':'=';
     // Both the comparison and its answer remain explicit; NO is never inferred from a missing fact.

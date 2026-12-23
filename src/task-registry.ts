@@ -16,7 +16,7 @@ function presentations(id:string):ExercisePresentation[]{
  if(id==='cases')return ['word'];
  return ['word','image'];
 }
-const task=(id:string,module:string,category:string,title:string,tags:string[],requires:string[]=[],status:ExerciseTask['status']='available'):ExerciseTask=>({id,module,category,title,games:engines(id,tags),requires,status,materialParameters:['categoryPaths','sourceId'],assignmentParameters:['target','sound','level','limit','reverse'],displayParameters:['presentation','captions','quantityPictures','heterogeneous'],presentations:presentations(id),answerCheck:'explicit-target'});
+const task=(id:string,module:string,category:string,title:string,tags:string[],requires:string[]=[],status:ExerciseTask['status']='available'):ExerciseTask=>({id,module,category,title,games:engines(id,tags),requires,status,materialParameters:['categoryPaths','sourceId'],assignmentParameters:['target','sound','level','from','limit','reverse'],displayParameters:['presentation','captions','quantityPictures','heterogeneous'],presentations:presentations(id),answerCheck:'explicit-target'});
 /** One stable task ID; topics are material parameters, and games are compatibility. */
 export const exerciseTasks:ExerciseTask[]=[
  task('sound-analysis','Фонематические процессы','Звуковой анализ','Звуковой анализ',['Однозначное соответствие','Классификация','Воспроизведение'],['phonemes']),
@@ -77,7 +77,7 @@ export function exerciseRuleTitle(o?:ExerciseOptions):string{
  if(!o)return 'Упражнение';
  const sound=o.sound?.toUpperCase();
  if(o.task==='sound-presence'&&sound)return 'Есть ли звук ['+sound+']'+(o.place&&isBinaryGame(o.game)?' '+({start:'в начале',middle:'в середине',end:'в конце'}[o.place])+' слова':'')+'?';
- if(o.task==='composition')return 'Состав числа '+(o.limit??7);
+ if(o.task==='composition')return 'Состав числа '+(o.from!==undefined&&o.from!==(o.limit??7)?o.from+'–':'')+(o.limit??7);
  if(o.task==='figure-rule')return geometryRules[o.geometry||'four'];
  if(o.task==='comparison')return 'Верно ли сравнение?';
  const title=taskById(o.task)?.title||'Упражнение';

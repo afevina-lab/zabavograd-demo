@@ -27,12 +27,17 @@ export async function verifyTaskGateways(api){
  await button('Грамота и чтение');await button('Чтение');await button('Без темы');await picker('Выбор букв','.v-inline-letter-editor');await root();
  await button('Математика');await button('Арифметические действия');await materialChoices('Умножение',3);await materialChoices('Деление',4);await until("!!document.querySelector('.math-settings')");assert(await evaluate("[...document.querySelectorAll('.math-settings .v-choice')].filter(e=>['Сложение','Вычитание','Умножение','Деление'].includes(e.textContent)).length===4"));
  await cmd('Page.navigate',{url:origin+'?game=matching'});await initialSettings(api);await evaluate("document.querySelector('.v-task-trigger').click()");await until("document.querySelectorAll('.v-task-tile').length===8");await button('Математика');await button('Состав числа');
- const slider='input[type=range][aria-label="Состав числа"]';
- await until('!!document.querySelector('+JSON.stringify(slider)+')');
+ const compositionRange='[role=group][aria-label="Состав числа от–до"]';
+ const compositionFrom=compositionRange+' input[aria-label="Состав числа от–до: от"]';
+ const compositionTo=compositionRange+' input[aria-label="Состав числа от–до: до"]';
+ await until('!!document.querySelector('+JSON.stringify(compositionTo)+')');
  assert(await evaluate("!document.querySelector('.exercise-settings input[type=number]')"),'Composition must use a slider only');
- await evaluate('document.querySelector('+JSON.stringify(slider)+').focus()');
+ await evaluate('document.querySelector('+JSON.stringify(compositionFrom)+').focus()');
+ for(const type of ['keyDown','keyUp'])await cmd('Input.dispatchKeyEvent',{type,key:'Home'});
+ for(let i=0;i<3;i++)for(const type of ['keyDown','keyUp'])await cmd('Input.dispatchKeyEvent',{type,key:'ArrowRight'});
+ await evaluate('document.querySelector('+JSON.stringify(compositionTo)+').focus()');
  for(const type of ['keyDown','keyUp'])await cmd('Input.dispatchKeyEvent',{type,key:'End'});
- await until('document.querySelector('+JSON.stringify(slider)+').getAttribute("aria-valuetext")==="20"');
+ await until('document.querySelector('+JSON.stringify(compositionFrom)+').getAttribute("aria-valuetext")==="От 5"&&document.querySelector('+JSON.stringify(compositionTo)+').getAttribute("aria-valuetext")==="До 20"');
  // Number/quantity remains symmetric in memory and directional only in matching.
  const pickQuantity=async game=>{
   await cmd('Page.navigate',{url:origin+'?game='+game});await initialSettings(api);await evaluate("document.querySelector('.v-task-trigger').click()");await until("document.querySelectorAll('.v-task-tile').length===8");
@@ -40,15 +45,15 @@ export async function verifyTaskGateways(api){
   await cmd('Input.insertText',{text:'Число — количество'});
   await until("[...document.querySelectorAll('.v-task-suggestions button strong')].some(e=>e.textContent==='Число — количество')");
   await evaluate("[...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent==='Число — количество').click()");
-  await until("!!document.querySelector('.exercise-settings input[type=range][aria-label=\"Числа до\"]')");
+  await until("!!document.querySelector('.exercise-settings [role=group][aria-label=\"Числа от–до\"]')");
  };
  await pickQuantity('memory');
  assert(await evaluate("!document.querySelector('[aria-label=\"Направление задания\"]')&&!document.querySelector('.exercise-settings').textContent.includes('Обратное направление')"));
  await pickQuantity('matching');
- const quantitySlider='input[type=range][aria-label="Числа до"]';
+ const quantitySlider='input[type=range][aria-label="Числа от–до: до"]';
  await evaluate('document.querySelector('+JSON.stringify(quantitySlider)+').focus()');
  for(const type of ['keyDown','keyUp'])await cmd('Input.dispatchKeyEvent',{type,key:'End'});
- await until('document.querySelector('+JSON.stringify(quantitySlider)+').getAttribute("aria-valuetext")==="10"');
+ await until('document.querySelector('+JSON.stringify(quantitySlider)+').getAttribute("aria-valuetext")==="До 10"');
  await evaluate("[...document.querySelectorAll('[aria-label=\"Направление задания\"] button')].find(e=>e.textContent==='Число → количество').click()");
  assert(await evaluate("document.querySelector('[aria-label=\"Направление задания\"] button[aria-pressed=true]').textContent==='Число → количество'"));
  // In a generated pair, both visible selectors must describe their own

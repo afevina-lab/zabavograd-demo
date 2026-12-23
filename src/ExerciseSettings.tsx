@@ -8,7 +8,7 @@ import {requestLibrary} from './useLibrary.ts';
 import {libraryMaskForLearning} from './library-requirements.ts';
 import {MAX_QUANTITY_ITEMS} from './quantity-layout.ts';
 import {effectiveExerciseLimit,MATH_STOPS} from './math-material.ts';
-import {QuantitySlider} from './QuantitySlider.tsx';
+import {RangeSlider} from './design-system/RangeSlider.tsx';
 import {ToggleGroup} from './visual/primitives/ToggleGroup.tsx';
 import {useEffect,useMemo} from 'react';
 import {GameSelect} from './GameSelect.tsx';
@@ -55,7 +55,7 @@ export function ExerciseSettings({words,f=defaultFilters,l,setL,game,groupIndex=
  },[words,game,o.task,o.sound,o.presentation,l.categoryPaths,l.categoryPathsExact]);
  const modules=[...new Set(tasks.map(t=>t.module))],task=taskById(o.task);
  const soundOptions=useMemo(()=>o.task==='voiced-voiceless'?['б','в','г','д','ж','з']:o.task==='hard-soft'?[...'бвгдзклмнпрстфх']:o.task==='sound-presence'||o.task==='sound-analysis'&&o.level==='positions'?[...new Set(words.flatMap(w=>w.phonemes||[]))].sort((a,b)=>a.localeCompare(b,'ru')):[],[words,o.task,o.level]);
- const numericMax=o.task==='number-quantity'?(game==='matching'?10:20):o.task==='composition'?20:1000,numericMin=o.task==='number-quantity'?1:2;
+ const numericMax=o.task==='number-quantity'?(game==='matching'?10:20):o.task==='composition'?20:1000,numericMin=o.task==='composition'?2:1;
  return <div className="exercise-settings">
  {allowTaskSelection&&<GameSelect label="Упражнение" value={o.task} onChange={id=>setL({...l,categoryPaths:undefined,exercise:{...(exercisePresetOptions(words,id,game)||{task:id,game,level:'positions'}),seed:Date.now()%997}})}>{modules.map(module=><optgroup label={module} key={module}>{tasks.filter(t=>t.module===module).map(t=><option key={t.id} value={t.id}>{t.title}</option>)}</optgroup>)}</GameSelect>}
  {o.task&&!compatibleTask(o.task,game)&&<p role="status">Сохранённое упражнение не подходит этой игре. Выберите другое.</p>}
@@ -67,7 +67,7 @@ export function ExerciseSettings({words,f=defaultFilters,l,setL,game,groupIndex=
  {(['sound-presence','hard-soft','voiced-voiceless'].includes(o.task)||o.task==='sound-analysis'&&o.level==='positions')&&<GameSelect label="Целевой звук" value={o.sound||'с'} onChange={sound=>update({sound,target:undefined,place:undefined})}>{soundOptions.map(s=><option key={s} value={s}>{s.toUpperCase()}</option>)}</GameSelect>}
  {o.task==='vowel-consonant'&&<Choice label="Включить гласные второго ряда" checked={!!o.includeIotated} onChange={includeIotated=>update({includeIotated})}/>}
  {o.task==='gender'&&<><GameSelect label="Отображение" value={o.genderDisplay||'gender'} onChange={genderDisplay=>update({genderDisplay:genderDisplay as ExerciseOptions['genderDisplay'],target:undefined})}><option value="gender">Род</option><option value="possessive">Мой, моя, моё, мои</option></GameSelect>{o.genderDisplay==='possessive'&&<Choice label="Включить множественное число" checked={!!o.includePlural} onChange={includePlural=>update({includePlural})}/>}</>}
- {conditionAvailable(l,'range')&&<QuantitySlider sliderOnly label={o.task==='composition'?'Состав числа':'Числа до'} min={numericMin} max={numericMax} values={MATH_STOPS} value={Math.max(numericMin,Math.min(numericMax,o.limit??10))} onChange={limit=>update({limit,limitManual:true,target:undefined})}/>}
+ {conditionAvailable(l,'range')&&<RangeSlider label={o.task==='composition'?'Состав числа от–до':'Числа от–до'} min={numericMin} max={numericMax} values={MATH_STOPS.filter(value=>value>=numericMin&&value<=numericMax)} from={Math.max(numericMin,Math.min(numericMax,o.from??(o.task==='composition'?o.limit??7:numericMin)))} to={Math.max(numericMin,Math.min(numericMax,o.limit??10))} onChange={(from,limit)=>update({from,limit,limitManual:true,target:undefined})}/>}
  {o.task==='number-quantity'&&<Choice label="Разные предметы в группе" checked={!!o.heterogeneous} onChange={heterogeneous=>update({heterogeneous})}/>}
  {o.task==='comparison'&&o.quantityPictures&&(o.limit??0)>MAX_QUANTITY_ITEMS&&<p role="status">Количество предметов отображается до {MAX_QUANTITY_ITEMS}. Уменьшите диапазон или выберите число.</p>}
  {o.task==='translation'&&<><GameSelect label="Язык" value={o.language||'en'} onChange={language=>update({language:language as ExerciseOptions['language']})}><option value="en">Английский</option><option value="fr">Французский</option><option value="de">Немецкий</option><option value="es">Испанский</option></GameSelect><Choice label="С артиклем" checked={!!o.article} onChange={article=>update({article})}/></>}
