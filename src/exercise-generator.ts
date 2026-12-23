@@ -84,7 +84,7 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
      add(w,q,text(String(n)),':'+index);
     }
    }else if(o.task==='number-quantity'&&pictures.length&&n<=20){const q=quantity(n);const reverse=o.game==='matching'&&!!o.reverse;add(w,reverse?text(String(n)):q,reverse?q:text(String(n)));}
-   if(o.task==='comparison')for(const other of [Math.max(from,n-1),n,n+1].filter(value=>value>=from&&value<=limit)){
+   if(o.task==='comparison')for(const other of [n-1,n,n+1].filter(value=>value>=from&&value<=limit)){
     if(o.quantityPictures&&!pictures.length)continue;
     const sign=n<other?'<':n>other?'>':'=';
     // Both the comparison and its answer remain explicit; NO is never inferred from a missing fact.

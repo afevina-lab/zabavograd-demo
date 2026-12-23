@@ -4,7 +4,7 @@ import {generateExerciseWords,availableExerciseTasks,countedPhrase} from '../src
 import {compatibleTask,exerciseTasks} from '../src/task-registry.ts';
 import {matchesReading} from '../src/reading.ts';
 import {defaultFilters} from '../src/model.ts';
-import {initialLearning,learningPool} from '../src/learning.ts';
+import {initialLearning,learningPool,balancedPick} from '../src/learning.ts';
 import {pairCamera} from '../src/memory-camera.ts';
 import {quantityLayout} from '../src/quantity-layout.ts';
 import {makeSorting} from '../src/sorting.ts';
@@ -112,4 +112,20 @@ test('numeric exercise ranges constrain every generated and displayed number',()
  const comparisons=generateExerciseWords([],{task:'comparison',game:'transformations',from:5,limit:9});
  assert(comparisons.length);assert(comparisons.every(row=>{const prompt=row.exercise?.prompt;return prompt?.kind==='comparison'&&prompt.left>=5&&prompt.right>=5&&prompt.left<=9&&prompt.right<=9}));
  assert.deepEqual(generateExerciseWords([],{task:'parity',game:'sorting',from:5,limit:9}).map(row=>Number(row.label)).sort((a,b)=>a-b),[5,6,7,8,9]);
+});
+
+// At the lower bound the left neighbour does not exist. Repeating n there
+// creates duplicate IDs and causes balancedPick to reject the whole deck.
+test('conveyor comparison has unique cards and supports actual balanced selection',()=>{
+ for(const from of [1,5,7]){
+  const learning={...initialLearning,mode:'exercise' as const,exercise:{task:'comparison',game:'conveyor' as const,from,limit:7,limitManual:true}};
+  const rows=learningPool([],defaultFilters,learning);
+  assert(rows.some(w=>w.exercise?.expected===true));
+  assert(rows.some(w=>w.exercise?.expected===false));
+  assert.equal(new Set(rows.map(w=>w.id)).size,rows.length);
+  for(const expected of [true,false]){
+   const pool=rows.filter(w=>w.exercise?.expected===expected);
+   assert.equal(balancedPick(pool,Math.min(4,pool.length),learning).length,Math.min(4,pool.length));
+  }
+ }
 });
