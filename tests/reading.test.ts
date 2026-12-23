@@ -2,8 +2,23 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {initialLearning,learningPool} from '../src/learning.ts';
 import {defaultFilters,type Word} from '../src/model.ts';
-import {generateCombinations,effectivePatterns,compatibleMemoryMode,divideIntoSyllables,readingLabel} from '../src/reading.ts';
+import {generateCombinations,effectivePatterns,compatibleMemoryMode,divideIntoSyllables,readingLabel,readingFace,readingOptions} from '../src/reading.ts';
+import {displayDescriptor} from '../src/settings/format-registry.ts';
 const word=(label:string):Word=>({id:label,label,topic:null,subcategory:null,position:'',type:null,opposition:[],weight:100,images:0});
+test('generated letters and syllables retain their unit in the reading face',()=>{
+ const learning={...initialLearning,mode:'reading' as const,contentKinds:['letters','syllables'] as ('letters'|'syllables')[],syllablePatterns:['CV' as const]};
+ const rows=learningPool([],defaultFilters,learning);
+ for(const [kind,unit] of [['letters','letter'],['syllables','syllable']] as const){
+  const row=rows.find(w=>w.materialKind===kind);
+  assert(row);
+  assert.deepEqual(displayDescriptor(readingFace(row.label,learning,row)),{unit,format:'word',variant:'plain'});
+ }
+ const split=readingFace('молоко',{...learning,reading:{...readingOptions(learning),splitSyllables:true}});
+ assert.equal(split.text,'МО-ЛО-КО');
+ assert.deepEqual(displayDescriptor(split),{unit:'word',format:'word',variant:'syllable-split'});
+ const plain=readingFace('молоко',{...learning,reading:{...readingOptions(learning),splitSyllables:false}});
+ assert.deepEqual(displayDescriptor(plain),{unit:'word',format:'word',variant:'plain'});
+});
 test('reading uses letters and requires all selected letters',()=>{
  const l={...initialLearning,mode:'reading' as const,reading:{available:[...'котсыр'],required:['к','о'],min:3,max:3}};
  assert.deepEqual(learningPool(['кот','ток','сыр','крот'].map(word),defaultFilters,l).map(w=>w.label),['кот','ток']);

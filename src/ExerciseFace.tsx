@@ -2,7 +2,7 @@ import {FitCopy} from './visual/primitives/FitCopy.tsx';
 import {CardArtwork} from './CardArtwork.tsx';
 import {quantityLayout} from './quantity-layout.ts';
 import {displayText} from './exercise-generator.ts';
-import {resolveExerciseFace} from './settings/format-registry.ts';
+import {materialFaceAttributes,resolveExerciseFace} from './settings/format-registry.ts';
 import type {Display} from './exercise-types.ts';
 import type {Word} from './material-types.ts';
 export function TaskDisplay({display:d}:{display:Display}){
@@ -26,6 +26,5 @@ export function TaskDisplay({display:d}:{display:Display}){
 export function ExerciseFace({word,answer=false}:{word:Word;answer?:boolean}){
  const face=resolveExerciseFace(word,answer);
  if(!face)return <span>{answer?word.answer||word.label:word.label}</span>;
- const {unit,format,variant}=face.descriptor;
- return <div className="exercise-face" data-task={face.task} data-material-unit={unit} data-material-format={format} data-material-variant={variant}><TaskDisplay display={face.display}/></div>;
+ return <div className="exercise-face" data-task={face.task} {...materialFaceAttributes(face.descriptor)}><TaskDisplay display={face.display}/></div>;
 }

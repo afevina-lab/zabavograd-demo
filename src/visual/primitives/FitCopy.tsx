@@ -1,5 +1,6 @@
 import {TYPE_POLICY} from '../foundation/typography.ts';
 import {useLayoutEffect,useRef,type ReactNode} from 'react';
+import {materialFaceAttributes,type DisplayDescriptor} from '../../settings/format-registry.ts';
 
 const measured=new WeakMap<HTMLElement,Map<string,{size:number;viewport:string}>>();
 function synchronize(outer:HTMLElement,inner:HTMLElement,best:number){
@@ -11,7 +12,7 @@ function synchronize(outer:HTMLElement,inner:HTMLElement,best:number){
  for(const peer of stage.querySelectorAll<HTMLElement>('[data-fit-group]'))if(peer.dataset.fitGroup===key){const text=peer.firstElementChild as HTMLElement|null;if(text)text.style.fontSize=size+'px'}
 }
 /** Fit the actual word list into two lines. Default to 18px, shrink only when needed. */
-export function FitCopy({children,game=false,nowrap=false,classNames}:{children:ReactNode;game?:boolean;nowrap?:boolean;classNames?:{root:string;text:string}}){
+export function FitCopy({children,game=false,nowrap=false,classNames,material}:{children:ReactNode;game?:boolean;nowrap?:boolean;classNames?:{root:string;text:string};material?:DisplayDescriptor}){
  classNames??=game?{root:'v-game-copy',text:'v-game-copy-text'}:{root:'v-fit-copy',text:'v-fit-copy-text'};
  const well=useRef<HTMLDivElement>(null),text=useRef<HTMLDivElement>(null);
  useLayoutEffect(()=>{
@@ -49,7 +50,7 @@ export function FitCopy({children,game=false,nowrap=false,classNames}:{children:
   document.fonts?.ready.then(()=>{if(active)schedule()});
   return ()=>{active=false;cancelAnimationFrame(frame);observer.disconnect()};
  },[children,game,nowrap]);
- return <div className={classNames.root} ref={well}><div className={classNames.text} ref={text}>{children}</div></div>;
+ return <div className={classNames.root} ref={well} {...(material&&materialFaceAttributes(material))}><div className={classNames.text} ref={text}>{children}</div></div>;
 }
 
 

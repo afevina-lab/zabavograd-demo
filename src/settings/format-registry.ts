@@ -84,7 +84,7 @@ export function displayVariant(display:Display):RepresentationVariant{
  switch(display.kind){
   case 'text':{
    const unit=displayUnit(display);
-   return unit==='number'?'numeral':unit==='expression'?'expression':'plain';
+   return unit==='number'?'numeral':unit==='expression'?'expression':display.variant??'plain';
   }
   case 'image':return 'image';
   case 'sounds':return display.level;
@@ -99,6 +99,9 @@ export type DisplayDescriptor={unit:MaterialUnit;format:FormatId;variant:Represe
 /** Canonical description consumed by preview and game renderers. */
 export function displayDescriptor(display:Display):DisplayDescriptor{
  return {unit:displayUnit(display),format:displayFormat(display),variant:displayVariant(display)};
+}
+export function materialFaceAttributes({unit,format,variant}:DisplayDescriptor){
+ return {'data-material-unit':unit,'data-material-format':format,'data-material-variant':variant};
 }
 export function resolveExerciseFace(word:Word|undefined,answer=false){
  const e=word?.exercise;

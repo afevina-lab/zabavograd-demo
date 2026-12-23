@@ -14,7 +14,8 @@ import {useMaterialOmissions} from './design-system/useMaterialOmissions.ts';
 import {viewOption,formatViews,fixedFormatViews} from './visual/compositions/SamplePicker.tsx';
 import {compatibleFormatOptions} from './settings/format-compatibility.ts';
 import {basicFaceFormats,formatMaterial} from './settings/format-registry.ts';
-import {requiresTextMaterial,readingLabel} from './reading.ts';
+import {requiresTextMaterial,readingFace} from './reading.ts';
+import {displayDescriptor,materialFaceAttributes} from './settings/format-registry.ts';
 import {RoundProgress} from './visual/compositions/RoundStatus.tsx';
 import {GameSample} from './visual/compositions/GameSample.tsx';
 import {useMemo,useState} from 'react';
@@ -45,8 +46,8 @@ import {generateSudoku,findSudokuLastGap,canPlaceSudoku,isSudokuComplete,sudokuB
 const difficulties:Record<SudokuDifficulty,string>={easy:'Простой',medium:'Средний',hard:'Посложнее'};
 const cellCount=(grid:number[][])=>grid.flat().filter(Boolean).length;
 function MaterialSymbol({word,pictures,learning,caption=false}:{word:Word;pictures:boolean;learning:Learning;caption?:boolean}){
- const label=readingLabel(word.label,learning);
- return pictures&&word.variants?.[0]?<><CardArtwork image={word.variants[0]} label={word.label}/>{caption&&<small><FitCopy game>{label}</FitCopy></small>}</>:<span className="sudoku-symbol-text">{label}</span>;
+ const face=readingFace(word.label,learning,word);
+ return pictures&&word.variants?.[0]?<><CardArtwork image={word.variants[0]} label={word.label}/>{caption&&<small><FitCopy game>{face.text}</FitCopy></small>}</>:<span className="sudoku-symbol-text" {...materialFaceAttributes(displayDescriptor(face))}>{face.text}</span>;
 }
 export function Sudoku(){
  const[theme,setTheme]=useTheme(),{words:allWords,error:libraryError}=useLibrary();

@@ -1,6 +1,6 @@
 import {materialLevel,readingLengths,readingPatternBands,difficultyShares} from './material-difficulty-profile.ts';
 import {readingPhenomena} from './reading-phenomena.ts';
-import type {Word,MemoryMode} from './material-types.ts';
+import type {TextDisplay,Word,MemoryMode} from './material-types.ts';
 import type {Learning} from './learning.ts';
 
 export const vowels=[...'аеёиоуыэюя'];
@@ -177,4 +177,10 @@ export function readingLabel(text:string,l:Learning):string{
  const upper=text.toLocaleUpperCase('ru');
  if(!readingOptions(l).splitSyllables)return upper;
  return upper.replace(/[А-ЯЁ\u0301]+/g,divideIntoSyllables);
+}
+export function readingFace(text:string,l:Learning,word?:Pick<Word,'materialKind'>):TextDisplay{
+ const label=readingLabel(text,l);
+ const unit=word?.materialKind==='letters'?'letter':word?.materialKind==='syllables'?'syllable':undefined;
+ const split=label!==text&&label!==text.toLocaleUpperCase('ru');
+ return {kind:'text',text:label,unit,variant:split?'syllable-split':undefined};
 }
