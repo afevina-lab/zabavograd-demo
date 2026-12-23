@@ -6,14 +6,15 @@ export async function verifyMaze(api,{mode='rule',level=3}={}){
  await until("document.querySelectorAll('[data-maze-cell]').length>0");
  const count=await evaluate("document.querySelectorAll('[data-maze-cell]').length"),ranges=[[12,12],[16,16],[24,24],[25,25],[45,45]];
  assert(count>=ranges[level-1][0]&&count<=ranges[level-1][1],'Maze cell count must match selected difficulty');
- const shortSide=await evaluate("Math.min(new Set([...document.querySelectorAll('[data-maze-cell]')].map(e=>e.style.gridRow)).size,new Set([...document.querySelectorAll('[data-maze-cell]')].map(e=>e.style.gridColumn)).size)");assert(shortSide>=(level===1?3:4),'Maze short side does not match difficulty');
+ const shortSide=await evaluate("Math.min(new Set([...document.querySelectorAll('[data-maze-cell]')].map(e=>e.getBoundingClientRect().top)).size,new Set([...document.querySelectorAll('[data-maze-cell]')].map(e=>e.getBoundingClientRect().left)).size)");assert(shortSide>=(level===1?3:4),'Maze short side does not match difficulty');
  assert(await evaluate("document.documentElement.scrollWidth<=innerWidth+2"),'Maze overflows viewport');
  assert(await evaluate("[...document.querySelectorAll('[data-maze-cell]')].every(e=>e.offsetWidth>=44)"),'Maze cells must remain usable');
  await evaluate("document.querySelector('button[aria-label=Пауза]').click()");await until("!!document.querySelector('.overlay button[aria-label=Продолжить]')");
  await evaluate("document.querySelector('.overlay button[aria-label=Продолжить]').click()");await until("!document.querySelector('.overlay')");
  const commands=mode==='arrows'?await evaluate("[...document.querySelectorAll('[data-command-target]')].map(e=>Number(e.dataset.commandTarget))"):[];
  if(mode==='arrows'){assert(commands.length>0,'Arrow route must be displayed');assert.equal(commands.at(-1),count-1,'Route must finish at opposite corner');}
- const cells=await evaluate("[...document.querySelectorAll('[data-maze-cell]')].map(e=>({i:Number(e.dataset.mazeCell),r:Number(e.style.gridRow)-1,c:Number(e.style.gridColumn)-1,label:e.getAttribute('aria-label')?.split(': ').slice(1).join(': ')}))");
+ const cells=await evaluate("(()=>{const grid=document.querySelector('.v-maze-grid').getBoundingClientRect();return [...document.querySelectorAll('[data-maze-cell]')].map(e=>{const b=e.getBoundingClientRect();return {i:Number(e.dataset.mazeCell),r:Number(e.dataset.mazeRow),c:Number(e.dataset.mazeColumn),label:e.getAttribute('aria-label')?.split(': ').slice(1).join(': '),aligned:Math.abs(b.left-grid.left-Number(e.dataset.mazeColumn)*(b.width+2))<2&&Math.abs(b.top-grid.top-Number(e.dataset.mazeRow)*(b.height+2))<2&&b.right<=grid.right+2&&b.bottom<=grid.bottom+2}})})()");
+ assert(cells.every(cell=>cell.aligned),'Rendered maze cells must match their logical positions and stay inside the field');
  const geometry=()=>evaluate("(()=>{const r=document.querySelector('.v-maze-grid').getBoundingClientRect();return [r.x,r.y,r.width,r.height]})()");
  const before=await geometry();
  const assertStable=async()=>{const after=await geometry();assert(after.every((v,i)=>Math.abs(v-before[i])<2),'Maze grid moved after an answer '+JSON.stringify({before,after}));};

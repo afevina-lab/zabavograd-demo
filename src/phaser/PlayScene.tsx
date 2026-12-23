@@ -1,4 +1,4 @@
-import {useEffect,useRef,useState,type ReactNode} from 'react';
+import {useEffect,useLayoutEffect,useRef,useState,type ReactNode} from 'react';
 import {createPortal} from 'react-dom';
 
 type Runtime={
@@ -10,6 +10,22 @@ export function usePlayScene(key:string,frame:(ms:number)=>void=()=>{}){
  const current=useRef<Runtime>({key,frame,dispatch:null});
  current.current.frame=frame;
  return current.current;
+}
+/** Read the board slot and publish geometry through the active scene. */
+export function usePlayLayout<T>(runtime:Runtime,layout:(width:number,height:number)=>T){
+ const [element,setElement]=useState<HTMLDivElement|null>(null);
+ const [result,setResult]=useState<{element:HTMLDivElement;layout:typeof layout;geometry:T}>();
+ useLayoutEffect(()=>{
+  if(!element)return;
+  const update=()=>runtime.dispatch?.(()=>setResult({
+   element,layout,geometry:layout(element.clientWidth,element.clientHeight)
+  }));
+  const observer=new ResizeObserver(update);
+  observer.observe(element);
+  update();
+  return ()=>observer.disconnect();
+ },[runtime,element,layout]);
+ return {setElement,geometry:result?.element===element&&result.layout===layout?result.geometry:undefined};
 }
 
 /** Preserve a partially elapsed turn when the teacher pauses the scene. */

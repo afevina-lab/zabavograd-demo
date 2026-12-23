@@ -1,6 +1,23 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {adjacent,createMaze,initialMaze,mazeDimensions,mazePosition,mazeDirection,mazeDirectionLabel,generateMazeRoute,moveMaze,MAZE_CELL_RANGES,MAZE_SEGMENT_WEIGHTS,MAZE_GRIDS,fixedMazeDimensions,type MazeMode,type MazeArrowPresentation} from '../src/maze.ts';
+import {adjacent,createMaze,initialMaze,mazeDimensions,mazePosition,mazeCellBoxes,mazeDirection,mazeDirectionLabel,generateMazeRoute,moveMaze,MAZE_CELL_RANGES,MAZE_SEGMENT_WEIGHTS,MAZE_GRIDS,fixedMazeDimensions,type MazeMode,type MazeArrowPresentation} from '../src/maze.ts';
+
+test('scene cell boxes follow logical indices after rotation and resize',()=>{
+ const dim=fixedMazeDimensions('6x4');
+ for(const [vertical,width,height] of [[false,610,406],[true,406,610],[true,326,490]] as const){
+  const boxes=mazeCellBoxes(dim,vertical,width,height);
+  assert.equal(boxes.length,24);
+  for(const [i,{style,row,column}] of boxes.entries()){
+   assert.deepEqual({row,column},mazePosition(i,dim.columns,vertical));
+   assert.equal(style.left,column*(style.width+2));
+   assert.equal(style.top,row*(style.height+2));
+   if(i)assert(adjacent(i,i-1,dim)===(i%dim.columns!==0));
+  }
+  const last=boxes.at(-1)!.style;
+  assert(Math.abs(last.left+last.width-width)<1e-8);
+  assert(Math.abs(last.top+last.height-height)<1e-8);
+ }
+});
 function seeded(n:number){return ()=>{n=(n+0x6D2B79F5)|0;let t=Math.imul(n^n>>>15,1|n);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
 test('grid count, minimum short side and orientation fit all levels',()=>{
  for(let level=1;level<=5;level++)for(const [width,height] of [[1920,1080],[390,844],[844,390],[1440,900]]){
