@@ -83,8 +83,15 @@ export async function verifyWordGames(api){
   if(game==='sudoku'){
    await until("!!document.querySelector('[data-play-scene=sudoku] .sudoku-choice')");
    const empty='.sudoku-cell[data-sudoku-target]';
+   await until("document.querySelectorAll('.sudoku-cell').length===9");
+   assert(await evaluate("(()=>{const grid=document.querySelector('.sudoku-grid'),r=grid.getBoundingClientRect();return [...grid.querySelectorAll('.sudoku-cell')].every((e,i)=>{const b=e.getBoundingClientRect();return Math.abs(b.left-r.left-grid.clientLeft-i%3*grid.clientWidth/3)<1&&Math.abs(b.top-r.top-grid.clientTop-Math.floor(i/3)*grid.clientHeight/3)<1&&Math.abs(b.width-grid.clientWidth/3)<1&&Math.abs(b.height-grid.clientHeight/3)<1})})()"),'Sudoku cells must fill the scene board in row order');
+   const target="document.querySelector("+JSON.stringify(empty)+")";
+   const before=await evaluate(target+".getAttribute('aria-label')");
+   await evaluate(target+'.focus()');
+   for(const type of ['keyDown','keyUp'])await cmd('Input.dispatchKeyEvent',{type,key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+   await until(target+".getAttribute('aria-selected')==='true'");
    await drag(api,'.sudoku-choice',empty);
-   await until("!!document.querySelector('.sudoku-cell.is-selected')");
+   await until(target+".classList.contains('has-conflict')||"+target+".getAttribute('aria-label')!=="+JSON.stringify(before));
    await screenshot(game);continue;
   }
   if(game==='domino'){

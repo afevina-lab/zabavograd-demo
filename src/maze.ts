@@ -1,4 +1,5 @@
 import {pickUniqueMaterial} from './task-material-policy.ts';
+import {boardGrid} from './phaser/boardGeometry.ts';
 export type MazeMode='rule'|'arrows';
 export type MazeLayout='auto'|'horizontal'|'vertical';
 export type MazeArrowPresentation='sequential'|'counted'|'diagonal';
@@ -180,11 +181,10 @@ export function moveMaze<T>(board:MazeBoard<T>,state:MazeProgress,target:number,
 export function mazePosition(index:number,columns:number,vertical:boolean){const row=Math.floor(index/columns),column=index%columns;return vertical?{row:column,column:row}:{row,column}}
 export function mazeCellBoxes(dim:MazeDimensions,vertical:boolean,boardWidth:number,boardHeight:number,gap=2){
  const columns=vertical?dim.rows:dim.columns,rows=vertical?dim.columns:dim.rows;
- const width=Math.max(0,(boardWidth-gap*(columns-1))/columns);
- const height=Math.max(0,(boardHeight-gap*(rows-1))/rows);
+ const box=boardGrid(boardWidth,boardHeight,columns,rows,gap);
  return Array.from({length:mazeCellCount(dim)},(_,index)=>{
   const {row,column}=mazePosition(index,dim.columns,vertical);
-  return {row,column,style:{left:column*(width+gap),top:row*(height+gap),width,height}};
+  return {row,column,style:box(row,column)};
  });
 }
 export function mazeDirection(value:Direction,vertical:boolean):Direction{return vertical?({'↑':'←','→':'↓','↓':'→','←':'↑','↖':'↖','↗':'↙','↘':'↘','↙':'↗'} as const)[value]:value}

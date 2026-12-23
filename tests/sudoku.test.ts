@@ -1,8 +1,23 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {boardGrid} from '../src/phaser/boardGeometry.ts';
 import {canPlaceSudoku,findSudokuLastGap,generateSudoku,isSudokuComplete,solveSudokuByLastGaps,sudokuBoxes,type SudokuDifficulty,type SudokuSize} from '../src/sudoku.ts';
 function seeded(seed:number){let value=seed>>>0;return ()=>{value=(value*1664525+1013904223)>>>0;return value/4294967296;};}
 const sizes:SudokuSize[]=[3,4,6,9],difficulties:SudokuDifficulty[]=['easy','medium','hard'];
+test('scene grid covers every Sudoku board size without gaps',()=>{
+ for(const size of sizes){
+  const width=317,height=313;
+  const cell=boardGrid(width,height,size,size);
+  for(let row=0;row<size;row++)for(let column=0;column<size;column++){
+   const {left,top,width,height}=cell(row,column);
+   if(column)assert(Math.abs(left-cell(row,column-1).left-width)<1e-8);
+   if(row)assert(Math.abs(top-cell(row-1,column).top-height)<1e-8);
+  }
+  const last=cell(size-1,size-1);
+  assert(Math.abs(last.left+last.width-width)<1e-8);
+  assert(Math.abs(last.top+last.height-height)<1e-8);
+ }
+});
 const expectedBlanks:Record<SudokuSize,Record<SudokuDifficulty,number>>={3:{easy:1,medium:2,hard:3},4:{easy:2,medium:5,hard:8},6:{easy:5,medium:9,hard:13},9:{easy:8,medium:14,hard:21}};
 test('3x3 is a row and column mini-sudoku without artificial inner boxes',()=>{
  assert.equal(sudokuBoxes(3),null);
