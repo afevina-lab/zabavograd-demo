@@ -1,10 +1,5 @@
 [
   {
-    "id": "candidate-lex-83a23366cd119f578463d6f5",
-    "lemma": "счастливо",
-    "weight": 56.7
-  },
-  {
     "id": "candidate-lex-c36ca0c0b29441309ca63b38",
     "lemma": "валяться",
     "weight": 56.7
@@ -190,13 +185,18 @@
     "weight": 56.49
   },
   {
-    "id": "candidate-lex-6ef5a4da08337a7b8c720c2c",
-    "lemma": "убить",
-    "weight": 56.49
-  },
-  {
     "id": "candidate-lex-314f68887dc19fd4de80ebfd",
     "lemma": "глупый",
     "weight": 56.45
+  },
+  {
+    "id": "candidate-lex-7b418f82e7bd8cf319dad32a",
+    "lemma": "жадный",
+    "weight": 56.45
+  },
+  {
+    "id": "candidate-lex-812aa1877f1166930a3b84a1",
+    "lemma": "пошутить",
+    "weight": 56.44
   }
 ]

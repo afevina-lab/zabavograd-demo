@@ -70,11 +70,6 @@
     "weight": 60.2
   },
   {
-    "id": "candidate-lex-ff5e3adc6dc27bd2cdcf923e",
-    "lemma": "убивать",
-    "weight": 60.2
-  },
-  {
     "id": "ru-action-20261109-0069",
     "lemma": "кидать",
     "weight": 60.2
@@ -197,6 +192,11 @@
   {
     "id": "ru-r-090",
     "lemma": "труба",
+    "weight": 60
+  },
+  {
+    "id": "ru-speech-name-0eb3914dfadb1d72209295f0",
+    "lemma": "Олег",
     "weight": 60
   }
 ]

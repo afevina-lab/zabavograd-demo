@@ -1,75 +1,5 @@
 [
   {
-    "id": "ru-action-20261109-0125",
-    "lemma": "переворачивать",
-    "weight": 47.27
-  },
-  {
-    "id": "ru-attr-20261109-081",
-    "lemma": "поздний",
-    "weight": 47.26
-  },
-  {
-    "id": "candidate-lex-2e81b43ed1ef693a2785f581",
-    "lemma": "птичий",
-    "weight": 47.25
-  },
-  {
-    "id": "candidate-lex-c4576d6f78dd5c31a55f255b",
-    "lemma": "густой",
-    "weight": 47.25
-  },
-  {
-    "id": "modular-noun-f45af69fe471b36198b4c93b",
-    "lemma": "открытка",
-    "weight": 47.23
-  },
-  {
-    "id": "candidate-lex-8513840e65ff55f96f6d3def",
-    "lemma": "сказочно",
-    "weight": 47.21
-  },
-  {
-    "id": "candidate-lex-04fa7dee47e4d9a91938e916",
-    "lemma": "будни",
-    "weight": 47.2
-  },
-  {
-    "id": "candidate-lex-2b444aa0a129228f438814b8",
-    "lemma": "царский",
-    "weight": 47.2
-  },
-  {
-    "id": "candidate-lex-bd53b4c64c488c59456699ea",
-    "lemma": "произнести",
-    "weight": 47.2
-  },
-  {
-    "id": "candidate-lex-ce1553d17423fd88bbbdad66",
-    "lemma": "поговорка",
-    "weight": 47.2
-  },
-  {
-    "id": "candidate-lex-d4f6fa8bafbc7dc5c883835a",
-    "lemma": "секретно",
-    "weight": 47.2
-  },
-  {
-    "id": "candidate-lex-d89acf6a45cab94acce19596",
-    "lemma": "измерить",
-    "weight": 47.2
-  },
-  {
-    "id": "ru-action-20261109-0115",
-    "lemma": "опускать",
-    "weight": 47.2
-  },
-  {
-    "id": "ru-home-20261105-87a50edd",
-    "lemma": "венок",
-    "weight": 47.2
-  },
-  {
     "id": "ru-r-018",
     "lemma": "единорог",
     "weight": 47.2
@@ -160,11 +90,6 @@
     "weight": 47
   },
   {
-    "id": "candidate-lex-b6e5966715e9c56fe6354327",
-    "lemma": "рвота",
-    "weight": 47
-  },
-  {
     "id": "lex-v2-d0bad0bed0b1d18bd0bbd0b0",
     "lemma": "кобыла",
     "weight": 47
@@ -198,5 +123,80 @@
     "id": "ru-home-20261105-89d8c778",
     "lemma": "швабра",
     "weight": 46.96
+  },
+  {
+    "id": "candidate-lex-810dc380086e9e9e9f71b018",
+    "lemma": "похвастаться",
+    "weight": 46.95
+  },
+  {
+    "id": "modular-noun-111763ea88c452752a58215e",
+    "lemma": "берет",
+    "weight": 46.93
+  },
+  {
+    "id": "image-pack-20261120-750cd2044ccd",
+    "lemma": "шкатулка",
+    "weight": 46.91
+  },
+  {
+    "id": "candidate-lex-4cace02db22bf65ebb5146f9",
+    "lemma": "наизнанку",
+    "weight": 46.9
+  },
+  {
+    "id": "candidate-lex-ca3f7fa9e8c0d3802db83a55",
+    "lemma": "сук",
+    "weight": 46.9
+  },
+  {
+    "id": "candidate-lex-f74d4789e0ab7b43708392c0",
+    "lemma": "превращаться",
+    "weight": 46.9
+  },
+  {
+    "id": "lex-v2-d182d18ed0bbd0b5d0bdd18c",
+    "lemma": "тюлень",
+    "weight": 46.9
+  },
+  {
+    "id": "ru-action-20261109-0185",
+    "lemma": "ремонтировать",
+    "weight": 46.9
+  },
+  {
+    "id": "ru-new-20261102-0044",
+    "lemma": "фломастер",
+    "weight": 46.9
+  },
+  {
+    "id": "candidate-lex-7dad150b08589ef08ac098b4",
+    "lemma": "растительность",
+    "weight": 46.86
+  },
+  {
+    "id": "candidate-lex-9ee887f23c6c0b8d263fd3d5",
+    "lemma": "гадкий",
+    "weight": 46.86
+  },
+  {
+    "id": "ru-r-add-d0b3d180d0b0d0bcd0bed182d0b0",
+    "lemma": "грамота",
+    "weight": 46.85
+  },
+  {
+    "id": "candidate-lex-0b5d5fa45e6d6aa3698799c2",
+    "lemma": "заботливый",
+    "weight": 46.8
+  },
+  {
+    "id": "candidate-lex-3268e6dfdff1b9cbe3d65849",
+    "lemma": "слог",
+    "weight": 46.8
+  },
+  {
+    "id": "candidate-lex-7052e1405ea3314565ca79e2",
+    "lemma": "расставить",
+    "weight": 46.8
   }
 ]

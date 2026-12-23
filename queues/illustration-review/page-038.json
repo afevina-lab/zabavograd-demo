@@ -1,10 +1,5 @@
 [
   {
-    "id": "candidate-lex-fb85c47845f87cfe3e1e861d",
-    "lemma": "преступник",
-    "weight": 58.4
-  },
-  {
     "id": "lex-v2-d181d0bfd0bed180d182d181d0bcd0b5d0bd",
     "lemma": "спортсмен",
     "weight": 58.4
@@ -197,6 +192,11 @@
   {
     "id": "candidate-lex-28ce1a8daa6b8f9448cd3453",
     "lemma": "помещение",
+    "weight": 58.1
+  },
+  {
+    "id": "candidate-lex-43aeb8731245a2e119b92ebf",
+    "lemma": "неинтересно",
     "weight": 58.1
   }
 ]

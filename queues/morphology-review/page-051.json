@@ -1,30 +1,5 @@
 [
   {
-    "id": "ru-home-20261105-9cb8ca12",
-    "lemma": "свеча",
-    "weight": 53.73
-  },
-  {
-    "id": "candidate-lex-1882f589cf1b469b88bf7a1f",
-    "lemma": "радостный",
-    "weight": 53.7
-  },
-  {
-    "id": "candidate-lex-21f385495598c0a4cb14ab11",
-    "lemma": "разгадать",
-    "weight": 53.7
-  },
-  {
-    "id": "candidate-lex-4cfd965a347ef55fe75963de",
-    "lemma": "заставлять",
-    "weight": 53.7
-  },
-  {
-    "id": "candidate-lex-50da89374fe5aca4e57a950a",
-    "lemma": "артист",
-    "weight": 53.7
-  },
-  {
     "id": "candidate-lex-7c5d165d807e11e4f1d38044",
     "lemma": "горько",
     "weight": 53.7
@@ -197,6 +172,31 @@
   {
     "id": "candidate-lex-f182a21ef3fb50b70a39a04a",
     "lemma": "жидкость",
+    "weight": 53.5
+  },
+  {
+    "id": "core-lex-f9caae68a157368c11cc8232",
+    "lemma": "навстречу",
+    "weight": 53.5
+  },
+  {
+    "id": "ru-action-20261109-0087",
+    "lemma": "ломаться",
+    "weight": 53.5
+  },
+  {
+    "id": "ru-home-20261105-316192a1",
+    "lemma": "зонт",
+    "weight": 53.5
+  },
+  {
+    "id": "ru-images-20261105-122_ryukzak",
+    "lemma": "рюкзак",
+    "weight": 53.5
+  },
+  {
+    "id": "ru-noun-20261109-0086",
+    "lemma": "аптека",
     "weight": 53.5
   }
 ]

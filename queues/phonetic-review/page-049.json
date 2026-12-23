@@ -1,10 +1,5 @@
 [
   {
-    "id": "ru-plant-20261104-d181d0bbd0b8d0b2d0b0",
-    "lemma": "слива",
-    "weight": 57
-  },
-  {
     "id": "ru-r-056",
     "lemma": "портфель",
     "weight": 57
@@ -197,6 +192,11 @@
   {
     "id": "candidate-lex-1ab342b5fe5e7d2b1f596a96",
     "lemma": "некрасиво",
+    "weight": 56.7
+  },
+  {
+    "id": "candidate-lex-83a23366cd119f578463d6f5",
+    "lemma": "счастливо",
     "weight": 56.7
   }
 ]

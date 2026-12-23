@@ -1,30 +1,5 @@
 [
   {
-    "id": "ru-r-add-d0bad0b5d184d0b8d180",
-    "lemma": "кефир",
-    "weight": 53.16
-  },
-  {
-    "id": "ru-noun-20261109-0099",
-    "lemma": "болото",
-    "weight": 53.15
-  },
-  {
-    "id": "candidate-lex-4b41184372ba73a53037f673",
-    "lemma": "зацепиться",
-    "weight": 53.1
-  },
-  {
-    "id": "candidate-lex-7e82d557a686300205059d9c",
-    "lemma": "заехать",
-    "weight": 53.1
-  },
-  {
-    "id": "candidate-lex-9db6abc4ddfb36b7867b136e",
-    "lemma": "нисколько",
-    "weight": 53.1
-  },
-  {
     "id": "candidate-lex-b1cd476ac166cebc0b3b999d",
     "lemma": "тонко",
     "weight": 53.1
@@ -198,5 +173,30 @@
     "id": "ru-home-20261105-99b706d7",
     "lemma": "пила",
     "weight": 52.9
+  },
+  {
+    "id": "candidate-lex-e518da1188f121319bc0b3d3",
+    "lemma": "навредить",
+    "weight": 52.87
+  },
+  {
+    "id": "candidate-lex-4367139c95d853d1f4d12e81",
+    "lemma": "уверенно",
+    "weight": 52.86
+  },
+  {
+    "id": "candidate-lex-726accd42b789709d5f7f875",
+    "lemma": "сварить",
+    "weight": 52.85
+  },
+  {
+    "id": "ru-plant-20261104-d181d0bcd0bed180d0bed0b4d0b8d0bdd0b0",
+    "lemma": "смородина",
+    "weight": 52.85
+  },
+  {
+    "id": "candidate-lex-48c3a909ee58dc20d210f35b",
+    "lemma": "охранять",
+    "weight": 52.84
   }
 ]

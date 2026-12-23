@@ -1,25 +1,5 @@
 [
   {
-    "id": "modular-noun-641eef361c1514d9b6c83401",
-    "lemma": "пузырь",
-    "weight": 55.2
-  },
-  {
-    "id": "ru-action-20261109-0112",
-    "lemma": "обуваться",
-    "weight": 55.2
-  },
-  {
-    "id": "ru-noun-20261109-0033",
-    "lemma": "пирамидка",
-    "weight": 55.2
-  },
-  {
-    "id": "ru-noun-import-20261115-snegovik",
-    "lemma": "снеговик",
-    "weight": 55.2
-  },
-  {
     "id": "ru-action-20261109-0228",
     "lemma": "угадывать",
     "weight": 55.16
@@ -197,6 +177,26 @@
   {
     "id": "candidate-lex-83214da2143019cbbea3baea",
     "lemma": "согреться",
+    "weight": 54.9
+  },
+  {
+    "id": "candidate-lex-8f7c72177a113b2caddec10b",
+    "lemma": "кукольный",
+    "weight": 54.9
+  },
+  {
+    "id": "candidate-lex-a28bafc5b25d30d8b6e7eeed",
+    "lemma": "пламя",
+    "weight": 54.9
+  },
+  {
+    "id": "candidate-lex-a6045c52e3717a9533e4f120",
+    "lemma": "чаша",
+    "weight": 54.9
+  },
+  {
+    "id": "ru-new-20261108-70a763e9e7",
+    "lemma": "планета",
     "weight": 54.9
   }
 ]

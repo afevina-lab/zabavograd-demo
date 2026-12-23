@@ -1,45 +1,5 @@
 [
   {
-    "id": "candidate-lex-8852cc0ceb36b37fe0741691",
-    "lemma": "полезный",
-    "weight": 50.85
-  },
-  {
-    "id": "ru-noun-extra-20261109-038",
-    "lemma": "снежинка",
-    "weight": 50.81
-  },
-  {
-    "id": "candidate-lex-0688b32c6f2b21e487c83d6f",
-    "lemma": "опоздать",
-    "weight": 50.8
-  },
-  {
-    "id": "candidate-lex-0a081890fa07d82b1b616e72",
-    "lemma": "орудие",
-    "weight": 50.8
-  },
-  {
-    "id": "candidate-lex-44796bf416d855a7977f040a",
-    "lemma": "тонуть",
-    "weight": 50.8
-  },
-  {
-    "id": "candidate-lex-6d04d436e71597207961c325",
-    "lemma": "яд",
-    "weight": 50.8
-  },
-  {
-    "id": "candidate-lex-77d9bc3412f1c5a6f5d71266",
-    "lemma": "постирать",
-    "weight": 50.8
-  },
-  {
-    "id": "candidate-lex-8db4981e1019c61a0d85b062",
-    "lemma": "уменьшаться",
-    "weight": 50.8
-  },
-  {
     "id": "candidate-lex-cd5cf45e8a9c4347ecea94de",
     "lemma": "переносить",
     "weight": 50.8
@@ -198,5 +158,45 @@
     "id": "candidate-lex-6c608466fe4e486e5f1cb8f6",
     "lemma": "пачка",
     "weight": 50.6
+  },
+  {
+    "id": "candidate-lex-894057ef25a4ea7e4f0fb994",
+    "lemma": "посиделки",
+    "weight": 50.6
+  },
+  {
+    "id": "candidate-lex-d22cd53b297546e8864fe7ba",
+    "lemma": "попытаться",
+    "weight": 50.6
+  },
+  {
+    "id": "candidate-lex-dc979b06b51f554adbd9594e",
+    "lemma": "поликлиника",
+    "weight": 50.6
+  },
+  {
+    "id": "modular-noun-f352565e022a05b4bdc02a07",
+    "lemma": "сосиска",
+    "weight": 50.6
+  },
+  {
+    "id": "ru-action-20261109-0062",
+    "lemma": "измерять",
+    "weight": 50.6
+  },
+  {
+    "id": "ru-action-20261109-0191",
+    "lemma": "светить",
+    "weight": 50.6
+  },
+  {
+    "id": "ru-sem-20261105-47c70515",
+    "lemma": "гладкий",
+    "weight": 50.6
+  },
+  {
+    "id": "candidate-lex-5078994bfab54bbddc903265",
+    "lemma": "сознаться",
+    "weight": 50.59
   }
 ]

@@ -1,55 +1,5 @@
 [
   {
-    "id": "candidate-lex-e98c356547018e05c7fb96ad",
-    "lemma": "понемногу",
-    "weight": 49.9
-  },
-  {
-    "id": "candidate-lex-f7f3033dd8a0be43ad385fdb",
-    "lemma": "грузовой",
-    "weight": 49.9
-  },
-  {
-    "id": "ru-action-20261109-0018",
-    "lemma": "вырезать",
-    "weight": 49.9
-  },
-  {
-    "id": "ru-action-20261109-0212",
-    "lemma": "сравнивать",
-    "weight": 49.9
-  },
-  {
-    "id": "ru-new-20261102-0037",
-    "lemma": "перчатка",
-    "weight": 49.9
-  },
-  {
-    "id": "candidate-lex-81c81dd2a07d329fa93e68f3",
-    "lemma": "вытянуть",
-    "weight": 49.89
-  },
-  {
-    "id": "candidate-lex-86be96c6d00be3ab8a1ce1f7",
-    "lemma": "положительный",
-    "weight": 49.89
-  },
-  {
-    "id": "candidate-lex-b9eeaf1e2c13cabc251e0f11",
-    "lemma": "дорожный",
-    "weight": 49.89
-  },
-  {
-    "id": "candidate-lex-af44efa6788b9ba3755e6f85",
-    "lemma": "жечь",
-    "weight": 49.87
-  },
-  {
-    "id": "candidate-lex-b267731547d3bf97557f6650",
-    "lemma": "насморк",
-    "weight": 49.87
-  },
-  {
     "id": "candidate-lex-3138aa508249f62c34eebf49",
     "lemma": "стая",
     "weight": 49.86
@@ -92,11 +42,6 @@
   {
     "id": "candidate-lex-98ffc6e31cbf5c5eb4a76a32",
     "lemma": "сотня",
-    "weight": 49.8
-  },
-  {
-    "id": "candidate-lex-a9da9ed7db5ba9e39d166ddb",
-    "lemma": "понос",
     "weight": 49.8
   },
   {
@@ -198,5 +143,60 @@
     "id": "candidate-lex-4fdc7b6baf417e7e6e514cba",
     "lemma": "путешественник",
     "weight": 49.6
+  },
+  {
+    "id": "candidate-lex-642a40bb0a134ae7404cb0bb",
+    "lemma": "фортепиано",
+    "weight": 49.6
+  },
+  {
+    "id": "candidate-lex-9087bded046f5f36cfd7d45e",
+    "lemma": "сдвинуть",
+    "weight": 49.6
+  },
+  {
+    "id": "candidate-lex-9bf33113bb81c193dc15bb65",
+    "lemma": "двойка",
+    "weight": 49.6
+  },
+  {
+    "id": "candidate-lex-9e1f3f7978088ee85aa4f0e1",
+    "lemma": "плов",
+    "weight": 49.6
+  },
+  {
+    "id": "candidate-lex-b53e2c745dbbef6c98940b6a",
+    "lemma": "пробка",
+    "weight": 49.6
+  },
+  {
+    "id": "candidate-lex-d45ecc83dafe44055665b25a",
+    "lemma": "баскетболист",
+    "weight": 49.6
+  },
+  {
+    "id": "candidate-lex-e8352988c554568032fd255f",
+    "lemma": "хлопать",
+    "weight": 49.6
+  },
+  {
+    "id": "core-lex-e900f707b9c658f871f026ce",
+    "lemma": "ничей",
+    "weight": 49.6
+  },
+  {
+    "id": "candidate-lex-1d3989240b25e4b73585c38f",
+    "lemma": "вмешиваться",
+    "weight": 49.59
+  },
+  {
+    "id": "candidate-lex-0acd3f87d06207235b262f03",
+    "lemma": "воспитанный",
+    "weight": 49.58
+  },
+  {
+    "id": "candidate-lex-085e0c97f15e767d1adb0e6e",
+    "lemma": "глазок",
+    "weight": 49.54
   }
 ]

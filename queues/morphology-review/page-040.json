@@ -1,10 +1,5 @@
 [
   {
-    "id": "candidate-lex-dfd73224368dddaf176c7be1",
-    "lemma": "поменять",
-    "weight": 56.99
-  },
-  {
     "id": "core-lex-bcde97a219f8d8648f4a2877",
     "lemma": "ведь",
     "weight": 56.98
@@ -197,6 +192,11 @@
   {
     "id": "ru-action-20261109-0082",
     "lemma": "лепить",
+    "weight": 56.7
+  },
+  {
+    "id": "ru-action-20261109-0221",
+    "lemma": "толкать",
     "weight": 56.7
   }
 ]

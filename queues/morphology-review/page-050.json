@@ -1,30 +1,5 @@
 [
   {
-    "id": "lex-v2-d0b2d0b5d0bbd0b8d0bad0b0d0bd",
-    "lemma": "великан",
-    "weight": 54.1
-  },
-  {
-    "id": "ru-home-20261105-e403c46c",
-    "lemma": "покрывало",
-    "weight": 54.1
-  },
-  {
-    "id": "ru-plant-20261104-d0bfd0bed0b4d181d0bed0bbd0bdd183d185",
-    "lemma": "подсолнух",
-    "weight": 54.1
-  },
-  {
-    "id": "lex-v2-d182d0b5d0bbd191d0bdd0bed0ba",
-    "lemma": "телёнок",
-    "weight": 54.05
-  },
-  {
-    "id": "candidate-lex-221112d201fb59db74ede141",
-    "lemma": "веселиться",
-    "weight": 54.04
-  },
-  {
     "id": "candidate-lex-3253cb808e3fbd13ce561f2a",
     "lemma": "перемешать",
     "weight": 54.03
@@ -198,5 +173,30 @@
     "id": "candidate-lex-d685aa3f9c5786521a735026",
     "lemma": "пустота",
     "weight": 53.74
+  },
+  {
+    "id": "ru-home-20261105-9cb8ca12",
+    "lemma": "свеча",
+    "weight": 53.73
+  },
+  {
+    "id": "candidate-lex-1882f589cf1b469b88bf7a1f",
+    "lemma": "радостный",
+    "weight": 53.7
+  },
+  {
+    "id": "candidate-lex-21f385495598c0a4cb14ab11",
+    "lemma": "разгадать",
+    "weight": 53.7
+  },
+  {
+    "id": "candidate-lex-4cfd965a347ef55fe75963de",
+    "lemma": "заставлять",
+    "weight": 53.7
+  },
+  {
+    "id": "candidate-lex-50da89374fe5aca4e57a950a",
+    "lemma": "артист",
+    "weight": 53.7
   }
 ]

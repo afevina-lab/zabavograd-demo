@@ -1,30 +1,5 @@
 [
   {
-    "id": "lex-v2-d0bcd0bbd0b0d0b4d0b5d0bdd0b5d186",
-    "lemma": "младенец",
-    "weight": 52.06
-  },
-  {
-    "id": "candidate-lex-123c547b89a9b55583a16b16",
-    "lemma": "выучить",
-    "weight": 52
-  },
-  {
-    "id": "candidate-lex-50fc0e221825ae90264c0140",
-    "lemma": "фотоаппарат",
-    "weight": 52
-  },
-  {
-    "id": "candidate-lex-57408e1528e87c8708cbcdca",
-    "lemma": "цепочка",
-    "weight": 52
-  },
-  {
-    "id": "candidate-lex-733cab1f44d18195ed514cda",
-    "lemma": "развязать",
-    "weight": 52
-  },
-  {
     "id": "candidate-lex-98863601e2445c03443e0d58",
     "lemma": "значок",
     "weight": 52
@@ -68,11 +43,6 @@
     "id": "ru-plant-20261104-d181d0bed181d0bdd0b0",
     "lemma": "сосна",
     "weight": 51.95
-  },
-  {
-    "id": "candidate-lex-6148926a194e7f9f5e694e2e",
-    "lemma": "смертельный",
-    "weight": 51.94
   },
   {
     "id": "candidate-lex-1763759a7c732e73dc4f69f5",
@@ -198,5 +168,35 @@
     "id": "candidate-lex-34c6c4c095588cac6d823be5",
     "lemma": "промолчать",
     "weight": 51.74
+  },
+  {
+    "id": "candidate-lex-40b0fd305b39b1d850239dc7",
+    "lemma": "соседний",
+    "weight": 51.7
+  },
+  {
+    "id": "candidate-lex-71876211745946fa9c958c10",
+    "lemma": "закопать",
+    "weight": 51.7
+  },
+  {
+    "id": "candidate-lex-720c280860298b8c3c92233d",
+    "lemma": "писк",
+    "weight": 51.7
+  },
+  {
+    "id": "candidate-lex-79c1e66b3dbdacc0e76dd02a",
+    "lemma": "отвезти",
+    "weight": 51.7
+  },
+  {
+    "id": "candidate-lex-cbbc075b44289bfe8ed7fd22",
+    "lemma": "плен",
+    "weight": 51.7
+  },
+  {
+    "id": "candidate-lex-f191815ad145d61b90b20503",
+    "lemma": "земной",
+    "weight": 51.7
   }
 ]

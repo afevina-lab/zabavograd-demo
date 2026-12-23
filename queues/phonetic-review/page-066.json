@@ -1,30 +1,5 @@
 [
   {
-    "id": "ru-action-20261109-0051",
-    "lemma": "замечать",
-    "weight": 52.6
-  },
-  {
-    "id": "ru-action-20261109-0101",
-    "lemma": "наклоняться",
-    "weight": 52.6
-  },
-  {
-    "id": "ru-r-052",
-    "lemma": "персик",
-    "weight": 52.6
-  },
-  {
-    "id": "candidate-lex-75a0f26921120adad3cc76b2",
-    "lemma": "магия",
-    "weight": 52.58
-  },
-  {
-    "id": "modular-noun-4b6d2590b82a05179869c582",
-    "lemma": "орех",
-    "weight": 52.58
-  },
-  {
     "id": "candidate-lex-9009eec3a2157cb94af89280",
     "lemma": "узко",
     "weight": 52.57
@@ -198,5 +173,30 @@
     "id": "ru-r-add-d184d0b0d180d0b0",
     "lemma": "фара",
     "weight": 52.4
+  },
+  {
+    "id": "candidate-lex-4c419e206163d6a9ab4ca37b",
+    "lemma": "кошмар",
+    "weight": 52.39
+  },
+  {
+    "id": "candidate-lex-374becdcb550301a60d0eb1f",
+    "lemma": "портить",
+    "weight": 52.36
+  },
+  {
+    "id": "candidate-lex-9d37d687eb40882adf56fbb4",
+    "lemma": "приветствовать",
+    "weight": 52.35
+  },
+  {
+    "id": "ru-noun-20261109-0002",
+    "lemma": "юбка",
+    "weight": 52.34
+  },
+  {
+    "id": "candidate-lex-5b9c0bed0f84dbca4c1ae205",
+    "lemma": "кипяток",
+    "weight": 52.33
   }
 ]

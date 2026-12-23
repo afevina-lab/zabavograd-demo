@@ -1,30 +1,5 @@
 [
   {
-    "id": "candidate-lex-e518da1188f121319bc0b3d3",
-    "lemma": "навредить",
-    "weight": 52.87
-  },
-  {
-    "id": "candidate-lex-4367139c95d853d1f4d12e81",
-    "lemma": "уверенно",
-    "weight": 52.86
-  },
-  {
-    "id": "candidate-lex-726accd42b789709d5f7f875",
-    "lemma": "сварить",
-    "weight": 52.85
-  },
-  {
-    "id": "ru-plant-20261104-d181d0bcd0bed180d0bed0b4d0b8d0bdd0b0",
-    "lemma": "смородина",
-    "weight": 52.85
-  },
-  {
-    "id": "candidate-lex-48c3a909ee58dc20d210f35b",
-    "lemma": "охранять",
-    "weight": 52.84
-  },
-  {
     "id": "candidate-lex-7310ee221f93e151d0a98ebb",
     "lemma": "позавчера",
     "weight": 52.84
@@ -198,5 +173,30 @@
     "id": "candidate-lex-eb3fa4e63c0be5410c2c667f",
     "lemma": "новенький",
     "weight": 52.6
+  },
+  {
+    "id": "ru-action-20261109-0051",
+    "lemma": "замечать",
+    "weight": 52.6
+  },
+  {
+    "id": "ru-action-20261109-0101",
+    "lemma": "наклоняться",
+    "weight": 52.6
+  },
+  {
+    "id": "ru-r-052",
+    "lemma": "персик",
+    "weight": 52.6
+  },
+  {
+    "id": "candidate-lex-75a0f26921120adad3cc76b2",
+    "lemma": "магия",
+    "weight": 52.58
+  },
+  {
+    "id": "modular-noun-4b6d2590b82a05179869c582",
+    "lemma": "орех",
+    "weight": 52.58
   }
 ]

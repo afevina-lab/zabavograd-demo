@@ -1,10 +1,5 @@
 [
   {
-    "id": "candidate-lex-6835c3c656f8069efe6994db",
-    "lemma": "восток",
-    "weight": 59.4
-  },
-  {
     "id": "candidate-lex-72034a726d25972324a7b661",
     "lemma": "техника",
     "weight": 59.4
@@ -197,6 +192,11 @@
   {
     "id": "ru-action-20261109-0169",
     "lemma": "радоваться",
+    "weight": 59.1
+  },
+  {
+    "id": "ru-sem-20261105-542dbd6e",
+    "lemma": "сломанный",
     "weight": 59.1
   }
 ]

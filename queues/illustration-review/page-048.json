@@ -1,25 +1,5 @@
 [
   {
-    "id": "candidate-lex-7840db26250717b1e9b5b540",
-    "lemma": "вымыть",
-    "weight": 55.2
-  },
-  {
-    "id": "candidate-lex-81afbeae4dc3a8f88b2cae40",
-    "lemma": "обои",
-    "weight": 55.2
-  },
-  {
-    "id": "candidate-lex-9c9799d2267e985e53aa52bc",
-    "lemma": "нечестно",
-    "weight": 55.2
-  },
-  {
-    "id": "candidate-lex-a9bba36ac88a8fd63bc3b656",
-    "lemma": "выдох",
-    "weight": 55.2
-  },
-  {
     "id": "candidate-lex-aac36ffe009a53cf7a69880a",
     "lemma": "постоять",
     "weight": 55.2
@@ -197,6 +177,26 @@
   {
     "id": "ru-speech-name-4762f5fe095784f56769674a",
     "lemma": "Юлечка",
+    "weight": 55
+  },
+  {
+    "id": "ru-speech-name-6adab5db55d29204305ee099",
+    "lemma": "Лерочка",
+    "weight": 55
+  },
+  {
+    "id": "ru-speech-name-7dea0ff3cf2c7987f38a7b86",
+    "lemma": "Мишенька",
+    "weight": 55
+  },
+  {
+    "id": "ru-speech-name-8e16336b17910fa24e66b26c",
+    "lemma": "Ирочка",
+    "weight": 55
+  },
+  {
+    "id": "ru-speech-name-8e5bf8461ae53eb24318b470",
+    "lemma": "Зиночка",
     "weight": 55
   }
 ]

@@ -1,45 +1,5 @@
 [
   {
-    "id": "candidate-lex-9727df6ff53fc9ac9d91937d",
-    "lemma": "свинина",
-    "weight": 51.15
-  },
-  {
-    "id": "candidate-lex-bb55e10bcfdc84024eb4b53a",
-    "lemma": "жаркое",
-    "weight": 51.13
-  },
-  {
-    "id": "candidate-lex-2e6e86ea18e09c558e3389b5",
-    "lemma": "незнакомый",
-    "weight": 51.11
-  },
-  {
-    "id": "candidate-lex-2260026f307b30374726cbd3",
-    "lemma": "ходьба",
-    "weight": 51.1
-  },
-  {
-    "id": "candidate-lex-5ea47f814a476018265075cf",
-    "lemma": "объединить",
-    "weight": 51.1
-  },
-  {
-    "id": "candidate-lex-752ebd580f42a0a777cfe34e",
-    "lemma": "дикий",
-    "weight": 51.1
-  },
-  {
-    "id": "candidate-lex-90aed49f060edfb62fbb51b4",
-    "lemma": "водить",
-    "weight": 51.1
-  },
-  {
-    "id": "candidate-lex-91676db4fb4b0bce78ce31f7",
-    "lemma": "разбойник",
-    "weight": 51.1
-  },
-  {
     "id": "candidate-lex-b6e42f0b3eb3df9fbe84ab58",
     "lemma": "жир",
     "weight": 51.1
@@ -197,6 +157,46 @@
   {
     "id": "candidate-lex-384cc97d0a7317d013b17dae",
     "lemma": "краткий",
+    "weight": 50.9
+  },
+  {
+    "id": "candidate-lex-3d5fa18b538fbfd37e2d5e5e",
+    "lemma": "перепутать",
+    "weight": 50.9
+  },
+  {
+    "id": "candidate-lex-685fd7425cd34bcf37bad266",
+    "lemma": "потянуть",
+    "weight": 50.9
+  },
+  {
+    "id": "candidate-lex-6fb23f63e8b3ecf6313aca13",
+    "lemma": "шумно",
+    "weight": 50.9
+  },
+  {
+    "id": "candidate-lex-81685b6e2cc822268473c027",
+    "lemma": "мелодия",
+    "weight": 50.9
+  },
+  {
+    "id": "candidate-lex-9a9f76318eee05efd0da917c",
+    "lemma": "лечебный",
+    "weight": 50.9
+  },
+  {
+    "id": "candidate-lex-db4983697d5312f9b09757f3",
+    "lemma": "отчего",
+    "weight": 50.9
+  },
+  {
+    "id": "modular-noun-d8ae1283edd65027f404d1be",
+    "lemma": "ведьмочка",
+    "weight": 50.9
+  },
+  {
+    "id": "ru-action-20261109-0249",
+    "lemma": "шептать",
     "weight": 50.9
   }
 ]

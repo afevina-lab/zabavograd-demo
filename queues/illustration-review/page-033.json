@@ -1,10 +1,5 @@
 [
   {
-    "id": "ru-speech-name-9951ba7fb146ee04b147a54c",
-    "lemma": "Сергей",
-    "weight": 60
-  },
-  {
     "id": "ru-speech-name-a0caabe80c1b9607cd5ccff6",
     "lemma": "Ульяна",
     "weight": 60
@@ -197,6 +192,11 @@
   {
     "id": "candidate-lex-35e088195bb9b753fb76b3e2",
     "lemma": "солнечно",
+    "weight": 59.7
+  },
+  {
+    "id": "candidate-lex-492f7caf7c65a13dc1be8bbf",
+    "lemma": "будущий",
     "weight": 59.7
   }
 ]

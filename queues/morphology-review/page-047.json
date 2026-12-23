@@ -1,25 +1,5 @@
 [
   {
-    "id": "candidate-lex-8f7c72177a113b2caddec10b",
-    "lemma": "кукольный",
-    "weight": 54.9
-  },
-  {
-    "id": "candidate-lex-a28bafc5b25d30d8b6e7eeed",
-    "lemma": "пламя",
-    "weight": 54.9
-  },
-  {
-    "id": "candidate-lex-a6045c52e3717a9533e4f120",
-    "lemma": "чаша",
-    "weight": 54.9
-  },
-  {
-    "id": "ru-new-20261108-70a763e9e7",
-    "lemma": "планета",
-    "weight": 54.9
-  },
-  {
     "id": "candidate-lex-6b2b172204f2d44fdc0aae59",
     "lemma": "рыдать",
     "weight": 54.89
@@ -198,5 +178,25 @@
     "id": "candidate-lex-cbe07d7353f7815cf076db23",
     "lemma": "камера",
     "weight": 54.6
+  },
+  {
+    "id": "candidate-lex-eacd3d4b39bbf30e220b8006",
+    "lemma": "поздравление",
+    "weight": 54.6
+  },
+  {
+    "id": "ru-action-20261109-0171",
+    "lemma": "разбирать",
+    "weight": 54.6
+  },
+  {
+    "id": "ru-noun-20261109-0045",
+    "lemma": "конёк",
+    "weight": 54.6
+  },
+  {
+    "id": "candidate-lex-c0bfbe962ac05aefd34976d6",
+    "lemma": "усатый",
+    "weight": 54.58
   }
 ]

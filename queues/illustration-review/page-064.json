@@ -1,45 +1,5 @@
 [
   {
-    "id": "ru-action-20261109-0243",
-    "lemma": "цвести",
-    "weight": 50.65
-  },
-  {
-    "id": "ru-sem-20261105-cc451013",
-    "lemma": "красить",
-    "weight": 50.64
-  },
-  {
-    "id": "candidate-lex-1fcd13fb8fc2f50350c3fa07",
-    "lemma": "скачок",
-    "weight": 50.6
-  },
-  {
-    "id": "candidate-lex-27c42f00a6164884b5bbd7cd",
-    "lemma": "успокоиться",
-    "weight": 50.6
-  },
-  {
-    "id": "candidate-lex-55e6d48dcf4f677d30f8a807",
-    "lemma": "могила",
-    "weight": 50.6
-  },
-  {
-    "id": "candidate-lex-6c608466fe4e486e5f1cb8f6",
-    "lemma": "пачка",
-    "weight": 50.6
-  },
-  {
-    "id": "candidate-lex-894057ef25a4ea7e4f0fb994",
-    "lemma": "посиделки",
-    "weight": 50.6
-  },
-  {
-    "id": "candidate-lex-d22cd53b297546e8864fe7ba",
-    "lemma": "попытаться",
-    "weight": 50.6
-  },
-  {
     "id": "candidate-lex-dc979b06b51f554adbd9594e",
     "lemma": "поликлиника",
     "weight": 50.6
@@ -125,11 +85,6 @@
     "weight": 50.5
   },
   {
-    "id": "candidate-lex-f752d39cf05f435bf53c848a",
-    "lemma": "выстрелить",
-    "weight": 50.5
-  },
-  {
     "id": "candidate-lex-fc6f9026552e8017f9834739",
     "lemma": "письменно",
     "weight": 50.5
@@ -197,6 +152,51 @@
   {
     "id": "candidate-lex-6b8c97a9c9cafd82cb3b60c7",
     "lemma": "поклон",
+    "weight": 50.4
+  },
+  {
+    "id": "candidate-lex-e7de14f9f2636d4f6d868d7f",
+    "lemma": "забить",
+    "weight": 50.4
+  },
+  {
+    "id": "candidate-lex-f5255bdf63372e5af73d5597",
+    "lemma": "раздавать",
+    "weight": 50.4
+  },
+  {
+    "id": "lex-v2-d0bad183d0b4d180d0b8",
+    "lemma": "кудри",
+    "weight": 50.4
+  },
+  {
+    "id": "lex-v2-d0bbd0b8d181d0b8d186d0b0",
+    "lemma": "лисица",
+    "weight": 50.4
+  },
+  {
+    "id": "lex-v2-d181d0b5d0bbd18cd0b4d18c",
+    "lemma": "сельдь",
+    "weight": 50.4
+  },
+  {
+    "id": "lex-v2-d181d0bbd0b8d0b7d0b5d0bdd18c",
+    "lemma": "слизень",
+    "weight": 50.4
+  },
+  {
+    "id": "ru-attr-20261109-049",
+    "lemma": "невкусный",
+    "weight": 50.4
+  },
+  {
+    "id": "ru-noun-20261109-0044",
+    "lemma": "лыжа",
+    "weight": 50.4
+  },
+  {
+    "id": "ru-r-add-d18ed0bfd0b8d182d0b5d180",
+    "lemma": "юпитер",
     "weight": 50.4
   }
 ]

@@ -1,20 +1,5 @@
 [
   {
-    "id": "candidate-lex-e91d9920ce3e1f4215cd6ffd",
-    "lemma": "заговорить",
-    "weight": 56.1
-  },
-  {
-    "id": "modular-noun-03cf8634624472a060488428",
-    "lemma": "маска",
-    "weight": 56.1
-  },
-  {
-    "id": "candidate-lex-514399db7f08bc3c7bb6b4d6",
-    "lemma": "нежный",
-    "weight": 56.09
-  },
-  {
     "id": "ru-noun-extra-20261109-033",
     "lemma": "метель",
     "weight": 56.06
@@ -197,6 +182,21 @@
   {
     "id": "candidate-lex-68ae7a28b1c0a42117060824",
     "lemma": "укусить",
+    "weight": 55.8
+  },
+  {
+    "id": "candidate-lex-9a67a160adcd272f3f9bb2fe",
+    "lemma": "подобрать",
+    "weight": 55.8
+  },
+  {
+    "id": "candidate-lex-a60c0d7250ddb885b6633337",
+    "lemma": "знакомый",
+    "weight": 55.8
+  },
+  {
+    "id": "candidate-lex-b5202b8a6cbf11e0f0c1a48e",
+    "lemma": "спрыгнуть",
     "weight": 55.8
   }
 ]

@@ -1,30 +1,5 @@
 [
   {
-    "id": "candidate-lex-9d7106e302e8fd7bede06fb1",
-    "lemma": "профессия",
-    "weight": 52.97
-  },
-  {
-    "id": "candidate-lex-9de6f7ba2ec53115264915f6",
-    "lemma": "остаток",
-    "weight": 52.96
-  },
-  {
-    "id": "lex-v2-d182d0b8d0b3d180d191d0bdd0bed0ba",
-    "lemma": "тигрёнок",
-    "weight": 52.96
-  },
-  {
-    "id": "candidate-lex-83bb66acb299fe4ba2169961",
-    "lemma": "уха",
-    "weight": 52.91
-  },
-  {
-    "id": "candidate-lex-8ca801da03b58a6fdc8e5ea4",
-    "lemma": "одетый",
-    "weight": 52.91
-  },
-  {
     "id": "candidate-lex-479499e7effcc79cefbb810e",
     "lemma": "подавать",
     "weight": 52.9
@@ -198,5 +173,30 @@
     "id": "candidate-lex-727044a04b2413786865c7f2",
     "lemma": "упавший",
     "weight": 52.7
+  },
+  {
+    "id": "candidate-lex-9c1e2f991e55d70fff2a5537",
+    "lemma": "нить",
+    "weight": 52.7
+  },
+  {
+    "id": "candidate-lex-d254480755250bc4129316a8",
+    "lemma": "отложить",
+    "weight": 52.7
+  },
+  {
+    "id": "candidate-lex-1ff32f3b6025904b3352c260",
+    "lemma": "очистить",
+    "weight": 52.68
+  },
+  {
+    "id": "candidate-lex-8d5ec2ff12ea7d1cf954b98b",
+    "lemma": "прочь",
+    "weight": 52.66
+  },
+  {
+    "id": "lex-v2-d0bcd0bed180d181d0bad0bed0b920d0bad0bed182d0b8d0ba",
+    "lemma": "морской котик",
+    "weight": 52.64
   }
 ]

@@ -1,10 +1,5 @@
 [
   {
-    "id": "ru-action-20261109-0207",
-    "lemma": "спасать",
-    "weight": 59.89
-  },
-  {
     "id": "candidate-lex-3e22f2e1e1bcf8ab54886bff",
     "lemma": "ком",
     "weight": 59.88
@@ -197,6 +192,11 @@
   {
     "id": "candidate-lex-18cba467a6062b9bda47ee23",
     "lemma": "хватать",
+    "weight": 59.5
+  },
+  {
+    "id": "candidate-lex-3b2e2e8b0c14f6945a7db857",
+    "lemma": "среднее",
     "weight": 59.5
   }
 ]

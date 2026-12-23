@@ -1,95 +1,5 @@
 [
   {
-    "id": "candidate-lex-9d28eddd8f6bef51227f82de",
-    "lemma": "пасха",
-    "weight": 45.44
-  },
-  {
-    "id": "ru-home-20261105-9e01d521",
-    "lemma": "креманка",
-    "weight": 45.44
-  },
-  {
-    "id": "ru-plant-20261104-d0bad0b0d0b1d0b0d187d0bed0ba",
-    "lemma": "кабачок",
-    "weight": 45.44
-  },
-  {
-    "id": "candidate-lex-93186b3d686f03b2205c6c00",
-    "lemma": "мазь",
-    "weight": 45.42
-  },
-  {
-    "id": "candidate-lex-04026f9f15d5b30530d1f50c",
-    "lemma": "надувной",
-    "weight": 45.4
-  },
-  {
-    "id": "candidate-lex-83281805662ecfa2f8ef3e0f",
-    "lemma": "доверить",
-    "weight": 45.4
-  },
-  {
-    "id": "candidate-lex-bc5c10f38590a455c6d8d972",
-    "lemma": "отличник",
-    "weight": 45.4
-  },
-  {
-    "id": "candidate-lex-c50a9146e15517b2730f269a",
-    "lemma": "сеять",
-    "weight": 45.4
-  },
-  {
-    "id": "candidate-lex-d0b3481c756601cea3fe8e0f",
-    "lemma": "фотографировать",
-    "weight": 45.4
-  },
-  {
-    "id": "lex-v2-d181d0b2d0b5d180d187d0bed0ba",
-    "lemma": "сверчок",
-    "weight": 45.4
-  },
-  {
-    "id": "lex-v2-d181d0bdd0b5d0b3d0b8d180d18c",
-    "lemma": "снегирь",
-    "weight": 45.4
-  },
-  {
-    "id": "ru-action-20261109-0155",
-    "lemma": "пришивать",
-    "weight": 45.4
-  },
-  {
-    "id": "ru-home-20261105-725a8734",
-    "lemma": "ночник",
-    "weight": 45.4
-  },
-  {
-    "id": "ru-new-20261102-0052",
-    "lemma": "катер",
-    "weight": 45.4
-  },
-  {
-    "id": "ru-plant-20261104-d0b1d0b5d180d191d0b7d0b0",
-    "lemma": "берёза",
-    "weight": 45.4
-  },
-  {
-    "id": "ru-plant-20261104-d0bad0bed0bad0bed181",
-    "lemma": "кокос",
-    "weight": 45.4
-  },
-  {
-    "id": "ru-plant-20261104-d0bbd0b5d0bfd0b5d181d182d0bed0ba",
-    "lemma": "лепесток",
-    "weight": 45.4
-  },
-  {
-    "id": "lex-v2-d0bfd0b0d0b2d0bbd0b8d0bd",
-    "lemma": "павлин",
-    "weight": 45.39
-  },
-  {
     "id": "candidate-lex-85ba68ad9e8f0e20c3c7e208",
     "lemma": "автомобилист",
     "weight": 45.37
@@ -198,5 +108,95 @@
     "id": "candidate-lex-2e3ceb9ff5e58a3367694aaf",
     "lemma": "фотографироваться",
     "weight": 45.2
+  },
+  {
+    "id": "candidate-lex-9eecc84831986f175734270b",
+    "lemma": "рамка",
+    "weight": 45.2
+  },
+  {
+    "id": "candidate-lex-b7e5d7964b63e6be02ce4c3d",
+    "lemma": "тайком",
+    "weight": 45.2
+  },
+  {
+    "id": "candidate-lex-eb04bdfa85a84dfb0edac5f0",
+    "lemma": "хитро",
+    "weight": 45.2
+  },
+  {
+    "id": "candidate-lex-ffe939d95263dfa60b6ad71b",
+    "lemma": "включиться",
+    "weight": 45.2
+  },
+  {
+    "id": "ru-new-20261102-0069",
+    "lemma": "герб",
+    "weight": 45.2
+  },
+  {
+    "id": "ru-plant-20261104-d0bbd0b8d181d0b8d187d0bad0b0",
+    "lemma": "лисичка",
+    "weight": 45.2
+  },
+  {
+    "id": "candidate-lex-5df03a0e1a9aa199c397473c",
+    "lemma": "злобный",
+    "weight": 45.19
+  },
+  {
+    "id": "modular-noun-be808f824181ae48d99339cf",
+    "lemma": "станция",
+    "weight": 45.17
+  },
+  {
+    "id": "candidate-lex-2eb785a69ae804c64231d1a8",
+    "lemma": "опереться",
+    "weight": 45.16
+  },
+  {
+    "id": "ru-action-20261109-0220",
+    "lemma": "течь",
+    "weight": 45.15
+  },
+  {
+    "id": "candidate-lex-8334335716298df0bb305ee8",
+    "lemma": "сухость",
+    "weight": 45.14
+  },
+  {
+    "id": "candidate-lex-5161cb472ca58abf8802ca6b",
+    "lemma": "лезвие",
+    "weight": 45.1
+  },
+  {
+    "id": "candidate-lex-87e12ee4d68e12b975737bae",
+    "lemma": "налегке",
+    "weight": 45.1
+  },
+  {
+    "id": "candidate-lex-afbdb8f3d37e20109afad19c",
+    "lemma": "втайне",
+    "weight": 45.1
+  },
+  {
+    "id": "candidate-lex-b3cc44a4f07267b48366b9e5",
+    "lemma": "разогнать",
+    "weight": 45.1
+  },
+  {
+    "id": "candidate-lex-c387b4b0c0d38ca44464a5a1",
+    "lemma": "отвлекать",
+    "weight": 45.1
+  },
+  {
+    "id": "candidate-lex-c91e443a380db3aa2aaa20f1",
+    "lemma": "мельник",
+    "weight": 45.1
+  },
+  {
+    "id": "candidate-lex-fa5e6df85c3475d312f19a0c",
+    "lemma": "справедливый",
+    "weight": 45.1
   }
 ]

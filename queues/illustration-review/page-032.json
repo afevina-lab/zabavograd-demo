@@ -1,10 +1,5 @@
 [
   {
-    "id": "ru-action-20261109-0168",
-    "lemma": "работать",
-    "weight": 60.2
-  },
-  {
     "id": "ru-attr-20261109-040",
     "lemma": "тёплый",
     "weight": 60.2
@@ -197,6 +192,11 @@
   {
     "id": "ru-speech-name-8d1012596dfdec5f3bf9f1ba",
     "lemma": "Олеся",
+    "weight": 60
+  },
+  {
+    "id": "ru-speech-name-9951ba7fb146ee04b147a54c",
+    "lemma": "Сергей",
     "weight": 60
   }
 ]

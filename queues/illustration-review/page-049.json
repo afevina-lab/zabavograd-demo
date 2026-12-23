@@ -1,25 +1,5 @@
 [
   {
-    "id": "ru-speech-name-6adab5db55d29204305ee099",
-    "lemma": "Лерочка",
-    "weight": 55
-  },
-  {
-    "id": "ru-speech-name-7dea0ff3cf2c7987f38a7b86",
-    "lemma": "Мишенька",
-    "weight": 55
-  },
-  {
-    "id": "ru-speech-name-8e16336b17910fa24e66b26c",
-    "lemma": "Ирочка",
-    "weight": 55
-  },
-  {
-    "id": "ru-speech-name-8e5bf8461ae53eb24318b470",
-    "lemma": "Зиночка",
-    "weight": 55
-  },
-  {
     "id": "ru-speech-name-b0aaa3a741215a38bbd5a9a4",
     "lemma": "Сашенька",
     "weight": 55
@@ -198,5 +178,25 @@
     "id": "ru-noun-extra-20261109-046",
     "lemma": "клей",
     "weight": 54.75
+  },
+  {
+    "id": "candidate-lex-38444d1e8a81959912873ce2",
+    "lemma": "присесть",
+    "weight": 54.73
+  },
+  {
+    "id": "candidate-lex-f03ffc0cd79122e3eeb9867e",
+    "lemma": "сундук",
+    "weight": 54.73
+  },
+  {
+    "id": "candidate-lex-c6032a1fe6b1d5fe251e1252",
+    "lemma": "математика",
+    "weight": 54.72
+  },
+  {
+    "id": "ru-home-20261105-5a10ab0e",
+    "lemma": "ткань",
+    "weight": 54.71
   }
 ]

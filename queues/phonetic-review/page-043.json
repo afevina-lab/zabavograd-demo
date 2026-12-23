@@ -1,10 +1,5 @@
 [
   {
-    "id": "candidate-lex-78140a114a380eab77c80762",
-    "lemma": "звонок",
-    "weight": 58.7
-  },
-  {
     "id": "candidate-lex-b21d34bba4b12a7601dc1eb1",
     "lemma": "серьёзно",
     "weight": 58.7
@@ -197,6 +192,11 @@
   {
     "id": "lex-v2-d181d0bfd0bed180d182d181d0bcd0b5d0bd",
     "lemma": "спортсмен",
+    "weight": 58.4
+  },
+  {
+    "id": "ru-home-20261105-d63a138e",
+    "lemma": "подъезд",
     "weight": 58.4
   }
 ]

@@ -1,30 +1,5 @@
 [
   {
-    "id": "core-lex-f9caae68a157368c11cc8232",
-    "lemma": "навстречу",
-    "weight": 53.5
-  },
-  {
-    "id": "ru-action-20261109-0087",
-    "lemma": "ломаться",
-    "weight": 53.5
-  },
-  {
-    "id": "ru-home-20261105-316192a1",
-    "lemma": "зонт",
-    "weight": 53.5
-  },
-  {
-    "id": "ru-images-20261105-122_ryukzak",
-    "lemma": "рюкзак",
-    "weight": 53.5
-  },
-  {
-    "id": "ru-noun-20261109-0086",
-    "lemma": "аптека",
-    "weight": 53.5
-  },
-  {
     "id": "ru-sem-20261105-2fc0c409",
     "lemma": "вытирать",
     "weight": 53.5
@@ -198,5 +173,30 @@
     "id": "candidate-lex-eb506ed1fa1b560605f4693d",
     "lemma": "засунуть",
     "weight": 53.24
+  },
+  {
+    "id": "ru-action-20261109-0131",
+    "lemma": "плавать",
+    "weight": 53.21
+  },
+  {
+    "id": "candidate-lex-26b9643d9a89f36f5ba57d3a",
+    "lemma": "наполнить",
+    "weight": 53.2
+  },
+  {
+    "id": "candidate-lex-4b77f63b60623319eba643d3",
+    "lemma": "побережье",
+    "weight": 53.2
+  },
+  {
+    "id": "candidate-lex-e16bc232186e0f68df1340de",
+    "lemma": "напоминать",
+    "weight": 53.2
+  },
+  {
+    "id": "candidate-lex-fd555a14c0deac0c935d5c81",
+    "lemma": "завтрашний",
+    "weight": 53.2
   }
 ]

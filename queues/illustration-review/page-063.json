@@ -1,45 +1,5 @@
 [
   {
-    "id": "candidate-lex-685fd7425cd34bcf37bad266",
-    "lemma": "потянуть",
-    "weight": 50.9
-  },
-  {
-    "id": "candidate-lex-6fb23f63e8b3ecf6313aca13",
-    "lemma": "шумно",
-    "weight": 50.9
-  },
-  {
-    "id": "candidate-lex-81685b6e2cc822268473c027",
-    "lemma": "мелодия",
-    "weight": 50.9
-  },
-  {
-    "id": "candidate-lex-9a9f76318eee05efd0da917c",
-    "lemma": "лечебный",
-    "weight": 50.9
-  },
-  {
-    "id": "candidate-lex-db4983697d5312f9b09757f3",
-    "lemma": "отчего",
-    "weight": 50.9
-  },
-  {
-    "id": "ru-action-20261109-0249",
-    "lemma": "шептать",
-    "weight": 50.9
-  },
-  {
-    "id": "ru-noun-20261109-0014",
-    "lemma": "пижама",
-    "weight": 50.9
-  },
-  {
-    "id": "candidate-lex-7320edb65c359cf25eba5f67",
-    "lemma": "отчего-то",
-    "weight": 50.87
-  },
-  {
     "id": "ru-plant-20261104-d0bbd183d0bad0bed0b2d0b8d186d0b0",
     "lemma": "луковица",
     "weight": 50.86
@@ -198,5 +158,45 @@
     "id": "candidate-lex-8de5311f1e51ffd80fd9e818",
     "lemma": "сияние",
     "weight": 50.65
+  },
+  {
+    "id": "ru-action-20261109-0243",
+    "lemma": "цвести",
+    "weight": 50.65
+  },
+  {
+    "id": "ru-sem-20261105-cc451013",
+    "lemma": "красить",
+    "weight": 50.64
+  },
+  {
+    "id": "candidate-lex-1fcd13fb8fc2f50350c3fa07",
+    "lemma": "скачок",
+    "weight": 50.6
+  },
+  {
+    "id": "candidate-lex-27c42f00a6164884b5bbd7cd",
+    "lemma": "успокоиться",
+    "weight": 50.6
+  },
+  {
+    "id": "candidate-lex-55e6d48dcf4f677d30f8a807",
+    "lemma": "могила",
+    "weight": 50.6
+  },
+  {
+    "id": "candidate-lex-6c608466fe4e486e5f1cb8f6",
+    "lemma": "пачка",
+    "weight": 50.6
+  },
+  {
+    "id": "candidate-lex-894057ef25a4ea7e4f0fb994",
+    "lemma": "посиделки",
+    "weight": 50.6
+  },
+  {
+    "id": "candidate-lex-d22cd53b297546e8864fe7ba",
+    "lemma": "попытаться",
+    "weight": 50.6
   }
 ]

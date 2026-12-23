@@ -1,20 +1,5 @@
 [
   {
-    "id": "candidate-lex-9a67a160adcd272f3f9bb2fe",
-    "lemma": "подобрать",
-    "weight": 55.8
-  },
-  {
-    "id": "candidate-lex-a60c0d7250ddb885b6633337",
-    "lemma": "знакомый",
-    "weight": 55.8
-  },
-  {
-    "id": "candidate-lex-b5202b8a6cbf11e0f0c1a48e",
-    "lemma": "спрыгнуть",
-    "weight": 55.8
-  },
-  {
     "id": "ru-r-add-d0b3d180d0b0d0b4",
     "lemma": "град",
     "weight": 55.8
@@ -198,5 +183,20 @@
     "id": "candidate-lex-4b074657ddd2669090028e81",
     "lemma": "разбивать",
     "weight": 55.53
+  },
+  {
+    "id": "candidate-lex-82995d705a1900fddb9fe00f",
+    "lemma": "смелость",
+    "weight": 55.53
+  },
+  {
+    "id": "candidate-lex-053b1abf219c653b04c1f18e",
+    "lemma": "лагерь",
+    "weight": 55.5
+  },
+  {
+    "id": "candidate-lex-900c77ce9112cb94b555fabe",
+    "lemma": "украшать",
+    "weight": 55.5
   }
 ]

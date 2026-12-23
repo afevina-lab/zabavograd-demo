@@ -1,10 +1,5 @@
 [
   {
-    "id": "candidate-lex-43aeb8731245a2e119b92ebf",
-    "lemma": "неинтересно",
-    "weight": 58.1
-  },
-  {
     "id": "candidate-lex-565573ed1d21561a586f3c47",
     "lemma": "скорость",
     "weight": 58.1
@@ -197,6 +192,11 @@
   {
     "id": "candidate-lex-c6dacd21989d2aaf5cd5b360",
     "lemma": "вылезти",
+    "weight": 57.73
+  },
+  {
+    "id": "ru-sem-20261105-e61e389e",
+    "lemma": "жарить",
     "weight": 57.73
   }
 ]

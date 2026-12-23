@@ -1,10 +1,5 @@
 [
   {
-    "id": "candidate-lex-63b3bb8df7404a67690ff776",
-    "lemma": "проходить",
-    "weight": 56.8
-  },
-  {
     "id": "candidate-lex-c451b75e629ccda7677612ba",
     "lemma": "вредно",
     "weight": 56.8
@@ -197,6 +192,11 @@
   {
     "id": "candidate-lex-fcfb482c703760014cc2cdff",
     "lemma": "замечание",
+    "weight": 56.5
+  },
+  {
+    "id": "ru-action-20261109-0134",
+    "lemma": "поворачиваться",
     "weight": 56.5
   }
 ]

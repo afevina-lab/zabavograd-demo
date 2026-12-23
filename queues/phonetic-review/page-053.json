@@ -1,20 +1,5 @@
 [
   {
-    "id": "candidate-lex-e1a1a358cd28ba57ba14b089",
-    "lemma": "новость",
-    "weight": 55.89
-  },
-  {
-    "id": "ru-noun-extra-20261109-045",
-    "lemma": "мел",
-    "weight": 55.87
-  },
-  {
-    "id": "candidate-lex-54702fce3ce03f38e590739d",
-    "lemma": "прощание",
-    "weight": 55.86
-  },
-  {
     "id": "ru-home-20261105-9d374cdb",
     "lemma": "светильник",
     "weight": 55.86
@@ -198,5 +183,20 @@
     "id": "ru-attr-20261109-117",
     "lemma": "аккуратно",
     "weight": 55.63
+  },
+  {
+    "id": "candidate-lex-31a0997b548f71ab68c9b540",
+    "lemma": "надеть",
+    "weight": 55.6
+  },
+  {
+    "id": "candidate-lex-412929986a84f813b66698d2",
+    "lemma": "кинотеатр",
+    "weight": 55.6
+  },
+  {
+    "id": "candidate-lex-655044542fb2cc84b643fc70",
+    "lemma": "касаться",
+    "weight": 55.6
   }
 ]

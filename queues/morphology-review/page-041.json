@@ -1,10 +1,5 @@
 [
   {
-    "id": "ru-action-20261109-0221",
-    "lemma": "толкать",
-    "weight": 56.7
-  },
-  {
     "id": "candidate-lex-1ed31dae875b9f94555ea1a6",
     "lemma": "загадка",
     "weight": 56.69
@@ -145,11 +140,6 @@
     "weight": 56.49
   },
   {
-    "id": "candidate-lex-6ef5a4da08337a7b8c720c2c",
-    "lemma": "убить",
-    "weight": 56.49
-  },
-  {
     "id": "candidate-lex-314f68887dc19fd4de80ebfd",
     "lemma": "глупый",
     "weight": 56.45
@@ -197,6 +187,16 @@
   {
     "id": "candidate-lex-aa1abcfc514b03a3ef47e54e",
     "lemma": "дорого",
+    "weight": 56.4
+  },
+  {
+    "id": "candidate-lex-d3916733f751e3f29e957999",
+    "lemma": "прощать",
+    "weight": 56.4
+  },
+  {
+    "id": "ru-home-20261105-e1299fb0",
+    "lemma": "лифт",
     "weight": 56.4
   }
 ]

@@ -1,80 +1,5 @@
 [
   {
-    "id": "candidate-lex-9506ce2240ff6ac7e2f009d7",
-    "lemma": "джунгли",
-    "weight": 47.13
-  },
-  {
-    "id": "ru-plant-20261104-d0bfd0bed0b1d0b5d0b3",
-    "lemma": "побег",
-    "weight": 47.13
-  },
-  {
-    "id": "candidate-lex-0f1154a39f2e2ef8ed6a7378",
-    "lemma": "переложить",
-    "weight": 47.1
-  },
-  {
-    "id": "candidate-lex-30300ef3dc09e72b2d192705",
-    "lemma": "жильё",
-    "weight": 47.1
-  },
-  {
-    "id": "candidate-lex-515f4dd0e6c3be0b90a97299",
-    "lemma": "резина",
-    "weight": 47.1
-  },
-  {
-    "id": "candidate-lex-d0258f3d1f039ef7436cad03",
-    "lemma": "масленица",
-    "weight": 47.1
-  },
-  {
-    "id": "candidate-lex-fcc6bf14862a0e3a2a12e94c",
-    "lemma": "канат",
-    "weight": 47.1
-  },
-  {
-    "id": "ru-plant-20261104-d0bad0b0d0bad182d183d181",
-    "lemma": "кактус",
-    "weight": 47.08
-  },
-  {
-    "id": "candidate-lex-3a4481f83af43d4c60f3b8ee",
-    "lemma": "загадочный",
-    "weight": 47.07
-  },
-  {
-    "id": "candidate-lex-a42cf3d3eeb0c5742b70a7c8",
-    "lemma": "кинофильм",
-    "weight": 47.06
-  },
-  {
-    "id": "candidate-lex-9ed0dbd40996228b01df6f9f",
-    "lemma": "плясать",
-    "weight": 47.02
-  },
-  {
-    "id": "candidate-lex-3ac63b81959bd31332803967",
-    "lemma": "скромно",
-    "weight": 47
-  },
-  {
-    "id": "candidate-lex-60bed7db277f365349bfd882",
-    "lemma": "речной",
-    "weight": 47
-  },
-  {
-    "id": "candidate-lex-b6e5966715e9c56fe6354327",
-    "lemma": "рвота",
-    "weight": 47
-  },
-  {
-    "id": "lex-v2-d0bad0bed0b1d18bd0bbd0b0",
-    "lemma": "кобыла",
-    "weight": 47
-  },
-  {
     "id": "ru-attr-20261109-032",
     "lemma": "треугольный",
     "weight": 47
@@ -198,5 +123,80 @@
     "id": "candidate-lex-df144a16d1f3508912083cb0",
     "lemma": "всплеск",
     "weight": 46.78
+  },
+  {
+    "id": "candidate-lex-a46460785944f0708de2f68d",
+    "lemma": "написание",
+    "weight": 46.77
+  },
+  {
+    "id": "candidate-lex-f7b74a2c78a8201018931191",
+    "lemma": "заметный",
+    "weight": 46.75
+  },
+  {
+    "id": "ru-home-20261105-30af5954",
+    "lemma": "матрас",
+    "weight": 46.75
+  },
+  {
+    "id": "candidate-lex-a90a8e135aacd42151b52900",
+    "lemma": "батюшка",
+    "weight": 46.74
+  },
+  {
+    "id": "candidate-lex-a9dabaa50d6f059f15389c44",
+    "lemma": "эльф",
+    "weight": 46.74
+  },
+  {
+    "id": "candidate-lex-d37216963dcde56b3226b20c",
+    "lemma": "выдавить",
+    "weight": 46.74
+  },
+  {
+    "id": "ru-new-20261102-0057",
+    "lemma": "тротуар",
+    "weight": 46.73
+  },
+  {
+    "id": "candidate-lex-fc8d4ad784a0b3584eb0ac22",
+    "lemma": "превращать",
+    "weight": 46.72
+  },
+  {
+    "id": "candidate-lex-7116c4a9eac90e4dd925de9b",
+    "lemma": "финиш",
+    "weight": 46.7
+  },
+  {
+    "id": "lex-v2-d182d0b8d0b3d180d0b8d186d0b0",
+    "lemma": "тигрица",
+    "weight": 46.7
+  },
+  {
+    "id": "ru-action-20261109-0067",
+    "lemma": "качаться",
+    "weight": 46.7
+  },
+  {
+    "id": "ru-r-add-d0b2d180d0b0d182d0b0d180d18c",
+    "lemma": "вратарь",
+    "weight": 46.7
+  },
+  {
+    "id": "candidate-lex-36cc67aac834fa612b747f62",
+    "lemma": "станцевать",
+    "weight": 46.68
+  },
+  {
+    "id": "core-lex-560c25a708abc056e72390e8",
+    "lemma": "поскольку",
+    "weight": 46.68
+  },
+  {
+    "id": "ru-plant-20261104-d0bfd0b5d0bad0b8d0bdd181d0bad0b0d18f20d0bad0b0d0bfd183d181d182d0b0",
+    "lemma": "пекинская капуста",
+    "weight": 46.68
   }
 ]

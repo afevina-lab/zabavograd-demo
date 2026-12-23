@@ -1,20 +1,5 @@
 [
   {
-    "id": "candidate-lex-2dd5ad713a3086835fe1f977",
-    "lemma": "пятно",
-    "weight": 55.4
-  },
-  {
-    "id": "candidate-lex-30f2361f789fef2b2d397201",
-    "lemma": "грубо",
-    "weight": 55.4
-  },
-  {
-    "id": "candidate-lex-394b3f261831f06e0200f9e9",
-    "lemma": "меняться",
-    "weight": 55.4
-  },
-  {
     "id": "candidate-lex-4e5e26b4efc0bd6d43a74d3b",
     "lemma": "бум",
     "weight": 55.4
@@ -78,11 +63,6 @@
     "id": "candidate-lex-e06d79980f85b7e00f2da8e4",
     "lemma": "неизвестный",
     "weight": 55.33
-  },
-  {
-    "id": "candidate-lex-11137903f241a223761d3954",
-    "lemma": "скандал",
-    "weight": 55.3
   },
   {
     "id": "candidate-lex-ebfcbb2f19de45a625377e41",
@@ -197,6 +177,26 @@
   {
     "id": "lex-v2-d0bed185d0bed182d0bdd0b8d0ba",
     "lemma": "охотник",
+    "weight": 55.2
+  },
+  {
+    "id": "modular-noun-641eef361c1514d9b6c83401",
+    "lemma": "пузырь",
+    "weight": 55.2
+  },
+  {
+    "id": "ru-action-20261109-0112",
+    "lemma": "обуваться",
+    "weight": 55.2
+  },
+  {
+    "id": "ru-noun-20261109-0033",
+    "lemma": "пирамидка",
+    "weight": 55.2
+  },
+  {
+    "id": "ru-noun-import-20261115-snegovik",
+    "lemma": "снеговик",
     "weight": 55.2
   }
 ]

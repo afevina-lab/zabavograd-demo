@@ -1,20 +1,5 @@
 [
   {
-    "id": "candidate-lex-e49c2408901b6e806004cc52",
-    "lemma": "ошибаться",
-    "weight": 56.1
-  },
-  {
-    "id": "candidate-lex-e91d9920ce3e1f4215cd6ffd",
-    "lemma": "заговорить",
-    "weight": 56.1
-  },
-  {
-    "id": "modular-noun-03cf8634624472a060488428",
-    "lemma": "маска",
-    "weight": 56.1
-  },
-  {
     "id": "modular-noun-b68fadf0c8c07aa55866a9d4",
     "lemma": "модель",
     "weight": 56.1
@@ -198,5 +183,20 @@
     "id": "candidate-lex-0537ae5771109a0b4cd5bad5",
     "lemma": "набор",
     "weight": 55.89
+  },
+  {
+    "id": "candidate-lex-e1a1a358cd28ba57ba14b089",
+    "lemma": "новость",
+    "weight": 55.89
+  },
+  {
+    "id": "ru-noun-extra-20261109-045",
+    "lemma": "мел",
+    "weight": 55.87
+  },
+  {
+    "id": "candidate-lex-54702fce3ce03f38e590739d",
+    "lemma": "прощание",
+    "weight": 55.86
   }
 ]

@@ -1,55 +1,5 @@
 [
   {
-    "id": "core-lex-717b0b83f7eac7e28f1e82de",
-    "lemma": "тринадцать",
-    "weight": 50
-  },
-  {
-    "id": "core-lex-73eaa53b833294f48f340ad7",
-    "lemma": "так что",
-    "weight": 50
-  },
-  {
-    "id": "core-lex-8dfd841c5837820acb3ca9df",
-    "lemma": "об",
-    "weight": 50
-  },
-  {
-    "id": "core-lex-8e13d168ae53a9cde117ee57",
-    "lemma": "ко",
-    "weight": 50
-  },
-  {
-    "id": "core-lex-8ef092445997ec6039a97e01",
-    "lemma": "ни",
-    "weight": 50
-  },
-  {
-    "id": "core-lex-9a7870bc257167e4222f2b16",
-    "lemma": "изо",
-    "weight": 50
-  },
-  {
-    "id": "core-lex-9c6f737020443529c127c5b0",
-    "lemma": "восемьдесят",
-    "weight": 50
-  },
-  {
-    "id": "core-lex-9f4b8785921b158da0f79164",
-    "lemma": "четырнадцать",
-    "weight": 50
-  },
-  {
-    "id": "core-lex-a1adf6942abce5c5249affbc",
-    "lemma": "подо",
-    "weight": 50
-  },
-  {
-    "id": "core-lex-a43170f5643c7d21d32dd441",
-    "lemma": "пускай",
-    "weight": 50
-  },
-  {
     "id": "core-lex-ae616be7186c4314730503f8",
     "lemma": "одиннадцать",
     "weight": 50
@@ -198,5 +148,55 @@
     "id": "candidate-lex-d2a32af466f094e493f3cb67",
     "lemma": "осторожность",
     "weight": 49.9
+  },
+  {
+    "id": "candidate-lex-e98c356547018e05c7fb96ad",
+    "lemma": "понемногу",
+    "weight": 49.9
+  },
+  {
+    "id": "candidate-lex-f7f3033dd8a0be43ad385fdb",
+    "lemma": "грузовой",
+    "weight": 49.9
+  },
+  {
+    "id": "ru-action-20261109-0018",
+    "lemma": "вырезать",
+    "weight": 49.9
+  },
+  {
+    "id": "ru-action-20261109-0212",
+    "lemma": "сравнивать",
+    "weight": 49.9
+  },
+  {
+    "id": "ru-new-20261102-0037",
+    "lemma": "перчатка",
+    "weight": 49.9
+  },
+  {
+    "id": "candidate-lex-81c81dd2a07d329fa93e68f3",
+    "lemma": "вытянуть",
+    "weight": 49.89
+  },
+  {
+    "id": "candidate-lex-86be96c6d00be3ab8a1ce1f7",
+    "lemma": "положительный",
+    "weight": 49.89
+  },
+  {
+    "id": "candidate-lex-b9eeaf1e2c13cabc251e0f11",
+    "lemma": "дорожный",
+    "weight": 49.89
+  },
+  {
+    "id": "candidate-lex-af44efa6788b9ba3755e6f85",
+    "lemma": "жечь",
+    "weight": 49.87
+  },
+  {
+    "id": "candidate-lex-b267731547d3bf97557f6650",
+    "lemma": "насморк",
+    "weight": 49.87
   }
 ]

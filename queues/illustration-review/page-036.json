@@ -1,10 +1,5 @@
 [
   {
-    "id": "ru-sem-20261105-542dbd6e",
-    "lemma": "сломанный",
-    "weight": 59.1
-  },
-  {
     "id": "ru-action-20261109-0157",
     "lemma": "проверять",
     "weight": 59.09
@@ -198,5 +193,10 @@
     "id": "lex-v2-d0bed0b1d0b8d0b4d0b0",
     "lemma": "обида",
     "weight": 58.85
+  },
+  {
+    "id": "candidate-lex-813228e83e325edfa0bbd591",
+    "lemma": "уложить",
+    "weight": 58.83
   }
 ]

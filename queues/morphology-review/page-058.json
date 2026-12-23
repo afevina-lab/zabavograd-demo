@@ -1,35 +1,5 @@
 [
   {
-    "id": "candidate-lex-40b0fd305b39b1d850239dc7",
-    "lemma": "соседний",
-    "weight": 51.7
-  },
-  {
-    "id": "candidate-lex-71876211745946fa9c958c10",
-    "lemma": "закопать",
-    "weight": 51.7
-  },
-  {
-    "id": "candidate-lex-720c280860298b8c3c92233d",
-    "lemma": "писк",
-    "weight": 51.7
-  },
-  {
-    "id": "candidate-lex-79c1e66b3dbdacc0e76dd02a",
-    "lemma": "отвезти",
-    "weight": 51.7
-  },
-  {
-    "id": "candidate-lex-cbbc075b44289bfe8ed7fd22",
-    "lemma": "плен",
-    "weight": 51.7
-  },
-  {
-    "id": "candidate-lex-f191815ad145d61b90b20503",
-    "lemma": "земной",
-    "weight": 51.7
-  },
-  {
     "id": "lex-v2-d0b0d0bad183d0bbd0b0",
     "lemma": "акула",
     "weight": 51.7
@@ -198,5 +168,35 @@
     "id": "ru-plant-20261104-d0bcd0b0d0ba",
     "lemma": "мак",
     "weight": 51.5
+  },
+  {
+    "id": "candidate-lex-354eacd2a030640250ed8276",
+    "lemma": "гимн",
+    "weight": 51.49
+  },
+  {
+    "id": "lex-v2-d181d0bbd0bed0bdd191d0bdd0bed0ba",
+    "lemma": "слонёнок",
+    "weight": 51.46
+  },
+  {
+    "id": "candidate-lex-9dfb9e000167231d44c4b676",
+    "lemma": "беседа",
+    "weight": 51.44
+  },
+  {
+    "id": "candidate-lex-e79a70034f998cceb64d95a3",
+    "lemma": "обнаружить",
+    "weight": 51.44
+  },
+  {
+    "id": "candidate-lex-21c0161751b316e2d8f56d01",
+    "lemma": "уронить",
+    "weight": 51.43
+  },
+  {
+    "id": "candidate-lex-4838b45d68d6bf62ffc3882f",
+    "lemma": "плавки",
+    "weight": 51.43
   }
 ]

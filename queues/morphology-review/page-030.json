@@ -100,11 +100,6 @@
     "weight": 60.2
   },
   {
-    "id": "candidate-lex-ff5e3adc6dc27bd2cdcf923e",
-    "lemma": "убивать",
-    "weight": 60.2
-  },
-  {
     "id": "ru-action-20261109-0069",
     "lemma": "кидать",
     "weight": 60.2
@@ -198,5 +193,10 @@
     "id": "ru-home-20261105-b8a6519",
     "lemma": "скотч",
     "weight": 60
+  },
+  {
+    "id": "candidate-lex-403b2e8ea78adb980822f309",
+    "lemma": "яблочный",
+    "weight": 59.95
   }
 ]

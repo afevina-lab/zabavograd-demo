@@ -1,15 +1,5 @@
 [
   {
-    "id": "candidate-lex-7b418f82e7bd8cf319dad32a",
-    "lemma": "жадный",
-    "weight": 56.45
-  },
-  {
-    "id": "candidate-lex-812aa1877f1166930a3b84a1",
-    "lemma": "пошутить",
-    "weight": 56.44
-  },
-  {
     "id": "candidate-lex-e767f7dea3b389cd750ef259",
     "lemma": "простуда",
     "weight": 56.43
@@ -160,11 +150,6 @@
     "weight": 56.2
   },
   {
-    "id": "candidate-lex-f7c1fcb7d6c654785ad63ee9",
-    "lemma": "выстрел",
-    "weight": 56.2
-  },
-  {
     "id": "lex-v2-d0b2d0b5d181d0bdd183d188d0bad0b8",
     "lemma": "веснушки",
     "weight": 56.2
@@ -197,6 +182,21 @@
   {
     "id": "candidate-lex-d377b62c063dfd10b9fc0c06",
     "lemma": "кафе",
+    "weight": 56.1
+  },
+  {
+    "id": "candidate-lex-e49c2408901b6e806004cc52",
+    "lemma": "ошибаться",
+    "weight": 56.1
+  },
+  {
+    "id": "candidate-lex-e91d9920ce3e1f4215cd6ffd",
+    "lemma": "заговорить",
+    "weight": 56.1
+  },
+  {
+    "id": "modular-noun-03cf8634624472a060488428",
+    "lemma": "маска",
     "weight": 56.1
   }
 ]

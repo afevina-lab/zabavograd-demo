@@ -1,30 +1,5 @@
 [
   {
-    "id": "ru-action-20261109-0190",
-    "lemma": "сажать",
-    "weight": 52.9
-  },
-  {
-    "id": "ru-home-20261105-99b706d7",
-    "lemma": "пила",
-    "weight": 52.9
-  },
-  {
-    "id": "candidate-lex-e518da1188f121319bc0b3d3",
-    "lemma": "навредить",
-    "weight": 52.87
-  },
-  {
-    "id": "candidate-lex-4367139c95d853d1f4d12e81",
-    "lemma": "уверенно",
-    "weight": 52.86
-  },
-  {
-    "id": "candidate-lex-726accd42b789709d5f7f875",
-    "lemma": "сварить",
-    "weight": 52.85
-  },
-  {
     "id": "ru-plant-20261104-d181d0bcd0bed180d0bed0b4d0b8d0bdd0b0",
     "lemma": "смородина",
     "weight": 52.85
@@ -198,5 +173,30 @@
     "id": "lex-v2-d0b6d183d0ba2dd0bed0bbd0b5d0bdd18c",
     "lemma": "жук-олень",
     "weight": 52.6
+  },
+  {
+    "id": "ru-action-20261109-0051",
+    "lemma": "замечать",
+    "weight": 52.6
+  },
+  {
+    "id": "ru-action-20261109-0101",
+    "lemma": "наклоняться",
+    "weight": 52.6
+  },
+  {
+    "id": "candidate-lex-75a0f26921120adad3cc76b2",
+    "lemma": "магия",
+    "weight": 52.58
+  },
+  {
+    "id": "candidate-lex-9009eec3a2157cb94af89280",
+    "lemma": "узко",
+    "weight": 52.57
+  },
+  {
+    "id": "candidate-lex-43d61c82a1cb6c6174cdddb7",
+    "lemma": "сало",
+    "weight": 52.55
   }
 ]

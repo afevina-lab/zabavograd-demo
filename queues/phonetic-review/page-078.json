@@ -1,60 +1,5 @@
 [
   {
-    "id": "ru-action-20261109-0250",
-    "lemma": "шить",
-    "weight": 49.73
-  },
-  {
-    "id": "candidate-lex-20091779451ce89b709347b8",
-    "lemma": "просмотреть",
-    "weight": 49.7
-  },
-  {
-    "id": "candidate-lex-55910265182cc64c9064299e",
-    "lemma": "природный",
-    "weight": 49.7
-  },
-  {
-    "id": "candidate-lex-6a71d86b722c5741550b46c1",
-    "lemma": "опустить",
-    "weight": 49.7
-  },
-  {
-    "id": "candidate-lex-7d2036ecbb592c5d16d64060",
-    "lemma": "поплакать",
-    "weight": 49.7
-  },
-  {
-    "id": "candidate-lex-f2117d3f8f99128b790420db",
-    "lemma": "причёска",
-    "weight": 49.7
-  },
-  {
-    "id": "candidate-lex-f656cc3f274eb6e2f39938ca",
-    "lemma": "осмотр",
-    "weight": 49.7
-  },
-  {
-    "id": "ru-noun-20261109-0073",
-    "lemma": "такси",
-    "weight": 49.7
-  },
-  {
-    "id": "ru-editorial-gap-20261123-4aa311850100a8de",
-    "lemma": "будка",
-    "weight": 49.69
-  },
-  {
-    "id": "ru-noun-extra-20261109-010",
-    "lemma": "батон",
-    "weight": 49.69
-  },
-  {
-    "id": "lex-v2-d181d0bed0b2d191d0bdd0bed0ba",
-    "lemma": "совёнок",
-    "weight": 49.68
-  },
-  {
     "id": "candidate-lex-2231d04d3dff4ed1448ccfc3",
     "lemma": "вершина",
     "weight": 49.65
@@ -160,11 +105,6 @@
     "weight": 49.5
   },
   {
-    "id": "candidate-lex-52d893ddfb828eaddf0bf78a",
-    "lemma": "бандит",
-    "weight": 49.5
-  },
-  {
     "id": "candidate-lex-79733b14e622cf4b8bebd92f",
     "lemma": "занимать",
     "weight": 49.5
@@ -198,5 +138,65 @@
     "id": "ru-noun-20261109-0037",
     "lemma": "неваляшка",
     "weight": 49.5
+  },
+  {
+    "id": "ru-r-add-d0b6d183d180d0b0d0b2d0bbd18c",
+    "lemma": "журавль",
+    "weight": 49.5
+  },
+  {
+    "id": "candidate-lex-90d04dd3e8abc87a7acb3864",
+    "lemma": "командовать",
+    "weight": 49.49
+  },
+  {
+    "id": "candidate-lex-d2ac86e43f46a52f0d7cd8cd",
+    "lemma": "неудача",
+    "weight": 49.47
+  },
+  {
+    "id": "candidate-lex-bb51498f1eb761fcae9c0eee",
+    "lemma": "колдун",
+    "weight": 49.44
+  },
+  {
+    "id": "candidate-lex-86cb74289120dc8b7fec7c70",
+    "lemma": "удивительный",
+    "weight": 49.42
+  },
+  {
+    "id": "candidate-lex-14ba2697b7484fcd6f51421a",
+    "lemma": "миленький",
+    "weight": 49.41
+  },
+  {
+    "id": "candidate-lex-018d40ff4ec2bb4a0e54762a",
+    "lemma": "примерить",
+    "weight": 49.4
+  },
+  {
+    "id": "candidate-lex-51aaa0ff3680a3bd6407912b",
+    "lemma": "отступать",
+    "weight": 49.4
+  },
+  {
+    "id": "candidate-lex-9e978c9b2eb1a82482317b43",
+    "lemma": "заглядывать",
+    "weight": 49.4
+  },
+  {
+    "id": "candidate-lex-c5bb66b0bd716a0ad95e0800",
+    "lemma": "прикрывать",
+    "weight": 49.4
+  },
+  {
+    "id": "ru-action-20261109-0225",
+    "lemma": "тянуть",
+    "weight": 49.4
+  },
+  {
+    "id": "ru-attr-20261109-078",
+    "lemma": "пожилой",
+    "weight": 49.4
   }
 ]

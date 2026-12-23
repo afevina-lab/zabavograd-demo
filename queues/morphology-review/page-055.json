@@ -1,30 +1,5 @@
 [
   {
-    "id": "ru-action-20261109-0051",
-    "lemma": "замечать",
-    "weight": 52.6
-  },
-  {
-    "id": "ru-action-20261109-0101",
-    "lemma": "наклоняться",
-    "weight": 52.6
-  },
-  {
-    "id": "candidate-lex-75a0f26921120adad3cc76b2",
-    "lemma": "магия",
-    "weight": 52.58
-  },
-  {
-    "id": "candidate-lex-9009eec3a2157cb94af89280",
-    "lemma": "узко",
-    "weight": 52.57
-  },
-  {
-    "id": "candidate-lex-43d61c82a1cb6c6174cdddb7",
-    "lemma": "сало",
-    "weight": 52.55
-  },
-  {
     "id": "candidate-lex-daf93a9f7d430d9a3d818bc5",
     "lemma": "поужинать",
     "weight": 52.55
@@ -197,6 +172,31 @@
   {
     "id": "candidate-lex-353a2a9252042a7450e883c2",
     "lemma": "мурашки",
+    "weight": 52.3
+  },
+  {
+    "id": "candidate-lex-5904e97a21a0d7dd30258c1d",
+    "lemma": "украшение",
+    "weight": 52.3
+  },
+  {
+    "id": "candidate-lex-7b79610001b9c9a109b4edc5",
+    "lemma": "жёсткий",
+    "weight": 52.3
+  },
+  {
+    "id": "candidate-lex-c41ab2585d011b2256e219f2",
+    "lemma": "способный",
+    "weight": 52.3
+  },
+  {
+    "id": "candidate-lex-df8fa1d5ae7f8f567ef9348f",
+    "lemma": "поляна",
+    "weight": 52.3
+  },
+  {
+    "id": "candidate-lex-fe6250bcac1e9c62459e5fc7",
+    "lemma": "нанести",
     "weight": 52.3
   }
 ]

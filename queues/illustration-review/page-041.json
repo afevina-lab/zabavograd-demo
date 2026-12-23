@@ -1,10 +1,5 @@
 [
   {
-    "id": "ru-noun-extra-20261109-020",
-    "lemma": "санки",
-    "weight": 57.41
-  },
-  {
     "id": "candidate-lex-1adea9d6945f439a2bb6e7cd",
     "lemma": "потеря",
     "weight": 57.4
@@ -198,5 +193,10 @@
     "id": "lex-v2-d0bfd0b0d181d181d0b0d0b6d0b8d180",
     "lemma": "пассажир",
     "weight": 57.09
+  },
+  {
+    "id": "candidate-lex-88d18a00e602ae044cc6ab11",
+    "lemma": "неправда",
+    "weight": 57.04
   }
 ]

@@ -1,10 +1,5 @@
 [
   {
-    "id": "candidate-lex-e2063964612f37f76bec0ca2",
-    "lemma": "памятник",
-    "weight": 57.3
-  },
-  {
     "id": "candidate-lex-f88f98da6a603a4766d701fa",
     "lemma": "изучить",
     "weight": 57.3
@@ -197,6 +192,11 @@
   {
     "id": "ru-noun-20261109-0038",
     "lemma": "ведёрко",
+    "weight": 57
+  },
+  {
+    "id": "ru-plant-20261104-d181d0bbd0b8d0b2d0b0",
+    "lemma": "слива",
     "weight": 57
   }
 ]

@@ -1,30 +1,5 @@
 [
   {
-    "id": "candidate-lex-5904e97a21a0d7dd30258c1d",
-    "lemma": "украшение",
-    "weight": 52.3
-  },
-  {
-    "id": "candidate-lex-7b79610001b9c9a109b4edc5",
-    "lemma": "жёсткий",
-    "weight": 52.3
-  },
-  {
-    "id": "candidate-lex-c41ab2585d011b2256e219f2",
-    "lemma": "способный",
-    "weight": 52.3
-  },
-  {
-    "id": "candidate-lex-df8fa1d5ae7f8f567ef9348f",
-    "lemma": "поляна",
-    "weight": 52.3
-  },
-  {
-    "id": "candidate-lex-fe6250bcac1e9c62459e5fc7",
-    "lemma": "нанести",
-    "weight": 52.3
-  },
-  {
     "id": "lex-v2-d0b1d0bbd0b0d0b3d0bed0b4d0b0d180d0bdd0bed181d182d18c",
     "lemma": "благодарность",
     "weight": 52.3
@@ -198,5 +173,30 @@
     "id": "candidate-lex-ffb4931b0836445f42f85901",
     "lemma": "подвиг",
     "weight": 52.06
+  },
+  {
+    "id": "lex-v2-d0bcd0bbd0b0d0b4d0b5d0bdd0b5d186",
+    "lemma": "младенец",
+    "weight": 52.06
+  },
+  {
+    "id": "candidate-lex-123c547b89a9b55583a16b16",
+    "lemma": "выучить",
+    "weight": 52
+  },
+  {
+    "id": "candidate-lex-50fc0e221825ae90264c0140",
+    "lemma": "фотоаппарат",
+    "weight": 52
+  },
+  {
+    "id": "candidate-lex-57408e1528e87c8708cbcdca",
+    "lemma": "цепочка",
+    "weight": 52
+  },
+  {
+    "id": "candidate-lex-733cab1f44d18195ed514cda",
+    "lemma": "развязать",
+    "weight": 52
   }
 ]

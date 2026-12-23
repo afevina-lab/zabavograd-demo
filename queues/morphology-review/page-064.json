@@ -1,58 +1,8 @@
 [
   {
-    "id": "candidate-lex-eb737284f2781b7f7fb5905d",
-    "lemma": "ранить",
-    "weight": 50.16
-  },
-  {
-    "id": "candidate-lex-1c801fabed621db20876faf6",
-    "lemma": "плакат",
-    "weight": 50.14
-  },
-  {
-    "id": "ru-home-20261105-f150bd5b",
-    "lemma": "щётка",
-    "weight": 50.11
-  },
-  {
-    "id": "candidate-lex-0bb8cfb61fb8fdf57eb6d4c8",
-    "lemma": "печальный",
-    "weight": 50.1
-  },
-  {
-    "id": "candidate-lex-33b5d45fc9cdc4f6e13be28e",
-    "lemma": "залезть",
-    "weight": 50.1
-  },
-  {
-    "id": "candidate-lex-4b94b676c6d97fb57707f0be",
-    "lemma": "длительный",
-    "weight": 50.1
-  },
-  {
-    "id": "candidate-lex-bc2eef60be95d6dce603043a",
-    "lemma": "набить",
-    "weight": 50.1
-  },
-  {
-    "id": "candidate-lex-c85e6e74e16f39ad3bc6bf15",
-    "lemma": "увеличивать",
-    "weight": 50.1
-  },
-  {
-    "id": "lex-v2-d0b6d0b5d0bdd0b8d185",
-    "lemma": "жених",
-    "weight": 50.1
-  },
-  {
     "id": "candidate-lex-6fcc8c22d98ab3a5b27169b5",
     "lemma": "пищевой",
     "weight": 50.09
-  },
-  {
-    "id": "candidate-lex-0eebba9f9becfb5675e38525",
-    "lemma": "воровство",
-    "weight": 50.06
   },
   {
     "id": "candidate-lex-42919098687a8012e382647e",
@@ -197,6 +147,56 @@
   {
     "id": "core-lex-65bd11b562f7529d4a2b4d02",
     "lemma": "так как",
+    "weight": 50
+  },
+  {
+    "id": "core-lex-717b0b83f7eac7e28f1e82de",
+    "lemma": "тринадцать",
+    "weight": 50
+  },
+  {
+    "id": "core-lex-73eaa53b833294f48f340ad7",
+    "lemma": "так что",
+    "weight": 50
+  },
+  {
+    "id": "core-lex-8dfd841c5837820acb3ca9df",
+    "lemma": "об",
+    "weight": 50
+  },
+  {
+    "id": "core-lex-8e13d168ae53a9cde117ee57",
+    "lemma": "ко",
+    "weight": 50
+  },
+  {
+    "id": "core-lex-8ef092445997ec6039a97e01",
+    "lemma": "ни",
+    "weight": 50
+  },
+  {
+    "id": "core-lex-9a7870bc257167e4222f2b16",
+    "lemma": "изо",
+    "weight": 50
+  },
+  {
+    "id": "core-lex-9c6f737020443529c127c5b0",
+    "lemma": "восемьдесят",
+    "weight": 50
+  },
+  {
+    "id": "core-lex-9f4b8785921b158da0f79164",
+    "lemma": "четырнадцать",
+    "weight": 50
+  },
+  {
+    "id": "core-lex-a1adf6942abce5c5249affbc",
+    "lemma": "подо",
+    "weight": 50
+  },
+  {
+    "id": "core-lex-a43170f5643c7d21d32dd441",
+    "lemma": "пускай",
     "weight": 50
   }
 ]

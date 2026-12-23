@@ -1,17 +1,7 @@
 [
   {
-    "id": "ru-action-20261109-0134",
-    "lemma": "поворачиваться",
-    "weight": 56.5
-  },
-  {
     "id": "candidate-lex-1a5bed87361215a6a19836eb",
     "lemma": "представлять",
-    "weight": 56.49
-  },
-  {
-    "id": "candidate-lex-6ef5a4da08337a7b8c720c2c",
-    "lemma": "убить",
     "weight": 56.49
   },
   {
@@ -165,11 +155,6 @@
     "weight": 56.2
   },
   {
-    "id": "candidate-lex-f7c1fcb7d6c654785ad63ee9",
-    "lemma": "выстрел",
-    "weight": 56.2
-  },
-  {
     "id": "candidate-lex-db04398e35ff4457e1ba0f4d",
     "lemma": "неплохой",
     "weight": 56.15
@@ -198,5 +183,20 @@
     "id": "candidate-lex-e49c2408901b6e806004cc52",
     "lemma": "ошибаться",
     "weight": 56.1
+  },
+  {
+    "id": "candidate-lex-e91d9920ce3e1f4215cd6ffd",
+    "lemma": "заговорить",
+    "weight": 56.1
+  },
+  {
+    "id": "modular-noun-03cf8634624472a060488428",
+    "lemma": "маска",
+    "weight": 56.1
+  },
+  {
+    "id": "candidate-lex-514399db7f08bc3c7bb6b4d6",
+    "lemma": "нежный",
+    "weight": 56.09
   }
 ]

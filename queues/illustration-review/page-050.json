@@ -1,25 +1,5 @@
 [
   {
-    "id": "candidate-lex-38444d1e8a81959912873ce2",
-    "lemma": "присесть",
-    "weight": 54.73
-  },
-  {
-    "id": "candidate-lex-f03ffc0cd79122e3eeb9867e",
-    "lemma": "сундук",
-    "weight": 54.73
-  },
-  {
-    "id": "candidate-lex-c6032a1fe6b1d5fe251e1252",
-    "lemma": "математика",
-    "weight": 54.72
-  },
-  {
-    "id": "ru-home-20261105-5a10ab0e",
-    "lemma": "ткань",
-    "weight": 54.71
-  },
-  {
     "id": "candidate-lex-1f1389dfd7cadd53da2b55df",
     "lemma": "проигрывать",
     "weight": 54.7
@@ -197,6 +177,26 @@
   {
     "id": "candidate-lex-f832ddd074bd5550deb23ef3",
     "lemma": "телефонный",
+    "weight": 54.5
+  },
+  {
+    "id": "ru-action-20261109-0013",
+    "lemma": "встречать",
+    "weight": 54.5
+  },
+  {
+    "id": "ru-action-20261109-0058",
+    "lemma": "здороваться",
+    "weight": 54.5
+  },
+  {
+    "id": "ru-attr-20261109-053",
+    "lemma": "липкий",
+    "weight": 54.5
+  },
+  {
+    "id": "ru-editorial-gap-20261123-7d873ad573e2697f",
+    "lemma": "муравейник",
     "weight": 54.5
   }
 ]

@@ -1,110 +1,5 @@
 [
   {
-    "id": "candidate-lex-1b716f058fb0df3d9d713567",
-    "lemma": "потерянный",
-    "weight": 44.1
-  },
-  {
-    "id": "candidate-lex-5290948e720437b02d6ad654",
-    "lemma": "дружеский",
-    "weight": 44.1
-  },
-  {
-    "id": "candidate-lex-58ade61d177df028beb9c4bb",
-    "lemma": "магический",
-    "weight": 44.1
-  },
-  {
-    "id": "candidate-lex-60793d6d4a6581435b8d4d89",
-    "lemma": "скрипач",
-    "weight": 44.1
-  },
-  {
-    "id": "candidate-lex-7c8b17b213cc37291dedb46f",
-    "lemma": "разглядывать",
-    "weight": 44.1
-  },
-  {
-    "id": "candidate-lex-a4e1832e4029fcad98cd770d",
-    "lemma": "седой",
-    "weight": 44.1
-  },
-  {
-    "id": "candidate-lex-cffe203b550e352d79e09376",
-    "lemma": "решительный",
-    "weight": 44.1
-  },
-  {
-    "id": "ru-action-20261109-0181",
-    "lemma": "расстёгивать",
-    "weight": 44.1
-  },
-  {
-    "id": "ru-home-20261105-e92a103e",
-    "lemma": "булавка",
-    "weight": 44.1
-  },
-  {
-    "id": "candidate-lex-1b4fd14d290edd53023a9b0e",
-    "lemma": "контур",
-    "weight": 44.06
-  },
-  {
-    "id": "candidate-lex-5b208068d7bc0524b3fbf4fa",
-    "lemma": "расспрашивать",
-    "weight": 44.04
-  },
-  {
-    "id": "candidate-lex-0beb5ef24e2d69c873252918",
-    "lemma": "календарный",
-    "weight": 44.03
-  },
-  {
-    "id": "candidate-lex-5a0b7bd6073fa55758c2a70a",
-    "lemma": "переделывать",
-    "weight": 44.01
-  },
-  {
-    "id": "candidate-lex-ab081374e07e4ef99131e0c0",
-    "lemma": "косо",
-    "weight": 44
-  },
-  {
-    "id": "candidate-lex-cc6617b68933ca0cdb31e3b5",
-    "lemma": "выдумка",
-    "weight": 44
-  },
-  {
-    "id": "candidate-lex-d8a39f8e61e1f35ce8ba66d0",
-    "lemma": "передохнуть",
-    "weight": 44
-  },
-  {
-    "id": "lex-v2-d0b8d0bdd0b6d0b5d0bdd0b5d180",
-    "lemma": "инженер",
-    "weight": 44
-  },
-  {
-    "id": "lex-v2-d0bbd0b5d0bcd183d180",
-    "lemma": "лемур",
-    "weight": 44
-  },
-  {
-    "id": "ru-action-20261109-0016",
-    "lemma": "выздоравливать",
-    "weight": 44
-  },
-  {
-    "id": "ru-plant-20261104-d181d182d0b5d0b1d0b5d0bbd18c",
-    "lemma": "стебель",
-    "weight": 44
-  },
-  {
-    "id": "ru-sem-20261105-df113396",
-    "lemma": "развешивать",
-    "weight": 44
-  },
-  {
     "id": "candidate-lex-156cdc164797fc998d8fbfe1",
     "lemma": "рановато",
     "weight": 43.9
@@ -198,5 +93,110 @@
     "id": "ru-plant-20261104-d184d0b0d181d0bed0bbd18c",
     "lemma": "фасоль",
     "weight": 43.6
+  },
+  {
+    "id": "lex-v2-d183d0b4d0b0d0b2",
+    "lemma": "удав",
+    "weight": 43.58
+  },
+  {
+    "id": "lex-v2-d0bad0b0d180d0b0d181d18c",
+    "lemma": "карась",
+    "weight": 43.55
+  },
+  {
+    "id": "candidate-lex-2374c1b09a1d37cfbb83d1f2",
+    "lemma": "гонять",
+    "weight": 43.5
+  },
+  {
+    "id": "candidate-lex-332632153deb791878cbf022",
+    "lemma": "продаваться",
+    "weight": 43.5
+  },
+  {
+    "id": "candidate-lex-56dbe3662c7af5302011e1c6",
+    "lemma": "приземлиться",
+    "weight": 43.5
+  },
+  {
+    "id": "ru-home-20261105-6f93de3a",
+    "lemma": "салфетка",
+    "weight": 43.5
+  },
+  {
+    "id": "ru-plant-20261104-d184d0b8d0b0d0bbd0bad0b0",
+    "lemma": "фиалка",
+    "weight": 43.5
+  },
+  {
+    "id": "candidate-lex-604e12b4d79e5ebff25d1cbf",
+    "lemma": "развлечь",
+    "weight": 43.47
+  },
+  {
+    "id": "candidate-lex-08e855180ec87407b457f826",
+    "lemma": "жемчуг",
+    "weight": 43.4
+  },
+  {
+    "id": "candidate-lex-216ae4f76f7cceaeae1a04c3",
+    "lemma": "страшновато",
+    "weight": 43.4
+  },
+  {
+    "id": "candidate-lex-32c2508b21a709bca85cef0d",
+    "lemma": "чародей",
+    "weight": 43.4
+  },
+  {
+    "id": "candidate-lex-7978651e2961ad8afd549f49",
+    "lemma": "туманно",
+    "weight": 43.4
+  },
+  {
+    "id": "ru-action-20261109-0152",
+    "lemma": "приседать",
+    "weight": 43.4
+  },
+  {
+    "id": "ru-action-20261109-0175",
+    "lemma": "разливать",
+    "weight": 43.4
+  },
+  {
+    "id": "ru-home-20261105-2de93e3e",
+    "lemma": "лейка",
+    "weight": 43.4
+  },
+  {
+    "id": "ru-plant-20261104-d0bfd0bed0b4d181d0bdd0b5d0b6d0bdd0b8d0ba",
+    "lemma": "подснежник",
+    "weight": 43.4
+  },
+  {
+    "id": "candidate-lex-1048a4afd6f612a4aadfc929",
+    "lemma": "дешёвый",
+    "weight": 43.36
+  },
+  {
+    "id": "core-lex-15f6c61878fb42c3633f233b",
+    "lemma": "вдоль",
+    "weight": 43.36
+  },
+  {
+    "id": "candidate-lex-2b95a46d2496ec503604a227",
+    "lemma": "шутник",
+    "weight": 43.31
+  },
+  {
+    "id": "candidate-lex-33659ae77cd62052af261bb1",
+    "lemma": "треск",
+    "weight": 43.3
+  },
+  {
+    "id": "candidate-lex-63f536253400c7f3074cb099",
+    "lemma": "разыгрывать",
+    "weight": 43.3
   }
 ]

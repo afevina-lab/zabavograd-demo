@@ -185,11 +185,6 @@
     "weight": 60.2
   },
   {
-    "id": "candidate-lex-ff5e3adc6dc27bd2cdcf923e",
-    "lemma": "убивать",
-    "weight": 60.2
-  },
-  {
     "id": "modular-noun-f8f3d2c774368db36bb49912",
     "lemma": "грецкий орех",
     "weight": 60.2
@@ -197,6 +192,11 @@
   {
     "id": "ru-action-20261109-0069",
     "lemma": "кидать",
+    "weight": 60.2
+  },
+  {
+    "id": "ru-action-20261109-0168",
+    "lemma": "работать",
     "weight": 60.2
   }
 ]
