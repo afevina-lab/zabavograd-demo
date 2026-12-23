@@ -24,9 +24,11 @@ export const representationVariants={
  sound:['positions','sounds','school'],
  syllable:['count','stress'],
  text:['plain','syllable-split'],
- math:['numeral','expression','comparison','composition']
+ math:['numeral','expression','comparison','composition'],
+ visual:['image','quantity','shape']
 } as const;
 export type RepresentationVariantGroup=keyof typeof representationVariants;
+export type RepresentationVariant=typeof representationVariants[RepresentationVariantGroup][number];
 export type FormatId=keyof typeof formats;
 export const formatLabel=(id:FormatId):string=>formats[id].label;
 export const basicFaceFormats=['image','word'] as const;
@@ -64,6 +66,7 @@ export function displayUnit(display:Display):MaterialUnit{
  switch(display.kind){
   case 'text':{
    const value=display.text.trim();
+   if(display.unit)return display.unit;
    if(/^\d+$/.test(value))return 'number';
    if(/^[\d\s+−×÷=<>?.,-]+$/.test(value))return 'expression';
    if(/[.!?]$/.test(value)&&/\s/.test(value))return 'sentence';
@@ -76,6 +79,26 @@ export function displayUnit(display:Display):MaterialUnit{
   case 'quantity':return 'number';
   case 'image':return 'word';
  }
+}
+export function displayVariant(display:Display):RepresentationVariant{
+ switch(display.kind){
+  case 'text':{
+   const unit=displayUnit(display);
+   return unit==='number'?'numeral':unit==='expression'?'expression':'plain';
+  }
+  case 'image':return 'image';
+  case 'sounds':return display.level;
+  case 'syllables':return display.stress?'stress':'count';
+  case 'quantity':return 'quantity';
+  case 'composition':return 'composition';
+  case 'comparison':return 'comparison';
+  case 'shape':return 'shape';
+ }
+}
+export type DisplayDescriptor={unit:MaterialUnit;format:FormatId;variant:RepresentationVariant};
+/** Canonical description consumed by preview and game renderers. */
+export function displayDescriptor(display:Display):DisplayDescriptor{
+ return {unit:displayUnit(display),format:displayFormat(display),variant:displayVariant(display)};
 }
 export function exerciseFaceFormat(word:Word|undefined,answer=false):FormatId|undefined{
  const e=word?.exercise;

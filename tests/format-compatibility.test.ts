@@ -242,3 +242,18 @@ test('source exclusions recalculate a quantity alternative instead of excluding 
  assert(rows.length>0);
  assert(rows.every(w=>w.exercise?.prompt.kind==='comparison'&&w.exercise.prompt.srcs?.every(src=>src==='кот.webp')));
 });
+
+import {displayDescriptor,displayUnit,displayVariant,materialUnits,representationVariants} from '../src/settings/format-registry.ts';
+test('material descriptors keep unit, face and rendering variant independent',()=>{
+ assert.equal(materialUnits.riddle,'Загадка');
+ assert.deepEqual(representationVariants.sound,['positions','sounds','school']);
+ assert.deepEqual(displayDescriptor({kind:'text',text:'7'}),{unit:'number',format:'number',variant:'numeral'});
+ assert.deepEqual(displayDescriptor({kind:'text',text:'3 + 4'}),{unit:'expression',format:'number',variant:'expression'});
+ assert.deepEqual(displayDescriptor({kind:'text',text:'Зимой птицам нужен корм.',unit:'sentence'}),{unit:'sentence',format:'word',variant:'plain'});
+ assert.deepEqual(displayDescriptor({kind:'text',text:'Без окон, без дверей',unit:'riddle'}),{unit:'riddle',format:'word',variant:'plain'});
+ assert.deepEqual(displayDescriptor({kind:'sounds',tokens:['м','а'],level:'school'}),{unit:'word',format:'sounds',variant:'school'});
+ assert.deepEqual(displayDescriptor({kind:'syllables',count:3,stress:2}),{unit:'word',format:'syllables',variant:'stress'});
+ assert.deepEqual(displayDescriptor({kind:'composition',whole:5,parts:[2,3]}),{unit:'expression',format:'number',variant:'composition'});
+ assert.equal(displayUnit({kind:'text',text:'чистоговорка',unit:'purePhrase'}),'purePhrase');
+ assert.equal(displayVariant({kind:'syllables',count:2}),'count');
+});
