@@ -1,0 +1,42 @@
+name: Pedagogical vocabulary audit
+on:
+  push:
+    paths:
+      - '.github/workflows/pedagogical-vocabulary-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan tracked textual resources
+        run: |
+          python - <<'PY'
+          import re, subprocess, pathlib, json
+          rules = {
+            "exclude_candidate": r"понос\w*|диаре\w*|блев\w*|дерьм\w*|говн\w*|порн\w*|проститут\w*",
+            "restricted_candidate": r"рвот\w*|испражнен\w*|фекал\w*|мочеиспуск\w*|суицид\w*|наркотик\w*|алкогол\w*|убийств\w*|секс\w*"
+          }
+          patterns = {k:re.compile(r"(?<![а-яё])(?:"+v+r")(?![а-яё])",re.I) for k,v in rules.items()}
+          files = subprocess.check_output(["git","ls-files","-z"]).decode().split("\0")
+          hits=[]; scanned=[]; skipped=[]
+          for name in files:
+              p=pathlib.Path(name)
+              if not name or name.startswith(".github/") or p.suffix.lower() not in {".json",".jsonl",".csv",".tsv",".txt",".js",".ts",".tsx",".jsx",".html",".yaml",".yml",".md"}: continue
+              try: data=p.read_text(encoding="utf-8")
+              except (OSError,UnicodeError) as e:
+                  skipped.append({"path":name,"error":str(e)}); continue
+              scanned.append(name)
+              for category,pattern in patterns.items():
+                  for m in pattern.finditer(data):
+                      hits.append({"path":name,"line":data.count("\n",0,m.start())+1,"word":m.group(),"category":category,"context":data[max(0,m.start()-80):m.end()+80]})
+          pathlib.Path("audit-output").mkdir(exist_ok=True)
+          pathlib.Path("audit-output/report.json").write_text(json.dumps({"scanned":scanned,"skipped":skipped,"hits":hits},ensure_ascii=False,indent=2),encoding="utf-8")
+          print(f"Scanned {len(scanned)} files; {len(hits)} candidate matches; {len(skipped)} unreadable files")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pedagogical-vocabulary-audit
+          path: audit-output/
