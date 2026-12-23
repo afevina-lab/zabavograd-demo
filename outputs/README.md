@@ -14,7 +14,8 @@
 | Игровые механики и исключения | [GAMES.md](GAMES.md) |
 | Иллюстрации и оформление | [ASSETS.md](ASSETS.md), [VISUAL_SYSTEM.md](VISUAL_SYSTEM.md) |
 | Технические границы | [ARCHITECTURE.md](../docs/ARCHITECTURE.md) |
-| Планы и открытые предложения | [PLANNING_LOG.md](../docs/PLANNING_LOG.md) |
+| Текущая очередь, прогресс и следующий шаг | [GitHub Issue #72](https://github.com/afevina-lab/zabavograd-demo/issues/72), [протокол возобновления](../docs/DEVELOPMENT_PROCESS.md#возобновление-и-последовательный-выпуск) |
+| Исторические планы и открытые предложения | [PLANNING_LOG.md](../docs/PLANNING_LOG.md) |
 | Активная визуальная переработка | [план](../docs/VISUAL_REFACTOR_PLAN_20261123.md) и соответствующая рабочая ветка; статус проверять по Git |
 | Исторические операции и очистка | [CLEANUP_LOG.md](../docs/CLEANUP_LOG.md) |
 

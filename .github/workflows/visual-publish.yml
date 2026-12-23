@@ -22,7 +22,7 @@ permissions:
   contents: read
 concurrency:
   group: public-ui-${{ github.event_name == 'pull_request' && github.ref || 'main-release' }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -240,7 +240,9 @@ jobs:
           set -euo pipefail
           test "$(node -p "require('./dist/release.json').source_commit")" = "${{ needs.plan.outputs.source }}"
           git fetch --no-tags --depth=1 origin main
-          test "$(git rev-parse FETCH_HEAD)" = "${{ needs.plan.outputs.source }}"
+          # A documentation-only commit does not trigger a replacement release.
+          # Reject any newer non-documentation change; never deploy an untested site.
+          git diff --quiet "${{ needs.plan.outputs.source }}" FETCH_HEAD -- . ':(exclude,glob)**/*.md'
           if [ "${{ needs.plan.outputs.kind }}" = ui ]; then find _published/assets -maxdepth 1 -type f \( -name 'index-*.js' -o -name 'index-*.css' \) -delete; fi
           node --input-type=module <<'NODE'
           import fs from 'node:fs';import path from 'node:path';
