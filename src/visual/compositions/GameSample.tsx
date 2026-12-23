@@ -12,8 +12,8 @@ import {isDerivedFormat} from '../../derived-formats.ts';
 import {DerivedArtwork} from '../../design-system/DerivedArtwork.tsx';
 import {ExerciseFace} from '../../ExerciseFace.tsx';
 
-type Props={renderFace?:(word:Word,second:boolean)=>ReactNode;boardOptions?:ViewOption[];boardChoices?:ViewOption[];navigationOptions?:ViewOption[];exerciseOptions?:ViewOption[];centerOptions?:ViewOption[];backOptions?:ViewOption[];backStyle?:'numbers'|'colors'|'shapes';wordOnLeft?:boolean;options?:ViewOption[];cells?:{word?:Word|null;text:string}[];game:string;words:Word[];mode:string;caption?:boolean;toggle?:()=>void;navigation?:string;columns?:number;rows?:number;speed?:string;text?:string;answer?:string|null};
-export function GameSample({renderFace,boardOptions,boardChoices,navigationOptions,exerciseOptions,centerOptions,backOptions,backStyle,wordOnLeft,options,cells,game,words,mode,caption,toggle,navigation,columns,rows,speed,text,answer}:Props){
+type Props={renderFace?:(word:Word,second:boolean)=>ReactNode;boardOptions?:ViewOption[];boardChoices?:ViewOption[];navigationOptions?:ViewOption[];exerciseOptions?:ViewOption[];exerciseFaceOptions?:(word:Word|undefined,answer:boolean)=>ViewOption[]|undefined;centerOptions?:ViewOption[];backOptions?:ViewOption[];backStyle?:'numbers'|'colors'|'shapes';wordOnLeft?:boolean;options?:ViewOption[];cells?:{word?:Word|null;text:string}[];game:string;words:Word[];mode:string;caption?:boolean;toggle?:()=>void;navigation?:string;columns?:number;rows?:number;speed?:string;text?:string;answer?:string|null};
+export function GameSample({renderFace,boardOptions,boardChoices,navigationOptions,exerciseOptions,exerciseFaceOptions,centerOptions,backOptions,backStyle,wordOnLeft,options,cells,game,words,mode,caption,toggle,navigation,columns,rows,speed,text,answer}:Props){
  const first=words[0],learning=useSettingsAlbum()?.learning;
  const label=(w:Word)=>learning?readingLabel(w.label,learning):w.label;
  function face(w:Word,kind:string,second=false){
@@ -29,13 +29,18 @@ export function GameSample({renderFace,boardOptions,boardChoices,navigationOptio
     onClick={e=>{e.preventDefault();e.stopPropagation();toggle()}}>{caption?<CaptionText>{label(w)}</CaptionText>:'+ подпись'}</button>
     :columns&&caption?<small><FitCopy game>{label(w)}</FitCopy></small>:caption&&<small><CaptionText>{label(w)}</CaptionText></small>}</>;
  }
- if(!first&&!cells?.length&&!columns&&(exerciseOptions?.length||options?.length||centerOptions?.length))return <div className="v-sample" data-sample={game}><CardSurface className="v-sample-face"><SamplePicker name={exerciseOptions?.length?'Материал задания':game==='memory'?'Парная карточка':game==='matching'?'Опорная карточка':'Вид первой карточки'} options={exerciseOptions||options||[]}/>Нет материала</CardSurface>{centerOptions?.length?<CardSurface className="v-sample-face"><SamplePicker name={game==='memory'?'Основная карточка':'Вид второй карточки'} options={centerOptions}/>Нет материала</CardSurface>:null}</div>;
- if(!first&&!cells?.length&&!columns)return <div className="v-sample">{text||'Выберите учебный материал'}</div>;
+ const paired=!['sorting','conveyor','maze','sudoku'].includes(game);
  const picker=(name:string,choices=options,displayWord=first,answerFace=false)=>{
-  if(exerciseOptions&&name!=='Рубашка карточки')return <SamplePicker name="Материал задания" options={game==='sorting'&&options?[...options,...exerciseOptions.map((o,i)=>({...o,divider:i===0||o.divider}))]:exerciseOptions}/>;
+  if(name!=='Рубашка карточки'){
+   const perFace=exerciseFaceOptions?.(displayWord,answerFace);
+   if(perFace?.length)return <SamplePicker name={name} options={perFace}/>;
+   if(exerciseOptions?.length)return <SamplePicker name="Материал задания" options={game==='sorting'&&options?[...options,...exerciseOptions.map((o,i)=>({...o,divider:i===0||o.divider}))]:exerciseOptions}/>;
+  }
   const available=choices??(name!=='Рубашка карточки'?fixedExerciseFaceViews(displayWord,answerFace):undefined);
   return available?.length?<SamplePicker options={available} name={name}/>:null;
  };
+ if(!first&&!cells?.length&&!columns&&(exerciseFaceOptions||exerciseOptions?.length||options?.length||centerOptions?.length))return <div className="v-sample" data-sample={game}><CardSurface className="v-sample-face">{picker(game==='memory'?'Парная карточка':game==='matching'?'Опорная карточка':'Вид первой карточки')}Нет материала</CardSurface>{paired&&(exerciseFaceOptions||centerOptions?.length)?<CardSurface className="v-sample-face">{picker(game==='memory'?'Основная карточка':'Вид второй карточки',centerOptions,undefined,true)}Нет материала</CardSurface>:null}</div>;
+ if(!first&&!cells?.length&&!columns)return <div className="v-sample">{text||'Выберите учебный материал'}</div>;
  const example=cells?.slice(1).find(item=>item.word)??cells?.[1];
  function clue(index:number){
   if(game!=='sudoku'||!columns||words.length<columns)return null;

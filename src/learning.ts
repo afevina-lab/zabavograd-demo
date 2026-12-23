@@ -67,9 +67,14 @@ export function learningPool(words:Word[],f:Filters,l:Learning,automatic=true):W
   ||extraTopics?.some(({learning:r})=>matchesTopicSelection(w.categories,r.categoryPaths??[],r.categoryPathsExact))===true;
  if(l.mode==='exercise'){
   if(!l.exercise)return [];
-  const material=l.exercise.task==='riddles'&&l.riddleSource
+  // Exclusions apply before exercise generation, including lexical sources
+  // used to draw quantities. Filtering the synthetic numeric rows afterwards
+  // cannot remove their source pictures.
+  const excluded=new Set((l.exclusions||[]).flatMap(r=>learningPool(words,r.filters,r.learning,false).map(w=>w.formOf??w.id)));
+  const material=(l.exercise.task==='riddles'&&l.riddleSource
    ?learningPool(words,f,{...l.riddleSource,materialDifficulty:l.materialDifficulty,riddleSource:undefined},automatic).filter(w=>w.riddles?.length)
-   :words.filter(w=>selected(w)&&inCategory(w)&&(!l.queryConstraint||queryMatches(w,l.queryConstraint,l))).map(profile).filter(withinMaterialLevel);
+   :words.filter(w=>selected(w)&&inCategory(w)&&(!l.queryConstraint||queryMatches(w,l.queryConstraint,l))).map(profile).filter(withinMaterialLevel))
+   .filter(w=>!excluded.has(w.formOf??w.id));
   return generateExerciseWords(material,{...l.exercise,limit:exerciseGenerationLimit(l.exercise,manual?6:materialLevel(l))},manual||materialLevel(l)===6?undefined:materialLevel(l) as 1|2|3|4|5,words,profileLearning).filter(withinMaterialLevel);
  }
  const speechModes=['reading','automation','differentiation','structure','search'];

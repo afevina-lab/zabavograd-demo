@@ -1,21 +1,25 @@
-import {exerciseFormats} from './format-registry.ts';
-import {resolveExercisePresentation,taskFormatOptions} from './format-compatibility.ts';
+import {exerciseFaceFormat,fixedFormatOptions,formatOptions} from './format-registry.ts';
+import {taskFormatOptions} from './format-compatibility.ts';
 import type {Learning} from '../learning.ts';
 import type {Word,Filters} from '../material-types.ts';
-import {taskById} from '../task-registry.ts';
+import {exerciseChoiceFormat,exerciseChoiceFormats,exerciseVariableFaces,withExerciseChoiceFormat,type ExerciseFaceSide} from '../task-registry.ts';
 
-export function exerciseViews(words:Word[],filters:Filters,learning:Learning,change:(next:Learning)=>void,minimum=1){
+/** Use the actual prepared Display for fixed and mixed faces. Even an empty
+ * preparation retains all nine entries without pretending a format is ready. */
+export function exerciseViews(words:Word[],filters:Filters,learning:Learning,change:(next:Learning)=>void,minimum=1,face:ExerciseFaceSide='prompt',sample?:Word){
  const exercise=learning.exercise;
  if(learning.mode!=='exercise'||!exercise)return;
- const task=taskById(exercise.task);
- // Numeric/geometry faces are currently configured by their dedicated renderer.
- if(!task||task.module==='Математика')return;
- return taskFormatOptions(words,filters,learning,exerciseFormats,minimum).map(option=>({
-  id:option.id,label:option.label,reason:option.reason,
-  selected:resolveExercisePresentation(exercise)===option.id,
+ const actual=sample?.exercise?.task===exercise.task?exerciseFaceFormat(sample,face==='response'):undefined;
+ const side=sample?.exercise?.side==='response'?'response':face;
+ if(!exerciseVariableFaces(exercise).includes(side)){
+  return (actual?fixedFormatOptions(actual):formatOptions([],()=>false).map(o=>({...o,reason:'Нет подготовленного материала для этой грани'}))).map(o=>({...o,selected:o.id===actual,choose:()=>{}}));
+ }
+ const selected=exerciseChoiceFormat(exercise);
+ return taskFormatOptions(words,filters,learning,exerciseChoiceFormats(exercise),minimum,[],side).map(option=>({
+  ...option,
+  selected:option.id===(actual??selected),
   choose:()=>{
-   if(!option.reason&&(option.id==='image'||option.id==='word'))
-    change({...learning,exercise:{...exercise,presentation:option.id}});
+   if(!option.reason)change({...learning,exercise:withExerciseChoiceFormat(exercise,option.id)});
   }
  }));
 }

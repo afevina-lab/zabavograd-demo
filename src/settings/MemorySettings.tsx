@@ -46,7 +46,7 @@ export default function MemorySettings({context}:{context:ReturnType<typeof useM
  ];
  return <SettingsWindow game="Мемори" layout={{
   clearTask:()=>{setLearning(initialLearning);setFilters(defaultFilters)},
-  sample:<GameSample exerciseOptions={active?undefined:exerciseViews(words,filters,learning,setLearning,3)} game="memory" words={selection} mode={mode} caption={captions}
+  sample:<GameSample exerciseFaceOptions={active||learning.mode!=='exercise'?undefined:(word,answer)=>exerciseViews(words,filters,learning,setLearning,pairs*rounds,answer?'response':'prompt',word)} game="memory" words={selection} mode={mode} caption={captions}
    options={!active&&learning.mode==='math'?fixedFormatViews('number',selection.length>0):leftOptions} centerOptions={!active&&learning.mode==='math'?fixedFormatViews('number',selection.length>0):centerOptions} wordOnLeft={wordOnLeft}
    toggle={!active&&!wordsOnly&&!centerWord?()=>setCaptions(!captions):undefined}
    backStyle={backStyle} backOptions={active?undefined:(['numbers','colors','shapes'] as const).map((value,i)=>viewOption(['Числа','Цвета','Фигуры'][i],backStyle===value,()=>setBackStyle(value)))}/>,

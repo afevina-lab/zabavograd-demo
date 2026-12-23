@@ -1,7 +1,7 @@
 import {matchingTags,exerciseEngines} from './settings/compatibility.ts';
 export {capabilities} from './settings/compatibility.ts';
 import {geometryRules} from './settings/attributes.ts';
-import type {ExercisePresentation} from './settings/format-registry.ts';
+import type {ExercisePresentation,FormatId} from './settings/format-registry.ts';
 import type {ExerciseTask,Mechanic,ExerciseOptions} from './exercise-types.ts';
 // The engine exposes operations. A task declares only the operations with a real answer generator.
 export const operations:Record<string,string[]>={};
@@ -102,4 +102,35 @@ export function exercisePresentations(o:Pick<ExerciseOptions,'task'|'game'>):rea
 export function resolveExercisePresentation(o:ExerciseOptions):ExercisePresentation|undefined{
  const allowed=exercisePresentations(o);
  return allowed.includes(o.presentation??'word')?o.presentation??'word':allowed[0];
+}
+
+export const exerciseRelationTypes:Record<string,string[]>={'part-whole':['part_of'],'whose-trace':['belongs_to'],'dwelling':['dwells_in'],'nutrition':['eats','feeds_on'],'voice':['typical_voice'],'offspring':['offspring'],'produces':['produces'],'purpose':['used_for'],'source-product':['made_from'],'profession-tool':['needs_tool'],'property-object':['typically_has_property'],'synonyms':['synonym'],'antonyms':['antonym'],'made-of':['made_of'],'object-action':['typically_does'],'tool-action':['purpose_of']};
+export const exerciseReversed=(o:ExerciseOptions)=>!!o.reverse!==(o.task==='property-object');
+
+/** Presentation is a property of the generated prompt/response, not of its
+ * entire exercise. These are the faces that the existing generator changes
+ * when its presentation parameter changes. Other faces are fixed Displays. */
+export type ExerciseFaceSide='prompt'|'response';
+export function exerciseVariableFaces(o:ExerciseOptions):readonly ExerciseFaceSide[]{
+ if(!compatibleTask(o.task,o.game))return [];
+ if(o.task==='comparison')return ['prompt'];
+ if(taskById(o.task)?.module==='Математика'||exercisePresentations(o).length<2)return [];
+ if(o.task==='diminutive'||o.task==='tool-action')return ['prompt','response'];
+ if(o.task==='stressed-vowel')return ['sorting','transformations'].includes(o.game)?['prompt']:['response'];
+ if(o.task==='riddles')return ['response'];
+ const reversible=o.task==='translation'||!!exerciseRelationTypes[o.task];
+ return [reversible&&exerciseReversed(o)?'response':'prompt'];
+}
+
+/** Existing persistence keys remain the generator's input contract. */
+export function exerciseChoiceFormats(o:ExerciseOptions):readonly FormatId[]{
+ return !exerciseVariableFaces(o).length?[]:o.task==='comparison'?['number','quantity']:exercisePresentations(o);
+}
+export function exerciseChoiceFormat(o:ExerciseOptions):FormatId|undefined{
+ return o.task==='comparison'?(o.quantityPictures?'quantity':'number'):resolveExercisePresentation(o);
+}
+export function withExerciseChoiceFormat(o:ExerciseOptions,id:FormatId):ExerciseOptions{
+ if(!exerciseChoiceFormats(o).includes(id))return o;
+ if(o.task==='comparison')return {...o,quantityPictures:id==='quantity'};
+ return id==='word'||id==='image'?{...o,presentation:id}:o;
 }

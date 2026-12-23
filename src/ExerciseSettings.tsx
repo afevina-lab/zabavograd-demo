@@ -1,9 +1,12 @@
 import {conditionAvailable} from './settings/condition-registry.ts';
-import {taskFormatOptions,resolveExercisePresentation} from './settings/format-compatibility.ts';
+import {taskFormatOptions} from './settings/format-compatibility.ts';
 import {defaultFilters} from './model.ts';
 import {useSettingsAlbum} from './settings/SettingsAlbumContext.tsx';
 import {geometryRules} from './settings/attributes.ts';
 import {places,containsAt,type Place} from './settings/pedagogy.ts';
+import {requestLibrary} from './useLibrary.ts';
+import {libraryMaskForLearning} from './library-requirements.ts';
+import {MAX_QUANTITY_ITEMS} from './quantity-layout.ts';
 import {effectiveExerciseLimit,MATH_STOPS} from './math-material.ts';
 import {QuantitySlider} from './QuantitySlider.tsx';
 import {ToggleGroup} from './visual/primitives/ToggleGroup.tsx';
@@ -13,7 +16,7 @@ import {Choice} from './visual/primitives/Choice.tsx';
 import {matchesTopicSelection} from './settings/topic-navigation.ts';
 import {CategoryPicker} from './CategoryPicker.tsx';
 import {availableExerciseTasks,generateExerciseWords,countingImage,classificationTargets,exercisePresetOptions} from './exercise-generator.ts';
-import {taskById,compatibleTask,isBinaryGame,isTargetClassification} from './task-registry.ts';
+import {taskById,compatibleTask,isBinaryGame,isTargetClassification,exerciseChoiceFormat,exerciseVariableFaces,withExerciseChoiceFormat} from './task-registry.ts';
 import type {Learning} from './learning.ts';
 import type {Word,Filters} from './material-types.ts';
 import type {ExerciseOptions,Mechanic} from './exercise-types.ts';
@@ -25,6 +28,10 @@ export function ExerciseSettings({words,f=defaultFilters,l,setL,game,groupIndex=
  const o:ExerciseOptions={...raw,limit:effectiveExerciseLimit(raw,l.materialDifficulty??6)};
  const update=(part:Partial<ExerciseOptions>)=>setL({...l,exercise:{...raw,...part,game}});
  useEffect(()=>{if(!o.task&&tasks.length)update(exercisePresetOptions(words,tasks[0].id,game)||{task:tasks[0].id});else if(o.game!==game)update({});},[o.task,o.game,game,tasks.length]);
+ // Numeric comparison can launch without lexical material. Its alternative
+ // quantity face must still be checked against the real picture library.
+ const comparisonMask=o.task==='comparison'?libraryMaskForLearning(l,game):0;
+ useEffect(()=>{if(comparisonMask)requestLibrary(comparisonMask)},[comparisonMask]);
  const binaryTarget=isBinaryGame(game)&&isTargetClassification(o.task),needsAnswers=game==='sorting'||binaryTarget;
  const scopedWords=useMemo(()=>!needsAnswers?[]:l.categoryPaths?.length?words.filter(w=>matchesTopicSelection(w.categories,l.categoryPaths!,l.categoryPathsExact)):words,[needsAnswers,words,l.categoryPaths,l.categoryPathsExact]);
  const answers=useMemo(()=>{
@@ -61,7 +68,8 @@ export function ExerciseSettings({words,f=defaultFilters,l,setL,game,groupIndex=
  {o.task==='vowel-consonant'&&<Choice label="Включить гласные второго ряда" checked={!!o.includeIotated} onChange={includeIotated=>update({includeIotated})}/>}
  {o.task==='gender'&&<><GameSelect label="Отображение" value={o.genderDisplay||'gender'} onChange={genderDisplay=>update({genderDisplay:genderDisplay as ExerciseOptions['genderDisplay'],target:undefined})}><option value="gender">Род</option><option value="possessive">Мой, моя, моё, мои</option></GameSelect>{o.genderDisplay==='possessive'&&<Choice label="Включить множественное число" checked={!!o.includePlural} onChange={includePlural=>update({includePlural})}/>}</>}
  {conditionAvailable(l,'range')&&<QuantitySlider sliderOnly label={o.task==='composition'?'Состав числа':'Числа до'} min={numericMin} max={numericMax} values={MATH_STOPS} value={Math.max(numericMin,Math.min(numericMax,o.limit??10))} onChange={limit=>update({limit,limitManual:true,target:undefined})}/>}
- {['number-quantity','comparison'].includes(o.task)&&<Choice label={o.task==='comparison'?'Показывать предметы':'Разные предметы в группе'} checked={o.task==='comparison'?!!o.quantityPictures:!!o.heterogeneous} onChange={checked=>update(o.task==='comparison'?{quantityPictures:checked}:{heterogeneous:checked})}/>}
+ {o.task==='number-quantity'&&<Choice label="Разные предметы в группе" checked={!!o.heterogeneous} onChange={heterogeneous=>update({heterogeneous})}/>}
+ {o.task==='comparison'&&o.quantityPictures&&(o.limit??0)>MAX_QUANTITY_ITEMS&&<p role="status">Количество предметов отображается до {MAX_QUANTITY_ITEMS}. Уменьшите диапазон или выберите число.</p>}
  {o.task==='translation'&&<><GameSelect label="Язык" value={o.language||'en'} onChange={language=>update({language:language as ExerciseOptions['language']})}><option value="en">Английский</option><option value="fr">Французский</option><option value="de">Немецкий</option><option value="es">Испанский</option></GameSelect><Choice label="С артиклем" checked={!!o.article} onChange={article=>update({article})}/></>}
  {game==='matching'&&o.task==='number-quantity'&&<ToggleGroup<'quantity-number'|'number-quantity'> label="Направление задания" value={o.reverse?'number-quantity':'quantity-number'} options={[{value:'quantity-number',label:'Количество → число'},{value:'number-quantity',label:'Число → количество'}]} onChange={direction=>update({reverse:direction==='number-quantity'})}/>}
  {game!=='memory'&&(['translation','part-whole','dwelling','source-product','synonyms','antonyms'].includes(o.task))&&<Choice label="Обратное направление" checked={!!o.reverse} onChange={reverse=>update({reverse})}/>}
@@ -70,7 +78,7 @@ export function ExerciseSettings({words,f=defaultFilters,l,setL,game,groupIndex=
  {binaryTarget&&!answers.length&&<p role="status">Недостаточно материала для двух вариантов ответа.</p>}
  {game==='sorting'&&<GameSelect label="Группа ответов" value={o.target||answers[0]||''} onChange={target=>update({target})}>{answers.map(answer=><option key={answer} value={answer}>{answer}</option>)}</GameSelect>}
  {game==='conveyor'&&o.task==='comparison'&&<p>Оцениваем показанное сравнение: верно или неверно.</p>}
- {!previewPresentation&&task?.module!=='Математика'&&task&&<GameSelect label="Материал задания" value={resolveExercisePresentation(o)||'word'} onChange={presentation=>update({presentation:presentation as ExerciseOptions['presentation']})}>{taskFormatOptions(words,f,{...l,exercise:{...raw,game}}).map(p=><option key={p.id} value={p.id} disabled={!!p.reason} title={p.reason}>{p.label}{p.reason?' — '+p.reason:''}</option>)}</GameSelect>}
+ {!previewPresentation&&exerciseVariableFaces(o).length>0&&<GameSelect label="Материал задания" value={exerciseChoiceFormat(o)||'word'} onChange={id=>update(withExerciseChoiceFormat(raw,id as Parameters<typeof withExerciseChoiceFormat>[1]))}>{taskFormatOptions(words,f,{...l,exercise:{...raw,game}}).map(p=><option key={p.id} value={p.id} disabled={!!p.reason} title={p.reason}>{p.label}{p.reason?' — '+p.reason:''}</option>)}</GameSelect>}
  {o.task==='translation'?<section><strong>Лексические темы</strong><CategoryPicker words={words} selected={l.categoryPaths||[]} onChange={categoryPaths=>setL({...l,categoryPaths,categoryPathsExact:true})}/></section>:task?.module!=='Математика'&&<details><summary>Лексическая тема — необязательно</summary><CategoryPicker words={words} selected={l.categoryPaths||[]} onChange={categoryPaths=>setL({...l,categoryPaths,categoryPathsExact:true})}/></details>}
  </div>;
 }

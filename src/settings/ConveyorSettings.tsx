@@ -31,7 +31,7 @@ export default function ConveyorSettings({context}:{context:ReturnType<typeof us
   const source=manualIds?context.manualResults.filter(w=>manualIds.includes(w.id)):context.automatic;
   return formatMaterial(source,id).length>=count;
  }):undefined;
- const views=lexicalOptions?formatViews(lexicalOptions,material==='pictures'?'image':'word',id=>setMaterial(id==='image'?'pictures':'words')):learning.mode==='math'?fixedFormatViews('number',!!preparation.deck.length):exerciseViews(words,filters,learning,setLearning,2)??fixedExerciseFaceViews(preparation.deck.find(c=>c.word?.exercise)?.word);
+ const views=lexicalOptions?formatViews(lexicalOptions,material==='pictures'?'image':'word',id=>setMaterial(id==='image'?'pictures':'words')):learning.mode==='math'?fixedFormatViews('number',!!preparation.deck.length):exerciseViews(words,filters,learning,setLearning,2,'prompt',preparation.deck.find(c=>c.word?.exercise)?.word)??fixedExerciseFaceViews(preparation.deck.find(c=>c.word?.exercise)?.word);
  return <SettingsWindow game="Конвейер" layout={{
   clearTask:()=>{setLearning(initialLearning);setFilters(defaultFilters);setTask('naming');setMaterial('pictures');setCondition('none');setManualIds(null)},
   sample:<ConveyorPreview cards={preparation.deck.map(card=><ConveyorFace key={card.id} card={card} learning={learning} material={material} captions={captions} toggleCaption={()=>setCaptions(!captions)}/>)} options={views} level={level} stopCenter={stopCenter}/> ,

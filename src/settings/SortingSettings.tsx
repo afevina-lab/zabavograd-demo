@@ -1,7 +1,7 @@
 import {compatibleFormatOptions} from './format-compatibility.ts';
 import {basicFaceFormats} from './format-registry.ts';
 import {MaterialExclusions} from '../MaterialExclusions.tsx';
-import {taskFormatOptions} from './format-compatibility.ts';
+import {exerciseVariableFaces,withExerciseChoiceFormat} from '../task-registry.ts';
 import {exerciseViews} from './exerciseViews.ts';
 import {MaterialSummary} from '../design-system/MaterialSummary.tsx';
 import {formatViews,fixedFormatViews} from '../visual/compositions/SamplePicker.tsx';
@@ -12,7 +12,6 @@ import { SelectControl } from "../design-system/SelectControl.tsx";
 import { SettingsWindow } from "../design-system/SettingsWindow.tsx";
 import { SetupPreview } from "../design-system/SetupPreview.tsx";
 import { SetupAddButton } from "../design-system/SetupAddButton.tsx";
-import { GameSelect } from "../GameSelect.tsx";
 import { TextDisplaySettings } from "../TextDisplaySettings.tsx";
 import { QuantitySlider } from "../QuantitySlider.tsx";
 import React from "react";
@@ -35,20 +34,31 @@ export default function SortingSettings({context}:{context:ReturnType<typeof use
   });
  },[words,groups,exclusions]);
  const selectFormat=(id:string)=>setPictures(id==='image');
- const sameExercise=groups.every(g=>g.learning.mode==='exercise'&&g.learning.exercise?.task===groups[0].learning.exercise?.task);
- const groupViews=groups.flatMap((group,index)=>{
-  if(sameExercise&&index>0)return [];
-  const choices=exerciseViews(words,group.filters,group.learning,next=>setGroups(current=>current.map((item,i)=>!sameExercise&&i!==index?item:{
-   ...item,learning:{...item.learning,exercise:{...item.learning.exercise!,presentation:next.exercise!.presentation}},
-   edited:[...new Set([...item.edited,'learning.exercise'])]
-  })),group.count);
-  if(!choices)return [];
-  if(sameExercise)return choices.map(option=>{
-   const reason=option.reason||groups.slice(1).map(g=>taskFormatOptions(words,g.filters,g.learning,undefined,g.count).find(o=>o.id===option.id)?.reason).find(Boolean);
-   return {...option,reason,choose:()=>{if(!reason)option.choose()},selected:option.selected&&groups.every(g=>g.learning.exercise?.presentation===group.learning.exercise?.presentation)};
+ const groupViews=React.useMemo(()=>{
+  const sameExercise=groups.every(g=>g.learning.mode==='exercise'&&g.learning.exercise?.task===groups[0].learning.exercise?.task);
+  return groups.flatMap((group,index)=>{
+   const exercise=group.learning.exercise;
+   if(group.learning.mode!=='exercise'||!exercise||sameExercise&&index>0)return [];
+   const affected=groups.map((g,i)=>({g,i})).filter(({i})=>sameExercise||i===index);
+   const patch=(current:typeof groups,id:Parameters<typeof withExerciseChoiceFormat>[1])=>current.map((item,i)=>!affected.some(a=>a.i===i)||!item.learning.exercise?item:{
+    ...item,learning:{...item.learning,exercise:withExerciseChoiceFormat(item.learning.exercise,id)},
+    edited:[...new Set([...item.edited,'learning.exercise'])]
+   });
+   const views=affected.map(({g,i})=>exerciseViews(words,g.filters,g.learning,()=>{},g.count,'prompt',pools[i]?.[0])!);
+   const variable=affected.every(({g})=>exerciseVariableFaces(g.learning.exercise!).includes('prompt'));
+   return views[0].map((option,i)=>{
+    let reason=views.map(v=>v.find(o=>o.id===option.id)?.reason).find(Boolean);
+    if(variable&&!reason){
+     try{const candidate=patch(groups,option.id);makeSorting(sortingPools(words,candidate,exclusions,pictures),candidate.map(g=>g.count),()=>.5);}
+     catch(error){reason=error instanceof Error?error.message:'Недостаточно материала для всех групп';}
+    }
+    return {...option,reason,selected:views.every(v=>v.find(o=>o.id===option.id)?.selected),
+     choose:()=>{if(variable&&!reason)setGroups(current=>patch(current,option.id))},
+     ...sameExercise?{}:{divider:i===0,label:(index+1)+'. '+groupTitle(group)+' · '+option.label}
+    };
+   });
   });
-  return choices.map((option,i)=>({...option,divider:i===0,label:(index+1)+'. '+groupTitle(group)+' · '+option.label}));
- });
+ },[words,groups,exclusions,pictures,pools,setGroups]);
  const resizeGroups=(n:number)=>setGroups(gs=>Array.from({length:n},(_,i)=>gs[i]||{...newGroup(i),count:gs[0].count,learning:structuredClone(gs[0].learning),filters:structuredClone(gs[0].filters)}));
  const traySide=(side:number)=><div className="v-sort-side">{groups.map((g,i)=>i%2===side&&<section key={i} className="v-sort-tray">
  <div><button type="button" onClick={()=>openGroup(i,false)}>{groupTitle(g)} ▾</button>
@@ -78,7 +88,7 @@ export default function SortingSettings({context}:{context:ReturnType<typeof use
   return;
  }
  if(l.contentKinds?.some(k=>k!=='words'))setPictures(false);if(l.mode==='math'){setPictures(false);l={...l,math:{...l.math,answerOnly:true}};}const changed=Object.fromEntries(Object.entries(l).filter(([key,value])=>JSON.stringify(value)!==JSON.stringify((g.learning as any)[key])));setGroups(gs=>gs.map((other,j)=>j===i?{...other,learning:l,edited:[...new Set([...other.edited,...Object.keys(changed).map(key=>'learning.'+key)])]}:other))}}/>{g.learning.mode!=='math'&&g.learning.mode!=='exercise'&&(!pictures||captions)&&<TextDisplaySettings l={g.learning} setL={learning=>setGroups(gs=>gs.map((v,j)=>j===i?{...v,learning}:v))}/>}</details>)}</div></section></>,
- task:<><section className="v-settings-section settings-block" data-setup-section="task"><h2>Задание</h2><fieldset className="v-settings-fieldset group-count-choice"><legend>Количество групп</legend><ToggleGroup label="Количество групп" value={groups.length} options={[2,3,4,5,6].map(n=>({value:n,label:n}))} onChange={resizeGroups}/></fieldset></section><section className="v-settings-section settings-block setup-presentation-options"><section className="v-card-presentation v-settings-section card-presentation settings-block">{formats.length>0&&<><h3>Показ карточек</h3><GameSelect hideLabel label="Карточки" value={pictures?'image':'word'} onChange={selectFormat}>{formats.map(o=><option key={o.id} value={o.id} disabled={!!o.reason} title={o.reason}>{o.label}{o.reason?' — '+o.reason:''}</option>)}</GameSelect>{pictures&&<label className="v-choice check"><input type="checkbox" role="switch" checked={captions} onChange={e=>setCaptions(e.target.checked)}/>С подписями</label>}</>}</section></section></>,
+ task:<><section className="v-settings-section settings-block" data-setup-section="task"><h2>Задание</h2><fieldset className="v-settings-fieldset group-count-choice"><legend>Количество групп</legend><ToggleGroup label="Количество групп" value={groups.length} options={[2,3,4,5,6].map(n=>({value:n,label:n}))} onChange={resizeGroups}/></fieldset></section><section className="v-settings-section settings-block setup-presentation-options"><section className="v-card-presentation v-settings-section card-presentation settings-block">{formats.length>0&&pictures&&<><h3>Показ карточек</h3>{pictures&&<label className="v-choice check"><input type="checkbox" role="switch" checked={captions} onChange={e=>setCaptions(e.target.checked)}/>С подписями</label>}</>}</section></section></>,
  rules:<><section className="v-settings-section settings-block" data-setup-section="rules"><h2>Правила игры</h2><label>На поле<SelectControl value={display} onChange={e=>setDisplay(e.target.value)}>{[['all','Все сразу'],['row','Одна строка'],['1','Одна карточка'],['3','Три карточки'],['5','Пять карточек']].map(([v,t])=><option key={v} value={v}>{t}</option>)}</SelectControl></label><label>Проверка<SelectControl value={checkingMode} onChange={e=>setCheckingMode(e.target.value)}><option value="instant">Сразу после перемещения</option><option value="correct">Проверить и исправить</option><option value="finish">Проверить и окончить</option></SelectControl></label>{roundPlan.settings(Math.max(1,Math.min(...groups.map(g=>g.count))))}<Challenges lifeCount={lifeCount} setLifeCount={setLifeCount} timed={timed} setTimed={setTimed} seconds={seconds} setSeconds={setSeconds} lives={withLives} setLives={setWithLives} lifeMode={lifeMode} setLifeMode={setLifeMode}/></section></>,
  
  exclusions:<section className="v-settings-section" aria-label="Общие исключения"><MaterialExclusions words={words} rules={exclusions} change={setExclusions} legacy={(x,i)=><section className="v-settings-section settings-block" key={i}><MaterialSettings game="sorting" nested words={words} l={x.learning} f={x.filters} setL={l=>setExclusions(es=>es.map((v,j)=>j===i?{...v,learning:l}:v))} setF={f=>setExclusions(es=>es.map((v,j)=>j===i?{...v,filters:{...v.filters,...f}}:v))}/><button className="v-control-button v-button v-button--secondary secondary" type="button" onClick={()=>setExclusions(es=>es.filter((_,j)=>j!==i))}>Удалить</button></section>}/></section>,

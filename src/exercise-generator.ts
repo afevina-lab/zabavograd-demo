@@ -1,3 +1,4 @@
+import {MAX_QUANTITY_ITEMS} from './quantity-layout.ts';
 import {attachMaterialProfile} from './material-difficulty-profile.ts';
 import {shapeMatches} from './settings/attributes.ts';
 import {containsAt} from './settings/pedagogy.ts';
@@ -6,7 +7,7 @@ import type {Learning} from './learning.ts';
 import {blockingTypes,pairsConflict} from './semantic-pair-policy.ts';
 import {eligibleMaterial,combineMaterial,formMaterial} from './material-eligibility.ts';
 import type {Display,ExerciseOptions} from './exercise-types.ts';
-import {compatibleTask,exerciseTasks,isBinaryGame,isTargetClassification,exercisePresentations,resolveExercisePresentation} from './task-registry.ts';
+import {compatibleTask,exerciseTasks,isBinaryGame,isTargetClassification,exercisePresentations,resolveExercisePresentation,exerciseRelationTypes as relationType,exerciseReversed,exerciseVariableFaces} from './task-registry.ts';
 const vowels='аэоуыи',clean=(s:string)=>s.replace(/[’']/g,'');
 const text=(value:string):Display=>({kind:'text',text:value});
 export function displayText(d:Display):string{
@@ -25,7 +26,6 @@ export function countedPhrase(w:Word,n:number){
  const number=n===1?gender==='ж'?'одна':gender==='ср'?'одно':'один':n===2?gender==='ж'?'две':'два':n===3?'три':n===4?'четыре':'пять';
  return number+' '+(n===1?w.countForms.one:n<5?w.countForms.two:w.countForms.five);
 }
-const relationType:Record<string,string[]>={'part-whole':['part_of'],'whose-trace':['belongs_to'],'dwelling':['dwells_in'],'nutrition':['eats','feeds_on'],'voice':['typical_voice'],'offspring':['offspring'],'produces':['produces'],'purpose':['used_for'],'source-product':['made_from'],'profession-tool':['needs_tool'],'property-object':['typically_has_property'],'synonyms':['synonym'],'antonyms':['antonym'],'made-of':['made_of'],'object-action':['typically_does'],'tool-action':['purpose_of']};
 const figures:Record<string,string>={'круг':'circle','квадрат':'square','треугольник':'triangle','прямоугольник':'rectangle','овал':'oval','ромб':'rhombus','трапеция':'trapezoid','пятиугольник':'pentagon','шестиугольник':'hexagon'};
 export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDifficulty?:1|2|3|4|5,universe:Word[]=words,learning?:Learning):Word[]{
  if(!compatibleTask(o.task,o.game))return [];
@@ -45,9 +45,12 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
  const byId=new Map<string,Word>(numeric?[]:universe.map(w=>[w.id,w]));
  const source=numeric&&!needsPictures?[]:words.filter(w=>!w.speechName&&!w.aliasOf&&!w.dataDisputed&&!w.exercise&&(o.presentation!=='image'||!!w.variants?.length||['figure-name','tool-action'].includes(o.task))).map(w=>eligibleMaterial(w,policy)).filter((w):w is Word=>!!w);
  const result:Word[]=[],limit=Math.max(o.task==='number-quantity'?1:2,Math.min(o.task==='number-quantity'&&o.game==='matching'?10:['composition','number-quantity'].includes(o.task)?20:1000,o.limit??(o.task==='composition'?7:10))),seed=o.seed??0;
+ // Never generate an answer based on quantities that the renderer would truncate.
+ if(o.task==='comparison'&&o.quantityPictures&&limit>MAX_QUANTITY_ITEMS)return [];
  const add=(w:Word,p:Display,r:Display,suffix='',expected?:boolean,members:Word[]=[])=>{const checked=combineMaterial(w,members,policy);if(checked)result.push(entry(o.task,w.id+suffix,p,r,checked,expected));};
  if(['composition','neighbors','comparison','parity','number-quantity'].includes(o.task)){
   const pictures=source.filter(w=>countingImage(w)).map(w=>({...w,variants:[countingImage(w)!]}));
+  const comparisonPictures=o.task==='comparison'&&o.quantityPictures?pictures.slice(0,MAX_QUANTITY_ITEMS).map(w=>w.variants![0].src):undefined;
   const quantity=(n:number,offset=seed):Display=>{const selected=Array.from({length:Math.max(1,n)},(_,i)=>pictures[((o.heterogeneous?i:0)+offset)%pictures.length]).filter(Boolean);return {kind:'quantity',count:n,srcs:selected.map(w=>w.variants![0].src),labels:selected.map(w=>w.label),seed};};
   const examples=new Map<string,number>();
   if(o.game==='sorting'&&o.task==='number-quantity'){
@@ -82,7 +85,7 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
     if(o.quantityPictures&&!pictures.length)continue;
     const sign=n<other?'<':n>other?'>':'=';
     // Both the comparison and its answer remain explicit; NO is never inferred from a missing fact.
-    const prompt:Display={kind:'comparison',left:n,right:other,srcs:o.quantityPictures?pictures.map(w=>w.variants![0].src):undefined,seed};
+    const prompt:Display={kind:'comparison',left:n,right:other,srcs:comparisonPictures,seed};
     if(o.game==='conveyor')for(const candidate of ['<','=','>'])add(w,{...prompt,operator:candidate},text(candidate===sign?'Да':'Нет'),':'+other+candidate,candidate===sign);
     else add(w,prompt,text(sign),':'+other);
    }
@@ -137,7 +140,7 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
    c.word=checked;
    if(['memory','matching'].includes(o.game)&&chosen.some(p=>p.word.id===c.word.id&&p.variantId===c.variantId))continue;
    if(['memory','matching'].includes(o.game)&&chosen.some(p=>pairsConflict(p,c,relationType[o.task],byId)))continue;
-   chosen.push(c);const p=wordDisplay(c.word,o),r=o.task==='tool-action'&&o.presentation==='image'&&target?.variants?.[0]?{kind:'image' as const,src:target.variants[0].src,label:target.label}:text(c.label),reverse=!!o.reverse!==(o.task==='property-object');
+   chosen.push(c);const p=wordDisplay(c.word,o),r=o.task==='tool-action'&&o.presentation==='image'&&target?.variants?.[0]?{kind:'image' as const,src:target.variants[0].src,label:target.label}:text(c.label),reverse=exerciseReversed(o);
    if(o.game==='sorting'){const row=entry(o.task,reverse?c.target:c.word.id+(c.variantId?':'+c.variantId:''),reverse?r:p,reverse?p:r,c.word);row.exercise!.sourceId=reverse?c.target:c.word.id;result.push(row);}
    else add(c.word,reverse?r:p,reverse?p:r,':'+c.target+(c.variantId?':'+c.variantId:''));
   }
@@ -152,7 +155,7 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
   if(o.task==='sound-count'&&sounds.length)add(w,p,text(String(sounds.length)));
   if(o.task==='syllable-count'&&syllables>0)add(w,p,text(String(syllables)));
   if(o.task==='syllable-schema'&&syllables>0)add(w,p,{kind:'syllables',count:syllables,stress:w.stressSyllable});
-  if(o.task==='stressed-vowel'&&w.stressedVowel){const vowel=text('['+w.stressedVowel.toLocaleLowerCase('ru')+']');const classify=['sorting','transformations'].includes(o.game);add(w,classify?p:vowel,classify?vowel:p);}
+  if(o.task==='stressed-vowel'&&w.stressedVowel){const vowel=text('['+w.stressedVowel.toLocaleLowerCase('ru')+']');const classify=exerciseVariableFaces(o).includes('prompt');add(w,classify?p:vowel,classify?vowel:p);}
   if(o.task==='first-sound'&&first)add(w,p,text('['+first+']'));
   if(o.task==='last-sound'&&last)add(w,p,text('['+last+']'));
   if(o.task==='vowel-consonant'&&first&&(o.includeIotated||!['е','ё','ю','я'].includes(w.label[0]?.toLocaleLowerCase('ru'))))add(w,p,text(vowels.includes(clean(first))?'Гласный':'Согласный'));

@@ -51,6 +51,55 @@ export async function verifyTaskGateways(api){
  await until('document.querySelector('+JSON.stringify(quantitySlider)+').getAttribute("aria-valuetext")==="10"');
  await evaluate("[...document.querySelectorAll('[aria-label=\"Направление задания\"] button')].find(e=>e.textContent==='Число → количество').click()");
  assert(await evaluate("document.querySelector('[aria-label=\"Направление задания\"] button[aria-pressed=true]').textContent==='Число → количество'"));
+ // In a generated pair, both visible selectors must describe their own
+ // face, never reuse the lexical presentation of the other half.
+ const pairFace=index=>"(document.querySelectorAll('[data-sample=matching] .v-sample-face')["+index+"])";
+ await until("!!"+pairFace(1)+"?.querySelector('.exercise-quantity')");
+ for(const [index,format] of [[0,'Число'],[1,'Количество']]){
+  await evaluate(pairFace(index)+".querySelector('.v-face-trigger').click()");
+  const menu=pairFace(index)+".querySelector('.v-face-menu:popover-open')";
+  await until("!!"+menu);
+  const choices=await evaluate("[..."+menu+".querySelectorAll('button')].map(e=>({label:e.textContent,selected:e.getAttribute('aria-pressed')==='true',disabled:e.getAttribute('aria-disabled')==='true',reason:e.title}))");
+  assert.equal(choices.length,9);
+  assert(choices.find(o=>o.label===format)?.selected);
+  assert(choices.filter(o=>o.label!==format).every(o=>o.disabled&&o.reason));
+  await evaluate(menu+'.hidePopover()');
+ }
+
+ // A numeric comparison uses the common presentation control. Count the
+ // objects in both the actual preview and the launched true/false card.
+ await cmd('Page.navigate',{url:origin+'?game=conveyor'});await initialSettings(api);
+ await setDifficulty(api,'Сложность материала',6);await setDifficulty(api,'Сложность игры',2);
+ await evaluate("document.querySelector('.v-task-trigger').click()");
+ await until("!!document.querySelector('input[aria-label=\"Поиск задачи\"]')");
+ await evaluate("document.querySelector('input[aria-label=\"Поиск задачи\"]').focus()");
+ await cmd('Input.insertText',{text:'Больше — меньше — равно'});
+ const comparisonSuggestion="[...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent==='Больше — меньше — равно')";
+ await until('!!('+comparisonSuggestion+')');await evaluate(comparisonSuggestion+'.click()');
+ const comparisonPreview='.v-conveyor-preview-card';
+ await until("!!document.querySelector("+JSON.stringify(comparisonPreview+' [data-task=comparison]')+")");
+ assert(!await evaluate("!!document.querySelector('.exercise-settings input[type=checkbox]') && document.querySelector('.exercise-settings').textContent.includes('Показывать предметы')"),'Comparison must not have a second format selector');
+ await evaluate("document.querySelector("+JSON.stringify(comparisonPreview+' .v-face-trigger')+").click()");
+ const comparisonMenu=comparisonPreview+' .v-face-menu:popover-open';
+ const comparisonChoice=label=>"([...document.querySelectorAll("+JSON.stringify(comparisonMenu+' button')+")].find(e=>e.textContent==="+JSON.stringify(label)+"))";
+ await until(comparisonChoice('Число')+"?.getAttribute('aria-pressed')==='true'");
+ await until(comparisonChoice('Количество')+"?.getAttribute('aria-disabled')==='false'",60000);
+ await evaluate(comparisonChoice('Количество')+'.click()');
+ const countPair=scope=>"(()=>{const e=document.querySelector("+JSON.stringify(scope+' .exercise-comparison')+");if(!e)return null;const q=[...e.querySelectorAll('.exercise-quantity')];return q.length===2&&q.every(n=>n.children.length===parseInt(n.getAttribute('aria-label')))?[q[0].children.length,e.querySelector('.exercise-operator').textContent.trim(),q[1].children.length]:null})()";
+ await until('!!'+countPair(comparisonPreview),60000);
+ const comparisonLaunch="document.querySelector('.v-settings-footer [data-size=launch]:enabled')";
+ await until('!!'+comparisonLaunch,30000);
+ await evaluate(comparisonLaunch+'.click()');
+ const playComparison='.conveyor-stage .v-conveyor-card';
+ await until('!!'+countPair(playComparison),30000);
+ const [left,sign,right]=await evaluate(countPair(playComparison));
+ assert(['<','=','>'].includes(sign));
+ const yes=sign==='<'?left<right:sign==='>'?left>right:left===right;
+ const answerSelector='button[aria-label="'+(yes?'Да, подходит или верно':'Нет, не подходит или неверно')+'"]';
+ await until('!!document.querySelector('+JSON.stringify(answerSelector+':enabled')+')');
+ await evaluate('document.querySelector('+JSON.stringify(answerSelector)+').click()');
+ await until("!!document.querySelector('.conveyor-stage .conveyor-correct')");
+
  // Single-face games must not fall back to picture-only reading, including
  // when an unavailable picture format is clicked.
  for(const game of ['sudoku','conveyor','transformations']){

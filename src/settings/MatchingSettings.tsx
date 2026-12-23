@@ -29,7 +29,7 @@ export default function MatchingSettings({context}:{context:ReturnType<typeof us
  const faceChoices=faceFormatOptions(available,learning,includesReading(learning)?['word','image']:lexicalFormats,[displayMode.endsWith('-word')?'word':'image'],count*roundPlan.rounds);
  return <SettingsWindow game="Соотнесение" layout={{
   clearTask:()=>{setLearning(initialLearning);setFilters(defaultFilters)},
-  sample:<GameSample exerciseOptions={exerciseViews(words,filters,learning,setLearning,2)} options={learning.mode!=='math'&&learning.mode!=='exercise'?formatViews(faceChoices,kind||(displayMode.startsWith('word-')?'word':'image'),v=>{
+  sample:<GameSample exerciseFaceOptions={learning.mode!=='exercise'?undefined:(word,answer)=>exerciseViews(words,filters,learning,setLearning,count*roundPlan.rounds,answer?'response':'prompt',word)} options={learning.mode!=='math'&&learning.mode!=='exercise'?formatViews(faceChoices,kind||(displayMode.startsWith('word-')?'word':'image'),v=>{
    setMode(isDerivedFormat(v)?matchingModes[v]:'reading');if(v==='noise')setSize(2);
    setDisplayMode((v==='word'?'word':'image')+'-'+(kind||isDerivedFormat(v)?'image':displayMode.split('-')[1]));
   }):learning.mode==='math'?fixedFormatViews('number',!!groups.length):undefined} centerOptions={learning.mode!=='math'&&learning.mode!=='exercise'?formatViews(faceFormatOptions(available,learning,kind?['image']:['image','word'],[displayMode.startsWith('word-')?'word':'image'],count*roundPlan.rounds),kind?'image':displayMode.endsWith('-word')?'word':'image',v=>{

@@ -151,3 +151,94 @@ test('noise uses the image pool, and is restricted by actual renderer support an
  for(const game of ['sudoku','eye','domino','odd','conveyor','maze','sorting','transformations'])assert(!supportsPerception(game,'noise'));
  for(const game of ['memory','matching'])assert(supportsPerception(game,'noise'));
 });
+
+import {MAX_QUANTITY_ITEMS,quantityLayout} from '../src/quantity-layout.ts';
+import {exerciseVariableFaces,exerciseChoiceFormats} from '../src/task-registry.ts';
+test('comparison chooses number or quantity through the same format registry and never truncates a counting task',()=>{
+ const source=words.map(w=>({...w,variants:w.variants?.map(v=>({...v,depictedCount:1}))}));
+ for(const game of ['conveyor','maze','transformations','sorting'] as const){
+  const l:Learning={...initialLearning,mode:'exercise',exercise:{task:'comparison',game,limit:10,limitManual:true,...game==='sorting'?{target:'='}:{}}};
+  assert.deepEqual(exerciseChoiceFormats(l.exercise!),['number','quantity']);
+  let next=l;
+  const views=()=>exerciseViews(source,defaultFilters,next,v=>{next=v},2)!;
+  assert.equal(views().length,9);
+  assert(views().find(o=>o.id==='number')?.selected);
+  assert.equal(views().find(o=>o.id==='quantity')?.reason,undefined);
+  views().find(o=>o.id==='quantity')!.choose();
+  assert.equal(next.exercise?.quantityPictures,true);
+  const rows=learningPool(source,defaultFilters,next);
+  assert(rows.length>=2);
+  for(const w of rows){
+   const p=w.exercise!.prompt;
+   assert.equal(p.kind,'comparison');
+   if(p.kind==='comparison'){
+    assert(p.srcs?.length);
+    assert.equal(quantityLayout(p.left,p.seed).length,p.left);
+    assert.equal(quantityLayout(p.right,p.seed).length,p.right);
+    if(game==='conveyor'||game==='maze')assert.equal(w.exercise!.expected,p.operator==='='?p.left===p.right:p.operator==='<'?p.left<p.right:p.left>p.right);
+   }
+  }
+  assert.equal(views().find(o=>o.id==='quantity')?.selected,true);
+  views().find(o=>o.id==='number')!.choose();
+  assert.equal(next.exercise?.quantityPictures,false);
+  assert(learningPool([],defaultFilters,next).every(w=>w.exercise?.prompt.kind==='comparison'&&!w.exercise.prompt.srcs));
+  const noPictures=exerciseViews([],defaultFilters,l,()=>assert.fail('no picture choice'))!;
+  assert.match(noPictures.find(o=>o.id==='quantity')!.reason!,/Недостаточно/);
+  const excessive={...l,exercise:{...l.exercise!,limit:MAX_QUANTITY_ITEMS+1}};
+  assert.match(exerciseViews(source,defaultFilters,excessive,()=>{})!.find(o=>o.id==='quantity')!.reason!,/Уменьшите диапазон/);
+  assert.equal(learningPool(source,defaultFilters,{...excessive,exercise:{...excessive.exercise!,quantityPictures:true}}).length,0);
+ }
+ const rows=generateExerciseWords(source,{task:'comparison',game:'conveyor',quantityPictures:true,limit:MAX_QUANTITY_ITEMS});
+ assert(rows.some(w=>w.exercise?.prompt.kind==='comparison'&&w.exercise.prompt.left===MAX_QUANTITY_ITEMS));
+ assert.equal(quantityLayout(MAX_QUANTITY_ITEMS).length,MAX_QUANTITY_ITEMS);
+});
+test('fixed exercise answers show their actual registered format rather than the prompt presentation',()=>{
+ const l:Learning={...initialLearning,mode:'exercise',exercise:{task:'sound-analysis',game:'matching',level:'sounds',presentation:'word'}};
+ const row=learningPool(words,defaultFilters,l)[0];
+ assert(row?.exercise);
+ const prompt=exerciseViews(words,defaultFilters,l,()=>{},2,'prompt',row)!;
+ assert(prompt.find(o=>o.id==='word')?.selected);
+ const response={...row,exercise:{...row.exercise!,side:'response' as const}};
+ const fixed=exerciseViews(words,defaultFilters,l,()=>assert.fail('fixed answer changed'),2,'prompt',response)!;
+ assert.equal(fixed.length,9);
+ assert(fixed.find(o=>o.id==='sounds')?.selected);
+ assert(fixed.find(o=>o.id==='word')?.reason);
+ assert(fixed.find(o=>o.id==='image')?.reason);
+ for(const o of fixed)o.choose();
+ const empty=exerciseViews([],defaultFilters,l,()=>assert.fail('empty answer changed'),2,'response')!;
+ assert.equal(empty.length,9);
+ assert(empty.every(o=>o.reason&&!o.selected));
+});
+test('a changeable response is not confused with its fixed prompt, including reversed relationships',()=>{
+ const l:Learning={...initialLearning,mode:'exercise',exercise:{task:'stressed-vowel',game:'matching',presentation:'word'}};
+ const source=words.slice(0,2).map((w,i)=>({...w,stressedVowel:i?'а':'о'}));
+ assert.deepEqual(exerciseVariableFaces(l.exercise!),['response']);
+ const row=learningPool(source,defaultFilters,l)[0];
+ const fixed=exerciseViews(source,defaultFilters,l,()=>assert.fail('fixed vowel changed'),2,'prompt',row)!;
+ assert(fixed.find(o=>o.id==='word')?.selected);
+ assert(fixed.find(o=>o.id==='image')?.reason);
+ let next=l;
+ const options=exerciseViews(source,defaultFilters,l,v=>{next=v},2,'response',row)!;
+ assert.equal(options.find(o=>o.id==='image')?.reason,undefined);
+ options.find(o=>o.id==='image')!.choose();
+ assert.equal(next.exercise?.presentation,'image');
+ assert(learningPool(source,defaultFilters,next).every(w=>w.exercise?.prompt.kind==='text'&&w.exercise.response.kind==='image'));
+ assert.deepEqual(exerciseVariableFaces({task:'part-whole',game:'matching',reverse:true}),['response']);
+ assert.deepEqual(exerciseVariableFaces({task:'part-whole',game:'matching',reverse:false}),['prompt']);
+ assert.deepEqual(exerciseVariableFaces({task:'translation',game:'matching',reverse:true}),[]);
+});
+test('source exclusions recalculate a quantity alternative instead of excluding only generated numbers',()=>{
+ const source=words.map(w=>({...w,variants:w.variants?.map(v=>({...v,depictedCount:1}))}));
+ const l:Learning={...initialLearning,mode:'exercise',exercise:{task:'comparison',game:'conveyor',limit:5,quantityPictures:true}};
+ const exclusion={learning:{...initialLearning,mode:'lexical' as const,categoryPaths:['Животные']},filters:defaultFilters};
+ assert(learningPool(source,defaultFilters,l).length>0);
+ const filtered={...l,exclusions:[exclusion]};
+ assert.equal(learningPool(source,defaultFilters,filtered).length,0);
+ const choices=exerciseViews(source,defaultFilters,filtered,()=>{})!;
+ assert.match(choices.find(o=>o.id==='quantity')!.reason!,/Недостаточно/);
+ assert.equal(choices.find(o=>o.id==='number')!.reason,undefined);
+ const onlyCat={...l,exclusions:[{learning:{...initialLearning,mode:'search' as const,searchTarget:'sound' as const,sounds:['с']},filters:defaultFilters}]};
+ const rows=learningPool(source.map(w=>({...w,sounds:w.phonemes?.includes('с')?{с:[{position:'начало',before:null,after:null}]}:{}})),defaultFilters,onlyCat);
+ assert(rows.length>0);
+ assert(rows.every(w=>w.exercise?.prompt.kind==='comparison'&&w.exercise.prompt.srcs?.every(src=>src==='кот.webp')));
+});
