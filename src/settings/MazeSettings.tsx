@@ -47,7 +47,6 @@ export default function MazeSettings({context:c}:{context:ReturnType<typeof useM
     <label className="v-choice check"><input type="checkbox" checked={c.trackRoute} onChange={e=>c.setTrackRoute(e.target.checked)}/>Слежение за маршрутом</label>
    </>}
    {c.mode==='rule'&&supportsDistractorChoice(c.learning)&&<label>Неверные ответы<SelectControl value={c.learning.distractorMode||'similar'} onChange={e=>c.setLearning(l=>({...l,distractorMode:e.target.value as 'similar'|'varied'}))}><option value="similar">Похожие</option><option value="varied">Разнообразные</option></SelectControl></label>}
-   {formats.length>0&&<label>Карточки<SelectControl aria-label="Вид карточек" value={c.material==='pictures'?'image':'word'} onChange={e=>selectFormat(e.target.value)}>{formats.map(o=><option key={o.id} value={o.id} disabled={!!o.reason} title={o.reason}>{o.label}{o.reason?' — '+o.reason:''}</option>)}</SelectControl></label>}
   </section>,
   rules:<section className="v-settings-section settings-block"><label>Режим<SelectControl aria-label="Режим лабиринта" value={c.mode} onChange={e=>c.setMode(e.target.value as MazeMode)}><option value="rule" disabled={mazeMode(c.learning,'rule')!=='rule'}>По правилу</option><option value="arrows" disabled={mazeMode(c.learning,'arrows')!=='arrows'}>По стрелкам</option></SelectControl></label>{c.roundPlan.settings()}{c.limits.settings}</section>,
   appearance:<section className="v-settings-section settings-block"><h2>Оформление</h2><ThemePicker theme={c.theme} setTheme={c.setTheme}/></section>,
