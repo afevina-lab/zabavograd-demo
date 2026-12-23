@@ -17,6 +17,7 @@ export function MathSettingsPanel({l,setL,allowComposition=true}:{allowCompositi
    <Choice className="v-choice check" label="Умножение" disabled={single&&!!m.multiply} checked={m.multiply===true} onChange={multiply=>update({multiply})}/>
    <Choice className="v-choice check" label="Деление" disabled={single&&!!m.divide} checked={m.divide===true} onChange={divide=>update({divide})}/>
   </div>}
+  {m.kind==='examples'&&(m.add||m.subtract)&&<ToggleGroup<'any'|'only'|'without'> label="Переход через десяток" value={m.tenTransition??'any'} options={[{value:'any',label:'Любые'},{value:'only',label:'С переходом'},{value:'without',label:'Без перехода'}]} onChange={tenTransition=>update({tenTransition})}/>}
   {l.math?.target!==undefined&&<button type="button" className="v-control-button v-button v-button--secondary" onClick={()=>setL({...l,math:{...l.math,target:undefined,from:undefined}})}>Автоматический диапазон</button>}
   <Choice className="v-choice check" kind="switch" label="Включить 0" checked={m.includeZero!==false} onChange={includeZero=>update({includeZero})}/>
  </section>;

@@ -1,9 +1,16 @@
 import type {Word} from './material-types.ts';
-export type MathSettings={includeZero?:boolean;answerOnly?:boolean;kind:'composition'|'examples';target:number;from?:number;add:boolean;subtract:boolean;multiply?:boolean;divide?:boolean};
-export const defaultMath:MathSettings={includeZero:true,kind:'examples',target:10,add:true,subtract:true,multiply:false,divide:false};
+export type TenTransition='any'|'only'|'without';
+export type MathSettings={includeZero?:boolean;answerOnly?:boolean;tenTransition?:TenTransition;kind:'composition'|'examples';target:number;from?:number;add:boolean;subtract:boolean;multiply?:boolean;divide?:boolean};
+export const defaultMath:MathSettings={includeZero:true,tenTransition:'any',kind:'examples',target:10,add:true,subtract:true,multiply:false,divide:false};
 /** Ordered curriculum stops for the numeric slider, not a linear 1–1000 scale. */
 export const MATH_STOPS=[...Array.from({length:20},(_,i)=>i+1),30,40,50,60,70,80,90,100,200,300,400,500,1000];
 export const maxMathTarget=1000;
+export const additionCrossesTen=(a:number,b:number)=>a%10+b%10>=10;
+export const subtractionCrossesTen=(a:number,b:number)=>a%10<b%10;
+function transitionAllowed(setting:TenTransition|undefined,crosses:boolean|null){
+ const mode=setting??'any';
+ return mode==='any'||(mode==='only'?crosses===true:crosses!==true);
+}
 function legacyMathMaterial(options:Partial<MathSettings>={}):Word[]{
  const o={...defaultMath,...options},limit=Math.max(1,Math.min(maxMathTarget,Number.isFinite(o.target)?Math.trunc(o.target):defaultMath.target)),from=Math.max(1,Math.min(limit,Number.isFinite(o.from)?Math.trunc(o.from!):2));
  const includeZero=o.includeZero!==false,rows:Array<[string,number]>=[];
@@ -76,14 +83,16 @@ function arithmeticBand(a:number,b:number,answer:number,subtract=false):Material
  * have up to six digits; division is always exact and has a positive divisor. */
 export function mathMaterial(options:Partial<MathSettings>={},level?:MaterialDifficulty):Word[]{
  // Preserve direct legacy callers that explicitly ask for the historical range.
- if(level===undefined&&!(options.target&&options.target>1000))return legacyMathMaterial(options);
+ // New shared conditions use the profiled generator so they cannot be silently
+ // ignored by older direct callers.
+ if(level===undefined&&!(options.target&&options.target>1000)&&(options.tenTransition??'any')==='any')return legacyMathMaterial(options);
  const selected=level??6,o={...defaultMath,...options};
  const limit=Math.max(1,Math.min(MAX_PRODUCT,options.target??(o.answerOnly?effectiveMathSettings(options,selected).target:o.kind==='composition'?10:o.multiply?MAX_PRODUCT:1000)));
  const from=Math.max(0,Math.min(limit,options.from??(o.kind==='composition'?2:0)));
  const includeZero=o.includeZero!==false;
  const rows=new Map<string,{label:string;answer:number;band:MaterialBand}>();
- function add(label:string,answer:number,band:MaterialBand){
-  if(answer<from||answer>limit||o.answerOnly&&answer!==limit||!includeZero&&(answer===0||/(^|\D)0(\D|$)/.test(label)))return;
+ function add(label:string,answer:number,band:MaterialBand,crosses:boolean|null=null){
+  if(answer<from||answer>limit||o.answerOnly&&answer!==limit||!includeZero&&(answer===0||/(^|\D)0(\D|$)/.test(label))||!transitionAllowed(o.tenTransition,crosses))return;
   rows.set(label,{label,answer,band});
  }
  if(o.kind==='composition'){
@@ -97,8 +106,8 @@ export function mathMaterial(options:Partial<MathSettings>={},level?:MaterialDif
    const choices=[0,1,2,Math.floor(total/3),Math.floor(total/2),Math.floor(total*.73),total-1,total];
    for(const a of new Set(choices.filter(x=>x>=0&&x<=total))){
     const b=total-a;
-    if(o.add)add(a+' + '+b,total,arithmeticBand(a,b,total));
-    if(o.subtract)add(total+' − '+a,b,arithmeticBand(total,a,b,true));
+    if(o.add)add(a+' + '+b,total,arithmeticBand(a,b,total),additionCrossesTen(a,b));
+    if(o.subtract)add(total+' − '+a,b,arithmeticBand(total,a,b,true),subtractionCrossesTen(total,a));
    }
   }
   // Full times tables, then bounded multi-digit samples with deterministic,

@@ -20,16 +20,17 @@ function mathTasks(input:string,words:Word[],presets:TaskPreset[],accept:(p:Task
  const upper=input.match(/(?:до|в пределах)\s*(\d+)/u);
  const answer=input.match(/(?:ответ|результат)\s*(?:равен\s*)?(\d+)/u);
  const zero=/без нул[яей]/u.test(input);
+ const tenTransition=/без перехода через десяток/u.test(input)?'without':/(?:с\s+)?переход(?:ом)? через десяток/u.test(input)?'only':'any';
  const target=Number(answer?.[1]||range?.[2]||upper?.[1]||0);
  const from=range?Number(range[1]):undefined;
  if(!target||target>998001||from!==undefined&&from>target)return null;
  if(arithmetic){
   if(game==='sorting')return null;
-  const remainder=input.replace(/сложени[ея]|вычитани[ея]|умножени[ея]|делени[ея]|(?:от|с)\s*\d+\s*до\s*\d+|(?:до|в пределах)\s*\d+|(?:ответ|результат)\s*(?:равен\s*)?\d+|без нул[яей]|\bи\b/gu,' ').replace(/(?:^|\s)и(?=\s|$)/gu,' ').trim();
+  const remainder=input.replace(/сложени[ея]|вычитани[ея]|умножени[ея]|делени[ея]|(?:от|с)\s*\d+\s*до\s*\d+|(?:до|в пределах)\s*\d+|(?:ответ|результат)\s*(?:равен\s*)?\d+|без нул[яей]|(?:с\s+)?переход(?:ом)? через десяток|без перехода через десяток|\bи\b/gu,' ').replace(/(?:^|\s)и(?=\s|$)/gu,' ').trim();
   if(remainder)return [];
   const template=presets.find(p=>p.learning.mode==='math'&&accept(p));
   if(!template)return [];
-  const learning:Learning={...template.learning,math:{kind:'examples',...operations,target,from,includeZero:!zero,answerOnly:!!answer}};
+  const learning:Learning={...template.learning,math:{kind:'examples',...operations,target,from,includeZero:!zero,answerOnly:!!answer,tenTransition}};
   const pool=learningPool(words,defaultFilters,learning);
   const count=Math.min(6,pool.length);
   if(count<3)return [];
