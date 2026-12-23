@@ -1,9 +1,9 @@
-import {numericPairOptions} from './format-registry.ts';
+import {numericPairOptions,numericPairFormats,resolveNumericPairFormat,formatOptions} from './format-registry.ts';
 import {taskFormatOptions} from './format-compatibility.ts';
 import {basicFaceFormats} from './format-registry.ts';
 import {WordPicker} from '../WordPicker.tsx';
 import {IconButton} from '../visual/primitives/Buttons.tsx';
-import {SamplePicker,viewOption,formatViews,type ViewOption} from '../visual/compositions/SamplePicker.tsx';
+import {SamplePicker,viewOption,formatViews,fixedFormatViews,type ViewOption} from '../visual/compositions/SamplePicker.tsx';
 import {useSettingsAlbum} from './SettingsAlbumContext.tsx';
 import {useCallback} from 'react';
 import {SettingsFrame} from './GameSettings.tsx';
@@ -36,8 +36,11 @@ export function SceneSettings({setup:c,start}:{setup:ReturnType<typeof useSceneS
  const accepts=useCallback((p:TaskPreset)=>acceptsSceneTask(kind,p),[kind]);
  const step=c.example?.step??preview[0],faces=c.example?.faces??c.faces;
  const dots=c.numeric;
- const views=c.figures||learning.sceneView||learning.namingLanguage||dots?[]:formatViews(taskFormatOptions(words,filters,learning,basicFaceFormats,c.required),format==='images'?'image':'word',id=>setFormat(id==='image'?'images':'words'));
- const options=dots?numericPairOptions().map(o=>viewOption(o.label,format===o.id,()=>setFormat(o.id))):
+ const views=dots?[]:c.figures||c.sceneView||learning.namingLanguage&&format==='images'?fixedFormatViews(c.sceneView==='outline'?'outline':c.sceneView==='silhouette'?'silhouette':'image',!problem):formatViews(taskFormatOptions(words,filters,learning,basicFaceFormats,c.required),format==='images'?'image':'word',id=>setFormat(id==='image'?'images':'words'));
+ const numericOptions=numericPairOptions();
+ const options=dots?formatViews(formatOptions(numericOptions.map(o=>o.faces[0])),numericPairFormats[resolveNumericPairFormat(format)][0],id=>{
+  const option=numericOptions.find(o=>o.faces[0]===id);if(option)setFormat(option.id);
+ }):
  kind==='domino'?views:[...views,...(kind==='eye'?[3,4,5,6,7,8]:[3,4,5]).map(n=>viewOption(kind==='eye'?n+' на карте':n+' в группе',size===n,()=>setSize(n),n===3))];
  return <SettingsFrame port={{
   route:kind,odd:kind==='odd'?{figures:c.figures,contrast:c.contrast,rules:c.rules,pairs:c.pairs,sound:c.sound,sounds:c.sounds,select:c.setOddSound}:undefined,game:'memory',standalone:dots,words,learning,filters,quantity:kind==='eye'?size:count,selection,
@@ -61,7 +64,7 @@ export function SceneSettings({setup:c,start}:{setup:ReturnType<typeof useSceneS
   sample:<div className="scene-sample" aria-label="Пример задания">{problem&&!c.example?<p>{problem}</p>:kind==='domino'?
    <div className="bone-sample"><Piece bone={[1,2]} words={faces}/><Piece bone={[2,4]} words={faces}/></div>:
    step&&<WordBoard kind={kind} pictures={format==='images'} step={step} disabled choose={()=>{}}/>}
-   <ScenePicker name={kind==='eye'?'Вид и количество элементов':kind==='domino'?'Вид костяшек':'Вид и размер группы'} options={options}/>
+   <ScenePicker name={kind==='eye'?'Вид и количество элементов':kind==='domino'?(dots?'Вид первой половины костяшки':'Вид костяшек'):'Вид и размер группы'} options={options}/>
   </div>,
   rules:<section className="v-settings-section settings-block" data-setup-section="rules">
    {kind==='domino'&&<GameSelect label="Соперники" value={c.opponentMode} onChange={c.setOpponent}>

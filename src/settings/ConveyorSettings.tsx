@@ -1,6 +1,6 @@
 import {ConveyorFace} from '../ConveyorFace.tsx';
 import {ConveyorPreview} from '../visual/compositions/ConveyorPreview.tsx';
-import {formatViews} from '../visual/compositions/SamplePicker.tsx';
+import {formatViews,fixedFormatViews,fixedExerciseFaceViews} from '../visual/compositions/SamplePicker.tsx';
 import {compatibleFormatOptions} from './format-compatibility.ts';
 import {basicFaceFormats,formatMaterial} from './format-registry.ts';
 import {exerciseViews} from './exerciseViews.ts';
@@ -31,7 +31,7 @@ export default function ConveyorSettings({context}:{context:ReturnType<typeof us
   const source=manualIds?context.manualResults.filter(w=>manualIds.includes(w.id)):context.automatic;
   return formatMaterial(source,id).length>=count;
  }):undefined;
- const views=lexicalOptions?formatViews(lexicalOptions,material==='pictures'?'image':'word',id=>setMaterial(id==='image'?'pictures':'words')):exerciseViews(words,filters,learning,setLearning,2);
+ const views=lexicalOptions?formatViews(lexicalOptions,material==='pictures'?'image':'word',id=>setMaterial(id==='image'?'pictures':'words')):learning.mode==='math'?fixedFormatViews('number',!!preparation.deck.length):exerciseViews(words,filters,learning,setLearning,2)??fixedExerciseFaceViews(preparation.deck.find(c=>c.word?.exercise)?.word);
  return <SettingsWindow game="Конвейер" layout={{
   clearTask:()=>{setLearning(initialLearning);setFilters(defaultFilters);setTask('naming');setMaterial('pictures');setCondition('none');setManualIds(null)},
   sample:<ConveyorPreview cards={preparation.deck.map(card=><ConveyorFace key={card.id} card={card} learning={learning} material={material} captions={captions} toggleCaption={()=>setCaptions(!captions)}/>)} options={views} level={level} stopCenter={stopCenter}/> ,

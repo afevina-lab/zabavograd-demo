@@ -2,7 +2,7 @@ import type {Word,Filters} from './material-types.ts';
 import {initialLearning,learningPool,matchesMaterial,type Learning} from './learning.ts';
 import {availableMaterial} from './material-policy.ts';
 import {combineMaterial,formMaterial} from './material-eligibility.ts';
-import {transformationAnswer,transformationEligibility,type TransformationMode} from './transformations.ts';
+import {compatibleTransformationMode,transformationAnswer,transformationEligibility,type TransformationMode} from './transformations.ts';
 import {sortingPools,type SortGroup} from './sorting.ts';
 import {mazeWordPools} from './maze-material.ts';
 import type {MazeMode} from './maze.ts';
@@ -18,7 +18,7 @@ export type MaterialResult=LearningJobResult|SortingJobResult|MazeJobResult;
 export function runMaterialJob(words:Word[],job:MaterialJob):MaterialResult{
  if(job.kind==='sorting')return {kind:'sorting',automatic:sortingPools(words,job.groups,job.exclusions,job.pictures),manual:sortingPools(words,job.groups,job.exclusions,job.pictures,false)};
  if(job.kind==='maze')return {kind:'maze',...mazeWordPools(words,job.filters,job.learning,job.material,job.mode)};
- const {filters,learning,transformation}=job,source=transformation?availableMaterial(words,false,false):words;
+ const {filters,learning}=job,transformation=job.transformation&&compatibleTransformationMode(job.transformation,learning),source=transformation?availableMaterial(words,false,false):words;
  const prepare=(automatic:boolean)=>{
   const pool=learningPool(source,filters,learning,automatic);
   if(!transformation)return pool;

@@ -34,7 +34,9 @@ export function useSceneSetup(kind:Kind,limits:ReturnType<typeof useGameLimits>,
  const numeric=kind==='domino'&&learning.mode==='exercise'&&learning.exercise?.task==='number-quantity';
  const figures=kind==='odd'&&learning.exercise?.task==='figure-name';
  const contrast=kind==='odd'&&learning.mode==='differentiation';
- const format=figures||learning.sceneView||learning.namingLanguage?'images':numeric?resolveNumericPairFormat(savedFormat):savedFormat==='words'||requiresTextMaterial(learning)||learning.contentKinds?.some(k=>k!=='words')?'words':'images';
+ const textRequired=requiresTextMaterial(learning);
+ const sceneView=textRequired?undefined:learning.sceneView;
+ const format=numeric?resolveNumericPairFormat(savedFormat):figures?'images':textRequired?'words':sceneView||learning.namingLanguage?'images':savedFormat==='words'?'words':'images';
  const images=format==='images',dots=numeric;
  const required=kind==='eye'?size*2-1:kind==='odd'?size-1:7;
  const level=learning.gameDifficultyResolved??(learning.gameDifficulty===6?3:learning.gameDifficulty??3);
@@ -48,7 +50,7 @@ export function useSceneSetup(kind:Kind,limits:ReturnType<typeof useGameLimits>,
   if(dots||!words.length||learning.mode==='any'&&!taskName&&learning.selectionMode!=='approved')return [];
   if(figures)return learningPool([],filters,{...learning,exercise:{task:'figure-rule',game:'conveyor'}});
   const source=learningPool(words,filters,contrast?{...learning,mode:'any',sounds:[],rules:{}}:learning);
-  if(learning.sceneView)return unique(source,true).map(w=>({...w,variants:[{...w.variants![0],sceneView:learning.sceneView}]}));
+  if(sceneView)return unique(source,true).map(w=>({...w,variants:[{...w.variants![0],sceneView}]}));
   return unique(images?source:source.map(w=>({...w,label:readingLabel(w.label,learning),variants:undefined})),images);
  },[words,filters,learning,images,dots,taskName,contrast,figures]);
  const pairs=useMemo(()=>kind==='odd'&&!figures&&!learning.namingLanguage?contrastOptions(themed,required):[],[kind,figures,learning.namingLanguage,themed,required]);
@@ -111,6 +113,6 @@ export function useSceneSetup(kind:Kind,limits:ReturnType<typeof useGameLimits>,
   }
  },[problem,words,images,kind,required,size]);
  const prepared=useMemo(prepare,[pool,outside,problem,dots,size,count,revision,kind,learning,format]);
- return {figures,contrast,pairs,sounds,rules,sound:figures?geometry:rule?.id||pair||sound,setOddSound,kind,numeric,required,computer,players,level,opponentMode,setOpponent,theme,setTheme,words,filters,setFilters,learning,setLearning,limits,size,setSize,count,setCount,format,setFormat,
+ return {figures,sceneView,contrast,pairs,sounds,rules,sound:figures?geometry:rule?.id||pair||sound,setOddSound,kind,numeric,required,computer,players,level,opponentMode,setOpponent,theme,setTheme,words,filters,setFilters,learning,setLearning,limits,size,setSize,count,setCount,format,setFormat,
   ...prepared,editable,example,problem,title,task,selected,setTaskName,prepare,shuffle:()=>setRevision(n=>n+1)};
 }

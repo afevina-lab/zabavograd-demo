@@ -53,10 +53,10 @@ export async function verifyTaskGateways(api){
  assert(await evaluate("document.querySelector('[aria-label=\"Направление задания\"] button[aria-pressed=true]').textContent==='Число → количество'"));
  // Single-face games must not fall back to picture-only reading, including
  // when an unavailable picture format is clicked.
- for(const game of ['sudoku','conveyor']){
+ for(const game of ['sudoku','conveyor','transformations']){
   await cmd('Page.navigate',{url:origin+'?game='+game});await initialSettings(api);
   await evaluate("document.querySelector('.v-task-trigger').click()");await button('Грамота и чтение');await button('Чтение');await button('Без темы');
-  const scope=game==='sudoku'?'.v-cell-example':'.v-conveyor-preview-card';
+  const scope=game==='sudoku'?'.v-cell-example':game==='transformations'?'[data-sample=transformations] > .v-sample-face:first-child':'.v-conveyor-preview-card';
   const trigger=scope+' .v-face-trigger';
   await until('!!document.querySelector('+JSON.stringify(trigger)+')');
   await evaluate('document.querySelector('+JSON.stringify(trigger)+').click()');
@@ -70,6 +70,10 @@ export async function verifyTaskGateways(api){
   await evaluate('[...document.querySelectorAll('+JSON.stringify(selector)+')].find(e=>e.textContent==="Картинка").click()');
   assert(await evaluate('!!document.querySelector('+JSON.stringify(scope+' .v-face-menu:popover-open')+')'),game+' disabled choice was applied');
   await evaluate('document.querySelector('+JSON.stringify(scope+' .v-face-menu:popover-open')+').hidePopover()');
+  if(game==='transformations'){
+   assert(await evaluate("[...document.querySelectorAll('option[value=small],option[value=many]')].length===2&&[...document.querySelectorAll('option[value=small],option[value=many]')].every(e=>e.disabled)"),'Reading transformations must not offer image-only task modes');
+  }
  }
+
 
 }

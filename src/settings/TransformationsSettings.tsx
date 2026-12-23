@@ -1,6 +1,11 @@
 import {exerciseViews} from './exerciseViews.ts';
 import {MaterialSummary} from '../design-system/MaterialSummary.tsx';
-import {viewOption} from '../visual/compositions/SamplePicker.tsx';
+import {fixedFormatViews} from '../visual/compositions/SamplePicker.tsx';
+import {requiresTextMaterial,readingLabel} from '../reading.ts';
+import {CardArtwork} from '../CardArtwork.tsx';
+import {FitCopy} from '../visual/primitives/FitCopy.tsx';
+import type {Word} from '../material-types.ts';
+import {transformationArtwork,transformationFaceFormat,transformationResult} from '../transformations.ts';
 import {initialLearning} from '../learning.ts';
 import {transformationAnswer} from "../transformations.ts";
 import {GameSample} from '../visual/compositions/GameSample.tsx';
@@ -19,13 +24,24 @@ import { type TransformationMode } from "../transformations.ts";
 import type {useTransformationsController} from '../game-controllers/TransformationsController.tsx';
 export default function TransformationsSettings({context}:{context:ReturnType<typeof useTransformationsController>}){
  const {theme,setTheme,mode,setMode,phase,setPhase,library,error,words,paused,setPaused,completed,setCompleted,errors,index,setIndex,started,setStarted,limits,learning,setLearning,filters,setFilters,count,setCount,manual,setManual,random,setRandom,session,setSession,candidates,shuffleKey,setShuffleKey,pool,activeWords,word,reset,loadRound,start,reveal}=context;
+ const readingRequired=requiresTextMaterial(learning);
+ const first=pool[0];
+ const fixed=learning.mode!=='exercise';
+ const face=(answer:boolean)=>learning.mode==='math'?'number':transformationFaceFormat(mode,answer,first);
+ const renderFace=(word:Word,answer:boolean)=>{
+  if(transformationFaceFormat(mode,answer,word)==='word')return <strong><FitCopy game>{readingLabel(word.label,{...learning,mode:'reading'})}</FitCopy></strong>;
+  const image=transformationArtwork(word,mode),result=transformationResult(mode,answer);
+  if(image&&result.scale===1&&result.count===1)return <CardArtwork image={image} label={word.label}/>;
+  return image?<div className="v-sample-exercise"><div style={{width:result.scale*100+'%',height:result.scale*100+'%',margin:'auto'}}><CardArtwork image={image} label={word.label} number={result.count>1?'plural':'singular'}/></div></div>:null;
+ };
+ const formatOptions=(answer:boolean)=>fixed?fixedFormatViews(face(answer),!!first,!answer&&readingRequired?'Для задания необходим текстовый материал':undefined):undefined;
  return <SettingsWindow game="Превращения" layout={{
   clearTask:()=>{setLearning(initialLearning);setFilters(defaultFilters);setManual(null)},
-  sample:<GameSample exerciseOptions={exerciseViews(library,filters,learning,setLearning)} options={learning.mode!=='math'&&learning.mode!=='exercise'?(['small','many','reading'] as const).map((value,i)=>viewOption(['Назови ласково','Один — много','Чтение'][i],mode===value,()=>setMode(value))):undefined} game="transformations" words={pool} mode={mode==="reading"?"word-image":"image-word"} answer={pool[0]&&mode!=="reading"&&learning.mode!=="math"?transformationAnswer(pool[0],mode):undefined}/>,
+  sample:<GameSample renderFace={learning.mode!=='math'&&learning.mode!=='exercise'?renderFace:undefined} exerciseOptions={exerciseViews(library,filters,learning,setLearning)} options={formatOptions(false)} centerOptions={formatOptions(true)} game="transformations" words={pool} mode={face(false)+'-'+face(true)} answer={first&&mode!=="reading"&&learning.mode!=="math"?transformationAnswer(first,mode):undefined}/>,
  taskSearch:<TaskSearch game="transformations" words={library} onPick={preset=>{setLearning(preset.learning);setFilters({...preset.filters||defaultFilters});setMode('reading');setManual(null);setCount(preset.count)}}/>,
  contentAs:'main',contentClassName:'transformation-setup settings',
- material:<><section className="v-settings-section settings-block" data-setup-section="material"><MaterialSettings game="transformations" textDisplayProvided words={library} f={filters} setF={part=>setFilters(f=>({...f,...part}))} l={learning} setL={next=>{setLearning(next);if(next.mode==='reading'||next.contentKinds?.includes('syllables'))setMode('reading')}}/></section></>,
- task:<><section className="v-settings-section settings-block" data-setup-section="task"><h2>Задание</h2>{learning.mode!=='math'&&learning.mode!=='exercise'&&<GameSelect label="Задание" hideLabel value={mode} onChange={value=>setMode(value as TransformationMode)}><option value="small">Назови ласково</option><option value="many">Один — много</option><option value="reading">Чтение: слово — картинка</option></GameSelect>}{learning.mode!=='math'&&learning.mode!=='exercise'&&<TextDisplaySettings l={learning} setL={setLearning}/>}</section></>,
+ material:<><section className="v-settings-section settings-block" data-setup-section="material"><MaterialSettings game="transformations" textDisplayProvided words={library} f={filters} setF={part=>setFilters(f=>({...f,...part}))} l={learning} setL={next=>{setLearning(next);if(requiresTextMaterial(next))setMode('reading')}}/></section></>,
+ task:<><section className="v-settings-section settings-block" data-setup-section="task"><h2>Задание</h2>{learning.mode!=='math'&&learning.mode!=='exercise'&&<GameSelect label="Задание" hideLabel value={mode} onChange={value=>setMode(value as TransformationMode)}><option value="small" disabled={readingRequired}>Назови ласково</option><option value="many" disabled={readingRequired}>Один — много</option><option value="reading">Чтение: слово — картинка</option></GameSelect>}{learning.mode!=='math'&&learning.mode!=='exercise'&&<TextDisplaySettings l={learning} setL={setLearning}/>}</section></>,
  rules:<><section className="v-settings-section settings-block" data-setup-section="rules"><h2>Правила игры</h2><QuantitySlider label="Количество заданий" value={count} min={1} max={Math.max(1,Math.min(20,candidates.length))} onChange={setCount}/>{learning.exercise?.task!=='speech-count'&&<label className="v-choice check"><input type="checkbox" role="switch" checked={random} onChange={e=>setRandom(e.target.checked)}/>Перемешивать карточки</label>}{limits.settings}</section></>,
  
  appearance:<section className="v-settings-section settings-block" data-setup-section="appearance"><h2>Оформление</h2><ThemePicker theme={theme} setTheme={setTheme}/></section>,

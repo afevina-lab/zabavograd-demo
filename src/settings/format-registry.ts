@@ -1,4 +1,4 @@
-import type {Word} from '../material-types.ts';
+import type {Display,Word} from '../material-types.ts';
 export const formats={
  image:{label:'Картинка',implemented:true},
  word:{label:'Слово',implemented:true},
@@ -26,6 +26,26 @@ export function formatOptions(allowed:readonly FormatId[],hasMaterial:(id:Format
  }));
 }
 
+/** Fixed prompts and responses are visible in the common selector without
+ * suggesting that a pedagogically defined face is interchangeable. */
+export function fixedFormatOptions(id:FormatId,hasMaterial=true,reason='Формат задан текущей конфигурацией'){
+ return formatOptions([id],()=>hasMaterial).map(o=>o.id!==id&&formats[o.id].implemented?{...o,reason}:o);
+}
+
+export function displayFormat(display:Display):FormatId{
+ switch(display.kind){
+  case 'text':return /^(?:[\d\s+−×÷=<>?.,-]+)$/.test(display.text.trim())?'number':'word';
+  case 'image':case 'shape':return 'image';
+  case 'comparison':return display.srcs?.length?'quantity':'number';
+  case 'composition':return 'number';
+  case 'quantity':case 'sounds':case 'syllables':return display.kind;
+ }
+}
+export function exerciseFaceFormat(word:Word|undefined,answer=false):FormatId|undefined{
+ const e=word?.exercise;
+ return e?displayFormat(answer||e.side==='response'?e.response:e.prompt):undefined;
+}
+
 /** Data capability of a single lexical item. Derived artwork still undergoes
  * the existing asynchronous image preparation before it can enter a round. */
 export function hasFormatMaterial(w:Word,id:FormatId):boolean{
@@ -43,6 +63,5 @@ export function formatMaterial(words:Word[],id:FormatId):Word[]{return words.fil
 /** Composite numeric presentations use the same registered face identifiers. */
 export const numericPairFormats={dots:['quantity','quantity'],mixed:['number','quantity']} as const satisfies Record<string,readonly FormatId[]>;
 export type NumericPairFormat=keyof typeof numericPairFormats;
-export const numericPairLabel=(id:NumericPairFormat):string=>id==='dots'?'Точки':'Цифры и точки';
 export function resolveNumericPairFormat(value:string):NumericPairFormat{return Object.prototype.hasOwnProperty.call(numericPairFormats,value)?value as NumericPairFormat:'dots';}
-export function numericPairOptions(){return (Object.keys(numericPairFormats) as NumericPairFormat[]).map(id=>({id,label:numericPairLabel(id),faces:numericPairFormats[id]}));}
+export function numericPairOptions(){return (Object.keys(numericPairFormats) as NumericPairFormat[]).map(id=>({id,faces:numericPairFormats[id]}));}

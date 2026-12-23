@@ -11,7 +11,7 @@ import {useFreshRound} from './useFreshRound.tsx';
 import {useSetting} from './gamePreferences.tsx';
 import {MaterialSummary} from './design-system/MaterialSummary.tsx';
 import {useMaterialOmissions} from './design-system/useMaterialOmissions.ts';
-import {viewOption,formatViews} from './visual/compositions/SamplePicker.tsx';
+import {viewOption,formatViews,fixedFormatViews} from './visual/compositions/SamplePicker.tsx';
 import {compatibleFormatOptions} from './settings/format-compatibility.ts';
 import {basicFaceFormats,formatMaterial} from './settings/format-registry.ts';
 import {requiresTextMaterial,readingLabel} from './reading.ts';
@@ -121,7 +121,7 @@ const {words:library,omit,restore}=useMaterialOmissions(allWords,learning);
    }}><SettingsWindow game="Судоку" layout={{
   materialLearning:learning,
   clearTask:()=>{setLearning(initialLearning);setFilters(defaultFilters);setManual(null)},
-  sample:<GameSample options={learning.mode!=='math'?formatViews(formatChoices,pictures?'image':'word',id=>{setPictures(id==='image');setManual(null)}):undefined} boardOptions={([3,4,6,9] as SudokuSize[]).map(n=>viewOption(n+' × '+n,size===n,()=>setSize(n)))} boardChoices={Object.entries(difficulties).map(([v,label])=>viewOption(label,difficulty===v,()=>setDifficulty(v as SudokuDifficulty)))} caption={pictureLabels} toggle={pictures?()=>setPictureLabels(v=>!v):undefined} game="sudoku" words={selected} mode={pictures?"pictures":"words"} columns={size} rows={size}/>,
+  sample:<GameSample options={learning.mode!=='math'?formatViews(formatChoices,pictures?'image':'word',id=>{setPictures(id==='image');setManual(null)}):fixedFormatViews('number',selected.length===size)} boardOptions={([3,4,6,9] as SudokuSize[]).map(n=>viewOption(n+' × '+n,size===n,()=>setSize(n)))} boardChoices={Object.entries(difficulties).map(([v,label])=>viewOption(label,difficulty===v,()=>setDifficulty(v as SudokuDifficulty)))} caption={pictureLabels} toggle={pictures?()=>setPictureLabels(v=>!v):undefined} game="sudoku" words={selected} mode={pictures?"pictures":"words"} columns={size} rows={size}/>,
    taskSearch:<TaskSearch accept={acceptsSudoku} words={library} onPick={preset=>{setLearning(preset.learning);setFilters({...preset.filters||defaultFilters});setManual(null);setCandidateKey(k=>k+1)}}/>,
    contentAs:'main',contentClassName:'sudoku-setup settings',
    primary:<section className="v-settings-section settings-block" data-setup-section="material"><h2>Учебный материал</h2><MaterialSettings required words={library} f={filters} setF={part=>setFilters(value=>({...value,...part}))} l={learning} setL={next=>{setLearning(next);setManual(null)}} textDisplayProvided/></section>,

@@ -2,7 +2,7 @@ import {faceFormatOptions} from './format-compatibility.ts';
 import {lexicalFormats,type FormatId} from './format-registry.ts';
 import {exerciseViews} from './exerciseViews.ts';
 import {MaterialSummary} from '../design-system/MaterialSummary.tsx';
-import {viewOption,formatViews} from '../visual/compositions/SamplePicker.tsx';
+import {viewOption,formatViews,fixedFormatViews} from '../visual/compositions/SamplePicker.tsx';
 import {initialLearning} from '../learning.ts';
 import {GameSample} from '../visual/compositions/GameSample.tsx';
 import { TaskSearch } from "../TaskSearch.tsx";
@@ -45,7 +45,7 @@ export default function MemorySettings({context}:{context:ReturnType<typeof useM
  return <SettingsWindow game="Мемори" layout={{
   clearTask:()=>{setLearning(initialLearning);setFilters(defaultFilters)},
   sample:<GameSample exerciseOptions={active?undefined:exerciseViews(words,filters,learning,setLearning,3)} game="memory" words={selection} mode={mode} caption={captions}
-   options={leftOptions} centerOptions={centerOptions} wordOnLeft={wordOnLeft}
+   options={!active&&learning.mode==='math'?fixedFormatViews('number',selection.length>0):leftOptions} centerOptions={!active&&learning.mode==='math'?fixedFormatViews('number',selection.length>0):centerOptions} wordOnLeft={wordOnLeft}
    toggle={!active&&!wordsOnly&&!centerWord?()=>setCaptions(!captions):undefined}
    backStyle={backStyle} backOptions={active?undefined:(['numbers','colors','shapes'] as const).map((value,i)=>viewOption(['Числа','Цвета','Фигуры'][i],backStyle===value,()=>setBackStyle(value)))}/>,
  taskSearch:<TaskSearch game="memory" words={words} onPick={preset=>{setLearning(preset.learning);setFilters({...preset.filters||defaultFilters});setMode(compatibleMemoryMode(preset.perception==='outline'?'image-outline':preset.perception==='silhouette'?'image-silhouette':preset.presentation==='pictures'?'image-image':'word-word',preset.learning));setPairs(Math.max(3,Math.min(8,preset.count)))}}/>,

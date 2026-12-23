@@ -18,3 +18,30 @@ test('reading reveals image after word',()=>{assert.equal(transformationResult('
 
 test('existing suggested forms are allowed without changing review status',()=>{const word={label:'кот',variants:[{id:'cat',src:'/cat.webp'}],suggestedForms:{diminutive:'котик',plural:'коты'}} as Word;assert.equal(transformationAnswer(word,'small'),'котик');assert.equal(transformationEligibility(word,'many','any'),'eligible');assert.equal(word.verifiedForms,undefined);assert.equal(transformationAnswer({...word,verifiedForms:{plural:'котики'}},'many'),'котики');});
 
+
+import {compatibleTransformationMode,transformationFaceFormat,transformationArtwork} from '../src/transformations.ts';
+import {initialLearning,type Learning} from '../src/learning.ts';
+import {defaultFilters} from '../src/model.ts';
+import {runMaterialJob} from '../src/material-jobs.ts';
+test('restored image-only transformations cannot replace reading, including additional reading rules',()=>{
+ const reading:Learning={...initialLearning,mode:'reading',contentKinds:['letters']};
+ const nested:Learning={...initialLearning,additional:[{learning:reading,filters:defaultFilters}]};
+ for(const mode of ['small','many'] as const){
+  assert.equal(compatibleTransformationMode(mode,reading),'reading');
+  assert.equal(compatibleTransformationMode(mode,nested),'reading');
+  assert.equal(compatibleTransformationMode(mode,initialLearning),mode);
+  const selected=runMaterialJob([],{kind:'learning',learning:reading,filters:defaultFilters,transformation:mode});
+  assert.equal(selected.kind,'learning');
+  assert(selected.automatic.length>0);
+  assert(selected.automatic.every(w=>w.materialKind==='letters'&&transformationFaceFormat('reading',false,w)==='word'&&transformationFaceFormat('reading',true,w)==='word'));
+ }
+});
+test('transformation faces and artwork reflect the actual mathematical or lexical representation',()=>{
+ const single={id:'single',src:'/single.webp',depictedCount:1};
+ const w={label:'кот',variants:[{id:'group',src:'/group.webp',depictedCount:3},single]} as Word;
+ assert.equal(transformationArtwork(w,'many'),single);
+ assert.equal(transformationFaceFormat('many',true,w),'quantity');
+ assert.equal(transformationFaceFormat('small',true,w),'image');
+ assert.equal(transformationFaceFormat('reading',false,w),'word');
+ assert.equal(transformationFaceFormat('reading',true,w),'image');
+});

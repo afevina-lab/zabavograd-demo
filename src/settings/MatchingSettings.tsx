@@ -2,7 +2,7 @@ import {includesReading,includesSyllables} from '../reading.ts';
 import {lexicalFormats} from './format-registry.ts';
 import {faceFormatOptions} from './format-compatibility.ts';
 import {exerciseViews} from './exerciseViews.ts';
-import {viewOption,formatViews} from '../visual/compositions/SamplePicker.tsx';
+import {viewOption,formatViews,fixedFormatViews} from '../visual/compositions/SamplePicker.tsx';
 import {initialLearning} from '../learning.ts';
 import {GameSample} from '../visual/compositions/GameSample.tsx';
 import { TaskSearch } from "../TaskSearch.tsx";
@@ -30,9 +30,9 @@ export default function MatchingSettings({context}:{context:ReturnType<typeof us
   sample:<GameSample exerciseOptions={exerciseViews(words,filters,learning,setLearning,2)} options={learning.mode!=='math'&&learning.mode!=='exercise'?formatViews(faceFormatOptions(available,learning,includesReading(learning)?['word','image']:lexicalFormats,[displayMode.endsWith('-word')?'word':'image'],1),kind==='outline'?'outline':kind==='silhouette'?'silhouette':displayMode.startsWith('word-')?'word':'image',v=>{
    setMode(v==='outline'?'outline':v==='silhouette'?'shadow':'reading');
    setDisplayMode((v==='word'?'word':'image')+'-'+(kind?'image':displayMode.split('-')[1]));
-  }):undefined} centerOptions={learning.mode!=='math'&&learning.mode!=='exercise'?formatViews(faceFormatOptions(available,learning,kind?['image']:['image','word'],[displayMode.startsWith('word-')?'word':'image']),kind?'image':displayMode.endsWith('-word')?'word':'image',v=>{
+  }):learning.mode==='math'?fixedFormatViews('number',!!groups.length):undefined} centerOptions={learning.mode!=='math'&&learning.mode!=='exercise'?formatViews(faceFormatOptions(available,learning,kind?['image']:['image','word'],[displayMode.startsWith('word-')?'word':'image']),kind?'image':displayMode.endsWith('-word')?'word':'image',v=>{
    if(!kind)setDisplayMode(displayMode.split('-')[0]+'-'+v);
-  }):undefined} game="matching" words={groups[0]?.elements.map(e=>e.word)||[]} mode={groups[0]?.elements.map(e=>e.appearance).join('-')||displayMode} caption={captions&&displayMode==='image-image'&&!kind} toggle={learning.mode!=='math'&&learning.mode!=='exercise'&&!kind&&displayMode==='image-image'?()=>setCaptions(!captions):undefined}/>,
+  }):learning.mode==='math'?fixedFormatViews('number',!!groups.length):undefined} game="matching" words={groups[0]?.elements.map(e=>e.word)||[]} mode={groups[0]?.elements.map(e=>e.appearance).join('-')||displayMode} caption={captions&&displayMode==='image-image'&&!kind} toggle={learning.mode!=='math'&&learning.mode!=='exercise'&&!kind&&displayMode==='image-image'?()=>setCaptions(!captions):undefined}/>,
  taskSearch:<TaskSearch game="matching" words={words} onPick={preset=>{setLearning(preset.learning);setFilters({...preset.filters||defaultFilters});setMode(preset.perception==='outline'?'outline':preset.perception==='silhouette'?'shadow':'reading');setSize(2);setDisplayMode(preset.presentation==='pictures'?'image-image':'word-word');setChosenGroups(null);setCount(Math.max(1,Math.min(20,preset.count)))}}/>,
  contentAs:"main",contentClassName:"matching-setup settings",
  material:<><section className="v-settings-section settings-block" data-setup-section="material"><MaterialSettings game="matching" textDisplayProvided={!kind&&(displayMode!=='image-image'||captions)} words={words} l={learning} setL={l=>{setLearning(l);if(l.mode==='math'){setSize(2);setDisplayMode('word-word')}else if(l.mode!=='lexical'&&mode==='family'){setMode('reading');setSize(2)}if(l.mode==='reading'&&learning.mode!=='reading'||l.contentKinds?.some(k=>k!=='words')){setMode('reading');setSize(2);setDisplayMode(l.contentKinds?.some(k=>k!=='words')?'word-word':'word-image')}}} f={filters} setF={part=>setFilters(f=>({...f,...part}))}/></section></>,

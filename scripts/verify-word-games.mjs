@@ -30,7 +30,9 @@ async function chooseSample(api,label,kind='lexical'){
  assert(await evaluate("!!document.querySelector('.scene-sample .v-face-menu:popover-open')"),'Disabled choice must not change the format or close the menu');
 
  }else{
- assert(entries.some(e=>e.label===label&&!e.disabled),'Missing numeric domino format: '+label);
+ for(const format of formats)assert(entries.some(e=>e.label===format),'Missing shared numeric format: '+format);
+ assert.deepEqual(entries.filter(e=>!e.disabled).map(e=>e.label).sort(),['Количество','Число']);
+ assert(entries.filter(e=>e.disabled).every(e=>e.reason),'Disabled numeric choices require reasons');
  }
  await evaluate(choice+'.click()');
  await until("!document.querySelector('.scene-sample .v-face-menu:popover-open')");
@@ -127,8 +129,16 @@ export async function verifyWordGames(api){
  const math="[...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent==='Число — количество')";
  await until('!!('+math+')');await evaluate(math+'.click()');
  await until("document.querySelectorAll('.bone-sample .bone i').length===9");
- await chooseSample(api,'Цифры и точки','numeric');
+ await chooseSample(api,'Число','numeric');
  await until("document.querySelectorAll('.bone-sample .v-game-copy').length===2&&document.querySelectorAll('.bone-sample i').length===6");
+ await until("!!document.querySelector('.v-settings-footer [data-size=launch]:enabled')");
+ await evaluate("document.querySelector('.v-settings-footer [data-size=launch]').click()");
+ await until("!!document.querySelector('.domino-hand .bone')");
+ assert(await evaluate(`[...document.querySelectorAll('.domino-hand .bone')].every(b=>{
+  const [number,quantity]=b.querySelectorAll('.bone-half');
+  return number.textContent.trim()===number.dataset.value&&quantity.querySelectorAll('i').length===Number(quantity.dataset.value)
+ })`),'Numeric domino must launch the same number/quantity faces as the preview');
+
  // Long riddles and their answer must stay on the same row, inside the preview.
  await cmd('Page.navigate',{url:origin+'?game=matching'});
  await initialSettings(api);

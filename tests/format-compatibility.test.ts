@@ -118,3 +118,26 @@ test('a single-face material change recalculates both available and unavailable 
  assert.match(narrowed.find(o=>o.id==='image')!.reason!,/Недостаточно/);
  assert.equal(narrowed.find(o=>o.id==='word')!.reason,undefined);
 });
+
+import {displayFormat,exerciseFaceFormat,fixedFormatOptions} from '../src/settings/format-registry.ts';
+test('fixed mathematical and geometric faces use the same nine choices, based on actual generated displays',()=>{
+ const pictured=words.filter(w=>w.variants?.length).map(w=>({...w,variants:w.variants!.map(v=>({...v,depictedCount:1}))}));
+ for(const reverse of [false,true]){
+  const rows=generateExerciseWords(pictured,{task:'number-quantity',game:'matching',reverse,limit:3});
+  assert(rows.length>0);
+  for(const w of rows){
+   assert.equal(exerciseFaceFormat(w),reverse?'number':'quantity');
+   assert.equal(exerciseFaceFormat(w,true),reverse?'quantity':'number');
+   const options=fixedFormatOptions(exerciseFaceFormat(w)!);
+   assert.deepEqual(options.map(o=>o.id),Object.keys(formats));
+   assert.deepEqual(options.filter(o=>!o.reason).map(o=>o.id),[exerciseFaceFormat(w)]);
+  }
+ }
+ assert.equal(displayFormat({kind:'comparison',left:2,right:3,seed:1}),'number');
+ assert.equal(displayFormat({kind:'comparison',left:2,right:3,srcs:['/image.webp'],seed:1}),'quantity');
+ assert.equal(displayFormat({kind:'shape',shape:'circle'}),'image');
+ assert.equal(displayFormat({kind:'syllables',count:3}),'syllables');
+ assert.equal(displayFormat({kind:'text',text:'нечётные'}),'word');
+ assert.equal(displayFormat({kind:'text',text:'3 + 2'}),'number');
+ assert(fixedFormatOptions('number',false).every(o=>o.reason));
+});

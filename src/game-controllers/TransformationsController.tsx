@@ -16,10 +16,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useTheme } from "../design-system/useTheme.ts";
 import { MOTION } from "../design-system/motion.ts";
 import type { Word } from "../model.ts";
-import { transformationEligibility, type TransformationMode, type TransformationPhase } from "../transformations.ts";
+import { compatibleTransformationMode, type TransformationMode, type TransformationPhase } from "../transformations.ts";
 
 export function useTransformationsController(){
-const[theme,setTheme]=useTheme(),[mode,setMode]=useSetting<TransformationMode>('mode','reading'),[phase,setPhase]=useState<TransformationPhase>('question');
+const[theme,setTheme]=useTheme(),[requestedMode,setMode]=useSetting<TransformationMode>('mode','reading'),[phase,setPhase]=useState<TransformationPhase>('question');
 const {words:library,error}=useLibrary(true);
 const allWords=useMemo(()=>availableMaterial(library,false,false),[library]);
 const [paused,setPaused]=useState(false),[completed,setCompleted]=useState(false);
@@ -27,6 +27,7 @@ const errors=useRef(new Set<number>());
 const[index,setIndex]=useState(0),[started,setStarted]=useState(false);
 const limits=useGameLimits(started,paused);
 const [learning,setLearning]=useSetting('learning',initialLearning),[filters,setFilters]=useSetting('filters',defaultFilters),[count,setCount]=useSetting('count',10);
+const mode=compatibleTransformationMode(requestedMode,learning);
 const {words,omit,restore}=useMaterialOmissions(allWords,learning);
 const [manual,setManual]=useState<{source:Word[];ids:string[]}|null>(null),[random,setRandom]=useSetting('random',true),[session,setSession]=useState<Word[]>([]);
 const {manual:candidates,automatic:automaticCandidates,poolBusy,poolError}=useLearningJob(library,{kind:'learning',filters,learning,transformation:mode},'transformations');
