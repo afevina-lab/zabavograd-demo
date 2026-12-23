@@ -54,7 +54,7 @@ export function SceneSettings({setup:c,start}:{setup:ReturnType<typeof useSceneS
  <SettingsWindow game={title} layout={{
   clearTask:()=>{setLearning(initialLearning);setFilters(defaultFilters);c.setTaskName('')},
   taskSearch:<TaskSearch game="memory" words={words} accept={accepts} onPick={p=>{
-   c.setOddSound('');setLearning({...p.learning,sceneView:p.perception});setFilters({...defaultFilters,...p.filters});c.setTaskName(p.title);
+   c.setOddSound('');setLearning({...p.learning,sceneView:p.perception==='noise'?undefined:p.perception});setFilters({...defaultFilters,...p.filters});c.setTaskName(p.title);
    if(p.learning.exercise?.task==='number-quantity')setFormat('dots');
    else if(dots||p.presentation==='words')setFormat(p.presentation==='words'?'words':'images');
   }}/>,

@@ -69,7 +69,7 @@ const goals:Record<string,string>={
  composition:'Восстановить часть или целое','number-quantity':'Соотнести число и множество',neighbors:'Восстановить соседнее число',
  comparison:'Сравнить величины',parity:'Определить чётность','figure-name':'Узнать фигуру','object-shape':'Определить форму предмета',
  'foreign-naming':'Назвать изображение на иностранном языке','figure-rule':'Отбирать фигуры по признаку',translation:'Подобрать перевод',topics:'Ознакомление и закрепление','setup:lexical':'Назвать знакомый предмет',
- 'setup:perception:outline':'Узнать по контуру','setup:perception:silhouette':'Узнать по силуэту','setup:perception:same':'Найти одинаковые изображения',
+ 'setup:perception:outline':'Узнать по контуру','setup:perception:silhouette':'Узнать по силуэту','setup:perception:same':'Найти одинаковые изображения','setup:perception:noise':'Узнать зашумлённое изображение',
  'setup:letters':'Узнать букву','setup:structure':'Воспроизвести слоговую структуру'
 };
 export function describe(id:string,game:string,o?:ExerciseOptions,arrows=false,check='none'){
@@ -162,7 +162,7 @@ const families:Record<string,string>={
  'Геометрические фигуры':'figure-name figure-rule object-shape geometry',
  'Число и счёт':'number-quantity neighbors comparison parity composition quantity ordinal-count number-sequence equal-sets',
  'Арифметические действия':'setup:arithmetic setup:arithmetic:add setup:arithmetic:subtract setup:arithmetic:multiply setup:arithmetic:divide equations math-story',
- 'Зрительное восприятие':'setup:perception:same setup:perception:outline setup:perception:silhouette missing visual-noise',
+ 'Зрительное восприятие':'setup:perception:same setup:perception:outline setup:perception:silhouette setup:perception:noise',
  'Логическое мышление':'logic analogy cause',
  'Чтение':'setup:reading setup:reading:syllables syllable-merge word-build phrase-read meaning reading-fluency',
  'Буквы и звуки':'setup:letters letter-shape letter-sound',

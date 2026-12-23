@@ -1,3 +1,4 @@
+import {memoryDerivedFormat,type DerivedFormat} from './derived-formats.ts';
 import {spendLives} from './life-policy.ts';
 import type {Word,Filters,ImageVariant,MemoryMode} from './material-types.ts';
 export type {Word,Filters,ImageVariant,MemoryMode,SoundOccurrence} from './material-types.ts';
@@ -5,13 +6,13 @@ export {pickWords} from './material-selection.ts';
 import {hasROpposition,canSelectAutomatically} from './material-policy.ts';
 export const defaultFilters:Filters={topic:'',subcategory:'',position:'',types:Array.from({length:15},(_,i)=>i+1),untyped:true,noOpposition:false};
 export function filterWords(words:Word[],f:Filters,automatic=true){return words.filter(w=>!w.speechName&&(!automatic||canSelectAutomatically(w))&&(!f.topic||w.topic===f.topic)&&(!f.subcategory||w.subcategory===f.subcategory)&&(!f.position||w.position===f.position)&&(w.type===null?f.untyped:f.types.includes(w.type))&&(!f.noOpposition||!hasROpposition(w)));}
-export type Card={key:string;word:Word;face:'word'|'image'|'outline'|'silhouette';image?:ImageVariant};
+export type Card={key:string;word:Word;face:'word'|'image'|DerivedFormat;image?:ImageVariant};
 export function makeDeck(words:Word[],rng=Math.random,mode:MemoryMode='word-word'){
  const cards:Card[]=words.flatMap(word=>{
   if(mode!=='word-word'&&!word.variants?.length)throw Error('Для выбранного слова нет картинки.');
-  const kind=mode==='image-outline'?'outline':mode==='image-silhouette'?'silhouette':null;
-  const variants=kind?word.variants!.filter(v=>v.derived?.kind===kind&&v.derived.src):word.variants;
-  if(kind&&!variants?.length)throw Error('Для картинки ещё не подготовлен контур или силуэт.');
+  const kind=memoryDerivedFormat(mode);
+  const variants=kind?word.variants!.filter(v=>v.derived?.[kind]):word.variants;
+  if(kind&&!variants?.length)throw Error('Для картинки ещё не подготовлен выбранный формат.');
   const image=mode==='word-word'?undefined:variants![Math.floor(rng()*variants!.length)];
   return [0,1].map(copy=>({key:word.id+':'+copy,word,face:mode==='word-word'||(mode==='word-image'&&copy===0)?'word' as const:copy===1&&kind?kind:'image' as const,image}));
  });for(let i=cards.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[cards[i],cards[j]]=[cards[j],cards[i]];}return cards;

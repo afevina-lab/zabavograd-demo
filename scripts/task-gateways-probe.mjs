@@ -76,4 +76,41 @@ export async function verifyTaskGateways(api){
  }
 
 
+ // Production path: choose an existing perception gateway, change the actual
+ // shared face, wait for prepared material, then verify the exact same artwork
+ // (not a CSS/filter substitute) in the launched game.
+ for(const game of ['memory','matching']){
+  await cmd('Page.navigate',{url:origin+'?game='+game});await initialSettings(api);
+  await evaluate("document.querySelector('.v-task-trigger').click()");
+  await until("!!document.querySelector('input[aria-label=\"Поиск задачи\"]')");
+  await evaluate("document.querySelector('input[aria-label=\"Поиск задачи\"]').focus()");
+  await cmd('Input.insertText',{text:'Изображение и контур'});
+  const suggestion="[...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent==='Изображение и контур')";
+  await until('!!('+suggestion+')');await evaluate(suggestion+'.click()');
+  const scope='[data-sample='+game+']';
+  const launch="document.querySelector('.v-settings-footer [data-size=launch]:enabled')";
+  await until('!!'+launch+'&&!!document.querySelector('+JSON.stringify(scope+' svg[aria-label="Контур"] image')+')',60000);
+  const trigger=scope+' .v-sample-face:first-child .v-face-trigger';
+  await evaluate('document.querySelector('+JSON.stringify(trigger)+').click()');
+  const options=scope+' .v-face-menu:popover-open button';
+  await until('document.querySelectorAll('+JSON.stringify(options)+').length>=9');
+  const rows=await evaluate('[...document.querySelectorAll('+JSON.stringify(options)+')].map(e=>({label:e.textContent,disabled:e.getAttribute("aria-disabled")==="true",reason:e.title}))');
+  const registered=['Картинка','Слово','Силуэт','Контур','Зашумлённое изображение','Слоговая схема','Звуковая схема','Число','Количество'];
+  assert.deepEqual(rows.filter(e=>registered.includes(e.label)).map(e=>e.label).sort(),registered.sort());
+  assert.equal(rows.find(e=>e.label==='Зашумлённое изображение').disabled,false);
+  assert(rows.filter(e=>e.disabled).every(e=>e.reason));
+  await evaluate('[...document.querySelectorAll('+JSON.stringify(options)+')].find(e=>e.textContent==="Зашумлённое изображение").click()');
+  const preview=scope+' svg[aria-label="Зашумлённое изображение"] image';
+  await until('!!'+launch+'&&!!document.querySelector('+JSON.stringify(preview)+')',60000);
+  const artwork=await evaluate('document.querySelector('+JSON.stringify(preview)+').getAttribute("href")');
+  assert(artwork.startsWith('data:image/png;base64,'));
+  await evaluate(launch+'.click()');
+  if(await evaluate("!!document.querySelector('[aria-label^=\"Разделить игру на \"]')"))await evaluate("document.querySelector('[aria-label^=\"Разделить игру на \"] :is(.v-button--secondary,.secondary)').click()");
+  const faces=game==='memory'?'[data-face=noise] svg[aria-label="Зашумлённое изображение"] image':'[data-appearance=noise] svg[aria-label="Зашумлённое изображение"] image';
+  await until('!!document.querySelector('+JSON.stringify(faces)+')',30000);
+  assert(await evaluate('[...document.querySelectorAll('+JSON.stringify(faces)+')].some(e=>e.getAttribute("href")==='+JSON.stringify(artwork)+')'),game+' launched a different noisy image from its preview');
+  if(game==='memory')assert(await evaluate("document.querySelectorAll('[data-face=noise]').length===document.querySelectorAll('[data-face=image]').length"));
+  else assert(await evaluate("document.querySelectorAll('[data-appearance=noise]').length===document.querySelectorAll('[data-match-card]').length"));
+ }
+
 }

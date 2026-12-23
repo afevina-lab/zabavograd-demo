@@ -1,3 +1,4 @@
+import {memoryDerivedFormat} from '../derived-formats.ts';
 import {usePlayScene,useSceneDeadline} from '../phaser/PlayScene.tsx';
 import {useSetting} from '../gamePreferences.tsx';
 import {useMaterialOmissions} from '../design-system/useMaterialOmissions.ts';
@@ -32,7 +33,7 @@ const [wordOnLeft,setWordOnLeft]=useSetting('wordOnLeft',true);
 const [requestedMode,setMode]=useSetting<MemoryMode>('requestedMode','image-image'),[captions,setCaptions]=useSetting('captions',false);
 const [learning,setLearning]=useSetting('learning',initialLearning),[settingsOpen,setSettingsOpen]=useState(true);
 const mode=compatibleMemoryMode(requestedMode,learning);
-const derivedKind=mode==='image-outline'?'outline':mode==='image-silhouette'?'silhouette':null;
+const derivedKind=memoryDerivedFormat(mode);
 const gameRoot=useRef<HTMLDivElement>(null);
 const [deal,setDeal]=useState(0);
 const [soundOn,setSoundOn]=useSetting('soundOn',true);
@@ -82,7 +83,7 @@ const setFilter=(part:Partial<Filters>)=>setFilters(f=>({...f,...part}));
 function launchMemory(first:Word[]){enterGameViewport();sessionStats.current={matched:0,turns:0,elapsed:0,excess:0,manual:0};playSound('deal');setSettingsOpen(false);setDeal(n=>n+1);setRound(newRound(first,preview,timed?seconds:null,withLives?lifeCount:null,mode,{openingLimit:memoryOpeningLimit(first.length,learning.gameDifficulty,preview,learning.materialDifficulty,mode),automaticLives:automaticLives(lifeMode)}));setPreviewLeft(20);setPaused(false);undo.current=null;setMessage('');}
 function start(chosenWords:Word[]=selection){const permittedIds=new Set((manual?manualPool:pool).map(w=>w.id));if(chosenWords.length!==pairs*rounds||chosenWords.some(w=>!permittedIds.has(w.id))){setMessage('Недостаточно подходящего материала.');return;}roundPlan.request(chosenWords,first=>{setSelectionOverride({pool,pairs,rounds,words:chosenWords,manual});launchMemory(first)},{text:mode==='word-word',maxRounds:Math.max(1,Math.floor(chosenWords.length/3))});}
 function fresh(){
- const source=pool.length>=selection.length?pool:manualPool;
+ const source=derivedKind||pool.length>=selection.length?pool:manualPool;
  const unused=source.filter(w=>!selection.some(old=>old.id===w.id));
  const next=balancedPick(unused.length>=selection.length?unused:source,selection.length,learning);
  if(next.length===selection.length)start(next);

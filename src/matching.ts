@@ -1,6 +1,7 @@
+import {derivedGroupFormats,isDerivedFormat,type DerivedFormat} from './derived-formats.ts';
 import type {Word} from './material-types.ts';
 export type Family={id:string;male_id:string|null;female_id:string|null;offspring_id:string|null};
-export type Appearance='original'|'silhouette'|'outline'|'word';
+export type Appearance='original'|'word'|DerivedFormat;
 export type MatchElement={id:string;word:Word;appearance:Appearance};
 export type MatchGroup={id:string;elements:MatchElement[]};
 export const inTopic=(w:Word,topic:string)=>(w.categories||[]).some(p=>p===topic||p.startsWith(topic+'/'));
@@ -16,7 +17,12 @@ export function familyGroups(words:Word[],families:Family[],topic:string,size:nu
  });
 }
 export function visualGroups(words:Word[],topic:string,appearance:Appearance,size=2):MatchGroup[]{
- return words.filter(w=>w.weight>0&&(!topic||inTopic(w,topic))&&w.variants?.length).map(w=>({id:w.id,elements:[{id:w.id+':0',word:w,appearance},{id:w.id+':1',word:w,appearance:'original'},...(size===3?[{id:w.id+':2',word:w,appearance:appearance==='outline'?'silhouette' as const:'outline' as const}]:[])]}));
+ return words.filter(w=>w.weight>0&&(!topic||inTopic(w,topic))&&w.variants?.length).map(w=>({id:w.id,elements:[{id:w.id+':0',word:w,appearance},{id:w.id+':1',word:w,appearance:'original'},...(isDerivedFormat(appearance)?derivedGroupFormats(appearance,size).slice(1).map(kind=>({id:w.id+':2',word:w,appearance:kind})):[])]}));
+}
+// Live groups require every derived face from the very same prepared source.
+export function preparedVisualGroups(words:Word[],kind:DerivedFormat,size:number):MatchGroup[]{
+ const kinds=derivedGroupFormats(kind,size);
+ return visualGroups(words.filter(w=>w.variants?.[0]?.bounds&&kinds.every(k=>w.variants![0].derived?.[k])),'',kind,size);
 }
 export function validateGroups(groups:MatchGroup[],size:number):string{
  if(size<2||size>5)return 'В группе должно быть от 2 до 5 элементов.';

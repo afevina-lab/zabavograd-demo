@@ -1,3 +1,4 @@
+import {matchingDerivedFormat,derivedGroupFormats} from '../derived-formats.ts';
 import {compatibleReadingDisplay,includesReading,includesSyllables} from '../reading.ts';
 import {usePlayScene} from '../phaser/PlayScene.tsx';
 import {useSetting} from '../gamePreferences.tsx';
@@ -15,7 +16,7 @@ import { useCardDrag } from "../design-system/useCardDrag.tsx";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLibrary, useFamilies } from "../useLibrary.ts";
 import {useLearningJob} from "../design-system/useMaterialJob.ts";
-import { familyGroups, visualGroups, validateGroups, checkMatching, shuffled, type MatchGroup, type MatchElement } from "../matching.ts";
+import { familyGroups, visualGroups, preparedVisualGroups, validateGroups, checkMatching, shuffled, type MatchGroup, type MatchElement } from "../matching.ts";
 import { useTheme } from "../design-system/useTheme.ts";
 
 export function useMatchingController(){
@@ -24,7 +25,7 @@ const {words:allWords,error}=useLibrary(true);
 const [learning,setLearning]=useSetting('learning',{...initialLearning,mode:'lexical' as typeof initialLearning.mode}),[filters,setFilters]=useSetting('filters',defaultFilters);
 const {words,omit,restore}=useMaterialOmissions(allWords,learning);
 const {families,error:familyError}=useFamilies(learning.mode==='lexical'&&!!learning.categoryPaths?.length);
-const [theme,setTheme]=useTheme(),[requestedMode,setMode]=useSetting('mode','family'),[size,setSize]=useSetting('size',2),[count,setCount]=useSetting('count',4);
+const [theme,setTheme]=useTheme(),[requestedMode,setMode]=useSetting('mode','family'),[requestedSize,setSize]=useSetting('size',2),[count,setCount]=useSetting('count',4);
 const [manual,setManual]=useState<string[][]>([Array(2).fill('')]),[session,setSession]=useState<MatchGroup[]>([]),[bank,setBank]=useState<MatchElement[]>([]);
 const [placements,setPlacements]=useState<Record<string,string[]>>({}),[selected,setSelected]=useState<string|null>(null),[message,setMessage]=useState(''),[paused,setPaused]=useState(false);
 const [checkMode,setCheckMode]=useSetting('checkMode','instant'),[verdict,setVerdict]=useState<Record<string,boolean>>({}),[finished,setFinished]=useState(false),[captions,setCaptions]=useSetting('captions',false);
@@ -36,12 +37,13 @@ const groupDialog=useRef<HTMLDialogElement>(null);
 const {automatic,manual:manualAvailable,poolBusy,poolError}=useLearningJob(words,{kind:'learning',filters,learning},'matching');
 const mode=includesReading(learning)||includesSyllables(learning)?'reading':requestedMode;
 const available=mode==='manual'?manualAvailable:automatic;
-const displayMode=compatibleReadingDisplay(requestedDisplayMode,learning);
-const kind=(learning.mode==='math'||learning.mode==='exercise')?null:mode==='shadow'?'silhouette':mode==='outline'?'outline':null;
+const kind=(learning.mode==='math'||learning.mode==='exercise')?null:matchingDerivedFormat(mode);
+const size=kind==='noise'||mode==='reading'||learning.mode==='math'||learning.mode==='exercise'?2:kind?Math.min(3,Math.max(2,requestedSize)):requestedSize;
+const displayMode=kind?'image-image':compatibleReadingDisplay(requestedDisplayMode,learning);
 const captionMode=!kind&&(displayMode==='word-image'||displayMode==='image-word');
 const visualWords=useMemo(()=>available.filter(w=>w.variants?.length),[available]);
 const manualVisualWords=useMemo(()=>manualAvailable.filter(w=>w.variants?.length),[manualAvailable]);
-const prepared=usePreparedMaterial(manualVisualWords,kind,count*roundPlan.rounds,visualWords);
+const prepared=usePreparedMaterial(manualVisualWords,kind,count*roundPlan.rounds,visualWords,kind?derivedGroupFormats(kind,size)[1]:undefined);
 const busy=prepared.busy;
 const [shuffleKey,setShuffleKey]=useState(0),[chosenGroups,setChosenGroups]=useState<{source:MatchGroup[];ids:string[]}|null>(null);
 const familyCandidates=useMemo(()=>families.length&&learning.mode==='lexical'&&learning.categoryPaths?.length?familyGroups(words.map(w=>eligibleMaterial(w,learning)).filter((w):w is typeof words[number]=>!!w),families,'Животный мир',size).filter(g=>g.elements.slice(0,-1).some(e=>available.some(w=>w.id===e.word.id))):[],[words,families,learning,available,size]);
@@ -52,7 +54,7 @@ const manualCandidates=useMemo<MatchGroup[]>(()=>learning.mode==='math'||learnin
 const displayCandidates=useMemo(()=>candidates.filter(g=>!(displayMode==='word-word'&&g.elements.length>1&&g.elements[0].word.label.trim().toLocaleLowerCase()===g.elements[1].word.label.trim().toLocaleLowerCase()&&learning.mode!=='exercise')).filter(g=>g.elements.every((e,i)=>(learning.mode==='math'||learning.mode==='exercise'||displayMode==='word-word'||(displayMode==='word-image'&&i===0)||(displayMode==='image-word'&&i>0))||!!e.word.variants?.length)).map(g=>({...g,elements:g.elements.map((e,i)=>({...e,appearance:displayMode==='word-word'||(displayMode==='word-image'&&i===0)||(displayMode==='image-word'&&i>0)?'word' as const:kind?e.appearance:'original' as const}))})),[candidates,displayMode,learning.mode]);
 const manualDisplayCandidates=useMemo(()=>manualCandidates.filter(g=>g.elements.every((e,i)=>(learning.mode==='math'||learning.mode==='exercise'||displayMode==='word-word'||(displayMode==='word-image'&&i===0)||(displayMode==='image-word'&&i>0))||!!e.word.variants?.length)).map(g=>({...g,elements:g.elements.map((e,i)=>({...e,appearance:displayMode==='word-word'||(displayMode==='word-image'&&i===0)||(displayMode==='image-word'&&i>0)?'word' as const:kind?e.appearance:'original' as const}))})),[manualCandidates,displayMode,learning.mode,kind]);
 const selectedGroups=useMemo(()=>chosenGroups?.source===manualCandidates?manualDisplayCandidates.filter(g=>chosenGroups.ids.includes(g.id)):(learning.mode==='reading'||displayCandidates.some(g=>g.elements[0].word.selectionProfile))?balancedPick(displayCandidates.map(g=>{const members=g.elements.map(e=>e.word);const hardest=members.reduce((a,b)=>(b.selectionProfile?.band??0)>(a.selectionProfile?.band??0)?b:a);return {...hardest,id:g.id};}),Math.min(count*roundPlan.rounds,displayCandidates.length),learning).map(w=>displayCandidates.find(g=>g.id===w.id)!):shuffled(displayCandidates).slice(0,count*roundPlan.rounds),[displayCandidates,manualDisplayCandidates,candidates,manualCandidates,chosenGroups,count,roundPlan.rounds,shuffleKey,learning]);
-const groups=kind?visualGroups(prepared.words,'',kind,size):selectedGroups;
+const groups=kind?preparedVisualGroups(prepared.words,kind,size):selectedGroups;
 const maxCount=Math.min(20,kind?visualWords.length:displayCandidates.length);
 const setupError=validateGroups(groups,learning.mode==='math'?2:size)||(groups.length!==count*roundPlan.rounds&&(learning.mode==='math'||mode!=='manual')?'Недостаточно полных групп: уменьшите количество или измените материал.':'')||(learning.mode!=='math'&&mode==='manual'&&manual.some(row=>new Set(row).size!==row.length)?'Внутри одной группы выберите разные слова.':'');
 const placed=new Set(Object.values(placements).flat()),remaining=bank.filter(e=>!placed.has(e.id)),complete=remaining.length===0;

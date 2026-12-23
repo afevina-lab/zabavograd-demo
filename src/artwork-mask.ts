@@ -27,3 +27,18 @@ export function maskPixels(mask:Uint8Array,width:number,height:number,outline:bo
  if(edge){pixels[i*4]=35;pixels[i*4+1]=35;pixels[i*4+2]=40;pixels[i*4+3]=255;}
  }return pixels;
 }
+
+/** Moderate visual interference; preserves the object's outline and original colour
+ * cues. Coordinate-based texture makes preview and play identical without RNG. */
+export function noisePixels(rgba:Uint8ClampedArray,mask:Uint8Array,width:number,height:number):Uint8ClampedArray{
+ const output=new Uint8ClampedArray(width*height*4);
+ const grain=Math.max(2,Math.round(Math.max(width,height)/70));
+ for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+  const i=y*width+x;if(!mask[i])continue;
+  const hash=Math.imul(Math.floor(x/grain)+1,73856093)^Math.imul(Math.floor(y/grain)+1,19349663);
+  const delta=(hash>>>0)%7<3?48:(hash>>>0)%7<6?-48:0;
+  for(let c=0;c<3;c++)output[i*4+c]=rgba[i*4+c]+delta;
+  output[i*4+3]=rgba[i*4+3];
+ }
+ return output;
+}

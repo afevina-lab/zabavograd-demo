@@ -1,5 +1,6 @@
 import {faceFormatOptions} from './format-compatibility.ts';
-import {lexicalFormats,type FormatId} from './format-registry.ts';
+import {derivedFormats,isDerivedFormat} from '../derived-formats.ts';
+import {lexicalFormats,formatLabel,type FormatId} from './format-registry.ts';
 import {exerciseViews} from './exerciseViews.ts';
 import {MaterialSummary} from '../design-system/MaterialSummary.tsx';
 import {viewOption,formatViews,fixedFormatViews} from '../visual/compositions/SamplePicker.tsx';
@@ -26,17 +27,18 @@ export default function MemorySettings({context}:{context:ReturnType<typeof useM
  const wordsOnly=learning.mode==='math'||learning.mode==='exercise';
  const leftWord=mode==='word-word'||mode==='word-image'&&wordOnLeft;
  const centerWord=mode==='word-word'||mode==='word-image'&&!wordOnLeft;
- const selectedLeft:FormatId=leftWord?'word':derivedKind==='outline'?'outline':derivedKind==='silhouette'?'silhouette':'image';
+ const selectedLeft:FormatId=leftWord?'word':derivedKind||'image';
  const selectedCenter:FormatId=centerWord?'word':'image';
  const leftAllowed=includesReading(learning)?['image','word'] as const:lexicalFormats;
  const centerAllowed=derivedKind?['image'] as const:['image','word'] as const;
- const leftOptions=active||wordsOnly?undefined:formatViews(faceFormatOptions(automatic,learning,leftAllowed,[selectedCenter],3),selectedLeft,v=>{
+ const faceChoices=faceFormatOptions(automatic,learning,leftAllowed,[selectedCenter],pairs*rounds);
+ const leftOptions=active||wordsOnly?undefined:formatViews(faceChoices,selectedLeft,v=>{
   if(v==='image'){setWordOnLeft(false);setMode(centerWord||includesReading(learning)?'word-image':'image-image')}
   else if(v==='word'){setWordOnLeft(true);setMode(centerWord?'word-word':'word-image')}
-  else if(v==='silhouette'||v==='outline'){setMode(v==='silhouette'?'image-silhouette':'image-outline')}
+  else if(isDerivedFormat(v)){setMode(`image-${v}`)}
  });
  const centerOptions=active||wordsOnly?undefined:[
-  ...formatViews(faceFormatOptions(automatic,learning,centerAllowed,[selectedLeft],3),selectedCenter,v=>{
+  ...formatViews(faceFormatOptions(automatic,learning,centerAllowed,[selectedLeft],pairs*rounds),selectedCenter,v=>{
    if(v==='image'){setWordOnLeft(true);setMode(leftWord||includesReading(learning)?'word-image':derivedKind?mode:'image-image')}
    else if(v==='word'){setWordOnLeft(false);setMode(leftWord?'word-word':'word-image')}
   }),
@@ -48,13 +50,13 @@ export default function MemorySettings({context}:{context:ReturnType<typeof useM
    options={!active&&learning.mode==='math'?fixedFormatViews('number',selection.length>0):leftOptions} centerOptions={!active&&learning.mode==='math'?fixedFormatViews('number',selection.length>0):centerOptions} wordOnLeft={wordOnLeft}
    toggle={!active&&!wordsOnly&&!centerWord?()=>setCaptions(!captions):undefined}
    backStyle={backStyle} backOptions={active?undefined:(['numbers','colors','shapes'] as const).map((value,i)=>viewOption(['Числа','Цвета','Фигуры'][i],backStyle===value,()=>setBackStyle(value)))}/>,
- taskSearch:<TaskSearch game="memory" words={words} onPick={preset=>{setLearning(preset.learning);setFilters({...preset.filters||defaultFilters});setMode(compatibleMemoryMode(preset.perception==='outline'?'image-outline':preset.perception==='silhouette'?'image-silhouette':preset.presentation==='pictures'?'image-image':'word-word',preset.learning));setPairs(Math.max(3,Math.min(8,preset.count)))}}/>,
+ taskSearch:<TaskSearch game="memory" words={words} onPick={preset=>{setLearning(preset.learning);setFilters({...preset.filters||defaultFilters});setMode(compatibleMemoryMode(preset.perception&&isDerivedFormat(preset.perception)?`image-${preset.perception}`:preset.presentation==='pictures'?'image-image':'word-word',preset.learning));setPairs(Math.max(3,Math.min(8,preset.count)))}}/>,
  contentAs:"aside",contentClassName:"settings",
  material:<><SettingsGroup disabled={!!active}><section className="v-settings-section settings-block" data-setup-section="material"><MaterialSettings game="memory" textDisplayProvided={mode==='word-word'||mode==='word-image'||captions} words={words} f={filters} setF={setFilter} l={learning} setL={setLearning}/>
 
  </section></SettingsGroup></>,
  task:<><SettingsGroup disabled={!!active}><section className="v-settings-section settings-block" data-setup-section="task"><h2>Задание</h2>
- {learning.mode!=='exercise'&&<><GameSelect label="Отображение" ariaLabel="Режим карточек" value={mode} onChange={value=>setMode(value as MemoryMode)}><option value="word-word">{learning.mode==='math'?'Задание — ответ':'Слово — слово'}</option><option value="word-image" disabled={learning.mode==='math'||includesSyllables(learning)}>Слово — картинка</option><option value="image-image" disabled={learning.mode==='math'||includesReading(learning)||includesSyllables(learning)}>Картинка — картинка</option><option value="image-outline" disabled={learning.mode==='math'||includesReading(learning)||includesSyllables(learning)}>Картинка — контур</option><option value="image-silhouette" disabled={learning.mode==='math'||includesReading(learning)||includesSyllables(learning)}>Картинка — силуэт</option></GameSelect>{mode.startsWith('image-')&&<label className="v-choice check"><input type="checkbox" role="switch" checked={captions} onChange={e=>setCaptions(e.target.checked)}/>С подписями</label>} {learning.mode!=='math'&&(mode==='word-word'||mode==='word-image'||captions)&&<TextDisplaySettings l={learning} setL={setLearning}/>} </>} </section></SettingsGroup></>,
+ {learning.mode!=='exercise'&&<><GameSelect label="Отображение" ariaLabel="Режим карточек" value={mode} onChange={value=>setMode(value as MemoryMode)}><option value="word-word">{learning.mode==='math'?'Задание — ответ':'Слово — слово'}</option><option value="word-image" disabled={learning.mode==='math'||includesSyllables(learning)}>Слово — картинка</option><option value="image-image" disabled={learning.mode==='math'||includesReading(learning)||includesSyllables(learning)}>Картинка — картинка</option>{derivedFormats.map(kind=><option key={kind} value={`image-${kind}`} disabled={learning.mode==='math'||includesReading(learning)||includesSyllables(learning)||!!faceChoices.find(o=>o.id===kind)?.reason}>Картинка — {formatLabel(kind).toLocaleLowerCase('ru')}</option>)}</GameSelect>{mode.startsWith('image-')&&<label className="v-choice check"><input type="checkbox" role="switch" checked={captions} onChange={e=>setCaptions(e.target.checked)}/>С подписями</label>} {learning.mode!=='math'&&(mode==='word-word'||mode==='word-image'||captions)&&<TextDisplaySettings l={learning} setL={setLearning}/>} </>} </section></SettingsGroup></>,
  rules:<><SettingsGroup disabled={!!active}><section className="v-settings-section settings-block" data-setup-section="rules"><h2>Правила игры</h2><QuantitySlider label="Количество пар" value={pairs} min={3} max={Math.max(3,Math.min(10,Math.floor(rawPool.length/rounds)))} onChange={setPairs}/><QuantitySlider label="Количество раундов" value={rounds} min={1} max={Math.max(1,Math.min(10,Math.floor(rawPool.length/Math.max(3,pairs))))} onChange={setRounds}/><label className="v-choice check preview-check"><input type="checkbox" role="switch" aria-label="Предпоказ на 20 секунд" checked={preview} onChange={e=>setPreview(e.target.checked)}/><span>Предпоказ <span className="v-preview-duration">на 20 секунд</span></span></label>
  <Challenges lifeCount={lifeCount} setLifeCount={setLifeCount} timed={timed} setTimed={setTimed} seconds={seconds} setSeconds={setSeconds} lives={withLives} setLives={setWithLives} lifeMode={lifeMode} setLifeMode={setLifeMode}/></section></SettingsGroup></>,
  
@@ -63,6 +65,6 @@ export default function MemorySettings({context}:{context:ReturnType<typeof useM
  message={loadError||(derivedKind&&prepared.busy?`Готовим изображения: проверено ${prepared.done}, нужно ${pairs*rounds}`:derivedKind&&prepared.cancelled?'Подготовка отменена.':!selection.length?'Недостаточно слов. Измените фильтры или количество пар.':undefined)}>
  <MaterialSummary onRemove={active||learning.mode==='math'||learning.mode==='exercise'?undefined:i=>{if(rounds===1&&pairs>3&&pool.length<=selection.length)setPairs(pairs-1);context.omit(selection[i].label)}} items={selection.map(w=>{const e=w.exercise,q=e?.task==='number-quantity'?(e.prompt.kind==='quantity'?e.prompt:e.response.kind==='quantity'?e.response:null):null;return q?String(q.count)+' — '+[...new Set(q.labels||[])].join(', '):w.label}).map(label=>({label}))}/>
  </SetupPreview>{!active?<button className="v-control-button v-button v-button--primary primary start" data-size="launch" onClick={()=>start()} disabled={selection.length!==pairs*rounds||!!loadError}>{round?'Начать заново':'Начать игру'}</button>:<button className="v-control-button v-button v-button--secondary secondary start" onClick={()=>{setPaused(true);setMessage('Чтобы изменить учебные параметры, завершите текущий раунд.');}}>Настройки текущего раунда</button>}</>,
- supplementary:derivedKind&&<div className="v-material-preparation material-preparation">{prepared.busy&&<button className="v-control-button v-button v-button--secondary secondary" onClick={prepared.cancel}>Отменить подготовку</button>}{prepared.cancelled&&<button className="v-control-button v-button v-button--secondary secondary" onClick={prepared.retry}>Подготовить снова</button>}{!prepared.busy&&selection.length>0&&<details className="v-filter-details filter-details"><summary>Посмотреть пары перед игрой</summary><div className="v-derived-preview derived-preview">{selection.slice(0,pairs).map(w=><div key={w.id}><CardArtwork image={w.variants![0]} label={w.label}/><DerivedArtwork image={w.variants![0]} outline={derivedKind==='outline'}/><small>{w.label}</small></div>)}</div></details>}</div>
+ supplementary:derivedKind&&<div className="v-material-preparation material-preparation">{prepared.busy&&<button className="v-control-button v-button v-button--secondary secondary" onClick={prepared.cancel}>Отменить подготовку</button>}{prepared.cancelled&&<button className="v-control-button v-button v-button--secondary secondary" onClick={prepared.retry}>Подготовить снова</button>}{!prepared.busy&&selection.length>0&&<details className="v-filter-details filter-details"><summary>Посмотреть пары перед игрой</summary><div className="v-derived-preview derived-preview">{selection.slice(0,pairs).map(w=><div key={w.id}><CardArtwork image={w.variants![0]} label={w.label}/><DerivedArtwork image={w.variants![0]} kind={derivedKind}/><small>{w.label}</small></div>)}</div></details>}</div>
  }}/>;
 }

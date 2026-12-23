@@ -15,5 +15,13 @@ test('Reading profiles preserve the manually editable hard/soft sound filter',()
 
 test('Topic prefixes do not match incidental text in the no-topic gateway',()=>{const p=buildTaskPresets(words);assert(findTaskPresets(p,'гр').some(v=>v.title==='Грибы'));assert(findTaskPresets(p,'гр').every(v=>v.kind==='topic'));assert(findTaskPresets(p,'расширение словаря').some(v=>v.id==='setup:lexical'));});
 
-test('Perception gateways use existing image matching modes only',()=>{for(const game of ['memory','matching'] as const){const p=buildTaskPresets(words,game);assert.deepEqual(p.filter(v=>v.perception).map(v=>v.perception),['same','outline','silhouette']);}assert(!buildTaskPresets(words,'conveyor').some(p=>p.perception));});
+test('Perception gateways use existing image matching modes only',()=>{for(const game of ['memory','matching'] as const){const p=buildTaskPresets(words,game);assert.deepEqual(p.filter(v=>v.perception).map(v=>v.perception),['same','outline','silhouette','noise']);}assert(!buildTaskPresets(words,'conveyor').some(p=>p.perception));});
 test('Syllable chains are a parameter, retain all letter and sound constraints, and have stable IDs',()=>{const l={...buildTaskPresets(words).find(p=>p.id==='setup:reading:syllables')!.learning,syllableChainLength:3,syllablePatterns:['CV' as const],reading:{available:['т','а','о','у'],required:['т']}};const pool=learningPool([],defaultFilters,l);assert(pool.length>=3);assert(pool.every(w=>w.syllableParts?.length===3&&/^т[аоу](–т[аоу]){2}$/.test(w.label)));assert.deepEqual(pool.map(w=>w.id),learningPool([],defaultFilters,l).map(w=>w.id));const speech={...buildTaskPresets(words).find(p=>p.id==='setup:automation:syllables')!.learning,sounds:['р'],excludedSounds:['л'],exclusionsEdited:true,syllablePatterns:['CV' as const],syllableChainLength:3};const speechPool=learningPool([],defaultFilters,speech);assert(speechPool.length>=3);assert(speechPool.every(w=>w.syllableParts?.every(part=>part.phonemes?.includes('р')&&!part.phonemes?.includes('л'))));});
+
+import {supported} from '../src/settings/pedagogy.ts';
+test('the new perception item is searchable only where its real renderer exists',()=>{
+ const preset=findTaskPresets(buildTaskPresets(words,'memory'),'зашумленное изображение').find(p=>p.perception==='noise')!;
+ assert(preset);
+ for(const game of ['memory','matching'])assert(supported(game,preset));
+ for(const game of ['eye','domino','odd','sudoku','conveyor','maze','sorting','transformations'])assert(!supported(game,preset));
+});

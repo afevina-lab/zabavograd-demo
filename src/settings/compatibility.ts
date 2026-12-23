@@ -1,3 +1,4 @@
+import {supportsPerception} from '../derived-formats.ts';
 import type {Learning} from '../learning.ts';
 import type {Mechanic} from '../exercise-types.ts';
 import type {TaskPreset} from '../task-presets.ts';
@@ -52,5 +53,6 @@ export function presetActions(p:TaskPreset):Action[]{
 }
 
 export function setupTags(game:string,p:TaskPreset){
+ if(p.perception&&!supportsPerception(game,p.perception))return [];
  return presetActions(p).filter(action=>setupActions[game]?.includes(action));
 }

@@ -1,3 +1,4 @@
+import type {Word} from '../src/material-types.ts';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
@@ -42,4 +43,18 @@ test('empty and opaque full-canvas images cannot become rectangular shadows',()=
 import {matchingLayout} from '../src/matching-layout.ts';
 test('Portrait matching keeps the shared bank below the groups',()=>{
  for(const count of [2,4,8])assert.equal(matchingLayout(390,760,count).direction,'column');
+});
+
+import {preparedVisualGroups} from '../src/matching.ts';
+test('matching starts only with every derived face prepared from one source',()=>{
+ const image={id:'img',src:'cat.webp',bounds:{x:0,y:0,width:10,height:10,sourceWidth:10,sourceHeight:10}};
+ const word={id:'cat',label:'кот',weight:50,variants:[{...image,derived:{outline:'outline.png'}}]} as Word;
+ assert.equal(preparedVisualGroups([word],'outline',3).length,0);
+ word.variants![0].derived={outline:'outline.png',silhouette:'silhouette.png',noise:'noise.png'};
+ const [triple]=preparedVisualGroups([word],'outline',3);
+ assert.deepEqual(triple.elements.map(e=>e.appearance),['outline','original','silhouette']);
+ assert(triple.elements.every(e=>e.word.variants![0]===word.variants![0]));
+ const [pair]=preparedVisualGroups([word],'noise',2);
+ assert.deepEqual(pair.elements.map(e=>e.appearance),['noise','original']);
+ assert.equal(preparedVisualGroups([word],'noise',3)[0].elements.length,2);
 });

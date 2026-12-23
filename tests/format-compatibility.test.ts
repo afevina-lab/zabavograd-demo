@@ -24,7 +24,7 @@ test('the shared selector keeps all formats visible and distinguishes implementa
  assert.deepEqual(options.map(o=>o.id),Object.keys(formats));
  assert.equal(options.find(o=>o.id==='word')?.reason,undefined);
  assert.match(options.find(o=>o.id==='outline')?.reason||'',/Недостаточно/);
- assert.match(options.find(o=>o.id==='noise')?.reason||'',/не реализован/);
+ assert.match(options.find(o=>o.id==='noise')?.reason||'',/Не поддерживается/);
  assert.match(options.find(o=>o.id==='sounds')?.reason||'',/Не поддерживается/);
  assert.deepEqual(formatMaterial(words,'image'),words.filter(w=>hasMaterial(w,true)));
  assert.deepEqual(formatMaterial(words,'silhouette').map(w=>w.id),['кот','собака']);
@@ -140,4 +140,14 @@ test('fixed mathematical and geometric faces use the same nine choices, based on
  assert.equal(displayFormat({kind:'text',text:'нечётные'}),'word');
  assert.equal(displayFormat({kind:'text',text:'3 + 2'}),'number');
  assert(fixedFormatOptions('number',false).every(o=>o.reason));
+});
+
+import {lexicalFormats} from '../src/settings/format-registry.ts';
+import {supportsPerception} from '../src/derived-formats.ts';
+test('noise uses the image pool, and is restricted by actual renderer support and reading',()=>{
+ assert.equal(faceFormatOptions(words,initialLearning,lexicalFormats,['image'],2).find(o=>o.id==='noise')?.reason,undefined);
+ assert.match(faceFormatOptions(words.slice(2),initialLearning,lexicalFormats,['image'],2).find(o=>o.id==='noise')?.reason||'',/Недостаточно/);
+ assert.match(faceFormatOptions(words,{...initialLearning,mode:'reading'},lexicalFormats,['image'],2).find(o=>o.id==='noise')?.reason||'',/текстовый материал/);
+ for(const game of ['sudoku','eye','domino','odd','conveyor','maze','sorting','transformations'])assert(!supportsPerception(game,'noise'));
+ for(const game of ['memory','matching'])assert(supportsPerception(game,'noise'));
 });

@@ -8,6 +8,7 @@ import {useSettingsAlbum} from '../../settings/SettingsAlbumContext.tsx';
 import type {Word} from '../../material-types.ts';
 import {CardSurface} from '../primitives/Card.tsx';
 import {CardArtwork} from '../../CardArtwork.tsx';
+import {isDerivedFormat} from '../../derived-formats.ts';
 import {DerivedArtwork} from '../../design-system/DerivedArtwork.tsx';
 import {ExerciseFace} from '../../ExerciseFace.tsx';
 
@@ -20,7 +21,7 @@ export function GameSample({renderFace,boardOptions,boardChoices,navigationOptio
   const image=w.variants?.[0];
   if(w.exercise)return <div className="v-sample-exercise"><ExerciseFace word={w} answer={second&&game!=='matching'}/></div>;
   if(!image||kind==='word'||kind==='words'||kind==='math'||kind==='number')return <strong><FitCopy game>{second&&game!=='matching'?answer||w.answer||label(w):label(w)}</FitCopy></strong>;
-  if(kind==='outline'||kind==='silhouette')return <DerivedArtwork image={image} outline={kind==='outline'}/>;
+  if(isDerivedFormat(kind))return <DerivedArtwork image={image} kind={kind}/>;
   const editable=!columns&&toggle&&(game!=='memory'||!second);
   return <><CardArtwork image={image} label={w.label}/>
    {editable?<button type="button" className="v-sample-caption" aria-pressed={!!caption}
@@ -28,7 +29,7 @@ export function GameSample({renderFace,boardOptions,boardChoices,navigationOptio
     onClick={e=>{e.preventDefault();e.stopPropagation();toggle()}}>{caption?<CaptionText>{label(w)}</CaptionText>:'+ подпись'}</button>
     :columns&&caption?<small><FitCopy game>{label(w)}</FitCopy></small>:caption&&<small><CaptionText>{label(w)}</CaptionText></small>}</>;
  }
- if(!first&&!cells?.length&&!columns&&(exerciseOptions?.length||options?.length))return <div className="v-sample" data-sample={game}><CardSurface className="v-sample-face"><SamplePicker name="Материал задания" options={exerciseOptions||options||[]}/>Нет материала</CardSurface></div>;
+ if(!first&&!cells?.length&&!columns&&(exerciseOptions?.length||options?.length||centerOptions?.length))return <div className="v-sample" data-sample={game}><CardSurface className="v-sample-face"><SamplePicker name={exerciseOptions?.length?'Материал задания':game==='memory'?'Парная карточка':game==='matching'?'Опорная карточка':'Вид первой карточки'} options={exerciseOptions||options||[]}/>Нет материала</CardSurface>{centerOptions?.length?<CardSurface className="v-sample-face"><SamplePicker name={game==='memory'?'Основная карточка':'Вид второй карточки'} options={centerOptions}/>Нет материала</CardSurface>:null}</div>;
  if(!first&&!cells?.length&&!columns)return <div className="v-sample">{text||'Выберите учебный материал'}</div>;
  const picker=(name:string,choices=options,displayWord=first,answerFace=false)=>{
   if(exerciseOptions&&name!=='Рубашка карточки')return <SamplePicker name="Материал задания" options={game==='sorting'&&options?[...options,...exerciseOptions.map((o,i)=>({...o,divider:i===0||o.divider}))]:exerciseOptions}/>;

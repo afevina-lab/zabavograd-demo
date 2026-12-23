@@ -1,10 +1,11 @@
+import {derivedFormats} from '../derived-formats.ts';
 import type {Display,Word} from '../material-types.ts';
 export const formats={
  image:{label:'Картинка',implemented:true},
  word:{label:'Слово',implemented:true},
  outline:{label:'Контур',implemented:true},
  silhouette:{label:'Силуэт',implemented:true},
- noise:{label:'Зашумлённое изображение',implemented:false},
+ noise:{label:'Зашумлённое изображение',implemented:true},
  sounds:{label:'Звуковая схема',implemented:true},
  syllables:{label:'Слоговая схема',implemented:true},
  number:{label:'Число',implemented:true},
@@ -13,7 +14,7 @@ export const formats={
 export type FormatId=keyof typeof formats;
 export const formatLabel=(id:FormatId):string=>formats[id].label;
 export const basicFaceFormats=['image','word'] as const;
-export const lexicalFormats=['image','word','outline','silhouette'] as const;
+export const lexicalFormats=['image','word',...derivedFormats] as const;
 export const exerciseFormats=['word','image'] as const;
 export type ExercisePresentation=typeof exerciseFormats[number];
 export function formatAvailability(id:FormatId,allowed:readonly FormatId[],hasMaterial=true){
@@ -50,12 +51,12 @@ export function exerciseFaceFormat(word:Word|undefined,answer=false):FormatId|un
  * the existing asynchronous image preparation before it can enter a round. */
 export function hasFormatMaterial(w:Word,id:FormatId):boolean{
  switch(id){
-  case 'image':case 'silhouette':case 'outline':return !!w.variants?.length;
+  case 'image':case 'silhouette':case 'outline':case 'noise':return !!w.variants?.length;
   case 'word':return !!w.label.trim();
   case 'sounds':return !!w.phonemes?.length;
   case 'syllables':return !!w.syllableCount;
   case 'number':return w.numericValue!==undefined;
-  case 'noise':case 'quantity':return false;
+  case 'quantity':return false;
  }
 }
 export function formatMaterial(words:Word[],id:FormatId):Word[]{return words.filter(w=>hasFormatMaterial(w,id));}
