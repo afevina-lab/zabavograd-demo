@@ -634,10 +634,14 @@ function Re(e, t, n, r) {
 	return e.target === t.target || Le(e, t.target, n, r) || Le(t, e.target, n, r);
 }
 // src/exercise-generator.ts
-var ze = "аэоуыи", B = (e) => e.replace(/[’']/g, ""), V = (e) => ({
+var ze = "аэоуыи", B = (e) => e.replace(/[’']/g, ""), V = (e, t) => t ? {
+	kind: "text",
+	text: e,
+	unit: t
+} : {
 	kind: "text",
 	text: e
-});
+};
 function H(e) {
 	switch (e.kind) {
 		case "text": return e.text;
@@ -1049,7 +1053,7 @@ function Ge(e, t, n, r = e, i) {
 					count: n,
 					srcs: [W(e).src],
 					seed: h
-				}, V(r), ":" + n, void 0, t);
+				}, V(r, "phrase"), ":" + n, void 0, t);
 			}
 		}
 		if (t.task === "figure-name" && We[e.label]) for (let n = 0; n < (t.game === "sorting" ? 3 : 1); n++) g(e, {
@@ -1085,7 +1089,7 @@ function Ge(e, t, n, r = e, i) {
 			let n = e.riddles || [], r = n.length ? (h % n.length + n.length) % n.length : 0;
 			for (let i of [...n.slice(r), ...n.slice(0, r)]) {
 				let n = i.variantId ? e.variants?.find((e) => e.id === i.variantId) : e.variants?.[0];
-				(t.presentation !== "image" || !i.textOnly && n) && g(e, V(i.text), t.presentation === "image" && n ? {
+				(t.presentation !== "image" || !i.textOnly && n) && g(e, V(i.text, "riddle"), t.presentation === "image" && n ? {
 					kind: "image",
 					src: n.src,
 					label: i.answer
@@ -1107,7 +1111,7 @@ function Ge(e, t, n, r = e, i) {
 				let o = i.inflections || {}, s = o[a + (o.nomn_sing ? "_sing" : "_plur")];
 				if (!s) continue;
 				let c = e.label + (n.preposition ? " " + n.preposition : "");
-				g(e, V(c + " (" + i.label + ")"), V(c + " " + s), ":" + r + ":" + n.case + ":" + n.preposition, void 0, [j(i, s)]);
+				g(e, V(c + " (" + i.label + ")", "phrase"), V(c + " " + s, "phrase"), ":" + r + ":" + n.case + ":" + n.preposition, void 0, [j(i, s)]);
 			}
 		}
 		if (t.task === "translation") {
