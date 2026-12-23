@@ -1,0 +1,20 @@
+name: Full pedagogical inventory audit
+on:
+  push:
+    paths:
+      - '.github/workflows/full-pedagogical-audit.yml'
+      - 'scripts/full-pedagogical-audit.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/full-pedagogical-audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-pedagogical-audit
+          path: audit-output/
