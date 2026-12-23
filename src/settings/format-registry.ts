@@ -53,7 +53,7 @@ export function fixedFormatOptions(id:FormatId,hasMaterial=true,reason='Форм
 
 export function displayFormat(display:Display):FormatId{
  switch(display.kind){
-  case 'text':return /^(?:[\d\s+−×÷=<>?.,-]+)$/.test(display.text.trim())?'number':'word';
+  case 'text':return !display.unit&&/^(?:[\d\s+−×÷=<>?.,-]+)$/.test(display.text.trim())?'number':'word';
   case 'image':case 'shape':return 'image';
   case 'comparison':return display.srcs?.length?'quantity':'number';
   case 'composition':return 'number';
@@ -100,9 +100,14 @@ export type DisplayDescriptor={unit:MaterialUnit;format:FormatId;variant:Represe
 export function displayDescriptor(display:Display):DisplayDescriptor{
  return {unit:displayUnit(display),format:displayFormat(display),variant:displayVariant(display)};
 }
-export function exerciseFaceFormat(word:Word|undefined,answer=false):FormatId|undefined{
+export function resolveExerciseFace(word:Word|undefined,answer=false){
  const e=word?.exercise;
- return e?displayFormat(answer||e.side==='response'?e.response:e.prompt):undefined;
+ if(!e)return undefined;
+ const display=answer||e.side==='response'?e.response:e.prompt;
+ return {task:e.task,display,descriptor:displayDescriptor(display)};
+}
+export function exerciseFaceFormat(word:Word|undefined,answer=false):FormatId|undefined{
+ return resolveExerciseFace(word,answer)?.descriptor.format;
 }
 
 /** Data capability of a single lexical item. Derived artwork still undergoes

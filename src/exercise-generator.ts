@@ -2,14 +2,14 @@ import {MAX_QUANTITY_ITEMS} from './quantity-layout.ts';
 import {attachMaterialProfile} from './material-difficulty-profile.ts';
 import {shapeMatches} from './settings/attributes.ts';
 import {containsAt} from './settings/pedagogy.ts';
-import type {Word} from './material-types.ts';
+import type {TextMaterialUnit,Word} from './material-types.ts';
 import type {Learning} from './learning.ts';
 import {blockingTypes,pairsConflict} from './semantic-pair-policy.ts';
 import {eligibleMaterial,combineMaterial,formMaterial} from './material-eligibility.ts';
 import type {Display,ExerciseOptions} from './exercise-types.ts';
 import {compatibleTask,exerciseTasks,isBinaryGame,isTargetClassification,exercisePresentations,resolveExercisePresentation,exerciseRelationTypes as relationType,exerciseReversed,exerciseVariableFaces} from './task-registry.ts';
 const vowels='аэоуыи',clean=(s:string)=>s.replace(/[’']/g,'');
-const text=(value:string):Display=>({kind:'text',text:value});
+const text=(value:string,unit?:TextMaterialUnit):Display=>unit?{kind:'text',text:value,unit}:{kind:'text',text:value};
 export function displayText(d:Display):string{
  switch(d.kind){case 'text':return d.text;case 'image':return d.label;case 'sounds':return d.level==='positions'?(d.positions||[]).map(n=>['Начало','Середина','Конец'][n]).join(', '):d.tokens.map(s=>vowels.includes(clean(s))?'🟥':(s.endsWith("'")||['ч','щ','й'].includes(clean(s)))?'🟩':'🟦').join(' ');case 'syllables':return Array.from({length:d.count},(_,i)=>i+1===d.stress?'▬́':'▬').join(' ');case 'quantity':return String(d.count);case 'composition':return (d.whole??'?')+' = '+(d.parts[0]??'?')+' + '+(d.parts[1]??'?');case 'comparison':return d.left+' '+(d.operator||'?')+' '+d.right;case 'shape':return d.shape;}
 }
@@ -198,7 +198,7 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
   }
    if(o.task==='speech-count'&&countingImage(w)&&w.countForms&&genderOf(w)&&(!o.sourceId||w.id===o.sourceId)){
    const forms=[w.countForms.one,w.countForms.two,w.countForms.five].map(label=>formMaterial(w,label));
-   for(let n=1;n<=5;n++){const phrase=countedPhrase(w,n);if(phrase)add(w,{kind:'quantity',count:n,srcs:[countingImage(w)!.src],seed},text(phrase),':'+n,undefined,forms);}
+   for(let n=1;n<=5;n++){const phrase=countedPhrase(w,n);if(phrase)add(w,{kind:'quantity',count:n,srcs:[countingImage(w)!.src],seed},text(phrase,'phrase'),':'+n,undefined,forms);}
   }
   if(o.task==='figure-name'&&figures[w.label])for(let i=0;i<(o.game==='sorting'?3:1);i++)add(w,{kind:'shape',shape:figures[w.label],color:['#d88a38','#498ba8','#9766ab'][i],scale:.75+i*.1},text(w.label),':'+i);
   if(o.task==='object-shape')for(const v of w.variants||[])for(const fact of v.depictedFacts||[]){if(fact.kind==='attribute'&&fact.polarity==='present'&&fact.facet==='shape'){
@@ -210,7 +210,7 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
    for(const r of [...riddles.slice(offset),...riddles.slice(0,offset)]){
     const v=r.variantId?w.variants?.find(v=>v.id===r.variantId):w.variants?.[0];
     if(o.presentation==='image'&&(r.textOnly||!v))continue;
-    add(w,text(r.text),o.presentation==='image'&&v?{kind:'image',src:v.src,label:r.answer}:text(r.answer),':'+r.id);
+    add(w,text(r.text,'riddle'),o.presentation==='image'&&v?{kind:'image',src:v.src,label:r.answer}:text(r.answer),':'+r.id);
    }
   }
   if(o.task==='cases'){
@@ -220,7 +220,7 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
     const forms=participant.inflections||{},singular=!!forms.nomn_sing;
     const inflected=forms[k+(singular?'_sing':'_plur')];if(!inflected)continue;
     const prefix=w.label+(frame.preposition?' '+frame.preposition:'');
-    add(w,text(prefix+' ('+participant.label+')'),text(prefix+' '+inflected),':'+id+':'+frame.case+':'+frame.preposition,undefined,[formMaterial(participant,inflected)]);
+    add(w,text(prefix+' ('+participant.label+')','phrase'),text(prefix+' '+inflected,'phrase'),':'+id+':'+frame.case+':'+frame.preposition,undefined,[formMaterial(participant,inflected)]);
    }
   }
   if(o.task==='translation'){

@@ -2,6 +2,7 @@ import {FitCopy} from './visual/primitives/FitCopy.tsx';
 import {CardArtwork} from './CardArtwork.tsx';
 import {quantityLayout} from './quantity-layout.ts';
 import {displayText} from './exercise-generator.ts';
+import {resolveExerciseFace} from './settings/format-registry.ts';
 import type {Display} from './exercise-types.ts';
 import type {Word} from './material-types.ts';
 export function TaskDisplay({display:d}:{display:Display}){
@@ -23,6 +24,8 @@ export function TaskDisplay({display:d}:{display:Display}){
  return <svg className="exercise-schema" viewBox={`0 0 ${chunks.length*54} 58`} role="img" aria-label={displayText(d)}>{chunks.map((c,i)=><g key={i} transform={`translate(${i*54+3} 5)`}>{c.tokens.length===2?<><path d="M0 0L0 46L46 46Z" fill={color(c.tokens[0])}/><path d="M0 0L46 0L46 46Z" fill={color(c.tokens[1])}/><path d="M0 0L46 46" stroke="currentColor" strokeWidth="1.5"/></>:<rect width="46" height="46" fill={color(c.tokens[0])}/>}</g>)}</svg>;
 }
 export function ExerciseFace({word,answer=false}:{word:Word;answer?:boolean}){
- const exercise=word.exercise;if(!exercise)return <span>{answer?word.answer||word.label:word.label}</span>;
- return <div className="exercise-face" data-task={exercise.task}><TaskDisplay display={answer||exercise.side==='response'?exercise.response:exercise.prompt}/></div>;
+ const face=resolveExerciseFace(word,answer);
+ if(!face)return <span>{answer?word.answer||word.label:word.label}</span>;
+ const {unit,format,variant}=face.descriptor;
+ return <div className="exercise-face" data-task={face.task} data-material-unit={unit} data-material-format={format} data-material-variant={variant}><TaskDisplay display={face.display}/></div>;
 }

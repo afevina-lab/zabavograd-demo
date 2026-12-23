@@ -119,7 +119,7 @@ test('a single-face material change recalculates both available and unavailable 
  assert.equal(narrowed.find(o=>o.id==='word')!.reason,undefined);
 });
 
-import {displayFormat,exerciseFaceFormat,fixedFormatOptions} from '../src/settings/format-registry.ts';
+import {displayFormat,exerciseFaceFormat,fixedFormatOptions,resolveExerciseFace} from '../src/settings/format-registry.ts';
 test('fixed mathematical and geometric faces use the same nine choices, based on actual generated displays',()=>{
  const pictured=words.filter(w=>w.variants?.length).map(w=>({...w,variants:w.variants!.map(v=>({...v,depictedCount:1}))}));
  for(const reverse of [false,true]){
@@ -140,6 +140,20 @@ test('fixed mathematical and geometric faces use the same nine choices, based on
  assert.equal(displayFormat({kind:'text',text:'нечётные'}),'word');
  assert.equal(displayFormat({kind:'text',text:'3 + 2'}),'number');
  assert(fixedFormatOptions('number',false).every(o=>o.reason));
+});
+
+test('generated riddle keeps its unit and the face resolver follows the active side',()=>{
+ const source=[{...words[0],riddles:[{id:'one',text:'Кто мурлычет в доме?',answer:'кот'}]}];
+ const [row]=generateExerciseWords(source,{task:'riddles',game:'matching',presentation:'word'});
+ assert(row?.exercise);
+ const prompt=resolveExerciseFace(row);
+ assert.deepEqual(prompt?.descriptor,{unit:'riddle',format:'word',variant:'plain'});
+ assert.equal(prompt?.display,row.exercise.prompt);
+
+ const answer=resolveExerciseFace(row,true);
+ assert.deepEqual(answer?.descriptor,{unit:'word',format:'word',variant:'plain'});
+ assert.deepEqual(resolveExerciseFace({...row,exercise:{...row.exercise,side:'response'}}),answer);
+ assert.equal(displayFormat({kind:'text',text:'2 + 2 = ?',unit:'riddle'}),'word');
 });
 
 import {lexicalFormats} from '../src/settings/format-registry.ts';

@@ -8,6 +8,7 @@ import {CardButton} from '../visual/primitives/Card.tsx';
 import {FitCopy} from '../visual/primitives/FitCopy.tsx';
 import {fittedGrid} from '../visual/games/geometry.ts';
 import {eyeLayout,type Kind,type Step} from './wordRounds.ts';
+import {resolveExerciseFace} from '../settings/format-registry.ts';
 
 type Props={pictures:boolean;kind:Exclude<Kind,'domino'>;step:Step;disabled:boolean;choose:(correct:boolean,key:string)=>void};
 type Tile={node:HTMLElement;r:number;c:number;id:string;label:string;step:Step};
@@ -125,7 +126,7 @@ export function WordBoard(props:Props){
 
    const image=tile.step.rows[tile.r][tile.c].variants?.[0];
    const word=tile.step.rows[tile.r][tile.c];
-   const face=word.exercise?.task==='figure-rule'?<ExerciseFace word={word}/>:props.pictures&&image?<SceneArtwork image={image} label={tile.label}/>:<FitCopy game nowrap={props.kind==='eye'}>{tile.label}</FitCopy>;
+   const face=resolveExerciseFace(word)?.descriptor.variant==='shape'?<ExerciseFace word={word}/>:props.pictures&&image?<SceneArtwork image={image} label={tile.label}/>:<FitCopy game nowrap={props.kind==='eye'}>{tile.label}</FitCopy>;
    const choose=()=>{
     if(tile.id!==tile.step.answer)setWrong(tile);
     scene.current?.select(tile);
