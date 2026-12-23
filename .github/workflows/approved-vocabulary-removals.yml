@@ -14,40 +14,10 @@ jobs:
         with:
           ref: main
       - run: |
-          python - <<'PY'
-          import json,pathlib
-          norm=lambda s:str(s).lower().replace('ё','е').strip()
-          remove=set(map(norm,'бандит воровство хрен понос рвота убить убивать застрелить сожрать убитый душить гроб смертельный умерший умирающий банда выстрел выстрелить бешеный тошнота скандал ругань дурной топить винтовка'.split()))
-          restricted=set('курить враг война стрелять голый'.split())
-          root=pathlib.Path('outputs/library-modules/entries')
-          ids=set(); found=set()
-          for p in root.joinpath('core').glob('*.json'):
-              data=json.loads(p.read_text())
-              for e in data:
-                  if norm(e.get('fields',{}).get('lemma','')) in remove:
-                      ids.add(e['id']);found.add(norm(e['fields']['lemma']))
-          for p in root.rglob('*.json'):
-              data=json.loads(p.read_text())
-              if not isinstance(data,list):continue
-              result=[]
-              for e in data:
-                  if not isinstance(e,dict):result.append(e);continue
-                  if e.get('id') in ids:continue
-                  f=e.get('fields',{})
-                  if norm(f.get('lemma','')) in restricted:
-                      f['lexical_eligible_by_default']=False
-                      f['pedagogical_eligibility']='manual_only'
-                      f['pedagogical_context']={'война':'history','стрелять':'explicit_context','голый':'nonhuman_only'}.get(norm(f['lemma']),'explicit_context')
-                      for c in f.get('categories',[]):
-                          if isinstance(c,dict):c['default_selection']=False
-                  result.append(e)
-              if result!=data or any(isinstance(e,dict) and norm(e.get('fields',{}).get('lemma','')) in restricted for e in result):
-                  p.write_text('[\n'+',\n'.join(json.dumps(e,ensure_ascii=False,separators=(',',':')) for e in result)+'\n]\n')
-          print('Removed:',sorted(found),'IDs:',len(ids),'Not found:',sorted(remove-found))
-          PY
+          node scripts/apply-approved-vocabulary-restrictions.cjs
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add outputs/library-modules/entries
+          git add outputs/library-modules
           if ! git diff --cached --quiet; then
             git commit -m "Apply owner-approved pedagogical vocabulary restrictions"
             git push origin HEAD:main
