@@ -73,3 +73,25 @@ README актуализирован после перехода 27 ноября;
 ## 27.11.2026 — завершение переноса и актуализация инструкций
 
 PR #34 принят после успешных [индекса](https://github.com/afevina-lab/zabavograd-demo/actions/runs/46012263877) и [полного CI](https://github.com/afevina-lab/zabavograd-demo/actions/runs/46012263995). Main 303c979a90e84b31e1c53db7943bb40ff4f19150. Сокращены три исторических отчёта перехода/интеграции/редактора на 52114 байт; актуальные контракты, открытые задачи, контрольные точки и ссылки на полные версии сохранены. Код, данные, CI и визуальная ветка не изменены. HTTPS/OAuth не заявлен проверенным.
+
+## 23.12.2026 — удаление дублирующих резервных указателей и исторических документов
+
+Проверено 14 веток. Восемь резервных указателей удалены только после проверки совпадения SHA, доступности их коммитов из main/сохранённого резерва (ahead=0) и отсутствия открытых PR. [Успешный запуск 51332850928](https://github.com/afevina-lab/zabavograd-demo/actions/runs/51332850928). Временный workflow и его ветка автоматически удалены; main и ветки gh-pages/library-index не менялись при операции. История main не переписывалась.
+
+- `backup/before-consolidation-20261112` — [2259dfc](https://github.com/afevina-lab/zabavograd-demo/commit/2259dfc9d3a9bfff9bb47a433573183a207af1dc), сохранён через `main`.
+- `backup/before-modular-library-20261126` — [6ddc017](https://github.com/afevina-lab/zabavograd-demo/commit/6ddc01703be09341eba83d8a7bd7c13a89cae9e4), сохранён через `main`.
+- `backup/before-word-removal-20261124` — [953797f](https://github.com/afevina-lab/zabavograd-demo/commit/953797fdc6969bbd3ae939e970ea57a2a596c619), сохранён через `main`.
+- `backup/forest-before-reference-layout-20261122` — [e2c6da0](https://github.com/afevina-lab/zabavograd-demo/commit/e2c6da05d624d91efd2268e6c307863506abc9d3), сохранён через `main`.
+- `backup/forest-scene-before-perspective-20261121` — [e851091](https://github.com/afevina-lab/zabavograd-demo/commit/e8510915a03df9dc20e6a12ed71a00d045ae270b), сохранён через `main`.
+- `backup/forest-six-tree-responsive-20261122` — [5aaf4cd](https://github.com/afevina-lab/zabavograd-demo/commit/5aaf4cdd3b3cb4d0b47eb1c3937feb3b281ed220), сохранён через `main`.
+- `backup/pre-lexicon-prune-20261124` — [953797f](https://github.com/afevina-lab/zabavograd-demo/commit/953797fdc6969bbd3ae939e970ea57a2a596c619), сохранён через `main`.
+- `backup/library-before-categories-20261115-74e4cdc` — [74e4cdc](https://github.com/afevina-lab/zabavograd-demo/commit/74e4cdc449157dec339e16310a8b660f697e7df7), сохранён через `backup/pre-52-images-20261115-397443`.
+
+Сохранены `backup/pre-visual-unification-20261222` (активный резерв унификации), `backup/pre-52-images-20261115-397443` (84 коммита вне main), `image-import-staging-20261222` (57 медиафайлов в отдельном коммите; действующий импорт ссылается на него). Не удалять до доказанной интеграции и вывода зависимого workflow из эксплуатации.
+
+Удалены из рабочего дерева (исторические, не действующие ТЗ; проверены ссылки из 79 Markdown-документов):
+- [docs/CI_OPTIMIZATION_20261124.md](https://github.com/afevina-lab/zabavograd-demo/blob/3543702b2f05a9791675c5f4adad54328cc356cc/docs/CI_OPTIMIZATION_20261124.md) — историческая версия остаётся в Git.
+- [docs/BRANCH_INTEGRATION_20261219.md](https://github.com/afevina-lab/zabavograd-demo/blob/3543702b2f05a9791675c5f4adad54328cc356cc/docs/BRANCH_INTEGRATION_20261219.md) — историческая версия остаётся в Git.
+- [docs/archive/LEARNING_HIERARCHY_BEFORE_20261202.md](https://github.com/afevina-lab/zabavograd-demo/blob/3543702b2f05a9791675c5f4adad54328cc356cc/docs/archive/LEARNING_HIERARCHY_BEFORE_20261202.md) — историческая версия остаётся в Git.
+
+Ссылка в DECISIONS обновлена на фиксированную версию. Актуальные контракты, незавершённые требования, результаты аудитов и материалы библиотеки не удалялись. Документальный коммит не требует нового выпуска сайта.
