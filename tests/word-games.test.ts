@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {generate,eyeLayout} from '../src/phaser/wordRounds.ts';
+import {generate,eyeLayout,prepareSceneWord,sceneTextFace} from '../src/phaser/wordRounds.ts';
+import {initialLearning} from '../src/learning.ts';
+import {readingOptions} from '../src/reading.ts';
+import {displayDescriptor} from '../src/settings/format-registry.ts';
 import type {Word} from '../src/material-types.ts';
 
 const pool=Array.from({length:10},(_,i)=>({id:String(i),topic:'Фрукты'} as Word));
@@ -9,6 +12,24 @@ test('One common word per pair of fields',()=>{
  for(const {rows,answer} of generate('eye',pool,outside,4)){
   assert.deepEqual(rows[0].filter(w=>rows[1].includes(w)).map(w=>w.id),[answer]);
  }
+});
+test('Phaser rounds preserve prepared reading text and its unit',()=>{
+ const learning={...initialLearning,mode:'reading' as const,reading:{...readingOptions(initialLearning),splitSyllables:true}};
+ const syllable={...pool[0],label:'ма',materialKind:'syllables' as const};
+ const lexical={...pool[1],label:'молоко'};
+ const cards=[prepareSceneWord(syllable,learning),prepareSceneWord(lexical,learning)];
+ const legacy={...outside[0],label:'морковь'};
+ const [step]=generate('odd',cards,[legacy],3);
+ const faces=new Map(step.rows[0].map(word=>[word.id,sceneTextFace(word)]));
+ const syllableFace=faces.get(syllable.id)!;
+ const wordFace=faces.get(lexical.id)!;
+ assert.equal(syllableFace.text,'МА');
+ assert.deepEqual(displayDescriptor(syllableFace),{unit:'syllable',format:'word',variant:'plain'});
+ assert.equal(wordFace.text,'МО-ЛО-КО');
+ assert.deepEqual(displayDescriptor(wordFace),{unit:'word',format:'word',variant:'syllable-split'});
+ assert.equal(faces.get(legacy.id)?.text,'морковь');
+ assert.equal(syllable.label,'ма');
+ assert.equal(step.answer,legacy.id);
 });
 import {chainLayout,deal,possible,move,drawOrPass,opponent} from '../src/phaser/domino.ts';
 test('Domino keeps all 28 bones and joins both ends correctly',()=>{

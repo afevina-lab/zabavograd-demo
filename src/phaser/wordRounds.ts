@@ -1,5 +1,7 @@
 import {publicTopicPath,isDefaultOffTopic,vocabularyTopic} from '../settings/topic-navigation.ts';
-import type {Word} from '../material-types.ts';
+import type {TextDisplay,Word} from '../material-types.ts';
+import type {Learning} from '../learning.ts';
+import {readingFace} from '../reading.ts';
 
 export const games={
  domino:['Домино','Выкладывай костяшки с одинаковыми половинками к любому концу цепочки. Нет хода — бери с базара. Выигрывает тот, кто первым избавится от всех костяшек. При блокировке побеждает меньшая сумма очков.'],
@@ -7,10 +9,18 @@ export const games={
  odd:['Четвёртый лишний','Выбери слово, которое не относится к указанной теме.']
 };
 export type Kind=keyof typeof games;
-export type Step={rows:Word[][];answer:string;topic?:string};
+export type SceneWord=Word&{sceneText?:TextDisplay};
+export type Step={rows:SceneWord[][];answer:string;topic?:string};
+export function prepareSceneWord(word:Word,learning:Learning):SceneWord{
+ const sceneText=readingFace(word.label,learning,word);
+ return {...word,label:sceneText.text,variants:undefined,sceneText};
+}
+export function sceneTextFace(word:SceneWord):TextDisplay{
+ return word.sceneText??{kind:'text',text:word.label};
+}
 function mix<T>(items:T[]){return mixPoints([...items],Math.random);
 }
-export function generate(kind:Exclude<Kind,'domino'>,pool:Word[],outside:Word[],size:number):Step[]{
+export function generate(kind:Exclude<Kind,'domino'>,pool:SceneWord[],outside:SceneWord[],size:number):Step[]{
  if(kind==='eye'&&(size<3||size>8||pool.length<size*2-1))return [];
  if(kind==='odd'&&(!outside.length||pool.length<size-1))return [];
  const steps:Step[]=[];

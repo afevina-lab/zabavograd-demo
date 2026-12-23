@@ -7,11 +7,11 @@ import {createPortal} from 'react-dom';
 import {CardButton} from '../visual/primitives/Card.tsx';
 import {FitCopy} from '../visual/primitives/FitCopy.tsx';
 import {fittedGrid} from '../visual/games/geometry.ts';
-import {eyeLayout,type Kind,type Step} from './wordRounds.ts';
-import {resolveExerciseFace} from '../settings/format-registry.ts';
+import {eyeLayout,sceneTextFace,type Kind,type Step} from './wordRounds.ts';
+import {displayDescriptor,resolveExerciseFace,type DisplayDescriptor} from '../settings/format-registry.ts';
 
 type Props={pictures:boolean;kind:Exclude<Kind,'domino'>;step:Step;disabled:boolean;choose:(correct:boolean,key:string)=>void};
-type Tile={node:HTMLElement;r:number;c:number;id:string;label:string;step:Step};
+type Tile={node:HTMLElement;r:number;c:number;id:string;label:string;material?:DisplayDescriptor;step:Step};
 class WordScene extends Scene{
  private drawn?:Step;
  private lastWidth=0;
@@ -75,9 +75,10 @@ class WordScene extends Scene{
   step.rows.forEach((row,r)=>{
    const cx=eye&&!portrait?bw*(r+.5):w/2,cy=eye&&portrait?bh*(r+.5):h/2;
    const side=Math.max(1,Math.min(bw,bh)*.975);
-   const points=eye?eyeLayout(side-Math.min(30,side*.115),row.map(word=>
+   const faces=row.map(sceneTextFace);
+   const points=eye?eyeLayout(side-Math.min(30,side*.115),row.map((word,c)=>
     pictures?Math.min(2.7,Math.max(.4,aspects.get(word.id)??1)):
-     Math.max(1.35,measure.measureText(word.label).width/108)
+     Math.max(1.35,measure.measureText(faces[c].text).width/108)
    ),Math.random,pictures):[];
    if(eye){
     const node=document.createElement('div');this.nodes.push(node);
@@ -101,7 +102,8 @@ class WordScene extends Scene{
     }
 
     if(eye)obj.setAngle(points[c].angle);
-    tiles.push({node,r,c,id:word.id,label:word.label,step});
+    const face=faces[c];
+    tiles.push({node,r,c,id:word.id,label:face.text,material:pictures?undefined:displayDescriptor(face),step});
    });
   });
   this.renderTiles(tiles);
@@ -126,7 +128,7 @@ export function WordBoard(props:Props){
 
    const image=tile.step.rows[tile.r][tile.c].variants?.[0];
    const word=tile.step.rows[tile.r][tile.c];
-   const face=resolveExerciseFace(word)?.descriptor.variant==='shape'?<ExerciseFace word={word}/>:props.pictures&&image?<SceneArtwork image={image} label={tile.label}/>:<FitCopy game nowrap={props.kind==='eye'}>{tile.label}</FitCopy>;
+   const face=resolveExerciseFace(word)?.descriptor.variant==='shape'?<ExerciseFace word={word}/>:props.pictures&&image?<SceneArtwork image={image} label={tile.label}/>:<FitCopy game nowrap={props.kind==='eye'} material={tile.material}>{tile.label}</FitCopy>;
    const choose=()=>{
     if(tile.id!==tile.step.answer)setWrong(tile);
     scene.current?.select(tile);

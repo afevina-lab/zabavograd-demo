@@ -9,9 +9,9 @@ import {useTheme} from '../design-system/useTheme.ts';
 import type {useGameLimits} from '../design-system/GameLimits.tsx';
 import {learningPool,initialLearning,balancedPick} from '../learning.ts';
 import {defaultFilters,type Word} from '../model.ts';
-import {readingLabel,requiresTextMaterial} from '../reading.ts';
+import {requiresTextMaterial} from '../reading.ts';
 import {canSelectAutomatically} from '../material-policy.ts';
-import {games,generate,oddCandidates,type Kind} from './wordRounds.ts';
+import {games,generate,oddCandidates,prepareSceneWord,type Kind} from './wordRounds.ts';
 
 function unique(words:Word[],images:boolean){
  const seen=new Set<string>(),labels=new Set<string>();
@@ -51,7 +51,7 @@ export function useSceneSetup(kind:Kind,limits:ReturnType<typeof useGameLimits>,
   if(figures)return learningPool([],filters,{...learning,exercise:{task:'figure-rule',game:'conveyor'}});
   const source=learningPool(words,filters,contrast?{...learning,mode:'any',sounds:[],rules:{}}:learning);
   if(sceneView)return unique(source,true).map(w=>({...w,variants:[{...w.variants![0],sceneView}]}));
-  return unique(images?source:source.map(w=>({...w,label:readingLabel(w.label,learning),variants:undefined})),images);
+  return unique(images?source:source.map(w=>prepareSceneWord(w,learning)),images);
  },[words,filters,learning,images,dots,taskName,contrast,figures]);
  const pairs=useMemo(()=>kind==='odd'&&!figures&&!learning.namingLanguage?contrastOptions(themed,required):[],[kind,figures,learning.namingLanguage,themed,required]);
  const sounds=useMemo(()=>kind==='odd'&&!contrast&&!figures&&!learning.namingLanguage?oddSounds(themed,required):[],[kind,contrast,figures,learning.namingLanguage,themed,required]);
