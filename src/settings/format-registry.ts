@@ -11,6 +11,22 @@ export const formats={
  number:{label:'Число',implemented:true},
  quantity:{label:'Количество',implemented:true}
 } as const;
+/** Material identity, presentation and rendering variation are separate.
+ * Metadata below must never imply support in a game without a renderer. */
+export const materialUnits={
+ letter:'Буква',syllable:'Слог',word:'Слово',phrase:'Словосочетание',
+ sentence:'Предложение',riddle:'Загадка',purePhrase:'Чистоговорка',
+ tongueTwister:'Скороговорка',text:'Текст',number:'Число',
+ expression:'Математическое выражение',figure:'Фигура'
+} as const;
+export type MaterialUnit=keyof typeof materialUnits;
+export const representationVariants={
+ sound:['positions','sounds','school'],
+ syllable:['count','stress'],
+ text:['plain','syllable-split'],
+ math:['numeral','expression','comparison','composition']
+} as const;
+export type RepresentationVariantGroup=keyof typeof representationVariants;
 export type FormatId=keyof typeof formats;
 export const formatLabel=(id:FormatId):string=>formats[id].label;
 export const basicFaceFormats=['image','word'] as const;
@@ -40,6 +56,25 @@ export function displayFormat(display:Display):FormatId{
   case 'comparison':return display.srcs?.length?'quantity':'number';
   case 'composition':return 'number';
   case 'quantity':case 'sounds':case 'syllables':return display.kind;
+ }
+}
+/** The same rendering face may depict an isolated word, a phrase or a
+ * mathematical expression. Do not infer the learning task from the face. */
+export function displayUnit(display:Display):MaterialUnit{
+ switch(display.kind){
+  case 'text':{
+   const value=display.text.trim();
+   if(/^\d+$/.test(value))return 'number';
+   if(/^[\d\s+−×÷=<>?.,-]+$/.test(value))return 'expression';
+   if(/[.!?]$/.test(value)&&/\s/.test(value))return 'sentence';
+   if(/\s/.test(value))return 'phrase';
+   return 'word';
+  }
+  case 'comparison':case 'composition':return 'expression';
+  case 'shape':return 'figure';
+  case 'sounds':case 'syllables':return 'word';
+  case 'quantity':return 'number';
+  case 'image':return 'word';
  }
 }
 export function exerciseFaceFormat(word:Word|undefined,answer=false):FormatId|undefined{
