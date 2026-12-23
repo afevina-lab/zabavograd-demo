@@ -88,7 +88,11 @@ export async function verifyWordGames(api){
    const target="document.querySelector("+JSON.stringify(empty)+")";
    const before=await evaluate(target+".getAttribute('aria-label')");
    await evaluate(target+'.focus()');
-   for(const type of ['keyDown','keyUp'])await cmd('Input.dispatchKeyEvent',{type,key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+   assert(await evaluate('document.activeElement==='+target),'Sudoku cell must be keyboard focusable');
+   // Chromium synthesizes the native button click from Enter's character event.
+   const enter={key:'Enter',code:'Enter',windowsVirtualKeyCode:13};
+   await cmd('Input.dispatchKeyEvent',{type:'keyDown',...enter,text:'\r',unmodifiedText:'\r'});
+   await cmd('Input.dispatchKeyEvent',{type:'keyUp',...enter});
    await until(target+".getAttribute('aria-selected')==='true'");
    await drag(api,'.sudoku-choice',empty);
    await until(target+".classList.contains('has-conflict')||"+target+".getAttribute('aria-label')!=="+JSON.stringify(before));
