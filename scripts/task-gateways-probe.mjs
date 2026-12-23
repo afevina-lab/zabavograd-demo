@@ -1,4 +1,4 @@
-import {initialSettings} from './browser-game-setup.mjs';
+import {initialSettings,setDifficulty} from './browser-game-setup.mjs';
 import assert from 'node:assert/strict';
 export async function verifyTaskGateways(api){
  const {cmd,evaluate,until,origin}=api;
@@ -81,6 +81,10 @@ export async function verifyTaskGateways(api){
  // (not a CSS/filter substitute) in the launched game.
  for(const game of ['memory','matching']){
   await cmd('Page.navigate',{url:origin+'?game='+game});await initialSettings(api);
+  // The settings shell deliberately locks launch before a game difficulty is
+  // chosen. Complete the same real setup as a teacher; do not bypass the lock.
+  await setDifficulty(api,'Сложность материала',6);
+  await setDifficulty(api,'Сложность игры',2);
   await evaluate("document.querySelector('.v-task-trigger').click()");
   await until("!!document.querySelector('input[aria-label=\"Поиск задачи\"]')");
   await evaluate("document.querySelector('input[aria-label=\"Поиск задачи\"]').focus()");
@@ -89,7 +93,13 @@ export async function verifyTaskGateways(api){
   await until('!!('+suggestion+')');await evaluate(suggestion+'.click()');
   const scope='[data-sample='+game+']';
   const launch="document.querySelector('.v-settings-footer [data-size=launch]:enabled')";
-  await until('!!'+launch+'&&!!document.querySelector('+JSON.stringify(scope+' svg[aria-label="Контур"] image')+')',60000);
+  try{
+   await until('!!document.querySelector('+JSON.stringify(scope+' svg[aria-label="Контур"] image')+')',60000);
+   await until('!!'+launch,30000);
+  }catch(error){
+   console.error('Derived setup diagnostic',game,await evaluate("({notice:document.querySelector('.v-settings-notice')?.textContent,footer:document.querySelector('.v-settings-footer')?.innerText,sample:document.querySelector('.v-sample')?.innerText,faces:[...document.querySelectorAll('.v-sample svg[aria-label]')].map(e=>e.getAttribute('aria-label')),difficulty:[...document.querySelectorAll('input[aria-label^=Сложность]')].map(e=>[e.getAttribute('aria-label'),e.value])})"));
+   throw error;
+  }
   const trigger=scope+' .v-sample-face:first-child .v-face-trigger';
   await evaluate('document.querySelector('+JSON.stringify(trigger)+').click()');
   const options=scope+' .v-face-menu:popover-open button';
