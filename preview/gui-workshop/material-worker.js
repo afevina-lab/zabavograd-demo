@@ -1661,6 +1661,11 @@ function Tt(e) {
 	let a = new Set(i.slice(0, -1).map((e, t) => n[wt(r, e, i[t + 1])].index));
 	return t.map((e, t) => (a.has(t) ? "-" : "") + e).join("");
 }
+Object.freeze({
+	bankMinimum: 96,
+	placedMinimum: 48,
+	gap: 8
+});
 // src/learning.ts
 var Y = {
 	"Ранний онтогенез": [
