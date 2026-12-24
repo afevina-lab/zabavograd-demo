@@ -11,7 +11,7 @@
 .v-caption-text>span{flex:none;line-height:1.2;text-shadow:0 0 2px var(--setup-sheet),0 0 3px var(--setup-sheet)}
 .v-card>.v-bounded-artwork,.v-card-surface>.v-bounded-artwork{flex:1;min-height:0}
 .v-card:disabled{opacity:1;cursor:default}
-.v-card[data-card-key]{width:var(--v-memory-card-width);aspect-ratio:1;padding:0;border:0;border-radius:0;background:none;box-shadow:none;perspective:1000px;overflow:visible}
+.v-card[data-card-key]{aspect-ratio:1;padding:0;border:0;border-radius:0;background:none;box-shadow:none;perspective:1000px;overflow:visible}
 .v-card[data-match-card]{width:100%;height:100%;flex:none}
 .v-conveyor-card{container-type:inline-size;position:absolute;left:0;top:50%;translate:-50% -50%;width:min(clamp(96px,22cqw,280px),85cqh);flex:none}
 .v-card-surface[data-caption=true]{width:min(100%,var(--matching-caption-width,180px));min-height:var(--v-target);aspect-ratio:auto;text-align:center;line-height:var(--v-line-copy)}

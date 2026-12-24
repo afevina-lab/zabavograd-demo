@@ -1,10 +1,27 @@
 import type {CSSProperties} from 'react';
 import {BOARD_METRICS} from '../foundation/geometry.ts';
+const memoryGap=12;
 export function memoryLayout(count:number,width:number,height:number){
  return Array.from({length:Math.max(1,Math.min(count,10)-1)},(_,i)=>i+2).map(cols=>{
   const rows=Math.ceil(count/cols);
-  return {cols,width:Math.max(0,Math.min((width-36-(cols-1)*12)/cols,(height-36-(rows-1)*12)/rows))};
+  return {cols,width:Math.max(0,Math.min((width-36-(cols-1)*memoryGap)/cols,(height-36-(rows-1)*memoryGap)/rows))};
  }).sort((a,b)=>b.width-a.width)[0];
+}
+export function layoutRows(count:number,columns:number){
+ const rows=Array(Math.ceil(count/columns)).fill(columns);
+ let missing=rows.length*columns-count;
+ for(let i=0;missing;i++,missing--)rows[i%2===0?rows.length-1-Math.floor(i/2):Math.floor(i/2)]--;
+ return rows;
+}
+export function memorySceneLayout(count:number,width:number,height:number){
+ const {cols,width:size}=memoryLayout(count,width,height);
+ const rows=layoutRows(count,cols),step=size+memoryGap;
+ const y=(height-(rows.length*step-memoryGap))/2;
+ const slots=rows.flatMap((length,row)=>{
+  const x=(width-(length*step-memoryGap))/2;
+  return Array.from({length},(_,column)=>({left:x+column*step,top:y+row*step,width:size,height:size}));
+ });
+ return {size,slots};
 }
 export function sortingLayout(width:number,height:number,tray:number,groups:number[]){
  const columns=Math.max(1,Math.min(groups.length,width<700?2:groups.length));
