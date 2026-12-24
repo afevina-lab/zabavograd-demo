@@ -4,6 +4,9 @@ import {createSpeechConstructor,speechTextMaterial,type SpeechFrames,type Speech
 import {initialLearning} from '../src/learning.ts';
 import {readingFace,readingOptions} from '../src/reading.ts';
 import {displayDescriptor} from '../src/settings/format-registry.ts';
+import {prepareSpeechReading} from '../src/speech-reading-job.ts';
+import {packMaterial,unpackMaterial} from '../src/material-job-wire.ts';
+import {defaultFilters} from '../src/model.ts';
 import type {Word} from '../src/material-types.ts';
 const word=(id:string,label:string,partOfSpeech:string,extra:Partial<Word>={}):Word=>({id,label,partOfSpeech,topic:null,subcategory:null,position:'',type:null,opposition:[],weight:100,images:null,...extra});
 const cat=word('cat','кошка','noun',{gender:'ж',inflections:{nomn_sing:'кошка'},semanticFacts:{typicalAttributes:[{id:'red',label:'рыжий'}]}});
@@ -16,6 +19,24 @@ const frame:SpeechFrame={id:'frame-catch',verb_id:'catch',semantic_intent:'ло�
 ]};
 const data=(frames:SpeechFrame[]):SpeechFrames=>({schema:'speech_frames_game_v1',frames});
 const words=[cat,mouse,red,catchVerb];
+test('game material requests distinguish phrases and sentences and preserve the reading filter and source through the worker',()=>{
+ const learning={...initialLearning,mode:'reading' as const,reading:{...readingOptions(initialLearning),required:['м']}};
+ for(const kind of ['phrase','sentence'] as const){
+  const job={kind:'learning' as const,filters:defaultFilters,learning,speechReading:{kind,limit:1}};
+  const result=prepareSpeechReading(words,job,data([frame]));
+  assert.equal(result.automatic.length,1);
+  const decoded=unpackMaterial(packMaterial(result,words),words);
+  assert.equal(decoded.kind,'learning');
+  if(decoded.kind!=='learning')assert.fail('wrong worker payload');
+  const item=decoded.automatic[0];
+  assert(item.label.toLowerCase().includes('м'));
+  const face=readingFace(item.label,learning,item);
+  assert.equal(displayDescriptor(face).unit,kind);
+  assert.equal(face.source?.frameId,frame.id);
+  const restricted={...learning,reading:{...learning.reading,available:['к','о','ш','а']}};
+  assert.equal(prepareSpeechReading(words,{...job,learning:restricted},data([frame])).automatic.length,0);
+ }
+});
 test('builds a phrase and a sentence from the same existing roles, agrees adjective',()=>{
  const g=createSpeechConstructor(words,data([frame]));
  assert.deepEqual(g.generate({kind:'phrase'}).items.map(x=>x.text),['ловить мышь','рыжая кошка']);

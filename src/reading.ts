@@ -178,8 +178,8 @@ export function readingLabel(text:string,l:Learning):string{
  if(!readingOptions(l).splitSyllables)return upper;
  return upper.replace(/[А-ЯЁ\u0301]+/g,divideIntoSyllables);
 }
-export function readingFace(input:string|TextMaterial,learning?:Learning,word?:Pick<Word,'materialKind'>):TextDisplay{
- const material=typeof input==='string'?{text:input}:input;
+export function readingFace(input:string|TextMaterial,learning?:Learning,word?:Pick<Word,'materialKind'|'textMaterial'>):TextDisplay{
+ const material=typeof input==='string'?{...word?.textMaterial,text:input}:input;
  const {text}=material;
  const label=learning?readingLabel(text,learning):text;
  const unit=material.unit??(word?.materialKind==='letters'?'letter':word?.materialKind==='syllables'?'syllable':undefined);

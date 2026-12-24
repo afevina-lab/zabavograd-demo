@@ -63,3 +63,8 @@ export async function loadSpeechFrames(url:string,signal?:AbortSignal):Promise<i
  if(value?.schema!=='speech_frames_game_v1'||!Array.isArray(value.frames))throw Error('Некорректные грамматические рамки.');
  return value;
 }
+export async function loadSpeechGraph(url:string,signal?:AbortSignal):Promise<import('./speech-semantics.ts').SpeechGraph>{
+ const value=await loadPackedJson(url,signal) as import('./speech-semantics.ts').SpeechGraph;
+ if(value?.schema!=='semantic_game_graph_v1'||!Array.isArray(value.relations))throw Error('Некорректный граф речевого материала.');
+ return value;
+}

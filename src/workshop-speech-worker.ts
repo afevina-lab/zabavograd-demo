@@ -1,8 +1,8 @@
 import {createSpeechConstructor,speechTextMaterial} from './speech-constructor.ts';
 import {readingFace} from './reading.ts';
 import type {SpeechFrames,SpeechOptions,SpeechFrame} from './speech-constructor.ts';
-import type {SpeechGraph,SpeechEdge} from './speech-semantics.ts';
-import {loadRuntimeLibrary,loadPackedJson,loadSpeechFrames} from './library-loader.ts';
+import type {SpeechEdge} from './speech-semantics.ts';
+import {loadRuntimeLibrary,loadPackedJson,loadSpeechFrames,loadSpeechGraph} from './library-loader.ts';
 type Preview={version:1;source_sha256:string;summary:{verified:number;drafts:number;relations:number;types:Record<string,{count:number}>;roles:Record<string,unknown>};review:unknown[];candidate:{frames:SpeechFrame[];relations:SpeechEdge[];frameCount:number;relationCount:number;migrated:number;skipped:string[]}|null;candidate_error?:string};
 type Request={id:number;type:'init'|'generate';base:string;mode:'canonical'|'candidate';options?:SpeechOptions;expectedSource?:string;reload?:boolean};
 const scope=globalThis as unknown as {onmessage:((event:MessageEvent<Request>)=>void)|null;postMessage:(data:unknown)=>void};
@@ -11,10 +11,10 @@ async function load(base:string){
  const url=(p:string)=>new URL(p,base).href;
  const [words,frames,graph,preview]=await Promise.all([
   loadRuntimeLibrary(url('../../library.json')),loadSpeechFrames(url('../../grammar-frames.json')),
-  loadPackedJson(url('../../semantic-graph.json')) as Promise<SpeechGraph>,
+  loadSpeechGraph(url('../../semantic-graph.json')),
   loadPackedJson(url('speech-preview.json')) as Promise<Preview>
  ]);
- if(preview.version!==1||!/^[a-f0-9]{64}$/.test(preview.source_sha256)||graph.schema!=='semantic_game_graph_v1')throw Error('Некорректная версия речевого материала');
+ if(preview.version!==1||!/^[a-f0-9]{64}$/.test(preview.source_sha256))throw Error('Некорректная версия речевого материала');
  const constructors={canonical:createSpeechConstructor(words,frames,graph),candidate:null as ReturnType<typeof createSpeechConstructor>|null};
  const mergedFrames=new Map(frames.frames.map(f=>[f.id,f]));
  const mergedGraph=new Map(graph.relations.map(r=>[r.id,r]));

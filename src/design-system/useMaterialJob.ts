@@ -10,8 +10,9 @@ function failure(e:unknown):Outcome{return {result:null,error:e instanceof Error
 export function useMaterialJob(words:Word[],job:MaterialJob,game:string,enabled=true){
  const learning=job.kind==='sorting'?undefined:job.learning;
  const needsData=job.kind==='sorting'||libraryNeededForLearning(learning)||(job.kind==='learning'&&!!job.includeUniverse);
- const required=job.kind==='sorting'?FULL:libraryMaskForLearning(learning,game);
- const ready=enabled&&(!needsData||runtimeHasMask(words,required)),offload=ready&&needsData&&runtimeMask(words)!==undefined;
+ const speechReading=job.kind==='learning'&&!!job.speechReading;
+ const required=job.kind==='sorting'||speechReading?FULL:libraryMaskForLearning(learning,game);
+ const ready=enabled&&(!needsData||runtimeHasMask(words,required)),offload=ready&&needsData&&(speechReading||runtimeMask(words)!==undefined);
  const key=JSON.stringify(job);
  const [state,setState]=useState<{words:Word[];key:string;outcome:Outcome}|null>(null);
  const direct=useMemo<Outcome>(()=>{if(!ready||offload)return waiting;try{return {result:runMaterialJob(words,job),error:''}}catch(e){return failure(e)}},[words,key,ready,offload]);
