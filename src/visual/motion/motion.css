@@ -33,6 +33,7 @@
 .v-transformation-scene[data-phase=transforming] .v-transformation-flip-back{animation:v-flip-back var(--zg-match-duration) steps(1,end) both}
 .v-transformation-scene[data-scene=rays][data-phase=transforming] .v-transformation-rays{animation:v-transform-rays var(--zg-match-duration) ease-in-out both}
 .v-transformation-scene[data-phase=answer] .v-transformation-content{animation:v-transform-appear var(--zg-flip-duration) ease-out both}
+.v-transformation-scene[data-scene][data-phase][data-paused=true] :is(.v-transformation-chamber,.v-transformation-content,.v-transformation-flip-front,.v-transformation-flip-back,.v-transformation-rays){animation-play-state:paused}
 @keyframes v-transform-fade{0%,20%{opacity:1}60%,100%{opacity:0}}
 @keyframes v-transform-depth{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.2)}}
 @keyframes v-transform-flip{0%,100%{transform:perspective(1200px) rotateY(0)}50%{transform:perspective(1200px) rotateY(90deg)}}

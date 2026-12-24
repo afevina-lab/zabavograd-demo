@@ -1,6 +1,24 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {transformationResult,transformationWords,transformationAnswer,transformationEligibility} from '../src/transformations.ts';
+import {transformationSceneLayout} from '../src/phaser/boardGeometry.ts';
+
+test('scene artwork stays centered and contained when the layout or object scale changes',()=>{
+ for(const [width,height] of [[320,540],[900,300]]){
+  const layout=transformationSceneLayout(width,height);
+  const {chamber,content,object}=layout(false,1);
+  assert(chamber.width<=width&&chamber.height<=height);
+  assert.equal(chamber.left,(width-chamber.width)/2);
+  assert.equal(chamber.top,(height-chamber.height)/2);
+  assert(content.left+content.width<=chamber.width&&content.top+content.height<=chamber.height);
+  const small=layout(false,.5).object;
+  assert.equal(small.width,object.width/2);
+  assert.equal(small.height,object.height/2);
+  assert.equal(small.left,(content.width-small.width)/2);
+  assert.equal(small.top,(content.height-small.height)/2);
+  assert(layout(true,1).content.width>content.width);
+ }
+});
 import type {Word} from '../src/material-types.ts';
 test('transformation never substitutes lemma phonetics or an unverified answer form',()=>{
  const word={label:'кот',variants:[{id:'cat',src:'/assets/cat.webp'}]} as Word;
