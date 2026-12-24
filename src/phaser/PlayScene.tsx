@@ -1,25 +1,26 @@
 import {useEffect,useLayoutEffect,useRef,useState,type ReactNode} from 'react';
 import {createPortal} from 'react-dom';
 
-type Runtime={
+export type PlayRuntime={
  key:string;
  frame:(ms:number)=>void;
  dispatch:((command:()=>void)=>void)|null;
 };
 export function usePlayScene(key:string,frame:(ms:number)=>void=()=>{}){
- const current=useRef<Runtime>({key,frame,dispatch:null});
+ const current=useRef<PlayRuntime>({key,frame,dispatch:null});
  current.current.frame=frame;
  return current.current;
 }
 /** Read the board slot and publish geometry through the active scene. */
-export function usePlayLayout<T>(runtime:Runtime,layout:(width:number,height:number)=>T){
+export function usePlayLayout<T>(runtime:PlayRuntime|undefined,layout:(width:number,height:number)=>T){
  const [element,setElement]=useState<HTMLDivElement|null>(null);
  const [result,setResult]=useState<{element:HTMLDivElement;layout:typeof layout;geometry:T}>();
  useLayoutEffect(()=>{
   if(!element)return;
-  const update=()=>runtime.dispatch?.(()=>setResult({
+  const apply=()=>setResult({
    element,layout,geometry:layout(element.clientWidth,element.clientHeight)
-  }));
+  });
+  const update=()=>runtime?runtime.dispatch?.(apply):apply();
   const observer=new ResizeObserver(update);
   observer.observe(element);
   update();
@@ -42,7 +43,7 @@ export function useSceneDeadline(key:string|null,paused:boolean,duration:number,
 
 /** One Phaser scene owns the measured board, commands, animation and update
  * loop. React renders the accessible contents of its DOM game object. */
-export function PlayScene({runtime,children}:{runtime:Runtime;children:ReactNode}){
+export function PlayScene({runtime,children}:{runtime:PlayRuntime;children:ReactNode}){
  const host=useRef<HTMLDivElement>(null);
  const [root,setRoot]=useState<HTMLElement>();
  useEffect(()=>{

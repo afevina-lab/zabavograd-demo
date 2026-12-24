@@ -1,5 +1,5 @@
 import {requiresTextMaterial} from '../reading.ts';
-import {usePlayScene} from '../phaser/PlayScene.tsx';
+import {usePlayLayout,usePlayScene} from '../phaser/PlayScene.tsx';
 import {useSetting} from '../gamePreferences.tsx';
 import {useMaterialOmissions} from '../design-system/useMaterialOmissions.ts';
 import { fittedGrid } from "../visual/games/geometry.ts";
@@ -39,16 +39,13 @@ const [items,setItems]=useState<SortItem[]>([]),[placements,setPlacements]=useSt
 const [running,setRunning]=useState(false),[paused,setPaused]=useState(false),[result,setResult]=useState(''),[sound,setSound]=useSetting('sound',true);
 const [lifeMode,setLifeMode]=useSetting<LifeMode>('lifeMode','mistakes');
 const instant=checkingMode==='instant';
-const field=useRef<HTMLDivElement>(null);
-const [fieldSize,setFieldSize]=useState({width:1200,height:650});
-useEffect(()=>{const el=field.current;if(!el)return;const observer=new ResizeObserver(([e])=>setFieldSize({width:e.contentRect.width,height:e.contentRect.height}));observer.observe(el);return()=>observer.disconnect()},[running]);
 const [captions,setCaptions]=useSetting('captions',false),[hoverGroup,setHoverGroup]=useState<number|null>(null);
 const [previewOverride,setPreviewOverride]=useState<{source:{items:SortItem[];error:string};items:SortItem[];manual?:boolean}|null>(null),[picker,setPicker]=useState(false),[chosen,setChosen]=useState<string[]>([]),[search,setSearch]=useState(''),[editName,setEditName]=useState<number|null>(null);
 const [checking,setChecking]=useState(false),[verdict,setVerdict]=useState<Record<string,boolean>>({}),[stars,setStars]=useState(0),[score,setScore]=useState('');
 const drag=useCardDrag(paused||!!result||checking);
 const checkTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
 useEffect(()=>()=>{if(checkTimer.current)clearTimeout(checkTimer.current)},[]);
-const root=useRef<HTMLDivElement>(null),tray=useRef<HTMLDivElement>(null),undo=useRef<number|null>(null);
+const root=useRef<HTMLDivElement>(null),undo=useRef<number|null>(null);
 useCardMotion(root,'[data-motion-id]',drag.suppressClick);
 useEffect(()=>setGameSound(sound),[sound]);
 const withLives=configuredLives&&(!running||!free);
@@ -77,6 +74,7 @@ function fresh(){
 function start(){if(preparation.error&&previewOverride?.source!==preparation)return;roundPlan.request(previewItems,loadRound,{text:!pictures,maxRounds:Math.max(1,Math.min(...groups.map(g=>g.count))),key:item=>String(item.accepted[0])});}
 useEffect(()=>{if(!result||timed&&remaining===0||withLives&&lives===0)return;const next=roundPlan.advance(stars);if(next)loadRound(next);},[result]);
 const runtime=usePlayScene('sorting');
+const {setElement:layoutRef,geometry:fieldSize}=usePlayLayout(runtime,measureSortingField);
 function place(id:string,g:number){if(paused||result||checking)return;const item=items.find(i=>i.word.id===id);if(!item)return;if(instant&&!item.accepted.includes(g)){errorIds.current.add(id);const fresh=recordErrors(seenErrors.current,[id+':'+g]);if(fresh&&withLives&&automaticLives(lifeMode)){undo.current=lives;setLives(spendLives(lives));}setWrong([id]);setSelected(null);audio('wrong');setTimeout(()=>setWrong([]),MOTION.sortRetryMs);return;}const next={...placements,[id]:g};setWrong(old=>old.filter(v=>v!==id));setPlacements(next);setSelected(null);audio(instant?'match':'click');if(instant&&items.every(i=>next[i.word.id]!==undefined)){setStars(starsForScore(items.length-errorIds.current.size,items.length));setResult('Все карточки на своих местах!');}}
 function check(){
  if(checking||paused||result||items.some(i=>placements[i.word.id]===undefined))return;
@@ -112,11 +110,13 @@ const quantity=roundPlan.count===1?{value:items.length,min:Math.max(groups.lengt
  setItems(next);setSelected(null);roundPlan.updateCurrent(next);
 }}:undefined;
 const remainingItems=items.filter(i=>placements[i.word.id]===undefined);
-const geometry=sortingLayout(fieldSize.width,fieldSize.height,display==='all'?items.length:1,groups.map(g=>g.count));
-const rowCapacity=Math.max(1,Math.floor((fieldSize.width-24+8)/(geometry.card+8)));
+const {width,height}=fieldSize??{width:1200,height:650};
+const {card}=sortingLayout(width,height,display==='all'?items.length:1,groups.map(g=>g.count));
+const rowCapacity=Math.max(1,Math.floor((width-24+8)/(card+8)));
 const visible=display==='all'?remainingItems:remainingItems.slice(0,display==='row'?rowCapacity:+display);
-const bankLayout=fittedGrid(visible.length,fieldSize.width-40,fieldSize.height*(fieldSize.height<400?.28:.45)-24);
+const bankLayout=fittedGrid(visible.length,width-40,height*(height<400?.28:.45)-24);
 useGameViewport(running);
-return {poolBusy,poolError,runtime,quantity,fresh,omit,restore,roundPlan,words,loadError,actionError,setError,error,groups,setGroups,exclusions,setExclusions,theme,setTheme,categoryStep,setCategoryStep,pictures,setPictures,checkingMode,setCheckingMode,display,setDisplay,lifeCount,setLifeCount,timed,setTimed,seconds,setSeconds,configuredLives,free,setFree,withLives,setWithLives,remaining,setRemaining,lives,setLives,items,setItems,placements,setPlacements,selected,setSelected,wrong,setWrong,running,setRunning,paused,setPaused,result,setResult,sound,setSound,lifeMode,setLifeMode,instant,field,fieldSize,setFieldSize,captions,setCaptions,hoverGroup,setHoverGroup,previewOverride,setPreviewOverride,picker,setPicker,chosen,setChosen,search,setSearch,editName,setEditName,checking,setChecking,verdict,setVerdict,stars,setStars,score,setScore,drag,checkTimer,root,tray,undo,clock,pools,preparation,selectionError,previewItems,candidates,applyManual,audio,loadRound,start,place:(id:string,target:number)=>runtime.dispatch?.(()=>place(id,target)),check,remainingItems,geometry,rowCapacity,visible,bankLayout};
+return {poolBusy,poolError,runtime,quantity,fresh,omit,restore,roundPlan,words,loadError,actionError,setError,error,groups,setGroups,exclusions,setExclusions,theme,setTheme,categoryStep,setCategoryStep,pictures,setPictures,checkingMode,setCheckingMode,display,setDisplay,lifeCount,setLifeCount,timed,setTimed,seconds,setSeconds,configuredLives,free,setFree,withLives,setWithLives,remaining,setRemaining,lives,setLives,items,setItems,placements,setPlacements,selected,setSelected,wrong,setWrong,running,setRunning,paused,setPaused,result,setResult,sound,setSound,lifeMode,setLifeMode,instant,captions,setCaptions,hoverGroup,setHoverGroup,previewOverride,setPreviewOverride,picker,setPicker,chosen,setChosen,search,setSearch,editName,setEditName,checking,setChecking,verdict,setVerdict,stars,setStars,score,setScore,drag,checkTimer,root,undo,clock,pools,preparation,selectionError,previewItems,candidates,applyManual,audio,loadRound,start,place:(id:string,target:number)=>runtime.dispatch?.(()=>place(id,target)),check,remainingItems,layoutRef,visible,bankLayout};
 }
+const measureSortingField=(width:number,height:number)=>({width,height});
 
