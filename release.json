@@ -1,8 +1,8 @@
 {
-  "source_commit": "64bd2692c4e1e74988e7d332a98d4f167b75dcea",
+  "source_commit": "991e47c8819952002bbd7876ed22910cf72f7618",
   "kind": "ui",
   "builds": 1,
-  "library_checks": 0,
+  "library_checks": 1,
   "data_sha256": {
     "library.json": "7d15aa79b472e1f3f91ec67b55c2a25c09a0412f6e050f97569693e696feeb7a",
     "riddles.json": "796f2d6db2b44a8d28a33a90e7da55e91fc2c75ee2409865d0854a0eafa22031",
