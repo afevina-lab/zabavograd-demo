@@ -12,3 +12,16 @@ export function matchingLayout(width:number,height:number,count:number,longest=0
  }
  return best;
 }
+
+export function matchingGroupLayout(width:number,height:number,responseCount:number,wordAnchor:boolean,wordResponses:boolean,riddle:boolean,pictureBank:boolean){
+ const columns=wordResponses?1:Math.max(1,Math.min(2,responseCount));
+ const rows=Math.ceil(responseCount/columns),gap=8;
+ const availableHeight=(height-16-gap*rows)/(rows+1);
+ const size=Math.max(1,Math.min((width-16-gap*(columns-1))/columns,availableHeight));
+ const allWords=wordAnchor&&wordResponses;
+ const anchorWidth=riddle?Math.max(1,width-16):allWords?Math.max(1,Math.min(240,width-16)):size;
+ const anchorHeight=riddle?Math.max(1,(height-gap-16)*.55):allWords?Math.max(1,Math.min(48,availableHeight)):size;
+ const responseHeight=riddle?Math.min(anchorWidth,Math.max(1,height-gap-16-anchorHeight)):anchorHeight;
+ const responseWidth=riddle&&pictureBank?responseHeight:anchorWidth;
+ return {columns,gap,anchorWidth,anchorHeight,responseWidth,responseHeight};
+}

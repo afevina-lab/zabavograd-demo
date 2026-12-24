@@ -21,4 +21,5 @@
 /* Fixed prompts above response slots; movable answers share the bank. */
 .matching-response-slots{display:grid;align-content:start;justify-items:center;width:100%;min-width:0;min-height:0}
 .matching-response-slot{display:flex;justify-content:center;align-items:center;width:100%;min-width:0;min-height:0}
+.matching-response-slot>.v-card-slot{width:100%;height:100%;min-width:0;min-height:0}
 .v-matching-group>.matching-anchor{flex:none}
