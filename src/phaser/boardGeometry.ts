@@ -9,3 +9,10 @@ export function boardGrid(width:number,height:number,columns:number,rows:number,
   height:cellHeight
  });
 }
+
+/** Project the normalized conveyor position into the measured track. */
+export function conveyorTrackLayout(width:number,height:number){
+ const size=Math.max(0,Math.min(Math.max(96,Math.min(width*.22,280)),height*.85));
+ const top=(height-size)/2;
+ return {cardAt:(position:number)=>({left:width*position-size/2,top,width:size,height:size})};
+}

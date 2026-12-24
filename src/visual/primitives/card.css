@@ -13,7 +13,7 @@
 .v-card:disabled{opacity:1;cursor:default}
 .v-card[data-card-key]{aspect-ratio:1;padding:0;border:0;border-radius:0;background:none;box-shadow:none;perspective:1000px;overflow:visible}
 .v-card[data-match-card]{width:100%;height:100%;flex:none}
-.v-conveyor-card{container-type:inline-size;position:absolute;left:0;top:50%;translate:-50% -50%;width:min(clamp(96px,22cqw,280px),85cqh);flex:none}
+.v-conveyor-card{container-type:inline-size;position:absolute;flex:none}
 .v-card-surface[data-caption=true]{width:min(100%,var(--matching-caption-width,180px));min-height:var(--v-target);aspect-ratio:auto;text-align:center;line-height:var(--v-line-copy)}
 
 .v-card[data-peek=true]{outline:4px solid #ffc447;outline-offset:1px;box-shadow:0 0 18px #ffcf52;border-radius:14%}

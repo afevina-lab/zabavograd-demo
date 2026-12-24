@@ -1,5 +1,6 @@
 import {singleTarget} from '../learning.ts';
-import {usePlayScene} from '../phaser/PlayScene.tsx';
+import {usePlayLayout,usePlayScene} from '../phaser/PlayScene.tsx';
+import {conveyorTrackLayout} from '../phaser/boardGeometry.ts';
 import {useSetting} from '../gamePreferences.tsx';
 import {useMaterialOmissions} from '../design-system/useMaterialOmissions.ts';
 import {eligibleMaterial,manualMaterial} from '../material-eligibility.ts';
@@ -99,14 +100,15 @@ const quantity=state?{value:deck.length,min:Math.max(1,state.next),max:Math.max(
 }}:undefined;
 function start(){if(preparation.error)return;loadRound(preparation.deck);}
 const runtime=usePlayScene('conveyor',ms=>{
- if(!state||state.finished||paused||limits.lost)return;
+ if(!trackLayout||!state||state.finished||paused||limits.lost)return;
  setState(s=>s?stepConveyor(s,deck,level,ms/(slow?2000:1000),learning.mode==='exercise'||condition!=='none',stopCenter):s);
 });
+const {setElement:trackRef,geometry:trackLayout}=usePlayLayout(runtime,conveyorTrackLayout);
 useEffect(()=>{const handler=()=>{if(document.hidden)setPaused(true)};document.addEventListener('visibilitychange',handler);return()=>document.removeEventListener('visibilitychange',handler)},[]);
-function answer(yes:boolean){const current=latest.current;if(!current||paused||current.finished||limits.lost)return;const active=conveyorTarget(current);if(!active)return;const conditional=learning.mode==='exercise'||condition!=='none';const correct=conditional?yes===active.card.expected:yes;if(!correct)limits.mistake(1,'answer:'+active.card.id);const next=answerConveyor(current,yes,conditional,MOTION.conveyorFeedbackMs/1000);latest.current=next;setState(next);playGameSound(correct?'match':'wrong',theme,sound);}
+function answer(yes:boolean){const current=latest.current;if(!trackLayout||!current||paused||current.finished||limits.lost)return;const active=conveyorTarget(current);if(!active)return;const conditional=learning.mode==='exercise'||condition!=='none';const correct=conditional?yes===active.card.expected:yes;if(!correct)limits.mistake(1,'answer:'+active.card.id);const next=answerConveyor(current,yes,conditional,MOTION.conveyorFeedbackMs/1000);latest.current=next;setState(next);playGameSound(correct?'match':'wrong',theme,sound);}
 useEffect(()=>{const handler=(e:KeyboardEvent)=>{if((e.target as HTMLElement).closest('input,select,textarea,button')||e.repeat)return;if(e.key==='ArrowRight'){e.preventDefault();answer(true)}if(e.key==='ArrowLeft'){e.preventDefault();answer(false)}};window.addEventListener('keydown',handler);return()=>window.removeEventListener('keydown',handler)});
-const active=state?conveyorTarget(state):undefined;
+const active=state&&trackLayout?conveyorTarget(state):undefined;
 useGameViewport(!!state);
-return {poolBusy,poolError,automatic,manualResults,runtime,quantity,omit,restore,words,error,theme,setTheme,learning,setLearning,filters,setFilters,task,setTask,mathKind,setMathKind,add,setAdd,subtract,setSubtract,multiply,setMultiply,divide,setDivide,includeZero,setIncludeZero,sound,setSound,captions,setCaptions,material,setMaterial,condition,setCondition,level,setLevel,slow,setSlow,stopCenter,setStopCenter,count,setCount,max,setMax,deck,setDeck,state,setState,paused,setPaused,message,setMessage,limits,shuffleKey,setShuffleKey,manualIds,setManualIds,latest,syllableMode,universe,suitable,suitableIds,classifiedUniverse,positives,negatives,manualSuitable,manualNegatives,legal,preparation,loadRound,start,answer:(yes:boolean)=>runtime.dispatch?.(()=>answer(yes)),active};
+return {poolBusy,poolError,automatic,manualResults,runtime,trackRef,trackLayout,quantity,omit,restore,words,error,theme,setTheme,learning,setLearning,filters,setFilters,task,setTask,mathKind,setMathKind,add,setAdd,subtract,setSubtract,multiply,setMultiply,divide,setDivide,includeZero,setIncludeZero,sound,setSound,captions,setCaptions,material,setMaterial,condition,setCondition,level,setLevel,slow,setSlow,stopCenter,setStopCenter,count,setCount,max,setMax,deck,setDeck,state,setState,paused,setPaused,message,setMessage,limits,shuffleKey,setShuffleKey,manualIds,setManualIds,latest,syllableMode,universe,suitable,suitableIds,classifiedUniverse,positives,negatives,manualSuitable,manualNegatives,legal,preparation,loadRound,start,answer:(yes:boolean)=>runtime.dispatch?.(()=>answer(yes)),active};
 }
 

@@ -1,7 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {startConveyor,stepConveyor,answerConveyor,conveyorTarget,conveyorSpeed,conveyorErrorCount,arithmeticDeck,corruptWord} from '../src/conveyor.ts';
+import {conveyorTrackLayout} from '../src/phaser/boardGeometry.ts';
 const deck=arithmeticDeck(4,10,true,()=>.3);
+test('the track uses the same center and relative position after resize',()=>{
+ for(const [width,height,size] of [[320,550,96],[1280,630,280],[800,90,76.5]]){
+  const {cardAt}=conveyorTrackLayout(width,height);
+  const center=cardAt(.5);
+  assert.deepEqual(center,{left:(width-size)/2,top:(height-size)/2,width:size,height:size});
+  assert.equal(cardAt(0).left,-size/2);
+  assert.equal(cardAt(1).left,width-size/2);
+ }
+});
 test('easy stops at centre until teacher answers; rejected condition can be correct',()=>{
  const rejected=deck.find(card=>!card.expected);assert(rejected);
  let s=startConveyor([rejected]);for(let i=0;i<200;i++)s=stepConveyor(s,[rejected],'easy',.1);
