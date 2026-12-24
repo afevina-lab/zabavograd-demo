@@ -8,7 +8,7 @@ export function Toolbar({tools,pause,sound,hint,task,counters,fullscreen,help,cl
  return <header className={classNames.root}>
   <nav className={classNames.navigation} aria-label="Управление игрой">{pause}{sound}{hint}</nav>
   <strong className={classNames.task}>{task}</strong><div className={classNames.status}><div className={classNames.counters}>{counters}</div></div>
-  <div className="v-toolbar-end">{tools}<div className={classNames.view}>{fullscreen}</div></div>
+  <div className="v-toolbar-end">{tools}<div className={classNames.view}>{fullscreen}<button type="button" className="zg-feedback-trigger" data-zg-feedback="" title="Обратная связь" aria-label="Обратная связь"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/><path d="M12 7v4m0 2v.1"/></svg></button></div></div>
   {help&&<p className={classNames.hint+' v-surface--panel'} role="status">{help}</p>}
  </header>;
 }
