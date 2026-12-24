@@ -764,7 +764,10 @@ function D(e, t) {
 	return x(t).splitSyllables ? n.replace(/[А-ЯЁ\u0301]+/g, E) : n;
 }
 function O(e, t, n) {
-	let r = typeof e == "string" ? { text: e } : e, { text: i } = r, a = t ? D(i, t) : i, o = r.unit ?? (n?.materialKind === "letters" ? "letter" : n?.materialKind === "syllables" ? "syllable" : void 0), s = a !== i && a !== i.toLocaleUpperCase("ru");
+	let r = typeof e == "string" ? {
+		...n?.textMaterial,
+		text: e
+	} : e, { text: i } = r, a = t ? D(i, t) : i, o = r.unit ?? (n?.materialKind === "letters" ? "letter" : n?.materialKind === "syllables" ? "syllable" : void 0), s = a !== i && a !== i.toLocaleUpperCase("ru");
 	return {
 		...r,
 		kind: "text",
@@ -848,16 +851,21 @@ async function I(e, t) {
 	if (n?.schema !== "speech_frames_game_v1" || !Array.isArray(n.frames)) throw Error("Некорректные грамматические рамки.");
 	return n;
 }
+async function L(e, t) {
+	let n = await M(e, t);
+	if (n?.schema !== "semantic_game_graph_v1" || !Array.isArray(n.relations)) throw Error("Некорректный граф речевого материала.");
+	return n;
+}
 // src/workshop-speech-worker.ts
-var L = globalThis, R = "", z;
-async function B(e) {
+var R = globalThis, z = "", B;
+async function V(e) {
 	let t = (t) => new URL(t, e).href, [n, r, i, a] = await Promise.all([
 		F(t("../../library.json")),
 		I(t("../../grammar-frames.json")),
-		M(t("../../semantic-graph.json")),
+		L(t("../../semantic-graph.json")),
 		M(t("speech-preview.json"))
 	]);
-	if (a.version !== 1 || !/^[a-f0-9]{64}$/.test(a.source_sha256) || i.schema !== "semantic_game_graph_v1") throw Error("Некорректная версия речевого материала");
+	if (a.version !== 1 || !/^[a-f0-9]{64}$/.test(a.source_sha256)) throw Error("Некорректная версия речевого материала");
 	let o = {
 		canonical: _(n, r, i),
 		candidate: null
@@ -903,16 +911,16 @@ async function B(e) {
 		words: n.length
 	};
 }
-L.onmessage = (e) => {
+R.onmessage = (e) => {
 	let t = e.data;
 	(async () => {
 		try {
-			(!z || R !== t.base || t.reload) && (R = t.base, z = B(t.base).catch((e) => {
-				throw z = void 0, e;
+			(!B || z !== t.base || t.reload) && (z = t.base, B = V(t.base).catch((e) => {
+				throw B = void 0, e;
 			}));
-			let e = await z;
+			let e = await B;
 			if (t.type === "init") {
-				L.postMessage({
+				R.postMessage({
 					id: t.id,
 					source: e.preview.source_sha256,
 					summary: e.preview.summary,
@@ -961,7 +969,7 @@ L.onmessage = (e) => {
 					};
 				})
 			}));
-			L.postMessage({
+			R.postMessage({
 				id: t.id,
 				...i,
 				items: a,
@@ -969,7 +977,7 @@ L.onmessage = (e) => {
 				mode: t.mode
 			});
 		} catch (e) {
-			L.postMessage({
+			R.postMessage({
 				id: t.id,
 				error: e instanceof Error ? e.message : String(e)
 			});
