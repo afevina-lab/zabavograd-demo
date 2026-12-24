@@ -4,7 +4,7 @@ import type {CSSProperties} from 'react';
 import type {Word} from '../model.ts';
 import {SceneArtwork} from './SceneArtwork.tsx';
 import {Game,Scene,Scale,AUTO} from 'phaser';
-import {useEffect,useRef,useState} from 'react';
+import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
 import {drawOrPass,move,opponent,possible,type Table,type Bone,type Side} from './domino.ts';
 import {FitCopy} from '../visual/primitives/FitCopy.tsx';
@@ -20,9 +20,22 @@ export function Piece({bone,words}:{bone:Bone;words:Word[]}){
  return <span className="bone"><Half n={bone[0]} words={words}/><Half n={bone[1]} words={words[0]?.numericValue===0?[]:words}/></span>;
 }
 type Props={computer:boolean;level:number;table:Table;words:Word[];blocked:boolean;change:(t:Table)=>void;mistake:(key:string)=>void};
+type ChainLayout=ReturnType<typeof chainLayout>;
+type LayoutChain=(line:Bone[])=>ChainLayout;
 class DominoScene extends Scene{
  nextMove=0;
- constructor(private live:()=>Props,private attach:(node:HTMLElement)=>void){super('domino')}
+ private chainObserver?:ResizeObserver;
+ constructor(private live:()=>Props,private attach:(node:HTMLElement)=>void,private setChainLayout:(layout:LayoutChain)=>void){super('domino')}
+ observeChain(element:HTMLDivElement|null){
+  this.chainObserver?.disconnect();
+  if(!element)return;
+  const publish=(width:number,height:number)=>{
+   if(width>0&&height>0)this.setChainLayout(line=>chainLayout(line,width,height));
+  };
+  this.chainObserver=new ResizeObserver(([entry])=>publish(entry.contentRect.width,entry.contentRect.height));
+  this.chainObserver.observe(element);
+  publish(element.clientWidth,element.clientHeight);
+ }
  create(){
   const node=document.createElement('div');
   node.className='domino-table';
@@ -31,7 +44,10 @@ class DominoScene extends Scene{
    node.style.width=this.scale.width+'px';node.style.height=this.scale.height+'px';surface.updateSize();
   };
   resize();this.scale.on('resize',resize);
-  this.events.once('shutdown',()=>this.scale.off('resize',resize));
+  this.events.once('shutdown',()=>{
+   this.scale.off('resize',resize);
+   this.chainObserver?.disconnect();
+  });
   this.attach(node);
  }
  update(time:number){
@@ -48,23 +64,16 @@ class DominoScene extends Scene{
   else change(next);
  }
 }
-function Chain({line,words,play,interactive,opening,targets}:{line:Bone[];words:Word[];play:(side:Side)=>void;interactive:boolean;opening?:number;targets?:Side[]}){
- const host=useRef<HTMLDivElement>(null);
- const [bounds,resize]=useState({w:1,h:1});
- useEffect(()=>{
-  const observer=new ResizeObserver(([e])=>resize({w:e.contentRect.width,h:e.contentRect.height}));
-  observer.observe(host.current!);return ()=>observer.disconnect();
- },[]);
- const {unit,tiles,ends}=chainLayout(line,bounds.w,bounds.h);
- return <div ref={host} className="domino-line" data-drop-table="" aria-label="Цепочка домино" style={{'--unit':unit+'px'} as CSSProperties}>
-  {line.map((bone,i)=>{
-   const {vertical,reverse,left,top}=tiles[i];
+function Chain({line,layout,measure,words,play,interactive,opening,targets}:{line:Bone[];layout?:ChainLayout;measure:(element:HTMLDivElement|null)=>void;words:Word[];play:(side:Side)=>void;interactive:boolean;opening?:number;targets?:Side[]}){
+ return <div ref={measure} className="domino-line" data-drop-table="" aria-label="Цепочка домино" style={layout?{'--unit':layout.unit+'px'} as CSSProperties:undefined}>
+  {layout&&line.map((bone,i)=>{
+   const {vertical,reverse,left,top}=layout.tiles[i];
    return <div className="bone-slot" data-vertical={vertical} key={[...bone].sort().join('-')} style={{left,top}}>
     <Piece bone={reverse?[bone[1],bone[0]]:bone} words={words}/>
    </div>;
   })}
-  {line.length?(['left','right'] as Side[]).map((side,i)=>
-   <button type="button" className="domino-end" key={side} style={ends[i]} data-chain-end={side} data-match={targets?.includes(side)||undefined}
+  {line.length?layout&&(['left','right'] as Side[]).map((side,i)=>
+   <button type="button" className="domino-end" key={side} style={layout.ends[i]} data-chain-end={side} data-match={targets?.includes(side)||undefined}
     aria-label={i?'В конец цепочки':'В начало цепочки'} disabled={!interactive} onClick={()=>play(side)}>+</button>):
    <div className="domino-first" data-chain-end="right" aria-label="Первая костяшка">{opening!==undefined&&<Piece bone={[opening,opening]} words={words}/>}</div>}
  </div>;
@@ -72,10 +81,13 @@ function Chain({line,words,play,interactive,opening,targets}:{line:Bone[];words:
 export function Domino(props:Props){
  const {table:t,words,blocked,change}=props;
  const [node,attach]=useState<HTMLElement>(),[selected,select]=useState<number>(),[error,setError]=useState('');
+ const [layoutChain,setLayoutChain]=useState<LayoutChain>();
  const current=useRef(props),scene=useRef<DominoScene|null>(null),host=useRef<HTMLDivElement>(null);
+ const measureChain=useCallback((element:HTMLDivElement|null)=>scene.current?.observeChain(element),[]);
+ const layout=useMemo(()=>layoutChain?.(t.line),[layoutChain,t.line]);
  current.current=props;
  useEffect(()=>{
-  const el=host.current!,board=new DominoScene(()=>current.current,attach);
+  const el=host.current!,board=new DominoScene(()=>current.current,attach,layout=>setLayoutChain(()=>layout));
   scene.current=board;
   const game=new Game({type:AUTO,parent:el,width:el.clientWidth,height:el.clientHeight,transparent:true,
    scale:{mode:Scale.RESIZE},dom:{createContainer:true},audio:{noAudio:true},scene:[board]});
@@ -101,7 +113,7 @@ export function Domino(props:Props){
   setError('');select(i);
  }
  return <div className="domino-host" ref={host}>{node&&createPortal(<>
-  <Chain line={t.line} opening={t.opening} targets={selected===undefined?undefined:moves.filter(m=>m.index===selected).map(m=>m.side)} words={words} interactive={!locked} play={side=>{
+  <Chain line={t.line} layout={layout} measure={measureChain} opening={t.opening} targets={selected===undefined?undefined:moves.filter(m=>m.index===selected).map(m=>m.side)} words={words} interactive={!locked} play={side=>{
    if(selected===undefined){setError('Сначала выбери костяшку или перетащи её к знаку «+».');return}
    drop(selected,side);
   }}/>

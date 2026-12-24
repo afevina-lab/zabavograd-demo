@@ -107,6 +107,7 @@ export async function verifyWordGames(api){
    }
    await until("!!document.querySelector('.domino-line .bone-slot[data-vertical=true]')");
    assert.equal(await evaluate("document.querySelectorAll('.domino-end').length"),2);
+   await until("(()=>{const line=document.querySelector('.domino-line'),field=line.getBoundingClientRect();return [...line.querySelectorAll('.bone-slot,.domino-end')].every(e=>{const box=e.getBoundingClientRect(),x=box.left+box.width/2-field.left,y=box.top+box.height/2-field.top;return Math.abs(x-parseFloat(e.style.left))<1&&Math.abs(y-parseFloat(e.style.top))<1&&x>=0&&x<=field.width&&y>=0&&y<=field.height})})()");
    await screenshot(game);continue;
   }
   await until("document.querySelector('.word-board canvas')?.width>100&&!!document.querySelector('.word-board button')");
