@@ -1,5 +1,5 @@
 {
-  "source_commit": "874e3a507059013fec0a4c659166c7f99662ad4d",
+  "source_commit": "0a5808794b880992f48b46b6cbf5bda9182d1c1f",
   "kind": "ui",
   "builds": 1,
   "library_checks": 0,
@@ -11,8 +11,8 @@
     "preview/library-workshop/speech-preview.json": "69eb1135837b519b13936e68928e63111d0c79d074d281e3b5ca6924f25ee8ad",
     "preview/library-workshop/index.html": "9e8315a1c397defee6a327cd84a6dc516c4686b7846b675ea4358e7115cc0a66",
     "preview/library-workshop/workshop.mjs": "4c05742468de434a5aa97ed9f32b44056f582fe9f1d980f457a725f92518e33a",
-    "preview/library-workshop/speech-workshop.mjs": "85e33669d05c63e5c1f8e5bb4b18351d2c32cfce440142640dbcad3d08c159bf",
-    "preview/library-workshop/speech-worker.js": "e2c969b3cc0dc2da4641ebce7b0c251fccc88d43ee86b8b5410dcef0267c1f2b"
+    "preview/library-workshop/speech-workshop.mjs": "c26ffd888611706362c25b37aecddddbce1aa3250610dfc9ae0eef843010296d",
+    "preview/library-workshop/speech-worker.js": "8ce8b6a101ff460278450a6a593a8f9247dcbf5b63b02ca4ac8f4fb37cdbcaf5"
   },
   "image_sha256": {},
   "removed_public": []
