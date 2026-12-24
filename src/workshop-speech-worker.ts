@@ -1,4 +1,5 @@
-import {createSpeechConstructor} from './speech-constructor.ts';
+import {createSpeechConstructor,speechTextMaterial} from './speech-constructor.ts';
+import {readingFace} from './reading.ts';
 import type {SpeechFrames,SpeechOptions,SpeechFrame} from './speech-constructor.ts';
 import type {SpeechGraph,SpeechEdge} from './speech-semantics.ts';
 import {loadRuntimeLibrary,loadPackedJson,loadSpeechFrames} from './library-loader.ts';
@@ -41,6 +42,6 @@ scope.onmessage=e=>{const m=e.data;void(async()=>{try{
  const generator=data.constructors[m.mode];
  if(!generator||!m.options)throw Error('Выбранный источник недоступен');
  const result=generator.generate(m.options);
- const rows=result.items.map(item=>({...item,evidence:(item.relationIds||[]).flatMap(id=>{const e=data.evidence[m.mode].get(id);return e?[{id,type:e.type,subject:data.byId.get(e.subject_id)?.label||e.subject_id,object:data.byId.get(e.object_id)?.label||e.object_id,inherit:e.inherit_to_subtypes===true}]:[]}),tokens:item.tokens.map(t=>{const w=data.byId.get(t.entryId);return {entryId:t.entryId,label:t.label,role:t.role,lemma:w?.label,phonemes:t.phonemes,eligibleSounds:t.eligibleSounds,category:w?.categories?.[0],image:w?.formMaterials?.[t.label]?.variants?.[0]?.src??(t.label===w?.label?w?.variants?.[0]?.src:undefined)};})}));
+ const rows=result.items.map(item=>({...item,display:readingFace(speechTextMaterial(item)),evidence:(item.relationIds||[]).flatMap(id=>{const e=data.evidence[m.mode].get(id);return e?[{id,type:e.type,subject:data.byId.get(e.subject_id)?.label||e.subject_id,object:data.byId.get(e.object_id)?.label||e.object_id,inherit:e.inherit_to_subtypes===true}]:[]}),tokens:item.tokens.map(t=>{const w=data.byId.get(t.entryId);return {entryId:t.entryId,label:t.label,role:t.role,lemma:w?.label,phonemes:t.phonemes,eligibleSounds:t.eligibleSounds,category:w?.categories?.[0],image:w?.formMaterials?.[t.label]?.variants?.[0]?.src??(t.label===w?.label?w?.variants?.[0]?.src:undefined)};})}));
  scope.postMessage({id:m.id,...result,items:rows,source:data.preview.source_sha256,mode:m.mode});
  }catch(err){scope.postMessage({id:m.id,error:err instanceof Error?err.message:String(err)});}})();};

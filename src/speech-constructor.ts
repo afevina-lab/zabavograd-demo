@@ -1,4 +1,4 @@
-import type {Word,SoundOccurrence} from './material-types.ts';
+import type {TextMaterial,Word,SoundOccurrence} from './material-types.ts';
 import {createSpeechSemantics} from './speech-semantics.ts';
 import type {SpeechGraph,RoleSelector,RoleConstraint} from './speech-semantics.ts';
 
@@ -7,6 +7,13 @@ export type SpeechFrame={id:string;verb_id:string;semantic_intent:string;roles:S
 export type SpeechFrames={schema:'speech_frames_game_v1';frames:SpeechFrame[]};
 export type SpeechToken={entryId:string;label:string;role:string;phonemes?:readonly string[]|null;eligibleSounds?:readonly string[];sounds?:Record<string,SoundOccurrence[]>;gramCase?:SpeechRole['case'];number?:'sing'|'plur'};
 export type SpeechItem={kind:'phrase'|'sentence';text:string;tokens:SpeechToken[];frameId?:string;model?:string;relationIds?:string[];tense?:'present'|'past'|'future';number?:'sing'|'plur';coverage?:{words:number;sounds?:number;letters?:number;prepositions?:number;prepositionSounds?:number;prepositionLetters?:number}};
+export function speechTextMaterial(item:SpeechItem):TextMaterial{
+ return {
+  text:item.text,unit:item.kind,
+  source:{kind:'speech-constructor',entryIds:item.tokens.map(token=>token.entryId),
+   frameId:item.frameId,model:item.model,relationIds:item.relationIds}
+ };
+}
 export type SpeechOptions={kind:'phrase'|'sentence';limit?:number;maxAttempts?:number;maxWork?:number;anchorIds?:readonly string[];targetSound?:string;excludeSounds?:readonly string[];seed?:number;minWords?:number;maxWords?:number;targetSounds?:readonly string[];soundPosition?:string;targetLetters?:readonly string[];excludeLetters?:readonly string[];allTargets?:boolean;maxAge?:number;category?:string;categoryScope?:'any'|'all';frameIds?:readonly string[];expandAttributes?:boolean;includeGraphModels?:boolean;modelIds?:readonly string[];allowedLetters?:readonly string[];diverse?:boolean;diagnose?:boolean};
 const cases={nom:'nomn',gen:'gent',dat:'datv',acc:'accs',ins:'ablt',prep:'loct'} as const;
 const genders:Record<string,string>={'м':'masc','ж':'femn','ср':'neut',masc:'masc',femn:'femn',neut:'neut'};

@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {createSpeechConstructor,type SpeechFrames,type SpeechFrame} from '../src/speech-constructor.ts';
+import {createSpeechConstructor,speechTextMaterial,type SpeechFrames,type SpeechFrame} from '../src/speech-constructor.ts';
+import {initialLearning} from '../src/learning.ts';
+import {readingFace,readingOptions} from '../src/reading.ts';
+import {displayDescriptor} from '../src/settings/format-registry.ts';
 import type {Word} from '../src/material-types.ts';
 const word=(id:string,label:string,partOfSpeech:string,extra:Partial<Word>={}):Word=>({id,label,partOfSpeech,topic:null,subcategory:null,position:'',type:null,opposition:[],weight:100,images:null,...extra});
 const cat=word('cat','кошка','noun',{gender:'ж',inflections:{nomn_sing:'кошка'},semanticFacts:{typicalAttributes:[{id:'red',label:'рыжий'}]}});
@@ -17,6 +20,22 @@ test('builds a phrase and a sentence from the same existing roles, agrees adject
  const g=createSpeechConstructor(words,data([frame]));
  assert.deepEqual(g.generate({kind:'phrase'}).items.map(x=>x.text),['ловить мышь','рыжая кошка']);
  assert.deepEqual(g.generate({kind:'sentence'}).items.map(x=>x.text),['Кошка ловит мышь.']);
+});
+test('generated phrases and sentences retain their unit and provenance in the reading renderer',()=>{
+ const generator=createSpeechConstructor(words,data([frame]));
+ const learning={...initialLearning,mode:'reading' as const,reading:{...readingOptions(initialLearning),splitSyllables:true}};
+ for(const unit of ['phrase','sentence'] as const){
+  const [item]=generator.generate({kind:unit,limit:1}).items;
+  const material=speechTextMaterial(item);
+  const original=readingFace(material);
+  const rendered=readingFace(material,learning);
+  assert.equal(original.text,item.text);
+  assert.notEqual(rendered.text,original.text);
+  assert.deepEqual(displayDescriptor(original),{unit,format:'word',variant:'plain'});
+  assert.deepEqual(displayDescriptor(rendered),{unit,format:'word',variant:'syllable-split'});
+  assert.deepEqual(rendered.source,{kind:'speech-constructor',entryIds:item.tokens.map(token=>token.entryId),
+   frameId:item.frameId,model:item.model,relationIds:item.relationIds});
+ }
 });
 test('does not infer an agent for a partial frame or combine separate frames',()=>{
  const partial={...frame,roles:[frame.roles[1]]};
