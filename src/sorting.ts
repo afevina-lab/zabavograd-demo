@@ -11,7 +11,7 @@ export function updateGroup(groups:SortGroup[],index:number,section:'learning'|'
   const data={...g[section]} as Record<string,unknown>,edited=[...g.edited];
   for(const [key,value] of Object.entries(part)){
    const path=section+'.'+key;
-   if(i===index||(!edited.includes(path)&&!(section==='learning'&&['sounds','rules','categoryPaths','exercise','math'].includes(key)))){data[key]=structuredClone(value);if(i===index&&!edited.includes(path))edited.push(path);}
+   if(i===index||!edited.includes(path)){data[key]=structuredClone(value);if(i===index&&!edited.includes(path))edited.push(path);}
   }
   return {...g,[section]:data,edited};
  });
