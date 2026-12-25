@@ -213,7 +213,7 @@ export function SettingsLayout({title,conditionTarget,materialLearning,clearTask
    if(!album){const url=new URL(location.href);url.searchParams.set('game',id);location.assign(url)}else void changeGame(id);
   }}>{label}</button>)}
  </>}</HoverPanel></SettingsTitle></div>
- <div className="v-action-row"><button type="button" className="zg-feedback-trigger" data-zg-feedback="" title="Обратная связь" aria-label="Обратная связь"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/><path d="M12 7v4m0 2v.1"/></svg></button><IconButton size="heading" label="Полный экран" icon="Sight" onClick={()=>{if(document.fullscreenElement)void document.exitFullscreen();else void document.documentElement.requestFullscreen().catch(()=>setNote('Полный экран недоступен'))}}/></div></header>
+ <div className="v-action-row"><button type="button" className="v-control-button v-icon-button zg-feedback-trigger" data-size="heading" data-zg-feedback="" title="Обратная связь" aria-label="Обратная связь"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/><path d="M12 7v4m0 2v.1"/></svg></button><IconButton size="heading" label="Полный экран" icon="Sight" onClick={()=>{if(document.fullscreenElement)void document.exitFullscreen();else void document.documentElement.requestFullscreen().catch(()=>setNote('Полный экран недоступен'))}}/></div></header>
  <div className="v-settings-workspace">
  <section className="v-panel"><PanelTitle>Учебный материал</PanelTitle>
  <Content className={'v-settings-scroll '+contentClassName}>
