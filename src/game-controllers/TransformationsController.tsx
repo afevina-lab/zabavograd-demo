@@ -27,12 +27,16 @@ const errors=useRef(new Set<number>());
 const[index,setIndex]=useState(0),[started,setStarted]=useState(false);
 const limits=useGameLimits(started,paused);
 const [learning,setLearning]=useSetting('learning',initialLearning),[filters,setFilters]=useSetting('filters',defaultFilters),[count,setCount]=useSetting('count',10);
+const [readingUnit,setReadingUnit]=useSetting<'basic'|'phrase'|'sentence'>('readingUnit','basic');
+const speechUnit=learning.mode==='reading'&&(readingUnit==='phrase'||readingUnit==='sentence')?readingUnit:undefined;
 const mode=compatibleTransformationMode(requestedMode,learning);
 const {words,omit,restore}=useMaterialOmissions(allWords,learning);
 const [manual,setManual]=useState<{source:Word[];ids:string[]}|null>(null),[random,setRandom]=useSetting('random',true),[session,setSession]=useState<Word[]>([]);
-const {manual:candidates,automatic:automaticCandidates,poolBusy,poolError}=useLearningJob(library,{kind:'learning',filters,learning,transformation:mode},'transformations');
-useEffect(()=>{if(!poolBusy&&candidates.length&&learning.mode==='exercise'){setCount(learning.exercise?.task==='speech-count'?5:Math.min(10,candidates.length));setManual(null)}},[learning.mode,learning.exercise?.task,learning.exercise?.sourceId,poolBusy]);
 const [shuffleKey,setShuffleKey]=useState(0);
+const {manual:candidates,automatic:automaticCandidates,poolBusy,poolError}=useLearningJob(library,{
+ kind:'learning',filters,learning,transformation:mode,speechReading:speechUnit?{kind:speechUnit,seed:shuffleKey}:undefined
+},'transformations');
+useEffect(()=>{if(!poolBusy&&candidates.length&&learning.mode==='exercise'){setCount(learning.exercise?.task==='speech-count'?5:Math.min(10,candidates.length));setManual(null)}},[learning.mode,learning.exercise?.task,learning.exercise?.sourceId,poolBusy]);
 const pool=useMemo(()=>{
  if(manual?.source===candidates)return candidates.filter(w=>manual.ids.includes(w.id));
  if(learning.exercise?.task==='speech-count'){
@@ -40,8 +44,8 @@ const pool=useMemo(()=>{
   const chosen=balancedPick(sources,Math.min(1,sources.length),learning)[0]?.exercise?.sourceId;
   return automaticCandidates.filter(w=>w.exercise?.sourceId===chosen).slice(0,count);
  }
- return balancedPick(automaticCandidates,Math.min(count,automaticCandidates.length),learning);
-},[manual,candidates,automaticCandidates,count,shuffleKey,learning]);
+ return balancedPick(automaticCandidates,Math.min(count,automaticCandidates.length),speechUnit?{...learning,contentKinds:['words']}:learning);
+},[manual,candidates,automaticCandidates,count,shuffleKey,learning,speechUnit]);
 useEffect(()=>{if(pool.length&&count>pool.length)setCount(pool.length)},[pool.length,count]);
 const activeWords=started?session:pool;
 const word=activeWords[index];
@@ -53,6 +57,6 @@ function reveal(){if(phase!=='question'||paused||limits.lost)return;playGameSoun
 const advance=useSceneDeadline(started&&!completed&&!limits.lost&&phase!=='question'?index+':'+phase:null,paused,phase==='answer'?MOTION.transformationAnswerMs:MOTION.matchMs,()=>{if(phase==='transforming')setPhase('answer');else if(index+1>=activeWords.length){setCompleted(true);setPaused(true)}else{setIndex(i=>i+1);setPhase('question')}});
 const runtime=usePlayScene('transformations',advance);
 useGameViewport(started);
-return {poolBusy,poolError,runtime,automaticCandidates,omit,restore,theme,setTheme,mode,setMode,phase,setPhase,library,error,words,paused,setPaused,completed,setCompleted,errors,index,setIndex,started,setStarted,limits,learning,setLearning,filters,setFilters,count,setCount,manual,setManual,random,setRandom,session,setSession,candidates,shuffleKey,setShuffleKey,pool,activeWords,word,reset,loadRound,start,reveal:()=>runtime.dispatch?.(reveal)};
+return {poolBusy,poolError,readingUnit,setReadingUnit,speechUnit,runtime,automaticCandidates,omit,restore,theme,setTheme,mode,setMode,phase,setPhase,library,error,words,paused,setPaused,completed,setCompleted,errors,index,setIndex,started,setStarted,limits,learning,setLearning,filters,setFilters,count,setCount,manual,setManual,random,setRandom,session,setSession,candidates,shuffleKey,setShuffleKey,pool,activeWords,word,reset,loadRound,start,reveal:()=>runtime.dispatch?.(reveal)};
 }
 

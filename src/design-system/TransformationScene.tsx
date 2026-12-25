@@ -12,7 +12,7 @@ import {transformationArtwork,transformationResult,type TransformationMode,type 
 export function TransformationScene({theme,word,mode,phase,runtime,paused,children}:{theme:ThemeId;word:Word;mode:TransformationMode;phase:TransformationPhase;runtime:PlayRuntime;paused:boolean;children?:ReactNode}){
  const scene=TRANSFORMATION_SCENES[theme],result=transformationResult(mode,phase==='answer');
  const url=(p:string)=>assetUrl(p,import.meta.env.BASE_URL);
- const programmatic=word.exercise?surfaceForWord(word,false,phase==='answer')==='programmatic':Boolean(word.materialKind)||result.kind==='word';
+ const programmatic=word.exercise?surfaceForWord(word,false,phase==='answer')==='programmatic':Boolean(word.materialKind||word.textMaterial)||result.kind==='word';
  const resolved={...scene,background:scene.background?url(scene.background):undefined,back:scene.back?url(scene.back):undefined,glass:scene.glass?url(scene.glass):undefined,frame:scene.frame?url(scene.frame):undefined};
  const {setElement,geometry}=usePlayLayout(runtime,transformationSceneLayout);
  const layout=geometry?.(programmatic,result.scale);

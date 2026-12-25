@@ -29,7 +29,7 @@ export function compatibleTransformationMode(mode:TransformationMode,learning:Le
 }
 export function transformationFaceFormat(mode:TransformationMode,answer:boolean,word?:Word):FormatId{
  const result=transformationResult(mode,answer);
- return word?.materialKind?'word':result.kind==='word'?'word':result.count>1?'quantity':'image';
+ return word?.materialKind||word?.textMaterial?'word':result.kind==='word'?'word':result.count>1?'quantity':'image';
 }
 
 export function transformationArtwork(word:Word,mode:TransformationMode){

@@ -126,6 +126,26 @@ export async function verifyTaskGateways(api){
   await evaluate('document.querySelector('+JSON.stringify(scope+' .v-face-menu:popover-open')+').hidePopover()');
   if(game==='transformations'){
    assert(await evaluate("[...document.querySelectorAll('option[value=small],option[value=many]')].length===2&&[...document.querySelectorAll('option[value=small],option[value=many]')].every(e=>e.disabled)"),'Reading transformations must not offer image-only task modes');
+   await setDifficulty(api,'Сложность материала',6);
+   await setDifficulty(api,'Сложность игры',2);
+   const unitPicker="document.querySelector('select[aria-label=\"Единица чтения\"]')";
+   for(const unit of ['phrase','sentence']){
+    await evaluate("(()=>{const e="+unitPicker+";e.value="+JSON.stringify(unit)+";e.dispatchEvent(new Event('change',{bubbles:true}))})()");
+    await until("document.querySelectorAll('[data-sample=transformations] [data-material-unit="+unit+"]').length>=2",45000);
+   }
+   await evaluate("(()=>{const label=[...document.querySelectorAll('label')].find(e=>e.textContent.trim()==='Перемешивать карточки');const input=label?.querySelector('input');if(input?.checked)input.click()})()");
+   const launch="document.querySelector('[data-size=launch]:enabled')";
+   await until('!!'+launch);
+   const expected=(await evaluate("[...document.querySelectorAll('[data-sample=transformations] [data-material-unit=sentence]')].map(e=>e.textContent)"))[0];
+   await evaluate(launch+'.click()');
+   const content="document.querySelector('.v-transformation-content [data-material-unit=sentence]')";
+   await until('!!'+content);
+   const question=await evaluate(content+'.textContent');
+   assert(expected.trim(),'The preview must render generated text');
+   assert.equal(question,expected,'The first unshuffled card must match the generated preview');
+   await evaluate("document.querySelector('.transformation-actions button[aria-label=Продолжить]').click()");
+   await until("document.querySelector('.v-transformation-scene')?.dataset.phase==='answer'");
+   assert.equal(await evaluate(content+'.textContent'),question,'The answer must retain the reading unit and text');
   }
  }
 
