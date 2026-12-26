@@ -29,8 +29,10 @@
 .domino-hand button:has(.bone):hover:enabled{transform:translateY(-3px)}
 .domino-hand button[data-card-dragging]{--unit:50%;overflow:visible}
 .domino-hand button[data-card-dragging] .bone{width:100%;height:100%}
+.domino-host button[data-scene-drag-card]{border:0;background:none;padding:0}
+.domino-host [data-scene-drag-card] .bone{width:100%;height:100%;border-radius:10px}
 .domino-end[data-card-drop-hover]{box-shadow:0 0 18px var(--ui-accent)}
-.domino-table .bone-half:has(.v-bounded-artwork,.v-artwork){display:flex;padding:5%}
+.domino-host .bone-half:has(.v-bounded-artwork,.v-artwork){display:flex;padding:5%}
 @media(prefers-reduced-motion:reduce){.domino-hand button:has(.bone){transition:none}}
 
 .domino-hand:has([data-card-dragging]){overflow:visible}

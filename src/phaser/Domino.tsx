@@ -1,4 +1,5 @@
 import {useCardDrag} from '../design-system/useCardDrag.tsx';
+import {createSceneCardDrag,type BeginSceneCardDrag} from './sceneCardDrag.ts';
 import {chainLayout} from './domino.ts';
 import type {CSSProperties} from 'react';
 import type {Word} from '../model.ts';
@@ -24,6 +25,7 @@ type ChainLayout=ReturnType<typeof chainLayout>;
 type LayoutChain=(line:Bone[])=>ChainLayout;
 class DominoScene extends Scene{
  nextMove=0;
+ beginCardDrag?:BeginSceneCardDrag;
  private chainObserver?:ResizeObserver;
  constructor(private live:()=>Props,private attach:(node:HTMLElement)=>void,private setChainLayout:(layout:LayoutChain)=>void){super('domino')}
  observeChain(element:HTMLDivElement|null){
@@ -40,11 +42,13 @@ class DominoScene extends Scene{
   const node=document.createElement('div');
   node.className='domino-table';
   const surface=this.add.dom(0,0,node).setOrigin(0);
+  this.beginCardDrag=createSceneCardDrag(this,node);
   const resize=()=>{
    node.style.width=this.scale.width+'px';node.style.height=this.scale.height+'px';surface.updateSize();
   };
   resize();this.scale.on('resize',resize);
   this.events.once('shutdown',()=>{
+   this.beginCardDrag=undefined;
    this.scale.off('resize',resize);
    this.chainObserver?.disconnect();
   });
@@ -112,7 +116,7 @@ export function Domino(props:Props){
   if(!t.line.length||valid.length===1){scene.current?.play(i,valid[0].side);return}
   setError('');select(i);
  }
- return <div className="domino-host" ref={host}>{node&&createPortal(<>
+ return <div className="domino-host" data-play-scene="domino" ref={host}>{node&&createPortal(<>
   <Chain line={t.line} layout={layout} measure={measureChain} opening={t.opening} targets={selected===undefined?undefined:moves.filter(m=>m.index===selected).map(m=>m.side)} words={words} interactive={!locked} play={side=>{
    if(selected===undefined){setError('Сначала выбери костяшку или перетащи её к знаку «+».');return}
    drop(selected,side);
@@ -131,7 +135,7 @@ export function Domino(props:Props){
       return rect?Math.hypot(rect.left+rect.width/2-event.clientX,rect.top+rect.height/2-event.clientY):Infinity;
      };
      drop(i,distance('left')<distance('right')?'left':'right');
-    })}
+    },scene.current?.beginCardDrag)} draggable={false}
     onClick={()=>{if(!drag.suppressClick())choose(i)}}>
     <Piece bone={bone} words={words}/>
    </button>)}</div>

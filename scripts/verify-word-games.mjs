@@ -122,7 +122,7 @@ export async function verifyWordGames(api){
    await until("!!document.querySelector('.domino-hand button:enabled')");
    if(await evaluate("!!document.querySelector('.domino-first')")){
     assert.equal(await evaluate("document.querySelectorAll('.domino-hand [data-playable]').length"),1);
-    await drag(api,'.domino-hand button[data-playable]','.domino-first');
+    await drag(api,'.domino-hand button[data-playable]','.domino-first','domino');
    }
    await until("!!document.querySelector('.domino-line .bone-slot[data-vertical=true]')");
    assert.equal(await evaluate("document.querySelectorAll('.domino-end').length"),2);

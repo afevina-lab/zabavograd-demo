@@ -1,13 +1,13 @@
 import {useEffect,useLayoutEffect,useRef,useState,type ReactNode} from 'react';
 import {createPortal} from 'react-dom';
 import {clientToBoard} from './boardGeometry.ts';
+import {createSceneCardDrag,type BeginSceneCardDrag} from './sceneCardDrag.ts';
 
-export type SceneCardDrag={move:(x:number,y:number)=>void;end:()=>void};
 export type PlayRuntime={
  key:string;
  frame:(ms:number)=>void;
  dispatch:((command:()=>void)=>void)|null;
- beginCardDrag?:(source:HTMLElement,x:number,y:number)=>SceneCardDrag;
+ beginCardDrag?:BeginSceneCardDrag;
 };
 export function usePlayScene(key:string,frame:(ms:number)=>void=()=>{}){
  const current=useRef<PlayRuntime>({key,frame,dispatch:null});
@@ -92,29 +92,7 @@ export function PlayScene({runtime,children}:{runtime:PlayRuntime;children:React
      board.addEventListener('pointerup',ripple,true);
      this.events.on('play-command',(apply:()=>void)=>apply());
      runtime.dispatch=apply=>{this.events.emit('play-command',apply)};
-     runtime.beginCardDrag=(source,x,y)=>{
-      const rect=source.getBoundingClientRect(),corner=toBoard(rect.left,rect.top),opposite=toBoard(rect.right,rect.bottom);
-      const grip=toBoard(x,y);
-      const clone=source.cloneNode(true) as HTMLElement;
-      clone.removeAttribute('data-match-card');
-      clone.removeAttribute('data-motion-id');
-      clone.setAttribute('aria-hidden','true');
-      clone.inert=true;
-      clone.dataset.sceneDragCard='true';
-      Object.assign(clone.style,{width:(opposite.x-corner.x)+'px',height:(opposite.y-corner.y)+'px',boxSizing:'border-box',margin:'0',transition:'none',animation:'none'});
-      const floating=this.add.dom(corner.x,corner.y,clone).setOrigin(0).setDepth(10);
-      floating.pointerEvents='none';
-      let pointerX=x,pointerY=y;
-      const position=()=>{
-       const point=toBoard(pointerX,pointerY);
-       floating.setPosition(point.x-(grip.x-corner.x),point.y-(grip.y-corner.y));
-      };
-      this.events.on('postupdate',position);
-      return {
-       move:(nextX,nextY)=>{pointerX=nextX;pointerY=nextY;position()},
-       end:()=>{this.events.off('postupdate',position);if(floating.scene)floating.destroy()}
-      };
-     };
+     runtime.beginCardDrag=createSceneCardDrag(this,board);
      this.events.once('shutdown',()=>{
       this.scale.off('resize',size);board.removeEventListener('pointerup',ripple,true);
      });

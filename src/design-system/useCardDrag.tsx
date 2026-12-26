@@ -1,11 +1,11 @@
 import {playGameSound} from './game-audio.ts';
-import type {PlayRuntime,SceneCardDrag} from '../phaser/PlayScene.tsx';
+import type {BeginSceneCardDrag,SceneCardDrag} from '../phaser/sceneCardDrag.ts';
 import {useEffect,useRef,type PointerEvent as ReactPointerEvent} from 'react';
 /** The same opaque, pointer-attached card movement in every bank-based game. */
 export function useCardDrag(disabled:boolean){
  const active=useRef<(()=>void)|null>(null),suppressUntil=useRef(0);
  useEffect(()=>{if(disabled)active.current?.();return()=>active.current?.()},[disabled]);
- function begin(event:ReactPointerEvent<HTMLElement>,targetAt:string|((x:number,y:number)=>HTMLElement|null),onDrop:(target:HTMLElement,event:PointerEvent)=>void,beginSceneDrag?:PlayRuntime['beginCardDrag']){
+ function begin(event:ReactPointerEvent<HTMLElement>,targetAt:string|((x:number,y:number)=>HTMLElement|null),onDrop:(target:HTMLElement,event:PointerEvent)=>void,beginSceneDrag?:BeginSceneCardDrag){
   if(disabled||event.button!==0||!event.isPrimary)return;
   active.current?.();
   const el=event.currentTarget,rect=el.getBoundingClientRect(),x=event.clientX,y=event.clientY,previous=el.style.cssText;
