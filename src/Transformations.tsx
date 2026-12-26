@@ -19,7 +19,11 @@ import {GameSettings} from './settings/GameSettings.tsx';
 export function Transformations(){
 const controller=useTransformationsController();
 const {theme,setTheme,mode,setMode,phase,setPhase,library,error,words,paused,setPaused,completed,setCompleted,errors,index,setIndex,started,setStarted,limits,learning,setLearning,filters,setFilters,count,setCount,manual,setManual,random,setRandom,session,setSession,candidates,shuffleKey,setShuffleKey,pool,activeWords,word,reset,loadRound,start,reveal}=controller;
- const fresh=useFreshRound(()=>{setManual(null);setShuffleKey(k=>k+1)},start,false);
+ const fresh=useFreshRound(
+  ()=>{setManual(null);setShuffleKey(k=>k+1)},
+  ()=>{if(pool.length)start();else reset()},
+  controller.poolBusy
+ );
  const text=word?.textMaterial?readingFace(word.textMaterial,learning):undefined;
 
 

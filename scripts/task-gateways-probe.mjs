@@ -162,7 +162,20 @@ export async function verifyTaskGateways(api){
    await evaluate("(()=>{const label=[...document.querySelectorAll('label')].find(e=>e.textContent.trim()==='Перемешивать карточки');const input=label?.querySelector('input');if(input?.checked)input.click()})()");
    const launch="document.querySelector('[data-size=launch]:enabled')";
    await until('!!'+launch);
+   await evaluate("document.querySelector('button[aria-label=\"Выбрать слова вручную\"]').click()");
+   const picker='dialog.word-selection-dialog[open]';
+   await until("!!document.querySelector("+JSON.stringify(picker+" input[type=checkbox]:not(:checked)")+")");
+   const checked=JSON.stringify(picker+" input[type=checkbox]:checked");
+   const selectedCount=await evaluate("document.querySelectorAll("+checked+").length");
+   for(let remaining=selectedCount;remaining>0;remaining--){
+    await evaluate("document.querySelector("+checked+").click()");
+    await until("document.querySelectorAll("+checked+").length==="+(remaining-1));
+   }
+   const manualText=await evaluate("(()=>{const input=document.querySelector("+JSON.stringify(picker+" input[type=checkbox]")+");input.click();return input.closest('label').textContent.trim()})()");
+   await evaluate("[...document.querySelectorAll("+JSON.stringify(picker+" button")+")].find(e=>e.textContent==='Готово').click()");
+   await until("!document.querySelector("+JSON.stringify(picker)+")&&!!"+launch);
    const expected=(await evaluate("[...document.querySelectorAll('[data-sample=transformations] [data-material-unit=sentence]')].map(e=>e.textContent)"))[0];
+   assert.equal(expected,manualText,'The preview must use the manually chosen sentence');
    await evaluate(launch+'.click()');
    const content="document.querySelector('.v-transformation-content [data-material-unit=sentence]')";
    await until('!!'+content);
@@ -172,6 +185,22 @@ export async function verifyTaskGateways(api){
    await evaluate("document.querySelector('.transformation-actions button[aria-label=Продолжить]').click()");
    await until("document.querySelector('.v-transformation-scene')?.dataset.phase==='answer'");
    assert.equal(await evaluate(content+'.textContent'),question,'The answer must retain the reading unit and text');
+   const finish=async()=>{
+    const repeat="document.querySelector('button[aria-label=\"Ещё раз\"]')";
+    await until('!!'+repeat);
+    await evaluate(repeat+'.click()');
+   };
+   const chooseRepeat=async label=>await evaluate("[...document.querySelectorAll('button')].find(e=>e.textContent.trim()==="+JSON.stringify(label)+").click()");
+   const continueCard="document.querySelector('.transformation-actions button[aria-label=Продолжить]:enabled')";
+   await finish();
+   await chooseRepeat('С тем же материалом');
+   await until('!!'+continueCard);
+   assert.equal(await evaluate(content+'.textContent'),question,'Repeat must keep the manually chosen sentence');
+   await evaluate(continueCard+'.click()');
+   await finish();
+   await chooseRepeat('Выбрать новый материал');
+   await until("!!"+continueCard+"&&!!"+content,45000);
+   assert((await evaluate(content+'.textContent')).trim(),'A new round must wait for generated sentences');
   }
  }
 
