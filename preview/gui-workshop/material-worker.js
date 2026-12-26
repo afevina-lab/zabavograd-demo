@@ -1149,10 +1149,10 @@ function Ge(e, t, n, r = e, i) {
 		}
 	})) : m.filter((e) => !t.target || e.exercise.group === t.target);
 	if (t.game === "memory" || t.game === "matching") {
-		let e = /* @__PURE__ */ new Set(), t = /* @__PURE__ */ new Set();
-		return _.filter((n) => {
-			let r = Be(n.exercise.prompt), i = Be(n.exercise.response);
-			return e.has(r) || t.has(i) ? !1 : (e.add(r), t.add(i), !0);
+		let e = /* @__PURE__ */ new Set(), n = /* @__PURE__ */ new Set(), r = /* @__PURE__ */ new Set();
+		return _.filter((i) => {
+			let { prompt: a, response: o } = i.exercise, s = Be(a), c = Be(o), l = t.task === "riddles" ? H(o).normalize("NFC").trim().toLocaleLowerCase("ru") : void 0;
+			return e.has(s) || n.has(c) || l !== void 0 && r.has(l) ? !1 : (e.add(s), n.add(c), l !== void 0 && r.add(l), !0);
 		});
 	}
 	return _;
