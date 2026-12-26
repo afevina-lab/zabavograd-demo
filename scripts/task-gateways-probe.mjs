@@ -100,14 +100,27 @@ export async function verifyTaskGateways(api){
  }finally{
   await cmd('Emulation.setDeviceMetricsOverride',sortingViewport);
  }
- await until('innerWidth==='+sortingViewport.width);
+ await evaluate('document.fonts.ready.then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))');
+ // A resize starts the card layout animation. Sample drag coordinates only
+ // once the resized scene and the visible cards have reached their new slots.
+ await until(`(()=>{
+  const scene=document.querySelector('[data-play-scene=sorting]');
+  const layer=scene?.querySelector('.zg-play-layer');
+  if(!layer)return false;
+  const cards=[...layer.querySelectorAll('.v-sorting-bank [data-motion-id]')];
+  return innerWidth===${sortingViewport.width}&&layer?.clientWidth===scene.clientWidth
+   &&cards.length>0&&cards.every(card=>{
+    if(card.getAnimations().some(animation=>animation.pending||animation.playState==='running'))return false;
+    const r=card.getBoundingClientRect();
+    return card.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+   });
+ })()`);
  const sortItem=await evaluate("(()=>{const e="+sortCard+";return {id:e.dataset.motionId,number:Number(e.textContent.trim())}})()");
  assert(Number.isInteger(sortItem.number)&&sortItem.number>0,'Expected a numeric sorting card');
  const parity=sortItem.number%2===0?'^ч[ёе]т':'^неч[ёе]т';
  const sortTarget="([...document.querySelectorAll('[data-sort-group]')].find(e=>new RegExp("+JSON.stringify(parity)+",'i').test(e.querySelector('.v-sort-target').textContent.trim())))";
  await until('!!'+sortTarget);
  const sortCenter=expression=>evaluate("(()=>{const r="+expression+".getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()");
- await evaluate('document.fonts.ready.then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))');
  const sortFrom=await sortCenter(sortCard),sortTo=await sortCenter(sortTarget+".querySelector('.v-sort-target')");
  await cmd('Input.dispatchMouseEvent',{type:'mousePressed',...sortFrom,button:'left',buttons:1,clickCount:1});
  await cmd('Input.dispatchMouseEvent',{type:'mouseMoved',...sortTo,button:'left',buttons:1});
