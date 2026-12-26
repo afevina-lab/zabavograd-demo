@@ -17,7 +17,11 @@ export function Conveyor(){
 const controller=useConveyorController();
 const {trackRef,trackLayout}=controller;
 const {words,error,theme,setTheme,learning,setLearning,filters,setFilters,task,setTask,mathKind,setMathKind,add,setAdd,subtract,setSubtract,multiply,setMultiply,divide,setDivide,includeZero,setIncludeZero,sound,setSound,captions,setCaptions,material,setMaterial,condition,setCondition,level,setLevel,count,setCount,max,setMax,deck,setDeck,state,setState,paused,setPaused,message,setMessage,limits,shuffleKey,setShuffleKey,manualIds,setManualIds,latest,syllableMode,universe,suitable,suitableIds,classifiedUniverse,positives,negatives,legal,preparation,loadRound,start,answer,active}=controller;
- const fresh=useFreshRound(()=>{setManualIds(null);setShuffleKey(k=>k+1)},start,false);
+ const fresh=useFreshRound(
+  ()=>{setManualIds(null);setShuffleKey(k=>k+1)},
+  ()=>{if(controller.speechUnit&&preparation.error)setState(null);else start()},
+  !!controller.speechUnit&&controller.poolBusy
+ );
 
 
 return <GameScreen theme={theme} active={!!state} ><main>

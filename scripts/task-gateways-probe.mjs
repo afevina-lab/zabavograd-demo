@@ -124,6 +124,26 @@ export async function verifyTaskGateways(api){
   await evaluate('[...document.querySelectorAll('+JSON.stringify(selector)+')].find(e=>e.textContent==="Картинка").click()');
   assert(await evaluate('!!document.querySelector('+JSON.stringify(scope+' .v-face-menu:popover-open')+')'),game+' disabled choice was applied');
   await evaluate('document.querySelector('+JSON.stringify(scope+' .v-face-menu:popover-open')+').hidePopover()');
+  if(game==='conveyor'){
+   await setDifficulty(api,'Сложность материала',6);
+   await setDifficulty(api,'Сложность игры',2);
+   const unitPicker="document.querySelector('select[aria-label=\"Единица чтения\"]')";
+   for(const unit of ['phrase','sentence']){
+    await evaluate("(()=>{const e="+unitPicker+";e.value="+JSON.stringify(unit)+";e.dispatchEvent(new Event('change',{bubbles:true}))})()");
+    await until("!!document.querySelector('.v-conveyor-preview-card [data-material-unit="+unit+"]')",45000);
+   }
+   assert(await evaluate("!document.querySelector('option[value=correct]')"),'Sentence reading must use teacher assessment');
+   await evaluate("document.querySelector('input[aria-label=\"Карточек — ползунок\"]').focus()");
+   for(const type of ['keyDown','keyUp'])await cmd('Input.dispatchKeyEvent',{type,key:'Home'});
+   await until("document.querySelector('input[aria-label=\"Карточек — точное количество\"]').value==='1'");
+   const launch="document.querySelector('[data-size=launch]:enabled')";
+   await until('!!'+launch);
+   const expected=await evaluate("document.querySelector('.v-conveyor-preview-card [data-material-unit=sentence]').textContent");
+   await evaluate(launch+'.click()');
+   const content="document.querySelector('.conveyor-stage .v-conveyor-card [data-material-unit=sentence]')";
+   await until('!!'+content);
+   assert.equal(await evaluate(content+'.textContent'),expected,'Conveyor must launch the prepared sentence');
+  }
   if(game==='transformations'){
    assert(await evaluate("[...document.querySelectorAll('option[value=small],option[value=many]')].length===2&&[...document.querySelectorAll('option[value=small],option[value=many]')].every(e=>e.disabled)"),'Reading transformations must not offer image-only task modes');
    await setDifficulty(api,'Сложность материала',6);

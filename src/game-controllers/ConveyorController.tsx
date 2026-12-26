@@ -9,7 +9,7 @@ import { playGameSound, useGameSoundOutcome, setGameSound, resetSoundCombo } fro
 import { useGameViewport, enterGameViewport } from "../design-system/useGameViewport.ts";
 import { useGameLimits } from "../design-system/GameLimits.tsx";
 import { MOTION } from "../design-system/motion.ts";
-import { compatibleSinglePresentation, contentKinds, generateCombinations, materialCandidates } from "../reading.ts";
+import { compatibleSinglePresentation, contentKinds, generateCombinations, materialCandidates, speechReadingReason, type ReadingUnitMode } from "../reading.ts";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLibrary } from "../useLibrary.ts";
 import {useLearningJob} from "../design-system/useMaterialJob.ts";
@@ -27,8 +27,13 @@ const [task,setTask]=useSetting('task','naming');
 const [mathKind,setMathKind]=useSetting<'examples'|'composition'>('mathKind','examples'),[add,setAdd]=useSetting('add',true),[subtract,setSubtract]=useSetting('subtract',true),[multiply,setMultiply]=useSetting('multiply',false),[divide,setDivide]=useSetting('divide',false),[includeZero,setIncludeZero]=useSetting('includeZero',true);
 const [sound,setSound]=useSetting('sound',true),[captions,setCaptions]=useSetting('captions',false);
 const [slow,setSlow]=useState(false),[stopCenter,setStopCenter]=useState(true);
-const [requestedMaterial,setMaterial]=useSetting('material','pictures'),[condition,setCondition]=useSetting('condition','none'),[level,setLevel]=useSetting<ConveyorLevel>('level','easy');
-const material=learning.mode==='math'?'math':condition==='correct'?'words':compatibleSinglePresentation(requestedMaterial==='math'?'pictures':requestedMaterial,learning,'words');
+const [requestedMaterial,setMaterial]=useSetting('material','pictures'),[requestedCondition,setCondition]=useSetting('condition','none'),[level,setLevel]=useSetting<ConveyorLevel>('level','easy');
+const [readingUnit,setReadingUnit]=useSetting<ReadingUnitMode>('readingUnit','basic');
+const speechUnit=learning.mode==='reading'&&(readingUnit==='phrase'||readingUnit==='sentence')?readingUnit:undefined;
+const readingUnitReason=learning.mode==='reading'?speechReadingReason(learning):undefined;
+const speechBlocked=!!speechUnit&&!!readingUnitReason;
+const condition=speechUnit?'none':requestedCondition;
+const material=learning.mode==='math'?'math':speechUnit||condition==='correct'?'words':compatibleSinglePresentation(requestedMaterial==='math'?'pictures':requestedMaterial,learning,'words');
 const [count,setCount]=useSetting('count',12),[max,setMax]=useSetting('max',10);
 const [deck,setDeck]=useState<ConveyorCard[]>([]),[state,setState]=useState<ConveyorState|null>(null),[paused,setPaused]=useState(false),[message,setMessage]=useState('');
 const limits=useGameLimits(!!state&&!state.finished,paused);
@@ -36,7 +41,10 @@ const [shuffleKey,setShuffleKey]=useState(0),[manualIds,setManualIds]=useState<s
 const latest=useRef(state);
 latest.current=state;
 const syllableMode=['automation','differentiation','reading'].includes(learning.mode)&&contentKinds(learning).some(k=>k!=='words');
-const {automatic,manual:manualResults,universe:lexicalUniverse,poolBusy,poolError}=useLearningJob(words,{kind:'learning',filters,learning,includeUniverse:condition==='material'&&material!=='math'},'conveyor');
+const {automatic,manual:manualResults,universe:lexicalUniverse,poolBusy,poolError}=useLearningJob(words,{
+ kind:'learning',filters,learning,includeUniverse:condition==='material'&&material!=='math',
+ speechReading:speechUnit?{kind:speechUnit,seed:shuffleKey}:undefined
+},'conveyor',!speechBlocked);
 const universe=useMemo(()=>{
   // The entire condition universe is classified: excluded sounds can be
   // intentionally shown as NO answers only in the condition-checking mode.
@@ -53,7 +61,7 @@ const manualNegatives=useMemo(()=>condition==='material'?classifiedUniverse.filt
 const negatives=useMemo(()=>manualNegatives.map(w=>eligibleMaterial(w,learning)).filter((w):w is typeof words[number]=>!!w),[manualNegatives,learning]);
 const legal=learning.mode==='structure'&&condition==='material'?false:learning.mode==='exercise'?true:material==='math'?condition==='none'||condition==='math':condition==='none'||condition==='material'||material==='words'&&condition==='correct';
 function prepare(count:number){try{if(!legal)throw Error('Выберите совместимое задание.');const selectedPositive=manualIds?manualSuitable.filter(w=>manualIds.includes(w.id)):positives;const selectedNegative=manualIds?manualNegatives.filter(w=>manualIds.includes(w.id)):negatives;
-   const selectionLearning=manualIds?{...learning,selectionMode:'approved' as const}:learning;
+   const selectionLearning={...learning,...(speechUnit?{contentKinds:['words' as const]}:{}),...(manualIds?{selectionMode:'approved' as const}:{})};
    let next:ConveyorCard[]=[];
    if(learning.mode==='exercise'){
     const yes=selectedPositive.filter(w=>w.exercise?.expected===true),no=selectedPositive.filter(w=>w.exercise?.expected===false);
@@ -84,7 +92,13 @@ function prepare(count:number){try{if(!legal)throw Error('Выберите со�
    return {deck:next,error:''};
   }catch(e){return {deck:[],error:e instanceof Error?e.message:'Не удалось подобрать карточки.'}}
  }
-const preparation=useMemo(()=>prepare(count),[legal,material,condition,count,max,learning,positives,negatives,manualSuitable,manualNegatives,words,shuffleKey,manualIds,mathKind,add,subtract,multiply,divide,includeZero]);
+const speechError=speechBlocked?readingUnitReason:poolError;
+const preparation=useMemo(()=>{
+ if(speechUnit&&(poolBusy||speechError))return {deck:[],error:speechError||'Подбираем материал…'};
+ const cardCount=speechUnit&&positives.length?Math.min(count,positives.length):count;
+ return prepare(cardCount);
+},[legal,material,condition,count,max,learning,positives,negatives,manualSuitable,manualNegatives,words,shuffleKey,manualIds,mathKind,add,subtract,multiply,divide,includeZero,speechUnit,poolBusy,speechError]);
+useEffect(()=>{if(speechUnit&&positives.length&&count>positives.length)setCount(positives.length)},[speechUnit,positives.length,count]);
 useEffect(()=>setGameSound(sound),[sound]);
 useGameSoundOutcome(limits.lost?'lose':state?.finished?(limits.stars(state.correct,deck.length)>0?'win':'lose'):null);
 const countedMisses=useRef(0);
@@ -109,6 +123,6 @@ function answer(yes:boolean){const current=latest.current;if(!trackLayout||!curr
 useEffect(()=>{const handler=(e:KeyboardEvent)=>{if((e.target as HTMLElement).closest('input,select,textarea,button')||e.repeat)return;if(e.key==='ArrowRight'){e.preventDefault();answer(true)}if(e.key==='ArrowLeft'){e.preventDefault();answer(false)}};window.addEventListener('keydown',handler);return()=>window.removeEventListener('keydown',handler)});
 const active=state&&trackLayout?conveyorTarget(state):undefined;
 useGameViewport(!!state);
-return {poolBusy,poolError,automatic,manualResults,runtime,trackRef,trackLayout,quantity,omit,restore,words,error,theme,setTheme,learning,setLearning,filters,setFilters,task,setTask,mathKind,setMathKind,add,setAdd,subtract,setSubtract,multiply,setMultiply,divide,setDivide,includeZero,setIncludeZero,sound,setSound,captions,setCaptions,material,setMaterial,condition,setCondition,level,setLevel,slow,setSlow,stopCenter,setStopCenter,count,setCount,max,setMax,deck,setDeck,state,setState,paused,setPaused,message,setMessage,limits,shuffleKey,setShuffleKey,manualIds,setManualIds,latest,syllableMode,universe,suitable,suitableIds,classifiedUniverse,positives,negatives,manualSuitable,manualNegatives,legal,preparation,loadRound,start,answer:(yes:boolean)=>runtime.dispatch?.(()=>answer(yes)),active};
+return {poolBusy,poolError:speechError,speechUnit,readingUnit,readingUnitReason,setReadingUnit,automatic,manualResults,runtime,trackRef,trackLayout,quantity,omit,restore,words,error,theme,setTheme,learning,setLearning,filters,setFilters,task,setTask,mathKind,setMathKind,add,setAdd,subtract,setSubtract,multiply,setMultiply,divide,setDivide,includeZero,setIncludeZero,sound,setSound,captions,setCaptions,material,setMaterial,condition,setCondition,level,setLevel,slow,setSlow,stopCenter,setStopCenter,count,setCount,max,setMax,deck,setDeck,state,setState,paused,setPaused,message,setMessage,limits,shuffleKey,setShuffleKey,manualIds,setManualIds,latest,syllableMode,universe,suitable,suitableIds,classifiedUniverse,positives,negatives,manualSuitable,manualNegatives,legal,preparation,loadRound,start,answer:(yes:boolean)=>runtime.dispatch?.(()=>answer(yes)),active};
 }
 

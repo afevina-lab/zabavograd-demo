@@ -15,5 +15,5 @@ export function ConveyorFace({card,learning,material,captions,toggleCaption}:{ca
  const label=face.text;
  if(card.word?.exercise)return <ExerciseFace word={card.word}/>;
  if(material==='pictures'&&card.word?.variants?.[0])return <><CardArtwork image={card.word.variants[0]} label={card.text}/>{toggleCaption?<button type="button" className="v-sample-caption" aria-label="Подпись карточки" aria-pressed={captions} onClick={toggleCaption}>{captions?<CaptionText>{label}</CaptionText>:'+ подпись'}</button>:captions&&<small><CaptionText>{label}</CaptionText></small>}</>;
- return <FitCopy game nowrap material={displayDescriptor(face)}>{label}</FitCopy>;
+ return <FitCopy game nowrap={face.unit!=='phrase'&&face.unit!=='sentence'} material={displayDescriptor(face)}>{label}</FitCopy>;
 }
