@@ -9,7 +9,7 @@ async function drag(api,from,to,scene){
  const mouse=(type,pos,buttons)=>api.cmd('Input.dispatchMouseEvent',{type,...pos,buttons,button:'left',clickCount:1});
  await mouse('mousePressed',a,1);
  for(let i=1;i<=8;i++)await mouse('mouseMoved',{x:a.x+(b.x-a.x)*i/8,y:a.y+(b.y-a.y)*i/8},1);
- console.log('Drag target',await hit(b),await api.evaluate("document.querySelector('[data-card-dragging]')?.className"));
+ console.log('Drag target',await hit(b),await api.evaluate("document.querySelector('[data-scene-drag-card]')?.className"));
  const floating="document.querySelector("+JSON.stringify("[data-play-scene="+scene+"] [data-scene-drag-card]")+")";
  if(scene)await api.until("(()=>{const e="+floating+";if(!e)return false;const r=e.getBoundingClientRect();return Math.abs(r.x+r.width/2-"+b.x+")<3&&Math.abs(r.y+r.height/2-"+b.y+")<3})()");
  await mouse('mouseReleased',b,0);
