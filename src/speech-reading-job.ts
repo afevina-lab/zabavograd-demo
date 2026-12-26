@@ -20,11 +20,14 @@ export function prepareSpeechReading(words:Word[],job:SpeechReadingJob,frames:Sp
  const anchors=hasTheme?learningPool(words,filters,{...initialLearning,mode:'lexical',
   categoryPaths:learning.categoryPaths,categoryPathsExact:learning.categoryPathsExact,topics:learning.topics,
   subtopics:learning.subtopics,additional:learning.additional}).map(word=>word.id):undefined;
+ const excludedEntryIds=[...new Set((learning.exclusions??[]).flatMap(rule=>
+  learningPool(words,rule.filters,rule.learning,false).map(word=>word.formOf??word.id)
+ ))];
  const limit=speechReading.limit??30;
  const length=Math.max(0,Math.min(200,Math.floor(limit)));
  const tokenReading={...learning,reading:{...learning.reading,available:reading.available,required:[]}};
  const items=(!anchors||anchors.length)&&length?createSpeechConstructor(words,frames,graph).generate({
-  ...speechReading,limit:Math.min(200,length*4),anchorIds:anchors,allowedLetters:reading.available,
+  ...speechReading,limit:Math.min(200,length*4),anchorIds:anchors,excludedEntryIds,allowedLetters:reading.available,
   targetSounds:learning.sounds,excludeSounds:learning.exclusionsEdited===false?[]:learning.excludedSounds
  }).items:[];
  const selected:Word[]=[];

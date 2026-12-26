@@ -14,7 +14,7 @@ export function speechTextMaterial(item:SpeechItem):TextMaterial{
    frameId:item.frameId,model:item.model,relationIds:item.relationIds}
  };
 }
-export type SpeechOptions={kind:'phrase'|'sentence';limit?:number;maxAttempts?:number;maxWork?:number;anchorIds?:readonly string[];targetSound?:string;excludeSounds?:readonly string[];seed?:number;minWords?:number;maxWords?:number;targetSounds?:readonly string[];soundPosition?:string;targetLetters?:readonly string[];excludeLetters?:readonly string[];allTargets?:boolean;maxAge?:number;category?:string;categoryScope?:'any'|'all';frameIds?:readonly string[];expandAttributes?:boolean;includeGraphModels?:boolean;modelIds?:readonly string[];allowedLetters?:readonly string[];diverse?:boolean;diagnose?:boolean};
+export type SpeechOptions={kind:'phrase'|'sentence';limit?:number;maxAttempts?:number;maxWork?:number;anchorIds?:readonly string[];excludedEntryIds?:readonly string[];targetSound?:string;excludeSounds?:readonly string[];seed?:number;minWords?:number;maxWords?:number;targetSounds?:readonly string[];soundPosition?:string;targetLetters?:readonly string[];excludeLetters?:readonly string[];allTargets?:boolean;maxAge?:number;category?:string;categoryScope?:'any'|'all';frameIds?:readonly string[];expandAttributes?:boolean;includeGraphModels?:boolean;modelIds?:readonly string[];allowedLetters?:readonly string[];diverse?:boolean;diagnose?:boolean};
 const cases={nom:'nomn',gen:'gent',dat:'datv',acc:'accs',ins:'ablt',prep:'loct'} as const;
 const genders:Record<string,string>={'м':'masc','ж':'femn','ср':'neut',masc:'masc',femn:'femn',neut:'neut'};
 const norm=(s:string)=>s.normalize('NFC').toLocaleLowerCase('ru').replace(/\u0301/g,'');
@@ -306,6 +306,7 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,
    const limit=Math.max(0,Math.min(200,Math.floor(options.limit??20)));
    const budget=Math.max(0,Math.min(20000,Math.floor(options.maxAttempts??Math.max(500,limit*50))));
    const anchors=new Set(options.anchorIds||[]),excluded=new Set((options.excludeSounds||[]).map(canonicalSound));
+   const excludedEntries=new Set(options.excludedEntryIds);
    const targets=[...new Set([...(options.targetSounds||[]),...(options.targetSound?[options.targetSound]:[])].map(canonicalSound))];
    const letters=(options.targetLetters||[]).map(norm),excludedLetters=(options.excludeLetters||[]).map(norm),alphabet=new Set((options.allowedLetters||[]).map(norm));
    const targeted=targets.length>0||letters.length>0,ranked=targeted||options.diverse;
@@ -329,6 +330,7 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,
      const key=norm(item.text),length=surface.length;
      const lexical=surface.filter(w=>w.t.role!=='preposition'),prepositions=surface.filter(w=>w.t.role==='preposition'),densityLength=lexical.length;
      const anchorOK=!anchors.size||item.tokens.some(t=>anchors.has(t.entryId));
+     const entriesOK=!excludedEntries.size||item.tokens.every(t=>!excludedEntries.has(t.entryId));
      const known=excluded.size===0||item.tokens.every(t=>t.phonemes?.length);
      const soundOK=known&&item.tokens.every(t=>!t.phonemes?.some(s=>excluded.has(s)));
      const soundMatch=(w:typeof surface[number],s:string)=>w.label===w.t.label&&!!(w.t.phonemes?.includes(s)&&w.t.eligibleSounds?.includes(s)&&(!options.soundPosition||w.t.sounds?.[s]?.some(o=>o.eligibility==='eligible'&&o.position===options.soundPosition)));
@@ -347,13 +349,14 @@ export function createSpeechConstructor(words:readonly Word[],data:SpeechFrames,
      tick('surface_candidates');
      if(length<min||length>max)tick('length_rejected');
      else if(!anchorOK)tick('anchor_rejected');
+     else if(!entriesOK)tick('entry_exclusion_rejected');
      else if(!soundOK)tick('excluded_or_unknown_phonetics');
      else if(!targetOK)tick('target_sound_density_rejected');
      else if(!letterOK)tick('letter_rejected');
      else if(!catOK||!ageOK)tick('category_or_age_rejected');
      else if(seen.has(key))tick('duplicate_surface');
      else tick('passes_filters_before_model_selection');
-     if((!options.modelIds?.length||options.modelIds.includes(item.model||'frame'))&&length>=min&&length<=max&&anchorOK&&soundOK&&targetOK&&letterOK&&catOK&&ageOK&&!seen.has(key)){
+     if((!options.modelIds?.length||options.modelIds.includes(item.model||'frame'))&&length>=min&&length<=max&&anchorOK&&entriesOK&&soundOK&&targetOK&&letterOK&&catOK&&ageOK&&!seen.has(key)){
       seen.add(key);
       const result=targeted?{...item,coverage:{words:densityLength,...(soundHits!==undefined?{sounds:soundHits}:{}),...(letterHits!==undefined?{letters:letterHits}:{}),...(prepositions.length?{prepositions:prepositions.length,...(prepSoundHits!==undefined?{prepositionSounds:prepSoundHits}:{}),...(prepLetterHits!==undefined?{prepositionLetters:prepLetterHits}:{})}:{})}}:item;
       if(!ranked)items.push(result);else{

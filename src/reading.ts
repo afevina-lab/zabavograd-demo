@@ -22,7 +22,7 @@ export type ReadingUnitMode='basic'|'phrase'|'sentence';
 export type ReadingUnitSelection={value:ReadingUnitMode;change:(value:ReadingUnitMode)=>void;reason?:string};
 export function speechReadingReason(learning:Learning):string|undefined{
  if(learning.mode!=='reading')return 'Составной материал доступен в режиме чтения.';
- if(learning.exclusions?.length)return 'Для словосочетаний и предложений пока недоступны дополнительные исключения.';
+ if(learning.exclusions?.some(rule=>rule.learning.mode!=='lexical'))return 'Для словосочетаний и предложений из дополнительных исключений пока доступна только лексическая тема.';
  if(learning.additional?.some(rule=>rule.learning.mode!=='lexical'))return 'Для словосочетаний и предложений из дополнительных условий пока доступна только лексическая тема.';
  if(learning.queryConstraint)return 'Условия составного поиска пока недоступны для словосочетаний и предложений.';
  const {available,required}=readingOptions(learning);

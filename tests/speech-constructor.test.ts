@@ -37,7 +37,7 @@ test('game material requests distinguish phrases and sentences and preserve the 
   assert.equal(prepareSpeechReading(words,{...job,learning:restricted},data([frame])).automatic.length,0);
   const incompatible={...learning,exclusions:[{learning:initialLearning,filters:defaultFilters}]};
   const reason=speechReadingReason(incompatible);
-  assert(reason?.includes('исключения'));
+  assert(reason?.includes('лексическая тема'));
   assert.throws(()=>prepareSpeechReading(words,{...job,learning:incompatible},data([frame])),{message:reason});
  }
 });
@@ -45,6 +45,24 @@ test('builds a phrase and a sentence from the same existing roles, agrees adject
  const g=createSpeechConstructor(words,data([frame]));
  assert.deepEqual(g.generate({kind:'phrase'}).items.map(x=>x.text),['ловить мышь','рыжая кошка']);
  assert.deepEqual(g.generate({kind:'sentence'}).items.map(x=>x.text),['Кошка ловит мышь.']);
+});
+test('lexical exclusions remove inflected participants from both reading units before the result limit',()=>{
+ const taggedMouse={...mouse,categories:['Животные/Грызуны']};
+ const hare=word('hare','заяц','noun',{categories:['Животные/Другие'],inflections:{accs_sing:'зайца'}});
+ const source=[cat,taggedMouse,hare,catchVerb];
+ const frames=data([frame,{...frame,id:'frame-hare',roles:[frame.roles[0],{...frame.roles[1],allowed_entry_ids:['hare']}]}]);
+ const excludeRodents={learning:{...initialLearning,mode:'lexical' as const,categoryPaths:['Животные/Грызуны']},filters:defaultFilters};
+ const learning={...initialLearning,mode:'reading' as const};
+ const restricted={...learning,exclusions:[excludeRodents]};
+ assert.equal(speechReadingReason(restricted),undefined);
+ for(const kind of ['phrase','sentence'] as const){
+  const job={kind:'learning' as const,filters:defaultFilters,learning,speechReading:{kind,limit:10}};
+  assert(prepareSpeechReading(source,job,frames).automatic.some(w=>w.textMaterial?.source?.entryIds.includes('mouse')));
+  const result=prepareSpeechReading(source,{...job,learning:restricted,speechReading:{kind,limit:1}},frames);
+  assert.equal(result.automatic.length,1);
+  assert(result.automatic[0].label.includes('зайца'));
+  assert(!result.automatic[0].textMaterial?.source?.entryIds.includes('mouse'));
+ }
 });
 test('generated phrases and sentences retain their unit and provenance in the reading renderer',()=>{
  const generator=createSpeechConstructor(words,data([frame]));
