@@ -81,6 +81,26 @@ export async function verifyTaskGateways(api){
  await until('!!'+sortLaunch);await evaluate(sortLaunch+'.click()');
  const sortCard="document.querySelector('.v-sorting-bank [data-motion-id]')";
  await until('!!'+sortCard);
+ const sortingViewport=await evaluate('({width:innerWidth,height:innerHeight,deviceScaleFactor:1,mobile:false})');
+ await cmd('Emulation.setDeviceMetricsOverride',{...sortingViewport,width:390,height:844});
+ try{
+  await until(`(()=>{
+   const bank=document.querySelector('.v-sorting-bank'),bounds=bank.getBoundingClientRect();
+   const rows=[...bank.querySelectorAll('.v-fitted-grid-row')];
+   if(innerWidth!==390||!rows.length||bounds.width>390)return false;
+   const first=rows[0].getBoundingClientRect(),last=rows.at(-1).getBoundingClientRect();
+   const style=getComputedStyle(bank);
+   const padding=parseFloat(style.paddingTop)+parseFloat(style.paddingBottom);
+   return Math.abs(bounds.height-(last.bottom-first.top+padding))<2
+    &&[...bank.querySelectorAll('[data-motion-id]')].every(card=>{
+     const r=card.getBoundingClientRect();
+     return r.width>0&&r.height>0&&r.left>=bounds.left-1&&r.right<=bounds.right+1&&r.top>=bounds.top-1&&r.bottom<=bounds.bottom+1;
+    });
+  })()`);
+ }finally{
+  await cmd('Emulation.setDeviceMetricsOverride',sortingViewport);
+ }
+ await until('innerWidth==='+sortingViewport.width);
  const sortItem=await evaluate("(()=>{const e="+sortCard+";return {id:e.dataset.motionId,number:Number(e.textContent.trim())}})()");
  assert(Number.isInteger(sortItem.number)&&sortItem.number>0,'Expected a numeric sorting card');
  const parity=sortItem.number%2===0?'^ч[ёе]т':'^неч[ёе]т';

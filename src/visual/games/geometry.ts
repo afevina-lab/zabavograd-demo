@@ -65,3 +65,9 @@ export function sortingGroupMetrics(count:number,width:number,height:number,bank
  const fit=fittedGrid(Math.max(count,columns*2),Math.max(1,width-18),available,preferred);
  return {size:Math.min(preferred,fit.size),height:Math.min(height,heading+Math.max(2,fit.rows)*(fit.size+fit.gap)-fit.gap)};
 }
+export function fittedGridGeometry(count:number,width:number,height:number,preferred=360,groups=false,aspectRatio=1){
+ const {columns,rows,size,gap}=fittedGrid(count,width,height,preferred,groups,aspectRatio);
+ return {lengths:balancedRows(count,rows),size,gap,
+  width:groups?Math.max(1,(width-gap*(columns-1))/columns):size,
+  height:groups?Math.max(1,(height-gap*(rows-1))/rows):size/aspectRatio};
+}

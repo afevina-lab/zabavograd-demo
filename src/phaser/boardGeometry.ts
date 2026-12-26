@@ -1,9 +1,19 @@
+import {fittedGridGeometry} from '../visual/games/geometry.ts';
+
 /** Rectangles in scene coordinates, measured against the allocated board area. */
 export function boardRectContains(rect:{left:number;top:number;width:number;height:number},x:number,y:number){
  return x>=rect.left&&x<rect.left+rect.width&&y>=rect.top&&y<rect.top+rect.height;
 }
 export function clientToBoard(rect:{left:number;top:number;width:number;height:number},width:number,height:number,x:number,y:number){
  return {x:(x-rect.left)*width/(rect.width||1),y:(y-rect.top)*height/(rect.height||1)};
+}
+
+export function sortingBankLayout(count:number,width:number,height:number){
+ const boardPadding=12,bankPadding=8;
+ const grid=fittedGridGeometry(count,width-2*(boardPadding+bankPadding),height*(height<400?.28:.45)-2*bankPadding);
+ const rows=grid.lengths.length;
+ const bankHeight=rows*grid.height+Math.max(0,rows-1)*grid.gap+2*bankPadding;
+ return {grid,boardPadding,bankPadding,bankHeight};
 }
 
 export function boardGrid(width:number,height:number,columns:number,rows:number,gap=0){
