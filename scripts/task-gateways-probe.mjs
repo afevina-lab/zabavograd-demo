@@ -78,7 +78,7 @@ export async function verifyTaskGateways(api){
  const parityTask="([...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent==='Чётные и нечётные'))";
  await until('!!'+parityTask);await evaluate(parityTask+'.click()');
  const sortLaunch="document.querySelector('[data-size=launch]:enabled')";
- await until('!!'+sortLaunch);await evaluate(sortLaunch+'.click()');
+ await until(`(()=>{const launch=${sortLaunch};if(!launch)return false;launch.click();return true})()`);
  const sortCard="document.querySelector('.v-sorting-bank [data-motion-id]')";
  await until('!!'+sortCard);
  const sortingViewport=await evaluate('({width:innerWidth,height:innerHeight,deviceScaleFactor:1,mobile:false})');
@@ -128,7 +128,21 @@ export async function verifyTaskGateways(api){
  await until('!!'+sortFloating+'&&'+sortTarget+".hasAttribute('data-card-drop-hover')");
  assert(await evaluate("!"+sortFloating+".hasAttribute('data-motion-id')"),'Only the original participates in card layout animation');
  await cmd('Input.dispatchMouseEvent',{type:'mouseReleased',...sortTo,button:'left',buttons:0,clickCount:1});
- await until("!"+sortFloating+"&&!!"+sortTarget+".querySelector("+JSON.stringify('[data-motion-id='+JSON.stringify(sortItem.id)+']')+")");
+ const placedSortCard=JSON.stringify('[data-motion-id='+JSON.stringify(sortItem.id)+']');
+ await until("!"+sortFloating+"&&!!"+sortTarget+".querySelector("+placedSortCard+")");
+ await cmd('Emulation.setDeviceMetricsOverride',{...sortingViewport,width:390,height:844});
+ try{
+  await until(`(()=>{
+   const group=${sortTarget};
+   const area=group?.querySelector('.v-sort-placed'),card=area?.querySelector(${placedSortCard});
+   if(innerWidth!==390||!card||card.getAnimations().some(a=>a.pending||a.playState==='running'))return false;
+   const box=area.getBoundingClientRect(),r=card.getBoundingClientRect();
+   return box.width<=390&&r.width>8&&r.height>8
+    &&r.left>=box.left-1&&r.right<=box.right+1&&r.top>=box.top-1&&r.bottom<=box.bottom+1;
+  })()`);
+ }finally{
+  await cmd('Emulation.setDeviceMetricsOverride',sortingViewport);
+ }
 
  // A numeric comparison uses the common presentation control. Count the
  // objects in both the actual preview and the launched true/false card.

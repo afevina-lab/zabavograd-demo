@@ -2,9 +2,12 @@ import {fittedGridGeometry} from './geometry.ts';
 import {useCallback,useLayoutEffect,type ReactNode} from 'react';
 import {usePlayLayout,type PlayRuntime} from '../../phaser/PlayScene.tsx';
 /** Every item remains visible; compact, balanced rows share measured geometry. */
-export function FittedGrid<T>({items,label,preferred=360,groups=false,aspectRatio=1,align="center",runtime,grid,onCellSize,render}:{items:readonly T[];label:string;preferred?:number;groups?:boolean;aspectRatio?:number;align?:"start"|"center";runtime?:PlayRuntime;grid?:ReturnType<typeof fittedGridGeometry>;onCellSize?:(width:number,height:number)=>void;render:(item:T,index:number,total:number,width:number,size:number,height:number)=>ReactNode}){
+export function FittedGrid<T>({items,label,preferred=360,groups=false,aspectRatio=1,align="center",runtime,grid,onCellSize,render}:{items:readonly T[];label:string;preferred?:number|((width:number,height:number)=>number);groups?:boolean;aspectRatio?:number;align?:"start"|"center";runtime?:PlayRuntime;grid?:ReturnType<typeof fittedGridGeometry>;onCellSize?:(width:number,height:number)=>void;render:(item:T,index:number,total:number,width:number,size:number,height:number)=>ReactNode}){
  const count=items.length;
- const layout=useCallback((width:number,height:number)=>fittedGridGeometry(count,width,height,preferred,groups,aspectRatio),[count,preferred,groups,aspectRatio]);
+ const layout=useCallback((width:number,height:number)=>{
+  const limit=typeof preferred==='number'?preferred:preferred(width,height);
+  return fittedGridGeometry(count,width,height,limit,groups,aspectRatio);
+ },[count,preferred,groups,aspectRatio]);
  const {setElement,geometry:measured}=usePlayLayout(runtime,layout);
  const geometry=grid??measured;
  useLayoutEffect(()=>{if(geometry)onCellSize?.(geometry.width,geometry.height)},[geometry,onCellSize]);

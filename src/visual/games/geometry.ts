@@ -59,11 +59,10 @@ export function fittedGrid(count:number,width:number,height:number,preferred=360
  for(let proposed=1;proposed<=total;proposed++){const rows=Math.ceil(total/proposed),columns=Math.ceil(total/rows);let size=Math.min(preferred,w/columns,h/rows*(groups?1.35:aspectRatio));for(let n=0;n<12;n++){const gap=groups?12:cardGap(size);size=Math.min(preferred,(w-gap*(columns-1))/columns,(h-gap*(rows-1))/rows*(groups?1.35:aspectRatio));}const shape=(c:number,r:number)=>Math.abs(Math.log((c/r*(groups?1:1/aspectRatio))/(w/h)));if(size>best.size+1e-6||(Math.abs(size-best.size)<=1e-6&&shape(columns,rows)<shape(best.columns,best.rows)))best={columns,rows,size,gap:groups?12:cardGap(size)};}
  return {...best,size:Math.max(1,Math.floor(best.size*64)/64)};
 }
-export function sortingGroupMetrics(count:number,width:number,height:number,bankSize:number){
- const heading=height<180?44:64,available=Math.max(1,height-heading),preferred=Math.max(8,Math.min(200,bankSize*.78,(width-20)/2,available/2-4));
- const columns=Math.max(1,Math.floor((width-16+cardGap(preferred))/(preferred+cardGap(preferred))));
- const fit=fittedGrid(Math.max(count,columns*2),Math.max(1,width-18),available,preferred);
- return {size:Math.min(preferred,fit.size),height:Math.min(height,heading+Math.max(2,fit.rows)*(fit.size+fit.gap)-fit.gap)};
+/** Leave space for a second row and column in the measured area below the title. */
+export function sortingPlacedCardLimit(width:number,height:number,bankSize:number){
+ const limit=Math.min(200,bankSize*.78);
+ return Math.max(1,Math.min(limit,(Math.min(width,height)-cardGap(limit))/2));
 }
 export function fittedGridGeometry(count:number,width:number,height:number,preferred=360,groups=false,aspectRatio=1){
  const {columns,rows,size,gap}=fittedGrid(count,width,height,preferred,groups,aspectRatio);
