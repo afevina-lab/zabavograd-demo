@@ -1,6 +1,6 @@
 import {setDifficulty,initialSettings} from './browser-game-setup.mjs';
 import assert from 'node:assert/strict';
-async function drag(api,from,to){
+async function drag(api,from,to,scene){
  await api.evaluate('document.fonts.ready.then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))');
  const point=selector=>api.evaluate("(()=>{const b=document.querySelector("+JSON.stringify(selector)+").getBoundingClientRect();return {x:b.x+b.width/2,y:b.y+b.height/2}})()");
  const a=await point(from),b=await point(to);
@@ -10,7 +10,10 @@ async function drag(api,from,to){
  await mouse('mousePressed',a,1);
  for(let i=1;i<=8;i++)await mouse('mouseMoved',{x:a.x+(b.x-a.x)*i/8,y:a.y+(b.y-a.y)*i/8},1);
  console.log('Drag target',await hit(b),await api.evaluate("document.querySelector('[data-card-dragging]')?.className"));
+ const floating="document.querySelector("+JSON.stringify("[data-play-scene="+scene+"] [data-scene-drag-card]")+")";
+ if(scene)await api.until("(()=>{const e="+floating+";if(!e)return false;const r=e.getBoundingClientRect();return Math.abs(r.x+r.width/2-"+b.x+")<3&&Math.abs(r.y+r.height/2-"+b.y+")<3})()");
  await mouse('mouseReleased',b,0);
+ if(scene)await api.until('!'+floating);
 }
 async function chooseSample(api,label,kind='lexical'){
  const {cmd,evaluate,until}=api;
@@ -94,7 +97,13 @@ export async function verifyWordGames(api){
    await cmd('Input.dispatchKeyEvent',{type:'keyDown',...enter,text:'\r',unmodifiedText:'\r'});
    await cmd('Input.dispatchKeyEvent',{type:'keyUp',...enter});
    await until(target+".getAttribute('aria-selected')==='true'");
-   await drag(api,'.sudoku-choice',empty);
+   await evaluate("document.querySelector('.sudoku-choice').focus()");
+   await cmd('Input.dispatchKeyEvent',{type:'keyDown',...enter,text:'\r',unmodifiedText:'\r'});
+   await cmd('Input.dispatchKeyEvent',{type:'keyUp',...enter});
+   await until(target+".classList.contains('has-conflict')||"+target+".getAttribute('aria-label')!=="+JSON.stringify(before));
+   await evaluate("document.querySelector('.sudoku-clear').click()");
+   await until("!"+target+".classList.contains('has-conflict')&&"+target+".getAttribute('aria-label')==="+JSON.stringify(before));
+   await drag(api,'.sudoku-choice',empty,'sudoku');
    await until(target+".classList.contains('has-conflict')||"+target+".getAttribute('aria-label')!=="+JSON.stringify(before));
    await screenshot(game);continue;
   }
