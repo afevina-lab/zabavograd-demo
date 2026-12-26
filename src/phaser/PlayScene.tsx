@@ -1,10 +1,13 @@
 import {useEffect,useLayoutEffect,useRef,useState,type ReactNode} from 'react';
 import {createPortal} from 'react-dom';
+import {clientToBoard} from './boardGeometry.ts';
 
+export type SceneCardDrag={move:(x:number,y:number)=>void;end:()=>void};
 export type PlayRuntime={
  key:string;
  frame:(ms:number)=>void;
  dispatch:((command:()=>void)=>void)|null;
+ beginCardDrag?:(source:HTMLElement,x:number,y:number)=>SceneCardDrag;
 };
 export function usePlayScene(key:string,frame:(ms:number)=>void=()=>{}){
  const current=useRef<PlayRuntime>({key,frame,dispatch:null});
@@ -58,6 +61,7 @@ export function PlayScene({runtime,children}:{runtime:PlayRuntime;children:React
      const board=document.createElement('div');
      board.className='zg-play-content';
      const surface=this.add.dom(0,0,board).setOrigin(0);
+     const toBoard=(x:number,y:number)=>clientToBoard(board.getBoundingClientRect(),this.scale.width,this.scale.height,x,y);
      const size=()=>{
       board.style.width=this.scale.width+'px';
       board.style.height=this.scale.height+'px';
@@ -76,8 +80,8 @@ export function PlayScene({runtime,children}:{runtime:PlayRuntime;children:React
      });
      const ripple=(event:PointerEvent)=>{
       if(!motion||!(event.target as Element).closest('button:enabled,[data-card-drop-hover]'))return;
-      const rect=el.getBoundingClientRect();
-      const ring=this.add.circle(event.clientX-rect.left,event.clientY-rect.top,12).setStrokeStyle(3,0xffcf55);
+      const {x,y}=toBoard(event.clientX,event.clientY);
+      const ring=this.add.circle(x,y,12).setStrokeStyle(3,0xffcf55);
       for(let i=0;i<8;i++){
        const angle=i*Math.PI/4,distance=24+(i%3)*10;
        const spark=this.add.star(ring.x,ring.y,4,2,5,palette[i%palette.length]);
@@ -88,6 +92,28 @@ export function PlayScene({runtime,children}:{runtime:PlayRuntime;children:React
      board.addEventListener('pointerup',ripple,true);
      this.events.on('play-command',(apply:()=>void)=>apply());
      runtime.dispatch=apply=>{this.events.emit('play-command',apply)};
+     runtime.beginCardDrag=(source,x,y)=>{
+      const rect=source.getBoundingClientRect(),corner=toBoard(rect.left,rect.top),opposite=toBoard(rect.right,rect.bottom);
+      const grip=toBoard(x,y);
+      const clone=source.cloneNode(true) as HTMLElement;
+      clone.removeAttribute('data-match-card');
+      clone.setAttribute('aria-hidden','true');
+      clone.inert=true;
+      clone.dataset.sceneDragCard='true';
+      Object.assign(clone.style,{width:(opposite.x-corner.x)+'px',height:(opposite.y-corner.y)+'px',boxSizing:'border-box',margin:'0',transition:'none',animation:'none'});
+      const floating=this.add.dom(corner.x,corner.y,clone).setOrigin(0).setDepth(10);
+      floating.pointerEvents='none';
+      let pointerX=x,pointerY=y;
+      const position=()=>{
+       const point=toBoard(pointerX,pointerY);
+       floating.setPosition(point.x-(grip.x-corner.x),point.y-(grip.y-corner.y));
+      };
+      this.events.on('postupdate',position);
+      return {
+       move:(nextX,nextY)=>{pointerX=nextX;pointerY=nextY;position()},
+       end:()=>{this.events.off('postupdate',position);if(floating.scene)floating.destroy()}
+      };
+     };
      this.events.once('shutdown',()=>{
       this.scale.off('resize',size);board.removeEventListener('pointerup',ripple,true);
      });
@@ -100,7 +126,7 @@ export function PlayScene({runtime,children}:{runtime:PlayRuntime;children:React
    game=new Game({type:CANVAS,parent:el,width:Math.max(1,el.clientWidth),height:Math.max(1,el.clientHeight),
     transparent:true,scale:{mode:Scale.RESIZE},dom:{createContainer:true},audio:{noAudio:true},scene:[new Board()]});
   });
-  return ()=>{disposed=true;runtime.dispatch=null;game?.destroy(true)};
+  return ()=>{disposed=true;runtime.dispatch=null;runtime.beginCardDrag=undefined;game?.destroy(true)};
  },[runtime]);
  return <div ref={host} className="zg-play-scene" data-play-scene={runtime.key}>{root&&createPortal(children,root)}</div>;
 }

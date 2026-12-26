@@ -41,7 +41,11 @@ test('empty and opaque full-canvas images cannot become rectangular shadows',()=
 
 
 import {matchingLayout} from '../src/matching-layout.ts';
-import {boardRectContains,matchingGroupLayout} from '../src/phaser/boardGeometry.ts';
+import {boardRectContains,clientToBoard,matchingGroupLayout} from '../src/phaser/boardGeometry.ts';
+test('drag coordinates follow the board after changing its size and origin',()=>{
+ assert.deepEqual(clientToBoard({left:40,top:50,width:300,height:180},600,360,190,140),{x:300,y:180});
+ assert.deepEqual(clientToBoard({left:65,top:65,width:250,height:150},600,360,190,140),{x:300,y:180});
+});
 test('matching drop bounds include the leading edge and exclude adjoining cells',()=>{
  const group={left:24,top:40,width:100,height:80};
  assert(boardRectContains(group,24,40));

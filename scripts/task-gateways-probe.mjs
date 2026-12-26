@@ -253,17 +253,31 @@ export async function verifyTaskGateways(api){
  await evaluate(placedRiddleAnswer+'.click()');
  await until('!!'+answer+'&&'+group+".hasAttribute('data-match-drop-ready')");
  const center=expression=>evaluate("(()=>{const r="+expression+".getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()");
- const from=await center(answer),to=await center(group+".querySelector('.matching-response-slot')");
+ const targetSlot=group+".querySelector('.matching-response-slot')";
+ const from=await center(answer),to=await center(targetSlot);
+ const viewport=await evaluate('({width:innerWidth,height:innerHeight,deviceScaleFactor:1,mobile:false})');
+ const floating="document.querySelector('[data-play-scene=matching] [data-scene-drag-card]')";
+ const follows=point=>"(()=>{const e="+floating+";if(!e)return false;const r=e.getBoundingClientRect();return Math.abs(r.x+r.width/2-"+point.x+")<3&&Math.abs(r.y+r.height/2-"+point.y+")<3})()";
  await cmd('Emulation.setTouchEmulationEnabled',{enabled:true});
  try{
   await cmd('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[from]});
   await cmd('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:(from.x+to.x)/2,y:(from.y+to.y)/2}]});
   await cmd('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[to]});
   await until(group+".hasAttribute('data-card-drop-hover')");
+  await until(follows(to));
+  await cmd('Emulation.setDeviceMetricsOverride',{...viewport,width:viewport.width-120});
+  await until('innerWidth==='+String(viewport.width-120));
+  await until(follows(to));
+  const resizedTarget=await center(targetSlot);
+  await cmd('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[resizedTarget]});
+  await until(follows(resizedTarget));
+  await until(group+".hasAttribute('data-card-drop-hover')");
   await cmd('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
   await until('!!'+placedRiddleAnswer+"?.querySelector('[data-material-unit=word]')");
+  await until('!'+floating);
   assert(!await evaluate(group+".hasAttribute('data-card-drop-hover')"),'Drop highlight must clear after release');
  }finally{
+  await cmd('Emulation.setDeviceMetricsOverride',viewport);
   await cmd('Emulation.setTouchEmulationEnabled',{enabled:false});
  }
 

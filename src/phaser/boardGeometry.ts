@@ -2,6 +2,9 @@
 export function boardRectContains(rect:{left:number;top:number;width:number;height:number},x:number,y:number){
  return x>=rect.left&&x<rect.left+rect.width&&y>=rect.top&&y<rect.top+rect.height;
 }
+export function clientToBoard(rect:{left:number;top:number;width:number;height:number},width:number,height:number,x:number,y:number){
+ return {x:(x-rect.left)*width/(rect.width||1),y:(y-rect.top)*height/(rect.height||1)};
+}
 
 export function boardGrid(width:number,height:number,columns:number,rows:number,gap=0){
  const cellWidth=Math.max(0,(width-gap*(columns-1))/columns);

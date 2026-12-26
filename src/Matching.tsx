@@ -59,7 +59,7 @@ function artwork(e:MatchElement){if(e.word.exercise)return <ExerciseFace word={e
 function card(e:MatchElement,isPlaced=false){return <CardButton surface={surfaceForWord(e.word,e.appearance!=='word')} feedback={verdict[e.id]===false?"wrong":verdict[e.id]===true?"correct":"idle"} type="button" key={e.id} aria-pressed={selected===e.id} data-match-card={e.id} disabled={paused||finished||!!limits.lost} className={'matching-card '+(e.appearance==='word'?'matching-word-card ':'')+(selected===e.id?'chosen ':'')+(verdict[e.id]===false?'verdict-bad':verdict[e.id]===true?'verdict-good':'')} aria-label={isDerivedFormat(e.appearance)?formatLabel(e.appearance):e.word.label} onClick={()=>{if(drag.suppressClick())return;if(isPlaced)remove(e.id);else setSelected(e.id)}} onPointerDown={event=>{
   if(isPlaced)return;
   const board=event.currentTarget.closest<HTMLElement>('.v-matching-layout');
-  if(board)drag.begin(event,(x,y)=>matchingDropTarget(board,x,y),target=>place(e.id,target.dataset.matchGroup!));
+  if(board)drag.begin(event,(x,y)=>matchingDropTarget(board,x,y),target=>place(e.id,target.dataset.matchGroup!),controller.runtime.beginCardDrag);
  }} draggable={false}>{artwork(e)}</CardButton>;}
 return <GameScreen theme={theme} active={session.length>0} >
  {roundPlan.confirmation}{!session.length?<GameSettings game="matching" context={controller}/>:<section className="v-play-area play-area"><GameToolbar tip={'Выбери одно задание. Сравни с ним варианты по очереди и найди пару.'} help={!paused&&!finished&&!limits.lost?{...limits.help,quantity:controller.quantity,
