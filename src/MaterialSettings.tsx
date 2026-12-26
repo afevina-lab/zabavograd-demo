@@ -68,6 +68,6 @@ function MaterialFields({game='memory',groupIndex=0,conditionTarget=true,words,f
    {picker.suggestions.map(n=><button type="button" className="v-outline-option" key={n.id} onClick={()=>picker.open(add,n.id)}>{n.title}</button>)}
   </div>
   {editing!==null&&l.additional?.[editing]&&<div className="v-material-rule-group">{renderRule('additional',l.additional[editing],editing)}</div>}
-  {picker.exclusions??<MaterialExclusions words={words} rules={l.exclusions??[]} change={exclusions=>setL({...l,exclusions})} legacy={(r,i)=>renderRule('exclusions',r,i)}/>}
+  {picker.exclusions??<MaterialExclusions words={words} rules={l.exclusions??[]} change={exclusions=>setL({...l,exclusions})} legacy={(r,i)=>renderRule('exclusions',r,i)} topicOnly={l.mode==='reading'&&!!readingUnits&&readingUnits.value!=='basic'}/>}
  </div>,picker.host)}
 </>}</div>}

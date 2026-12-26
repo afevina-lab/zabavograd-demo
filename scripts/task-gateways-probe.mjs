@@ -133,6 +133,30 @@ export async function verifyTaskGateways(api){
     await evaluate("(()=>{const e="+unitPicker+";e.value="+JSON.stringify(unit)+";e.dispatchEvent(new Event('change',{bubbles:true}))})()");
     await until("document.querySelectorAll('[data-sample=transformations] [data-material-unit="+unit+"]').length>=2",45000);
    }
+   const exclusionChoice=label=>"([...document.querySelectorAll('.v-exclusions .v-rule-choices > button')].find(e=>e.textContent=== "+JSON.stringify(label)+"))";
+   for(const label of ['Буквы','Звуки','Слоговая структура']){
+    const choice=exclusionChoice(label);
+    await until(choice+"?.getAttribute('aria-disabled')==='true'");
+    await evaluate(choice+'.click()');
+    assert.equal(await evaluate(choice+".getAttribute('aria-expanded')"),'false');
+   }
+   await evaluate(exclusionChoice('Лексические темы')+'.click()');
+   const selectExcludedTopic=async label=>{
+    await evaluate("document.querySelector('.v-exclusions button[aria-label=\"Уточнить лексические темы\"]').click()");
+    const rootInput='.v-exclusions input[aria-label="Выбрать весь раздел: '+label+'"]';
+    await until('!!document.querySelector('+JSON.stringify(rootInput)+')');
+    await evaluate('document.querySelector('+JSON.stringify(rootInput)+').click()');
+    await evaluate("[...document.querySelectorAll('.v-exclusions .v-inline-topic-picker button')].find(e=>e.textContent==='Готово').click()");
+   };
+   await selectExcludedTopic('Действия');
+   await until("document.querySelector('.transformation-setup')?.textContent.includes('Нет подходящего материала')",45000);
+   assert(await evaluate("document.querySelector('[data-size=launch]').disabled"));
+   const chips=".v-exclusions .v-rule-remove";
+   assert(await evaluate("document.querySelectorAll("+JSON.stringify(chips)+").length>0"));
+   await evaluate("[...document.querySelectorAll('.v-exclusions .v-exclusion-list button')].find(e=>e.textContent==='Очистить').click()");
+   await selectExcludedTopic('Человек');
+   await until("document.querySelectorAll('[data-sample=transformations] [data-material-unit=sentence]').length>=2",45000);
+   assert(await evaluate("document.querySelectorAll("+JSON.stringify(chips)+").length>0"));
    await evaluate("(()=>{const label=[...document.querySelectorAll('label')].find(e=>e.textContent.trim()==='Перемешивать карточки');const input=label?.querySelector('input');if(input?.checked)input.click()})()");
    const launch="document.querySelector('[data-size=launch]:enabled')";
    await until('!!'+launch);
