@@ -149,7 +149,7 @@ export async function verifyTaskGateways(api){
     await evaluate("[...document.querySelectorAll('.v-exclusions .v-inline-topic-picker button')].find(e=>e.textContent==='Готово').click()");
    };
    await selectExcludedTopic('Действия');
-   await until("document.querySelector('.transformation-setup')?.textContent.includes('Нет подходящего материала')",45000);
+   await until("document.querySelector('.v-settings-footer [data-setup-section=preview] [role=status]')?.textContent.startsWith('Нет подходящего материала')",45000);
    assert(await evaluate("document.querySelector('[data-size=launch]').disabled"));
    const chips=".v-exclusions .v-rule-remove";
    assert(await evaluate("document.querySelectorAll("+JSON.stringify(chips)+").length>0"));
