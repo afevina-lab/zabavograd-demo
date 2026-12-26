@@ -1,5 +1,5 @@
 {
-  "source_commit": "95f5e4972320e7a61046b116231c0d3c25f7b5df",
+  "source_commit": "d075fca29658822b3dbf0b7e6fd6d698fd4db05e",
   "kind": "ui",
   "builds": 1,
   "library_checks": 0,
@@ -12,7 +12,7 @@
     "preview/library-workshop/index.html": "9e8315a1c397defee6a327cd84a6dc516c4686b7846b675ea4358e7115cc0a66",
     "preview/library-workshop/workshop.mjs": "4c05742468de434a5aa97ed9f32b44056f582fe9f1d980f457a725f92518e33a",
     "preview/library-workshop/speech-workshop.mjs": "c26ffd888611706362c25b37aecddddbce1aa3250610dfc9ae0eef843010296d",
-    "preview/library-workshop/speech-worker.js": "859be578eb54bfb0d0197a3e2882b174d2b8b9de5a368bbff202e96ed3169abc"
+    "preview/library-workshop/speech-worker.js": "1f8766e2d57317436937f3bd3d0a0c8deb5db710d9f431dc487f78f21a759f5f"
   },
   "image_sha256": {},
   "removed_public": []

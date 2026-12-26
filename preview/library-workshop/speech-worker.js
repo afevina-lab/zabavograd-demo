@@ -619,93 +619,93 @@ function _(e, t, r) {
 		yield* r(0, [], !1);
 	}
 	return { generate(e) {
-		let t = Math.max(0, Math.min(200, Math.floor(e.limit ?? 20))), n = Math.max(0, Math.min(2e4, Math.floor(e.maxAttempts ?? Math.max(500, t * 50)))), r = new Set(e.anchorIds || []), i = new Set((e.excludeSounds || []).map(s)), a = [...new Set([...e.targetSounds || [], ...e.targetSound ? [e.targetSound] : []].map(s))], c = (e.targetLetters || []).map(o), l = (e.excludeLetters || []).map(o), u = new Set((e.allowedLetters || []).map(o)), d = a.length > 0 || c.length > 0, f = d || e.diverse, p = {}, m = Symbol("speech work limit"), h = 0, v = !1, y = Math.max(1e3, Math.min(2e6, Math.floor(e.maxWork ?? Math.max(5e4, n * 50)))), b = (t, n = 1) => {
-			if (e.diagnose && (p[t] = (p[t] || 0) + n), h += n, h > y) throw v = !0, m;
-		}, x = [], S = /* @__PURE__ */ new Set(), C = /* @__PURE__ */ new Map(), w = 0, T = (e.seed ?? 0) | 0, E = () => (T = Math.imul(T, 1664525) + 1013904223 | 0, (T >>> 0) / 4294967296), D = Math.max(2, e.minWords ?? 2), O = Math.max(D, e.maxWords ?? 12), k = (t, n) => !t.length || (e.allTargets ? t.every(n) : t.some(n));
+		let t = Math.max(0, Math.min(200, Math.floor(e.limit ?? 20))), n = Math.max(0, Math.min(2e4, Math.floor(e.maxAttempts ?? Math.max(500, t * 50)))), r = new Set(e.anchorIds || []), i = new Set((e.excludeSounds || []).map(s)), a = new Set(e.excludedEntryIds), c = [...new Set([...e.targetSounds || [], ...e.targetSound ? [e.targetSound] : []].map(s))], l = (e.targetLetters || []).map(o), u = (e.excludeLetters || []).map(o), d = new Set((e.allowedLetters || []).map(o)), f = c.length > 0 || l.length > 0, p = f || e.diverse, m = {}, h = Symbol("speech work limit"), v = 0, y = !1, b = Math.max(1e3, Math.min(2e6, Math.floor(e.maxWork ?? Math.max(5e4, n * 50)))), x = (t, n = 1) => {
+			if (e.diagnose && (m[t] = (m[t] || 0) + n), v += n, v > b) throw y = !0, h;
+		}, S = [], C = /* @__PURE__ */ new Set(), w = /* @__PURE__ */ new Map(), T = 0, E = (e.seed ?? 0) | 0, D = () => (E = Math.imul(E, 1664525) + 1013904223 | 0, (E >>> 0) / 4294967296), O = Math.max(2, e.minWords ?? 2), k = Math.max(O, e.maxWords ?? 12), A = (t, n) => !t.length || (e.allTargets ? t.every(n) : t.some(n));
 		if (!t || !n) return {
-			items: x,
-			attempts: w,
+			items: S,
+			attempts: T,
 			shortfall: t
 		};
-		let A = L(e);
+		let j = L(e);
 		try {
-			outer: for (let s of R(e.kind, e.seed ?? 0, e, b)) if (!s) {
-				if (b("missing_form_or_incompatible_candidate"), ++w >= n) break;
-			} else if (!A.possible(I(A.sum(s.tokens), A.timeGain(s.tense)))) b("candidate_density_bound_pruned");
-			else for (let p of z(s, e)) {
-				w++;
-				let s = p.tokens.flatMap((e) => e.label.trim().split(/\s+/).filter(Boolean).map((t) => ({
+			outer: for (let s of R(e.kind, e.seed ?? 0, e, x)) if (!s) {
+				if (x("missing_form_or_incompatible_candidate"), ++T >= n) break;
+			} else if (!j.possible(I(j.sum(s.tokens), j.timeGain(s.tense)))) x("candidate_density_bound_pruned");
+			else for (let m of z(s, e)) {
+				T++;
+				let s = m.tokens.flatMap((e) => e.label.trim().split(/\s+/).filter(Boolean).map((t) => ({
 					label: t,
 					t: e
-				}))), m = o(p.text), h = s.length, g = s.filter((e) => e.t.role !== "preposition"), v = s.filter((e) => e.t.role === "preposition"), y = g.length, T = !r.size || p.tokens.some((e) => r.has(e.entryId)), A = (i.size === 0 || p.tokens.every((e) => e.phonemes?.length)) && p.tokens.every((e) => !e.phonemes?.some((e) => i.has(e))), j = (t, n) => t.label === t.t.label && !(!t.t.phonemes?.includes(n) || !t.t.eligibleSounds?.includes(n) || e.soundPosition && !t.t.sounds?.[n]?.some((t) => t.eligibility === "eligible" && t.position === e.soundPosition)), M = a.length ? g.filter((e) => a.some((t) => j(e, t))).length : void 0, N = c.length ? g.filter((e) => c.some((t) => o(e.label).includes(t))).length : void 0, P = a.length ? v.filter((e) => a.some((t) => j(e, t))).length : void 0, F = c.length ? v.filter((e) => c.some((t) => o(e.label).includes(t))).length : void 0, I = (P ?? 0) + (F ?? 0), L = k(a, (e) => s.some((t) => j(t, e))) && (M === void 0 || y > 0 && 10 * M >= 7 * y), R = k(c, (e) => s.some((t) => o(t.label).includes(e))) && (N === void 0 || y > 0 && 10 * N >= 7 * y) && !l.some((e) => s.some((t) => o(t.label).includes(e))) && (!u.size || s.every((e) => [...o(e.label)].filter((e) => /[а-яё]/u.test(e)).every((e) => u.has(e)))), z = d ? Math.min(M === void 0 ? 1 : M / Math.max(1, y), N === void 0 ? 1 : N / Math.max(1, y)) : 0, B = p.tokens.filter((e) => ![
+				}))), h = o(m.text), g = s.length, v = s.filter((e) => e.t.role !== "preposition"), y = s.filter((e) => e.t.role === "preposition"), b = v.length, E = !r.size || m.tokens.some((e) => r.has(e.entryId)), j = !a.size || m.tokens.every((e) => !a.has(e.entryId)), M = (i.size === 0 || m.tokens.every((e) => e.phonemes?.length)) && m.tokens.every((e) => !e.phonemes?.some((e) => i.has(e))), N = (t, n) => t.label === t.t.label && !(!t.t.phonemes?.includes(n) || !t.t.eligibleSounds?.includes(n) || e.soundPosition && !t.t.sounds?.[n]?.some((t) => t.eligibility === "eligible" && t.position === e.soundPosition)), P = c.length ? v.filter((e) => c.some((t) => N(e, t))).length : void 0, F = l.length ? v.filter((e) => l.some((t) => o(e.label).includes(t))).length : void 0, I = c.length ? y.filter((e) => c.some((t) => N(e, t))).length : void 0, L = l.length ? y.filter((e) => l.some((t) => o(e.label).includes(t))).length : void 0, R = (I ?? 0) + (L ?? 0), z = A(c, (e) => s.some((t) => N(t, e))) && (P === void 0 || b > 0 && 10 * P >= 7 * b), B = A(l, (e) => s.some((t) => o(t.label).includes(e))) && (F === void 0 || b > 0 && 10 * F >= 7 * b) && !u.some((e) => s.some((t) => o(t.label).includes(e))) && (!d.size || s.every((e) => [...o(e.label)].filter((e) => /[а-яё]/u.test(e)).every((e) => d.has(e)))), V = f ? Math.min(P === void 0 ? 1 : P / Math.max(1, b), F === void 0 ? 1 : F / Math.max(1, b)) : 0, H = m.tokens.filter((e) => ![
 					"preposition",
 					"verb",
 					"attribute"
-				].includes(e.role)).map((e) => _.get(e.entryId)), V = (t) => !!t?.categories?.some((t) => t === e.category || t.startsWith(e.category + "/")), H = !e.category || (e.categoryScope === "all" ? B.length > 0 && B.every(V) : B.some(V)), U = e.maxAge === void 0 || p.tokens.filter((e) => e.role !== "preposition").every((t) => {
+				].includes(e.role)).map((e) => _.get(e.entryId)), U = (t) => !!t?.categories?.some((t) => t === e.category || t.startsWith(e.category + "/")), W = !e.category || (e.categoryScope === "all" ? H.length > 0 && H.every(U) : H.some(U)), G = e.maxAge === void 0 || m.tokens.filter((e) => e.role !== "preposition").every((t) => {
 					let n = _.get(t.entryId), r = n?.formMaterials?.[t.label]?.acquisitionAge ?? n?.acquisitionAge;
 					return typeof r == "number" && r <= e.maxAge;
 				});
-				if (b("surface_candidates"), h < D || h > O ? b("length_rejected") : T ? A ? L ? R ? !H || !U ? b("category_or_age_rejected") : S.has(m) ? b("duplicate_surface") : b("passes_filters_before_model_selection") : b("letter_rejected") : b("target_sound_density_rejected") : b("excluded_or_unknown_phonetics") : b("anchor_rejected"), (!e.modelIds?.length || e.modelIds.includes(p.model || "frame")) && h >= D && h <= O && T && A && L && R && H && U && !S.has(m)) {
-					S.add(m);
-					let e = d ? {
-						...p,
+				if (x("surface_candidates"), g < O || g > k ? x("length_rejected") : E ? j ? M ? z ? B ? !W || !G ? x("category_or_age_rejected") : C.has(h) ? x("duplicate_surface") : x("passes_filters_before_model_selection") : x("letter_rejected") : x("target_sound_density_rejected") : x("excluded_or_unknown_phonetics") : x("entry_exclusion_rejected") : x("anchor_rejected"), (!e.modelIds?.length || e.modelIds.includes(m.model || "frame")) && g >= O && g <= k && E && j && M && z && B && W && G && !C.has(h)) {
+					C.add(h);
+					let e = f ? {
+						...m,
 						coverage: {
-							words: y,
-							...M === void 0 ? {} : { sounds: M },
-							...N === void 0 ? {} : { letters: N },
-							...v.length ? {
-								prepositions: v.length,
-								...P === void 0 ? {} : { prepositionSounds: P },
-								...F === void 0 ? {} : { prepositionLetters: F }
+							words: b,
+							...P === void 0 ? {} : { sounds: P },
+							...F === void 0 ? {} : { letters: F },
+							...y.length ? {
+								prepositions: y.length,
+								...I === void 0 ? {} : { prepositionSounds: I },
+								...L === void 0 ? {} : { prepositionLetters: L }
 							} : {}
 						}
-					} : p;
-					if (!f) x.push(e);
+					} : m;
+					if (!p) S.push(e);
 					else {
-						let n = +!!p.tokens.some((e) => {
+						let n = +!!m.tokens.some((e) => {
 							let t = _.get(e.entryId)?.speechName;
 							return t && t.style !== "short";
-						}), r = z + "|" + I + "|" + n + "|" + (p.tokens.find((e) => e.role === "verb")?.entryId || "nominal") + "|" + (p.frameId || p.model || "other") + "|" + (p.tense || "none"), i = C.get(r) || {
+						}), r = V + "|" + R + "|" + n + "|" + (m.tokens.find((e) => e.role === "verb")?.entryId || "nominal") + "|" + (m.frameId || m.model || "other") + "|" + (m.tense || "none"), i = w.get(r) || {
 							items: [],
 							count: 0,
-							score: z,
-							bonus: I,
+							score: V,
+							bonus: R,
 							nameStyle: n
 						};
 						if (i.count++, i.items.length < t) i.items.push(e);
 						else {
-							let n = Math.floor(E() * i.count);
+							let n = Math.floor(D() * i.count);
 							n < t && (i.items[n] = e);
 						}
-						C.set(r, i);
+						w.set(r, i);
 					}
 				}
-				if (!f && x.length >= t || w >= n) break outer;
+				if (!p && S.length >= t || T >= n) break outer;
 			}
 		} catch (e) {
-			if (e !== m) throw e;
+			if (e !== h) throw e;
 		}
-		if (f) {
-			let n = [...new Map([...C.values()].map((e) => [e.score + "|" + e.bonus + "|" + e.nameStyle, {
+		if (p) {
+			let n = [...new Map([...w.values()].map((e) => [e.score + "|" + e.bonus + "|" + e.nameStyle, {
 				score: e.score,
 				bonus: e.bonus,
 				nameStyle: e.nameStyle
 			}])).values()].sort((e, t) => t.score - e.score || t.bonus - e.bonus || e.nameStyle - t.nameStyle);
 			for (let { score: r, bonus: i, nameStyle: a } of n) {
-				let n = g([...C.values()].filter((e) => e.score === r && e.bonus === i && e.nameStyle === a), e.seed ?? 0).map((t) => g(t.items, e.seed ?? 0));
-				for (let e = 0; x.length < t && n.some((t) => e < t.length); e++) for (let r of n) if (e < r.length && x.push(r[e]), x.length >= t) break;
-				if (x.length >= t) break;
+				let n = g([...w.values()].filter((e) => e.score === r && e.bonus === i && e.nameStyle === a), e.seed ?? 0).map((t) => g(t.items, e.seed ?? 0));
+				for (let e = 0; S.length < t && n.some((t) => e < t.length); e++) for (let r of n) if (e < r.length && S.push(r[e]), S.length >= t) break;
+				if (S.length >= t) break;
 			}
 		}
 		return {
-			items: x,
-			attempts: w,
-			shortfall: t - x.length,
+			items: S,
+			attempts: T,
+			shortfall: t - S.length,
 			...e.diagnose ? { diagnostics: {
-				...p,
-				budget_exhausted: Number(w >= n),
-				work_units: h,
-				work_budget_exhausted: Number(v)
+				...m,
+				budget_exhausted: Number(T >= n),
+				work_units: v,
+				work_budget_exhausted: Number(y)
 			} } : {}
 		};
 	} };
