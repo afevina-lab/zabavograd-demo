@@ -41,7 +41,16 @@ test('empty and opaque full-canvas images cannot become rectangular shadows',()=
 
 
 import {matchingLayout} from '../src/matching-layout.ts';
-import {matchingGroupLayout} from '../src/phaser/boardGeometry.ts';
+import {boardRectContains,matchingGroupLayout} from '../src/phaser/boardGeometry.ts';
+test('matching drop bounds include the leading edge and exclude adjoining cells',()=>{
+ const group={left:24,top:40,width:100,height:80};
+ assert(boardRectContains(group,24,40));
+ assert(boardRectContains(group,123.9,119.9));
+ assert(!boardRectContains(group,124,80));
+ assert(!boardRectContains(group,60,120));
+ assert(!boardRectContains(group,23.9,80));
+ assert(!boardRectContains({...group,width:0},24,40));
+});
 test('Portrait matching keeps the shared bank below the groups',()=>{
  for(const count of [2,4,8])assert.equal(matchingLayout(390,760,count).direction,'column');
 });

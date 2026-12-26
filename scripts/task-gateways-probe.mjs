@@ -247,7 +247,25 @@ export async function verifyTaskGateways(api){
  await evaluate(answer+'.click()');
  await until('!!'+group+".querySelector('.matching-response-slot button:enabled')");
  await evaluate(group+".querySelector('.matching-response-slot button').click()");
- await until('!!'+group+".querySelector('.matching-response-slot [data-match-card] [data-material-unit=word]')");
+ const placedRiddleAnswer=group+".querySelector('.matching-response-slot [data-match-card]')";
+ await until('!!'+placedRiddleAnswer+"?.querySelector('[data-material-unit=word]')");
+ assert(!await evaluate(group+".hasAttribute('data-match-drop-ready')"),'A filled riddle group is not a drop target');
+ await evaluate(placedRiddleAnswer+'.click()');
+ await until('!!'+answer+'&&'+group+".hasAttribute('data-match-drop-ready')");
+ const center=expression=>evaluate("(()=>{const r="+expression+".getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()");
+ const from=await center(answer),to=await center(group+".querySelector('.matching-response-slot')");
+ await cmd('Emulation.setTouchEmulationEnabled',{enabled:true});
+ try{
+  await cmd('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[from]});
+  await cmd('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:(from.x+to.x)/2,y:(from.y+to.y)/2}]});
+  await cmd('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[to]});
+  await until(group+".hasAttribute('data-card-drop-hover')");
+  await cmd('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  await until('!!'+placedRiddleAnswer+"?.querySelector('[data-material-unit=word]')");
+  assert(!await evaluate(group+".hasAttribute('data-card-drop-hover')"),'Drop highlight must clear after release');
+ }finally{
+  await cmd('Emulation.setTouchEmulationEnabled',{enabled:false});
+ }
 
  // Production path: choose an existing perception gateway, change the actual
  // shared face, wait for prepared material, then verify the exact same artwork

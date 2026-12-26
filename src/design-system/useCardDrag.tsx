@@ -4,13 +4,14 @@ import {useEffect,useRef,type PointerEvent as ReactPointerEvent} from 'react';
 export function useCardDrag(disabled:boolean){
  const active=useRef<(()=>void)|null>(null),suppressUntil=useRef(0);
  useEffect(()=>{if(disabled)active.current?.();return()=>active.current?.()},[disabled]);
- function begin(event:ReactPointerEvent<HTMLElement>,selector:string,onDrop:(target:HTMLElement,event:PointerEvent)=>void){
+ function begin(event:ReactPointerEvent<HTMLElement>,targetAt:string|((x:number,y:number)=>HTMLElement|null),onDrop:(target:HTMLElement,event:PointerEvent)=>void){
   if(disabled||event.button!==0||!event.isPrimary)return;
   active.current?.();
   const el=event.currentTarget,rect=el.getBoundingClientRect(),x=event.clientX,y=event.clientY,previous=el.style.cssText;
   let moved=false,ended=false,frame=0;let placeholder:HTMLElement|null=null,highlight:HTMLElement|null=null;let pointerX=x,pointerY=y,offsetX=0,offsetY=0;
   const scrollArea=el.closest<HTMLElement>('.stage');
-  const indicate=()=>{const target=document.elementFromPoint(pointerX,pointerY)?.closest<HTMLElement>(selector)||null;if(target!==highlight){highlight?.removeAttribute('data-card-drop-hover');highlight=target;highlight?.setAttribute('data-card-drop-hover','true')}};
+  const resolveTarget=(x:number,y:number)=>typeof targetAt==='string'?document.elementFromPoint(x,y)?.closest<HTMLElement>(targetAt)??null:targetAt(x,y);
+  const indicate=()=>{const target=resolveTarget(pointerX,pointerY);if(target!==highlight){highlight?.removeAttribute('data-card-drop-hover');highlight=target;highlight?.setAttribute('data-card-drop-hover','true')}};
   const scroll=()=>{if(ended||!moved)return;if(scrollArea){const r=scrollArea.getBoundingClientRect();if(pointerX>=r.left&&pointerX<=r.right&&pointerY>=r.top&&pointerY<=r.bottom){const dy=pointerY<r.top+48?-6:pointerY>r.bottom-48?6:0;if(dy)scrollArea.scrollTop+=dy;}}indicate();frame=requestAnimationFrame(scroll)};
   el.setPointerCapture(event.pointerId);
   const move=(ev:PointerEvent)=>{
@@ -37,7 +38,7 @@ export function useCardDrag(disabled:boolean){
    if(moved)suppressUntil.current=performance.now()+250;
    active.current=null;
   };
-  const end=(ev:PointerEvent)=>{if(ev.pointerId!==event.pointerId)return;const target=moved?document.elementFromPoint(ev.clientX,ev.clientY)?.closest<HTMLElement>(selector):null;cleanup();if(target)onDrop(target,ev)};
+  const end=(ev:PointerEvent)=>{if(ev.pointerId!==event.pointerId)return;const target=moved?resolveTarget(ev.clientX,ev.clientY):null;cleanup();if(target)onDrop(target,ev)};
   const cancel=()=>cleanup();
   const escape=(event:KeyboardEvent)=>{if(event.key==='Escape'){event.preventDefault();cleanup()}};
   document.addEventListener('keydown',escape);

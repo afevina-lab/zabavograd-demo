@@ -22,3 +22,5 @@
 .matching-response-slot{display:flex;justify-content:center;align-items:center;width:100%;min-width:0;min-height:0}
 .matching-response-slot>.v-card-slot{width:100%;height:100%;min-width:0;min-height:0}
 .v-matching-group>.matching-anchor{flex:none}
+.v-matching-bank [data-match-card]{touch-action:none}
+.v-matching-group[data-card-drop-hover] .matching-response-slots{outline:2px solid var(--ui-accent);outline-offset:2px}
