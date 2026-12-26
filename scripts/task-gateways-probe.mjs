@@ -149,8 +149,10 @@ export async function verifyTaskGateways(api){
     await evaluate("[...document.querySelectorAll('.v-exclusions .v-inline-topic-picker button')].find(e=>e.textContent==='Готово').click()");
    };
    await selectExcludedTopic('Действия');
-   await until("document.querySelector('.v-settings-footer [data-setup-section=preview] [role=status]')?.textContent.startsWith('Нет подходящего материала')",45000);
+   const emptyNotice='Нет подходящего материала. Измените учебную задачу или условия.';
+   await until("document.body.innerText.includes("+JSON.stringify(emptyNotice)+")",45000);
    assert(await evaluate("document.querySelector('[data-size=launch]').disabled"));
+   assert.equal(await evaluate("document.querySelectorAll('[data-sample=transformations] [data-material-unit=sentence]').length"),0,'An empty result must clear the sentence preview');
    const chips=".v-exclusions .v-rule-remove";
    assert(await evaluate("document.querySelectorAll("+JSON.stringify(chips)+").length>0"));
    await evaluate("[...document.querySelectorAll('.v-exclusions .v-exclusion-list button')].find(e=>e.textContent==='Очистить').click()");
