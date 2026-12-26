@@ -298,8 +298,16 @@ export async function verifyTaskGateways(api){
  await until(responseWord+"?.getAttribute('aria-disabled')==='false'");
  await evaluate(responseWord+'.click()');
  const launchRiddles="document.querySelector('[data-size=launch]:enabled')";
- const renderedPair=await until("(()=>{const faces=[...document.querySelectorAll("+JSON.stringify(riddlePreview)+")];return "+launchRiddles+"&&faces[0]?.dataset.materialUnit==='riddle'&&faces[1]?.dataset.materialUnit==='word'?faces.map(e=>e.textContent.trim()):null})()",45000);
- await evaluate(launchRiddles+'.click()');
+ // Read the displayed pair and click in the same browser task. The prepared
+ // sample can be replaced while the runtime finishes loading its sections.
+ const renderedPair=await until(`(()=>{
+  const launch=${launchRiddles};
+  const faces=[...document.querySelectorAll(${JSON.stringify(riddlePreview)})];
+  if(!launch||faces[0]?.dataset.materialUnit!=='riddle'||faces[1]?.dataset.materialUnit!=='word')return null;
+  const pair=faces.map(e=>e.textContent.trim());
+  launch.click();
+  return pair;
+ })()`,45000);
  const group="([...document.querySelectorAll('[data-match-group]')].find(e=>e.querySelector('[data-material-unit=riddle]')?.textContent.trim()==="+JSON.stringify(renderedPair[0])+"))";
  const answer="([...document.querySelectorAll('.v-matching-bank [data-match-card]')].find(e=>e.querySelector('[data-material-unit=word]')?.textContent.trim()==="+JSON.stringify(renderedPair[1])+"))";
  await until('!!'+group+'&&!!'+answer);
