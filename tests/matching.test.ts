@@ -40,7 +40,8 @@ test('empty and opaque full-canvas images cannot become rectangular shadows',()=
 });
 
 
-import {matchingGroupLayout,matchingLayout} from '../src/matching-layout.ts';
+import {matchingLayout} from '../src/matching-layout.ts';
+import {matchingGroupLayout} from '../src/phaser/boardGeometry.ts';
 test('Portrait matching keeps the shared bank below the groups',()=>{
  for(const count of [2,4,8])assert.equal(matchingLayout(390,760,count).direction,'column');
 });
@@ -53,7 +54,14 @@ test('Matching groups reserve the same response dimensions before and after plac
  const riddle=matchingGroupLayout(260,240,1,true,false,true,true);
  assert(riddle.anchorWidth>riddle.anchorHeight);
  assert.equal(riddle.responseWidth,riddle.responseHeight);
- assert(riddle.anchorHeight+riddle.gap+riddle.responseHeight<=240);
+ assert(riddle.anchorHeight+riddle.sectionGap+riddle.responseHeight+2*riddle.padding<=240);
+ const mixed=matchingGroupLayout(260,240,1,true,false,false,true);
+ assert(mixed.anchorWidth>mixed.anchorHeight);
+ assert.equal(mixed.responseWidth,mixed.responseHeight);
+ assert(mixed.anchorHeight+mixed.sectionGap+mixed.responseHeight+2*mixed.padding<=240);
+ const illustrated=matchingGroupLayout(260,240,4,false,false,false,true);
+ assert(illustrated.responseGridWidth+2*illustrated.padding<=260);
+ assert(illustrated.anchorHeight+illustrated.sectionGap+2*illustrated.responseHeight+illustrated.gap+2*illustrated.padding<=240);
 });
 
 import {preparedVisualGroups} from '../src/matching.ts';

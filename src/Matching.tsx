@@ -1,6 +1,6 @@
 import {useFreshRound} from './useFreshRound.tsx';
 import {useCallback,useState} from 'react';
-import {matchingGroupLayout} from './matching-layout.ts';
+import {matchingGroupLayout} from './phaser/boardGeometry.ts';
 import {CaptionText} from './visual/primitives/CaptionText.tsx';
 import {RoundProgress} from './visual/compositions/RoundStatus.tsx';
 import {GameScreen,GameStage} from './design-system/GameShell.tsx';
@@ -19,26 +19,32 @@ import { GameDialog } from "./design-system/GameDialog.tsx";
 import { readingLabel } from "./reading.ts";
 import {checkMatching, type MatchElement } from "./matching.ts";
 import { CardArtwork } from "./CardArtwork.tsx";
-import {formatLabel} from './settings/format-registry.ts';
+import {formatLabel,resolveExerciseFace} from './settings/format-registry.ts';
 import {isDerivedFormat} from './derived-formats.ts';
 import { DerivedArtwork } from "./design-system/DerivedArtwork.tsx";
 import { GameToolbar } from "./GameToolbar.tsx";
 import {useMatchingController} from './game-controllers/MatchingController.tsx';
 import {GameSettings} from './settings/GameSettings.tsx';
+function isTextFace(element:MatchElement){
+ const face=resolveExerciseFace(element.word);
+ return face?face.display.kind==='text':element.appearance==='word';
+}
 export function Matching(){
 const controller=useMatchingController();
 const riddles=controller.learning.exercise?.task==='riddles';
 const pictureBank=controller.bank.some(e=>e.word.exercise?.response.kind==='image');
-const [cardUnit,setCardUnit]=useState(0);
+const [answerHeight,setAnswerHeight]=useState(0);
+const wordBank=controller.bank.every(isTextFace);
+const bankAspectRatio=wordBank?4:1;
 const {errorIds,roundPlan,words,error,families,familyError,learning,setLearning,filters,setFilters,theme,setTheme,mode,setMode,size,setSize,count,setCount,manual,setManual,session,setSession,bank,setBank,placements,setPlacements,selected,setSelected,message,setMessage,paused,setPaused,checkMode,setCheckMode,verdict,setVerdict,finished,setFinished,captions,setCaptions,limits,drag,displayMode,setDisplayMode,groupDialog,available,kind,captionMode,visualWords,prepared,busy,shuffleKey,setShuffleKey,chosenGroups,setChosenGroups,familyCandidates,familyAvailable,candidates,displayCandidates,selectedGroups,groups,maxCount,setupError,placed,remaining,complete,loadRound,start,place,check,retry,remove,resize}=controller;
  const fresh=useFreshRound(()=>{if(kind)prepared.shuffle();else{setChosenGroups(null);setShuffleKey(k=>k+1)}},start,prepared.busy);
  const groupLayout=useCallback((group:(typeof session)[number],width:number,height:number)=>{
   const [anchor,...responses]=group.elements;
-  return matchingGroupLayout(width,height,responses.length,anchor.appearance==='word',responses.every(e=>e.appearance==='word'),riddles,pictureBank);
+  return matchingGroupLayout(width,height,responses.length,isTextFace(anchor),responses.every(isTextFace),riddles,pictureBank);
  },[riddles,pictureBank]);
  const firstGroup=session[0];
  const setBankLimit=useCallback((width:number,height:number)=>{
-  if(firstGroup)setCardUnit(groupLayout(firstGroup,width,height).anchorHeight);
+  if(firstGroup)setAnswerHeight(groupLayout(firstGroup,width,height).responseHeight);
  },[firstGroup,groupLayout]);
 
 function artwork(e:MatchElement){if(e.word.exercise)return <ExerciseFace word={e.word}/>;const image=e.appearance==='word'?undefined:e.word.variants?.[0];return <>{image?(isDerivedFormat(e.appearance)?<DerivedArtwork image={image} kind={e.appearance}/>:<CardArtwork image={image} label={e.word.label}/>):<FitCopy game>{readingLabel(e.word.label,learning)}</FitCopy>}{captions&&displayMode==='image-image'&&!kind&&image&&e.appearance==='original'&&<small><CaptionText>{readingLabel(e.word.label,learning)}</CaptionText></small>}</>;}
@@ -49,16 +55,16 @@ return <GameScreen theme={theme} active={session.length>0} >
  pause={<IconButton size="toolbar" label={paused?'Продолжить':'Пауза'} icon={paused?'Play':'Pause'} className="icon-button toolbar-pause"  onClick={()=>setPaused(v=>!v)}/>}
  status={<><RoundProgress value={placed.size} total={bank.length}/>{limits.status}</>}
  />
- <GameStage runtime={controller.runtime} theme={theme}  className={'matching-stage '+(captionMode?'matching-stage-caption ':'')+(displayMode==='image-word'?'matching-bank-words':'')}>{(paused||finished&&roundPlan.isLast||limits.lost)&&<GameDialog stars={limits.lost?limits.stars(Math.min(Object.values(checkMatching(session,placements)).filter(Boolean).length,bank.length-errorIds.current.size),bank.length):finished?roundPlan.award:undefined} onNew={fresh} onRepeat={()=>roundPlan.repeat(loadRound)} title={limits.lost||(finished?(roundPlan.count>1?'Игра завершена':message):'Пауза')} onContinue={paused&&!finished&&!limits.lost?()=>setPaused(false):undefined} onSettings={()=>{setSession([]);setMessage('')}}/>}<MatchingLayout count={session.length} longest={Math.max(1,...session.flatMap(g=>g.elements.map(e=>e.word.label.length)))} runtime={controller.runtime} wordBank={!pictureBank&&(displayMode==='image-word'||displayMode==='word-word')} groups={<><FittedGrid runtime={controller.runtime} onCellSize={setBankLimit} groups items={session} label="Группы соотнесения" render={(g,_index,_total,groupWidth,_size,groupHeight)=>{
+ <GameStage runtime={controller.runtime} theme={theme}  className={'matching-stage '+(captionMode?'matching-stage-caption ':'')+(displayMode==='image-word'?'matching-bank-words':'')}>{(paused||finished&&roundPlan.isLast||limits.lost)&&<GameDialog stars={limits.lost?limits.stars(Math.min(Object.values(checkMatching(session,placements)).filter(Boolean).length,bank.length-errorIds.current.size),bank.length):finished?roundPlan.award:undefined} onNew={fresh} onRepeat={()=>roundPlan.repeat(loadRound)} title={limits.lost||(finished?(roundPlan.count>1?'Игра завершена':message):'Пауза')} onContinue={paused&&!finished&&!limits.lost?()=>setPaused(false):undefined} onSettings={()=>{setSession([]);setMessage('')}}/>}<MatchingLayout count={session.length} longest={Math.max(1,...session.flatMap(g=>g.elements.map(e=>e.word.label.length)))} runtime={controller.runtime} wordBank={wordBank} groups={<><FittedGrid runtime={controller.runtime} onCellSize={setBankLimit} groups items={session} label="Группы соотнесения" render={(g,_index,_total,groupWidth,_size,groupHeight)=>{
   const anchor=g.elements[0], responses=g.elements.slice(1), wordAnchor=anchor.appearance==='word';
-  const {columns,gap,anchorWidth,anchorHeight,responseWidth,responseHeight}=groupLayout(g,groupWidth,groupHeight);
-  return <MatchingGroup captionPosition={captionMode?(displayMode==="word-image"?"above":"below"):undefined} className={'matching-group '+(captionMode?'matching-group-caption '+(displayMode==='word-image'?'caption-above':'caption-below'):'')} key={g.id} data-match-group={g.id}>
+  const {columns,gap,padding,sectionGap,anchorWidth,anchorHeight,responseGridWidth,responseHeight}=groupLayout(g,groupWidth,groupHeight);
+  return <MatchingGroup captionPosition={captionMode?(displayMode==="word-image"?"above":"below"):undefined} className={'matching-group '+(captionMode?'matching-group-caption '+(displayMode==='word-image'?'caption-above':'caption-below'):'')} key={g.id} data-match-group={g.id} style={{padding,gap:sectionGap}}>
    <CardSurface surface={surfaceForWord(anchor.word,!wordAnchor)} data-compact={!!placements[g.id]?.length} data-appearance={anchor.appearance} className="matching-anchor" style={{width:anchorWidth,height:anchorHeight}}>{artwork(anchor)}</CardSurface>
-   <div className="matching-response-slots" style={{gridTemplateColumns:'repeat('+columns+',minmax(0,1fr))',gap,width:columns*responseWidth+gap*(columns-1)}}>
+   <div className="matching-response-slots" style={{gridTemplateColumns:'repeat('+columns+',minmax(0,1fr))',gap,width:responseGridWidth}}>
     {responses.map((_,i)=>{const id=placements[g.id]?.[i], response=id?bank.find(e=>e.id===id):undefined;return <div key={i} className="matching-response-slot" style={{height:responseHeight}}>{response?card(response,true):<CardSlot aria-label={'Поместить под '+anchor.word.label} disabled={!selected||paused||finished||!!limits.lost} onClick={()=>selected&&place(selected,g.id)}>+</CardSlot>}</div>})}
    </div>
   </MatchingGroup>
- }}/></>} bank={<> {!finished&&<MatchingBank><FittedGrid runtime={controller.runtime} items={bank} preferred={(cardUnit||280)*(!pictureBank&&bank.every(e=>e.appearance==='word')?4:1)} aspectRatio={!pictureBank&&bank.every(e=>e.appearance==='word')?4:1} label="Банк карточек" render={e=>placed.has(e.id)?<span aria-hidden="true"/>:card(e)}/></MatchingBank>}
+ }}/></>} bank={<> {!finished&&<MatchingBank><FittedGrid runtime={controller.runtime} items={bank} preferred={(answerHeight||280)*bankAspectRatio} aspectRatio={bankAspectRatio} label="Банк карточек" render={e=>placed.has(e.id)?<span aria-hidden="true"/>:card(e)}/></MatchingBank>}
  </>} actions={<> {!paused&&!finished&&!limits.lost&&message&&<p role="status">{message}</p>}{checkMode!=='instant'&&!finished&&<button className="v-control-button v-button v-button--primary primary" disabled={!complete||paused||!!limits.lost||Object.keys(verdict).length>0} onClick={check}>Проверить</button>}{checkMode==='correct'&&Object.values(verdict).some(v=>!v)&&<button className="v-control-button v-button v-button--primary primary" disabled={paused} onClick={retry}>Вернуть ошибки в банк</button>}
 </>}/></GameStage></section>}
  </GameScreen>;

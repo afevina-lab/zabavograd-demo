@@ -31,3 +31,18 @@ export function transformationSceneLayout(width:number,height:number){
   return {chamber,content,object};
  };
 }
+
+/** Place the fixed prompt and answer slots within one measured matching cell. */
+export function matchingGroupLayout(width:number,height:number,responseCount:number,wordAnchor:boolean,wordResponses:boolean,riddle:boolean,pictureBank:boolean){
+ const columns=wordResponses?1:Math.max(1,Math.min(2,responseCount));
+ const rows=Math.ceil(responseCount/columns),gap=8,padding=8,sectionGap=12;
+ const innerWidth=Math.max(1,width-2*padding),innerHeight=Math.max(1,height-2*padding);
+ const rowSpace=Math.max(1,innerHeight-sectionGap-gap*Math.max(0,rows-1));
+ const availableHeight=rowSpace/(rows+1);
+ const size=Math.max(1,Math.min((innerWidth-gap*(columns-1))/columns,availableHeight));
+ const anchorWidth=riddle?innerWidth:wordAnchor?Math.min(240,innerWidth):size;
+ const anchorHeight=riddle?Math.max(1,rowSpace*.55):wordAnchor?Math.max(1,Math.min(48,availableHeight)):size;
+ const responseHeight=riddle?Math.min(innerWidth,Math.max(1,rowSpace-anchorHeight)):wordResponses?Math.max(1,Math.min(48,availableHeight)):size;
+ const responseWidth=riddle&&pictureBank?responseHeight:wordResponses?Math.min(240,innerWidth):riddle?anchorWidth:size;
+ return {columns,gap,padding,sectionGap,anchorWidth,anchorHeight,responseWidth,responseHeight,responseGridWidth:columns*responseWidth+gap*(columns-1)};
+}
