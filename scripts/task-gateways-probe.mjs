@@ -225,6 +225,30 @@ export async function verifyTaskGateways(api){
  }
 
 
+ await cmd('Page.navigate',{url:origin+'?game=matching'});await initialSettings(api);
+ await evaluate("document.querySelector('.v-task-trigger').click()");await button('Грамота и чтение');await button('Чтение');await button('Без темы');
+ await setDifficulty(api,'Сложность материала',6);await setDifficulty(api,'Сложность игры',2);
+ const riddleTask="document.querySelector('option[value=riddles]')?.closest('select')";
+ await until('!!'+riddleTask);
+ await evaluate("(()=>{const e="+riddleTask+";e.value='riddles';e.dispatchEvent(new Event('change',{bubbles:true}))})()");
+ const riddlePreview="[data-sample=matching] [data-task=riddles]";
+ await until("!!document.querySelector("+JSON.stringify(riddlePreview+"[data-material-unit=riddle]")+")",45000);
+ const responsePicker="[data-sample=matching] .v-sample-face:last-child";
+ await evaluate("document.querySelector("+JSON.stringify(responsePicker+" .v-face-trigger")+").click()");
+ const responseWord="([...document.querySelectorAll("+JSON.stringify(responsePicker+" .v-face-menu:popover-open button")+")].find(e=>e.textContent==='Слово'))";
+ await until(responseWord+"?.getAttribute('aria-disabled')==='false'");
+ await evaluate(responseWord+'.click()');
+ const launchRiddles="document.querySelector('[data-size=launch]:enabled')";
+ const renderedPair=await until("(()=>{const faces=[...document.querySelectorAll("+JSON.stringify(riddlePreview)+")];return "+launchRiddles+"&&faces[0]?.dataset.materialUnit==='riddle'&&faces[1]?.dataset.materialUnit==='word'?faces.map(e=>e.textContent.trim()):null})()",45000);
+ await evaluate(launchRiddles+'.click()');
+ const group="([...document.querySelectorAll('[data-match-group]')].find(e=>e.querySelector('[data-material-unit=riddle]')?.textContent.trim()==="+JSON.stringify(renderedPair[0])+"))";
+ const answer="([...document.querySelectorAll('.v-matching-bank [data-match-card]')].find(e=>e.querySelector('[data-material-unit=word]')?.textContent.trim()==="+JSON.stringify(renderedPair[1])+"))";
+ await until('!!'+group+'&&!!'+answer);
+ await evaluate(answer+'.click()');
+ await until('!!'+group+".querySelector('.matching-response-slot button:enabled')");
+ await evaluate(group+".querySelector('.matching-response-slot button').click()");
+ await until('!!'+group+".querySelector('.matching-response-slot [data-match-card] [data-material-unit=word]')");
+
  // Production path: choose an existing perception gateway, change the actual
  // shared face, wait for prepared material, then verify the exact same artwork
  // (not a CSS/filter substitute) in the launched game.

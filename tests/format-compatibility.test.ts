@@ -156,6 +156,20 @@ test('generated riddle keeps its unit and the face resolver follows the active s
  assert.equal(displayFormat({kind:'text',text:'2 + 2 = ?',unit:'riddle'}),'word');
 });
 
+test('riddle pairs cannot offer two pictures with the same solution',()=>{
+ const [cat,dog]=words;
+ const source=[{...cat,variants:[{id:'one',src:'cat-one.webp'},{id:'two',src:'cat-two.webp'}],riddles:[
+  {id:'one',text:'Кто мурлычет?',answer:'кот',variantId:'one'},
+  {id:'two',text:'Кто ловит мышей?',answer:'КОТ',variantId:'two'}
+ ]},{...dog,riddles:[{id:'one',text:'Кто лает?',answer:'собака'}]}];
+ const options={task:'riddles',game:'matching',presentation:'image'} as const;
+ for(const seed of [0,1]){
+  const rows=generateExerciseWords(source,{...options,seed});
+  assert.deepEqual(rows.map(row=>row.answer?.toLocaleLowerCase('ru')),['кот','собака']);
+  assert.deepEqual(rows[0].exercise?.response,{kind:'image',src:seed?'cat-two.webp':'cat-one.webp',label:seed?'КОТ':'кот'});
+ }
+});
+
 import {lexicalFormats} from '../src/settings/format-registry.ts';
 import {supportsPerception} from '../src/derived-formats.ts';
 test('noise uses the image pool, and is restricted by actual renderer support and reading',()=>{
