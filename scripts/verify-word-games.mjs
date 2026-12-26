@@ -85,11 +85,23 @@ export async function verifyWordGames(api){
   await evaluate(play+'.click()');
   if(game==='sudoku'){
    await until("!!document.querySelector('[data-play-scene=sudoku] .sudoku-choice')");
-   const empty='.sudoku-cell[data-sudoku-target]';
    await until("document.querySelectorAll('.sudoku-cell').length===9");
    assert(await evaluate("(()=>{const grid=document.querySelector('.sudoku-grid'),r=grid.getBoundingClientRect();return [...grid.querySelectorAll('.sudoku-cell')].every((e,i)=>{const b=e.getBoundingClientRect();return Math.abs(b.left-r.left-grid.clientLeft-i%3*grid.clientWidth/3)<1&&Math.abs(b.top-r.top-grid.clientTop-Math.floor(i/3)*grid.clientHeight/3)<1&&Math.abs(b.width-grid.clientWidth/3)<1&&Math.abs(b.height-grid.clientHeight/3)<1})})()"),'Sudoku cells must fill the scene board in row order');
+   // Pick a blocked symbol for Enter so the keyboard step cannot finish the puzzle.
+   const move=await evaluate(`(()=>{
+    const cells=[...document.querySelectorAll('.sudoku-cell')];
+    const choices=[...document.querySelectorAll('.sudoku-choice')].map(e=>e.getAttribute('aria-label'));
+    for(const [i,cell] of cells.entries()){
+     if(!cell.hasAttribute('data-sudoku-target'))continue;
+     const blocked=new Set(cells.filter((e,j)=>e.disabled&&(i%3===j%3||Math.floor(i/3)===Math.floor(j/3))).map(e=>'Вставить '+e.querySelector('.sudoku-cell-sr').textContent));
+     const wrong=choices.find(label=>blocked.has(label)),valid=choices.find(label=>!blocked.has(label));
+     if(wrong&&valid)return {cell:cell.dataset.sudokuTarget,wrong,valid};
+    }
+   })()`);
+   assert(move,'A Sudoku clue must block at least one symbol in an open cell');
+   const empty='.sudoku-cell[data-sudoku-target='+JSON.stringify(move.cell)+']';
+   const choice=label=>'.sudoku-choice[aria-label='+JSON.stringify(label)+']';
    const target="document.querySelector("+JSON.stringify(empty)+")";
-   const before=await evaluate(target+".getAttribute('aria-label')");
    await evaluate(target+'.focus()');
    assert(await evaluate('document.activeElement==='+target),'Sudoku cell must be keyboard focusable');
    // Chromium synthesizes the native button click from Enter's character event.
@@ -97,14 +109,12 @@ export async function verifyWordGames(api){
    await cmd('Input.dispatchKeyEvent',{type:'keyDown',...enter,text:'\r',unmodifiedText:'\r'});
    await cmd('Input.dispatchKeyEvent',{type:'keyUp',...enter});
    await until(target+".getAttribute('aria-selected')==='true'");
-   await evaluate("document.querySelector('.sudoku-choice').focus()");
+   await evaluate("document.querySelector("+JSON.stringify(choice(move.wrong))+").focus()");
    await cmd('Input.dispatchKeyEvent',{type:'keyDown',...enter,text:'\r',unmodifiedText:'\r'});
    await cmd('Input.dispatchKeyEvent',{type:'keyUp',...enter});
-   await until(target+".classList.contains('has-conflict')||"+target+".getAttribute('aria-label')!=="+JSON.stringify(before));
-   await evaluate("document.querySelector('.sudoku-clear').click()");
-   await until("!"+target+".classList.contains('has-conflict')&&"+target+".getAttribute('aria-label')==="+JSON.stringify(before));
-   await drag(api,'.sudoku-choice',empty,'sudoku');
-   await until(target+".classList.contains('has-conflict')||"+target+".getAttribute('aria-label')!=="+JSON.stringify(before));
+   await until(target+".classList.contains('has-conflict')");
+   await drag(api,choice(move.valid),empty,'sudoku');
+   await until("!"+target+".classList.contains('has-conflict')&&"+target+".getAttribute('aria-label').endsWith("+JSON.stringify(', '+move.valid.replace(/^Вставить /,''))+")");
    await screenshot(game);continue;
   }
   if(game==='domino'){
