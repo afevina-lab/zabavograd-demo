@@ -237,13 +237,24 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
  const classified=isBinaryGame(o.game)&&isTargetClassification(o.task);
  const filtered=classified?result.map(w=>({...w,exercise:{...w.exercise!,expected:o.target===undefined?undefined:w.exercise!.group===o.target}})):result.filter(w=>!o.target||w.exercise!.group===o.target);
  if(o.game==='memory'||o.game==='matching'){
+  const ambiguousCasePrompts=new Set<string>();
+  if(o.task==='cases'){
+   // A bare prompt does not specify which case to use when both frames apply.
+   const firstResponse=new Map<string,string>();
+   for(const {exercise} of filtered){
+    const prompt=visualKey(exercise!.prompt),response=visualKey(exercise!.response);
+    const previous=firstResponse.get(prompt);
+    if(previous===undefined)firstResponse.set(prompt,response);
+    else if(previous!==response)ambiguousCasePrompts.add(prompt);
+   }
+  }
   const prompts=new Set<string>(),responses=new Set<string>(),riddleAnswers=new Set<string>();
   return filtered.filter(w=>{
    const {prompt,response}=w.exercise!;
    const p=visualKey(prompt),r=visualKey(response);
    // Distinct pictures may still represent the same solution to a riddle.
    const answer=o.task==='riddles'?displayText(response).normalize('NFC').trim().toLocaleLowerCase('ru'):undefined;
-   if(prompts.has(p)||responses.has(r)||answer!==undefined&&riddleAnswers.has(answer))return false;
+   if(ambiguousCasePrompts.has(p)||prompts.has(p)||responses.has(r)||answer!==undefined&&riddleAnswers.has(answer))return false;
    prompts.add(p);
    responses.add(r);
    if(answer!==undefined)riddleAnswers.add(answer);

@@ -17,6 +17,19 @@ test('verified government uses actual stored inflection, not guessed suffix',()=
  assert.equal(result.length,1);assert.equal(result[0].answer,'читать книгу');
  assert.equal(generateExerciseWords([verb,w('n','книга')],{task:'cases',game:'matching',presentation:'word'}).length,0);
 });
+test('paired case exercises omit prompts with two different stored answers',()=>{
+ const motion=w('motion','бегать',{government:[
+  {case:'acc',preposition:'в',role:'destination',participants:['park']},
+  {case:'prep',preposition:'в',role:'location',participants:['park']}
+ ]});
+ const park=w('park','парк',{inflections:{nomn_sing:'парк',accs_sing:'парк',loct_sing:'парке'}});
+ const read=w('read','читать',{government:[
+  {case:'acc',preposition:'',role:'patient',participants:['book']}
+ ]});
+ const book=w('book','книга',{inflections:{nomn_sing:'книга',accs_sing:'книгу'}});
+ const rows=generateExerciseWords([motion,park,read,book],{task:'cases',game:'matching',presentation:'word'});
+ assert.deepEqual(rows.map(row=>[row.label,row.answer]),[['читать (книга)','читать книгу']]);
+});
 test('approved riddles are playable without inventing negatives',()=>{
  const noun=w('n','кот',{riddles:[{id:'r',text:'Мурлычет и ловит мышей',answer:'кот'}]});
  const rows=generateExerciseWords([noun],{task:'riddles',game:'matching',presentation:'word'});assert.equal(rows.length,1);assert.equal(rows[0].answer,'кот');
