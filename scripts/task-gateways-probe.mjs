@@ -175,7 +175,7 @@ export async function verifyTaskGateways(api){
    await evaluate("[...document.querySelectorAll("+JSON.stringify(picker+" button")+")].find(e=>e.textContent==='Готово').click()");
    await until("!document.querySelector("+JSON.stringify(picker)+")&&!!"+launch);
    const expected=(await evaluate("[...document.querySelectorAll('[data-sample=transformations] [data-material-unit=sentence]')].map(e=>e.textContent)"))[0];
-   assert.equal(expected,manualText,'The preview must use the manually chosen sentence');
+   assert.equal(expected,manualText.toLocaleUpperCase('ru'),'The preview must display the manually chosen sentence in uppercase');
    await evaluate(launch+'.click()');
    const content="document.querySelector('.v-transformation-content [data-material-unit=sentence]')";
    await until('!!'+content);
