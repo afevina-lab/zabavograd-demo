@@ -31,7 +31,7 @@ export function useMaterialJob(words:Word[],job:MaterialJob,game:string,enabled=
  return {...outcome,busy:enabled&&(!ready||offload&&!outcome.result&&!outcome.error)};
 }
 const empty:LearningJobResult={kind:'learning',automatic:[],manual:[],universe:[]};
-export function useLearningJob(words:Word[],job:Extract<MaterialJob,{kind:'learning'}>,game:string){
- const state=useMaterialJob(words,job,game);
+export function useLearningJob(words:Word[],job:Extract<MaterialJob,{kind:'learning'}>,game:string,enabled=true){
+ const state=useMaterialJob(words,job,game,enabled);
  return {...(state.result?.kind==='learning'?state.result:empty),poolBusy:state.busy,poolError:state.error};
 }

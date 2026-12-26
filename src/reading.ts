@@ -18,6 +18,17 @@ export const syllablePatterns={
 } as const;
 export type Pattern=keyof typeof syllablePatterns;
 export type ContentKind='letters'|'words'|'syllables';
+export type ReadingUnitMode='basic'|'phrase'|'sentence';
+export type ReadingUnitSelection={value:ReadingUnitMode;change:(value:ReadingUnitMode)=>void;reason?:string};
+export function speechReadingReason(learning:Learning):string|undefined{
+ if(learning.mode!=='reading')return 'Составной материал доступен в режиме чтения.';
+ if(learning.exclusions?.length)return 'Для словосочетаний и предложений пока недоступны дополнительные исключения.';
+ if(learning.additional?.some(rule=>rule.learning.mode!=='lexical'))return 'Для словосочетаний и предложений из дополнительных условий пока доступна только лексическая тема.';
+ if(learning.queryConstraint)return 'Условия составного поиска пока недоступны для словосочетаний и предложений.';
+ const {available,required}=readingOptions(learning);
+ if(!available.length)return 'Выберите доступные буквы.';
+ if(required.some(letter=>!available.includes(letter)))return 'Обязательная буква должна быть среди доступных.';
+}
 export type ReadingOptions={splitSyllables?:boolean;available:string[];required:string[];min:number;max:number;excludeClusters:boolean;withoutVowelReduction?:boolean;withoutConsonantChanges?:boolean};
 export const textOf=(s:string)=>s.normalize('NFC').toLocaleLowerCase('ru').replace(/\u0301/g,'');
 export const wordLength=(s:string)=>[...textOf(s)].length;

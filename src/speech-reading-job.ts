@@ -1,7 +1,7 @@
 import {loadSpeechFrames,loadSpeechGraph} from './library-loader.ts';
 import {initialLearning,learningPool} from './learning.ts';
 import type {LearningJobResult,MaterialJob} from './material-jobs.ts';
-import {matchesReading,readingOptions,textOf} from './reading.ts';
+import {matchesReading,readingOptions,speechReadingReason,textOf} from './reading.ts';
 import {createSpeechConstructor,speechTextMaterial,type SpeechFrames} from './speech-constructor.ts';
 import type {SpeechGraph} from './speech-semantics.ts';
 import type {Word} from './material-types.ts';
@@ -13,9 +13,9 @@ const empty=(id:string,label:string):Word=>({
 
 export function prepareSpeechReading(words:Word[],job:SpeechReadingJob,frames:SpeechFrames,graph?:SpeechGraph):LearningJobResult{
  const {speechReading,learning,filters}=job;
- if(!speechReading||learning.mode!=='reading')throw Error('Выберите словосочетания или предложения для чтения.');
- if(learning.additional?.some(rule=>rule.learning.mode!=='lexical')||learning.exclusions?.length||learning.queryConstraint)
-  throw Error('Эти дополнительные условия пока недоступны для составного материала чтения.');
+ if(!speechReading)throw Error('Выберите словосочетания или предложения для чтения.');
+ const reason=speechReadingReason(learning);
+ if(reason)throw Error(reason);
  const reading=readingOptions(learning),hasTheme=learning.categoryPaths?.length||learning.topics?.length||filters.topic||learning.additional?.length;
  const anchors=hasTheme?learningPool(words,filters,{...initialLearning,mode:'lexical',
   categoryPaths:learning.categoryPaths,categoryPathsExact:learning.categoryPathsExact,topics:learning.topics,

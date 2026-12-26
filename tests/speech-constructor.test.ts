@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {createSpeechConstructor,speechTextMaterial,type SpeechFrames,type SpeechFrame} from '../src/speech-constructor.ts';
 import {initialLearning} from '../src/learning.ts';
-import {readingFace,readingOptions} from '../src/reading.ts';
+import {readingFace,readingOptions,speechReadingReason} from '../src/reading.ts';
 import {displayDescriptor} from '../src/settings/format-registry.ts';
 import {prepareSpeechReading} from '../src/speech-reading-job.ts';
 import {packMaterial,unpackMaterial} from '../src/material-job-wire.ts';
@@ -33,8 +33,12 @@ test('game material requests distinguish phrases and sentences and preserve the 
   const face=readingFace(item.label,learning,item);
   assert.equal(displayDescriptor(face).unit,kind);
   assert.equal(face.source?.frameId,frame.id);
-  const restricted={...learning,reading:{...learning.reading,available:['к','о','ш','а']}};
+  const restricted={...learning,reading:{...learning.reading,available:['к','о','ш','а','м']}};
   assert.equal(prepareSpeechReading(words,{...job,learning:restricted},data([frame])).automatic.length,0);
+  const incompatible={...learning,exclusions:[{learning:initialLearning,filters:defaultFilters}]};
+  const reason=speechReadingReason(incompatible);
+  assert(reason?.includes('исключения'));
+  assert.throws(()=>prepareSpeechReading(words,{...job,learning:incompatible},data([frame])),{message:reason});
  }
 });
 test('builds a phrase and a sentence from the same existing roles, agrees adjective',()=>{
