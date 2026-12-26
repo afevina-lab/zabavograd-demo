@@ -71,6 +71,32 @@ export async function verifyTaskGateways(api){
   await evaluate(menu+'.hidePopover()');
  }
 
+ await cmd('Page.navigate',{url:origin+'?game=sorting'});await initialSettings(api);
+ await setDifficulty(api,'Сложность материала',6);await setDifficulty(api,'Сложность игры',2);
+ await evaluate("document.querySelector('input[aria-label=\"Поиск задачи\"]').focus()");
+ await cmd('Input.insertText',{text:'Чётные и нечётные'});
+ const parityTask="([...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent==='Чётные и нечётные'))";
+ await until('!!'+parityTask);await evaluate(parityTask+'.click()');
+ const sortLaunch="document.querySelector('[data-size=launch]:enabled')";
+ await until('!!'+sortLaunch);await evaluate(sortLaunch+'.click()');
+ const sortCard="document.querySelector('.v-sorting-bank [data-motion-id]')";
+ await until('!!'+sortCard);
+ const sortItem=await evaluate("(()=>{const e="+sortCard+";return {id:e.dataset.motionId,number:Number(e.textContent.trim())}})()");
+ assert(Number.isInteger(sortItem.number)&&sortItem.number>0,'Expected a numeric sorting card');
+ const parity=sortItem.number%2===0?'^ч[ёе]т':'^неч[ёе]т';
+ const sortTarget="([...document.querySelectorAll('[data-sort-group]')].find(e=>new RegExp("+JSON.stringify(parity)+",'i').test(e.querySelector('.v-sort-target').textContent.trim())))";
+ await until('!!'+sortTarget);
+ const sortCenter=expression=>evaluate("(()=>{const r="+expression+".getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()");
+ await evaluate('document.fonts.ready.then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))');
+ const sortFrom=await sortCenter(sortCard),sortTo=await sortCenter(sortTarget+".querySelector('.v-sort-target')");
+ await cmd('Input.dispatchMouseEvent',{type:'mousePressed',...sortFrom,button:'left',buttons:1,clickCount:1});
+ await cmd('Input.dispatchMouseEvent',{type:'mouseMoved',...sortTo,button:'left',buttons:1});
+ const sortFloating="document.querySelector('[data-play-scene=sorting] [data-scene-drag-card]')";
+ await until('!!'+sortFloating+'&&'+sortTarget+".hasAttribute('data-card-drop-hover')");
+ assert(await evaluate("!"+sortFloating+".hasAttribute('data-motion-id')"),'Only the original participates in card layout animation');
+ await cmd('Input.dispatchMouseEvent',{type:'mouseReleased',...sortTo,button:'left',buttons:0,clickCount:1});
+ await until("!"+sortFloating+"&&!!"+sortTarget+".querySelector("+JSON.stringify('[data-motion-id='+JSON.stringify(sortItem.id)+']')+")");
+
  // A numeric comparison uses the common presentation control. Count the
  // objects in both the actual preview and the launched true/false card.
  await cmd('Page.navigate',{url:origin+'?game=conveyor'});await initialSettings(api);

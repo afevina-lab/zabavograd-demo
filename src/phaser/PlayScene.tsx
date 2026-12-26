@@ -97,6 +97,7 @@ export function PlayScene({runtime,children}:{runtime:PlayRuntime;children:React
       const grip=toBoard(x,y);
       const clone=source.cloneNode(true) as HTMLElement;
       clone.removeAttribute('data-match-card');
+      clone.removeAttribute('data-motion-id');
       clone.setAttribute('aria-hidden','true');
       clone.inert=true;
       clone.dataset.sceneDragCard='true';

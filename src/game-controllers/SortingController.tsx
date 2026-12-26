@@ -39,7 +39,7 @@ const [items,setItems]=useState<SortItem[]>([]),[placements,setPlacements]=useSt
 const [running,setRunning]=useState(false),[paused,setPaused]=useState(false),[result,setResult]=useState(''),[sound,setSound]=useSetting('sound',true);
 const [lifeMode,setLifeMode]=useSetting<LifeMode>('lifeMode','mistakes');
 const instant=checkingMode==='instant';
-const [captions,setCaptions]=useSetting('captions',false),[hoverGroup,setHoverGroup]=useState<number|null>(null);
+const [captions,setCaptions]=useSetting('captions',false);
 const [previewOverride,setPreviewOverride]=useState<{source:{items:SortItem[];error:string};items:SortItem[];manual?:boolean}|null>(null),[picker,setPicker]=useState(false),[chosen,setChosen]=useState<string[]>([]),[search,setSearch]=useState(''),[editName,setEditName]=useState<number|null>(null);
 const [checking,setChecking]=useState(false),[verdict,setVerdict]=useState<Record<string,boolean>>({}),[stars,setStars]=useState(0),[score,setScore]=useState('');
 const drag=useCardDrag(paused||!!result||checking);
@@ -116,7 +116,7 @@ const rowCapacity=Math.max(1,Math.floor((width-24+8)/(card+8)));
 const visible=display==='all'?remainingItems:remainingItems.slice(0,display==='row'?rowCapacity:+display);
 const bankLayout=fittedGrid(visible.length,width-40,height*(height<400?.28:.45)-24);
 useGameViewport(running);
-return {poolBusy,poolError,runtime,quantity,fresh,omit,restore,roundPlan,words,loadError,actionError,setError,error,groups,setGroups,exclusions,setExclusions,theme,setTheme,categoryStep,setCategoryStep,pictures,setPictures,checkingMode,setCheckingMode,display,setDisplay,lifeCount,setLifeCount,timed,setTimed,seconds,setSeconds,configuredLives,free,setFree,withLives,setWithLives,remaining,setRemaining,lives,setLives,items,setItems,placements,setPlacements,selected,setSelected,wrong,setWrong,running,setRunning,paused,setPaused,result,setResult,sound,setSound,lifeMode,setLifeMode,instant,captions,setCaptions,hoverGroup,setHoverGroup,previewOverride,setPreviewOverride,picker,setPicker,chosen,setChosen,search,setSearch,editName,setEditName,checking,setChecking,verdict,setVerdict,stars,setStars,score,setScore,drag,checkTimer,root,undo,clock,pools,preparation,selectionError,previewItems,candidates,applyManual,audio,loadRound,start,place:(id:string,target:number)=>runtime.dispatch?.(()=>place(id,target)),check,remainingItems,layoutRef,visible,bankLayout};
+return {poolBusy,poolError,runtime,quantity,fresh,omit,restore,roundPlan,words,loadError,actionError,setError,error,groups,setGroups,exclusions,setExclusions,theme,setTheme,categoryStep,setCategoryStep,pictures,setPictures,checkingMode,setCheckingMode,display,setDisplay,lifeCount,setLifeCount,timed,setTimed,seconds,setSeconds,configuredLives,free,setFree,withLives,setWithLives,remaining,setRemaining,lives,setLives,items,setItems,placements,setPlacements,selected,setSelected,wrong,setWrong,running,setRunning,paused,setPaused,result,setResult,sound,setSound,lifeMode,setLifeMode,instant,captions,setCaptions,previewOverride,setPreviewOverride,picker,setPicker,chosen,setChosen,search,setSearch,editName,setEditName,checking,setChecking,verdict,setVerdict,stars,setStars,score,setScore,drag,checkTimer,root,undo,clock,pools,preparation,selectionError,previewItems,candidates,applyManual,audio,loadRound,start,place:(id:string,target:number)=>runtime.dispatch?.(()=>place(id,target)),check,remainingItems,layoutRef,visible,bankLayout};
 }
 const measureSortingField=(width:number,height:number)=>({width,height});
 
