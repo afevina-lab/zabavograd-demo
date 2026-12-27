@@ -71,10 +71,20 @@ const manual=Boolean(prepared.manual||overrideCurrent&&selectionOverride!.manual
 const cardCount=round?.deck.length||pairs*2;
 const active=round?.phase==='playing'||round?.phase==='preview';
 useEffect(()=>{try{localStorage.setItem('zabavograd.preferences',JSON.stringify({...readPrefs(),pairs,theme,preview}))}catch{}},[pairs,theme,preview]);
-useEffect(()=>{if(!round||paused||pairAnimating||round.open.length===2)return;if(round.phase==='preview'){const timer=setInterval(()=>setPreviewLeft(n=>Math.max(0,n-1)),1000);return()=>clearInterval(timer);}if(round.phase==='playing'){const timer=setInterval(()=>setRound(s=>s?tick(s):s),1000);return()=>clearInterval(timer);}},[round?.phase,paused,pairAnimating,round?.open.length]);
+const roundTime=useRef({deal,phase:round?.phase,elapsed:0});
 useEffect(()=>{if(round?.phase==='preview'&&previewLeft===0)setRound(s=>s?{...s,phase:'playing'}:s)},[previewLeft,round?.phase]);
 const conceal=useSceneDeadline(round?.phase==='playing'&&round.open.length===2?round.open.join('|'):null,paused,MOTION.flipBackMs,()=>setRound(s=>s?{...s,open:[]}:s));
-const runtime=usePlayScene('memory',conceal);
+const runtime=usePlayScene('memory',ms=>{
+ conceal(ms);
+ const phase=round?.phase;
+ if(roundTime.current.deal!==deal||roundTime.current.phase!==phase)roundTime.current={deal,phase,elapsed:0};
+ if(!round||!active||settingsOpen||paused||pairAnimating||round.open.length===2)return;
+ roundTime.current.elapsed+=ms;
+ if(roundTime.current.elapsed<1000)return;
+ roundTime.current.elapsed-=1000;
+ if(phase==='preview')setPreviewLeft(n=>Math.max(0,n-1));
+ else setRound(current=>current?tick(current):current);
+});
 const layout=useCallback((width:number,height:number)=>memorySceneLayout(cardCount,width,height),[cardCount]);
 const {setElement:layoutRef,geometry:sceneLayout}=usePlayLayout(runtime,layout);
 useEffect(()=>{function key(e:KeyboardEvent){const target=e.target as HTMLElement;if(target.matches('input,textarea,select')||target.isContentEditable||showPicker||settingsOpen||pausedRef.current||e.repeat)return;if(e.key==='F8'&&manualLives(lifeMode)){e.preventDefault();setRound(s=>{if(!s||s.phase!=='playing'||s.lives===null)return s;undo.current={lives:s.lives,manualPenalties:s.manualPenalties||0};return removeLife(s)});}if(e.key==='F9'){e.preventDefault();setRound(s=>{if(!s||undo.current===null||s.lives===null||s.phase==='won'||(s.phase==='lost'&&s.remaining===0))return s;const {lives,manualPenalties}=undo.current;undo.current=null;return {...s,lives,manualPenalties,phase:'playing'}});}}window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[showPicker,settingsOpen,lifeMode]);

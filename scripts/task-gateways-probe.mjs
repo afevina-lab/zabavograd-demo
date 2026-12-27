@@ -501,6 +501,56 @@ export async function verifyTaskGateways(api){
  await until("document.querySelector('.overlay')?.textContent.includes('Время закончилось')",8000);
  assert.equal(await evaluate(roundSeconds),0,'Matching results must keep the timer at zero');
 
+ // The memorization countdown and the game countdown advance on active
+ // frames only. Both remain frozen while the child is viewing revealed cards.
+ await cmd('Page.navigate',{url:origin+'?game=memory'});await initialSettings(api);
+ await setDifficulty(api,'Сложность материала',6);await setDifficulty(api,'Сложность игры',2);
+ await evaluate("document.querySelector('.v-task-search input').focus()");
+ await cmd('Input.insertText',{text:'Овощи'});
+ await until(`(()=>{
+  const task=[...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent==='Овощи');
+  if(!task)return false;
+  task.click();
+  return true;
+ })()`);
+ const memoryPreview=`document.querySelector("input[aria-label='Предпоказ на 20 секунд']")`;
+ const memoryTimed=matchingTimed;
+ for(const control of [memoryPreview,memoryTimed]){
+  await until(`(()=>{const input=${control};if(!input)return false;if(!input.checked)input.click();return true})()`);
+  await until(control+'?.checked===true');
+ }
+ const launchMemory="document.querySelector('.v-settings-footer [data-size=launch]:enabled')";
+ await until(`(()=>{const launch=${launchMemory};if(!launch)return false;launch.click();return true})()`);
+ const previewTime="parseInt(document.querySelector('.preview-banner [role=timer]')?.textContent,10)";
+ await until(previewTime+'===19');
+ await evaluate("document.querySelector('button[aria-label=Пауза]').click()");
+ const resumeMemory="document.querySelector('.overlay button[aria-label=Продолжить]')";
+ await until('!!'+resumeMemory);
+ const frozenPreview=await evaluate(previewTime);
+ await new Promise(resolve=>setTimeout(resolve,1150));
+ assert.equal(await evaluate(previewTime),frozenPreview,'Memory preview countdown must stop during pause');
+ await evaluate(resumeMemory+'.click()');
+ await until(previewTime+'<'+frozenPreview);
+ await evaluate("[...document.querySelectorAll('.preview-banner button')].find(e=>e.textContent.trim()==='Начать сейчас').click()");
+ const playableCards="[...document.querySelectorAll('[data-play-scene=memory] [data-card-key]:enabled')]";
+ await until(playableCards+'.length>=6');
+ const initialMemoryTime=await until(`${roundSeconds}>0&&${roundSeconds}`);
+ await until(roundSeconds+'<'+initialMemoryTime);
+ const [firstKey,secondKey]=await evaluate(`(()=>{
+  const cards=${playableCards},first=cards[0];
+  const second=cards.find(card=>card!==first&&card.dataset.cardKey.slice(0,-2)===first.dataset.cardKey.slice(0,-2));
+  return [first.dataset.cardKey,second.dataset.cardKey];
+ })()`);
+ const memoryCard=key=>`document.querySelector(${JSON.stringify('[data-play-scene=memory] [data-card-key="'+key+'"]')})`;
+ await evaluate(memoryCard(firstKey)+'.click()');
+ await until(memoryCard(firstKey)+".classList.contains('flipped')");
+ await evaluate(memoryCard(secondKey)+'.click()');
+ await until("document.querySelectorAll('[data-play-scene=memory] .found[data-card-key]').length===2");
+ const pairTime=await evaluate(roundSeconds);
+ await new Promise(resolve=>setTimeout(resolve,1150));
+ assert.equal(await evaluate(roundSeconds),pairTime,'Memory countdown must stop while the matched pair is displayed');
+ await until(roundSeconds+'<'+pairTime);
+
  // Production path: choose an existing perception gateway, change the actual
  // shared face, wait for prepared material, then verify the exact same artwork
  // (not a CSS/filter substitute) in the launched game.
