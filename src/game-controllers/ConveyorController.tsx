@@ -36,7 +36,7 @@ const condition=speechUnit?'none':requestedCondition;
 const material=learning.mode==='math'?'math':speechUnit||condition==='correct'?'words':compatibleSinglePresentation(requestedMaterial==='math'?'pictures':requestedMaterial,learning,'words');
 const [count,setCount]=useSetting('count',12),[max,setMax]=useSetting('max',10);
 const [deck,setDeck]=useState<ConveyorCard[]>([]),[state,setState]=useState<ConveyorState|null>(null),[paused,setPaused]=useState(false),[message,setMessage]=useState('');
-const limits=useGameLimits(!!state&&!state.finished,paused);
+const limits=useGameLimits(!!state&&!state.finished,paused,'scene');
 const [shuffleKey,setShuffleKey]=useState(0),[manualIds,setManualIds]=useState<string[]|null>(null);
 const latest=useRef(state);
 latest.current=state;
@@ -115,6 +115,7 @@ const quantity=state?{value:deck.length,min:Math.max(1,state.next),max:Math.max(
 function start(){if(preparation.error)return;loadRound(preparation.deck);}
 const runtime=usePlayScene('conveyor',ms=>{
  if(!trackLayout||!state||state.finished||paused||limits.lost)return;
+ limits.advance(ms);
  setState(s=>s?stepConveyor(s,deck,level,ms/(slow?2000:1000),learning.mode==='exercise'||condition!=='none',stopCenter):s);
 });
 const {setElement:trackRef,geometry:trackLayout}=usePlayLayout(runtime,conveyorTrackLayout);

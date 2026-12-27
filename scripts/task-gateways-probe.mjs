@@ -240,6 +240,8 @@ export async function verifyTaskGateways(api){
  await evaluate(comparisonChoice('Количество')+'.click()');
  const countPair=scope=>"(()=>{const e=document.querySelector("+JSON.stringify(scope+' .exercise-comparison')+");if(!e)return null;const q=[...e.querySelectorAll('.exercise-quantity')];return q.length===2&&q.every(n=>n.children.length===parseInt(n.getAttribute('aria-label')))?[q[0].children.length,e.querySelector('.exercise-operator').textContent.trim(),q[1].children.length]:null})()";
  await until('!!'+countPair(comparisonPreview),60000);
+ const conveyorTimed="([...document.querySelectorAll('.challenge input[role=switch]')].find(input=>input.closest('label')?.textContent.includes('На время')))";
+ await until(`(()=>{const timer=${conveyorTimed};if(!timer)return false;if(!timer.checked)timer.click();return true})()`);
  const comparisonLaunch="document.querySelector('.v-settings-footer [data-size=launch]:enabled')";
  await until('!!'+comparisonLaunch,30000);
  await evaluate(comparisonLaunch+'.click()');
@@ -252,6 +254,28 @@ export async function verifyTaskGateways(api){
  await until('!!document.querySelector('+JSON.stringify(answerSelector+':enabled')+')');
  await evaluate('document.querySelector('+JSON.stringify(answerSelector)+').click()');
  await until("!!document.querySelector('.conveyor-stage .conveyor-correct')");
+
+ const beltPositions="[...document.querySelectorAll('.conveyor-stage .v-conveyor-card')].map(card=>card.style.left).join('|')";
+ const conveyorSnapshot=`({seconds:${roundSeconds},positions:${beltPositions}})`;
+ await evaluate("document.querySelector('button[aria-label=Пауза]').click()");
+ const resumeConveyor="document.querySelector('.overlay button[aria-label=Продолжить]')";
+ await until('!!'+resumeConveyor);
+ const pausedBelt=await evaluate(conveyorSnapshot);
+ assert(pausedBelt.positions,'Expected cards on the paused belt');
+ await new Promise(resolve=>setTimeout(resolve,1150));
+ assert.deepEqual(await evaluate(conveyorSnapshot),pausedBelt,'The belt and countdown must stop together');
+ await evaluate(resumeConveyor+'.click()');
+ await until(roundSeconds+'<'+pausedBelt.seconds+'&&'+beltPositions+'!=='+JSON.stringify(pausedBelt.positions));
+ await evaluate("document.querySelector('button[aria-label=\"Помощь в раунде\"]').click()");
+ const conveyorTimeRange="([...document.querySelectorAll('.v-quick-panel:popover-open label')].find(label=>label.textContent.startsWith('Осталось секунд'))?.querySelector('input[type=range]'))";
+ await evaluate(conveyorTimeRange+'.focus()');
+ for(const key of ['Home','ArrowRight'])for(const type of ['keyDown','keyUp'])await cmd('Input.dispatchKeyEvent',{type,key});
+ await until("document.querySelector('.overlay')?.textContent.includes('Время закончилось')",8000);
+ const stoppedBelt=await evaluate(conveyorSnapshot);
+ assert.equal(stoppedBelt.seconds,0,'The expired belt must keep its timer at zero');
+ assert(stoppedBelt.positions,'Expected cards on the expired belt');
+ await evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))');
+ assert.deepEqual(await evaluate(conveyorSnapshot),stoppedBelt,'Time-out must stop moving cards');
 
  // Single-face games must not fall back to picture-only reading, including
  // when an unavailable picture format is clicked.
