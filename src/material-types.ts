@@ -3,7 +3,7 @@ export type DerivedFormat=typeof derivedFormats[number];
 export type Mechanic='memory'|'matching'|'sorting'|'conveyor'|'transformations'|'maze';
 export type TextMaterialUnit='letter'|'syllable'|'word'|'phrase'|'sentence'|'riddle'|'purePhrase'|'tongueTwister'|'text';
 export type TextMaterialSource={kind:'speech-constructor';entryIds:readonly string[];frameId?:string;model?:string;relationIds?:readonly string[]};
-export type TextMaterial={text:string;unit?:TextMaterialUnit;source?:TextMaterialSource};
+export type TextMaterial={text:string;unit?:TextMaterialUnit|'number'|'expression';source?:TextMaterialSource};
 export type TextDisplay=TextMaterial&{kind:'text';variant?:'syllable-split'};
 export const schemaVariants={
  sound:['positions','sounds','school'],

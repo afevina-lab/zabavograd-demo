@@ -53,7 +53,10 @@ export function fixedFormatOptions(id:FormatId,hasMaterial=true,reason='Форм
 
 export function displayFormat(display:Display):FormatId{
  switch(display.kind){
-  case 'text':return !display.unit&&/^(?:[\d\s+−×÷=<>?.,-]+)$/.test(display.text.trim())?'number':'word';
+  case 'text':{
+   const unit=displayUnit(display);
+   return unit==='number'||unit==='expression'?'number':'word';
+  }
   case 'image':case 'shape':return 'image';
   case 'comparison':return display.srcs?.length?'quantity':'number';
   case 'composition':return 'number';

@@ -38,6 +38,23 @@ export async function verifyTaskGateways(api){
  await evaluate('document.querySelector('+JSON.stringify(compositionTo)+').focus()');
  for(const type of ['keyDown','keyUp'])await cmd('Input.dispatchKeyEvent',{type,key:'End'});
  await until('document.querySelector('+JSON.stringify(compositionFrom)+').getAttribute("aria-valuetext")==="От 5"&&document.querySelector('+JSON.stringify(compositionTo)+').getAttribute("aria-valuetext")==="До 20"');
+ // Check typed math material in the live scene, including the numeric answer.
+ for(const title of ['Арифметические действия','Состав числа']){
+  await cmd('Page.navigate',{url:origin+'?game=matching'});await initialSettings(api);
+  await setDifficulty(api,'Сложность материала',6);await setDifficulty(api,'Сложность игры',2);
+  await evaluate("document.querySelector('.v-task-search input').focus()");
+  await cmd('Input.insertText',{text:title});
+  const suggestion=`[...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent===${JSON.stringify(title)})`;
+  await until('!!'+suggestion);
+  await evaluate(suggestion+'.click()');
+  await until("!!document.querySelector('.v-settings-footer [data-size=launch]:enabled')");
+  await evaluate("document.querySelector('.v-settings-footer [data-size=launch]:enabled').click()");
+  const mathFace='[data-play-scene=matching] [data-material-format=number]';
+  const variant=title==='Состав числа'?'composition':'expression';
+  await until('!!document.querySelector('+JSON.stringify(mathFace+`[data-material-unit=expression][data-material-variant=${variant}]`)+')');
+  await until('!!document.querySelector('+JSON.stringify(mathFace+'[data-material-unit=number][data-material-variant=numeral]')+')');
+ }
+
  // Follow both schemes from task selection to the live Matching face.
  for(const [query,title,task,format,variant] of [
   ['Звуковой анализ','Звуковой анализ','sound-analysis','sounds','school'],

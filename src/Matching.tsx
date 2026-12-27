@@ -16,10 +16,10 @@ import { IconButton } from "./visual/primitives/Buttons.tsx";
 import { MatchingLayout } from "./visual/games/MatchingLayout.tsx";
 import { CardButton, CardSurface } from "./visual/primitives/Card.tsx";
 import { GameDialog } from "./design-system/GameDialog.tsx";
-import { readingLabel } from "./reading.ts";
+import { readingFace,readingLabel } from "./reading.ts";
 import {checkMatching, type MatchElement } from "./matching.ts";
 import { CardArtwork } from "./CardArtwork.tsx";
-import {formatLabel,resolveExerciseFace} from './settings/format-registry.ts';
+import {displayDescriptor,formatLabel,resolveExerciseFace} from './settings/format-registry.ts';
 import {isDerivedFormat} from './derived-formats.ts';
 import { DerivedArtwork } from "./design-system/DerivedArtwork.tsx";
 import { GameToolbar } from "./GameToolbar.tsx";
@@ -55,7 +55,10 @@ const {errorIds,roundPlan,words,error,families,familyError,learning,setLearning,
   if(firstGroup)setAnswerHeight(groupLayout(firstGroup,width,height).responseHeight);
  },[firstGroup,groupLayout]);
 
-function artwork(e:MatchElement){if(e.word.exercise)return <ExerciseFace word={e.word}/>;const image=e.appearance==='word'?undefined:e.word.variants?.[0];return <>{image?(isDerivedFormat(e.appearance)?<DerivedArtwork image={image} kind={e.appearance}/>:<CardArtwork image={image} label={e.word.label}/>):<FitCopy game>{readingLabel(e.word.label,learning)}</FitCopy>}{captions&&displayMode==='image-image'&&!kind&&image&&e.appearance==='original'&&<small><CaptionText>{readingLabel(e.word.label,learning)}</CaptionText></small>}</>;}
+function artwork(e:MatchElement){if(e.word.exercise)return <ExerciseFace word={e.word}/>;if(learning.mode==='math'){
+ const face=readingFace(e.word.label,learning,e.word);
+ return <FitCopy game material={displayDescriptor(face)}>{face.text}</FitCopy>;
+}const image=e.appearance==='word'?undefined:e.word.variants?.[0];return <>{image?(isDerivedFormat(e.appearance)?<DerivedArtwork image={image} kind={e.appearance}/>:<CardArtwork image={image} label={e.word.label}/>):<FitCopy game>{readingLabel(e.word.label,learning)}</FitCopy>}{captions&&displayMode==='image-image'&&!kind&&image&&e.appearance==='original'&&<small><CaptionText>{readingLabel(e.word.label,learning)}</CaptionText></small>}</>;}
 function card(e:MatchElement,isPlaced=false){return <CardButton surface={surfaceForWord(e.word,e.appearance!=='word')} feedback={verdict[e.id]===false?"wrong":verdict[e.id]===true?"correct":"idle"} type="button" key={e.id} aria-pressed={selected===e.id} data-match-card={e.id} disabled={paused||finished||!!limits.lost} className={'matching-card '+(e.appearance==='word'?'matching-word-card ':'')+(selected===e.id?'chosen ':'')+(verdict[e.id]===false?'verdict-bad':verdict[e.id]===true?'verdict-good':'')} aria-label={isDerivedFormat(e.appearance)?formatLabel(e.appearance):e.word.label} onClick={()=>{if(drag.suppressClick())return;if(isPlaced)remove(e.id);else setSelected(e.id)}} onPointerDown={event=>{
   if(isPlaced)return;
   const board=event.currentTarget.closest<HTMLElement>('.v-matching-layout');

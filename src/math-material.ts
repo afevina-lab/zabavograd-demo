@@ -1,4 +1,4 @@
-import type {Word} from './material-types.ts';
+import type {TextMaterial,Word} from './material-types.ts';
 export type TenTransition='any'|'only'|'without';
 export type MathSettings={includeZero?:boolean;answerOnly?:boolean;tenTransition?:TenTransition;kind:'composition'|'examples';target:number;from?:number;add:boolean;subtract:boolean;multiply?:boolean;divide?:boolean};
 export const defaultMath:MathSettings={includeZero:true,tenTransition:'any',kind:'examples',target:10,add:true,subtract:true,multiply:false,divide:false};
@@ -11,6 +11,7 @@ function transitionAllowed(setting:TenTransition|undefined,crosses:boolean|null)
  const mode=setting??'any';
  return mode==='any'||(mode==='only'?crosses===true:crosses!==true);
 }
+const expressionMaterial=(text:string):TextMaterial=>({text,unit:'expression'});
 function legacyMathMaterial(options:Partial<MathSettings>={}):Word[]{
  const o={...defaultMath,...options},limit=Math.max(1,Math.min(maxMathTarget,Number.isFinite(o.target)?Math.trunc(o.target):defaultMath.target)),from=Math.max(1,Math.min(limit,Number.isFinite(o.from)?Math.trunc(o.from!):2));
  const includeZero=o.includeZero!==false,rows:Array<[string,number]>=[];
@@ -56,7 +57,7 @@ function legacyMathMaterial(options:Partial<MathSettings>={}):Word[]{
  const byAnswer=new Map<number,Array<[string,number]>>();
  for(const row of filtered){const group=byAnswer.get(row[1])||[];group.push(row);byAnswer.set(row[1],group);}
  const distinct=o.answerOnly&&o.kind==='examples'?[...byAnswer.values()].flat().filter(row=>row[1]===limit):[...byAnswer.entries()].map(([answer,group])=>group[answer%group.length]);
- return distinct.map(([label,answer])=>({id:'math:'+label,label,answer:String(answer),topic:null,subcategory:null,position:'',type:null,opposition:[],weight:50,images:0}));
+ return distinct.map(([label,answer])=>({id:'math:'+label,label,textMaterial:expressionMaterial(label),answer:String(answer),topic:null,subcategory:null,position:'',type:null,opposition:[],weight:50,images:0}));
 }
 
 import type {MaterialDifficulty,MaterialBand} from './material-difficulty-profile.ts';
@@ -149,7 +150,7 @@ export function mathMaterial(options:Partial<MathSettings>={},level?:MaterialDif
   let draw=((answer*37+17)%100)/100*preferred.reduce((n,v)=>n+shares[v.band-1],0);
   for(const v of preferred){draw-=shares[v.band-1];if(draw<0)return v;}return preferred.at(-1)!;
  });
- return distinct.map(({label,answer,band})=>({id:'math:'+label,label,answer:String(answer),topic:null,subcategory:null,position:'',type:null,opposition:[],weight:50,images:0,mathBand:band}));
+ return distinct.map(({label,answer,band})=>({id:'math:'+label,label,textMaterial:expressionMaterial(label),answer:String(answer),topic:null,subcategory:null,position:'',type:null,opposition:[],weight:50,images:0,mathBand:band}));
 }
 
 export function effectiveExerciseLimit(o:{task:string;game?:string;limit?:number;limitManual?:boolean;quantityPictures?:boolean},level:MaterialDifficulty=6):number|undefined{

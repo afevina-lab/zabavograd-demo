@@ -5,6 +5,16 @@ export type Appearance='original'|'word'|DerivedFormat;
 export type MatchElement={id:string;word:Word;appearance:Appearance};
 export type MatchGroup={id:string;elements:MatchElement[]};
 export const inTopic=(w:Word,topic:string)=>(w.categories||[]).some(p=>p===topic||p.startsWith(topic+'/'));
+export function matchingAnswerGroup(word:Word):MatchGroup{
+ const answer=word.answer!;
+ const response:Word=word.exercise
+  ?{...word,label:answer,exercise:{...word.exercise,side:'response'}}
+  :{...word,label:answer,textMaterial:{text:answer,unit:'number'}};
+ return {id:word.id,elements:[
+  {id:word.id+':0',word,appearance:'word'},
+  {id:word.id+':1',word:response,appearance:'word'},
+ ]};
+}
 export function familyGroups(words:Word[],families:Family[],topic:string,size:number):MatchGroup[]{
  if(!topic||![2,3].includes(size))return [];
  const byId=new Map(words.map(w=>[w.id,w]));

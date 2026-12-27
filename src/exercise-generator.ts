@@ -3,14 +3,14 @@ import {attachMaterialProfile} from './material-difficulty-profile.ts';
 import {shapeMatches} from './settings/attributes.ts';
 import {containsAt} from './settings/pedagogy.ts';
 import {soundSchemeRole,syllableSchemeStress} from './schema-presentation.ts';
-import type {SyllableSchemeDisplay,TextMaterialUnit,Word} from './material-types.ts';
+import type {SyllableSchemeDisplay,TextMaterial,Word} from './material-types.ts';
 import type {Learning} from './learning.ts';
 import {blockingTypes,pairsConflict} from './semantic-pair-policy.ts';
 import {eligibleMaterial,combineMaterial,formMaterial} from './material-eligibility.ts';
 import type {Display,ExerciseOptions} from './exercise-types.ts';
 import {compatibleTask,exerciseTasks,isBinaryGame,isTargetClassification,exercisePresentations,resolveExercisePresentation,exerciseRelationTypes as relationType,exerciseReversed,exerciseVariableFaces} from './task-registry.ts';
 const vowels='аэоуыи',clean=(s:string)=>s.replace(/[’']/g,'');
-const text=(value:string,unit?:TextMaterialUnit):Display=>unit?{kind:'text',text:value,unit}:{kind:'text',text:value};
+const text=(value:string,unit?:TextMaterial['unit']):Display=>unit?{kind:'text',text:value,unit}:{kind:'text',text:value};
 export function displayText(d:Display):string{
  switch(d.kind){case 'text':return d.text;case 'image':return d.label;case 'sounds':return d.level==='positions'?(d.positions||[]).map(n=>['Начало','Середина','Конец'][n]).join(', '):d.tokens.map(s=>({vowel:'🟥',soft:'🟩',hard:'🟦'})[soundSchemeRole(s)]).join(' ');case 'syllables':{const stress=syllableSchemeStress(d);return Array.from({length:d.count},(_,i)=>i+1===stress?'▬́':'▬').join(' ');}case 'quantity':return String(d.count);case 'composition':return (d.whole??'?')+' = '+(d.parts[0]??'?')+' + '+(d.parts[1]??'?');case 'comparison':return d.left+' '+(d.operator||'?')+' '+d.right;case 'shape':return d.shape;}
 }
@@ -69,11 +69,11 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
     for(let a=1;a<n;a++){
      if(o.game==='conveyor'){
       for(const valid of [true,false]){const b=n-a+(valid?0:1),expected=a+b===n;add(w,{kind:'composition',whole:null,parts:[a,b]},text(expected?'Да':'Нет'),':'+a+':'+b,expected);}
-     }else{const missing=(a+seed)%2;add(w,{kind:'composition',whole:n,parts:missing?[n-a,null]:[null,n-a]},text(String(a)),':'+a);}
+     }else{const missing=(a+seed)%2;add(w,{kind:'composition',whole:n,parts:missing?[n-a,null]:[null,n-a]},text(String(a),'number'),':'+a);}
     }
    }
-   if(o.task==='neighbors'&&n<limit)add(w,text((n-1)+'  ?  '+(n+1)),text(String(n)));
-   if(o.task==='parity')add(w,text(String(n)),text(n%2?'Нечётные':'Чётные'));
+   if(o.task==='neighbors'&&n<limit)add(w,text((n-1)+'  ?  '+(n+1),'expression'),text(String(n),'number'));
+   if(o.task==='parity')add(w,text(String(n),'number'),text(n%2?'Нечётные':'Чётные'));
    if(o.task==='number-quantity'&&o.game==='sorting'){
     const seen=new Set<string>();
     for(const index of examples.values()){
@@ -82,9 +82,9 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
      const key=JSON.stringify([...(q.srcs||[])].sort());
      if(seen.has(key))continue;
      seen.add(key);
-     add(w,q,text(String(n)),':'+index);
+     add(w,q,text(String(n),'number'),':'+index);
     }
-   }else if(o.task==='number-quantity'&&pictures.length&&n<=20){const q=quantity(n);const reverse=o.game==='matching'&&!!o.reverse;add(w,reverse?text(String(n)):q,reverse?q:text(String(n)));}
+   }else if(o.task==='number-quantity'&&pictures.length&&n<=20){const q=quantity(n);const reverse=o.game==='matching'&&!!o.reverse;add(w,reverse?text(String(n),'number'):q,reverse?q:text(String(n),'number'));}
    if(o.task==='comparison')for(const other of [n-1,n,n+1].filter(value=>value>=from&&value<=limit)){
     if(o.quantityPictures&&!pictures.length)continue;
     const sign=n<other?'<':n>other?'>':'=';
@@ -156,8 +156,8 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
    if((o.level??'positions')==='positions'&&(!positions.length||o.singlePosition&&positions.length!==1))continue;
    add(w,p,{kind:'sounds',tokens:sounds,level:o.level??'positions',positions,targetSound:target,stress:w.stressSyllable});
   }
-  if(o.task==='sound-count'&&sounds.length)add(w,p,text(String(sounds.length)));
-  if(o.task==='syllable-count'&&syllables>0)add(w,p,text(String(syllables)));
+  if(o.task==='sound-count'&&sounds.length)add(w,p,text(String(sounds.length),'number'));
+  if(o.task==='syllable-count'&&syllables>0)add(w,p,text(String(syllables),'number'));
   if(o.task==='syllable-schema'&&syllables>0){
    const scheme:SyllableSchemeDisplay={kind:'syllables',count:syllables};
    const stress=syllableSchemeStress({...scheme,stress:w.stressSyllable});
