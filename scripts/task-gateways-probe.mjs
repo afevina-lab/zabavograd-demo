@@ -587,15 +587,18 @@ export async function verifyTaskGateways(api){
   })};
  })()`);
  assert(cameraTarget.scale>1&&cameraTarget.fits,'Memory scene zoom must fit both cards on a narrow board');
+ const cameraScale=`new DOMMatrix(getComputedStyle(${camera}).transform).a`;
+ const cameraTransform=`getComputedStyle(${camera}).transform`;
+ await until(cameraScale+'>1.0001');
  const pairTime=await evaluate(roundSeconds);
  await evaluate(pauseMemory+'.click()');
  await until('!!'+resumeMemory);
+ const frozenCamera=await evaluate(cameraTransform);
  await new Promise(resolve=>setTimeout(resolve,1800));
  assert.equal(await evaluate(roundSeconds),pairTime,'Pausing the found pair must retain the countdown');
+ assert.equal(await evaluate(cameraTransform),frozenCamera,'Pause must hold camera movement mid-zoom');
  await evaluate(resumeMemory+'.click()');
  assert.equal(await evaluate(playableCards+'.length'),0,'The matched pair delay must continue after resume');
- const cameraScale=`new DOMMatrix(getComputedStyle(${camera}).transform).a`;
- await until(cameraScale+'>1.0001');
  await until(`Math.abs(${cameraScale}-1)<.0001&&${camera}.dataset.zooming==='false'`);
  await until(roundSeconds+'<'+pairTime);
  await cmd('Emulation.setDeviceMetricsOverride',{...memoryViewport,deviceScaleFactor:1,mobile:memoryViewport.width<600});
@@ -603,8 +606,15 @@ export async function verifyTaskGateways(api){
  const totalMemoryCards=await evaluate("document.querySelectorAll('[data-play-scene=memory] [data-card-key]').length");
  for(let found=4;found<=totalMemoryCards;found+=2){
   await until(playableCards+'.length>=2');
+  if(found===4)await cmd('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   await matchMemoryPair(found===totalMemoryCards);
   await until(foundMemoryCards+'==='+found);
+  if(found===4){
+   assert.equal(await evaluate(cameraScale),1,'Reduced motion must leave the camera at its original scale');
+   assert.equal(await evaluate(`${camera}.getAnimations().length`),0);
+   await until(playableCards+'.length>=2');
+   await cmd('Emulation.setEmulatedMedia',{features:[]});
+  }
  }
  await evaluate(pauseMemory+'.click()');
  await until('!!'+resumeMemory);

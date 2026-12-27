@@ -37,13 +37,14 @@ export function usePlayLayout<T>(runtime:PlayRuntime|undefined,layout:(width:num
 }
 
 /** Preserve a partially elapsed turn when the teacher pauses the scene. */
-export function useSceneDeadline<Key>(key:Key|null,paused:boolean,duration:number,fire:()=>void){
+export function useSceneDeadline<Key>(key:Key|null,paused:boolean,duration:number,fire:()=>void,onFrame?:(elapsed:number)=>void){
  const clock=useRef({key,elapsed:0,fired:false});
  if(clock.current.key!==key)clock.current={key,elapsed:0,fired:false};
  return (ms:number)=>{
   const timer=clock.current;
   if(!key||paused||timer.fired)return;
-  timer.elapsed+=ms;
+  timer.elapsed=Math.min(duration,timer.elapsed+ms);
+  onFrame?.(timer.elapsed);
   if(timer.elapsed>=duration){timer.fired=true;fire()}
  };
 }

@@ -1,4 +1,4 @@
-import {useLayoutEffect,type RefObject} from 'react';
+import {useLayoutEffect,useRef,type RefObject} from 'react';
 import {pairCamera} from '../memory-camera.ts';
 import type {Round} from '../model.ts';
 import type {memorySceneLayout} from '../visual/games/geometry.ts';
@@ -9,10 +9,11 @@ export function usePairCamera(
  layout:ReturnType<typeof memorySceneLayout>|undefined,
  deck:Round['deck']|undefined,
  matchedId:string|undefined,
- paused:boolean,
 ){
+ const animation=useRef<Animation|undefined>(undefined);
  useLayoutEffect(()=>{
   const camera=cameraRef.current;
+  animation.current=undefined;
   if(!camera)return;
   if(!layout||!deck||matchedId===undefined){
    camera.dataset.zooming='false';
@@ -27,9 +28,9 @@ export function usePairCamera(
   camera.style.setProperty('--zg-camera-x',view.x+'px');
   camera.style.setProperty('--zg-camera-y',view.y+'px');
   camera.dataset.zooming='true';
+  animation.current=camera.getAnimations().find(effect=>effect instanceof CSSAnimation&&effect.animationName==='v-camera-zoom');
  },[cameraRef,layout,deck,matchedId]);
- useLayoutEffect(()=>{
-  const camera=cameraRef.current;
-  if(camera)camera.style.animationPlayState=paused?'paused':'';
- },[cameraRef,layout,paused]);
+ return (elapsed:number)=>{
+  if(animation.current)animation.current.currentTime=elapsed;
+ };
 }
