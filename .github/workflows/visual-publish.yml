@@ -216,7 +216,7 @@ jobs:
     needs: [plan,build,browser]
     if: always() && needs.build.result == 'success' && (needs.browser.result == 'success' || needs.browser.result == 'skipped') && needs.plan.outputs.publish == 'true' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/library-publish-request/'))
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 8
     permissions:
       contents: write
       actions: write
@@ -259,8 +259,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run library-index.yml --ref main
       - name: Verify the actual published version and data
+        timeout-minutes: 5
         run: |
-          for attempt in $(seq 1 18); do
+          # Pages can still serve the preceding release after gh-pages has advanced.
+          for attempt in $(seq 1 48); do
             if node scripts/verify-deployed-version.mjs https://afevina-lab.github.io/zabavograd-demo/index.html '${{ needs.plan.outputs.source }}'; then exit 0; fi
             sleep 5
           done
