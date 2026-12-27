@@ -537,9 +537,22 @@ export async function verifyTaskGateways(api){
  await evaluate("[...document.querySelectorAll('.preview-banner button')].find(e=>e.textContent.trim()==='Начать сейчас').click()");
  const playableCards="[...document.querySelectorAll('[data-play-scene=memory] [data-card-key]:enabled')]";
  await until(playableCards+'.length>=6');
+ const peekedCard="document.querySelector('[data-play-scene=memory] [data-peek=true]')";
+ const showMemoryHint=label=>`document.querySelector(${JSON.stringify('button[aria-label="'+label+'"]')})`;
+ const pauseMemory="document.querySelector('button[aria-label=Пауза]')";
+ await evaluate(showMemoryHint('Приоткрыть карточку на 2 секунды')+'.click()');
+ const hintKey=await until(peekedCard+'?.dataset.cardKey');
+ await evaluate(pauseMemory+'.click()');
+ await until('!!'+resumeMemory);
+ await until('!'+peekedCard);
+ await new Promise(resolve=>setTimeout(resolve,2200));
+ await evaluate(resumeMemory+'.click()');
+ await until(peekedCard+'?.dataset.cardKey==='+JSON.stringify(hintKey));
+ await until('!'+peekedCard);
+
  const initialMemoryTime=await until(`${roundSeconds}>0&&${roundSeconds}`);
  await until(roundSeconds+'<'+initialMemoryTime);
- async function matchMemoryPair(){
+ async function matchMemoryPair(showHint=false){
   const [firstKey,secondKey]=await evaluate(`(()=>{
    const cards=${playableCards},first=cards[0];
    const second=cards.find(card=>card!==first&&card.dataset.cardKey.slice(0,-2)===first.dataset.cardKey.slice(0,-2));
@@ -548,10 +561,13 @@ export async function verifyTaskGateways(api){
   const memoryCard=key=>`document.querySelector(${JSON.stringify('[data-play-scene=memory] [data-card-key="'+key+'"]')})`;
   await evaluate(memoryCard(firstKey)+'.click()');
   await until(memoryCard(firstKey)+".classList.contains('flipped')");
+  if(showHint){
+   await evaluate(showMemoryHint('Показать пару на 2 секунды')+'.click()');
+   await until(peekedCard+'?.dataset.cardKey==='+JSON.stringify(secondKey));
+  }
   await evaluate(memoryCard(secondKey)+'.click()');
  }
  const foundMemoryCards="document.querySelectorAll('[data-play-scene=memory] .found[data-card-key]').length";
- const pauseMemory="document.querySelector('button[aria-label=Пауза]')";
  await matchMemoryPair();
  await until(foundMemoryCards+'===2');
  const pairTime=await evaluate(roundSeconds);
@@ -566,7 +582,7 @@ export async function verifyTaskGateways(api){
  const totalMemoryCards=await evaluate("document.querySelectorAll('[data-play-scene=memory] [data-card-key]').length");
  for(let found=4;found<=totalMemoryCards;found+=2){
   await until(playableCards+'.length>=2');
-  await matchMemoryPair();
+  await matchMemoryPair(found===totalMemoryCards);
   await until(foundMemoryCards+'==='+found);
  }
  await evaluate(pauseMemory+'.click()');
@@ -575,6 +591,7 @@ export async function verifyTaskGateways(api){
  assert.equal(await evaluate(foundMemoryCards),totalMemoryCards,'Pause must hold the completed first board');
  await evaluate(resumeMemory+'.click()');
  await until(previewTime+'===20&&'+foundMemoryCards+'===0');
+ assert.equal(await evaluate('!!'+peekedCard),false,'The next round must start without the previous hint');
 
  // Production path: choose an existing perception gateway, change the actual
  // shared face, wait for prepared material, then verify the exact same artwork

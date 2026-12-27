@@ -50,6 +50,16 @@ const [selectionOverride,setSelectionOverride]=useState<{pool:Word[];pairs:numbe
 const [showPicker,setShowPicker]=useState(false),[chosen,setChosen]=useState<string[]>([]),[search,setSearch]=useState(''),[message,setMessage]=useState('');
 useGameSoundOutcome(round?.phase==='lost'?'lose':round?.phase==='won'&&roundPlan.isLast?'win':null);
 const [pairAnimating,setPairAnimating]=useState(false);
+const [peek,setPeek]=useState<{key:string;open:string[];deal:number}|null>(null);
+const activePeek=round?.phase==='playing'&&peek?.deal===deal&&peek.open===round.open?peek:null;
+const peekKey=paused?null:activePeek?.key;
+function showPeek(){
+ if(!round||round.phase!=='playing'||paused||pairAnimating||round.open.length>=2)return;
+ const first=round.deck.find(card=>card.key===round.open[0]);
+ const options=round.deck.filter(card=>!round.matched.includes(card.word.id)&&(!first||card.word.id===first.word.id&&card.key!==first.key));
+ const card=options[Math.floor(Math.random()*options.length)];
+ if(card)setPeek({key:card.key,open:round.open,deal});
+}
 const matchedKey=round?.matched.join('|')??'';
 usePairCamera(cameraRef,stageRef,round);
 const undo=useRef<{lives:number;manualPenalties:number}|null>(null);
@@ -76,7 +86,9 @@ const finishMatch=useSceneDeadline(round&&pairAnimating?deal+':'+matchedKey:null
  setPairAnimating(false);
  if(round?.phase==='won'&&!roundPlan.isLast)nextRound();
 });
+const expirePeek=useSceneDeadline(activePeek,paused||settingsOpen,2000,()=>setPeek(null));
 const runtime=usePlayScene('memory',ms=>{
+ expirePeek(ms);
  conceal(ms);
  finishMatch(ms);
  const phase=round?.phase;
@@ -104,6 +116,6 @@ function fresh(){
 function shuffle(){if(derivedKind){prepared.shuffle();return;}if(pool.length<pairs*rounds)return;setSelectionOverride({pool,pairs,rounds,words:balancedPick(pool,pairs*rounds,learning),manual:false});}
 function openPicker(){setChosen(selection.map(w=>w.id));setSearch('');setShowPicker(true);}
 useGameViewport(!!round&&!settingsOpen);
-return {automatic,poolBusy,poolError,runtime,layoutRef,sceneLayout,backStyle,setBackStyle,wordOnLeft,setWordOnLeft,omit,restore,readPrefs,prefs,formatTime,lifeCount,setLifeCount,lifeMode,setLifeMode,stageRef,cameraRef,requestedMode,setMode,captions,setCaptions,learning,setLearning,settingsOpen,setSettingsOpen,mode,derivedKind,gameRoot,deal,setDeal,soundOn,setSoundOn,roundPlan,rounds,setRounds,sessionStats,playSound,nextRound,words,loadError,filters,setFilters,pairs,setPairs,theme,setTheme,preview,setPreview,timed,setTimed,seconds,setSeconds,withLives,setWithLives,selectionOverride,setSelectionOverride,round,setRound,paused,setPaused,previewLeft,setPreviewLeft,showPicker,setShowPicker,chosen,setChosen,search,setSearch,message,setMessage,pairAnimating,setPairAnimating,matchedKey,undo,pausedRef,rawPool,rawManualPool,prepared,manualPool,pool,automaticSelection,overrideCurrent,selection,manual,active,setFilter,launchMemory,fresh,start,shuffle,openPicker};
+return {peekKey,showPeek,automatic,poolBusy,poolError,runtime,layoutRef,sceneLayout,backStyle,setBackStyle,wordOnLeft,setWordOnLeft,omit,restore,readPrefs,prefs,formatTime,lifeCount,setLifeCount,lifeMode,setLifeMode,stageRef,cameraRef,requestedMode,setMode,captions,setCaptions,learning,setLearning,settingsOpen,setSettingsOpen,mode,derivedKind,gameRoot,deal,setDeal,soundOn,setSoundOn,roundPlan,rounds,setRounds,sessionStats,playSound,nextRound,words,loadError,filters,setFilters,pairs,setPairs,theme,setTheme,preview,setPreview,timed,setTimed,seconds,setSeconds,withLives,setWithLives,selectionOverride,setSelectionOverride,round,setRound,paused,setPaused,previewLeft,setPreviewLeft,showPicker,setShowPicker,chosen,setChosen,search,setSearch,message,setMessage,pairAnimating,setPairAnimating,matchedKey,undo,pausedRef,rawPool,rawManualPool,prepared,manualPool,pool,automaticSelection,overrideCurrent,selection,manual,active,setFilter,launchMemory,fresh,start,shuffle,openPicker};
 }
 
