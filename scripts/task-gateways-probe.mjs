@@ -434,23 +434,31 @@ export async function verifyTaskGateways(api){
  assert(!await evaluate(group+".hasAttribute('data-match-drop-ready')"),'A filled riddle group is not a drop target');
  await evaluate(placedRiddleAnswer+'.click()');
  await until('!!'+answer+'&&'+group+".hasAttribute('data-match-drop-ready')");
- const center=expression=>evaluate("(()=>{const r="+expression+".getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()");
  const targetSlot=group+".querySelector('.matching-response-slot')";
- const from=await center(answer),to=await center(targetSlot);
  const viewport=await evaluate('({width:innerWidth,height:innerHeight,deviceScaleFactor:1,mobile:false})');
  const floating="document.querySelector('[data-play-scene=matching] [data-scene-drag-card]')";
  const follows=point=>"(()=>{const e="+floating+";if(!e)return false;const r=e.getBoundingClientRect();return Math.abs(r.x+r.width/2-"+point.x+")<3&&Math.abs(r.y+r.height/2-"+point.y+")<3})()";
+ const touchPoint=(element,hitArea=element)=>until(`(()=>{
+  const card=${element},hitArea=${hitArea};
+  if(!card||!hitArea||card.getAnimations().some(animation=>animation.pending||animation.playState==='running'))return null;
+  const r=card.getBoundingClientRect();
+  const x=r.x+r.width/2,y=r.y+r.height/2;
+  return hitArea.contains(document.elementFromPoint(x,y))?{x,y}:null;
+ })()`);
  await cmd('Emulation.setTouchEmulationEnabled',{enabled:true});
  try{
+  const to=await touchPoint(targetSlot,group);
+  const from=await touchPoint(answer);
   await cmd('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[from]});
   await cmd('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:(from.x+to.x)/2,y:(from.y+to.y)/2}]});
+  await until('!!'+floating);
   await cmd('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[to]});
   await until(group+".hasAttribute('data-card-drop-hover')");
   await until(follows(to));
   await cmd('Emulation.setDeviceMetricsOverride',{...viewport,width:viewport.width-120});
   await until('innerWidth==='+String(viewport.width-120));
   await until(follows(to));
-  const resizedTarget=await center(targetSlot);
+  const resizedTarget=await touchPoint(targetSlot,group);
   await cmd('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[resizedTarget]});
   await until(follows(resizedTarget));
   await until(group+".hasAttribute('data-card-drop-hover')");
