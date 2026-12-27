@@ -1,8 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {initialLearning,learningPool} from '../src/learning.ts';
+import {balancedPick,initialLearning,learningPool,matchesMaterial} from '../src/learning.ts';
 import {defaultFilters,type Word} from '../src/model.ts';
 import {generateCombinations,effectivePatterns,compatibleMemoryMode,divideIntoSyllables,readingLabel,readingFace,readingOptions,syllableChains} from '../src/reading.ts';
+import {basicReadingKind} from '../src/material-types.ts';
+import {readingBand} from '../src/material-difficulty-profile.ts';
+import {eligibleMaterial} from '../src/material-eligibility.ts';
 import {displayDescriptor} from '../src/settings/format-registry.ts';
 const word=(label:string):Word=>({id:label,label,topic:null,subcategory:null,position:'',type:null,opposition:[],weight:100,images:0});
 test('generated letters and syllables retain their unit in the reading face',()=>{
@@ -23,6 +26,31 @@ test('generated letters and syllables retain their unit in the reading face',()=
  assert.deepEqual(displayDescriptor(split),{unit:'word',format:'word',variant:'syllable-split'});
  const plain=readingFace('молоко',{...learning,reading:{...readingOptions(learning),splitSyllables:false}});
  assert.deepEqual(displayDescriptor(plain),{unit:'word',format:'word',variant:'plain'});
+});
+test('filtering and sampling use the explicit reading unit with legacy fallback',()=>{
+ const learning={
+  ...initialLearning,mode:'reading' as const,contentKinds:['letters','syllables','words'] as ('letters'|'syllables'|'words')[],
+  syllablePatterns:['CV' as const],materialDifficulty:2 as const,categoryPaths:['Животный мир'],
+  reading:{available:[...'акот'],required:['к'],min:3,max:3,excludeClusters:false},
+ };
+ const letter:Word={...word('о'),textMaterial:{unit:'letter',text:'о'}};
+ const syllable:Word={...word('ка'),textMaterial:{unit:'syllable',text:'ка'},syllablePattern:'CV'};
+ const legacySyllable:Word={...word('ко'),materialKind:'syllables',syllablePattern:'CV'};
+ const animal={...word('кот'),phonemes:['к','о','т'],acquisitionAge:3,categories:['Животный мир']};
+ const offTopic={...word('ток'),acquisitionAge:3,categories:['Транспорт']};
+ assert.equal(eligibleMaterial(letter,learning)?.selectionProfile?.band,1);
+ assert.equal(eligibleMaterial(syllable,learning)?.selectionProfile?.band,1);
+ assert.equal(readingBand(legacySyllable),readingBand(syllable));
+ assert(matchesMaterial(letter,defaultFilters,learning),'A letter need not include the required letter');
+ assert(matchesMaterial(legacySyllable,defaultFilters,learning));
+ assert(!matchesMaterial({...syllable,label:'та'},defaultFilters,learning));
+ assert(!matchesMaterial({...syllable,label:'ак',syllablePattern:'VC'},defaultFilters,learning));
+ const rows=learningPool([letter,syllable,legacySyllable,animal,offTopic],defaultFilters,learning);
+ for(const item of [letter,syllable,legacySyllable,animal])assert(rows.some(row=>row.id===item.id),item.id);
+ assert(!rows.some(row=>row.id===offTopic.id));
+ const picked=balancedPick(rows,3,learning,()=>.5);
+ assert.deepEqual(picked.map(row=>basicReadingKind(row)??'words'),['letters','syllables','words']);
+ assert.equal(basicReadingKind({...legacySyllable,textMaterial:{unit:'word',text:'ко'}}),undefined);
 });
 test('reading uses letters and requires all selected letters',()=>{
  const l={...initialLearning,mode:'reading' as const,reading:{available:[...'котсыр'],required:['к','о'],min:3,max:3}};

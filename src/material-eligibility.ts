@@ -1,4 +1,4 @@
-import type {Word} from './material-types.ts';
+import {basicReadingKind,type Word} from './material-types.ts';
 import type {Learning} from './learning.ts';
 import {attachMaterialProfile} from './material-difficulty-profile.ts';
 import {isCanonicalMaterial,canSelectAutomatically} from './material-policy.ts';
@@ -6,7 +6,7 @@ import {isCanonicalMaterial,canSelectAutomatically} from './material-policy.ts';
 /** Age is a hard ceiling. A reserve may be one task band harder, never several. */
 export const withinMaterialLevel=(w:Word)=>{
  const p=w.selectionProfile;if(!p)return true;
- const ageAllowed=!!w.materialKind||!!w.mathBand||p.level>=5||typeof w.acquisitionAge==='number'&&Number.isFinite(w.acquisitionAge)&&w.acquisitionAge<=[3,5,7,12][p.level-1];
+ const ageAllowed=!!basicReadingKind(w)||!!w.mathBand||p.level>=5||typeof w.acquisitionAge==='number'&&Number.isFinite(w.acquisitionAge)&&w.acquisitionAge<=[3,5,7,12][p.level-1];
  return ageAllowed&&p.band<=Math.min(5,p.level+1);
 };
 export function eligibleMaterial(w:Word,l:Learning):Word|null{

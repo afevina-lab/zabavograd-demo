@@ -1,6 +1,6 @@
 import {materialLevel,readingLengths,readingPatternBands,difficultyShares} from './material-difficulty-profile.ts';
 import {readingPhenomena} from './reading-phenomena.ts';
-import type {TextDisplay,TextMaterial,Word,MemoryMode} from './material-types.ts';
+import {basicReadingKind,textMaterialUnit,type TextDisplay,type TextMaterial,type Word,type MemoryMode} from './material-types.ts';
 import type {Learning} from './learning.ts';
 
 export const vowels=[...'аеёиоуыэюя'];
@@ -40,11 +40,12 @@ export const preferredPatterns=(l:Learning):Pattern[]=>{const all=effectivePatte
 export const hasClusters=(s:string)=>new RegExp('['+consonants.join('')+']{2}').test(textOf(s));
 export function matchesReading(w:Word,l:Learning){
  const r={...readingOptions(l),min:l.reading?.min??1,max:l.reading?.max??Infinity,excludeClusters:l.reading?.excludeClusters??false,withoutVowelReduction:l.reading?.withoutVowelReduction??false,withoutConsonantChanges:materialLevel(l)<=2&&(l.reading?.withoutConsonantChanges??false)},text=textOf(w.label),letters=[...text];
+ const kind=basicReadingKind(w);
  const phenomena=w.readingPhenomena??readingPhenomena(w.label,w.phonemes);
- if(!w.materialKind&&((r.withoutVowelReduction&&(!phenomena||phenomena.vowelReduction))||(r.withoutConsonantChanges&&(!phenomena||phenomena.consonantChange))))return false;
+ if(!kind&&((r.withoutVowelReduction&&(!phenomena||phenomena.vowelReduction))||(r.withoutConsonantChanges&&(!phenomena||phenomena.consonantChange))))return false;
  return /^[а-яё]+$/.test(text)&&letters.every(c=>r.available.includes(c))&&
- (w.materialKind==='letters'||r.required.every(c=>letters.includes(c)))&&(!r.excludeClusters||!hasClusters(text))&&
- (!!w.materialKind||(letters.length>=r.min&&letters.length<=r.max));
+ (kind==='letters'||r.required.every(c=>letters.includes(c)))&&(!r.excludeClusters||!hasClusters(text))&&
+ (!!kind||(letters.length>=r.min&&letters.length<=r.max));
 }
 export function includesReading(l:Learning):boolean{return l.mode==='reading'||(l.additional||[]).some(r=>includesReading(r.learning));}
 export function includesSyllables(l:Learning):boolean{return (['reading','automation','differentiation'].includes(l.mode)&&contentKinds(l).some(k=>k==='syllables'||k==='letters'))||(l.additional||[]).some(r=>includesSyllables(r.learning));}
@@ -193,7 +194,7 @@ export function readingFace(input:string|TextMaterial,learning?:Learning,word?:P
  const material=typeof input==='string'?{...word?.textMaterial,text:input}:input;
  const {text}=material;
  const label=learning?readingLabel(text,learning):text;
- const unit=material.unit??(word?.materialKind==='letters'?'letter':word?.materialKind==='syllables'?'syllable':undefined);
+ const unit=material.unit??(word?textMaterialUnit(word):undefined);
  const split=label!==text&&label!==text.toLocaleUpperCase('ru');
  return {...material,kind:'text',text:label,unit,variant:split?'syllable-split':undefined};
 }

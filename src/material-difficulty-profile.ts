@@ -1,4 +1,4 @@
-import type {Word} from './material-types.ts';
+import {basicReadingKind,type Word} from './material-types.ts';
 import type {Learning} from './learning.ts';
 import {pronunciationLevel,relevantCategoryTypicality,syllableDifficulty} from './speech-difficulty.ts';
 import {readingPhenomena} from './reading-phenomena.ts';
@@ -10,8 +10,9 @@ export const lexicalShares=[[100,0,0,0,0],[40,60,0,0,0],[25,35,40,0,0],[10,20,30
 export const readingLengths=[[2,4],[3,5],[4,7],[5,9],[7,Infinity]] as const;
 export const readingPatternBands:Record<string,MaterialBand>={VV:1,CV:1,VC:2,CVC:3,VCV:3,CCV:4,VCC:4,CCCV:5,CCVC:5,CVCC:5,VCCC:5};
 export function readingBand(w:Word):MaterialBand{
- if(w.materialKind==='letters')return 1;
- if(w.materialKind==='syllables')return readingPatternBands[w.syllablePattern||'']??5;
+ const kind=basicReadingKind(w);
+ if(kind==='letters')return 1;
+ if(kind==='syllables')return readingPatternBands[w.syllablePattern||'']??5;
  const n=[...w.label.normalize('NFC').replace(/\u0301/g,'')].length;
  const facts=w.readingPhenomena??readingPhenomena(w.label,w.phonemes);
  const clusters=/[бвгджзйклмнпрстфхцчшщ]{2}/iu.test(w.label);
@@ -42,7 +43,7 @@ export function attachMaterialProfile(w:Word,l:Learning):Word{
  if(w.exercise&&w.selectionProfile?.level===level)bands.push(w.selectionProfile.band);
  // A short word is not necessarily a familiar word. Letters, generated syllables,
  // and mathematical material are not lexical concepts.
- const isWord=!w.materialKind&&!w.mathBand&&!['math'].includes(l.mode);
+ const isWord=!basicReadingKind(w)&&!w.mathBand&&!['math'].includes(l.mode);
  if(isWord)bands.push(familiarityBand(w));
  for(const r of speech)bands.push(pronunciationLevel(w,r.sounds)??5);
  for(const r of lex)bands.push(lexicalBand(w,r));
