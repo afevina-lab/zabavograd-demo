@@ -10,7 +10,6 @@ import { useGameViewport, enterGameViewport } from "../design-system/useGameView
 import { useElapsedTime } from "../design-system/GameLimits.tsx";
 import { recordErrors,automaticLives, manualLives, spendLives, type LifeMode } from "../life-policy.ts";
 import { useCardDrag } from "../design-system/useCardDrag.tsx";
-import { sortingLayout } from "../board-layout.ts";
 import { useLibrary } from "../useLibrary.ts";
 import {useMaterialJob} from "../design-system/useMaterialJob.ts";
 import { useCardMotion } from "../design-system/useCardMotion.ts";
@@ -111,10 +110,9 @@ const quantity=roundPlan.count===1?{value:items.length,min:Math.max(groups.lengt
 }}:undefined;
 const remainingItems=items.filter(i=>placements[i.word.id]===undefined);
 const {width,height}=fieldSize??{width:1200,height:650};
-const {card}=sortingLayout(width,height,display==='all'?items.length:1,groups.map(g=>g.count));
-const rowCapacity=Math.max(1,Math.floor((width-24+8)/(card+8)));
-const visible=display==='all'?remainingItems:remainingItems.slice(0,display==='row'?rowCapacity:+display);
-const bankLayout=sortingBankLayout(visible.length,width,height);
+const requestedCount=display==='all'||display==='row'?remainingItems.length:Math.min(remainingItems.length,Number(display)||0);
+const bankLayout=sortingBankLayout(requestedCount,width,height,display==='row');
+const visible=remainingItems.slice(0,bankLayout.visibleCount);
 useGameViewport(running);
 return {poolBusy,poolError,runtime,quantity,fresh,omit,restore,roundPlan,words,loadError,actionError,setError,error,groups,setGroups,exclusions,setExclusions,theme,setTheme,categoryStep,setCategoryStep,pictures,setPictures,checkingMode,setCheckingMode,display,setDisplay,lifeCount,setLifeCount,timed,setTimed,seconds,setSeconds,configuredLives,free,setFree,withLives,setWithLives,remaining,setRemaining,lives,setLives,items,setItems,placements,setPlacements,selected,setSelected,wrong,setWrong,running,setRunning,paused,setPaused,result,setResult,sound,setSound,lifeMode,setLifeMode,instant,captions,setCaptions,previewOverride,setPreviewOverride,picker,setPicker,chosen,setChosen,search,setSearch,editName,setEditName,checking,setChecking,verdict,setVerdict,stars,setStars,score,setScore,drag,checkTimer,root,undo,clock,pools,preparation,selectionError,previewItems,candidates,applyManual,audio,loadRound,start,place:(id:string,target:number)=>runtime.dispatch?.(()=>place(id,target)),check,remainingItems,layoutRef,visible,bankLayout};
 }

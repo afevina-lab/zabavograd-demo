@@ -23,17 +23,6 @@ export function memorySceneLayout(count:number,width:number,height:number){
  });
  return {size,slots};
 }
-export function sortingLayout(width:number,height:number,tray:number,groups:number[]){
- const columns=Math.max(1,Math.min(groups.length,width<700?2:groups.length));
- const inner=Math.max(1,width-24),binWidth=(inner-(columns-1)*8)/columns;
- // The bank stays readable; placed cards yield space first. Every item is fitted to the measured field.
- const card=Math.max(BOARD_METRICS.bankMinimum,Math.min(180,Math.floor(height*.4-16),Math.floor((inner-16)/Math.min(3,Math.max(1,tray)))));
- const binRows=Math.ceil(groups.length/columns),available=Math.max(64,(height*.55)/binRows-52);
- let placedCard=Math.min(card,96);
- while(placedCard>BOARD_METRICS.placedMinimum){const perRow=Math.max(1,Math.floor((binWidth-16+6)/(placedCard+6)));if(Math.ceil(Math.max(...groups,1)/perRow)*(placedCard+6)<=available)break;placedCard--;}
- return {card,placedCard,columns};
-}
-
 /** Center incomplete rows without assigning meaning to card order. */
 export function balancedGrid(count:number,width:number,card:number){
  const gap=BOARD_METRICS.gap;

@@ -77,6 +77,9 @@ export async function verifyTaskGateways(api){
  await cmd('Input.insertText',{text:'Чётные и нечётные'});
  const parityTask="([...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent==='Чётные и нечётные'))";
  await until('!!'+parityTask);await evaluate(parityTask+'.click()');
+ const sortDisplay="document.querySelector('option[value=row]')?.closest('select')";
+ await until('!!'+sortDisplay);
+ await evaluate(`(()=>{const display=${sortDisplay};display.value='row';display.dispatchEvent(new Event('change',{bubbles:true}))})()`);
  const sortLaunch="document.querySelector('[data-size=launch]:enabled')";
  await until(`(()=>{const launch=${sortLaunch};if(!launch)return false;launch.click();return true})()`);
  const sortCard="document.querySelector('.v-sorting-bank [data-motion-id]')";
@@ -87,7 +90,7 @@ export async function verifyTaskGateways(api){
   await until(`(()=>{
    const bank=document.querySelector('.v-sorting-bank'),bounds=bank.getBoundingClientRect();
    const rows=[...bank.querySelectorAll('.v-fitted-grid-row')];
-   if(innerWidth!==390||!rows.length||bounds.width>390)return false;
+   if(innerWidth!==390||rows.length!==1||bounds.width>390)return false;
    const first=rows[0].getBoundingClientRect(),last=rows.at(-1).getBoundingClientRect();
    const style=getComputedStyle(bank);
    const padding=parseFloat(style.paddingTop)+parseFloat(style.paddingBottom);
@@ -109,6 +112,7 @@ export async function verifyTaskGateways(api){
   if(!layer)return false;
   const cards=[...layer.querySelectorAll('.v-sorting-bank [data-motion-id]')];
   return innerWidth===${sortingViewport.width}&&layer?.clientWidth===scene.clientWidth
+   &&layer.querySelectorAll('.v-sorting-bank .v-fitted-grid-row').length===1
    &&cards.length>0&&cards.every(card=>{
     if(card.getAnimations().some(animation=>animation.pending||animation.playState==='running'))return false;
     const r=card.getBoundingClientRect();

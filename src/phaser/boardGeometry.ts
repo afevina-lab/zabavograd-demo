@@ -1,4 +1,5 @@
-import {fittedGridGeometry} from '../visual/games/geometry.ts';
+import {BOARD_METRICS} from '../visual/foundation/geometry.ts';
+import {cardGap,fittedGridGeometry} from '../visual/games/geometry.ts';
 
 /** Rectangles in scene coordinates, measured against the allocated board area. */
 export function boardRectContains(rect:{left:number;top:number;width:number;height:number},x:number,y:number){
@@ -8,12 +9,19 @@ export function clientToBoard(rect:{left:number;top:number;width:number;height:n
  return {x:(x-rect.left)*width/(rect.width||1),y:(y-rect.top)*height/(rect.height||1)};
 }
 
-export function sortingBankLayout(count:number,width:number,height:number){
+export function sortingBankLayout(count:number,width:number,height:number,singleRow=false){
  const boardPadding=12,bankPadding=8;
- const grid=fittedGridGeometry(count,width-2*(boardPadding+bankPadding),height*(height<400?.28:.45)-2*bankPadding);
+ const availableWidth=width-2*(boardPadding+bankPadding);
+ const availableHeight=height*(height<400?.28:.45)-2*bankPadding;
+ const rowHeight=Math.min(180,availableHeight);
+ const rowCardSize=Math.max(BOARD_METRICS.bankMinimum,rowHeight);
+ const rowGap=cardGap(rowCardSize);
+ const capacity=Math.max(1,Math.floor((availableWidth+rowGap)/(rowCardSize+rowGap)));
+ const visibleCount=singleRow?Math.min(count,capacity):count;
+ const grid=fittedGridGeometry(visibleCount,availableWidth,singleRow?rowHeight:availableHeight);
  const rows=grid.lengths.length;
  const bankHeight=rows*grid.height+Math.max(0,rows-1)*grid.gap+2*bankPadding;
- return {grid,boardPadding,bankPadding,bankHeight};
+ return {grid,visibleCount,boardPadding,bankPadding,bankHeight};
 }
 
 export function boardGrid(width:number,height:number,columns:number,rows:number,gap=0){

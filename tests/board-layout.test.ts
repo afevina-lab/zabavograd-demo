@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {memoryLayout,sortingLayout} from '../src/board-layout.ts';
+import {memoryLayout} from '../src/board-layout.ts';
 import {memorySceneLayout} from '../src/visual/games/geometry.ts';
 test('seven pairs use larger cards instead of forced seven-column rows',()=>{
  const result=memoryLayout(14,1280,700);
@@ -18,8 +18,4 @@ test('Memory scene slots are centered and stay inside the field on phones and de
    assert(Math.abs(row[0].left+row.at(-1)!.left+size-width)<1e-8);
   }
  }
-});
-test('sorting respects a finite field with twelve cards',()=>{
- const fit=sortingLayout(1280,650,12,[6,6]);
- assert(fit.card>=110);assert.equal(fit.columns,2);
 });

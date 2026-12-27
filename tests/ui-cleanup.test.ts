@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
-import {sortingLayout,balancedGrid,balancedCardStyle} from '../src/visual/games/geometry.ts';
+import {balancedGrid,balancedCardStyle} from '../src/visual/games/geometry.ts';
 import {numericScale} from '../src/visual/primitives/numericScale.ts';
 const read=(file:string)=>{const text=readFileSync(file,'utf8');const m=file.match(/^src\/(main|Sorting|Matching|Conveyor|Transformations)\.tsx$/);if(!m)return text;const n=m[1]==='main'?'Memory':m[1];return text+readFileSync('src/game-controllers/'+n+'Controller.tsx','utf8')+readFileSync('src/settings/'+n+'Settings.tsx','utf8')};
 const visual=(file:string)=>read('src/visual/'+file);
@@ -58,9 +58,6 @@ test('Quantity keeps direct input and discrete slider semantics in one renderer'
 test('Quantity stops are normalized and empty filtered lists remain usable',()=>{
  const scale=numericScale(1,20,[20,2,2,10,NaN,100]);assert.equal(scale.at(0),2);assert.equal(scale.at(1),10);assert.equal(scale.at(2),20);assert.equal(scale.clamp(8),10);
  const continuous=numericScale(1,10,[20]);assert.equal(continuous.start,1);assert.equal(continuous.end,10);assert.equal(continuous.clamp(99),10);
-});
-test('Sorting bank stays readable while placed cards yield space',()=>{
- for(const [width,height] of [[320,240],[390,844],[844,390],[1440,900]]){const layout=sortingLayout(width,height,40,[20,20,20,20,20,20]);assert.ok(layout.card>=96);assert.ok(layout.placedCard>=48);assert.ok(layout.placedCard<=layout.card);assert.ok(layout.columns>=1)}
 });
 test('Incomplete sorting rows are centered deterministically',()=>{
  const grid=balancedGrid(5,500,100);assert.equal(grid.columns,3);assert.equal(balancedCardStyle(3,5,500,100).gridColumn,'2 / span 2');assert.equal(balancedCardStyle(4,5,500,100).gridColumn,'4 / span 2');
