@@ -3,17 +3,17 @@ import {pairCamera} from '../memory-camera.ts';
 import type {Round} from '../model.ts';
 import type {memorySceneLayout} from '../visual/games/geometry.ts';
 
-/** Use the same scene slots for camera framing and card placement. */
-export function usePairCamera(
+/** Frame the pair from scene slots and sample all its effects on the same clock. */
+export function usePairFeedback(
  cameraRef:RefObject<HTMLDivElement|null>,
  layout:ReturnType<typeof memorySceneLayout>|undefined,
  deck:Round['deck']|undefined,
  matchedId:string|undefined,
 ){
- const animation=useRef<Animation|undefined>(undefined);
+ const animations=useRef<Animation[]>([]);
  useLayoutEffect(()=>{
   const camera=cameraRef.current;
-  animation.current=undefined;
+  animations.current=[];
   if(!camera)return;
   if(!layout||!deck||matchedId===undefined){
    camera.dataset.zooming='false';
@@ -28,9 +28,14 @@ export function usePairCamera(
   camera.style.setProperty('--zg-camera-x',view.x+'px');
   camera.style.setProperty('--zg-camera-y',view.y+'px');
   camera.dataset.zooming='true';
-  animation.current=camera.getAnimations().find(effect=>effect instanceof CSSAnimation&&effect.animationName==='v-camera-zoom');
+  const cards=[...camera.querySelectorAll('[data-pair-motion]')];
+  animations.current=[
+   ...camera.getAnimations(),
+   ...cards.flatMap(card=>card.getAnimations({subtree:true})),
+  ].filter(effect=>effect instanceof CSSAnimation&&
+   ['v-camera-zoom','v-match-collapse','v-pollen'].includes(effect.animationName));
  },[cameraRef,layout,deck,matchedId]);
  return (elapsed:number)=>{
-  if(animation.current)animation.current.currentTime=elapsed;
+  for(const animation of animations.current)animation.currentTime=elapsed;
  };
 }

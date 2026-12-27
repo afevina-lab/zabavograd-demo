@@ -588,15 +588,22 @@ export async function verifyTaskGateways(api){
  })()`);
  assert(cameraTarget.scale>1&&cameraTarget.fits,'Memory scene zoom must fit both cards on a narrow board');
  const cameraScale=`new DOMMatrix(getComputedStyle(${camera}).transform).a`;
+ const pairEffects=`(${camera}.getAnimations({subtree:true})
+  .filter(effect=>['v-camera-zoom','v-match-collapse','v-pollen'].includes(effect.animationName))
+  .map(effect=>[effect.animationName,effect.currentTime]))`;
  const cameraTransform=`getComputedStyle(${camera}).transform`;
  await until(cameraScale+'>1.0001');
  const pairTime=await evaluate(roundSeconds);
  await evaluate(pauseMemory+'.click()');
  await until('!!'+resumeMemory);
  const frozenCamera=await evaluate(cameraTransform);
+ const frozenEffects=await evaluate(pairEffects);
+ assert.deepEqual(frozenEffects.map(([name])=>name).sort(),['v-camera-zoom','v-match-collapse','v-match-collapse']);
+ assert(frozenEffects[0][1]>0&&frozenEffects.every(([,time])=>time===frozenEffects[0][1]),'Camera and cards must use one phase');
  await new Promise(resolve=>setTimeout(resolve,1800));
  assert.equal(await evaluate(roundSeconds),pairTime,'Pausing the found pair must retain the countdown');
  assert.equal(await evaluate(cameraTransform),frozenCamera,'Pause must hold camera movement mid-zoom');
+ assert.deepEqual(await evaluate(pairEffects),frozenEffects,'Pause must hold both card animations');
  await evaluate(resumeMemory+'.click()');
  assert.equal(await evaluate(playableCards+'.length'),0,'The matched pair delay must continue after resume');
  await until(`Math.abs(${cameraScale}-1)<.0001&&${camera}.dataset.zooming==='false'`);
@@ -611,9 +618,15 @@ export async function verifyTaskGateways(api){
   await until(foundMemoryCards+'==='+found);
   if(found===4){
    assert.equal(await evaluate(cameraScale),1,'Reduced motion must leave the camera at its original scale');
-   assert.equal(await evaluate(`${camera}.getAnimations().length`),0);
+   assert.deepEqual(await evaluate(pairEffects),[],'Reduced motion must also skip the card effects');
    await until(playableCards+'.length>=2');
    await cmd('Emulation.setEmulatedMedia',{features:[]});
+  }else if(found===6){
+   await until(`${pairEffects}.some(([,time])=>time>0)`);
+   const effects=await evaluate(pairEffects);
+   const names=effects.map(([name])=>name).sort();
+   assert.deepEqual(names,['v-camera-zoom','v-match-collapse','v-match-collapse','v-pollen','v-pollen']);
+   assert(effects.every(([,time])=>time===effects[0][1]),'Only the new pair plays on the shared clock');
   }
  }
  await evaluate(pauseMemory+'.click()');

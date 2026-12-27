@@ -12,7 +12,12 @@
 .v-card[data-feedback=matched]>.v-flip-inner{animation:none;opacity:1;transform:rotateY(180deg);transition:none}
 .v-card[data-feedback=matched]::after{content:'';position:absolute;inset:10%;pointer-events:none;background:radial-gradient(circle at 12% 24%,var(--ui-pale) 0 1.5px,transparent 2px),radial-gradient(circle at 80% 16%,var(--ui-accent) 0 1px,transparent 2px),radial-gradient(circle at 32% 85%,var(--ui-pale) 0 1px,transparent 2px),radial-gradient(circle at 91% 73%,var(--ui-accent) 0 1.5px,transparent 2px);animation:v-pollen var(--zg-match-duration) ease-out both}
 @media(max-width:600px),(max-height:600px){.zg-memory-stage .v-card[data-feedback=matched]::after{display:none}}
-.zg-memory-stage .v-card[data-feedback=matched]{animation-name:v-match-collapse}
+.zg-memory-stage .v-card[data-feedback=matched]:not([data-pair-motion])::after{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .zg-memory-stage .v-card[data-feedback=matched][data-pair-motion]{animation-name:v-match-collapse;animation-play-state:paused}
+ .zg-memory-stage .v-card[data-feedback=matched][data-pair-motion]::after{animation-play-state:paused}
+ .zg-memory-stage .v-card[data-feedback=matched]:not([data-pair-motion]){animation:none;opacity:0;transform:scale(.02)}
+}
 @keyframes v-match-stationary{0%,95%{opacity:1}100%{opacity:0}}
 @keyframes v-match-collapse{0%,57%{opacity:1;transform:scale(1)}76%,100%{opacity:0;transform:scale(.02)}}
 @keyframes v-deal{0%{opacity:0;transform:translateY(45px) scale(.9)}75%{opacity:1;transform:translateY(-3px) scale(1.01)}100%{opacity:1;transform:none}}
