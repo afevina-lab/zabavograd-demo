@@ -173,6 +173,52 @@ export async function verifyTaskGateways(api){
  const previousSeconds=await until(`(()=>{const button=${addSortTime};if(!button)return null;const seconds=${sortingSeconds};button.click();return seconds})()`);
  await until(`[${previousSeconds+30},${previousSeconds+29}].includes(${sortingSeconds})`);
 
+ await evaluate("document.querySelector('.v-quick-panel:popover-open').hidePopover()");
+ await evaluate("document.querySelector('button[aria-label=Пауза]').click()");
+ const sortingSettings="document.querySelector('.overlay button[aria-label=Настройки]')";
+ await until('!!'+sortingSettings);
+ await evaluate(sortingSettings+'.click()');
+ const sortChecking="document.querySelector('option[value=correct]')?.closest('select')";
+ await until('!!'+sortChecking+'&&!!'+sortDisplay);
+ await evaluate(`(()=>{
+  for(const [select,value] of [[${sortDisplay},'all'],[${sortChecking},'correct']]){
+   select.value=value;
+   select.dispatchEvent(new Event('change',{bubbles:true}));
+  }
+ })()`);
+ await until(`(()=>{const launch=${sortLaunch};if(!launch)return false;launch.click();return true})()`);
+ await until('!!'+sortCard);
+ const sortingDeck=await evaluate("[...document.querySelectorAll('.v-sorting-bank [data-motion-id]')].map(e=>({id:e.dataset.motionId,number:Number(e.textContent.trim())}))");
+ assert(sortingDeck.length>1&&sortingDeck.every(card=>card.number>0),'Expected more than one sorting card');
+ const indexedSortCard=id=>'[data-motion-id='+JSON.stringify(id)+']';
+ const sortCorrectGroup=number=>(number%2===0?'^ч[ёе]т':'^неч[ёе]т');
+ const placeByClick=async(card,groupNumber)=>{
+  const source="document.querySelector("+JSON.stringify('.v-sorting-bank '+indexedSortCard(card.id))+")";
+  await evaluate(source+'.click()');
+  const label=JSON.stringify(sortCorrectGroup(groupNumber));
+  await until(`(()=>{
+   const target=[...document.querySelectorAll('.v-sort-target:enabled')].find(e=>new RegExp(${label},'i').test(e.textContent.trim()));
+   if(!target)return false;
+   target.click();
+   return true;
+  })()`);
+  await until('!!document.querySelector('+JSON.stringify('.v-sort-placed '+indexedSortCard(card.id))+')');
+ };
+ const incorrect=sortingDeck[0];
+ for(const card of sortingDeck)await placeByClick(card,card===incorrect?card.number+1:card.number);
+ const checkSort="([...document.querySelectorAll('.v-sorting-board button:enabled')].find(e=>e.textContent.trim()==='Проверить'))";
+ await until('!!'+checkSort);
+ await evaluate(checkSort+'.click()');
+ const incorrectPlaced=".v-sort-placed "+indexedSortCard(incorrect.id);
+ await until('!!document.querySelector('+JSON.stringify(incorrectPlaced+'.verdict-bad')+')');
+ await until("document.querySelectorAll('.v-sort-placed .verdict-good').length==="+(sortingDeck.length-1));
+ await until("document.querySelectorAll('.v-sorting-bank [data-motion-id]').length===1&&"+sortCard+"?.dataset.motionId==="+JSON.stringify(incorrect.id));
+ assert.equal(await evaluate("document.querySelectorAll('.v-sort-placed [data-motion-id]').length"),sortingDeck.length-1,'Correct cards stay in their groups');
+ await placeByClick(incorrect,incorrect.number);
+ await until('!!'+checkSort);
+ await evaluate(checkSort+'.click()');
+ await until("document.querySelector('.overlay')?.textContent.includes('Все карточки на своих местах!')");
+
  // A numeric comparison uses the common presentation control. Count the
  // objects in both the actual preview and the launched true/false card.
  await cmd('Page.navigate',{url:origin+'?game=conveyor'});await initialSettings(api);

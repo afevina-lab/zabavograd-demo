@@ -8,6 +8,7 @@ export type PlayRuntime={
  key:string;
  frame:(ms:number)=>void;
  dispatch:((command:()=>void)=>void)|null;
+ schedule?:(delayMs:number,command:()=>void)=>()=>void;
  beginCardDrag?:BeginSceneCardDrag;
  skipCardLayoutMotion?:()=>boolean;
  refreshCardLayout?:()=>void;
@@ -126,6 +127,10 @@ export function PlayScene({runtime,children}:{runtime:PlayRuntime;children:React
      this.events.on('play-command',(apply:()=>void)=>apply());
      runtime.dispatch=apply=>{this.events.emit('play-command',apply)};
      runtime.beginCardDrag=createSceneCardDrag(this,board);
+     runtime.schedule=(delay,command)=>{
+      const event=this.time.delayedCall(delay,command);
+      return ()=>event.remove(false);
+     };
      this.events.once('shutdown',()=>{
       this.scale.off('resize',size);board.removeEventListener('pointerup',ripple,true);
      });
@@ -140,7 +145,7 @@ export function PlayScene({runtime,children}:{runtime:PlayRuntime;children:React
    game=new Game({type:CANVAS,parent:el,width:Math.max(1,el.clientWidth),height:Math.max(1,el.clientHeight),
     transparent:true,scale:{mode:Scale.RESIZE},dom:{createContainer:true},audio:{noAudio:true},scene:[new Board()]});
   });
-  return ()=>{disposed=true;runtime.dispatch=null;runtime.beginCardDrag=undefined;runtime.refreshCardLayout=undefined;game?.destroy(true)};
+  return ()=>{disposed=true;runtime.dispatch=null;runtime.schedule=undefined;runtime.beginCardDrag=undefined;runtime.refreshCardLayout=undefined;game?.destroy(true)};
  },[runtime]);
  return <div ref={host} className="zg-play-scene" data-play-scene={runtime.key}>{root&&createPortal(children,root)}</div>;
 }
