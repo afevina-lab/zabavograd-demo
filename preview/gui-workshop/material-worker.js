@@ -1630,6 +1630,10 @@ function wt(e) {
 			let a = {
 				id: "combination:" + n,
 				label: n,
+				textMaterial: {
+					text: n,
+					unit: "syllable"
+				},
 				materialKind: "syllables",
 				syllablePattern: t,
 				topic: null,
@@ -1669,6 +1673,10 @@ function Et(e, t) {
 					...o[0],
 					id: "chain:" + o.map((e) => e.id).join("|"),
 					label: s,
+					textMaterial: {
+						text: s,
+						unit: "syllable"
+					},
 					syllableParts: o,
 					phonemes: o.every((e) => e.phonemes) ? o.flatMap((e) => e.phonemes || []) : void 0,
 					sounds: void 0
@@ -1682,6 +1690,10 @@ function Dt(e, t) {
 	let n = [...t.mode === "reading" && q(t).includes("letters") ? yt(t).available.map((e) => ({
 		id: "letter:" + e,
 		label: e,
+		textMaterial: {
+			text: e,
+			unit: "letter"
+		},
 		materialKind: "letters",
 		topic: null,
 		subcategory: null,
