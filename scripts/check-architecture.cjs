@@ -4,11 +4,14 @@ const root=path.resolve(__dirname,'..'),source=path.join(root,'src');
 const domain=new Set(['material-types.ts','material-policy.ts','material-selection.ts','model.ts','learning.ts','reading.ts','sorting.ts','transformations.ts','counting.ts']);
 const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):/\.tsx?$/.test(e.name)?[path.join(dir,e.name)]:[]);
 const graph=new Map();
+// These scene adapters bind Phaser to the DOM. Board geometry and the other
+// plain TypeScript modules in phaser/ still follow the domain rules.
+const sceneAdapters=new Set(['phaser/sceneCardDrag.ts','phaser/sceneCardMotion.ts']);
 // Browser-facing adapters (including saved material sets in localStorage) are not pure domain modules.
 // New plain TypeScript modules are domain code unless explicitly assigned to an adapter layer.
 for(const file of walk(source)){
  const rel=path.relative(source,file).replaceAll('\\','/');
- if(rel.endsWith('.ts')&&!rel.endsWith('.d.ts')&&!rel.startsWith('design-system/')&&!rel.startsWith('visual/')&&!['library-loader.ts','useLibrary.ts','useCardMotion.ts','saved-material-sets.ts','board-layout.ts'].includes(rel))domain.add(rel);
+ if(rel.endsWith('.ts')&&!rel.endsWith('.d.ts')&&!rel.startsWith('design-system/')&&!rel.startsWith('visual/')&&!sceneAdapters.has(rel)&&!['library-loader.ts','useLibrary.ts','useCardMotion.ts','saved-material-sets.ts','board-layout.ts'].includes(rel))domain.add(rel);
 }
 for(const file of walk(source)){
  const rel=path.relative(source,file).replaceAll('\\','/'),text=fs.readFileSync(file,'utf8');
@@ -24,6 +27,8 @@ for(const file of walk(source)){
    const target=path.resolve(path.dirname(file),name);
    assert(target.startsWith(source+path.sep),rel+': import outside src');
    assert(fs.existsSync(target),rel+': unresolved import '+name);
+   const targetRel=path.relative(source,target).replaceAll('\\','/');
+   if(domain.has(rel))assert(!sceneAdapters.has(targetRel),rel+': domain depends on a Phaser scene adapter: '+name);
    if(!typeOnly&&!/\.css$/.test(target))edges.push(target);
   }
  }
