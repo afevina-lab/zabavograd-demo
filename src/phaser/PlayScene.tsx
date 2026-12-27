@@ -1,6 +1,7 @@
 import {useEffect,useLayoutEffect,useRef,useState,type ReactNode} from 'react';
 import {createPortal} from 'react-dom';
 import {clientToBoard} from './boardGeometry.ts';
+import {createSceneCardMotion} from './sceneCardMotion.ts';
 import {createSceneCardDrag,type BeginSceneCardDrag} from './sceneCardDrag.ts';
 
 export type PlayRuntime={
@@ -8,6 +9,8 @@ export type PlayRuntime={
  frame:(ms:number)=>void;
  dispatch:((command:()=>void)=>void)|null;
  beginCardDrag?:BeginSceneCardDrag;
+ skipCardLayoutMotion?:()=>boolean;
+ refreshCardLayout?:()=>void;
 };
 export function usePlayScene(key:string,frame:(ms:number)=>void=()=>{}){
  const current=useRef<PlayRuntime>({key,frame,dispatch:null});
@@ -98,14 +101,16 @@ export function PlayScene({runtime,children}:{runtime:PlayRuntime;children:React
      });
      const content=document.createElement('div');
      content.className='zg-play-content';board.className='zg-play-layer';
-     board.append(content);setRoot(content);
+     board.append(content);
+     if(runtime.skipCardLayoutMotion)runtime.refreshCardLayout=createSceneCardMotion(this,board,()=>runtime.skipCardLayoutMotion?.()??false);
+     setRoot(content);
     }
     update(_time:number,delta:number){if(!disposed&&!document.hidden)runtime.frame(Math.min(100,delta))}
    }
    game=new Game({type:CANVAS,parent:el,width:Math.max(1,el.clientWidth),height:Math.max(1,el.clientHeight),
     transparent:true,scale:{mode:Scale.RESIZE},dom:{createContainer:true},audio:{noAudio:true},scene:[new Board()]});
   });
-  return ()=>{disposed=true;runtime.dispatch=null;runtime.beginCardDrag=undefined;game?.destroy(true)};
+  return ()=>{disposed=true;runtime.dispatch=null;runtime.beginCardDrag=undefined;runtime.refreshCardLayout=undefined;game?.destroy(true)};
  },[runtime]);
  return <div ref={host} className="zg-play-scene" data-play-scene={runtime.key}>{root&&createPortal(children,root)}</div>;
 }

@@ -106,7 +106,7 @@ export async function verifyTaskGateways(api){
  await evaluate('document.fonts.ready.then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))');
  // A resize starts the card layout animation. Sample drag coordinates only
  // once the resized scene and the visible cards have reached their new slots.
- await until(`(()=>{
+ const settledSortBank=`(()=>{
   const scene=document.querySelector('[data-play-scene=sorting]');
   const layer=scene?.querySelector('.zg-play-layer');
   if(!layer)return false;
@@ -114,32 +114,42 @@ export async function verifyTaskGateways(api){
   return innerWidth===${sortingViewport.width}&&layer?.clientWidth===scene.clientWidth
    &&layer.querySelectorAll('.v-sorting-bank .v-fitted-grid-row').length===1
    &&cards.length>0&&cards.every(card=>{
-    if(card.getAnimations().some(animation=>animation.pending||animation.playState==='running'))return false;
+    if(card.hasAttribute('data-scene-card-moving'))return false;
     const r=card.getBoundingClientRect();
     return card.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
    });
- })()`);
+ })()`;
+ await until(settledSortBank);
  const sortItem=await evaluate("(()=>{const e="+sortCard+";return {id:e.dataset.motionId,number:Number(e.textContent.trim())}})()");
  assert(Number.isInteger(sortItem.number)&&sortItem.number>0,'Expected a numeric sorting card');
  const parity=sortItem.number%2===0?'^ч[ёе]т':'^неч[ёе]т';
  const sortTarget="([...document.querySelectorAll('[data-sort-group]')].find(e=>new RegExp("+JSON.stringify(parity)+",'i').test(e.querySelector('.v-sort-target').textContent.trim())))";
  await until('!!'+sortTarget);
+ const placedSortCard=JSON.stringify('[data-motion-id='+JSON.stringify(sortItem.id)+']');
+ const placedSortElement=sortTarget+".querySelector("+placedSortCard+")";
+ await evaluate(sortCard+'.click()');
+ await until(`(()=>{const target=${sortTarget}?.querySelector('.v-sort-target:enabled');if(!target)return false;target.click();return true})()`);
+ await until(placedSortElement+"?.hasAttribute('data-scene-card-moving')");
+ await until('!!'+placedSortElement+"&&!"+placedSortElement+".hasAttribute('data-scene-card-moving')");
+ await evaluate(placedSortElement+'.click()');
+ const returnedSortCard="document.querySelector('.v-sorting-bank '+ "+placedSortCard+")";
+ await until(returnedSortCard+"?.hasAttribute('data-scene-card-moving')");
+ await until(settledSortBank);
  const sortCenter=expression=>evaluate("(()=>{const r="+expression+".getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()");
- const sortFrom=await sortCenter(sortCard),sortTo=await sortCenter(sortTarget+".querySelector('.v-sort-target')");
+ const sortFrom=await sortCenter(returnedSortCard),sortTo=await sortCenter(sortTarget+".querySelector('.v-sort-target')");
  await cmd('Input.dispatchMouseEvent',{type:'mousePressed',...sortFrom,button:'left',buttons:1,clickCount:1});
  await cmd('Input.dispatchMouseEvent',{type:'mouseMoved',...sortTo,button:'left',buttons:1});
  const sortFloating="document.querySelector('[data-play-scene=sorting] [data-scene-drag-card]')";
  await until('!!'+sortFloating+'&&'+sortTarget+".hasAttribute('data-card-drop-hover')");
  assert(await evaluate("!"+sortFloating+".hasAttribute('data-motion-id')"),'Only the original participates in card layout animation');
  await cmd('Input.dispatchMouseEvent',{type:'mouseReleased',...sortTo,button:'left',buttons:0,clickCount:1});
- const placedSortCard=JSON.stringify('[data-motion-id='+JSON.stringify(sortItem.id)+']');
  await until("!"+sortFloating+"&&!!"+sortTarget+".querySelector("+placedSortCard+")");
  await cmd('Emulation.setDeviceMetricsOverride',{...sortingViewport,width:390,height:844});
  try{
   await until(`(()=>{
    const group=${sortTarget};
    const area=group?.querySelector('.v-sort-placed'),card=area?.querySelector(${placedSortCard});
-   if(innerWidth!==390||!card||card.getAnimations().some(a=>a.pending||a.playState==='running'))return false;
+   if(innerWidth!==390||!card||card.hasAttribute('data-scene-card-moving'))return false;
    const box=area.getBoundingClientRect(),r=card.getBoundingClientRect();
    return box.width<=390&&r.width>8&&r.height>8
     &&r.left>=box.left-1&&r.right<=box.right+1&&r.top>=box.top-1&&r.bottom<=box.bottom+1;

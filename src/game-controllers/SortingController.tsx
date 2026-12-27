@@ -12,10 +12,9 @@ import { recordErrors,automaticLives, manualLives, spendLives, type LifeMode } f
 import { useCardDrag } from "../design-system/useCardDrag.tsx";
 import { useLibrary } from "../useLibrary.ts";
 import {useMaterialJob} from "../design-system/useMaterialJob.ts";
-import { useCardMotion } from "../design-system/useCardMotion.ts";
 import { useTheme } from "../design-system/useTheme.ts";
 import { MOTION } from "../design-system/motion.ts";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { defaultFilters } from "../model.ts";
 import { type Learning } from "../learning.ts";
 import { starsForScore, newGroup, sortingPools, makeSorting, type SortItem } from "../sorting.ts";
@@ -45,7 +44,6 @@ const drag=useCardDrag(paused||!!result||checking);
 const checkTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
 useEffect(()=>()=>{if(checkTimer.current)clearTimeout(checkTimer.current)},[]);
 const root=useRef<HTMLDivElement>(null),undo=useRef<number|null>(null);
-useCardMotion(root,'[data-motion-id]',drag.suppressClick);
 useEffect(()=>setGameSound(sound),[sound]);
 const withLives=configuredLives&&(!running||!free);
 useGameSoundOutcome(result&&(roundPlan.isLast||withLives&&lives===0||timed&&remaining===0)?(stars>0?'win':'lose'):null);
@@ -73,6 +71,8 @@ function fresh(){
 function start(){if(preparation.error&&previewOverride?.source!==preparation)return;roundPlan.request(previewItems,loadRound,{text:!pictures,maxRounds:Math.max(1,Math.min(...groups.map(g=>g.count))),key:item=>String(item.accepted[0])});}
 useEffect(()=>{if(!result||timed&&remaining===0||withLives&&lives===0)return;const next=roundPlan.advance(stars);if(next)loadRound(next);},[result]);
 const runtime=usePlayScene('sorting');
+runtime.skipCardLayoutMotion=drag.suppressClick;
+useLayoutEffect(()=>{runtime.refreshCardLayout?.()});
 const {setElement:layoutRef,geometry:fieldSize}=usePlayLayout(runtime,measureSortingField);
 function place(id:string,g:number){if(paused||result||checking)return;const item=items.find(i=>i.word.id===id);if(!item)return;if(instant&&!item.accepted.includes(g)){errorIds.current.add(id);const fresh=recordErrors(seenErrors.current,[id+':'+g]);if(fresh&&withLives&&automaticLives(lifeMode)){undo.current=lives;setLives(spendLives(lives));}setWrong([id]);setSelected(null);audio('wrong');setTimeout(()=>setWrong([]),MOTION.sortRetryMs);return;}const next={...placements,[id]:g};setWrong(old=>old.filter(v=>v!==id));setPlacements(next);setSelected(null);audio(instant?'match':'click');if(instant&&items.every(i=>next[i.word.id]!==undefined)){setStars(starsForScore(items.length-errorIds.current.size,items.length));setResult('Все карточки на своих местах!');}}
 function check(){

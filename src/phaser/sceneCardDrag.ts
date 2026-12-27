@@ -13,10 +13,11 @@ export function createSceneCardDrag(scene:Scene,board:HTMLElement):BeginSceneCar
   const clone=source.cloneNode(true) as HTMLElement;
   clone.removeAttribute('data-match-card');
   clone.removeAttribute('data-motion-id');
+  clone.removeAttribute('data-scene-card-moving');
   clone.setAttribute('aria-hidden','true');
   clone.inert=true;
   clone.dataset.sceneDragCard='true';
-  Object.assign(clone.style,{width:(opposite.x-corner.x)+'px',height:(opposite.y-corner.y)+'px',boxSizing:'border-box',margin:'0',transition:'none',animation:'none'});
+  Object.assign(clone.style,{width:(opposite.x-corner.x)+'px',height:(opposite.y-corner.y)+'px',boxSizing:'border-box',margin:'0',translate:'none',transition:'none',animation:'none'});
   const floating=scene.add.dom(corner.x,corner.y,clone).setOrigin(0).setDepth(10);
   floating.pointerEvents='none';
   let pointerX=x,pointerY=y;
