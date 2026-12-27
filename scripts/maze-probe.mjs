@@ -2,15 +2,24 @@ import assert from 'node:assert/strict';
 import {createGameSetup} from './browser-game-setup.mjs';
 export async function verifyMaze(api,{mode='rule',level=3}={}){
  const {evaluate,until}=api;
- await createGameSetup(api)('maze',{mazeMode:mode,mazeLevel:level});
+ const timed=mode==='rule';
+ await createGameSetup(api)('maze',{mazeMode:mode,mazeLevel:level,timed});
  await until("document.querySelectorAll('[data-maze-cell]').length>0");
  const count=await evaluate("document.querySelectorAll('[data-maze-cell]').length"),ranges=[[12,12],[16,16],[24,24],[25,25],[45,45]];
  assert(count>=ranges[level-1][0]&&count<=ranges[level-1][1],'Maze cell count must match selected difficulty');
  const shortSide=await evaluate("Math.min(new Set([...document.querySelectorAll('[data-maze-cell]')].map(e=>e.getBoundingClientRect().top)).size,new Set([...document.querySelectorAll('[data-maze-cell]')].map(e=>e.getBoundingClientRect().left)).size)");assert(shortSide>=(level===1?3:4),'Maze short side does not match difficulty');
  assert(await evaluate("document.documentElement.scrollWidth<=innerWidth+2"),'Maze overflows viewport');
  assert(await evaluate("[...document.querySelectorAll('[data-maze-cell]')].every(e=>e.offsetWidth>=44)"),'Maze cells must remain usable');
+ const timer="Number(document.querySelector('.toolbar-timer')?.dateTime.match(/^PT(\\d+)S$/)?.[1])";
  await evaluate("document.querySelector('button[aria-label=Пауза]').click()");await until("!!document.querySelector('.overlay button[aria-label=Продолжить]')");
+ const remaining=timed?await evaluate(timer):undefined;
+ if(timed){
+  assert(remaining>0,'Expected a running maze countdown before pause');
+  await new Promise(resolve=>setTimeout(resolve,1150));
+  assert.equal(await evaluate(timer),remaining,'Maze countdown must stop during pause');
+ }
  await evaluate("document.querySelector('.overlay button[aria-label=Продолжить]').click()");await until("!document.querySelector('.overlay')");
+ if(timed)await until(timer+'<'+remaining);
  const commands=mode==='arrows'?await evaluate("[...document.querySelectorAll('[data-command-target]')].map(e=>Number(e.dataset.commandTarget))"):[];
  if(mode==='arrows'){assert(commands.length>0,'Arrow route must be displayed');assert.equal(commands.at(-1),count-1,'Route must finish at opposite corner');}
  const cells=await evaluate("(()=>{const grid=document.querySelector('.v-maze-grid').getBoundingClientRect();return [...document.querySelectorAll('[data-maze-cell]')].map(e=>{const b=e.getBoundingClientRect();return {i:Number(e.dataset.mazeCell),r:Number(e.dataset.mazeRow),c:Number(e.dataset.mazeColumn),label:e.getAttribute('aria-label')?.split(': ').slice(1).join(': '),aligned:Math.abs(b.left-grid.left-Number(e.dataset.mazeColumn)*(b.width+2))<2&&Math.abs(b.top-grid.top-Number(e.dataset.mazeRow)*(b.height+2))<2&&b.right<=grid.right+2&&b.bottom<=grid.bottom+2}})})()");
@@ -20,9 +29,19 @@ export async function verifyMaze(api,{mode='rule',level=3}={}){
  const assertStable=async()=>{const after=await geometry();assert(after.every((v,i)=>Math.abs(v-before[i])<2),'Maze grid moved after an answer '+JSON.stringify({before,after}));};
  const targetForMistake=mode==='rule'?count-1:cells.find(x=>x.i!==0&&x.i!==commands[0])?.i;
  assert.notEqual(targetForMistake,undefined,'An incorrect choice must be available');
- await evaluate(`document.querySelector('[data-maze-cell="${targetForMistake}"]').click()`);
+ await evaluate(`(()=>{
+  document.querySelector('[data-maze-cell="${targetForMistake}"]').click();
+  if(${timed})document.querySelector('button[aria-label=Пауза]').click();
+ })()`);
  assert(await evaluate("!!document.querySelector('[data-maze-cell][data-feedback=wrong]')"),'Wrong cell needs animation feedback');
  assert.equal(await evaluate("document.querySelectorAll('[data-visited=true]').length"),1,'Wrong cell moved traveller');
+ if(timed){
+  const resume="document.querySelector('.overlay button[aria-label=Продолжить]')";
+  await until('!!'+resume);
+  await new Promise(resolve=>setTimeout(resolve,750));
+  assert(await evaluate("!!document.querySelector('[data-feedback=wrong]')"),'Pause must preserve the maze feedback phase');
+  await evaluate(resume+'.click()');
+ }
  await until("!document.querySelector('[data-feedback=wrong]')");
  if(mode==='arrows'){
   for(const [i,target]of commands.entries()){

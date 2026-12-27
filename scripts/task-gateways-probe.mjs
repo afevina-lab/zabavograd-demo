@@ -352,6 +352,8 @@ export async function verifyTaskGateways(api){
    await until("document.querySelectorAll('[data-sample=transformations] [data-material-unit=sentence]').length>=2",45000);
    assert(await evaluate("document.querySelectorAll("+JSON.stringify(chips)+").length>0"));
    await evaluate("(()=>{const label=[...document.querySelectorAll('label')].find(e=>e.textContent.trim()==='Перемешивать карточки');const input=label?.querySelector('input');if(input?.checked)input.click()})()");
+   const transformationsTimed="([...document.querySelectorAll('.challenge input[role=switch]')].find(input=>input.closest('label')?.textContent.includes('На время')))";
+   await until(`(()=>{const timer=${transformationsTimed};if(!timer)return false;if(!timer.checked)timer.click();return true})()`);
    const launch="document.querySelector('[data-size=launch]:enabled')";
    await until('!!'+launch);
    await evaluate("document.querySelector('button[aria-label=\"Выбрать слова вручную\"]').click()");
@@ -374,7 +376,19 @@ export async function verifyTaskGateways(api){
    const question=await evaluate(content+'.textContent');
    assert(expected.trim(),'The preview must render generated text');
    assert.equal(question,expected,'The first unshuffled card must match the generated preview');
-   await evaluate("document.querySelector('.transformation-actions button[aria-label=Продолжить]').click()");
+   await evaluate(`(()=>{
+    document.querySelector('.transformation-actions button[aria-label=Продолжить]').click();
+    document.querySelector('button[aria-label=Пауза]').click();
+   })()`);
+   const resumeTransformation="document.querySelector('.overlay button[aria-label=Продолжить]')";
+   await until('!!'+resumeTransformation);
+   const frozenTime=await evaluate(roundSeconds);
+   assert(frozenTime>0,'Expected a running transformation countdown before pause');
+   await new Promise(resolve=>setTimeout(resolve,1800));
+   assert.equal(await evaluate(roundSeconds),frozenTime,'Transformation countdown must stop during pause');
+   assert.equal(await evaluate("document.querySelector('.v-transformation-scene')?.dataset.phase"),'transforming','Pause must preserve the transformation phase');
+   await evaluate(resumeTransformation+'.click()');
+   await until(roundSeconds+'<'+frozenTime);
    await until("document.querySelector('.v-transformation-scene')?.dataset.phase==='answer'");
    assert.equal(await evaluate(content+'.textContent'),question,'The answer must retain the reading unit and text');
    const finish=async()=>{
