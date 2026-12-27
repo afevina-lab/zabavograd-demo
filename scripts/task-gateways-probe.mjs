@@ -317,6 +317,39 @@ export async function verifyTaskGateways(api){
  await evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))');
  assert.deepEqual(await evaluate(conveyorSnapshot),stoppedBelt,'Time-out must stop moving cards');
 
+ // Compare the prepared and live Conveyor cards for each basic reading unit.
+ for(const [label,unit,variant] of [
+  ['Буквы','letter','plain'],['Слоги','syllable','plain'],['Слова','word','syllable-split'],
+ ]){
+  await cmd('Page.navigate',{url:origin+'?game=conveyor'});await initialSettings(api);
+  await setDifficulty(api,'Сложность материала',6);await setDifficulty(api,'Сложность игры',2);
+  await evaluate("document.querySelector('.v-task-trigger').click()");
+  await button('Грамота и чтение');await button('Чтение');await button('Без темы');
+  const openReadingUnits="document.querySelector('button[aria-label=\"Выбор букв\"]')";
+  await until('!!'+openReadingUnits);
+  await evaluate(openReadingUnits+'.click()');
+  const choices=`[...document.querySelectorAll('dialog.learning-picker[open] [aria-label="Тип материала"] button')]`;
+  const choice=`${choices}.find(button=>button.textContent.trim()===${JSON.stringify(label)})`;
+  await until('!!'+choice);
+  await evaluate(`(()=>{const button=${choice};if(button.getAttribute('aria-pressed')!=='true')button.click()})()`);
+  const other=`${choices}.find(button=>button.getAttribute('aria-pressed')==='true'&&button!==${choice})`;
+  for(let i=0;i<2;i++)await evaluate('('+other+')?.click()');
+  await until('!('+other+')');
+  await evaluate("[...document.querySelectorAll('dialog.learning-picker[open] button')].find(e=>e.textContent.trim()==='Готово').click()");
+  if(label==='Слова'){
+   const split="document.querySelector('.v-text-display-setting input')";
+   await until('!!'+split);
+   await evaluate(`(()=>{const input=${split};if(!input.checked)input.click()})()`);
+  }
+  const face=`[data-material-unit=${unit}][data-material-format=word][data-material-variant=${variant}]`;
+  const prepared=JSON.stringify('.v-conveyor-preview-card '+face);
+  const live=JSON.stringify('.conveyor-stage .v-conveyor-card '+face);
+  await until(`!!document.querySelector(${prepared})`,30000);
+  const launch="document.querySelector('.v-settings-footer [data-size=launch]:enabled')";
+  await until(`(()=>{const button=${launch};if(!button)return false;button.click();return true})()`);
+  await until(`!!document.querySelector(${live})`,30000);
+ }
+
  // Single-face games must not fall back to picture-only reading, including
  // when an unavailable picture format is clicked.
  for(const game of ['sudoku','conveyor','transformations']){

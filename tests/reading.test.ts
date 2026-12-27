@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {initialLearning,learningPool} from '../src/learning.ts';
 import {defaultFilters,type Word} from '../src/model.ts';
-import {generateCombinations,effectivePatterns,compatibleMemoryMode,divideIntoSyllables,readingLabel,readingFace,readingOptions} from '../src/reading.ts';
+import {generateCombinations,effectivePatterns,compatibleMemoryMode,divideIntoSyllables,readingLabel,readingFace,readingOptions,syllableChains} from '../src/reading.ts';
 import {displayDescriptor} from '../src/settings/format-registry.ts';
 const word=(label:string):Word=>({id:label,label,topic:null,subcategory:null,position:'',type:null,opposition:[],weight:100,images:0});
 test('generated letters and syllables retain their unit in the reading face',()=>{
@@ -11,8 +11,13 @@ test('generated letters and syllables retain their unit in the reading face',()=
  for(const [kind,unit] of [['letters','letter'],['syllables','syllable']] as const){
   const row=rows.find(w=>w.materialKind===kind);
   assert(row);
+  assert.deepEqual(row.textMaterial,{text:row.label,unit});
   assert.deepEqual(displayDescriptor(readingFace(row.label,learning,row)),{unit,format:'word',variant:'plain'});
+  assert.equal(readingFace(row.label,learning,{materialKind:kind}).unit,unit);
  }
+ const chain=syllableChains(rows.filter(row=>row.materialKind==='syllables'),2)[0];
+ assert.deepEqual(chain.textMaterial,{text:chain.label,unit:'syllable'});
+ assert.equal(readingFace(chain.textMaterial!,learning).text,chain.label.toUpperCase());
  const split=readingFace('молоко',{...learning,reading:{...readingOptions(learning),splitSyllables:true}});
  assert.equal(split.text,'МО-ЛО-КО');
  assert.deepEqual(displayDescriptor(split),{unit:'word',format:'word',variant:'syllable-split'});
