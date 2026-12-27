@@ -49,9 +49,7 @@ useEffect(()=>setGameSound(soundOn),[soundOn]);
 const [selectionOverride,setSelectionOverride]=useState<{pool:Word[];pairs:number;rounds:number;words:Word[];manual:boolean}|null>(null),[round,setRound]=useState<Round|null>(null),[paused,setPaused]=useState(false),[previewLeft,setPreviewLeft]=useState(20);
 const [showPicker,setShowPicker]=useState(false),[chosen,setChosen]=useState<string[]>([]),[search,setSearch]=useState(''),[message,setMessage]=useState('');
 useGameSoundOutcome(round?.phase==='lost'?'lose':round?.phase==='won'&&roundPlan.isLast?'win':null);
-useEffect(()=>{if(round?.phase!=='won'||roundPlan.isLast)return;const timer=setTimeout(nextRound,MOTION.matchMs);return()=>clearTimeout(timer)},[round?.phase,roundPlan.index]);
 const [pairAnimating,setPairAnimating]=useState(false);
-useEffect(()=>{if(!pairAnimating)return;const t=setTimeout(()=>setPairAnimating(false),MOTION.matchMs);return()=>clearTimeout(t)},[pairAnimating]);
 const matchedKey=round?.matched.join('|')??'';
 usePairCamera(cameraRef,stageRef,round);
 const undo=useRef<{lives:number;manualPenalties:number}|null>(null);
@@ -74,8 +72,13 @@ useEffect(()=>{try{localStorage.setItem('zabavograd.preferences',JSON.stringify(
 const roundTime=useRef({deal,phase:round?.phase,elapsed:0});
 useEffect(()=>{if(round?.phase==='preview'&&previewLeft===0)setRound(s=>s?{...s,phase:'playing'}:s)},[previewLeft,round?.phase]);
 const conceal=useSceneDeadline(round?.phase==='playing'&&round.open.length===2?round.open.join('|'):null,paused,MOTION.flipBackMs,()=>setRound(s=>s?{...s,open:[]}:s));
+const finishMatch=useSceneDeadline(round&&pairAnimating?deal+':'+matchedKey:null,paused||settingsOpen,MOTION.matchMs,()=>{
+ setPairAnimating(false);
+ if(round?.phase==='won'&&!roundPlan.isLast)nextRound();
+});
 const runtime=usePlayScene('memory',ms=>{
  conceal(ms);
+ finishMatch(ms);
  const phase=round?.phase;
  if(roundTime.current.deal!==deal||roundTime.current.phase!==phase)roundTime.current={deal,phase,elapsed:0};
  if(!round||!active||settingsOpen||paused||pairAnimating||round.open.length===2)return;
@@ -89,7 +92,7 @@ const layout=useCallback((width:number,height:number)=>memorySceneLayout(cardCou
 const {setElement:layoutRef,geometry:sceneLayout}=usePlayLayout(runtime,layout);
 useEffect(()=>{function key(e:KeyboardEvent){const target=e.target as HTMLElement;if(target.matches('input,textarea,select')||target.isContentEditable||showPicker||settingsOpen||pausedRef.current||e.repeat)return;if(e.key==='F8'&&manualLives(lifeMode)){e.preventDefault();setRound(s=>{if(!s||s.phase!=='playing'||s.lives===null)return s;undo.current={lives:s.lives,manualPenalties:s.manualPenalties||0};return removeLife(s)});}if(e.key==='F9'){e.preventDefault();setRound(s=>{if(!s||undo.current===null||s.lives===null||s.phase==='won'||(s.phase==='lost'&&s.remaining===0))return s;const {lives,manualPenalties}=undo.current;undo.current=null;return {...s,lives,manualPenalties,phase:'playing'}});}}window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[showPicker,settingsOpen,lifeMode]);
 const setFilter=(part:Partial<Filters>)=>setFilters(f=>({...f,...part}));
-function launchMemory(first:Word[]){enterGameViewport();sessionStats.current={matched:0,turns:0,elapsed:0,excess:0,manual:0};playSound('deal');setSettingsOpen(false);setDeal(n=>n+1);setRound(newRound(first,preview,timed?seconds:null,withLives?lifeCount:null,mode,{openingLimit:memoryOpeningLimit(first.length,learning.gameDifficulty,preview,learning.materialDifficulty,mode),automaticLives:automaticLives(lifeMode)}));setPreviewLeft(20);setPaused(false);undo.current=null;setMessage('');}
+function launchMemory(first:Word[]){setPairAnimating(false);enterGameViewport();sessionStats.current={matched:0,turns:0,elapsed:0,excess:0,manual:0};playSound('deal');setSettingsOpen(false);setDeal(n=>n+1);setRound(newRound(first,preview,timed?seconds:null,withLives?lifeCount:null,mode,{openingLimit:memoryOpeningLimit(first.length,learning.gameDifficulty,preview,learning.materialDifficulty,mode),automaticLives:automaticLives(lifeMode)}));setPreviewLeft(20);setPaused(false);undo.current=null;setMessage('');}
 function start(chosenWords:Word[]=selection){const permittedIds=new Set((manual?manualPool:pool).map(w=>w.id));if(chosenWords.length!==pairs*rounds||chosenWords.some(w=>!permittedIds.has(w.id))){setMessage('Недостаточно подходящего материала.');return;}roundPlan.request(chosenWords,first=>{setSelectionOverride({pool,pairs,rounds,words:chosenWords,manual});launchMemory(first)},{text:mode==='word-word',maxRounds:Math.max(1,Math.floor(chosenWords.length/3))});}
 function fresh(){
  const source=derivedKind||pool.length>=selection.length?pool:manualPool;

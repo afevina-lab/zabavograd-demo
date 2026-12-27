@@ -519,6 +519,9 @@ export async function verifyTaskGateways(api){
   await until(`(()=>{const input=${control};if(!input)return false;if(!input.checked)input.click();return true})()`);
   await until(control+'?.checked===true');
  }
+ const moreMemoryRounds=`document.querySelector('button[aria-label="Увеличить: Количество раундов"]:enabled')`;
+ await until(`!!${moreMemoryRounds}`);
+ await evaluate(moreMemoryRounds+'.click()');
  const launchMemory="document.querySelector('.v-settings-footer [data-size=launch]:enabled')";
  await until(`(()=>{const launch=${launchMemory};if(!launch)return false;launch.click();return true})()`);
  const previewTime="parseInt(document.querySelector('.preview-banner [role=timer]')?.textContent,10)";
@@ -536,20 +539,42 @@ export async function verifyTaskGateways(api){
  await until(playableCards+'.length>=6');
  const initialMemoryTime=await until(`${roundSeconds}>0&&${roundSeconds}`);
  await until(roundSeconds+'<'+initialMemoryTime);
- const [firstKey,secondKey]=await evaluate(`(()=>{
-  const cards=${playableCards},first=cards[0];
-  const second=cards.find(card=>card!==first&&card.dataset.cardKey.slice(0,-2)===first.dataset.cardKey.slice(0,-2));
-  return [first.dataset.cardKey,second.dataset.cardKey];
- })()`);
- const memoryCard=key=>`document.querySelector(${JSON.stringify('[data-play-scene=memory] [data-card-key="'+key+'"]')})`;
- await evaluate(memoryCard(firstKey)+'.click()');
- await until(memoryCard(firstKey)+".classList.contains('flipped')");
- await evaluate(memoryCard(secondKey)+'.click()');
- await until("document.querySelectorAll('[data-play-scene=memory] .found[data-card-key]').length===2");
+ async function matchMemoryPair(){
+  const [firstKey,secondKey]=await evaluate(`(()=>{
+   const cards=${playableCards},first=cards[0];
+   const second=cards.find(card=>card!==first&&card.dataset.cardKey.slice(0,-2)===first.dataset.cardKey.slice(0,-2));
+   return [first.dataset.cardKey,second.dataset.cardKey];
+  })()`);
+  const memoryCard=key=>`document.querySelector(${JSON.stringify('[data-play-scene=memory] [data-card-key="'+key+'"]')})`;
+  await evaluate(memoryCard(firstKey)+'.click()');
+  await until(memoryCard(firstKey)+".classList.contains('flipped')");
+  await evaluate(memoryCard(secondKey)+'.click()');
+ }
+ const foundMemoryCards="document.querySelectorAll('[data-play-scene=memory] .found[data-card-key]').length";
+ const pauseMemory="document.querySelector('button[aria-label=Пауза]')";
+ await matchMemoryPair();
+ await until(foundMemoryCards+'===2');
  const pairTime=await evaluate(roundSeconds);
- await new Promise(resolve=>setTimeout(resolve,1150));
- assert.equal(await evaluate(roundSeconds),pairTime,'Memory countdown must stop while the matched pair is displayed');
+ await evaluate(pauseMemory+'.click()');
+ await until('!!'+resumeMemory);
+ await new Promise(resolve=>setTimeout(resolve,1800));
+ assert.equal(await evaluate(roundSeconds),pairTime,'Pausing the found pair must retain the countdown');
+ await evaluate(resumeMemory+'.click()');
+ assert.equal(await evaluate(playableCards+'.length'),0,'The matched pair delay must continue after resume');
  await until(roundSeconds+'<'+pairTime);
+
+ const totalMemoryCards=await evaluate("document.querySelectorAll('[data-play-scene=memory] [data-card-key]').length");
+ for(let found=4;found<=totalMemoryCards;found+=2){
+  await until(playableCards+'.length>=2');
+  await matchMemoryPair();
+  await until(foundMemoryCards+'==='+found);
+ }
+ await evaluate(pauseMemory+'.click()');
+ await until('!!'+resumeMemory);
+ await new Promise(resolve=>setTimeout(resolve,1800));
+ assert.equal(await evaluate(foundMemoryCards),totalMemoryCards,'Pause must hold the completed first board');
+ await evaluate(resumeMemory+'.click()');
+ await until(previewTime+'===20&&'+foundMemoryCards+'===0');
 
  // Production path: choose an existing perception gateway, change the actual
  // shared face, wait for prepared material, then verify the exact same artwork
