@@ -64,6 +64,10 @@ export async function verifyWordGames(api){
    await until("!!document.querySelector('.v-board-picker .v-face-menu:popover-open')");
    await click("[...document.querySelectorAll('.v-board-picker button')].find(e=>e.textContent==='3 × 3')");
    await until("document.querySelectorAll('.v-cell-grid>div').length===9");
+   await evaluate(`(()=>{
+    const timer=[...document.querySelectorAll('.challenge input[role=switch]')].find(input=>input.closest('label')?.textContent.includes('На время'));
+    if(!timer.checked)timer.click();
+   })()`);
   }
   if(game==='eye'){
    await setDifficulty(api,'Сложность материала',6);
@@ -87,6 +91,26 @@ export async function verifyWordGames(api){
    await until("!!document.querySelector('[data-play-scene=sudoku] .sudoku-choice')");
    await until("document.querySelectorAll('.sudoku-cell').length===9");
    assert(await evaluate("(()=>{const grid=document.querySelector('.sudoku-grid'),r=grid.getBoundingClientRect();return [...grid.querySelectorAll('.sudoku-cell')].every((e,i)=>{const b=e.getBoundingClientRect();return Math.abs(b.left-r.left-grid.clientLeft-i%3*grid.clientWidth/3)<1&&Math.abs(b.top-r.top-grid.clientTop-Math.floor(i/3)*grid.clientHeight/3)<1&&Math.abs(b.width-grid.clientWidth/3)<1&&Math.abs(b.height-grid.clientHeight/3)<1})})()"),'Sudoku cells must fill the scene board in row order');
+   const clock="Number(document.querySelector('.toolbar-timer')?.dateTime.match(/^PT(\\d+)S$/)?.[1])";
+   await evaluate("document.querySelector('button[aria-label=Пауза]').click()");
+   const resume="document.querySelector('.overlay button[aria-label=Продолжить]')";
+   await until('!!'+resume);
+   const frozen=await evaluate(clock);
+   assert(frozen>0,'Expected a running Sudoku countdown before pause');
+   await new Promise(resolve=>setTimeout(resolve,1150));
+   assert.equal(await evaluate(clock),frozen,'Sudoku countdown must stop during pause');
+   await evaluate(resume+'.click()');
+   await until(clock+'<'+frozen);
+   await evaluate("document.querySelector('button[aria-label=\"Помощь в раунде\"]').click()");
+   const before=await until(`(()=>{
+    const button=[...document.querySelectorAll('.v-quick-panel:popover-open button')].find(e=>e.textContent.includes('Добавить 30 секунд'));
+    if(!button)return null;
+    const seconds=${clock};
+    button.click();
+    return seconds;
+   })()`);
+   await until(`[${before+30},${before+29}].includes(${clock})`);
+   await evaluate("document.querySelector('.v-quick-panel:popover-open').hidePopover()");
    // Pick a blocked symbol for Enter so the keyboard step cannot finish the puzzle.
    const move=await evaluate(`(()=>{
     const cells=[...document.querySelectorAll('.sudoku-cell')];
@@ -115,6 +139,21 @@ export async function verifyWordGames(api){
    await until(target+".classList.contains('has-conflict')");
    await drag(api,choice(move.valid),empty,'sudoku');
    await until("!"+target+".classList.contains('has-conflict')&&"+target+".getAttribute('aria-label').endsWith("+JSON.stringify(', '+move.valid.replace(/^Вставить /,''))+")");
+   const repeat="document.querySelector('.overlay button[aria-label=\"Ещё раз\"]')";
+   if(await evaluate('!!'+repeat)){
+    // A three-by-three puzzle can finish after a single correct placement.
+    await evaluate(repeat+'.click()');
+    const same="[...document.querySelectorAll('button')].find(e=>e.textContent.trim()==='С тем же материалом')";
+    await until('!!('+same+')');
+    await evaluate('('+same+').click()');
+    await until("!document.querySelector('.overlay')&&!!document.querySelector('.sudoku-choice:enabled')");
+   }
+   await evaluate("document.querySelector('button[aria-label=\"Помощь в раунде\"]').click()");
+   await evaluate("[...document.querySelectorAll('.v-quick-panel:popover-open label')].find(label=>label.textContent.startsWith('Осталось секунд')).querySelector('input[type=range]').focus()");
+   for(const key of ['Home','ArrowRight'])for(const type of ['keyDown','keyUp'])await cmd('Input.dispatchKeyEvent',{type,key});
+   await until("document.querySelector('.overlay')?.textContent.includes('Время закончилось')",8000);
+   assert.equal(await evaluate(clock),0,'The expired Sudoku countdown must remain at zero');
+   assert(await evaluate("!document.querySelector('.sudoku-play-content button:enabled')"),'No Sudoku move can be made after timeout');
    await screenshot(game);continue;
   }
   if(game==='domino'){
