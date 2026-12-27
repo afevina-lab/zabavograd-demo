@@ -61,7 +61,6 @@ function showPeek(){
  if(card)setPeek({key:card.key,open:round.open,deal});
 }
 const matchedKey=round?.matched.join('|')??'';
-usePairCamera(cameraRef,stageRef,round);
 const undo=useRef<{lives:number;manualPenalties:number}|null>(null);
 const pausedRef=useRef(paused);
 pausedRef.current=paused;
@@ -102,6 +101,7 @@ const runtime=usePlayScene('memory',ms=>{
 });
 const layout=useCallback((width:number,height:number)=>memorySceneLayout(cardCount,width,height),[cardCount]);
 const {setElement:layoutRef,geometry:sceneLayout}=usePlayLayout(runtime,layout);
+usePairCamera(cameraRef,sceneLayout,round?.deck,pairAnimating?round?.matched.at(-1):undefined,paused);
 useEffect(()=>{function key(e:KeyboardEvent){const target=e.target as HTMLElement;if(target.matches('input,textarea,select')||target.isContentEditable||showPicker||settingsOpen||pausedRef.current||e.repeat)return;if(e.key==='F8'&&manualLives(lifeMode)){e.preventDefault();setRound(s=>{if(!s||s.phase!=='playing'||s.lives===null)return s;undo.current={lives:s.lives,manualPenalties:s.manualPenalties||0};return removeLife(s)});}if(e.key==='F9'){e.preventDefault();setRound(s=>{if(!s||undo.current===null||s.lives===null||s.phase==='won'||(s.phase==='lost'&&s.remaining===0))return s;const {lives,manualPenalties}=undo.current;undo.current=null;return {...s,lives,manualPenalties,phase:'playing'}});}}window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[showPicker,settingsOpen,lifeMode]);
 const setFilter=(part:Partial<Filters>)=>setFilters(f=>({...f,...part}));
 function launchMemory(first:Word[]){setPairAnimating(false);enterGameViewport();sessionStats.current={matched:0,turns:0,elapsed:0,excess:0,manual:0};playSound('deal');setSettingsOpen(false);setDeal(n=>n+1);setRound(newRound(first,preview,timed?seconds:null,withLives?lifeCount:null,mode,{openingLimit:memoryOpeningLimit(first.length,learning.gameDifficulty,preview,learning.materialDifficulty,mode),automaticLives:automaticLives(lifeMode)}));setPreviewLeft(20);setPaused(false);undo.current=null;setMessage('');}

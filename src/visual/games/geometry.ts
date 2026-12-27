@@ -21,7 +21,7 @@ export function memorySceneLayout(count:number,width:number,height:number){
   const x=(width-(length*step-memoryGap))/2;
   return Array.from({length},(_,column)=>({left:x+column*step,top:y+row*step,width:size,height:size}));
  });
- return {size,slots};
+ return {width,height,size,slots};
 }
 /** Center incomplete rows without assigning meaning to card order. */
 export function balancedGrid(count:number,width:number,card:number){

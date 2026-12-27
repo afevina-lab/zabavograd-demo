@@ -568,8 +568,25 @@ export async function verifyTaskGateways(api){
   await evaluate(memoryCard(secondKey)+'.click()');
  }
  const foundMemoryCards="document.querySelectorAll('[data-play-scene=memory] .found[data-card-key]').length";
+ const camera="document.querySelector('[data-play-scene=memory] .v-scene-camera')";
+ const memoryViewport=await evaluate('({width:innerWidth,height:innerHeight})');
+ await cmd('Emulation.setDeviceMetricsOverride',{width:390,height:760,deviceScaleFactor:1,mobile:false});
+ await until(`${camera}?.clientWidth>0&&${camera}.clientWidth<=390&&${playableCards}.length>=6`);
  await matchMemoryPair();
  await until(foundMemoryCards+'===2');
+ const cameraTarget=await evaluate(`(()=>{
+  const layer=${camera};
+  const scale=Number(layer.style.getPropertyValue('--zg-camera-scale'));
+  const x=parseFloat(layer.style.getPropertyValue('--zg-camera-x'));
+  const y=parseFloat(layer.style.getPropertyValue('--zg-camera-y'));
+  const cards=[...layer.querySelectorAll('.found[data-card-key]')];
+  return {scale,fits:cards.length===2&&cards.every(card=>{
+   const left=x+scale*parseFloat(card.style.left),top=y+scale*parseFloat(card.style.top);
+   return left>=-.5&&top>=-.5&&left+scale*parseFloat(card.style.width)<=layer.clientWidth+.5
+    &&top+scale*parseFloat(card.style.height)<=layer.clientHeight+.5;
+  })};
+ })()`);
+ assert(cameraTarget.scale>1&&cameraTarget.fits,'Memory scene zoom must fit both cards on a narrow board');
  const pairTime=await evaluate(roundSeconds);
  await evaluate(pauseMemory+'.click()');
  await until('!!'+resumeMemory);
@@ -577,7 +594,11 @@ export async function verifyTaskGateways(api){
  assert.equal(await evaluate(roundSeconds),pairTime,'Pausing the found pair must retain the countdown');
  await evaluate(resumeMemory+'.click()');
  assert.equal(await evaluate(playableCards+'.length'),0,'The matched pair delay must continue after resume');
+ const cameraScale=`new DOMMatrix(getComputedStyle(${camera}).transform).a`;
+ await until(cameraScale+'>1.0001');
+ await until(`Math.abs(${cameraScale}-1)<.0001&&${camera}.dataset.zooming==='false'`);
  await until(roundSeconds+'<'+pairTime);
+ await cmd('Emulation.setDeviceMetricsOverride',{...memoryViewport,deviceScaleFactor:1,mobile:memoryViewport.width<600});
 
  const totalMemoryCards=await evaluate("document.querySelectorAll('[data-play-scene=memory] [data-card-key]').length");
  for(let found=4;found<=totalMemoryCards;found+=2){

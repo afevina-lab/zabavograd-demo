@@ -11,7 +11,7 @@
 .v-card[data-feedback=matched]{animation:v-match var(--zg-match-duration) cubic-bezier(.28,.7,.4,1) both;pointer-events:none;z-index:4}
 .v-card[data-feedback=matched]>.v-flip-inner{animation:none;opacity:1;transform:rotateY(180deg);transition:none}
 .v-card[data-feedback=matched]::after{content:'';position:absolute;inset:10%;pointer-events:none;background:radial-gradient(circle at 12% 24%,var(--ui-pale) 0 1.5px,transparent 2px),radial-gradient(circle at 80% 16%,var(--ui-accent) 0 1px,transparent 2px),radial-gradient(circle at 32% 85%,var(--ui-pale) 0 1px,transparent 2px),radial-gradient(circle at 91% 73%,var(--ui-accent) 0 1.5px,transparent 2px);animation:v-pollen var(--zg-match-duration) ease-out both}
-.v-card[data-match-device=phone]::after{display:none}
+@media(max-width:600px),(max-height:600px){.zg-memory-stage .v-card[data-feedback=matched]::after{display:none}}
 .zg-memory-stage .v-card[data-feedback=matched]{animation-name:v-match-collapse}
 @keyframes v-match-stationary{0%,95%{opacity:1}100%{opacity:0}}
 @keyframes v-match-collapse{0%,57%{opacity:1;transform:scale(1)}76%,100%{opacity:0;transform:scale(.02)}}
@@ -43,8 +43,6 @@
 @keyframes v-transform-appear{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){
  .v-card[data-entering],.v-card[data-feedback],.v-card-surface[data-feedback],.v-card[data-feedback]>.v-flip-inner,.v-score-stars>span,.v-transformation-scene *{animation:none}
- .v-card[data-feedback=matched][data-match-device]{animation:none;opacity:0}
- .v-card[data-feedback=matched][data-match-device]>.v-flip-inner{animation:none}
  .v-card[data-feedback=matched]::before,.v-card[data-feedback=matched]::after{display:none}
 }
 
@@ -74,7 +72,7 @@
 @keyframes v-comet-one{0%,50%{left:-25%;top:10%;opacity:0;transform:rotate(24deg)}53%,76%{opacity:.65}82%,100%{left:110%;top:65%;opacity:0;transform:rotate(24deg)}}
 @keyframes v-comet-two{0%,50%{left:110%;top:15%;opacity:0;transform:rotate(155deg)}53%,76%{opacity:.55}82%,100%{left:-25%;top:80%;opacity:0;transform:rotate(155deg)}}
 @media(prefers-reduced-motion:reduce){.v-scene-sprite,.v-scene-sprite>img,.v-ambient-star,.v-ambient-star-shape{animation:none}.v-ambient-comet{display:none}}
-.v-scene-camera[data-zooming=true]{animation:v-camera-zoom var(--zg-match-duration) cubic-bezier(.2,.7,.2,1) both;will-change:transform}
+.v-scene-camera[data-zooming=true]{transform-origin:0 0;animation:v-camera-zoom var(--zg-match-duration) cubic-bezier(.2,.7,.2,1) both;will-change:transform}
 @keyframes v-camera-zoom{0%,8%{transform:translate3d(0,0,0) scale(1)}34%,63%{transform:translate3d(var(--zg-camera-x,0px),var(--zg-camera-y,0px),0) scale(var(--zg-camera-scale,1))}80%{transform:scale(1)}100%{transform:translate3d(0,0,0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.v-scene-camera[data-zooming=true]{animation:none}}
 .v-root[data-scene-motion=drift] .v-live-stage{background-size:111.111% 111.111%;animation:v-background-drift var(--v-background-duration) cubic-bezier(.45,0,.55,1) infinite}
