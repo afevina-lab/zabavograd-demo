@@ -30,7 +30,7 @@ const [manual,setManual]=useState<string[][]>([Array(2).fill('')]),[session,setS
 const [placements,setPlacements]=useState<Record<string,string[]>>({}),[selected,setSelected]=useState<string|null>(null),[message,setMessage]=useState(''),[paused,setPaused]=useState(false);
 const [checkMode,setCheckMode]=useSetting('checkMode','instant'),[verdict,setVerdict]=useState<Record<string,boolean>>({}),[finished,setFinished]=useState(false),[captions,setCaptions]=useSetting('captions',false);
 const errorIds=useRef(new Set<string>());
-const limits=useGameLimits(session.length>0&&!finished,paused);
+const limits=useGameLimits(session.length>0&&!finished,paused,'scene');
 const drag=useCardDrag(paused||finished||!!limits.lost);
 const [requestedDisplayMode,setDisplayMode]=useSetting('displayMode','image-image');
 const groupDialog=useRef<HTMLDialogElement>(null);
@@ -75,7 +75,7 @@ const quantity=roundPlan.count===1&&!kind&&mode!=='manual'?{
   setSelected(null);setSession(next);setCount(n);roundPlan.updateCurrent(next);
  }
 }:undefined;
-const runtime=usePlayScene('matching');
+const runtime=usePlayScene('matching',limits.advance);
 function place(id:string,groupId:string){
  if(paused||finished||limits.lost)return;
  const existing=placements[groupId]||[],g=session.find(g=>g.id===groupId);

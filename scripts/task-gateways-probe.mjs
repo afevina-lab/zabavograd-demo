@@ -160,18 +160,18 @@ export async function verifyTaskGateways(api){
   await cmd('Emulation.setDeviceMetricsOverride',sortingViewport);
  }
 
- const sortingSeconds="Number(document.querySelector('.toolbar-timer')?.dateTime.match(/^PT(\\d+)S$/)?.[1])";
- const pausedSeconds=await evaluate(`(()=>{const seconds=${sortingSeconds};document.querySelector('button[aria-label=Пауза]').click();return seconds})()`);
+ const roundSeconds="Number(document.querySelector('.toolbar-timer')?.dateTime.match(/^PT(\\d+)S$/)?.[1])";
+ const pausedSeconds=await evaluate(`(()=>{const seconds=${roundSeconds};document.querySelector('button[aria-label=Пауза]').click();return seconds})()`);
  const resumeSort="document.querySelector('.overlay button[aria-label=Продолжить]')";
  await until('!!'+resumeSort);
  await new Promise(resolve=>setTimeout(resolve,1150));
- assert.equal(await evaluate(sortingSeconds),pausedSeconds,'Sorting clock must stop while paused');
+ assert.equal(await evaluate(roundSeconds),pausedSeconds,'Sorting clock must stop while paused');
  await evaluate(resumeSort+'.click()');
- await until(sortingSeconds+'<'+pausedSeconds);
+ await until(roundSeconds+'<'+pausedSeconds);
  await evaluate("document.querySelector('button[aria-label=\"Помощь в раунде\"]').click()");
- const addSortTime="([...document.querySelectorAll('.v-quick-panel:popover-open button')].find(button=>button.textContent.includes('Добавить 30 секунд')))";
- const previousSeconds=await until(`(()=>{const button=${addSortTime};if(!button)return null;const seconds=${sortingSeconds};button.click();return seconds})()`);
- await until(`[${previousSeconds+30},${previousSeconds+29}].includes(${sortingSeconds})`);
+ const addTimeButton="([...document.querySelectorAll('.v-quick-panel:popover-open button')].find(button=>button.textContent.includes('Добавить 30 секунд')))";
+ const previousSeconds=await until(`(()=>{const button=${addTimeButton};if(!button)return null;const seconds=${roundSeconds};button.click();return seconds})()`);
+ await until(`[${previousSeconds+30},${previousSeconds+29}].includes(${roundSeconds})`);
 
  await evaluate("document.querySelector('.v-quick-panel:popover-open').hidePopover()");
  await evaluate("document.querySelector('button[aria-label=Пауза]').click()");
@@ -386,6 +386,8 @@ export async function verifyTaskGateways(api){
  const responseWord="([...document.querySelectorAll("+JSON.stringify(responsePicker+" .v-face-menu:popover-open button")+")].find(e=>e.textContent==='Слово'))";
  await until(responseWord+"?.getAttribute('aria-disabled')==='false'");
  await evaluate(responseWord+'.click()');
+ const matchingTimed="([...document.querySelectorAll('.challenge input[role=switch]')].find(input=>input.closest('label')?.textContent.includes('На время')))";
+ await until(`(()=>{const timer=${matchingTimed};if(!timer)return false;if(!timer.checked)timer.click();return true})()`);
  const launchRiddles="document.querySelector('[data-size=launch]:enabled')";
  // Read the displayed pair and click in the same browser task. The prepared
  // sample can be replaced while the runtime finishes loading its sections.
@@ -436,6 +438,22 @@ export async function verifyTaskGateways(api){
   await cmd('Emulation.setDeviceMetricsOverride',viewport);
   await cmd('Emulation.setTouchEmulationEnabled',{enabled:false});
  }
+
+ const pausedMatchingSeconds=await evaluate(`(()=>{const seconds=${roundSeconds};document.querySelector('button[aria-label=Пауза]').click();return seconds})()`);
+ const resumeMatching="document.querySelector('.overlay button[aria-label=Продолжить]')";
+ await until('!!'+resumeMatching);
+ await new Promise(resolve=>setTimeout(resolve,1150));
+ assert.equal(await evaluate(roundSeconds),pausedMatchingSeconds,'Matching clock must stop while paused');
+ await evaluate(resumeMatching+'.click()');
+ await until(roundSeconds+'<'+pausedMatchingSeconds);
+ await evaluate("document.querySelector('button[aria-label=\"Помощь в раунде\"]').click()");
+ const previousMatchingSeconds=await until(`(()=>{const button=${addTimeButton};if(!button)return null;const seconds=${roundSeconds};button.click();return seconds})()`);
+ await until(`[${previousMatchingSeconds+30},${previousMatchingSeconds+29}].includes(${roundSeconds})`);
+ const matchingTimeRange="([...document.querySelectorAll('.v-quick-panel:popover-open label')].find(label=>label.textContent.startsWith('Осталось секунд'))?.querySelector('input[type=range]'))";
+ await evaluate(matchingTimeRange+'.focus()');
+ for(const key of ['Home','ArrowRight'])for(const type of ['keyDown','keyUp'])await cmd('Input.dispatchKeyEvent',{type,key});
+ await until("document.querySelector('.overlay')?.textContent.includes('Время закончилось')",8000);
+ assert.equal(await evaluate(roundSeconds),0,'Matching results must keep the timer at zero');
 
  // Production path: choose an existing perception gateway, change the actual
  // shared face, wait for prepared material, then verify the exact same artwork
