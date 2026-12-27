@@ -59,7 +59,24 @@ export async function verifyMaze(api,{mode='rule',level=3}={}){
   }
  }
  assert(await evaluate("!!document.querySelector('.v-maze-arrival')&&!document.querySelector('.overlay.result')"),'Arrival must precede the result dialog');
- await until("document.body.textContent.includes('Добрались до цели!')");
+ const hasResult="document.body.textContent.includes('Добрались до цели!')";
+ if(timed){
+  // Let most of the arrival animation run before pausing. Resuming must
+  // finish the remaining time rather than start another full delay.
+  const arrival="document.querySelector('.v-maze-arrival')";
+  await until(arrival+".getAnimations().some(animation=>animation.currentTime>=1200)");
+  await evaluate("document.querySelector('button[aria-label=Пауза]').click()");
+  const resume="document.querySelector('.overlay button[aria-label=Продолжить]')";
+  await until('!!'+resume);
+  const position=arrival+".getAnimations()[0]?.currentTime";
+  await until(arrival+".getAnimations()[0]?.playState==='paused'");
+  const pausedPosition=await evaluate(position);
+  await new Promise(resolve=>setTimeout(resolve,2300));
+  assert.equal(await evaluate(position),pausedPosition,'Arrival animation must stay paused');
+  assert(!await evaluate(hasResult),'The result must wait while arrival is paused');
+  await evaluate(resume+'.click()');
+  await until(hasResult,2000);
+ }else await until(hasResult);
  if(mode==='rule'){
   await evaluate("document.querySelector('.overlay button[aria-label=Настройки]').click()");
   await until("!!document.querySelector('.v-settings-footer')");

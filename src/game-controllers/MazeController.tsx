@@ -68,11 +68,16 @@ const {words,omit,restore}=useMaterialOmissions(allWords,learning);
  }catch(e){setLaunchError(e instanceof Error?e.message:'Не удалось подготовить маршрут.');setBoard(null);setResult(false)}};
  const choose=(cell:number)=>{if(!board||paused||limits.lost||current.current.finished||locked.current)return;const next=moveMaze(board,current.current,cell,effectiveMode);current.current=next.state;setProgress(next.state);setFeedback({target:cell,correct:next.correct});locked.current=true;if(!next.correct)limits.mistake(1,'maze:'+next.state.errors);playGameSound(next.correct?'match':'wrong',theme,sound)};
  const release=useSceneDeadline(feedback?'feedback':null,paused,MOTION.mazeFeedbackMs,()=>{setFeedback(null);locked.current=false});
+ const finishArrival=useSceneDeadline(progress.finished&&!result&&!limits.lost?board:null,paused,MOTION.mazeArrivalMs,()=>{
+  if(!board)return;
+  const next=roundPlan.advance(limits.stars(board.path.length,board.path.length+progress.errors));
+  if(next?.[0])loadRound(next[0]);else setResult(true);
+ });
  const runtime=usePlayScene('maze',ms=>{
   limits.advance(ms);
   release(ms);
+  finishArrival(ms);
  });
- useEffect(()=>{if(!board||!progress.finished||paused||result)return;const timer=setTimeout(()=>{const next=roundPlan.advance(limits.stars(board.path.length,board.path.length+progress.errors));if(next?.[0])loadRound(next[0]);else setResult(true)},MOTION.mazeArrivalMs);return()=>clearTimeout(timer)},[board,progress.finished,paused,result]);
  useEffect(()=>setGameSound(sound),[sound]);useGameSoundOutcome(limits.lost?'lose':result?'win':null);
  useEffect(()=>{const hide=()=>{if(document.hidden)setPaused(true)};document.addEventListener('visibilitychange',hide);return()=>document.removeEventListener('visibilitychange',hide)},[]);
  useGameViewport(!!board);

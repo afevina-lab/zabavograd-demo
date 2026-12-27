@@ -41,7 +41,7 @@ export function Maze(){
     </div>
    </div>
    {c.mode==='arrows'&&<ol className="v-maze-commands" aria-label="Маршрут по стрелкам">{board.commands.map((command,i)=><li key={i} data-command-target={command.target} aria-current={c.trackRoute&&i===progress.command?'step':undefined} data-completed={c.trackRoute&&i<progress.command||undefined}><span>{mazeDirectionLabel(mazeDirection(command.direction,vertical),c.directionDisplay)}</span>{c.arrowPresentation!=='sequential'&&<b>{command.steps}</b>}</li>)}</ol>}
-   {progress.finished?<div className="v-maze-arrival" aria-label={`${actors[0]} добрался до цели: ${actors[1]}`}><div>{actor(traveller,actors[0])}</div><div>{actor(goal,actors[1])}</div></div>:null}
+   {progress.finished?<div className="v-maze-arrival" style={{animationPlayState:paused?'paused':'running'}} aria-label={`${actors[0]} добрался до цели: ${actors[1]}`}><div>{actor(traveller,actors[0])}</div><div>{actor(goal,actors[1])}</div></div>:null}
    <span role="status" style={{position:'absolute',width:1,height:1,overflow:'hidden',clipPath:'inset(50%)',whiteSpace:'nowrap'}}>{feedback?(feedback.correct?'Верно!':'Попробуй ещё раз.'):''}</span>
   </GameStage></section>}</main></GameScreen>;
 }
