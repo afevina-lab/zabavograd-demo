@@ -22,14 +22,14 @@ export function ReadingSettings({l,setL,words,textDisplayProvided=false,readingU
   <option value="sentence" disabled={!!readingUnits.reason}>Предложения</option>
  </GameSelect>{readingUnits.reason&&<p className="v-help-copy" role="status">{readingUnits.reason}</p>}</>}
 
- {!composite&&<div className="v-reading-kinds reading-kinds" data-field-state={kinds.length?"ready":"required"} aria-invalid={!kinds.length||undefined}>{([...(l.mode==='reading'?[['letters','Буквы']]:[]),['syllables','Слоги'],['words','Слова']] as [ContentKind,string][]).map(([kind,label])=><Choice className="v-choice check" key={kind} label={label} disabled={kinds.length===1&&kinds.includes(kind)} checked={kinds.includes(kind)} onChange={checked=>setL({...l,contentKinds:toggle(kinds,kind,checked) as ContentKind[]})}/>)}</div>}
+ {l.mode!=='reading'&&!composite&&<div className="v-reading-kinds reading-kinds" data-field-state={kinds.length?"ready":"required"} aria-invalid={!kinds.length||undefined}>{([...(l.mode==='reading'?[['letters','Буквы']]:[]),['syllables','Слоги'],['words','Слова']] as [ContentKind,string][]).map(([kind,label])=><Choice className="v-choice check" key={kind} label={label} disabled={kinds.length===1&&kinds.includes(kind)} checked={kinds.includes(kind)} onChange={checked=>setL({...l,contentKinds:toggle(kinds,kind,checked) as ContentKind[]})}/>)}</div>}
  {!composite&&l.mode==='reading'&&!!l.categoryPaths?.length&&kinds.some(k=>k!=='words')&&<p className="v-help-copy">Лексическая тема применяется только к словам.</p>}
  {l.mode==='reading'&&<>{!textDisplayProvided&&<Choice className="v-choice check" kind="switch" label="Разделить на слоги" checked={!!r.splitSyllables} onChange={splitSyllables=>update({splitSyllables})}/>}
  <LearningPicker value={l} commit={setL} label="Выбор букв" icon="Аа" summary={'Доступно '+r.available.length+' из 33 · обязательных '+r.required.length}>
  {(draft,change)=>{
- const r=readingOptions(draft);
+ const r=readingOptions(draft),kinds=contentKinds(draft);
  const update=(part:Partial<typeof r>)=>change({...draft,reading:{...draft.reading,...part}});
- return <section className="v-inline-letter-editor" aria-label="Выбор букв" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%, 300px),1fr))",gap:8,alignItems:"start"}}><div>
+ return <><div className="v-sound-chip-row sound-chip-row" role="group" aria-label="Тип материала">{!composite&&([["letters","Буквы"],["syllables","Слоги"],["words","Слова"]] as [ContentKind,string][]).map(([kind,label])=><button type="button" key={kind} className="v-control-button v-button v-button--secondary" aria-pressed={kinds.includes(kind)} disabled={kinds.length===1&&kinds.includes(kind)} onClick={()=>change({...draft,contentKinds:toggle(kinds,kind,!kinds.includes(kind)) as ContentKind[]})}>{label}</button>)}</div><section className="v-inline-letter-editor" aria-label="Выбор букв" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%, 300px),1fr))",gap:8,alignItems:"start"}}><div>
    <h3>{!composite&&kinds.length===1&&kinds.includes('letters')?'Выберите буквы':'Доступные буквы'} · {r.available.length} из 33</h3>
    <label className="v-choice check letter-select-all"><input type="checkbox" checked={r.available.length===alphabet.length} onChange={e=>update({available:e.target.checked?[...alphabet]:[],required:e.target.checked?r.required:[]})}/>Выбрать всё</label>
    {Object.entries({'Гласные':vowels,'Согласные':consonants,'Знаки':['ь','ъ']}).map(([group,letters])=><details className="v-letter-group settings-disclosure letter-group" key={group} open>
@@ -41,7 +41,7 @@ export function ReadingSettings({l,setL,words,textDisplayProvided=false,readingU
     <label className="v-choice check letter-select-all"><input type="checkbox" checked={r.available.length>0&&r.available.every(c=>r.required.includes(c))} onChange={e=>update({required:e.target.checked?[...r.available]:[]})}/>Выбрать всё</label>
     {Object.entries({'Гласные':vowels,'Согласные':consonants,'Знаки':['ь','ъ']}).map(([group,letters])=>{const available=letters.filter(c=>r.available.includes(c));return available.length>0&&<section key={group}><h4 style={{margin:"6px 0 2px"}}>{group}</h4><div className="v-letter-grid letter-grid">{available.map(c=><button type="button" key={c} className="v-control-button v-button v-button--secondary v-letter-choice letter-choice" aria-pressed={r.required.includes(c)} onClick={()=>update({required:toggle(r.required,c,!r.required.includes(c))})}>{c.toUpperCase()}</button>)}</div></section>})}
    </div></details>}
- </section>;
+ </section></>;
  }}
  </LearningPicker>
  {usesWords&&l.mode==='reading'&&<details className="v-filter-details"><summary>Звуки в читаемых словах{l.sounds.length?' · '+l.sounds.map(s=>s.toUpperCase()).join(', '):' · любые'}</summary><SoundPicker optional words={words} l={l} setL={setL}/></details>}
