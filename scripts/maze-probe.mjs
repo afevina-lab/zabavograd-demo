@@ -69,8 +69,11 @@ export async function verifyMaze(api,{mode='rule',level=3}={}){
   const resume="document.querySelector('.overlay button[aria-label=Продолжить]')";
   await until('!!'+resume);
   const position=arrival+".getAnimations()[0]?.currentTime";
-  await until(arrival+".getAnimations()[0]?.playState==='paused'");
-  const pausedPosition=await evaluate(position);
+  const pausedPosition=await until(`(()=>{
+   const animation=${arrival}.getAnimations()[0];
+   // Chromium can report "paused" while the pause task is still pending.
+   return animation?.playState==='paused'&&!animation.pending?animation.currentTime:null;
+  })()`);
   await new Promise(resolve=>setTimeout(resolve,2300));
   assert.equal(await evaluate(position),pausedPosition,'Arrival animation must stay paused');
   assert(!await evaluate(hasResult),'The result must wait while arrival is paused');
