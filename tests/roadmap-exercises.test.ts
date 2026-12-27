@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {generateExerciseWords,availableExerciseTasks,countedPhrase} from '../src/exercise-generator.ts';
+import {generateExerciseWords,availableExerciseTasks,countedPhrase,displayText} from '../src/exercise-generator.ts';
 import {compatibleTask,exerciseTasks} from '../src/task-registry.ts';
 import {matchesReading} from '../src/reading.ts';
 import {defaultFilters} from '../src/model.ts';
@@ -9,6 +9,8 @@ import {pairCamera} from '../src/memory-camera.ts';
 import {quantityLayout} from '../src/quantity-layout.ts';
 import {makeSorting} from '../src/sorting.ts';
 import {starsForScore} from '../src/result-score.ts';
+import {resolveExerciseFace} from '../src/settings/format-registry.ts';
+import {soundSchemeCells,syllableSchemeStress} from '../src/schema-presentation.ts';
 import type {Word} from '../src/material-types.ts';
 const word=(label:string,phonemes:string[]=[]):Word=>({id:label,label,phonemes,topic:null,subcategory:null,position:'',type:null,opposition:[],weight:70,images:0});
 test('reading filters are independent and do not reject iotated vowels or regular softness',()=>{
@@ -36,6 +38,27 @@ test('phonetic analysis uses sound tokens, supports multiple positions and exclu
  const sorted=generateExerciseWords(samples,{task:'vowel-consonant',game:'sorting'});
  assert(!sorted.some(w=>w.exercise?.sourceId==='яма'));assert(sorted.some(w=>w.exercise?.sourceId==='ива'));assert(sorted.some(w=>w.exercise?.sourceId==='мяч'));
  assert.equal(generateExerciseWords(samples,{task:'sound-count',game:'matching'})[0].answer,'4');
+});
+test('generated schemes keep their approved variant through the shared game face',()=>{
+ const sample={...word('сосна',['с','а','с','н','а']),syllableCount:2,stressSyllable:2};
+ for(const level of ['positions','sounds','school'] as const){
+  const [row]=generateExerciseWords([sample],{task:'sound-analysis',game:'matching',level,sound:'с'});
+  const face=resolveExerciseFace(row,true)!;
+  assert.deepEqual(face.descriptor,{unit:'word',format:'sounds',variant:level});
+  assert.equal(face.display.kind,'sounds');
+  if(face.display.kind==='sounds'&&level!=='positions'){
+   assert.deepEqual(soundSchemeCells(face.display),level==='school'?[['с','а'],['с'],['н','а']]:sample.phonemes.map(token=>[token]));
+  }
+ }
+ for(const stressSyllable of [undefined,2,3]){
+  const [row]=generateExerciseWords([{...sample,stressSyllable}],{task:'syllable-schema',game:'matching'});
+  const face=resolveExerciseFace(row,true)!;
+  const marked=stressSyllable===2;
+  assert.deepEqual(face.descriptor,{unit:'word',format:'syllables',variant:marked?'stress':'count'});
+  assert.equal(displayText(face.display),marked?'▬ ▬́':'▬ ▬');
+ }
+ assert.equal(syllableSchemeStress({kind:'syllables',count:2,stress:1}),1);
+ assert.equal(syllableSchemeStress({kind:'syllables',count:2,variant:'count',stress:1}),undefined);
 });
 test('ordinary composition always knows the whole, neighbors hide only the middle, comparisons evaluate actual numbers',()=>{
  const rows=generateExerciseWords([],{task:'composition',game:'transformations',limit:7});assert(rows.length>0);

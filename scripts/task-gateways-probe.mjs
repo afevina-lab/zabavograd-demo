@@ -38,6 +38,29 @@ export async function verifyTaskGateways(api){
  await evaluate('document.querySelector('+JSON.stringify(compositionTo)+').focus()');
  for(const type of ['keyDown','keyUp'])await cmd('Input.dispatchKeyEvent',{type,key:'End'});
  await until('document.querySelector('+JSON.stringify(compositionFrom)+').getAttribute("aria-valuetext")==="От 5"&&document.querySelector('+JSON.stringify(compositionTo)+').getAttribute("aria-valuetext")==="До 20"');
+ // Follow both schemes from task selection to the live Matching face.
+ for(const [query,title,task,format,variant] of [
+  ['Звуковой анализ','Звуковой анализ','sound-analysis','sounds','school'],
+  ['Схема слогов','Схема слогов и ударения','syllable-schema','syllables','stress'],
+ ]){
+  await cmd('Page.navigate',{url:origin+'?game=matching'});await initialSettings(api);
+  await setDifficulty(api,'Сложность материала',6);await setDifficulty(api,'Сложность игры',2);
+  await evaluate("document.querySelector('.v-task-search input').focus()");
+  await cmd('Input.insertText',{text:query});
+  const suggestion=`[...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent===${JSON.stringify(title)})`;
+  await until('!!'+suggestion);
+  await evaluate(suggestion+'.click()');
+  if(task==='sound-analysis'){
+   const level="document.querySelector('select[aria-label=Уровень]')";
+   await until('!!'+level);
+   await evaluate(`(()=>{const input=${level};input.value='school';input.dispatchEvent(new Event('change',{bubbles:true}))})()`);
+  }
+  await until("!!document.querySelector('.v-settings-footer [data-size=launch]:enabled')");
+  await evaluate("document.querySelector('.v-settings-footer [data-size=launch]:enabled').click()");
+  const schema=JSON.stringify(`[data-play-scene=matching] [data-task="${task}"][data-material-format="${format}"][data-material-variant="${variant}"][data-material-unit=word] svg.exercise-schema`);
+  await until(`!!document.querySelector(${schema}+' path')`);
+ }
+
  // Number/quantity remains symmetric in memory and directional only in matching.
  const pickQuantity=async game=>{
   await cmd('Page.navigate',{url:origin+'?game='+game});await initialSettings(api);await evaluate("document.querySelector('.v-task-trigger').click()");await until("document.querySelectorAll('.v-task-tile').length===8");

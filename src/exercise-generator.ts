@@ -2,7 +2,8 @@ import {MAX_QUANTITY_ITEMS} from './quantity-layout.ts';
 import {attachMaterialProfile} from './material-difficulty-profile.ts';
 import {shapeMatches} from './settings/attributes.ts';
 import {containsAt} from './settings/pedagogy.ts';
-import type {TextMaterialUnit,Word} from './material-types.ts';
+import {soundSchemeRole,syllableSchemeStress} from './schema-presentation.ts';
+import type {SyllableSchemeDisplay,TextMaterialUnit,Word} from './material-types.ts';
 import type {Learning} from './learning.ts';
 import {blockingTypes,pairsConflict} from './semantic-pair-policy.ts';
 import {eligibleMaterial,combineMaterial,formMaterial} from './material-eligibility.ts';
@@ -11,7 +12,7 @@ import {compatibleTask,exerciseTasks,isBinaryGame,isTargetClassification,exercis
 const vowels='аэоуыи',clean=(s:string)=>s.replace(/[’']/g,'');
 const text=(value:string,unit?:TextMaterialUnit):Display=>unit?{kind:'text',text:value,unit}:{kind:'text',text:value};
 export function displayText(d:Display):string{
- switch(d.kind){case 'text':return d.text;case 'image':return d.label;case 'sounds':return d.level==='positions'?(d.positions||[]).map(n=>['Начало','Середина','Конец'][n]).join(', '):d.tokens.map(s=>vowels.includes(clean(s))?'🟥':(s.endsWith("'")||['ч','щ','й'].includes(clean(s)))?'🟩':'🟦').join(' ');case 'syllables':return Array.from({length:d.count},(_,i)=>i+1===d.stress?'▬́':'▬').join(' ');case 'quantity':return String(d.count);case 'composition':return (d.whole??'?')+' = '+(d.parts[0]??'?')+' + '+(d.parts[1]??'?');case 'comparison':return d.left+' '+(d.operator||'?')+' '+d.right;case 'shape':return d.shape;}
+ switch(d.kind){case 'text':return d.text;case 'image':return d.label;case 'sounds':return d.level==='positions'?(d.positions||[]).map(n=>['Начало','Середина','Конец'][n]).join(', '):d.tokens.map(s=>({vowel:'🟥',soft:'🟩',hard:'🟦'})[soundSchemeRole(s)]).join(' ');case 'syllables':{const stress=syllableSchemeStress(d);return Array.from({length:d.count},(_,i)=>i+1===stress?'▬́':'▬').join(' ');}case 'quantity':return String(d.count);case 'composition':return (d.whole??'?')+' = '+(d.parts[0]??'?')+' + '+(d.parts[1]??'?');case 'comparison':return d.left+' '+(d.operator||'?')+' '+d.right;case 'shape':return d.shape;}
 }
 function visualKey(d:Display){if(d.kind==='quantity')return JSON.stringify([d.kind,d.count,d.srcs]);if(d.kind==='image')return JSON.stringify([d.src,d.scale??1]);return displayText(d).toLocaleLowerCase('ru');}
 const base=(id:string):Word=>({id,label:'',topic:null,subcategory:null,position:'',type:null,opposition:[],weight:70,images:0});
@@ -157,7 +158,11 @@ export function generateExerciseWords(words:Word[],o:ExerciseOptions,materialDif
   }
   if(o.task==='sound-count'&&sounds.length)add(w,p,text(String(sounds.length)));
   if(o.task==='syllable-count'&&syllables>0)add(w,p,text(String(syllables)));
-  if(o.task==='syllable-schema'&&syllables>0)add(w,p,{kind:'syllables',count:syllables,stress:w.stressSyllable});
+  if(o.task==='syllable-schema'&&syllables>0){
+   const scheme:SyllableSchemeDisplay={kind:'syllables',count:syllables};
+   const stress=syllableSchemeStress({...scheme,stress:w.stressSyllable});
+   add(w,p,stress===undefined?{...scheme,variant:'count'}:{...scheme,variant:'stress',stress});
+  }
   if(o.task==='stressed-vowel'&&w.stressedVowel){const vowel=text('['+w.stressedVowel.toLocaleLowerCase('ru')+']');const classify=exerciseVariableFaces(o).includes('prompt');add(w,classify?p:vowel,classify?vowel:p);}
   if(o.task==='first-sound'&&first)add(w,p,text('['+first+']'));
   if(o.task==='last-sound'&&last)add(w,p,text('['+last+']'));

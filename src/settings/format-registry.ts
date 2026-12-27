@@ -1,5 +1,6 @@
 import {derivedFormats} from '../derived-formats.ts';
-import type {Display,Word} from '../material-types.ts';
+import {schemaVariants,type Display,type Word} from '../material-types.ts';
+import {syllableSchemeStress} from '../schema-presentation.ts';
 export const formats={
  image:{label:'Картинка',implemented:true},
  word:{label:'Слово',implemented:true},
@@ -21,8 +22,7 @@ export const materialUnits={
 } as const;
 export type MaterialUnit=keyof typeof materialUnits;
 export const representationVariants={
- sound:['positions','sounds','school'],
- syllable:['count','stress'],
+ ...schemaVariants,
  text:['plain','syllable-split'],
  math:['numeral','expression','comparison','composition'],
  visual:['image','quantity','shape']
@@ -88,7 +88,7 @@ export function displayVariant(display:Display):RepresentationVariant{
   }
   case 'image':return 'image';
   case 'sounds':return display.level;
-  case 'syllables':return display.stress?'stress':'count';
+  case 'syllables':return syllableSchemeStress(display)===undefined?'count':'stress';
   case 'quantity':return 'quantity';
   case 'composition':return 'composition';
   case 'comparison':return 'comparison';

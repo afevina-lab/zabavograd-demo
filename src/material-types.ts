@@ -5,7 +5,15 @@ export type TextMaterialUnit='letter'|'syllable'|'word'|'phrase'|'sentence'|'rid
 export type TextMaterialSource={kind:'speech-constructor';entryIds:readonly string[];frameId?:string;model?:string;relationIds?:readonly string[]};
 export type TextMaterial={text:string;unit?:TextMaterialUnit;source?:TextMaterialSource};
 export type TextDisplay=TextMaterial&{kind:'text';variant?:'syllable-split'};
-export type Display=TextDisplay|{kind:'image';src:string;label:string;scale?:number}|{kind:'sounds';tokens:string[];level:'positions'|'sounds'|'school';positions?:number[];targetSound?:string;stress?:number}|{kind:'syllables';count:number;stress?:number}|{kind:'quantity';count:number;srcs:string[];seed:number;labels?:string[]}|{kind:'composition';whole:number|null;parts:[number|null,number|null]}|{kind:'comparison';left:number;right:number;operator?:string;srcs?:string[];seed:number}|{kind:'shape';shape:string;color?:string;scale?:number};
+export const schemaVariants={
+ sound:['positions','sounds','school'],
+ syllable:['count','stress'],
+} as const;
+export type SoundSchemeVariant=typeof schemaVariants.sound[number];
+export type SyllableSchemeVariant=typeof schemaVariants.syllable[number];
+export type SoundSchemeDisplay={kind:'sounds';tokens:string[];level:SoundSchemeVariant;positions?:number[];targetSound?:string;stress?:number};
+export type SyllableSchemeDisplay={kind:'syllables';count:number;variant?:SyllableSchemeVariant;stress?:number};
+export type Display=TextDisplay|{kind:'image';src:string;label:string;scale?:number}|SoundSchemeDisplay|SyllableSchemeDisplay|{kind:'quantity';count:number;srcs:string[];seed:number;labels?:string[]}|{kind:'composition';whole:number|null;parts:[number|null,number|null]}|{kind:'comparison';left:number;right:number;operator?:string;srcs?:string[];seed:number}|{kind:'shape';shape:string;color?:string;scale?:number};
 export type Exercise={task:string;prompt:Display;response:Display;side?:'prompt'|'response';group:string;sourceId?:string;expected?:boolean};
 export type SemanticValue={id:string;label:string;facet?:string};
 export type LexicalFacts={possibleAttributes?:SemanticValue[];typicalAttributes?:SemanticValue[];possibleActions?:SemanticValue[];typicalActions?:SemanticValue[];voices?:SemanticValue[]};
