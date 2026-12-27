@@ -80,6 +80,8 @@ export async function verifyTaskGateways(api){
  const sortDisplay="document.querySelector('option[value=row]')?.closest('select')";
  await until('!!'+sortDisplay);
  await evaluate(`(()=>{const display=${sortDisplay};display.value='row';display.dispatchEvent(new Event('change',{bubbles:true}))})()`);
+ const sortTimed="([...document.querySelectorAll('.challenge input[role=switch]')].find(input=>input.closest('label')?.textContent.includes('На время')))";
+ await until(`(()=>{const timer=${sortTimed};if(!timer)return false;if(!timer.checked)timer.click();return true})()`);
  const sortLaunch="document.querySelector('[data-size=launch]:enabled')";
  await until(`(()=>{const launch=${sortLaunch};if(!launch)return false;launch.click();return true})()`);
  const sortCard="document.querySelector('.v-sorting-bank [data-motion-id]')";
@@ -157,6 +159,19 @@ export async function verifyTaskGateways(api){
  }finally{
   await cmd('Emulation.setDeviceMetricsOverride',sortingViewport);
  }
+
+ const sortingSeconds="Number(document.querySelector('.toolbar-timer')?.dateTime.match(/^PT(\\d+)S$/)?.[1])";
+ const pausedSeconds=await evaluate(`(()=>{const seconds=${sortingSeconds};document.querySelector('button[aria-label=Пауза]').click();return seconds})()`);
+ const resumeSort="document.querySelector('.overlay button[aria-label=Продолжить]')";
+ await until('!!'+resumeSort);
+ await new Promise(resolve=>setTimeout(resolve,1150));
+ assert.equal(await evaluate(sortingSeconds),pausedSeconds,'Sorting clock must stop while paused');
+ await evaluate(resumeSort+'.click()');
+ await until(sortingSeconds+'<'+pausedSeconds);
+ await evaluate("document.querySelector('button[aria-label=\"Помощь в раунде\"]').click()");
+ const addSortTime="([...document.querySelectorAll('.v-quick-panel:popover-open button')].find(button=>button.textContent.includes('Добавить 30 секунд')))";
+ const previousSeconds=await until(`(()=>{const button=${addSortTime};if(!button)return null;const seconds=${sortingSeconds};button.click();return seconds})()`);
+ await until(`[${previousSeconds+30},${previousSeconds+29}].includes(${sortingSeconds})`);
 
  // A numeric comparison uses the common presentation control. Count the
  // objects in both the actual preview and the launched true/false card.

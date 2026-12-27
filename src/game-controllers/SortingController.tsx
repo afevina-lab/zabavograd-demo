@@ -1,5 +1,5 @@
 import {requiresTextMaterial} from '../reading.ts';
-import {usePlayLayout,usePlayScene} from '../phaser/PlayScene.tsx';
+import {usePlayLayout,usePlayScene,useSceneRoundClock} from '../phaser/PlayScene.tsx';
 import {useSetting} from '../gamePreferences.tsx';
 import {useMaterialOmissions} from '../design-system/useMaterialOmissions.ts';
 import {sortingBankLayout} from "../phaser/boardGeometry.ts";
@@ -7,7 +7,6 @@ import { shuffled } from "../matching.ts";
 import { useRoundPlan } from "../design-system/useRoundPlan.tsx";
 import { playGameSound, useGameSoundOutcome, setGameSound } from "../design-system/game-audio.ts";
 import { useGameViewport, enterGameViewport } from "../design-system/useGameViewport.ts";
-import { useElapsedTime } from "../design-system/GameLimits.tsx";
 import { recordErrors,automaticLives, manualLives, spendLives, type LifeMode } from "../life-policy.ts";
 import { useCardDrag } from "../design-system/useCardDrag.tsx";
 import { useLibrary } from "../useLibrary.ts";
@@ -32,7 +31,7 @@ const [categoryStep,setCategoryStep]=useState<number|null>(null);
 const [requestedPictures,setPictures]=useSetting('pictures',true),[checkingMode,setCheckingMode]=useSetting('checkingMode','instant'),[display,setDisplay]=useSetting('display','row');
 const pictures=requestedPictures&&!groups.some(g=>g.learning.mode==='math'||requiresTextMaterial(g.learning));
 const [lifeCount,setLifeCount]=useSetting('lifeCount',5);
-const [timed,setTimed]=useSetting('timed',false),[seconds,setSeconds]=useSetting('seconds',120),[configuredLives,setWithLives]=useSetting('configuredLives',false),[free,setFree]=useState(false),[remaining,setRemaining]=useState(120),[lives,setLives]=useState(5);
+const [timed,setTimed]=useSetting('timed',false),[seconds,setSeconds]=useSetting('seconds',120),[configuredLives,setWithLives]=useSetting('configuredLives',false),[free,setFree]=useState(false),[lives,setLives]=useState(5);
 const [items,setItems]=useState<SortItem[]>([]),[placements,setPlacements]=useState<Record<string,number>>({}),[selected,setSelected]=useState<string|null>(null),[wrong,setWrong]=useState<string[]>([]);
 const [running,setRunning]=useState(false),[paused,setPaused]=useState(false),[result,setResult]=useState(''),[sound,setSound]=useSetting('sound',true);
 const [lifeMode,setLifeMode]=useSetting<LifeMode>('lifeMode','mistakes');
@@ -46,9 +45,9 @@ useEffect(()=>()=>{if(checkTimer.current)clearTimeout(checkTimer.current)},[]);
 const root=useRef<HTMLDivElement>(null),undo=useRef<number|null>(null);
 useEffect(()=>setGameSound(sound),[sound]);
 const withLives=configuredLives&&(!running||!free);
+const clock=useSceneRoundClock(running&&!result&&!paused&&!checking,timed,seconds);
+const {remaining}=clock;
 useGameSoundOutcome(result&&(roundPlan.isLast||withLives&&lives===0||timed&&remaining===0)?(stars>0?'win':'lose'):null);
-const clock=useElapsedTime(running&&!result,paused||checking);
-useEffect(()=>{if(!running||paused||result||checking||!timed)return;const t=setInterval(()=>setRemaining(v=>Math.max(0,v-1)),1000);return()=>clearInterval(t)},[running,paused,result,timed,checking]);
 useEffect(()=>{if(running&&!result&&((timed&&remaining===0)||(withLives&&lives===0))){if(checkTimer.current)clearTimeout(checkTimer.current);setChecking(false);setStars(starsForScore(items.filter(i=>i.accepted.includes(placements[i.word.id])&&!errorIds.current.has(i.word.id)).length,items.length));setResult(timed&&remaining===0?'Время закончилось':'Жизни закончились')}},[remaining,lives,running,result,timed,withLives]);
 useEffect(()=>{const handler=(e:KeyboardEvent)=>{if(!running||checking||paused||!withLives||e.repeat||(e.target as HTMLElement).closest('input,textarea,select,[contenteditable=true]'))return;if(e.key==='F8'&&manualLives(lifeMode)&&!result){e.preventDefault();undo.current=lives;setLives(Math.max(0,lives-.5));}if(e.key==='F9'&&undo.current!==null&&result!=='Все карточки на своих местах!'&&!(timed&&remaining===0)){e.preventDefault();setLives(undo.current);undo.current=null;setResult('');}};window.addEventListener('keydown',handler);return()=>window.removeEventListener('keydown',handler)},[running,checking,paused,withLives,lives,result,timed,remaining,lifeMode]);
 const seenErrors=useRef(new Set<string>()),errorIds=useRef(new Set<string>());
@@ -63,14 +62,14 @@ function applyManual(){
   try{const picked=makeSorting(manualPools.map(p=>p.filter(w=>chosen.includes(w.id))),groups.map(g=>g.count));setPreviewOverride({source:preparation,items:picked,manual:true});window.dispatchEvent(new CustomEvent('zg:manual-word-selection',{detail:{ids:chosen}}));setPicker(false);setError('');}catch(e){setError((e as Error).message)}
  }
 function audio(name:string){playGameSound(name,theme,sound)}
-function loadRound(next:SortItem[]){seenErrors.current.clear();errorIds.current.clear();clock.reset();enterGameViewport();setItems(shuffled(next));setStars(0);setScore('');setVerdict({});setChecking(false);setPlacements({});setSelected(null);setWrong([]);setResult('');setPaused(false);setRemaining(seconds);setFree(false);setLives(lifeCount);undo.current=null;setRunning(true);audio('deal')}
+function loadRound(next:SortItem[]){seenErrors.current.clear();errorIds.current.clear();clock.reset(seconds);enterGameViewport();setItems(shuffled(next));setStars(0);setScore('');setVerdict({});setChecking(false);setPlacements({});setSelected(null);setWrong([]);setResult('');setPaused(false);setFree(false);setLives(lifeCount);undo.current=null;setRunning(true);audio('deal')}
 function fresh(){
  const next=preparation.error?previewItems:makeSorting(pools,groups.map(g=>g.count));
  roundPlan.request(next,loadRound,{text:!pictures,key:item=>String(item.accepted[0])});
 }
 function start(){if(preparation.error&&previewOverride?.source!==preparation)return;roundPlan.request(previewItems,loadRound,{text:!pictures,maxRounds:Math.max(1,Math.min(...groups.map(g=>g.count))),key:item=>String(item.accepted[0])});}
 useEffect(()=>{if(!result||timed&&remaining===0||withLives&&lives===0)return;const next=roundPlan.advance(stars);if(next)loadRound(next);},[result]);
-const runtime=usePlayScene('sorting');
+const runtime=usePlayScene('sorting',clock.advance);
 runtime.skipCardLayoutMotion=drag.suppressClick;
 useLayoutEffect(()=>{runtime.refreshCardLayout?.()});
 const {setElement:layoutRef,geometry:fieldSize}=usePlayLayout(runtime,measureSortingField);
@@ -114,7 +113,7 @@ const requestedCount=display==='all'||display==='row'?remainingItems.length:Math
 const bankLayout=sortingBankLayout(requestedCount,width,height,display==='row');
 const visible=remainingItems.slice(0,bankLayout.visibleCount);
 useGameViewport(running);
-return {poolBusy,poolError,runtime,quantity,fresh,omit,restore,roundPlan,words,loadError,actionError,setError,error,groups,setGroups,exclusions,setExclusions,theme,setTheme,categoryStep,setCategoryStep,pictures,setPictures,checkingMode,setCheckingMode,display,setDisplay,lifeCount,setLifeCount,timed,setTimed,seconds,setSeconds,configuredLives,free,setFree,withLives,setWithLives,remaining,setRemaining,lives,setLives,items,setItems,placements,setPlacements,selected,setSelected,wrong,setWrong,running,setRunning,paused,setPaused,result,setResult,sound,setSound,lifeMode,setLifeMode,instant,captions,setCaptions,previewOverride,setPreviewOverride,picker,setPicker,chosen,setChosen,search,setSearch,editName,setEditName,checking,setChecking,verdict,setVerdict,stars,setStars,score,setScore,drag,checkTimer,root,undo,clock,pools,preparation,selectionError,previewItems,candidates,applyManual,audio,loadRound,start,place:(id:string,target:number)=>runtime.dispatch?.(()=>place(id,target)),check,remainingItems,layoutRef,visible,bankLayout};
+return {poolBusy,poolError,runtime,quantity,fresh,omit,restore,roundPlan,words,loadError,actionError,setError,error,groups,setGroups,exclusions,setExclusions,theme,setTheme,categoryStep,setCategoryStep,pictures,setPictures,checkingMode,setCheckingMode,display,setDisplay,lifeCount,setLifeCount,timed,setTimed,seconds,setSeconds,configuredLives,free,setFree,withLives,setWithLives,remaining,lives,setLives,items,setItems,placements,setPlacements,selected,setSelected,wrong,setWrong,running,setRunning,paused,setPaused,result,setResult,sound,setSound,lifeMode,setLifeMode,instant,captions,setCaptions,previewOverride,setPreviewOverride,picker,setPicker,chosen,setChosen,search,setSearch,editName,setEditName,checking,setChecking,verdict,setVerdict,stars,setStars,score,setScore,drag,checkTimer,root,undo,clock,pools,preparation,selectionError,previewItems,candidates,applyManual,audio,loadRound,start,place:(id:string,target:number)=>runtime.dispatch?.(()=>place(id,target)),check,remainingItems,layoutRef,visible,bankLayout};
 }
 const measureSortingField=(width:number,height:number)=>({width,height});
 

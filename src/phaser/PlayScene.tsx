@@ -47,6 +47,36 @@ export function useSceneDeadline(key:string|null,paused:boolean,duration:number,
  };
 }
 
+/** Publish whole seconds to the toolbar while retaining partial seconds in the scene. */
+export function useSceneRoundClock(active:boolean,timed:boolean,initialSeconds:number){
+ const time=useRef({elapsedMs:0,remainingMs:initialSeconds*1000});
+ const [seconds,setSeconds]=useState({elapsed:0,remaining:initialSeconds});
+ const read=()=>({elapsed:Math.floor(time.current.elapsedMs/1000),remaining:Math.ceil(time.current.remainingMs/1000)});
+ function advance(ms:number){
+  if(!active)return;
+  const before=read();
+  const elapsed=timed?Math.min(ms,time.current.remainingMs):ms;
+  time.current.elapsedMs+=elapsed;
+  if(timed)time.current.remainingMs-=elapsed;
+  const next=read();
+  if(next.elapsed!==before.elapsed||next.remaining!==before.remaining)setSeconds(next);
+ }
+ function reset(remaining:number){
+  time.current={elapsedMs:0,remainingMs:remaining*1000};
+  setSeconds(read());
+ }
+ function setRemaining(remaining:number){
+  time.current.remainingMs=remaining*1000;
+  setSeconds(read());
+ }
+ function addTime(extra:number){
+  if(time.current.remainingMs<=0)return;
+  time.current.remainingMs+=extra*1000;
+  setSeconds(read());
+ }
+ return {...seconds,advance,reset,setRemaining,addTime};
+}
+
 /** One Phaser scene owns the measured board, commands, animation and update
  * loop. React renders the accessible contents of its DOM game object. */
 export function PlayScene({runtime,children}:{runtime:PlayRuntime;children:ReactNode}){
