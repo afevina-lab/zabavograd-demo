@@ -1,4 +1,5 @@
 import {exerciseViews} from './exerciseViews.ts';
+import {arithmeticFace} from '../math-material.ts';
 import {MaterialSummary} from '../design-system/MaterialSummary.tsx';
 import {fixedFormatViews} from '../visual/compositions/SamplePicker.tsx';
 import {requiresTextMaterial,readingFace} from '../reading.ts';
@@ -30,6 +31,10 @@ export default function TransformationsSettings({context}:{context:ReturnType<ty
  const fixed=learning.mode!=='exercise';
  const face=(answer:boolean)=>learning.mode==='math'?'number':transformationFaceFormat(mode,answer,first);
  const renderFace=(word:Word,answer:boolean)=>{
+  if(learning.mode==='math'){
+   const text=arithmeticFace(word,answer);
+   return <strong><FitCopy game material={displayDescriptor(text)}>{text.text}</FitCopy></strong>;
+  }
   if(transformationFaceFormat(mode,answer,word)==='word'){
    const text=readingFace(word.label,{...learning,mode:'reading'},word);
    return <strong><FitCopy game material={word.textMaterial?displayDescriptor(text):undefined}>{text.text}</FitCopy></strong>;
@@ -41,7 +46,7 @@ export default function TransformationsSettings({context}:{context:ReturnType<ty
  const formatOptions=(answer:boolean)=>fixed?fixedFormatViews(face(answer),!!first,!answer&&readingRequired?'Для задания необходим текстовый материал':undefined):undefined;
  return <SettingsWindow game="Превращения" layout={{
   clearTask:()=>{setLearning(initialLearning);setFilters(defaultFilters);setManual(null)},
-  sample:<GameSample renderFace={learning.mode!=='math'&&learning.mode!=='exercise'?renderFace:undefined} exerciseFaceOptions={learning.mode!=='exercise'?undefined:(word,answer)=>exerciseViews(library,filters,learning,setLearning,count,answer?'response':'prompt',word)} options={formatOptions(false)} centerOptions={formatOptions(true)} game="transformations" words={pool} mode={face(false)+'-'+face(true)} answer={first&&mode!=="reading"&&learning.mode!=="math"?transformationAnswer(first,mode):undefined}/>,
+  sample:<GameSample renderFace={learning.mode!=='exercise'?renderFace:undefined} exerciseFaceOptions={learning.mode!=='exercise'?undefined:(word,answer)=>exerciseViews(library,filters,learning,setLearning,count,answer?'response':'prompt',word)} options={formatOptions(false)} centerOptions={formatOptions(true)} game="transformations" words={pool} mode={face(false)+'-'+face(true)} answer={first&&mode!=="reading"&&learning.mode!=="math"?transformationAnswer(first,mode):undefined}/>,
  taskSearch:<TaskSearch game="transformations" words={library} onPick={preset=>{setLearning(preset.learning);setFilters({...preset.filters||defaultFilters});setMode('reading');setManual(null);setCount(preset.count)}}/>,
  contentAs:'main',contentClassName:'transformation-setup settings',
  material:<><section className="v-settings-section settings-block" data-setup-section="material"><MaterialSettings game="transformations" readingUnits={learning.mode==='reading'?{value:context.readingUnit,reason:context.readingUnitReason,change:value=>{context.setReadingUnit(value);setManual(null)}}:undefined} textDisplayProvided words={library} f={filters} setF={part=>setFilters(f=>({...f,...part}))} l={learning} setL={next=>{setLearning(next);if(requiresTextMaterial(next))setMode('reading')}}/></section></>,

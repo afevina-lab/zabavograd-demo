@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
-import {mathMaterial} from '../src/math-material.ts';
+import {arithmeticFace,mathMaterial} from '../src/math-material.ts';
 import {matchingAnswerGroup} from '../src/matching.ts';
 import {readingFace} from '../src/reading.ts';
 import {displayDescriptor,resolveExerciseFace} from '../src/settings/format-registry.ts';
@@ -42,6 +42,8 @@ test('numeric material keeps its unit through matching and exercise faces',()=>{
   const [expression,answer]=matchingAnswerGroup(word).elements.map(({word})=>readingFace(word.label,undefined,word));
   assert.deepEqual(displayDescriptor(expression),{unit:'expression',format:'number',variant:'expression'});
   assert.deepEqual(displayDescriptor(answer),{unit:'number',format:'number',variant:'numeral'});
+  assert.deepEqual(arithmeticFace(word),{kind:'text',text:expression.text,unit:'expression'});
+  assert.deepEqual(arithmeticFace(word,true),{kind:'text',text:answer.text,unit:'number'});
   assert.equal(answer.text,word.answer);
  }
  const [item]=generateExerciseWords([],{task:'composition',game:'matching',limit:5});

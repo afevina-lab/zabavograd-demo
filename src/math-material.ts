@@ -1,4 +1,4 @@
-import type {TextMaterial,Word} from './material-types.ts';
+import type {TextDisplay,TextMaterial,Word} from './material-types.ts';
 export type TenTransition='any'|'only'|'without';
 export type MathSettings={includeZero?:boolean;answerOnly?:boolean;tenTransition?:TenTransition;kind:'composition'|'examples';target:number;from?:number;add:boolean;subtract:boolean;multiply?:boolean;divide?:boolean};
 export const defaultMath:MathSettings={includeZero:true,tenTransition:'any',kind:'examples',target:10,add:true,subtract:true,multiply:false,divide:false};
@@ -12,6 +12,12 @@ function transitionAllowed(setting:TenTransition|undefined,crosses:boolean|null)
  return mode==='any'||(mode==='only'?crosses===true:crosses!==true);
 }
 const expressionMaterial=(text:string):TextMaterial=>({text,unit:'expression'});
+/** Prepared arithmetic rows carry an expression and its numeric answer. */
+export function arithmeticFace(word:Pick<Word,'label'|'answer'>,answer=false):TextDisplay{
+ return answer&&word.answer!==undefined
+  ?{kind:'text',text:word.answer,unit:'number'}
+  :{kind:'text',...expressionMaterial(word.label)};
+}
 function legacyMathMaterial(options:Partial<MathSettings>={}):Word[]{
  const o={...defaultMath,...options},limit=Math.max(1,Math.min(maxMathTarget,Number.isFinite(o.target)?Math.trunc(o.target):defaultMath.target)),from=Math.max(1,Math.min(limit,Number.isFinite(o.from)?Math.trunc(o.from!):2));
  const includeZero=o.includeZero!==false,rows:Array<[string,number]>=[];

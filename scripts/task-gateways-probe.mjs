@@ -55,6 +55,34 @@ export async function verifyTaskGateways(api){
   await until('!!document.querySelector('+JSON.stringify(mathFace+'[data-material-unit=number][data-material-variant=numeral]')+')');
  }
 
+ // Check both phases against the prepared arithmetic faces.
+ await cmd('Page.navigate',{url:origin+'?game=transformations'});await initialSettings(api);
+ await setDifficulty(api,'Сложность материала',6);await setDifficulty(api,'Сложность игры',2);
+ await evaluate("document.querySelector('.v-task-search input').focus()");
+ await cmd('Input.insertText',{text:'Арифметические действия'});
+ const arithmeticTask="([...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent==='Арифметические действия'))";
+ await until('!!'+arithmeticTask);
+ await evaluate(arithmeticTask+'.click()');
+ const shuffleArithmetic="([...document.querySelectorAll('input[type=checkbox]')].find(input=>input.closest('label')?.textContent.trim()==='Перемешивать карточки'))";
+ await until('!!'+shuffleArithmetic);
+ await evaluate(`(()=>{const input=${shuffleArithmetic};if(input.checked)input.click()})()`);
+ await until(shuffleArithmetic+'?.checked===false');
+ const mathFaceText=(scope,unit,variant)=>`document.querySelector(${JSON.stringify(scope+' [data-material-format=number][data-material-unit='+unit+'][data-material-variant='+variant+']')})?.textContent.trim()`;
+ const example=(scope)=>mathFaceText(scope,'expression','expression');
+ const numeral=(scope)=>mathFaceText(scope,'number','numeral');
+ const sampleScope='[data-sample=transformations]';
+ const stageScope='[data-play-scene=transformations] .v-transformation-math';
+ const launchArithmetic="document.querySelector('.v-settings-footer [data-size=launch]:enabled')";
+ const preparedArithmetic=await until(`(()=>{
+  const launch=${launchArithmetic},example=${example(sampleScope)},answer=${numeral(sampleScope)};
+  if(!launch||!example||!answer)return null;
+  launch.click();return {example,answer};
+ })()`);
+ assert.equal(await until(example(stageScope)),preparedArithmetic.example);
+ assert.equal(await evaluate(numeral(stageScope)),undefined);
+ await evaluate("document.querySelector('button[aria-label=\"Показать ответ\"]').click()");
+ assert.equal(await until(numeral(stageScope)),preparedArithmetic.answer);
+
  // Follow both schemes from task selection to the live Matching face.
  for(const [query,title,task,format,variant] of [
   ['Звуковой анализ','Звуковой анализ','sound-analysis','sounds','school'],
