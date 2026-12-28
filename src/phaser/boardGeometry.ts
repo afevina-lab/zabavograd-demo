@@ -1,3 +1,4 @@
+import {sudokuBoxes,type SudokuSize} from '../sudoku.ts';
 import {BOARD_METRICS} from '../visual/foundation/geometry.ts';
 import {cardGap,fittedGridGeometry} from '../visual/games/geometry.ts';
 
@@ -33,6 +34,23 @@ export function boardGrid(width:number,height:number,columns:number,rows:number,
   width:cellWidth,
   height:cellHeight
  });
+}
+
+/** Sudoku separators use the trailing edges of the cells used for input. */
+export function sudokuGridLines(cell:ReturnType<typeof boardGrid>,size:SudokuSize){
+ const box=sudokuBoxes(size),edge=cell(size-1,size-1);
+ const width=edge.left+edge.width,height=edge.top+edge.height;
+ return Array.from({length:size},(_,index)=>{
+  const column=cell(0,index),row=cell(index,0);
+  const blockColumn=box!==null&&(index+1)%box.columns===0;
+  const blockRow=box!==null&&(index+1)%box.rows===0;
+  const columnWidth=Math.min(column.width,blockColumn?3:1);
+  const rowHeight=Math.min(row.height,blockRow?3:1);
+  return [
+   {x:column.left+column.width-columnWidth,y:0,width:columnWidth,height,alpha:blockColumn?1:.65},
+   {x:0,y:row.top+row.height-rowHeight,width,height:rowHeight,alpha:blockRow?1:.65}
+  ];
+ }).flat();
 }
 
 /** Project the normalized conveyor position into the measured track. */

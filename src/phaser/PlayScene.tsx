@@ -1,8 +1,11 @@
 import {useEffect,useLayoutEffect,useRef,useState,type ReactNode} from 'react';
 import {createPortal} from 'react-dom';
+import type {GameObjects} from 'phaser';
 import {clientToBoard} from './boardGeometry.ts';
 import {createSceneCardMotion} from './sceneCardMotion.ts';
 import {createSceneCardDrag,type BeginSceneCardDrag} from './sceneCardDrag.ts';
+
+type BoardPainter=(graphics:GameObjects.Graphics,outline:number)=>void;
 
 export type PlayRuntime={
  key:string;
@@ -12,6 +15,7 @@ export type PlayRuntime={
  beginCardDrag?:BeginSceneCardDrag;
  skipCardLayoutMotion?:()=>boolean;
  refreshCardLayout?:()=>void;
+ paintBoard?:(element:HTMLElement,paint:BoardPainter)=>()=>void;
 };
 export function usePlayScene(key:string,frame:(ms:number)=>void=()=>{}){
  const current=useRef<PlayRuntime>({key,frame,dispatch:null});
@@ -33,7 +37,7 @@ export function usePlayLayout<T>(runtime:PlayRuntime|undefined,layout:(width:num
   update();
   return ()=>observer.disconnect();
  },[runtime,element,layout]);
- return {setElement,geometry:result?.element===element&&result.layout===layout?result.geometry:undefined};
+ return {element,setElement,geometry:result?.element===element&&result.layout===layout?result.geometry:undefined};
 }
 
 /** Preserve a partially elapsed turn when the teacher pauses the scene. */
@@ -103,6 +107,21 @@ export function PlayScene({runtime,children}:{runtime:PlayRuntime;children:React
       surface.updateSize();
      };
      size();this.scale.on('resize',size);
+     runtime.paintBoard=(element,paint)=>{
+      const graphics=this.add.graphics();
+      const outline=getComputedStyle(element).getPropertyValue('--ui-outline').trim();
+      const color=/^#[0-9a-f]{6}$/i.test(outline)?parseInt(outline.slice(1),16):0x635b4a;
+      const render=()=>{
+       const rect=element.getBoundingClientRect();
+       const origin=toBoard(rect.left,rect.top);
+       graphics.setPosition(origin.x+element.clientLeft,origin.y+element.clientTop);
+       graphics.clear();
+       paint(graphics,color);
+      };
+      this.scale.on('resize',render);
+      render();
+      return ()=>{this.scale.off('resize',render);graphics.destroy()};
+     };
      const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
      if(motion){
       surface.setAlpha(.2);
@@ -146,7 +165,7 @@ export function PlayScene({runtime,children}:{runtime:PlayRuntime;children:React
    game=new Game({type:CANVAS,parent:el,width:Math.max(1,el.clientWidth),height:Math.max(1,el.clientHeight),
     transparent:true,scale:{mode:Scale.RESIZE},dom:{createContainer:true},audio:{noAudio:true},scene:[new Board()]});
   });
-  return ()=>{disposed=true;runtime.dispatch=null;runtime.schedule=undefined;runtime.beginCardDrag=undefined;runtime.refreshCardLayout=undefined;game?.destroy(true)};
+  return ()=>{disposed=true;runtime.dispatch=null;runtime.schedule=undefined;runtime.beginCardDrag=undefined;runtime.refreshCardLayout=undefined;runtime.paintBoard=undefined;game?.destroy(true)};
  },[runtime]);
  return <div ref={host} className="zg-play-scene" data-play-scene={runtime.key}>{root&&createPortal(children,root)}</div>;
 }
