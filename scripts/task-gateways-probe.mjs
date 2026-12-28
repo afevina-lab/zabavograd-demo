@@ -125,6 +125,29 @@ export async function verifyTaskGateways(api){
  assert.equal(await evaluate(`${answerCard}.querySelector('[data-material-format=number][data-material-unit=number][data-material-variant=numeral]')?.textContent.trim()`),'0');
  assert.equal(await evaluate(`${answerCard}.getAttribute('aria-label')`),'0, пара найдена');
 
+ // Check the same conditional equality on the prepared and live Conveyor cards.
+ await cmd('Page.navigate',{url:origin+'?game=conveyor'});await initialSettings(api);
+ await setDifficulty(api,'Сложность материала',6);await setDifficulty(api,'Сложность игры',2);
+ await evaluate("document.querySelector('.v-task-search input').focus()");
+ await cmd('Input.insertText',{text:'Арифметические действия'});
+ await until('!!'+arithmeticTask);
+ await evaluate(arithmeticTask+'.click()');
+ const equalityCondition="([...document.querySelectorAll('select')].find(select=>select.querySelector('option[value=math]')))";
+ await until('!!'+equalityCondition);
+ await evaluate(`(()=>{const select=${equalityCondition};select.value='math';select.dispatchEvent(new Event('change',{bubbles:true}))})()`);
+ await until(equalityCondition+".value==='math'");
+ const fewerEquations=`document.querySelector('button[aria-label="Уменьшить: Карточек"]:enabled')`;
+ for(let index=0;index<24;index++)if(!await evaluate(`(()=>{const button=${fewerEquations};if(!button)return false;button.click();return true})()`))break;
+ const equationCount=`document.querySelector('input[aria-label="Карточек — точное количество"]')`;
+ await until(equationCount+"?.value==='1'");
+ const equalityLaunch="document.querySelector('.v-settings-footer [data-size=launch]:enabled')";
+ const preparedEquality=await until(`(()=>{
+  const launch=${equalityLaunch},value=${example('.v-conveyor-preview-card')};
+  if(!launch||!value?.includes(' = '))return null;
+  launch.click();return value;
+ })()`);
+ assert.equal(await until(example('.conveyor-stage .v-conveyor-card')),preparedEquality);
+
  // Follow both schemes from task selection to the live Matching face.
  for(const [query,title,task,format,variant] of [
   ['Звуковой анализ','Звуковой анализ','sound-analysis','sounds','school'],

@@ -1,13 +1,13 @@
 import {eligibleMaterial} from './material-eligibility.ts';
 import {attachMaterialProfile,materialLevel} from './material-difficulty-profile.ts';
 import {mathMaterial} from './math-material.ts';
-import type {Word} from './material-types.ts';
+import type {TextMaterial,Word} from './material-types.ts';
 import {alphabet} from './reading.ts';
 import {balancedPick,containsExcludedSound,typicalConfusions,type Learning} from './learning.ts';
 import {pickDistractors,partitionDifferentiation,pickUniqueMaterial} from './task-material-policy.ts';
 import {distinctCaptions} from './material-policy.ts';
 export type ConveyorLevel='very-slow'|'slow'|'easy'|'medium'|'hard';
-export type ConveyorCard={id:string;text:string;word?:Word;selectionWord?:Word;expected:boolean;original?:string;targetSound?:string};
+export type ConveyorCard={id:string;text:string;textUnit?:TextMaterial['unit'];word?:Word;selectionWord?:Word;expected:boolean;original?:string;targetSound?:string};
 export type MovingCard={card:ConveyorCard;position:number;answered:boolean;correct?:boolean;feedbackLeft?:number;exitSpeed?:number};
 export type ConveyorState={cards:MovingCard[];next:number;finished:boolean;correct:number;marked:number;missed:number};
 export function conveyorSpeed(level:ConveyorLevel,progress:number,conditional=true){return (level==='very-slow'?.012:level==='slow'?.022:level==='easy'?.028:level==='medium'?.035:.065)*(conditional?1:2)*(level==='easy'?1:1+Math.min(.5,Math.max(0,progress)*.5));}
@@ -112,9 +112,9 @@ export function arithmeticDeck(count:number,max:number,conditional:boolean,rng=M
  return flags.map((expected,i)=>{
   const pool=pools[i%pools.length],w=selections?selections[i%pools.length][Math.floor(i/pools.length)]:pool[Math.floor(rng()*pool.length)],result=Number(w.answer);
   const wrong=result===max?result-1:result+1;
-  return {id:'math-'+i,text:conditional?w.label+' = '+(expected?result:wrong):w.label,original:w.answer,expected,selectionWord:learning?w:undefined};
+  return {id:'math-'+i,text:conditional?w.label+' = '+(expected?result:wrong):w.label,textUnit:'expression',original:w.answer,expected,selectionWord:learning?w:undefined};
  });
 }
 
-export function compositionDeck(count:number,target:number,includeZero=true):ConveyorCard[]{if(!includeZero&&target<2)throw Error('Состав числа без нуля доступен от 2.');return Array.from({length:count},(_,i)=>{const a=includeZero?i%(target+1):1+i%(target-1);return {id:'composition-'+i,text:target+' = '+a+' + ?',original:String(target-a),expected:true}})}
+export function compositionDeck(count:number,target:number,includeZero=true):ConveyorCard[]{if(!includeZero&&target<2)throw Error('Состав числа без нуля доступен от 2.');return Array.from({length:count},(_,i)=>{const a=includeZero?i%(target+1):1+i%(target-1);return {id:'composition-'+i,text:target+' = '+a+' + ?',textUnit:'expression',original:String(target-a),expected:true}})}
 

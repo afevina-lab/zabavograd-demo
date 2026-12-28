@@ -2,8 +2,25 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {basicReadingKind} from '../src/material-types.ts';
 import {balancedPick,changeTargetSound,defaultOpposition,initialLearning,type Learning} from '../src/learning.ts';
-import {arithmeticDeck,conveyorIncorrectCount,conveyorConditions,isCloseConveyorDistractor,materialConveyorDeck,validConveyorNegative} from '../src/conveyor.ts';
+import {arithmeticDeck,compositionDeck,conveyorIncorrectCount,conveyorConditions,isCloseConveyorDistractor,materialConveyorDeck,validConveyorNegative} from '../src/conveyor.ts';
 import type {Word} from '../src/material-types.ts';
+
+import {displayDescriptor} from '../src/settings/format-registry.ts';
+import {readingFace} from '../src/reading.ts';
+
+test('conveyor math decks carry an expression unit for each existing presentation',()=>{
+ const examples=arithmeticDeck(4,5,false,()=>.5);
+ const equations=arithmeticDeck(4,5,true,()=>.5);
+ const compositions=compositionDeck(4,5);
+ for(const card of [...examples,...equations,...compositions]){
+  assert.equal(card.textUnit,'expression');
+  assert.deepEqual(displayDescriptor(readingFace({text:card.text,unit:card.textUnit})),
+   {unit:'expression',format:'number',variant:'expression'});
+ }
+ assert(examples.every(card=>!card.text.includes('=')));
+ assert(equations.every(card=>card.text.includes('=')&&!card.text.includes('?')));
+ assert(compositions.every(card=>card.text.includes(' = ')&&card.text.endsWith('?')));
+});
 
 function word(id:string,category='Животный мир/Домашние животные',phonemes:string[]=['л'],kind?:'syllables'):Word{
  return {id,label:id,topic:category.split('/')[0],subcategory:null,position:'',type:null,
