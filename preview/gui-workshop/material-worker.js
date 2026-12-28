@@ -1642,7 +1642,6 @@ function Et(e) {
 					text: n,
 					unit: "syllable"
 				},
-				materialKind: "syllables",
 				syllablePattern: t,
 				topic: null,
 				subcategory: null,
@@ -1702,7 +1701,6 @@ function kt(e, t) {
 			text: e,
 			unit: "letter"
 		},
-		materialKind: "letters",
 		topic: null,
 		subcategory: null,
 		position: "",
