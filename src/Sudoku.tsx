@@ -69,6 +69,7 @@ const {words:library,omit,restore}=useMaterialOmissions(allWords,learning);
  },[activeManual,candidates,size,learning,shuffleKey]);
  const [started,setStarted]=useState(false),[puzzle,setPuzzle]=useState<SudokuPuzzle|null>(null),[grid,setGrid]=useState<number[][]>([]);
  const [selectedCell,setSelectedCell]=useState<[number,number]|null>(null),[hintCell,setHintCell]=useState<[number,number]|null>(null);
+ const [hoveredCell,setHoveredCell]=useState<string|null>(null);
  const [notice,setNotice]=useState(''),[conflicts,setConflicts]=useState<string[]>([]),[paused,setPaused]=useState(false),[complete,setComplete]=useState(false);
  useGameViewport(started);
  const filled=cellCount(grid);
@@ -78,19 +79,39 @@ const {words:library,omit,restore}=useMaterialOmissions(allWords,learning);
  const fresh=useFreshRound(()=>{setManual(null);setShuffleKey(k=>k+1)},begin,false);
  function begin(){
   if(selected.length!==size)return;
-  limits.reset();enterGameViewport();const next=generateSudoku(size,difficulty);setPuzzle(next);setGrid(next.grid.map(row=>[...row]));setSelectedCell(null);setHintCell(null);setConflicts([]);setNotice('');setPaused(false);setComplete(false);setStarted(true);
+  limits.reset();enterGameViewport();const next=generateSudoku(size,difficulty);setPuzzle(next);setGrid(next.grid.map(row=>[...row]));setSelectedCell(null);setHintCell(null);setHoveredCell(null);setConflicts([]);setNotice('');setPaused(false);setComplete(false);setStarted(true);
  }
- function reset(){setStarted(false);setPaused(false);setComplete(false);setPuzzle(null);setSelectedCell(null);setHintCell(null);setConflicts([]);setNotice('');}
+ function reset(){setStarted(false);setPaused(false);setComplete(false);setPuzzle(null);setSelectedCell(null);setHintCell(null);setHoveredCell(null);setConflicts([]);setNotice('');}
  const runtime=usePlayScene("sudoku",limits.advance);
  const layout=useCallback((width:number,height:number)=>boardGrid(width,height,size,size),[size]);
  const {element,setElement,geometry}=usePlayLayout(runtime,layout);
  useLayoutEffect(()=>{
   if(!element||!geometry)return;
   const lines=sudokuGridLines(geometry,size);
-  return runtime.paintBoard?.(element,(graphics,outline)=>{
+  const cells=grid.flatMap((row,r)=>row.map((_,c)=>{
+   const key=`${r}-${c}`;
+   return {r,c,rect:geometry(r,c),fixed:!!puzzle?.grid[r][c],selected:selectedCell?.[0]===r&&selectedCell?.[1]===c,
+    hovered:!blocked&&hoveredCell===key,conflict:conflicts.includes(key)};
+  }));
+  return runtime.paintBoard?.(element,(graphics,color,radius,pulse)=>{
+   const paper=color('--ui-paper'),accent=color('--ui-accent'),outline=color('--ui-outline');
+   for(const {r,c,rect,fixed,selected,hovered,conflict} of cells){
+    const {left,top,width,height}=rect,corner=Math.min(radius,width/2,height/2);
+    const corners={tl:r===0&&c===0?corner:0,tr:r===0&&c===size-1?corner:0,
+     bl:r===size-1&&c===0?corner:0,br:r===size-1&&c===size-1?corner:0};
+    graphics.fillStyle(conflict?0xffdddd:paper).fillRoundedRect(left,top,width,height,corners);
+    const tint=selected ? .23 : fixed ? .13 : hovered ? .18 : 0;
+    if(!conflict&&tint)graphics.fillStyle(accent,tint).fillRoundedRect(left,top,width,height,corners);
+   }
    for(const {x,y,width,height,alpha} of lines)graphics.fillStyle(outline,alpha).fillRect(x,y,width,height);
-  });
- },[runtime,element,geometry,size,notice]);
+   const outlineCell=(coordinates:[number,number],weight:number,color:number)=>{
+    const {left,top,width,height}=geometry(...coordinates),inset=weight/2;
+    graphics.lineStyle(weight,color).strokeRect(left+inset,top+inset,width-weight,height-weight);
+   };
+   if(selectedCell)outlineCell(selectedCell,3,accent);
+   if(hintCell)outlineCell(hintCell,2+3*pulse,0xf0bf37);
+  },!!hintCell);
+ },[runtime,element,geometry,size,notice,grid,puzzle,selectedCell,hintCell,hoveredCell,conflicts,blocked,theme]);
  const drag=useCardDrag(blocked);
  function place(index:number,cell=selectedCell){
   if(!puzzle||!cell||blocked)return;
@@ -141,7 +162,7 @@ const {words:library,omit,restore}=useMaterialOmissions(allWords,learning);
    appearance:<section className="v-settings-section settings-block" data-setup-section="appearance"><h2>Оформление</h2><ThemePicker theme={theme} setTheme={setTheme}/></section>,
    footer:launchDisabled => <><SetupPreview restore={restore} actions={<><WordPicker words={candidates} selected={availableManual} max={size} onConfirm={ids=>{setManual({source:candidates,ids});setShuffleKey(k=>k+1)}}/><IconButton className="icon-button" label="Перемешать элементы" icon="Shuffle" onClick={()=>{setManual(null);setShuffleKey(k=>k+1)}}/></>} message={errorMessage(libraryError,library.length,selected.length,size,pictures,learning.mode)}><MaterialSummary onRemove={learning.mode==='math'||learning.mode==='exercise'?undefined:i=>omit(selected[i].label)} items={selected.map(word=>word.label).map(label=>({label}))}/></SetupPreview><button className="v-control-button v-button v-button--primary primary" data-size="launch" disabled={launchDisabled || selected.length!==size} onClick={begin}>Начать судоку</button></>
   }}/></SettingsFrame>:<main className="sudoku-play-area"><GameToolbar task="Судоку · найди место для элемента" pause={<IconButton size="toolbar" className="icon-button toolbar-pause" label={paused?'Продолжить':'Пауза'} icon={paused?'Play':'Pause'} onClick={()=>setPaused(value=>!value)}/>} tip="Заполни клетки без повторений в строках, столбцах и блоках." help={!paused&&!complete&&!limits.lost?{...limits.help,peek:{label:"Подсказка: найти клетку с одним пропуском",show:hint}}:undefined} status={<>{limits.status}<RoundProgress value={filled} total={size*size}/></>}/><div className="v-live-stage stage sudoku-stage" aria-label="Игровое поле судоку"><Scenery theme={theme}/><PlayScene runtime={runtime}><div className="sudoku-play-content"><p className="sudoku-notice" role="status">{notice}</p><div ref={setElement} className="sudoku-grid" role="grid" aria-label={`Судоку ${size} на ${size}`}>
-   {geometry&&grid.flatMap((row,r)=>row.map((value,c)=>{const fixed=!!puzzle?.grid[r][c],key=`${r}-${c}`,chosen=selectedCell?.[0]===r&&selectedCell?.[1]===c;return <button type="button" role="gridcell" style={geometry(r,c)} data-sudoku-target={fixed?undefined:key} key={key} aria-label={`Строка ${r+1}, столбец ${c+1}${value?`, ${selected[value-1]?.label||''}`:', пустая'}`} aria-selected={chosen} className={`sudoku-cell${fixed?' is-given':''}${chosen?' is-selected':''}${hintCell?.[0]===r&&hintCell?.[1]===c?' is-hinted':''}${conflicts.includes(key)?' has-conflict':''}`} onClick={()=>{setSelectedCell([r,c]);setConflicts([])}} disabled={fixed||blocked}>
+   {geometry&&grid.flatMap((row,r)=>row.map((value,c)=>{const fixed=!!puzzle?.grid[r][c],key=`${r}-${c}`,chosen=selectedCell?.[0]===r&&selectedCell?.[1]===c;return <button type="button" role="gridcell" style={geometry(r,c)} data-sudoku-target={fixed?undefined:key} key={key} aria-label={`Строка ${r+1}, столбец ${c+1}${value?`, ${selected[value-1]?.label||''}`:', пустая'}`} aria-selected={chosen} className={`sudoku-cell${fixed?' is-given':''}${chosen?' is-selected':''}${hintCell?.[0]===r&&hintCell?.[1]===c?' is-hinted':''}${conflicts.includes(key)?' has-conflict':''}`} onPointerEnter={event=>{if(event.pointerType==='mouse'&&!fixed)setHoveredCell(key)}} onPointerLeave={()=>setHoveredCell(null)} onClick={()=>{setSelectedCell([r,c]);setConflicts([])}} disabled={fixed||blocked}>
     {value>0&&selected[value-1]&&<MaterialSymbol word={selected[value-1]} pictures={imageOptions} learning={learning} caption={pictureLabels}/>}<span className="sudoku-cell-sr">{value?selected[value-1]?.label:'Пусто'}</span>
    </button>}))}
   </div><div className="sudoku-palette" role="group" aria-label="Выбери элемент для клетки">{selected.map((word,index)=><button type="button" key={word.id} className="sudoku-choice" style={{touchAction:'none'}} onPointerDown={event=>drag.begin(event,'[data-sudoku-target]',target=>{

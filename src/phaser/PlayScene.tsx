@@ -5,7 +5,7 @@ import {clientToBoard} from './boardGeometry.ts';
 import {createSceneCardMotion} from './sceneCardMotion.ts';
 import {createSceneCardDrag,type BeginSceneCardDrag} from './sceneCardDrag.ts';
 
-type BoardPainter=(graphics:GameObjects.Graphics,outline:number)=>void;
+type BoardPainter=(graphics:GameObjects.Graphics,color:(token:string)=>number,radius:number,pulse:number)=>void;
 
 export type PlayRuntime={
  key:string;
@@ -15,7 +15,7 @@ export type PlayRuntime={
  beginCardDrag?:BeginSceneCardDrag;
  skipCardLayoutMotion?:()=>boolean;
  refreshCardLayout?:()=>void;
- paintBoard?:(element:HTMLElement,paint:BoardPainter)=>()=>void;
+ paintBoard?:(element:HTMLElement,paint:BoardPainter,pulse?:boolean)=>()=>void;
 };
 export function usePlayScene(key:string,frame:(ms:number)=>void=()=>{}){
  const current=useRef<PlayRuntime>({key,frame,dispatch:null});
@@ -107,22 +107,39 @@ export function PlayScene({runtime,children}:{runtime:PlayRuntime;children:React
       surface.updateSize();
      };
      size();this.scale.on('resize',size);
-     runtime.paintBoard=(element,paint)=>{
+     const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+     runtime.paintBoard=(element,paint,pulse)=>{
       const graphics=this.add.graphics();
-      const outline=getComputedStyle(element).getPropertyValue('--ui-outline').trim();
-      const color=/^#[0-9a-f]{6}$/i.test(outline)?parseInt(outline.slice(1),16):0x635b4a;
+      const styles=getComputedStyle(element);
+      const colors=new Map<string,number>();
+      const color=(token:string)=>{
+       const cached=colors.get(token);
+       if(cached!==undefined)return cached;
+       const hex=styles.getPropertyValue(token).trim();
+       const value=/^#[0-9a-f]{6}$/i.test(hex)?parseInt(hex.slice(1),16):0x635b4a;
+       colors.set(token,value);
+       return value;
+      };
+      const radius=Math.max(0,parseFloat(styles.borderTopLeftRadius)-element.clientLeft);
+      let phase=0;
       const render=()=>{
+       graphics.clear();
+       paint(graphics,color,radius,phase);
+      };
+      const align=()=>{
        const rect=element.getBoundingClientRect();
        const origin=toBoard(rect.left,rect.top);
        graphics.setPosition(origin.x+element.clientLeft,origin.y+element.clientTop);
-       graphics.clear();
-       paint(graphics,color);
+       render();
       };
-      this.scale.on('resize',render);
-      render();
-      return ()=>{this.scale.off('resize',render);graphics.destroy()};
+      this.scale.on('resize',align);
+      align();
+      const tween=pulse&&motion?this.tweens.addCounter({
+       from:0,to:1,duration:1100,yoyo:true,repeat:-1,ease:'Sine.easeInOut',
+       onUpdate:counter=>{phase=counter.getValue()??0;render()}
+      }):undefined;
+      return ()=>{this.scale.off('resize',align);tween?.remove();graphics.destroy()};
      };
-     const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
      if(motion){
       surface.setAlpha(.2);
       this.tweens.add({targets:surface,alpha:1,duration:190,ease:'Sine.easeOut'});
