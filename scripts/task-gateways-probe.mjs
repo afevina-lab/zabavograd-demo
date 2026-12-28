@@ -376,6 +376,21 @@ export async function verifyTaskGateways(api){
   await until(`!!document.querySelector(${prepared})`,30000);
   const launch="document.querySelector('.v-settings-footer [data-size=launch]:enabled')";
   await until(`(()=>{const button=${launch};if(!button)return false;button.click();return true})()`);
+  if(game==='conveyor'&&variant==='syllable-split'){
+   // The preview rotates through the prepared deck. The live belt can wait
+   // at the first (possibly monosyllabic) card for a teacher's assessment.
+   for(let index=0;index<24;index++){
+    const step=await until(`(()=>{
+     if(document.querySelector(${live}))return 'found';
+     const current=document.querySelector('.conveyor-stage .v-conveyor-card.is-current');
+     const accept=document.querySelector('.conveyor-answer button[aria-label="Да, подходит или верно"]:enabled');
+     if(!current||!accept)return null;
+     accept.click();
+     return 'advanced';
+    })()`);
+    if(step==='found')break;
+   }
+  }
   await until(`!!document.querySelector(${live})`,30000);
  }
 
