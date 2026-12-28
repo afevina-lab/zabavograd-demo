@@ -83,6 +83,48 @@ export async function verifyTaskGateways(api){
  await evaluate("document.querySelector('button[aria-label=\"Показать ответ\"]').click()");
  assert.equal(await until(numeral(stageScope)),preparedArithmetic.answer);
 
+ // An arithmetic Memory pair keeps the expression and zero as distinct units.
+ await cmd('Page.navigate',{url:origin+'?game=memory'});await initialSettings(api);
+ await setDifficulty(api,'Сложность материала',6);await setDifficulty(api,'Сложность игры',2);
+ await evaluate("document.querySelector('.v-task-search input').focus()");
+ await cmd('Input.insertText',{text:'Арифметические действия'});
+ await until('!!'+arithmeticTask);
+ await evaluate(arithmeticTask+'.click()');
+ const zeroOption="([...document.querySelectorAll('.math-settings input[role=switch]')].find(input=>input.closest('label')?.textContent.trim()==='Включить 0'))";
+ await until('!!'+zeroOption);
+ await evaluate(`(()=>{const input=${zeroOption};if(!input.checked)input.click()})()`);
+ const downPairs=`document.querySelector('button[aria-label="Уменьшить: Количество пар"]:enabled')`;
+ for(let index=0;index<7;index++)await evaluate(downPairs+'?.click()');
+ const maxAnswer='Ответы в диапазоне: до';
+ await setDifficulty(api,maxAnswer,3);
+ await until(`document.querySelector(${JSON.stringify('input[aria-label="'+maxAnswer+'"]')}).getAttribute('aria-valuetext')==='До 2'`);
+ const previewMemoryMath='[data-sample=memory]';
+ await until(example(previewMemoryMath));
+ await until(numeral(previewMemoryMath));
+ const memoryArithmeticPreview=`document.querySelector('input[aria-label="Предпоказ на 20 секунд"]')`;
+ await evaluate(`(()=>{const input=${memoryArithmeticPreview};if(input?.checked)input.click()})()`);
+ const playArithmeticMemory="document.querySelector('.v-settings-footer [data-size=launch]:enabled')";
+ await until(`(()=>{const launch=${playArithmeticMemory};if(!launch)return false;launch.click();return true})()`);
+ const memoryArithmeticCards="[...document.querySelectorAll('[data-play-scene=memory] [data-card-key]')]";
+ await until(memoryArithmeticCards+'.length===6');
+ const memoryZeroPair=await evaluate(`(()=>{
+  const cards=${memoryArithmeticCards};
+  const answer=cards.find(card=>card.querySelector('[data-material-unit=number][data-material-variant=numeral]')?.textContent.trim()==='0');
+  if(!answer)return null;
+  const prompt=cards.find(card=>card!==answer&&card.dataset.cardKey.slice(0,-2)===answer.dataset.cardKey.slice(0,-2));
+  return [prompt.dataset.cardKey,answer.dataset.cardKey];
+ })()`);
+ assert(memoryZeroPair,'Memory must contain an arithmetic pair for zero');
+ const arithmeticCard=key=>`document.querySelector(${JSON.stringify('[data-play-scene=memory] [data-card-key="'+key+'"]')})`;
+ const promptCard=arithmeticCard(memoryZeroPair[0]),answerCard=arithmeticCard(memoryZeroPair[1]);
+ await evaluate(promptCard+'.click()');
+ await until(`${promptCard}.classList.contains('flipped')`);
+ assert(await evaluate(`${promptCard}.querySelector('[data-material-format=number][data-material-unit=expression][data-material-variant=expression]')?.textContent.trim()`));
+ await evaluate(answerCard+'.click()');
+ await until(`${answerCard}.classList.contains('found')`);
+ assert.equal(await evaluate(`${answerCard}.querySelector('[data-material-format=number][data-material-unit=number][data-material-variant=numeral]')?.textContent.trim()`),'0');
+ assert.equal(await evaluate(`${answerCard}.getAttribute('aria-label')`),'0, пара найдена');
+
  // Follow both schemes from task selection to the live Matching face.
  for(const [query,title,task,format,variant] of [
   ['Звуковой анализ','Звуковой анализ','sound-analysis','sounds','school'],
