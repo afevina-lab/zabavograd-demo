@@ -50,6 +50,18 @@ function findArtworkBounds(img:HTMLImageElement):Bounds|null{
   sourceWidth:width,sourceHeight:height};
 }
 
+export function artworkSource(image:ImageVariant){
+ return import.meta.env.BASE_URL+image.src.replace(/^\//,'');
+}
+
+export function detectedArtworkBounds(src:string,image:HTMLImageElement):Bounds|null{
+ if(boundsCache.has(src))return boundsCache.get(src)??null;
+ let bounds:Bounds|null=null;
+ try{bounds=findArtworkBounds(image)}catch{bounds=null}
+ boundsCache.set(src,bounds);
+ return bounds;
+}
+
 export function autoBounds(src:string):Promise<Bounds|null>{
  const cached=boundsCache.get(src);
  if(cached!==undefined)return Promise.resolve(cached);
@@ -57,9 +69,8 @@ export function autoBounds(src:string):Promise<Bounds|null>{
  const promise=new Promise<Bounds|null>(resolve=>{
   const image=new Image();
   image.onload=()=>{
-   let bounds:Bounds|null=null;
-   try{bounds=findArtworkBounds(image)}catch{bounds=null}
-   boundsCache.set(src,bounds);pending.delete(src);resolve(bounds);
+   const bounds=detectedArtworkBounds(src,image);
+   pending.delete(src);resolve(bounds);
   };
   image.onerror=()=>{boundsCache.set(src,null);pending.delete(src);resolve(null)};
   image.src=src;
@@ -75,7 +86,7 @@ export function PluralArtwork({image,label}:{image:ImageVariant;label:string}){
  return <ArtworkGroup label={label}><SingleArtwork image={image} label=""/></ArtworkGroup>;
 }
 function SingleArtwork({image,label}:{image:ImageVariant;label:string}){
- const src=import.meta.env.BASE_URL+image.src.replace(/^\//,'');
+ const src=artworkSource(image);
  const [detected,setDetected]=useState<Bounds|null>(()=>boundsCache.get(src)||null);
  useEffect(()=>{
   if(image.bounds)return;

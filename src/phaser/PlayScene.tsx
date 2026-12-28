@@ -1,13 +1,17 @@
 import {useEffect,useLayoutEffect,useRef,useState,type ReactNode} from 'react';
 import {createPortal} from 'react-dom';
 import type {GameObjects} from 'phaser';
+import {artworkSource,detectedArtworkBounds} from '../CardArtwork.tsx';
+import type {ImageVariant} from '../model.ts';
 import {clientToBoard} from './boardGeometry.ts';
 import {createSceneCardMotion} from './sceneCardMotion.ts';
 import {createSceneCardDrag,type BeginSceneCardDrag} from './sceneCardDrag.ts';
 
 type BoardPainter=(graphics:GameObjects.Graphics,color:(token:string)=>number,radius:number,pulse:number)=>void;
 
-type BoardLabel={text:string;left:number;top:number;width:number;height:number;color?:string};
+type BoardRect={left:number;top:number;width:number;height:number};
+type BoardLabel=BoardRect&{text:string;color?:string};
+type BoardArtwork=BoardRect&{image:ImageVariant;fallback:string};
 
 export type PlayRuntime={
  key:string;
@@ -17,6 +21,7 @@ export type PlayRuntime={
  beginCardDrag?:BeginSceneCardDrag;
  skipCardLayoutMotion?:()=>boolean;
  refreshCardLayout?:()=>void;
+ placeBoardArtwork?:(element:HTMLElement,artwork:BoardArtwork[])=>()=>void;
  placeBoardLabels?:(element:HTMLElement,labels:BoardLabel[])=>()=>void;
  paintBoard?:(element:HTMLElement,paint:BoardPainter,pulse?:boolean)=>()=>void;
 };
@@ -149,6 +154,61 @@ export function PlayScene({runtime,children}:{runtime:PlayRuntime;children:React
        layer.destroy();
       };
      };
+     const loadedArtwork=new Map<string,Promise<HTMLImageElement|null>>();
+     const loadArtwork=(src:string)=>{
+      const existing=loadedArtwork.get(src);
+      if(existing)return existing;
+      const loading=new Promise<HTMLImageElement|null>(resolve=>{
+       const image=new Image();
+       image.onload=()=>resolve(image);
+       image.onerror=()=>resolve(null);
+       image.src=src;
+      });
+      loadedArtwork.set(src,loading);
+      return loading;
+     };
+     runtime.placeBoardArtwork=(element,artwork)=>{
+      const layer=this.add.container().setDepth(1);
+      const cleanups:(()=>void)[]=[];
+      let active=true;
+      const align=()=>alignLayer(element,layer);
+      this.scale.on('resize',align);
+      align();
+      for(const {image,left,top,width,height,fallback} of artwork){
+       const src=artworkSource(image);
+       void loadArtwork(src).then(source=>{
+        if(!active||disposed)return;
+        if(!source){
+         const cleanup=runtime.placeBoardLabels?.(element,[{left,top,width,height,text:fallback}]);
+         if(cleanup)cleanups.push(cleanup);
+         return;
+        }
+        const texture=this.textures.exists(src)?this.textures.get(src):this.textures.addImage(src,source);
+        if(!texture)return;
+        const bounds=image.bounds??detectedArtworkBounds(src,source);
+        let frame:string|undefined;
+        if(bounds){
+         const sx=source.naturalWidth/bounds.sourceWidth,sy=source.naturalHeight/bounds.sourceHeight;
+         const x=Math.max(0,Math.floor(bounds.x*sx)),y=Math.max(0,Math.floor(bounds.y*sy));
+         const w=Math.min(source.naturalWidth-x,Math.ceil(bounds.width*sx));
+         const h=Math.min(source.naturalHeight-y,Math.ceil(bounds.height*sy));
+         if(w>0&&h>0){
+          frame=[x,y,w,h].join(':');
+          if(!texture.has(frame))texture.add(frame,0,x,y,w,h);
+         }
+        }
+        const item=this.add.image(left+width/2,top+height/2,texture,frame).setOrigin(.5);
+        item.setScale(Math.min(width/item.width,height/item.height));
+        layer.add(item);
+       });
+      }
+      return ()=>{
+       active=false;
+       this.scale.off('resize',align);
+       cleanups.forEach(cleanup=>cleanup());
+       layer.destroy();
+      };
+     };
      runtime.paintBoard=(element,paint,pulse)=>{
       const graphics=this.add.graphics();
       const styles=getComputedStyle(element);
@@ -221,7 +281,7 @@ export function PlayScene({runtime,children}:{runtime:PlayRuntime;children:React
    game=new Game({type:CANVAS,parent:el,width:Math.max(1,el.clientWidth),height:Math.max(1,el.clientHeight),
     transparent:true,scale:{mode:Scale.RESIZE},dom:{createContainer:true},audio:{noAudio:true},scene:[new Board()]});
   });
-  return ()=>{disposed=true;runtime.dispatch=null;runtime.schedule=undefined;runtime.beginCardDrag=undefined;runtime.refreshCardLayout=undefined;runtime.paintBoard=undefined;runtime.placeBoardLabels=undefined;game?.destroy(true)};
+  return ()=>{disposed=true;runtime.dispatch=null;runtime.schedule=undefined;runtime.beginCardDrag=undefined;runtime.refreshCardLayout=undefined;runtime.paintBoard=undefined;runtime.placeBoardLabels=undefined;runtime.placeBoardArtwork=undefined;game?.destroy(true)};
  },[runtime]);
  return <div ref={host} className="zg-play-scene" data-play-scene={runtime.key}>{root&&createPortal(children,root)}</div>;
 }

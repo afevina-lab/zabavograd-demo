@@ -1,4 +1,3 @@
-import {FitCopy} from './visual/primitives/FitCopy.tsx';
 import {playGameSound} from './design-system/game-audio.ts';
 import {SettingsFrame} from './settings/GameSettings.tsx';
 import {useSettingsAlbum} from './settings/SettingsAlbumContext.tsx';
@@ -46,9 +45,9 @@ import {generateSudoku,findSudokuLastGap,canPlaceSudoku,isSudokuComplete,type Su
 
 const difficulties:Record<SudokuDifficulty,string>={easy:'Простой',medium:'Средний',hard:'Посложнее'};
 const cellCount=(grid:number[][])=>grid.flat().filter(Boolean).length;
-function MaterialSymbol({word,pictures,learning,caption=false}:{word:Word;pictures:boolean;learning:Learning;caption?:boolean}){
+function MaterialSymbol({word,pictures,learning}:{word:Word;pictures:boolean;learning:Learning}){
  const face=readingFace(word.label,learning,word);
- return pictures&&word.variants?.[0]?<><CardArtwork image={word.variants[0]} label={word.label}/>{caption&&<small><FitCopy game>{face.text}</FitCopy></small>}</>:<span className="sudoku-symbol-text" {...materialFaceAttributes(displayDescriptor(face))}>{face.text}</span>;
+ return pictures&&word.variants?.[0]?<CardArtwork image={word.variants[0]} label={word.label}/>:<span className="sudoku-symbol-text" {...materialFaceAttributes(displayDescriptor(face))}>{face.text}</span>;
 }
 type SudokuSampleProps=Omit<ComponentProps<typeof GameSample>,'game'|'columns'|'rows'|'boardOptions'>&{
  size:SudokuSize;
@@ -129,18 +128,30 @@ const {words:library,omit,restore}=useMaterialOmissions(allWords,learning);
  const imageOptions=pictures&&learning.mode!=='math';
  const faces=useMemo(()=>selected.map(word=>({
   text:readingFace(word.label,learning,word),
-  image:imageOptions&&!!word.variants?.[0]
+  image:imageOptions?word.variants?.[0]:undefined
  })),[selected,learning,imageOptions]);
  useLayoutEffect(()=>{
   if(!element||!geometry)return;
-  const labels=grid.flatMap((row,r)=>row.flatMap((value,c)=>{
+  const labels:Parameters<NonNullable<typeof runtime.placeBoardLabels>>[1]=[];
+  const artwork:Parameters<NonNullable<typeof runtime.placeBoardArtwork>>[1]=[];
+  grid.forEach((row,r)=>row.forEach((value,c)=>{
    const face=faces[value-1];
-   return !face||face.image?[]:[{
-    ...geometry(r,c),text:face.text.text,color:conflicts.includes(`${r}-${c}`)?'#9c1d1d':undefined
-   }];
+   if(!face)return;
+   const rect=geometry(r,c),text=face.text.text;
+   const color=conflicts.includes(`${r}-${c}`)?'#9c1d1d':undefined;
+   if(!face.image){
+    labels.push({...rect,text,color});
+    return;
+   }
+   const artworkHeight=pictureLabels?rect.height*.75:rect.height;
+   artwork.push({left:rect.left+rect.width*.05,top:rect.top+artworkHeight*.05,
+    width:rect.width*.9,height:artworkHeight*.9,image:face.image,fallback:text});
+   if(pictureLabels)labels.push({...rect,top:rect.top+artworkHeight,height:rect.height-artworkHeight,text,color});
   }));
-  return labels.length?runtime.placeBoardLabels?.(element,labels):undefined;
- },[runtime,element,geometry,grid,faces,conflicts,theme,notice]);
+  const removeLabels=labels.length?runtime.placeBoardLabels?.(element,labels):undefined;
+  const removeArtwork=artwork.length?runtime.placeBoardArtwork?.(element,artwork):undefined;
+  return ()=>{removeArtwork?.();removeLabels?.()};
+ },[runtime,element,geometry,grid,faces,conflicts,theme,notice,pictureLabels]);
  const drag=useCardDrag(blocked);
  function place(index:number,cell=selectedCell){
   if(!puzzle||!cell||blocked)return;
@@ -191,7 +202,7 @@ const {words:library,omit,restore}=useMaterialOmissions(allWords,learning);
    footer:launchDisabled => <><SetupPreview restore={restore} actions={<><WordPicker words={candidates} selected={availableManual} max={size} onConfirm={ids=>{setManual({source:candidates,ids});setShuffleKey(k=>k+1)}}/><IconButton className="icon-button" label="Перемешать элементы" icon="Shuffle" onClick={()=>{setManual(null);setShuffleKey(k=>k+1)}}/></>} message={errorMessage(libraryError,library.length,selected.length,size,pictures,learning.mode)}><MaterialSummary onRemove={learning.mode==='math'||learning.mode==='exercise'?undefined:i=>omit(selected[i].label)} items={selected.map(word=>word.label).map(label=>({label}))}/></SetupPreview><button className="v-control-button v-button v-button--primary primary" data-size="launch" disabled={launchDisabled || selected.length!==size} onClick={begin}>Начать судоку</button></>
   }}/></SettingsFrame>:<main className="sudoku-play-area"><GameToolbar task="Судоку · найди место для элемента" pause={<IconButton size="toolbar" className="icon-button toolbar-pause" label={paused?'Продолжить':'Пауза'} icon={paused?'Play':'Pause'} onClick={()=>setPaused(value=>!value)}/>} tip="Заполни клетки без повторений в строках, столбцах и блоках." help={!paused&&!complete&&!limits.lost?{...limits.help,peek:{label:"Подсказка: найти клетку с одним пропуском",show:hint}}:undefined} status={<>{limits.status}<RoundProgress value={filled} total={size*size}/></>}/><div className="v-live-stage stage sudoku-stage" aria-label="Игровое поле судоку"><Scenery theme={theme}/><PlayScene runtime={runtime}><div className="sudoku-play-content"><p className="sudoku-notice" role="status">{notice}</p><div ref={setElement} className="sudoku-grid" role="grid" aria-label={`Судоку ${size} на ${size}`}>
    {geometry&&grid.flatMap((row,r)=>row.map((value,c)=>{const fixed=!!puzzle?.grid[r][c],key=`${r}-${c}`,chosen=selectedCell?.[0]===r&&selectedCell?.[1]===c,face=faces[value-1];return <button type="button" role="gridcell" style={geometry(r,c)} {...(face&&!face.image?materialFaceAttributes(displayDescriptor(face.text)):undefined)} data-sudoku-target={fixed?undefined:key} key={key} aria-label={`Строка ${r+1}, столбец ${c+1}${value?`, ${selected[value-1]?.label||''}`:', пустая'}`} aria-selected={chosen} className={`sudoku-cell${fixed?' is-given':''}${chosen?' is-selected':''}${hintCell?.[0]===r&&hintCell?.[1]===c?' is-hinted':''}${conflicts.includes(key)?' has-conflict':''}`} onPointerEnter={event=>{if(event.pointerType==='mouse'&&!fixed)setHoveredCell(key)}} onPointerLeave={()=>setHoveredCell(null)} onClick={()=>{setSelectedCell([r,c]);setConflicts([])}} disabled={fixed||blocked}>
-    {face?.image&&<MaterialSymbol word={selected[value-1]} pictures={imageOptions} learning={learning} caption={pictureLabels}/>}<span className="sudoku-cell-sr">{value?selected[value-1]?.label:'Пусто'}</span>
+    <span className="sudoku-cell-sr">{value?selected[value-1]?.label:'Пусто'}</span>
    </button>}))}
   </div><div className="sudoku-palette" role="group" aria-label="Выбери элемент для клетки">{selected.map((word,index)=><button type="button" key={word.id} className="sudoku-choice" style={{touchAction:'none'}} onPointerDown={event=>drag.begin(event,'[data-sudoku-target]',target=>{
    const [r,c]=target.dataset.sudokuTarget!.split('-').map(Number);runtime.dispatch?.(()=>place(index,[r,c]));
