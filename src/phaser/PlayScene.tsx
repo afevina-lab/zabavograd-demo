@@ -7,6 +7,8 @@ import {createSceneCardDrag,type BeginSceneCardDrag} from './sceneCardDrag.ts';
 
 type BoardPainter=(graphics:GameObjects.Graphics,color:(token:string)=>number,radius:number,pulse:number)=>void;
 
+type BoardLabel={text:string;left:number;top:number;width:number;height:number;color?:string};
+
 export type PlayRuntime={
  key:string;
  frame:(ms:number)=>void;
@@ -15,6 +17,7 @@ export type PlayRuntime={
  beginCardDrag?:BeginSceneCardDrag;
  skipCardLayoutMotion?:()=>boolean;
  refreshCardLayout?:()=>void;
+ placeBoardLabels?:(element:HTMLElement,labels:BoardLabel[])=>()=>void;
  paintBoard?:(element:HTMLElement,paint:BoardPainter,pulse?:boolean)=>()=>void;
 };
 export function usePlayScene(key:string,frame:(ms:number)=>void=()=>{}){
@@ -108,6 +111,44 @@ export function PlayScene({runtime,children}:{runtime:PlayRuntime;children:React
      };
      size();this.scale.on('resize',size);
      const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+     const alignLayer=(element:HTMLElement,layer:GameObjects.Graphics|GameObjects.Container)=>{
+      const rect=element.getBoundingClientRect();
+      const origin=toBoard(rect.left,rect.top);
+      layer.setPosition(origin.x+element.clientLeft,origin.y+element.clientTop);
+     };
+     runtime.placeBoardLabels=(element,labels)=>{
+      const layer=this.add.container().setDepth(1);
+      const styles=getComputedStyle(element);
+      const texts=labels.map(label=>{
+       const {left,top,width,height,text,color}=label;
+       const item=this.add.text(left+width/2,top+height/2,text,{
+        fontFamily:styles.getPropertyValue('--v-font-display').trim(),
+        fontStyle:styles.getPropertyValue('--v-reading-weight').trim(),
+        align:'center',color:color??styles.color
+       }).setOrigin(.5);
+       layer.add(item);
+       return {item,width:Math.max(1,width-8),height:Math.max(1,height-8)};
+      });
+      const align=()=>{
+       alignLayer(element,layer);
+       const fontSize=Math.max(1,Math.floor(parseFloat(styles.fontSize)));
+       for(const {item,width,height} of texts){
+        let size=fontSize;
+        item.setWordWrapWidth(width,false).setFontSize(size);
+        while(size>8&&item.getWrappedText().length>2)item.setFontSize(--size);
+        item.updateText();
+        item.setScale(Math.min(1,width/Math.max(1,item.width),height/Math.max(1,item.height)));
+       }
+      };
+      this.scale.on('resize',align);
+      document.fonts.addEventListener('loadingdone',align);
+      align();
+      return ()=>{
+       this.scale.off('resize',align);
+       document.fonts.removeEventListener('loadingdone',align);
+       layer.destroy();
+      };
+     };
      runtime.paintBoard=(element,paint,pulse)=>{
       const graphics=this.add.graphics();
       const styles=getComputedStyle(element);
@@ -127,9 +168,7 @@ export function PlayScene({runtime,children}:{runtime:PlayRuntime;children:React
        paint(graphics,color,radius,phase);
       };
       const align=()=>{
-       const rect=element.getBoundingClientRect();
-       const origin=toBoard(rect.left,rect.top);
-       graphics.setPosition(origin.x+element.clientLeft,origin.y+element.clientTop);
+       alignLayer(element,graphics);
        render();
       };
       this.scale.on('resize',align);
@@ -182,7 +221,7 @@ export function PlayScene({runtime,children}:{runtime:PlayRuntime;children:React
    game=new Game({type:CANVAS,parent:el,width:Math.max(1,el.clientWidth),height:Math.max(1,el.clientHeight),
     transparent:true,scale:{mode:Scale.RESIZE},dom:{createContainer:true},audio:{noAudio:true},scene:[new Board()]});
   });
-  return ()=>{disposed=true;runtime.dispatch=null;runtime.schedule=undefined;runtime.beginCardDrag=undefined;runtime.refreshCardLayout=undefined;runtime.paintBoard=undefined;game?.destroy(true)};
+  return ()=>{disposed=true;runtime.dispatch=null;runtime.schedule=undefined;runtime.beginCardDrag=undefined;runtime.refreshCardLayout=undefined;runtime.paintBoard=undefined;runtime.placeBoardLabels=undefined;game?.destroy(true)};
  },[runtime]);
  return <div ref={host} className="zg-play-scene" data-play-scene={runtime.key}>{root&&createPortal(children,root)}</div>;
 }
