@@ -272,6 +272,20 @@ test('source exclusions recalculate a quantity alternative instead of excluding 
 });
 
 import {displayDescriptor,displayUnit,displayVariant,materialUnits,representationVariants} from '../src/settings/format-registry.ts';
+test('numeric format availability uses prepared units within actual renderer capabilities',()=>{
+ const math:Learning={...initialLearning,mode:'math',math:{...initialLearning.math!,target:4}};
+ const lexicalNumber={...word('ноль','',false,[]),numericValue:0};
+ const expression={...word('2 + 2','',false,[]),textMaterial:{text:'2 + 2',unit:'expression' as const}};
+ const numeral={...word('0','',false,[]),textMaterial:{text:'0',unit:'number' as const}};
+ const textOnly={...word('42','',false,[]),textMaterial:{text:'42',unit:'riddle' as const}};
+ const empty={...word('пусто','',false,[]),textMaterial:{text:' ',unit:'number' as const}};
+ const option=(options:ReturnType<typeof materialFormatOptions>,id:string)=>options.find(o=>o.id===id);
+ assert.equal(option(materialFormatOptions([lexicalNumber,expression,numeral,textOnly,empty],['number'],3),'number')?.reason,undefined);
+ assert.equal(option(materialFormatOptions([textOnly,empty],['number']),'number')?.reason,'Недостаточно материала');
+ assert.equal(option(taskFormatOptions([],defaultFilters,math,['number','image'],3),'number')?.reason,undefined);
+ assert.equal(option(taskFormatOptions([],defaultFilters,math,['number','image'],3),'image')?.reason,'Не поддерживается выбранной задачей');
+ assert.equal(option(taskFormatOptions([],defaultFilters,math,['image'],1),'number')?.reason,'Не поддерживается выбранной задачей');
+});
 test('material descriptors keep unit, face and rendering variant independent',()=>{
  assert.equal(materialUnits.riddle,'Загадка');
  assert.deepEqual(representationVariants.sound,['positions','sounds','school']);

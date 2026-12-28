@@ -38,6 +38,16 @@ export async function verifyTaskGateways(api){
  await evaluate('document.querySelector('+JSON.stringify(compositionTo)+').focus()');
  for(const type of ['keyDown','keyUp'])await cmd('Input.dispatchKeyEvent',{type,key:'End'});
  await until('document.querySelector('+JSON.stringify(compositionFrom)+').getAttribute("aria-valuetext")==="От 5"&&document.querySelector('+JSON.stringify(compositionTo)+').getAttribute("aria-valuetext")==="До 20"');
+ async function verifyNumberPicker(scope){
+  const trigger=`document.querySelector(${JSON.stringify(scope+' .v-face-trigger')})`;
+  await until('!!'+trigger);
+  await evaluate(trigger+'.click()');
+  const menu=`[...document.querySelectorAll(${JSON.stringify(scope+' .v-face-menu:popover-open button')})]`;
+  const option=title=>`${menu}.find(button=>button.textContent.trim()===${JSON.stringify(title)})`;
+  await until(option('Число')+"?.getAttribute('aria-disabled')==='false'");
+  assert.equal(await evaluate(option('Картинка')+"?.getAttribute('aria-disabled')"),'true');
+  await evaluate(option('Число')+'.click()');
+ }
  // Check typed math material in the live scene, including the numeric answer.
  for(const title of ['Арифметические действия','Состав числа']){
   await cmd('Page.navigate',{url:origin+'?game=matching'});await initialSettings(api);
@@ -48,6 +58,7 @@ export async function verifyTaskGateways(api){
   await until('!!'+suggestion);
   await evaluate(suggestion+'.click()');
   await until("!!document.querySelector('.v-settings-footer [data-size=launch]:enabled')");
+  if(title==='Арифметические действия')await verifyNumberPicker('[data-sample=matching]');
   await evaluate("document.querySelector('.v-settings-footer [data-size=launch]:enabled').click()");
   const mathFace='[data-play-scene=matching] [data-material-format=number]';
   const variant=title==='Состав числа'?'composition':'expression';
@@ -101,6 +112,7 @@ export async function verifyTaskGateways(api){
  const previewMemoryMath='[data-sample=memory]';
  await until(example(previewMemoryMath));
  await until(numeral(previewMemoryMath));
+ await verifyNumberPicker(previewMemoryMath);
  const memoryArithmeticPreview=`document.querySelector('input[aria-label="Предпоказ на 20 секунд"]')`;
  await evaluate(`(()=>{const input=${memoryArithmeticPreview};if(input?.checked)input.click()})()`);
  const playArithmeticMemory="document.querySelector('.v-settings-footer [data-size=launch]:enabled')";

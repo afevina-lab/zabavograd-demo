@@ -1,4 +1,4 @@
-import {formats,formatOptions,formatMaterial,displayFormat,lexicalFormats,type FormatId,exerciseFormats} from './format-registry.ts';
+import {formats,formatOptions,formatMaterial,displayDescriptor,lexicalFormats,type FormatId,exerciseFormats} from './format-registry.ts';
 import {exerciseChoiceFormats,withExerciseChoiceFormat,isBinaryGame,type ExerciseFaceSide} from '../task-registry.ts';
 import {learningPool,type Learning} from '../learning.ts';
 import {requiresTextMaterial,includesSyllables} from '../reading.ts';
@@ -44,7 +44,7 @@ export function taskFormatOptions(words:Word[],f:Filters,l:Learning,supported:re
   const rows=learningPool(words,f,{...l,exercise});
   // A generator may fall back to text when an illustration is missing. Do
   // not promise a face whose actual candidate rows have a different format.
-  if(face&&rows.some(w=>!w.exercise||displayFormat(w.exercise[face])!==id))return false;
+  if(face&&rows.some(w=>!w.exercise||displayDescriptor(w.exercise[face]).format!==id))return false;
   // A sorting group's target deliberately limits it to one answer class.
   if(exercise.game==='sorting'&&exercise.target)return rows.length>=minimum;
   if(isBinaryGame(exercise.game)&&!exercise.target&&rows.every(w=>w.exercise?.expected===undefined))

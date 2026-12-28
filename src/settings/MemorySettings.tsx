@@ -2,7 +2,7 @@ import {arithmeticFace} from '../math-material.ts';
 import {FitCopy} from '../visual/primitives/FitCopy.tsx';
 import {faceFormatOptions} from './format-compatibility.ts';
 import {derivedFormats,isDerivedFormat} from '../derived-formats.ts';
-import {displayDescriptor,lexicalFormats,formatLabel,type FormatId} from './format-registry.ts';
+import {displayDescriptor,hasFormatMaterial,lexicalFormats,formatLabel,type FormatId} from './format-registry.ts';
 import {exerciseViews} from './exerciseViews.ts';
 import {MaterialSummary} from '../design-system/MaterialSummary.tsx';
 import {viewOption,formatViews,fixedFormatViews} from '../visual/compositions/SamplePicker.tsx';
@@ -26,6 +26,7 @@ import type {useMemoryController} from '../game-controllers/MemoryController.tsx
 export default function MemorySettings({context}:{context:ReturnType<typeof useMemoryController>}){
  const {readPrefs,prefs,formatTime,lifeCount,setLifeCount,lifeMode,setLifeMode,stageRef,cameraRef,requestedMode,setMode,captions,setCaptions,learning,setLearning,settingsOpen,setSettingsOpen,mode,derivedKind,gameRoot,deal,setDeal,soundOn,setSoundOn,roundPlan,rounds,setRounds,sessionStats,playSound,nextRound,words,loadError,filters,setFilters,pairs,setPairs,theme,setTheme,preview,setPreview,timed,setTimed,seconds,setSeconds,withLives,setWithLives,selectionOverride,setSelectionOverride,round,setRound,paused,setPaused,previewLeft,setPreviewLeft,showPicker,setShowPicker,chosen,setChosen,search,setSearch,message,setMessage,pairAnimating,setPairAnimating,matchedKey,undo,pausedRef,rawPool,rawManualPool,prepared,manualPool,pool,automaticSelection,overrideCurrent,selection,manual,active,setFilter,launchMemory,start,shuffle,openPicker}=context;
  const {automatic,backStyle,setBackStyle,wordOnLeft,setWordOnLeft}=context;
+ const numbersReady=learning.mode==='math'&&selection.length>0&&selection.every(word=>hasFormatMaterial(word,'number'));
  const wordsOnly=learning.mode==='math'||learning.mode==='exercise';
  const leftWord=mode==='word-word'||mode==='word-image'&&wordOnLeft;
  const centerWord=mode==='word-word'||mode==='word-image'&&!wordOnLeft;
@@ -52,7 +53,7 @@ export default function MemorySettings({context}:{context:ReturnType<typeof useM
    const face=arithmeticFace(word,answer);
    return <strong><FitCopy game material={displayDescriptor(face)}>{face.text}</FitCopy></strong>;
   }:undefined} exerciseFaceOptions={active||learning.mode!=='exercise'?undefined:(word,answer)=>exerciseViews(words,filters,learning,setLearning,pairs*rounds,answer?'response':'prompt',word)} game="memory" words={selection} mode={mode} caption={captions}
-   options={!active&&learning.mode==='math'?fixedFormatViews('number',selection.length>0):leftOptions} centerOptions={!active&&learning.mode==='math'?fixedFormatViews('number',selection.length>0):centerOptions} wordOnLeft={wordOnLeft}
+   options={!active&&learning.mode==='math'?fixedFormatViews('number',numbersReady):leftOptions} centerOptions={!active&&learning.mode==='math'?fixedFormatViews('number',numbersReady):centerOptions} wordOnLeft={wordOnLeft}
    toggle={!active&&!wordsOnly&&!centerWord?()=>setCaptions(!captions):undefined}
    backStyle={backStyle} backOptions={active?undefined:(['numbers','colors','shapes'] as const).map((value,i)=>viewOption(['Числа','Цвета','Фигуры'][i],backStyle===value,()=>setBackStyle(value)))}/>,
  taskSearch:<TaskSearch game="memory" words={words} onPick={preset=>{setLearning(preset.learning);setFilters({...preset.filters||defaultFilters});setMode(compatibleMemoryMode(preset.perception&&isDerivedFormat(preset.perception)?`image-${preset.perception}`:preset.presentation==='pictures'?'image-image':'word-word',preset.learning));setPairs(Math.max(3,Math.min(8,preset.count)))}}/>,

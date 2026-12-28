@@ -124,7 +124,11 @@ export function hasFormatMaterial(w:Word,id:FormatId):boolean{
   case 'word':return !!w.label.trim();
   case 'sounds':return !!w.phonemes?.length;
   case 'syllables':return !!w.syllableCount;
-  case 'number':return w.numericValue!==undefined;
+  case 'number':{
+   if(typeof w.numericValue==='number'&&Number.isFinite(w.numericValue))return true;
+   const text=w.textMaterial;
+   return !!text?.text.trim()&&displayDescriptor({kind:'text',...text}).format==='number';
+  }
   case 'quantity':return false;
  }
 }
