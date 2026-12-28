@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {basicReadingKind} from '../src/material-types.ts';
 import {containsAt,describe,family,topicCandidate} from '../src/settings/pedagogy.ts';
 import {generateExerciseWords} from '../src/exercise-generator.ts';
 import type {Word} from '../src/material-types.ts';
@@ -123,9 +124,9 @@ test('В смешанном чтении по теме сохраняются б
  const words=['кот','дом'].map(label=>({id:label,label,variants:[],weight:100,position:'',type:1,opposition:[],images:0,topic:null,subcategory:null,phonemes:[...label],categories:[label]})) as Word[];
  const l:Learning={...initialLearning,mode:'reading',categoryPaths:['кот'],contentKinds:['syllables','letters','words'],reading:{available:[...'котдма']}};
  const pool=learningPool(words,defaultFilters,l);
- assert.ok(pool.some(w=>w.materialKind==='letters'));
- assert.ok(pool.some(w=>w.materialKind==='syllables'));
- assert.deepEqual(pool.filter(w=>!w.materialKind).map(w=>w.label),['кот']);
+ assert.ok(pool.some(w=>basicReadingKind(w)==='letters'));
+ assert.ok(pool.some(w=>basicReadingKind(w)==='syllables'));
+ assert.deepEqual(pool.filter(w=>!basicReadingKind(w)).map(w=>w.label),['кот']);
 });
 
 import {mathMaterial} from '../src/math-material.ts';

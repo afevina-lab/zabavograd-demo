@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {basicReadingKind} from '../src/material-types.ts';
 import {balancedPick,changeTargetSound,defaultOpposition,initialLearning,type Learning} from '../src/learning.ts';
 import {arithmeticDeck,conveyorIncorrectCount,conveyorConditions,isCloseConveyorDistractor,materialConveyorDeck,validConveyorNegative} from '../src/conveyor.ts';
 import type {Word} from '../src/material-types.ts';
@@ -62,10 +63,10 @@ test('50/50 words and syllables with no repeated IDs, graceful shortage fallback
    ...Array.from({length:15},(_,i)=>word('слог'+i,'Слоги',['л'],'syllables'))];
  const selected=balancedPick(pool,12,learning,()=>.41);
  assert.equal(selected.length,12);
- assert.equal(selected.filter(w=>w.materialKind==='syllables').length,6);
+ assert.equal(selected.filter(w=>basicReadingKind(w)==='syllables').length,6);
  assert.equal(new Set(selected.map(w=>w.id)).size,12);
  const small=balancedPick([...pool.slice(0,15),...pool.slice(15,17)],10,learning,()=>.41);
- assert.equal(small.filter(w=>w.materialKind==='syllables').length,2);
+ assert.equal(small.filter(w=>basicReadingKind(w)==='syllables').length,2);
 });
 
 test('conditional conveyor caps wrong answers at 40% even for small decks',()=>{

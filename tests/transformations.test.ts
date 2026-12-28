@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {basicReadingKind} from '../src/material-types.ts';
 import {transformationResult,transformationWords,transformationAnswer,transformationEligibility} from '../src/transformations.ts';
 import {transformationSceneLayout} from '../src/phaser/boardGeometry.ts';
 
@@ -51,7 +52,7 @@ test('restored image-only transformations cannot replace reading, including addi
   const selected=runMaterialJob([],{kind:'learning',learning:reading,filters:defaultFilters,transformation:mode});
   assert.equal(selected.kind,'learning');
   assert(selected.automatic.length>0);
-  assert(selected.automatic.every(w=>w.materialKind==='letters'&&transformationFaceFormat('reading',false,w)==='word'&&transformationFaceFormat('reading',true,w)==='word'));
+  assert(selected.automatic.every(w=>basicReadingKind(w)==='letters'&&transformationFaceFormat('reading',false,w)==='word'&&transformationFaceFormat('reading',true,w)==='word'));
  }
 });
 test('transformation faces and artwork reflect the actual mathematical or lexical representation',()=>{

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {basicReadingKind} from '../src/material-types.ts';
 import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {initialLearning,learningPool,balancedPick,type Learning} from '../src/learning.ts';
@@ -61,7 +62,7 @@ test('every registered task and supported game obeys ages in the actual library'
    rows++;if(w.exercise?.expected===false)negative++;
    assert(w.selectionProfile,task.id+' '+game);
    assert(w.selectionProfile.band<=Math.min(5,level+1),task.id+' '+w.label);
-   if(!w.mathBand&&!w.materialKind)assert(typeof w.acquisitionAge==='number'&&w.acquisitionAge<=[3,5,7,12][level-1],task.id+' '+w.label);
+   if(!w.mathBand&&!basicReadingKind(w))assert(typeof w.acquisitionAge==='number'&&w.acquisitionAge<=[3,5,7,12][level-1],task.id+' '+w.label);
   }
  }
  assert(combinations>100&&rows>100&&negative>0);

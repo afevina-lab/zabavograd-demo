@@ -12,13 +12,14 @@ test('generated letters and syllables retain their unit in the reading face',()=
  const learning={...initialLearning,mode:'reading' as const,contentKinds:['letters','syllables'] as ('letters'|'syllables')[],syllablePatterns:['CV' as const]};
  const rows=learningPool([],defaultFilters,learning);
  for(const [kind,unit] of [['letters','letter'],['syllables','syllable']] as const){
-  const row=rows.find(w=>w.materialKind===kind);
+  const row=rows.find(w=>basicReadingKind(w)===kind);
   assert(row);
+  assert.equal(Object.hasOwn(row,'materialKind'),false);
   assert.deepEqual(row.textMaterial,{text:row.label,unit});
   assert.deepEqual(displayDescriptor(readingFace(row.label,learning,row)),{unit,format:'word',variant:'plain'});
   assert.equal(readingFace(row.label,learning,{materialKind:kind}).unit,unit);
  }
- const chain=syllableChains(rows.filter(row=>row.materialKind==='syllables'),2)[0];
+ const chain=syllableChains(rows.filter(row=>basicReadingKind(row)==='syllables'),2)[0];
  assert.deepEqual(chain.textMaterial,{text:chain.label,unit:'syllable'});
  assert.equal(readingFace(chain.textMaterial!,learning).text,chain.label.toUpperCase());
  const split=readingFace('молоко',{...learning,reading:{...readingOptions(learning),splitSyllables:true}});

@@ -1,8 +1,9 @@
 import fs from 'node:fs';
 import {initialLearning,groups,learningPool,defaultSoundRule,typicalConfusions,containsExcludedSound,type Learning} from '../src/learning.ts';
+import {basicReadingKind} from '../src/material-types.ts';
 import {defaultFilters,type Word} from '../src/model.ts';
 const words:Word[]=JSON.parse(fs.readFileSync('public/library.json','utf8'));
-const base=words.filter(w=>!w.aliasOf&&!w.dataDisputed&&!w.materialKind);
+const base=words.filter(w=>!w.aliasOf&&!w.dataDisputed&&!basicReadingKind(w));
 const positions=['начало','середина','конец','стечения'] as const;
 const sounds=[...new Set(Object.values(groups).flat())];
 const counts=(pool:Word[])=>({total:pool.length,images:pool.filter(w=>w.variants?.length).length,examples:pool.sort((a,b)=>b.weight-a.weight).slice(0,8).map(w=>w.label)});

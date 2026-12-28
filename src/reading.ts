@@ -97,7 +97,7 @@ export function generateCombinations(l:Learning):Word[]{
   for(const label of texts){
    const phonetics=l.mode==='reading'?{}:combinationSounds(label);
    if(phonetics===null)continue;
-   const w:Word={id:'combination:'+label,label,textMaterial:{text:label,unit:'syllable'},materialKind:'syllables',syllablePattern:pattern,topic:null,subcategory:null,position:'',type:null,opposition:[],weight:100,images:0,...phonetics};
+   const w:Word={id:'combination:'+label,label,textMaterial:{text:label,unit:'syllable'},syllablePattern:pattern,topic:null,subcategory:null,position:'',type:null,opposition:[],weight:100,images:0,...phonetics};
    if(l.mode!=='reading'&&l.targetSlots?.[pattern]!==undefined){
     const slots=l.targetSlots[pattern]!;
     if(!slots.some(i=>l.sounds.includes(w.phonemes?.[i]||'')))continue;
@@ -127,7 +127,7 @@ export function syllableChains(parts:Word[],length:number):Word[]{
  return [...out.values()];
 }
 export function materialCandidates(words:Word[],l:Learning):Word[]{
- const letters:Word[]=l.mode==='reading'&&contentKinds(l).includes('letters')?readingOptions(l).available.map(label=>({id:'letter:'+label,label,textMaterial:{text:label,unit:'letter'},materialKind:'letters',topic:null,subcategory:null,position:'',type:null,opposition:[],weight:100,images:0})):[];
+ const letters:Word[]=l.mode==='reading'&&contentKinds(l).includes('letters')?readingOptions(l).available.map(label=>({id:'letter:'+label,label,textMaterial:{text:label,unit:'letter'},topic:null,subcategory:null,position:'',type:null,opposition:[],weight:100,images:0})):[];
  const generated=[...letters,...generateCombinations(l)].concat((l.additional||[]).flatMap(r=>materialCandidates([],r.learning)));
  // A spelled word and the same generated combination are one visible answer.
  const unique=new Map<string,Word>();
