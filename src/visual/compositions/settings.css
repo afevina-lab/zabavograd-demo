@@ -113,7 +113,6 @@
 .v-sample[data-sample=sudoku] .v-cell-example{width:min(30%,150px)}
 .v-sample[data-sample=maze] .v-cell-grid>div:first-child{background:var(--setup-track)}
 .v-sample[data-sample=maze] .v-cell-grid>div:last-child{background:var(--setup-gold)}
-.v-route-example{position:absolute;top:calc(100% + 6px);background:var(--setup-tint);border-radius:6px;padding:3px 8px;font-size:15px}
 .v-cell-grid{display:grid;width:57%;max-height:90%;gap:2px;grid-auto-rows:minmax(0,1fr)}
 .v-cell-example,.v-cell-grid>div{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);place-items:center;min-width:0;min-height:0;overflow:hidden;overflow-wrap:anywhere;background:var(--setup-paper);border:1px solid var(--setup-edge)}
 .v-cell-grid>div{font-size:12px}
@@ -279,11 +278,11 @@
 /* Preview controls follow the object they configure. */
 .v-cell-board{position:relative;width:min(56%,260px,96cqh);aspect-ratio:var(--board-ratio,1);min-width:0;max-height:96%}
 .v-cell-board>.v-cell-grid{width:100%;height:100%;max-height:100%}
-.v-board-picker,.v-route-example{position:absolute;inset:0;pointer-events:none}
+.v-board-picker,.v-route-example{inset:0;pointer-events:none;z-index:3}
 .v-board-picker .v-face-trigger,.v-route-example .v-face-trigger{pointer-events:auto}
-.v-board-picker{display:flex}
+.v-board-picker{position:absolute;display:flex}
 .v-board-picker>.v-face-trigger{position:relative;flex:1}
-.v-route-example{position:relative;display:grid;place-items:center;min-height:32px}
+.v-route-example{position:relative;display:grid;place-items:center;min-height:32px;background:var(--setup-tint);border-radius:6px;padding:3px 8px;font-size:15px}
 .v-sample[data-sample=maze] .v-cell-board{width:min(65%,320px,110cqh)}
 
 .v-conveyor-preview{position:relative;overflow:hidden;border:1px solid var(--setup-edge);border-radius:16px;height:clamp(170px,24dvh,265px)}
@@ -312,7 +311,6 @@
 .v-settings-title .v-game-menu{font:700 clamp(15px,1.3vw,20px)/1.18 var(--v-font-display);display:none;overflow:auto;text-align:left;max-height:70dvh}
 .v-settings-title .v-game-menu:popover-open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(420px,92vw);gap:4px}
 .v-game-menu button{white-space:normal}
-.v-board-picker,.v-route-example{z-index:3}
 .v-board-picker .v-face-menu,.v-route-example .v-face-menu,.v-face-menu button{pointer-events:auto}
 .v-board-picker>.v-face-trigger{min-width:0;inset:auto}
 .v-board-picker>.v-face-trigger:is(:hover,:focus-visible){outline:2px solid var(--setup-accent);outline-offset:-2px;background:color-mix(in srgb,var(--setup-accent) 9%,transparent)}
