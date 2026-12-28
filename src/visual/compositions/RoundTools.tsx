@@ -1,4 +1,5 @@
 import {Icon} from '../primitives/Icon.tsx';
+import {IconButton} from '../primitives/Buttons.tsx';
 import {useId,useRef,useState} from 'react';
 export type Adjustment={value:number;change:(n:number)=>void;min?:number;max?:number;label?:string};
 export type RoundHelp={
@@ -11,7 +12,7 @@ export type RoundHelp={
  captions?:{enabled:boolean;toggle:()=>void};
  peek?:{label:string;show:()=>void};
 };
-type SymbolName='time'|'lives'|'speed'|'captions'|'peek'|'tools';
+type SymbolName='time'|'lives'|'speed'|'captions'|'peek';
 function Glyph({name}:{name:SymbolName}){
  return <Icon name={'Round'+name[0].toUpperCase()+name.slice(1)}/>;
 }
@@ -38,15 +39,15 @@ export function RoundTools({help,tip,task}:{task?:string;help:RoundHelp;tip?:str
  const onlyHint=!help.time&&!help.quantity&&!captions&&!lives&&!speed&&!addTime;
  return <div className="v-round-tools">
   {tip&&!peek&&<>
-   <button type="button" className="v-quick-hint" aria-label="Подсказка" title="Подсказка" popoverTarget={id+'-tip'}><Glyph name="peek"/></button>
+   <IconButton size="toolbar" className="v-quick-hint" label="Подсказка" icon="RoundPeek" popoverTarget={id+'-tip'}/>
    <div id={id+'-tip'} popover="auto" className="v-quick-panel" role="group" aria-label="Подсказка">
     <div className="v-quick-heading">Подсказка<button type="button" aria-label="Закрыть подсказку" popoverTarget={id+'-tip'} popoverTargetAction="hide">×</button></div>
     {controls}
    </div>
   </>}
-  {peek&&<button type="button" className={onlyHint?"v-quick-only":"v-quick-hint"} aria-label={peek.label} title={peek.label} onClick={peek.show}><Glyph name="peek"/></button>}
+  {peek&&<IconButton size="toolbar" className={onlyHint?"v-quick-only":"v-quick-hint"} label={peek.label} icon="RoundPeek" onClick={peek.show}/>}
   {!onlyHint&&<>
-  <button type="button" className="v-quick-open" popoverTarget={id} title="Помощь в раунде" aria-label="Помощь в раунде"><Glyph name="tools"/></button>
+  <IconButton size="toolbar" className="v-quick-open" popoverTarget={id} label="Помощь в раунде" icon="RoundTools"/>
   <div ref={panel} id={id} popover="auto" className="v-quick-panel" role="group" aria-label="Помощь в раунде" onToggle={()=>setNotice('')}>
    <div className="v-quick-heading">Помощь в раунде<button type="button" aria-label="Закрыть помощь" popoverTarget={id} popoverTargetAction="hide">×</button></div>
    {controls}
