@@ -12,6 +12,10 @@
 .v-icon-button[data-size=toolbar]{--v-icon-size:calc(var(--v-toolbar)*.6);--v-icon-padding:10px}
 .v-icon-button[data-size=heading]{--v-icon-size:var(--v-heading-control);--v-icon-padding:var(--v-space-3)}
 
+.v-icon-button[data-size=compact]{--v-icon-size:32px;--v-icon-padding:7px}
+.v-icon-button[data-size=glyph]{--v-icon-size:30px;--v-icon-padding:0}
+.v-icon-glyph{font:800 21px/1 var(--v-font-display)}
+
 .v-icon-button[data-size=answer]{--v-icon-size:clamp(48px,8vmin,72px);--v-icon-padding:var(--v-space-3)}
 .v-icon-button[data-size=answer][data-answer=negative]{background:var(--ui-required);border-color:var(--ui-required-dark)}
 .v-button--secondary[aria-pressed=true]{--v-key-color:var(--ui-deep);border-color:var(--ui-deep);color:var(--ui-paper)}

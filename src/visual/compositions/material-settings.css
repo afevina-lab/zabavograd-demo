@@ -1,4 +1,5 @@
-.v-settings-section,.v-material-fields,.v-material-rule-group,.v-reading-settings,.v-math-settings,.v-card-presentation,.v-material-preparation{min-width:0;min-height:0}
+.v-settings-section,.v-material-fields,.v-reading-settings,.v-math-settings,.v-card-presentation,.v-material-preparation{min-width:0;min-height:0}
+.v-material-rule-group{min-width:0;min-height:0;--v-space-before:5px;--v-space-after:5px}
 .v-settings-section{padding:0;border:0;background:none;align-self:start;width:100%}
 .v-settings-section>h2{font-size:var(--v-font-section);line-height:1.3;margin:0}
 .v-settings-section h3{font-size:var(--v-font-subheading);line-height:1.4;margin:0}

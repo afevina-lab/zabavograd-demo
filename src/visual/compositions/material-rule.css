@@ -1,7 +1,5 @@
 .v-material-rule{display:flex;flex-direction:column;gap:5px;min-width:0;padding-block:5px;border-top:1px solid var(--setup-edge)}
 .v-material-rule-heading{display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0}
-.v-material-rule-heading .v-icon-button{--v-icon-size:32px;--v-icon-padding:7px}
-.v-material-rule-group{--v-space-before:5px;--v-space-after:5px}
 .v-material-rule-heading>strong{min-width:0;line-height:1.4;overflow-wrap:anywhere}
 
 .v-exclusion-list>details{border-bottom:1px solid var(--setup-edge);padding:4px 0}
@@ -16,7 +14,6 @@
 .v-rule-host:empty{display:none}
 .v-rule-heading,.v-rule-choices{display:flex;align-items:center;gap:5px}
 .v-rule-heading{justify-content:space-between}
-.v-rule-heading>.v-icon-button{--v-icon-size:30px;--v-icon-padding:0;font:800 21px/1 var(--v-font-display)}
 .v-rule-choices{flex-wrap:wrap;padding:3px 4px 1px 0;font:700 13px/1.3 var(--v-font-display)}
 .v-rule-choices>.v-outline-option{font:inherit;padding:3px 6px}
 .v-rule-chip{max-width:calc(100% - 6px);overflow-wrap:anywhere}

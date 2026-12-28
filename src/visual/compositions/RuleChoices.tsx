@@ -1,6 +1,8 @@
+import {IconButton} from '../primitives/Buttons.tsx';
+
 export function RuleHeading({label,add,expanded}:{label:string;add:()=>void;expanded?:boolean}){
  return <div className="v-rule-heading"><strong>{label}</strong>
-  <button type="button" className="v-control-button v-icon-button" aria-label={label} aria-expanded={expanded} onClick={add}>+</button>
+  <IconButton size="glyph" glyph="+" label={label} aria-expanded={expanded} onClick={add}/>
  </div>
 }
 
