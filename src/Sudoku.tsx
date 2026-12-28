@@ -1,6 +1,7 @@
 import {FitCopy} from './visual/primitives/FitCopy.tsx';
 import {playGameSound} from './design-system/game-audio.ts';
 import {SettingsFrame} from './settings/GameSettings.tsx';
+import {useSettingsAlbum} from './settings/SettingsAlbumContext.tsx';
 import {acceptsSceneTask} from './settings/sceneTasks.ts';
 import type {TaskPreset} from './task-presets.ts';
 const acceptsSudoku=(p:TaskPreset)=>acceptsSceneTask('sudoku',p);
@@ -19,7 +20,7 @@ import {requiresTextMaterial,readingFace} from './reading.ts';
 import {displayDescriptor,materialFaceAttributes} from './settings/format-registry.ts';
 import {RoundProgress} from './visual/compositions/RoundStatus.tsx';
 import {GameSample} from './visual/compositions/GameSample.tsx';
-import {useCallback,useLayoutEffect,useMemo,useState} from 'react';
+import {useCallback,useLayoutEffect,useMemo,useState,type ComponentProps} from 'react';
 import {SettingsWindow} from './design-system/SettingsWindow.tsx';
 import {SetupPreview} from './design-system/SetupPreview.tsx';
 import {GameSelect} from './GameSelect.tsx';
@@ -48,6 +49,19 @@ const cellCount=(grid:number[][])=>grid.flat().filter(Boolean).length;
 function MaterialSymbol({word,pictures,learning,caption=false}:{word:Word;pictures:boolean;learning:Learning;caption?:boolean}){
  const face=readingFace(word.label,learning,word);
  return pictures&&word.variants?.[0]?<><CardArtwork image={word.variants[0]} label={word.label}/>{caption&&<small><FitCopy game>{face.text}</FitCopy></small>}</>:<span className="sudoku-symbol-text" {...materialFaceAttributes(displayDescriptor(face))}>{face.text}</span>;
+}
+type SudokuSampleProps=Omit<ComponentProps<typeof GameSample>,'game'|'columns'|'rows'|'boardOptions'>&{
+ size:SudokuSize;
+ onSizeChange:(size:SudokuSize)=>void;
+};
+const boardSizes:readonly SudokuSize[]=[3,4,6,9];
+function SudokuSample({size,onSizeChange,...props}:SudokuSampleProps){
+ const album=useSettingsAlbum();
+ const boardOptions=boardSizes.map(value=>viewOption(value+' × '+value,size===value,()=>{
+  album?.markManualGame('quantity');
+  onSizeChange(value);
+ }));
+ return <GameSample {...props} game="sudoku" columns={size} rows={size} boardOptions={boardOptions}/>;
 }
 export function Sudoku(){
  const[theme,setTheme]=useTheme(),{words:allWords,error:libraryError}=useLibrary();
@@ -167,7 +181,7 @@ const {words:library,omit,restore}=useMaterialOmissions(allWords,learning);
    }}><SettingsWindow game="Судоку" layout={{
   materialLearning:learning,
   clearTask:()=>{setLearning(initialLearning);setFilters(defaultFilters);setManual(null)},
-  sample:<GameSample options={learning.mode!=='math'?formatViews(formatChoices,pictures?'image':'word',id=>{setPictures(id==='image');setManual(null)}):fixedFormatViews('number',selected.length===size)} boardOptions={([3,4,6,9] as SudokuSize[]).map(n=>viewOption(n+' × '+n,size===n,()=>setSize(n)))} boardChoices={Object.entries(difficulties).map(([v,label])=>viewOption(label,difficulty===v,()=>setDifficulty(v as SudokuDifficulty)))} caption={pictureLabels} toggle={pictures?()=>setPictureLabels(v=>!v):undefined} game="sudoku" words={selected} mode={pictures?"pictures":"words"} columns={size} rows={size}/>,
+  sample:<SudokuSample size={size} onSizeChange={setSize} options={learning.mode!=='math'?formatViews(formatChoices,pictures?'image':'word',id=>{setPictures(id==='image');setManual(null)}):fixedFormatViews('number',selected.length===size)} boardChoices={Object.entries(difficulties).map(([v,label])=>viewOption(label,difficulty===v,()=>setDifficulty(v as SudokuDifficulty)))} caption={pictureLabels} toggle={pictures?()=>setPictureLabels(v=>!v):undefined} words={selected} mode={pictures?"pictures":"words"}/>,
    taskSearch:{accept: acceptsSudoku, words: library, onPick: preset=>{setLearning(preset.learning);setFilters({...preset.filters||defaultFilters});setManual(null);setCandidateKey(k=>k+1)}},
    contentAs:'main',contentClassName:'sudoku-setup settings',
    material:<section className="v-settings-section settings-block" data-setup-section="material"><h2>Учебный материал</h2><MaterialSettings required words={library} f={filters} setF={part=>setFilters(value=>({...value,...part}))} l={learning} setL={next=>{setLearning(next);setManual(null)}} textDisplayProvided/></section>,
