@@ -22,7 +22,7 @@ export function CategoryPicker({words,selected,onChange,single=false,open,onOpen
  const changeBranch=(path:string,checked:boolean)=>{const all=[...(find(roots,path)?.members||[])];const defaults=defaultTopicMembers(path,all);if(single&&checked&&path.includes('/')){apply(defaults);return;}setDraft(current=>checked?[...new Set([...current,...defaults])]:current.filter(value=>!all.includes(value)))};
  const labels=[...new Set(selected.map(p=>publicTopicPath(p)).filter((p):p is string=>!!p).map(topicDisplayTitle))];
  return <section className="v-inline-topic-picker">
-  <Button tone="secondary" type="button" aria-expanded={visible} aria-label="Уточнить лексические темы" onClick={()=>changeOpen(!visible)}>{labels.length?labels.slice(0,3).join(' · ')+(labels.length>3?' …':''):'Выбрать темы'}</Button>
-  {visible&&<div className="v-stack"><SelectionTree nodes={ordered(roots).map(treeNode)} onChange={changeBranch}/><div className="v-action-row"><Button tone="primary" onClick={()=>apply(draft)}>Готово</Button><Button tone="secondary" onClick={()=>changeOpen(false)}>Отмена</Button></div></div>}
+  <Button size="compact" tone="secondary" type="button" aria-expanded={visible} aria-label="Уточнить лексические темы" onClick={()=>changeOpen(!visible)}>{labels.length?labels.slice(0,3).join(' · ')+(labels.length>3?' …':''):'Выбрать темы'}</Button>
+  {visible&&<div className="v-stack"><SelectionTree nodes={ordered(roots).map(treeNode)} onChange={changeBranch}/><div className="v-action-row"><Button size="compact" tone="primary" onClick={()=>apply(draft)}>Готово</Button><Button size="compact" tone="secondary" onClick={()=>changeOpen(false)}>Отмена</Button></div></div>}
  </section>;
 }

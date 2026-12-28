@@ -38,7 +38,6 @@
 .v-settings-appearance .v-theme-choice[hidden]{display:none}
 .v-settings .v-task-trigger{width:100%;justify-content:space-between;text-align:left;min-height:40px;padding:7px 12px}
 .v-settings .v-material-editor-links{display:grid;gap:5px;border-top:1px solid var(--setup-edge);padding-top:6px}
-.v-settings .v-material-rule-group>.v-button,.v-settings .v-inline-topic-picker>.v-button,.v-settings .v-inline-topic-picker .v-action-row>.v-button{width:100%;padding:4px 8px;min-height:33px;min-width:0;font-size:14px}
 .v-settings .v-inline-topic-picker .v-action-row{display:grid;grid-template-columns:1fr 1fr;gap:5px}
 .v-settings .v-quantity{font-size:15px;text-align:left;--v-stepper-button:28px;--v-stepper-number:36px;--v-stepper-height:28px}
 .v-settings .v-quantity>output{color:var(--setup-accent)}
