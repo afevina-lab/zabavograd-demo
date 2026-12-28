@@ -63,3 +63,13 @@ test('transformation faces and artwork reflect the actual mathematical or lexica
  assert.equal(transformationFaceFormat('reading',false,w),'word');
  assert.equal(transformationFaceFormat('reading',true,w),'image');
 });
+
+test('explicit and saved basic reading units stay text in both transformation phases',()=>{
+ const word:Word={id:'reading:pa',label:'ра',topic:null,subcategory:null,position:'',type:null,opposition:[],weight:100,images:0};
+ for(const material of [{...word,textMaterial:{text:'ра',unit:'syllable' as const}},
+                        {...word,materialKind:'syllables' as const}]){
+  assert.equal(transformationEligibility(material,'reading','reading'),'eligible');
+  assert.equal(transformationFaceFormat('reading',false,material),'word');
+  assert.equal(transformationFaceFormat('reading',true,material),'word');
+ }
+});

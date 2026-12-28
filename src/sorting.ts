@@ -1,6 +1,6 @@
 import {withinMaterialLevel} from './material-eligibility.ts';
 import {pickWords,materialSelectionExcess} from './material-selection.ts';
-import type {Word,Filters} from './material-types.ts';
+import {basicReadingKind,type Word,type Filters} from './material-types.ts';
 import {defaultFilters} from './model.ts';
 import {initialLearning,learningPool,singleTarget,type Learning} from './learning.ts';
 import {hasMaterial} from './material-policy.ts';
@@ -36,7 +36,7 @@ export function makeSorting(pools:Word[][],counts:number[],rng=Math.random):Sort
  // Each group gets approximately half words and half syllables when both
  // are enabled and available. Strict matching keeps all meaning IDs unique.
  const slots=counts.flatMap((n,g)=>{
-  const kinds=['letters','syllables','words'];const available=kinds.map(kind=>pools[g].filter(w=>(w.materialKind||'words')===kind).length);const selected:string[]=[];
+  const kinds=['letters','syllables','words'];const available=kinds.map(kind=>pools[g].filter(w=>(basicReadingKind(w)||'words')===kind).length);const selected:string[]=[];
   while(selected.length<n){let added=false;for(let i=0;i<kinds.length&&selected.length<n;i++)if(available[i]>0){selected.push(kinds[i]);available[i]--;added=true;}if(!added)break;}
   return selected.map(kind=>({group:g,kind}));
  });
@@ -46,7 +46,7 @@ export function makeSorting(pools:Word[][],counts:number[],rng=Math.random):Sort
    const {group,kind}=slots[slot];
    for(const w of shuffled[group]){
     if(materialSelectionExcess(w)>maxExcess)continue;
-    if(strict&&kind&&(w.materialKind||'words')!==kind)continue;
+    if(strict&&kind&&(basicReadingKind(w)||'words')!==kind)continue;
     if(seen.has(w.id))continue;seen.add(w.id);
     const prior=owners.get(w.id);
     if(prior===undefined||place(prior,seen)){owners.set(w.id,slot);assigned.set(slot,w);return true;}

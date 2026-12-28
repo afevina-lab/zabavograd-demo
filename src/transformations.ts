@@ -1,4 +1,4 @@
-import type {Word} from './material-types.ts';
+import {basicReadingKind,type Word} from './material-types.ts';
 import {availableMaterial} from './material-policy.ts';
 import {countingImage} from './exercise-generator.ts';
 import {requiresTextMaterial} from './reading.ts';
@@ -12,7 +12,7 @@ export function transformationAnswer(word:Word,mode:TransformationMode):string|n
  return typeof form==='string'&&form.trim()?form.trim():null;
 }
 export function transformationEligibility(word:Word,mode:TransformationMode,learningMode:string):'eligible'|'missing-image'|'unverified-form'|'missing-form-phonetics'{
- if(mode==='reading'&&word.materialKind)return 'eligible';
+ if(mode==='reading'&&basicReadingKind(word))return 'eligible';
  if(!word.variants?.length)return 'missing-image';
  if(mode==='many'&&word.autoQuantityAllowed!==undefined&&(!word.autoQuantityAllowed||!countingImage(word)))return 'missing-image';
  if(!transformationAnswer(word,mode))return 'unverified-form';
@@ -29,7 +29,8 @@ export function compatibleTransformationMode(mode:TransformationMode,learning:Le
 }
 export function transformationFaceFormat(mode:TransformationMode,answer:boolean,word?:Word):FormatId{
  const result=transformationResult(mode,answer);
- return word?.materialKind||word?.textMaterial?'word':result.kind==='word'?'word':result.count>1?'quantity':'image';
+ if(word&&(basicReadingKind(word)||word.textMaterial))return 'word';
+ return result.kind==='word'?'word':result.count>1?'quantity':'image';
 }
 
 export function transformationArtwork(word:Word,mode:TransformationMode){

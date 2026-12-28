@@ -317,11 +317,12 @@ export async function verifyTaskGateways(api){
  await evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))');
  assert.deepEqual(await evaluate(conveyorSnapshot),stoppedBelt,'Time-out must stop moving cards');
 
- // Compare the prepared and live Conveyor cards for each basic reading unit.
- for(const [label,unit,variant] of [
-  ['Буквы','letter','plain'],['Слоги','syllable','plain'],['Слова','word','syllable-split'],
+ // Check reading units on the prepared and live cards.
+ for(const [game,label,unit,variant] of [
+  ['conveyor','Буквы','letter','plain'],['conveyor','Слоги','syllable','plain'],
+  ['conveyor','Слова','word','syllable-split'],['transformations','Буквы','letter','plain'],
  ]){
-  await cmd('Page.navigate',{url:origin+'?game=conveyor'});await initialSettings(api);
+  await cmd('Page.navigate',{url:origin+'?game='+game});await initialSettings(api);
   await setDifficulty(api,'Сложность материала',6);await setDifficulty(api,'Сложность игры',2);
   await evaluate("document.querySelector('.v-task-trigger').click()");
   await button('Грамота и чтение');await button('Чтение');await button('Без темы');
@@ -342,8 +343,8 @@ export async function verifyTaskGateways(api){
    await evaluate(`(()=>{const input=${split};if(!input.checked)input.click()})()`);
   }
   const face=`[data-material-unit=${unit}][data-material-format=word][data-material-variant=${variant}]`;
-  const prepared=JSON.stringify('.v-conveyor-preview-card '+face);
-  const live=JSON.stringify('.conveyor-stage .v-conveyor-card '+face);
+  const prepared=JSON.stringify((game==='conveyor'?'.v-conveyor-preview-card ':'[data-sample=transformations] ')+face);
+  const live=JSON.stringify((game==='conveyor'?'.conveyor-stage .v-conveyor-card ':'.v-transformation-content ')+face);
   await until(`!!document.querySelector(${prepared})`,30000);
   const launch="document.querySelector('.v-settings-footer [data-size=launch]:enabled')";
   await until(`(()=>{const button=${launch};if(!button)return false;button.click();return true})()`);

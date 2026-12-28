@@ -3,6 +3,12 @@ import assert from 'node:assert/strict';
 import {makeSorting,newGroup,updateGroup} from '../src/sorting.ts';
 import type {Word} from '../src/model.ts';
 const w=(id:string):Word=>({id,label:id,topic:null,subcategory:null,position:'',type:null,opposition:[],weight:100,images:0});
+test('sorting gives each available basic reading unit a slot before repeating one',()=>{
+ const letter={...w('р'),textMaterial:{text:'р',unit:'letter' as const}};
+ const syllable={...w('ра'),textMaterial:{text:'ра',unit:'syllable' as const}};
+ const items=makeSorting([[w('рак'),w('лак'),letter,syllable]],[3],()=>.5);
+ assert.deepEqual(new Set(items.map(({word})=>word.textMaterial?.unit??'word')),new Set(['letter','syllable','word']));
+});
 test('sorting allocates overlapping pools without duplicate cards',()=>{
  const items=makeSorting([[w('a'),w('b')],[w('b'),w('c')]],[2,1],()=>.5);
  assert.equal(items.length,3);assert.equal(new Set(items.map(i=>i.word.id)).size,3);
