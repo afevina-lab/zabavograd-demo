@@ -11,7 +11,6 @@ import {SettingsWindow} from '../design-system/SettingsWindow.tsx';
 import {MaterialSummary} from '../design-system/MaterialSummary.tsx';
 import {SetupPreview} from '../design-system/SetupPreview.tsx';
 import {ThemePicker} from '../design-system/ThemePicker.tsx';
-import {TaskSearch} from '../TaskSearch.tsx';
 import {MaterialSettings} from '../MaterialSettings.tsx';
 import {GameSelect} from '../GameSelect.tsx';
 import {QuantitySlider} from '../QuantitySlider.tsx';
@@ -53,11 +52,11 @@ export function SceneSettings({setup:c,start}:{setup:ReturnType<typeof useSceneS
  }}>
  <SettingsWindow game={title} layout={{
   clearTask:()=>{setLearning(initialLearning);setFilters(defaultFilters);c.setTaskName('')},
-  taskSearch:<TaskSearch game="memory" words={words} accept={accepts} onPick={p=>{
+  taskSearch:{game: 'memory', words: words, accept: accepts, onPick: p=>{
    c.setOddSound('');setLearning({...p.learning,sceneView:p.perception==='noise'?undefined:p.perception});setFilters({...defaultFilters,...p.filters});c.setTaskName(p.title);
    if(p.learning.exercise?.task==='number-quantity')setFormat('dots');
    else if(dots||p.presentation==='words')setFormat(p.presentation==='words'?'words':'images');
-  }}/>,
+  }},
   material:c.figures||c.contrast?<p>{c.task}</p>:dots?<p>Сопоставляйте количества от 0 до 6. Пустая половинка означает ноль.</p>:<section className="v-settings-section settings-block" data-setup-section="material">
    <MaterialSettings game="memory" words={words} f={filters} setF={part=>setFilters(f=>({...f,...part}))} l={learning} setL={setLearning}/>
   </section>,
@@ -76,10 +75,10 @@ export function SceneSettings({setup:c,start}:{setup:ReturnType<typeof useSceneS
   </section>,
   task:<p>{c.task}</p>,
   appearance:<section className="v-settings-section settings-block" data-setup-section="appearance"><ThemePicker theme={c.theme} setTheme={c.setTheme}/></section>,
-  footer:<><SetupPreview message={problem||undefined} actions={<><IconButton label="Перемешать состав" icon="Shuffle" onClick={c.shuffle} disabled={dots}/>
+  footer:launchDisabled => <><SetupPreview message={problem||undefined} actions={<><IconButton label="Перемешать состав" icon="Shuffle" onClick={c.shuffle} disabled={dots}/>
     {!dots&&!c.figures&&<WordPicker words={c.editable} selected={learning.approvedWordIds??selection.filter(w=>c.editable.some(v=>v.id===w.id)).map(w=>w.id)} max={kind==='domino'?7:100} onConfirm={ids=>setLearning(l=>({...l,selectionMode:ids.length?'approved':undefined,approvedWordIds:ids}))}/>}</>}>
    <MaterialSummary items={dots?[]:selection.map(w=>({label:w.label}))}/>
-  </SetupPreview><button className="v-control-button v-button v-button--primary primary" data-size="launch" disabled={!!problem} onClick={start}>Начать игру</button></>
+  </SetupPreview><button className="v-control-button v-button v-button--primary primary" data-size="launch" disabled={launchDisabled || !!problem} onClick={start}>Начать игру</button></>
  }}/>
  </SettingsFrame>;
 }
