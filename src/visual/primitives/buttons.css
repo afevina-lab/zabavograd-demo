@@ -10,7 +10,7 @@
 .v-button[data-size=stepper]{--v-button-height:var(--v-stepper-height);--v-button-padding:0;--v-button-border:0;--v-button-radius:0;--v-button-font:19px;height:var(--v-stepper-height)}
 .v-button[data-size=launch]{width:100%;--v-button-height:var(--v-launch-height);--v-button-padding:8px 10px;--v-button-font:clamp(16px,1.5vw,18px);min-width:var(--v-launch-min-width,clamp(160px,18vw,240px))}
 .v-icon-button[data-size=toolbar]{--v-icon-size:calc(var(--v-toolbar)*.6);--v-icon-padding:10px}
-.v-icon-button[data-size=heading]{--v-icon-size:var(--v-heading-control);--v-icon-padding:var(--v-space-3)}
+.v-icon-button[data-size=heading]{--v-icon-size:var(--v-heading-control);--v-icon-padding:var(--v-heading-padding,var(--v-space-3))}
 
 .v-icon-button[data-size=compact]{--v-icon-size:32px;--v-icon-padding:7px}
 .v-icon-button[data-size=glyph]{--v-icon-size:30px;--v-icon-padding:0}

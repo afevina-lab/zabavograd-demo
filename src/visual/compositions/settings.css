@@ -215,7 +215,7 @@
  .v-panel-title{font-size:12px}
  .v-settings-title{height:74px;font-size:3vw}
  .v-settings-heading>div[id]{top:-43px}
- .v-settings-heading .v-icon-button{--v-icon-size:42px;--v-icon-padding:9px}
+ .v-settings-heading{--v-heading-control:42px;--v-heading-padding:9px}
  .v-settings-heading>.v-action-row{left:calc(100px - 2vw)}
 }
 @media(min-width:781px) and (max-height:670px){
@@ -259,13 +259,12 @@
 @media(max-width:780px){
 .v-settings-backdrop{padding:32px 5px 5px}
 .v-settings{height:calc(100dvh - 38px);padding:0 6px 6px;--v-launch-min-width:0px}
-.v-settings-heading{height:36px;margin-top:0}
+.v-settings-heading{height:36px;margin-top:0;--v-heading-control:32px;--v-heading-padding:7px}
 .v-settings-heading-start{left:0;top:-23px}.v-settings-heading>.v-action-row{right:0;left:auto;top:-23px}
 .v-settings-appearance{display:block}.v-stage-panel{display:block;padding:14px 0;border-inline:0;border-block:1px solid var(--setup-edge)}.v-sample{height:min(62vw,270px)}.v-sort-scene{gap:5px}.v-sort-tray{padding:4px}.v-settings-appearance .v-panel{margin-top:42px}
 .v-settings .v-task-trigger{min-height:44px}
 
 
-.v-settings-heading .v-icon-button{--v-icon-size:32px;--v-icon-padding:7px}
 .v-settings-heading>div[id]{top:-27px;left:53%;width:53%}
 .v-settings-title{height:48px;font-size:clamp(12px,3.4vw,20px)}
 .v-settings-workspace{display:block;overflow:auto}
