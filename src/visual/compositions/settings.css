@@ -2,12 +2,14 @@
 .v-settings{--v-launch-height:54px;--setup-track-size:14px;--setup-thumb-size:22px;--ui-setup-paper:var(--setup-paper);--ui-text:var(--setup-ink);--ui-accent:var(--setup-accent);--ui-frame-dark:var(--setup-dark);--ui-inner-edge:var(--setup-edge);--ui-deep:var(--setup-deep);--ui-paper:var(--setup-paper);position:relative;width:min(var(--v-settings-width),100%);height:min(1050px,calc(97.5dvh - clamp(64px,10.5dvh,90px)));min-width:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;padding:0 clamp(10px,1vw,22px) 24px;color:var(--setup-ink);font:650 15px/1.35 var(--v-font-display)}
 .v-settings-heading,.v-action-row,.v-settings-heading-start{display:flex;align-items:center;gap:8px}
 .v-settings-heading{height:clamp(44px,6.25dvh,70px)}
-.v-settings-heading-start,.v-settings-heading>.v-action-row{position:absolute;top:calc(-1 * clamp(64px,10.5dvh,90px) - 3px);left:-2vw}
+.v-settings-heading-start,.v-settings-heading>.v-action-row{position:absolute;top:calc(-1 * clamp(64px,10.5dvh,90px) - 3px)}
+.v-settings-heading-start{left:-2vw}
 .v-settings-heading>.v-action-row{left:calc(120px - 2vw)}
 .v-settings-heading>div[id]{position:absolute;left:50%;transform:translateX(-50%);top:-50px;width:min(510px,45%)}
-.v-settings-title,.v-panel-title{margin:0;position:relative;display:grid;place-items:center;height:88px;font-size:clamp(22px,3vw,42px);font-weight:900;color:#fff9ed;text-shadow:0 .045em 0 var(--setup-dark),0 .08em .12em #28170b52}
-.v-settings-title svg,.v-settings-title select,.v-panel-title svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--setup-gold);stroke-linejoin:round;overflow:visible;filter:drop-shadow(0 3px 1px #392d2540)}
-.v-settings-title select{opacity:1;cursor:pointer;appearance:none;background:transparent;border:0;color:inherit;font:inherit;text-align:center;text-align-last:center;filter:none;padding:0 12%;z-index:1}.v-settings-title:has(select)>span{visibility:hidden}.v-settings-title select option{color:#303b32;background:#fff8e9}
+.v-settings-title,.v-panel-title{position:relative;display:grid;place-items:center;font-weight:900;text-shadow:0 .045em 0 var(--setup-dark),0 .08em .12em #28170b52}
+.v-settings-title{margin:0;height:88px;font-size:clamp(22px,3vw,42px);color:#fff9ed}
+.v-settings-title svg,.v-panel-title svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--setup-gold);stroke-linejoin:round;overflow:visible;filter:drop-shadow(0 3px 1px #392d2540)}
+.v-settings-title select{position:absolute;inset:0;width:100%;height:100%;fill:var(--setup-gold);stroke-linejoin:round;overflow:visible;opacity:1;cursor:pointer;appearance:none;background:transparent;border:0;color:inherit;font:inherit;text-align:center;text-align-last:center;filter:none;padding:0 12%;z-index:1}.v-settings-title:has(select)>span{visibility:hidden}.v-settings-title select option{color:#303b32;background:#fff8e9}
 .v-settings-title:focus-within{outline:2px solid var(--setup-accent)}
 .v-settings-title span,.v-panel-title span{position:relative;line-height:1.1;text-align:center}
 .zg-title-rim-light{stop-color:var(--setup-light)}.zg-title-rim-mid{stop-color:var(--setup-mid)}
@@ -219,7 +221,8 @@
  .v-settings-backdrop{padding:54px 1.5vw 10px}
  .v-settings{height:calc(100dvh - 64px);padding:0 8px 8px;font-size:13px;--v-heading-control:38px;--v-launch-height:48px}
  .v-settings-heading{height:34px}
- .v-settings-heading-start,.v-settings-heading>.v-action-row{top:-57px;left:-1vw}
+ .v-settings-heading-start,.v-settings-heading>.v-action-row{top:-57px}
+ .v-settings-heading-start{left:-1vw}
  .v-settings-heading>.v-action-row{left:calc(100px - 1vw)}
  .v-settings-heading>div[id]{top:-34px;width:40vw}
  .v-settings-title{height:60px;font-size:clamp(22px,3vw,31px)}
