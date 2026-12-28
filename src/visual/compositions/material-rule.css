@@ -18,6 +18,6 @@
 .v-rule-choices>.v-outline-option{font:inherit;padding:3px 6px}
 .v-rule-chip{max-width:calc(100% - 6px);overflow-wrap:anywhere}
 .v-rule-chip button{cursor:pointer;background:none;padding:0;border:none;font:inherit;color:inherit}
-.v-rule-chip .v-rule-remove{color:white;background:var(--ui-required);font:bold 15px/17px var(--v-font-display)}
+.v-rule-chip .v-rule-remove{position:absolute;top:-7px;right:-5px;border-radius:50%;width:17px;height:17px;color:white;background:var(--ui-required);font:bold 15px/17px var(--v-font-display)}
 .v-exclusions{border-top:1px solid var(--setup-edge);padding-top:4px}
 .v-rule-choices [aria-expanded=true]{border-color:var(--setup-accent);color:var(--setup-ink)}

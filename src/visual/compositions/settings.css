@@ -122,10 +122,11 @@
 .v-center .v-difficulty:last-of-type{order:-1}
 :is(.v-sample-stage,.v-sort-preview):after,.v-settings .challenge:before,.v-selected-subtopics:after{content:"◆";display:block;width:100%;text-align:center;color:var(--setup-mid);font-size:10px;background:linear-gradient(90deg,transparent,var(--setup-edge) 47%,transparent 47% 53%,var(--setup-edge) 53%,transparent) center/100% 1px no-repeat}
 .v-task-catalog{position:absolute;inset:0 1% 0 clamp(12px,var(--catalog-left,3%),22%);z-index:var(--v-layer-popover);display:flex;flex-direction:column;gap:8px;padding:16px;background:var(--ui-setup-paper);border:2px solid var(--ui-frame-dark);border-radius:20px;box-shadow:0 12px 36px #0005,0 0 0 100vmax #241b1030}
-.v-task-path,.v-selected-subtopics{display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-height:25%;overflow:auto}
-.v-selected-subtopics>*,.v-rule-chip,.v-word-chip{background:color-mix(in srgb,var(--ui-accent) 12%,var(--ui-setup-paper));padding:4px 9px;border:1px solid var(--setup-edge);font-size:13px;border-radius:14px;display:inline-block;margin:2px;position:relative}
-.v-selected-subtopics{max-height:none;padding:5px 0}.v-selected-subtopics b,.v-rule-remove{position:absolute;top:-7px;right:-5px;color:white;background:var(--ui-required);border-radius:50%;width:17px;height:17px}
-.v-catalog-heading,.v-catalog-actions{display:flex;align-items:center;justify-content:space-between}
+.v-task-path,.v-selected-subtopics{display:flex;align-items:center;gap:6px;flex-wrap:wrap;overflow:auto}
+.v-task-path{max-height:25%}
+.v-selected-subtopics{padding:5px 0}.v-selected-subtopics b{position:absolute;top:-7px;right:-5px;color:white;background:var(--ui-required);border-radius:50%;width:17px;height:17px}
+.v-catalog-heading,.v-catalog-actions{display:flex;align-items:center}
+.v-catalog-heading{justify-content:space-between}
 .v-catalog-heading button{background:none;border:0;color:inherit;font-size:22px;width:36px;cursor:pointer}
 .v-catalog-actions{justify-content:flex-end;border-top:1px solid var(--setup-edge);padding-top:8px}
 .v-cascade{position:relative;flex:1;min-height:0;border-top:1px solid var(--setup-edge)}

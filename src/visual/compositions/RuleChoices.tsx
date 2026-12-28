@@ -7,7 +7,7 @@ export function RuleHeading({label,add,expanded}:{label:string;add:()=>void;expa
 }
 
 export function RuleChip({label,remove,edit}:{label:string;remove:()=>void;edit?:()=>void}){
- return <span className="v-rule-chip">
+ return <span className="v-rule-chip v-chip--material">
   {edit?<button type="button" onClick={edit}>{label}</button>:label}
   <button type="button" className="v-rule-remove" aria-label={'Убрать '+label} onClick={remove}>×</button>
  </span>
