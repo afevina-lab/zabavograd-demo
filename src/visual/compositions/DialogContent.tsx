@@ -7,6 +7,6 @@ export function DialogContent({title,titleId,description,award,actions,framed=fa
  classNames=visualClasses(classes,classNames);
  return <div className={classNames.root} data-awarded={award!=null}>
   {award!=null&&<div className={classNames.award}>{award}</div>}
-  <div className={['v-dialog-panel',framed?'v-surface--panel':''].filter(Boolean).join(' ')}><div className={classNames.scroll}><h2 id={titleId}>{title}</h2>{description!=null&&<p>{description}</p>}{actions}</div></div>
+  <div className={['v-dialog-panel v-window-frame',framed?'v-surface--panel':''].filter(Boolean).join(' ')}><div className={classNames.scroll}><h2 id={titleId}>{title}</h2>{description!=null&&<p>{description}</p>}{actions}</div></div>
  </div>;
 }

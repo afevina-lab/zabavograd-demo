@@ -1,4 +1,3 @@
-.v-settings,.v-dialog-panel{border:12px solid transparent;border-radius:22px;background:url('/preview/gui-workshop/paper-grain.webp') center/640px padding-box,linear-gradient(var(--setup-paper),var(--setup-paper)) padding-box,url('/preview/gui-workshop/window-wood.webp') center/260px border-box,linear-gradient(140deg,var(--setup-light),var(--setup-mid) 38%,var(--setup-light) 68%,var(--setup-mid)) border-box;background-blend-mode:multiply,normal,soft-light,normal;box-shadow:0 0 0 2px var(--setup-dark),inset 0 0 0 2px var(--setup-dark),0 12px 30px #0004;}
 .v-settings-backdrop{position:fixed;inset:0;z-index:var(--v-layer-dialog);display:grid;place-items:center;background:linear-gradient(#fff9e536,#fff9e536),var(--v-oriented-stage,var(--zg-stage-image)) center/cover var(--zg-stage-fill);padding:clamp(64px,10.5dvh,90px) 3vw 2.5dvh}
 .v-settings{--v-launch-height:54px;--setup-track-size:14px;--setup-thumb-size:22px;--ui-setup-paper:var(--setup-paper);--ui-text:var(--setup-ink);--ui-accent:var(--setup-accent);--ui-frame-dark:var(--setup-dark);--ui-inner-edge:var(--setup-edge);--ui-deep:var(--setup-deep);--ui-paper:var(--setup-paper);position:relative;width:min(var(--v-settings-width),100%);height:min(1050px,calc(97.5dvh - clamp(64px,10.5dvh,90px)));min-width:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;padding:0 clamp(10px,1vw,22px) 24px;color:var(--setup-ink);font:650 15px/1.35 var(--v-font-display)}
 .v-settings-heading,.v-action-row,.v-settings-heading-start{display:flex;align-items:center;gap:8px}
@@ -218,7 +217,7 @@
 }
 @media(min-width:781px) and (max-height:670px){
  .v-settings-backdrop{padding:54px 1.5vw 10px}
- .v-settings,.v-dialog-panel{border-width:8px}.v-settings{height:calc(100dvh - 64px);padding:0 8px 8px;font-size:13px;--v-heading-control:38px;--v-launch-height:48px}
+ .v-settings{height:calc(100dvh - 64px);padding:0 8px 8px;font-size:13px;--v-heading-control:38px;--v-launch-height:48px}
  .v-settings-heading{height:34px}
  .v-settings-heading-start,.v-settings-heading>.v-action-row{top:-57px;left:-1vw}
  .v-settings-heading>.v-action-row{left:calc(100px - 1vw)}
@@ -255,7 +254,7 @@
 }
 @media(max-width:780px){
 .v-settings-backdrop{padding:32px 5px 5px}
-.v-settings,.v-dialog-panel{border-width:6px}.v-settings{height:calc(100dvh - 38px);padding:0 6px 6px;--v-launch-min-width:0px}
+.v-settings{height:calc(100dvh - 38px);padding:0 6px 6px;--v-launch-min-width:0px}
 .v-settings-heading{height:36px;margin-top:0}
 .v-settings-heading-start{left:0;top:-23px}.v-settings-heading>.v-action-row{right:0;left:auto;top:-23px}
 .v-settings-appearance{display:block}.v-stage-panel{display:block;padding:14px 0;border-inline:0;border-block:1px solid var(--setup-edge)}.v-sample{height:min(62vw,270px)}.v-sort-scene{gap:5px}.v-sort-tray{padding:4px}.v-settings-appearance .v-panel{margin-top:42px}

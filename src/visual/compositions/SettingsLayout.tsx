@@ -198,7 +198,7 @@ export function SettingsLayout({title,conditionTarget,materialLearning,clearTask
  };
  const materialScale=album&&(!manualWords||route==='eye')&&!(route==='domino'&&album.standalone)&&<fieldset className="v-difficulty">{album.materialFallback&&<div role="status" className="v-material-difficulty-notice">Из-за недостатка материала добавлены слова более высокой сложности</div>}{manualWords&&route==='eye'&&<small>Для автоподбора. Выбранные вручную слова сохранятся.</small>}<QuantitySlider sliderOnly label="Сложность материала" value={album.material} min={1} max={6} valueText={MATERIAL_DIFFICULTY_LABELS[album.material-1]} onChange={n=>album.chooseMaterial(n as MaterialDifficulty)}/></fieldset>;
  return <div className="v-settings-backdrop" onKeyDown={e=>{if(e.key==='Escape'&&catalog){dismiss();trigger.current?.focus()}}}>
- <section className="v-settings" role="dialog" aria-modal="true" aria-labelledby={titleId} data-settings-game={route}>
+ <section className="v-settings v-window-frame" role="dialog" aria-modal="true" aria-labelledby={titleId} data-settings-game={route}>
  <RestorePrompt/>
  <header className="v-settings-heading">
  <div className="v-settings-heading-start">{headerActions}{headerLeading}</div>
