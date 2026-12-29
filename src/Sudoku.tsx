@@ -95,10 +95,11 @@ const {words:library,omit,restore}=useMaterialOmissions(allWords,learning);
  function reset(){setStarted(false);setPaused(false);setComplete(false);setPuzzle(null);setSelectedCell(null);setHintCell(null);setHoveredCell(null);setConflicts([]);setNotice('');}
  const backdrop=useMemo(()=>{
   const scene=THEMES[theme].scene;
-  if(!scene.background||(theme!=='neutral'&&!scene.season))return;
+  if(!scene.background||(theme!=='neutral'&&theme!=='space'&&!scene.season))return;
   const base=import.meta.env.BASE_URL;
   return {src:assetUrl(scene.background,base),fill:parseInt(scene.fill.slice(1),16),
    driftMs:scene.motion==='drift'?MOTION.backgroundDriftMs:0,season:scene.season,
+   space:theme==='space'?{...scene.effects,sprites:scene.sprites.map(sprite=>({...sprite,src:assetUrl(sprite.src,base)}))}:undefined,
    portraitSrc:scene.portraitBackground?assetUrl(scene.portraitBackground,base):undefined};
  },[theme]);
  const runtime=usePlayScene("sudoku",limits.advance);

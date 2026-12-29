@@ -8,9 +8,10 @@ import {createSceneCardMotion} from './sceneCardMotion.ts';
 import {createSceneCardDrag,type BeginSceneCardDrag,type LiftSceneCard} from './sceneCardDrag.ts';
 
 import {PORTRAIT_SCENE_QUERY,renderSeasonalScenery} from '../design-system/SeasonalScenery.tsx';
+import {mountSpaceScenery,type SpaceScenery} from './spaceScenery.ts';
 import type {ForestSeason} from '../design-system/themes.ts';
 
-type PlayBackdrop={src:string;fill:number;driftMs:number;portraitSrc?:string;season?:ForestSeason};
+type PlayBackdrop={src:string;fill:number;driftMs:number;portraitSrc?:string;season?:ForestSeason;space?:SpaceScenery};
 
 type BoardPainter=(graphics:GameObjects.Graphics,color:(token:string)=>number,radius:number,pulse:number,border:number)=>void;
 
@@ -217,6 +218,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
       loadPicture();
       if(drift)this.tweens.add({targets:position,progress:1,duration:backdrop.driftMs/2,
        ease:'Sine.easeInOut',yoyo:true,repeat:-1,onUpdate:fitPicture});
+      if(backdrop.space)mountSpaceScenery(this,backdrop.space,loadArtwork);
       if(backdrop.season){
        const texture=this.textures.createCanvas('seasonal-scenery',1,1);
        const scenery=texture&&renderSeasonalScenery(texture.getCanvas(),backdrop.season,portrait);

@@ -4,9 +4,9 @@ const root=path.resolve(__dirname,'..'),source=path.join(root,'src');
 const domain=new Set(['material-types.ts','material-policy.ts','material-selection.ts','model.ts','learning.ts','reading.ts','sorting.ts','transformations.ts','counting.ts']);
 const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):/\.tsx?$/.test(e.name)?[path.join(dir,e.name)]:[]);
 const graph=new Map();
-// These scene adapters bind Phaser to the DOM. Board geometry and the other
+// These adapters render Phaser scenes or bind them to the DOM. Board geometry and the other
 // plain TypeScript modules in phaser/ still follow the domain rules.
-const sceneAdapters=new Set(['phaser/sceneCardDrag.ts','phaser/sceneCardMotion.ts']);
+const sceneAdapters=new Set(['phaser/sceneCardDrag.ts','phaser/sceneCardMotion.ts','phaser/spaceScenery.ts']);
 // Browser-facing adapters (including saved material sets in localStorage) are not pure domain modules.
 // New plain TypeScript modules are domain code unless explicitly assigned to an adapter layer.
 for(const file of walk(source)){
