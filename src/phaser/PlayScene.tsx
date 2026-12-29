@@ -168,7 +168,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
       const background=this.add.graphics();
       const label=this.add.text(0,0,text,{fontFamily:styles.fontFamily||styles.getPropertyValue('--v-font-display').trim(),
        fontStyle:styles.fontWeight||styles.getPropertyValue('--v-reading-weight').trim(),
-       fontSize:styles.fontSize,align:'center',color:styles.color||'#1e2b38',wordWrap:{width:1,useAdvancedWrap:true}}).setOrigin(.5);
+       fontSize:styles.fontSize,align:'center',color:styles.color||'#1e2b38',wordWrap:{width:Math.max(32,element.clientWidth||320),useAdvancedWrap:true}}).setOrigin(.5);
       layer.add([background,label]);
       const radius=Math.max(0,parseFloat(styles.borderRadius)||0);
       const paddingX=(parseFloat(styles.paddingLeft)||0)+(parseFloat(styles.paddingRight)||0);
