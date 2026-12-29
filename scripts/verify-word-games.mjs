@@ -180,13 +180,34 @@ export async function verifyWordGames(api){
    assert(await evaluate('document.activeElement==='+target),'Sudoku cell must be keyboard focusable');
    // Chromium synthesizes the native button click from Enter's character event.
    const enter={key:'Enter',code:'Enter',windowsVirtualKeyCode:13};
-   await cmd('Input.dispatchKeyEvent',{type:'keyDown',...enter,text:'\r',unmodifiedText:'\r'});
-   await cmd('Input.dispatchKeyEvent',{type:'keyUp',...enter});
+   const pressEnter=async()=>{
+    await cmd('Input.dispatchKeyEvent',{type:'keyDown',...enter,text:'\r',unmodifiedText:'\r'});
+    await cmd('Input.dispatchKeyEvent',{type:'keyUp',...enter});
+   };
+   await pressEnter();
    await until(target+".getAttribute('aria-selected')==='true'");
    await evaluate("document.querySelector("+JSON.stringify(choice(move.wrong))+").focus()");
-   await cmd('Input.dispatchKeyEvent',{type:'keyDown',...enter,text:'\r',unmodifiedText:'\r'});
-   await cmd('Input.dispatchKeyEvent',{type:'keyUp',...enter});
+   await pressEnter();
    await until(target+".classList.contains('has-conflict')");
+   const checkCenter=await evaluate(`(()=>{
+    const rect=document.querySelector('.sudoku-check').getBoundingClientRect();
+    return {x:rect.x+rect.width/2,y:rect.y+rect.height/2};
+   })()`);
+   const checkIcon=await traceCanvasCard(api,'sudoku',checkCenter);
+   await checkIcon.stop();
+   for(const label of ['Очистить клетку','Проверить заполненные клетки']){
+    const action='document.querySelector('+JSON.stringify('.sudoku-palette button[aria-label='+JSON.stringify(label)+']')+')';
+    assert(await evaluate(`(()=>{
+     const button=${action};
+     button.focus();
+     return document.activeElement===button
+      && getComputedStyle(button).backgroundColor==='rgba(0, 0, 0, 0)'
+      && getComputedStyle(button.firstElementChild).visibility==='hidden';
+    })()`),label+' must retain keyboard focus and leave painting to the scene');
+    await pressEnter();
+    if(label==='Очистить клетку')await until("!"+target+".classList.contains('has-conflict')");
+   }
+   await until("document.querySelector('.sudoku-notice').textContent.includes('Все заполненные клетки верны')");
    await drag(api,choice(move.valid),empty,'sudoku');
    await until("!"+target+".classList.contains('has-conflict')&&"+target+".getAttribute('aria-label').endsWith("+JSON.stringify(', '+move.valid.replace(/^Вставить /,''))+")");
    const repeat="document.querySelector('.overlay button[aria-label=\"Ещё раз\"]')";

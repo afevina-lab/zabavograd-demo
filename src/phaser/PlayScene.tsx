@@ -12,7 +12,7 @@ type BoardPainter=(graphics:GameObjects.Graphics,color:(token:string)=>number,ra
 type BoardRect={left:number;top:number;width:number;height:number};
 type BoardLabel=BoardRect&{text:string;color?:string};
 type BoardArtwork=BoardRect&{image:ImageVariant;fallback:string};
-type PaletteFace={text:string;image?:ImageVariant};
+type PaletteFace={text:string;image?:ImageVariant;action?:true;icon?:string};
 
 export type PlayRuntime={
  key:string;
@@ -221,16 +221,41 @@ export function PlayScene({runtime,children}:{runtime:PlayRuntime;children:React
      runtime.placePalette=(element,faces)=>{
       const maskShape=this.make.graphics({},false);
       const mask=maskShape.createGeometryMask();
-      const buttons=Array.from(element.querySelectorAll<HTMLButtonElement>('[data-palette-card]'));
+      const buttons=Array.from(element.querySelectorAll<HTMLButtonElement>('[data-palette-card],[data-palette-action]'));
       let active=true;
+      const iconTexture=(src:string,color:string,source:HTMLImageElement)=>{
+       const key=src+':'+color;
+       if(this.textures.exists(key))return key;
+       const texture=this.textures.createCanvas(key,source.naturalWidth*3,source.naturalHeight*3);
+       if(!texture)return undefined;
+       const ctx=texture.getContext();
+       ctx.drawImage(source,0,0,texture.width,texture.height);
+       ctx.globalCompositeOperation='source-in';
+       ctx.fillStyle=color;
+       ctx.fillRect(0,0,texture.width,texture.height);
+       texture.refresh();
+       return key;
+      };
       const views=buttons.map((button,index)=>{
        const face=faces[index],styles=getComputedStyle(button);
        const layer=this.add.container().setDepth(1).setMask(mask);
        const background=this.add.graphics();
        const label=makeLabel(0,0,face.text,styles);
+       if(face.action)label.setFontFamily(styles.fontFamily).setFontStyle(styles.fontWeight);
        layer.add([background,label]);
-       const view={button,styles,layer,background,label,art:undefined as GameObjects.Image|undefined,held:false};
-       if(face.image){
+       const iconSlot=face.icon?button.querySelector<HTMLElement>('.garden-icon'):null;
+       const view={button,face,iconSlot,styles,layer,background,label,art:undefined as GameObjects.Image|undefined,held:false};
+       if(face.icon){
+        const src=face.icon;
+        void loadArtwork(src).then(source=>{
+         if(!active||disposed||!source)return;
+         const texture=iconTexture(src,styles.color,source);
+         if(!texture)return;
+         view.art=this.add.image(0,0,texture).setOrigin(.5);
+         layer.add(view.art);
+         align();
+        });
+       }else if(face.image){
         const image=face.image,src=artworkSource(image);
         void loadArtwork(src).then(source=>{
          if(!active||disposed||!source)return;
@@ -250,29 +275,41 @@ export function PlayScene({runtime,children}:{runtime:PlayRuntime;children:React
        const end=toBoard(rect.left+element.clientLeft+element.clientWidth,rect.top+element.clientTop+element.clientHeight);
        maskShape.clear().fillStyle(0xffffff).fillRect(start.x,start.y,end.x-start.x,end.y-start.y);
        for(const view of views){
-        const {button,styles,layer,background,label,art,held}=view;
+        const {button,face,iconSlot,styles,layer,background,label,art,held}=view;
         const rect=button.getBoundingClientRect();
         const start=toBoard(rect.left,rect.top),end=toBoard(rect.right,rect.bottom);
         const width=end.x-start.x,height=end.y-start.y;
         if(!held)layer.setPosition(start.x,start.y);
         layer.setAlpha(button.disabled ? .78 : 1);
-        const token=styles.getPropertyValue('--ui-paper').trim();
-        const paper=/^#[0-9a-f]{6}$/i.test(token)?parseInt(token.slice(1),16):0xfffdf6;
-        const accent=styles.getPropertyValue('--ui-accent').trim();
+        const color=(token:string,fallback:number)=>{
+         const hex=styles.getPropertyValue(token).trim();
+         return /^#[0-9a-f]{6}$/i.test(hex)?parseInt(hex.slice(1),16):fallback;
+        };
+        const paper=color('--ui-paper',0xfffdf6);
+        const outline=color('--ui-outline',0x635b4a);
+        const fill=face.icon?color('--ui-deep',outline):paper;
         const radius=parseFloat(styles.borderTopLeftRadius)||0;
         const border=held?0:button.clientLeft;
-        background.clear().fillStyle(paper).fillRoundedRect(border,border,width-2*border,height-2*border,radius);
-        if(!held&&!button.disabled&&button.matches(':hover')&&/^#[0-9a-f]{6}$/i.test(accent))
-         background.fillStyle(parseInt(accent.slice(1),16),.18)
-          .fillRoundedRect(border,border,width-2*border,height-2*border,radius);
-        if(art)art.setPosition(width/2,height/2).setScale(Math.min((width-8)/art.width,(height-8)/art.height));
+        const insetRadius=face.action?Math.max(0,radius-border):radius;
+        background.clear();
+        if(face.action)background.fillStyle(face.icon?fill:outline).fillRoundedRect(0,0,width,height,radius);
+        background.fillStyle(fill).fillRoundedRect(border,border,width-2*border,height-2*border,insetRadius);
+        if(!held&&!button.disabled&&button.matches(':hover'))
+         background.fillStyle(face.icon?0xffffff:color('--ui-accent',paper),face.icon ? .08 : .18)
+          .fillRoundedRect(border,border,width-2*border,height-2*border,insetRadius);
+        if(art&&iconSlot){
+         const slot=iconSlot.getBoundingClientRect();
+         const topLeft=toBoard(slot.left,slot.top),bottomRight=toBoard(slot.right,slot.bottom);
+         art.setPosition(width/2,height/2).setScale(Math.min((bottomRight.x-topLeft.x)/art.width,(bottomRight.y-topLeft.y)/art.height));
+        }
+        else if(art)art.setPosition(width/2,height/2).setScale(Math.min((width-8)/art.width,(height-8)/art.height));
         else {
          label.setPosition(width/2,height/2);
          fitLabel(label,Math.max(1,width-8),Math.max(1,height-8),Math.floor(parseFloat(styles.fontSize)));
         }
        }
       };
-      for(const view of views)paletteDrags.set(view.button,()=>{
+      for(const view of views.filter(({face})=>!face.action))paletteDrags.set(view.button,()=>{
        if(!active)return;
        view.held=true;
        view.layer.clearMask().setDepth(10);
@@ -284,7 +321,11 @@ export function PlayScene({runtime,children}:{runtime:PlayRuntime;children:React
       });
       const observer=new ResizeObserver(align);
       observer.observe(element);
-      for(const {button} of views)observer.observe(button);
+      const disabled=new MutationObserver(align);
+      for(const {button} of views){
+       observer.observe(button);
+       disabled.observe(button,{attributes:true,attributeFilter:['disabled']});
+      }
       this.scale.on('resize',align);
       element.addEventListener('scroll',align);
       element.addEventListener('pointerover',align);
@@ -294,6 +335,7 @@ export function PlayScene({runtime,children}:{runtime:PlayRuntime;children:React
       return ()=>{
        active=false;
        observer.disconnect();
+       disabled.disconnect();
        this.scale.off('resize',align);
        element.removeEventListener('scroll',align);
        element.removeEventListener('pointerover',align);

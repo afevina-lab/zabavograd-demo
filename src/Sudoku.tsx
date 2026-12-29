@@ -30,6 +30,7 @@ import {GameToolbar} from './GameToolbar.tsx';
 import {GameDialog} from './design-system/GameDialog.tsx';
 import {Scenery} from './design-system/Scenery.tsx';
 import {IconButton} from './visual/primitives/Buttons.tsx';
+import {iconSource} from './visual/primitives/Icon.tsx';
 import {AnswerButton} from './visual/primitives/AnswerButton.tsx';
 import {useTheme} from './design-system/useTheme.ts';
 import {useGameViewport,enterGameViewport} from './design-system/useGameViewport.ts';
@@ -152,7 +153,11 @@ const {words:library,omit,restore}=useMaterialOmissions(allWords,learning);
  const [palette,setPalette]=useState<HTMLDivElement|null>(null);
  useLayoutEffect(()=>{
   if(!palette)return;
-  return runtime.placePalette?.(palette,faces.map(face=>({text:face.text.text,image:face.image})));
+  return runtime.placePalette?.(palette,[
+   ...faces.map(face=>({text:face.text.text,image:face.image})),
+   {text:'Очистить',action:true},
+   {text:'',action:true,icon:iconSource('Check')}
+  ]);
  },[runtime,palette,faces,theme,blocked,notice]);
  const drag=useCardDrag(blocked);
  function place(index:number,cell=selectedCell){
@@ -208,7 +213,7 @@ const {words:library,omit,restore}=useMaterialOmissions(allWords,learning);
    </button>}))}
   </div><div ref={setPalette} className="sudoku-palette" role="group" aria-label="Выбери элемент для клетки">{selected.map((word,index)=><button type="button" key={word.id} className="sudoku-choice" data-palette-card {...(!faces[index]?.image&&faces[index]?materialFaceAttributes(displayDescriptor(faces[index].text)):undefined)} onPointerDown={event=>drag.begin(event,'[data-sudoku-target]',target=>{
    const [r,c]=target.dataset.sudokuTarget!.split('-').map(Number);runtime.dispatch?.(()=>place(index,[r,c]));
-  },runtime.beginCardDrag,target=>setDropCell(target?.dataset.sudokuTarget??null))} draggable={false} onClick={()=>{if(!drag.suppressClick()){if(selectedCell)runtime.dispatch?.(()=>place(index));else setNotice('Выбери клетку или перетащи в неё элемент.')}}} disabled={blocked} aria-label={`Вставить ${word.label}`}>{!faces[index]?.image&&<span className="sudoku-symbol-text" aria-hidden="true">{faces[index]?.text.text}</span>}</button>)}<button type="button" className="sudoku-clear" onClick={clearCell} disabled={!selectedCell||blocked} aria-label="Очистить клетку">Очистить</button><AnswerButton answer="positive" className="sudoku-check" label="Проверить заполненные клетки" onClick={check} disabled={blocked}/></div></div></PlayScene>{(paused||complete||limits.lost)&&<GameDialog title={limits.lost||(complete?'Судоку готово!':'Небольшая пауза')} description={limits.lost?'Попробуй ещё раз.':complete?'Все элементы расставлены верно. Отличная работа!':'Поле подождёт, пока ты отдыхаешь.'} stars={complete?3:undefined} onSettings={reset} onNew={fresh} onRepeat={complete||limits.lost?begin:undefined} onContinue={!complete&&!limits.lost?()=>setPaused(false):undefined}/>}</div></main>}
+  },runtime.beginCardDrag,target=>setDropCell(target?.dataset.sudokuTarget??null))} draggable={false} onClick={()=>{if(!drag.suppressClick()){if(selectedCell)runtime.dispatch?.(()=>place(index));else setNotice('Выбери клетку или перетащи в неё элемент.')}}} disabled={blocked} aria-label={`Вставить ${word.label}`}>{!faces[index]?.image&&<span className="sudoku-symbol-text" aria-hidden="true">{faces[index]?.text.text}</span>}</button>)}<button type="button" className="sudoku-clear" data-palette-action onClick={clearCell} disabled={!selectedCell||blocked} aria-label="Очистить клетку"><span aria-hidden="true">Очистить</span></button><AnswerButton answer="positive" className="sudoku-check" data-palette-action label="Проверить заполненные клетки" onClick={check} disabled={blocked}/></div></div></PlayScene>{(paused||complete||limits.lost)&&<GameDialog title={limits.lost||(complete?'Судоку готово!':'Небольшая пауза')} description={limits.lost?'Попробуй ещё раз.':complete?'Все элементы расставлены верно. Отличная работа!':'Поле подождёт, пока ты отдыхаешь.'} stars={complete?3:undefined} onSettings={reset} onNew={fresh} onRepeat={complete||limits.lost?begin:undefined} onContinue={!complete&&!limits.lost?()=>setPaused(false):undefined}/>}</div></main>}
  </div>;
 }
 function errorMessage(error:string,librarySize:number,selected:number,required:number,pictures:boolean,mode:Learning['mode']){

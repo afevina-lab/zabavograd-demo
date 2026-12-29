@@ -6,8 +6,9 @@ const iconFiles:Record<string,string> = {
  X:'cross.svg',Check:'tick.svg',Sight:'expand.svg',Return1:'refresh.svg',Shuffle:'shuffle.svg',Pencil:'pencil.svg',
  Sound:'volume.svg',SoundOff:'mute.svg',Heart:'heart.svg'
 };
+export const iconSource=(name:string)=>import.meta.env.BASE_URL+'assets/icons-new/'+(iconFiles[name]||'star.svg');
 export function Icon({name}:{name:string}){
  if(name==='Heart'||name==='Star')return <img className="garden-icon garden-art-icon" aria-hidden="true" alt="" src={import.meta.env.BASE_URL+'assets/rewards/'+(name==='Heart'?'heart':'star')+'.webp'}/>;
- const src=import.meta.env.BASE_URL+'assets/icons-new/'+(iconFiles[name]||'star.svg');
+ const src=iconSource(name);
  return <span className="garden-icon" aria-hidden="true" style={{maskImage:`url("${src}")`,WebkitMaskImage:`url("${src}")`}}/>;
 }
