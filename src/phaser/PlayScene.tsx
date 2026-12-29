@@ -32,6 +32,7 @@ export type PlayRuntime={
  placePalette?:(element:HTMLElement,faces:PaletteFace[])=>()=>void;
  placeBoardArtwork?:(element:HTMLElement,artwork:BoardArtwork[])=>()=>void;
  placeBoardLabels?:(element:HTMLElement,labels:BoardLabel[])=>()=>void;
+ placeBoardNotice?:(element:HTMLElement,text:string)=>()=>void;
  paintBoard?:(element:HTMLElement,paint:BoardPainter,pulse?:boolean)=>()=>void;
 };
 export function usePlayScene(key:string,frame:(ms:number)=>void=()=>{}){
@@ -140,6 +141,13 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
       item.updateText();
       item.setScale(Math.min(1,width/Math.max(1,item.width),height/Math.max(1,item.height)));
      };
+     const cssColor=(value:string,fallback:number)=>{
+      const match=value.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);
+      if(match)return (Number(match[1])<<16)|(Number(match[2])<<8)|Number(match[3]);
+      const hex=value.trim().replace('#','');
+      if(/^[0-9a-f]{6}$/i.test(hex))return Number.parseInt(hex,16);
+      return fallback;
+     };
      runtime.placeBoardLabels=(element,labels)=>{
       const layer=this.add.container().setDepth(1);
       const styles=getComputedStyle(element);
@@ -154,6 +162,40 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
        const fontSize=Math.max(1,Math.floor(parseFloat(styles.fontSize)));
        for(const {item,width,height} of texts)fitLabel(item,width,height,fontSize);
       };
+     runtime.placeBoardNotice=(element,text)=>{
+      const layer=this.add.container().setDepth(2);
+      const styles=getComputedStyle(element);
+      const background=this.add.graphics();
+      const label=this.add.text(0,0,text,{fontFamily:styles.fontFamily||styles.getPropertyValue('--v-font-display').trim(),
+       fontStyle:styles.fontWeight||styles.getPropertyValue('--v-reading-weight').trim(),
+       fontSize:styles.fontSize,align:'center',color:styles.color||'#1e2b38',wordWrap:{width:1,useAdvancedWrap:true}}).setOrigin(.5);
+      layer.add([background,label]);
+      const radius=Math.max(0,parseFloat(styles.borderRadius)||0);
+      const paddingX=(parseFloat(styles.paddingLeft)||0)+(parseFloat(styles.paddingRight)||0);
+      const paddingY=(parseFloat(styles.paddingTop)||0)+(parseFloat(styles.paddingBottom)||0);
+      const align=()=>{
+       const rect=element.getBoundingClientRect();
+       const origin=toBoard(rect.left,rect.top);
+       const width=Math.max(1,rect.width),height=Math.max(1,rect.height);
+       layer.setPosition(origin.x+element.clientLeft,origin.y+element.clientTop);
+       background.clear().fillStyle(cssColor(styles.backgroundColor,0xffffff),.86).fillRoundedRect(0,0,width,height,radius);
+       label.setPosition(width/2,height/2).setWordWrapWidth(Math.max(1,width-paddingX),false).setText(text);
+       label.setScale(Math.min(1,Math.max(1,width-paddingX)/Math.max(1,label.width),Math.max(1,height-paddingY)/Math.max(1,label.height)));
+      };
+      const previous={color:element.style.color,background:element.style.background};
+      element.style.color='transparent';
+      element.style.background='transparent';
+      this.scale.on('resize',align);
+      document.fonts.addEventListener('loadingdone',align);
+      align();
+      return ()=>{
+       this.scale.off('resize',align);
+       document.fonts.removeEventListener('loadingdone',align);
+       element.style.color=previous.color;
+       element.style.background=previous.background;
+       layer.destroy();
+      };
+     };
       this.scale.on('resize',align);
       document.fonts.addEventListener('loadingdone',align);
       align();
@@ -495,7 +537,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
    game=new Game({type:CANVAS,parent:el,width:Math.max(1,el.clientWidth),height:Math.max(1,el.clientHeight),
     transparent:true,scale:{mode:Scale.RESIZE},dom:{createContainer:true},audio:{noAudio:true},scene:[new Board()]});
   });
-  return ()=>{disposed=true;runtime.dispatch=null;runtime.schedule=undefined;runtime.beginCardDrag=undefined;runtime.refreshCardLayout=undefined;runtime.paintBoard=undefined;runtime.placeBoardLabels=undefined;runtime.placeBoardArtwork=undefined;runtime.placePalette=undefined;game?.destroy(true)};
+  return ()=>{disposed=true;runtime.dispatch=null;runtime.schedule=undefined;runtime.beginCardDrag=undefined;runtime.refreshCardLayout=undefined;runtime.paintBoard=undefined;runtime.placeBoardLabels=undefined;runtime.placeBoardNotice=undefined;runtime.placeBoardArtwork=undefined;runtime.placePalette=undefined;game?.destroy(true)};
  },[runtime,backdrop]);
  return <div ref={host} className="zg-play-scene" data-play-scene={runtime.key}>{root&&createPortal(children,root)}</div>;
 }
