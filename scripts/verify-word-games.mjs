@@ -1,5 +1,47 @@
 import {setDifficulty,initialSettings} from './browser-game-setup.mjs';
 import assert from 'node:assert/strict';
+async function traceCanvasCard(api,scene,source){
+ const host=JSON.stringify(`[data-play-scene=${scene}] canvas`);
+ await api.evaluate(`(()=>{
+  const canvas=document.querySelector(${host}),ctx=canvas.getContext('2d'),draw=ctx.drawImage;
+  const source=${JSON.stringify(source)};
+  let tracked,original,current,returning=false,restored=false;
+  const near=(a,b)=>Math.abs(a.x-b.x)<3&&Math.abs(a.y-b.y)<3;
+  const sameSize=(a,b)=>Math.abs(a.width-b.width)<2&&Math.abs(a.height-b.height)<2;
+  ctx.drawImage=function(image,...args){
+   const result=draw.call(this,image,...args);
+   if(!returning&&tracked&&image!==tracked)return result;
+   // Phaser passes the source frame, then the destination rectangle.
+   if(args.length!==8)return result;
+   const [x,y,width,height]=args.slice(4),matrix=this.getTransform(),box=canvas.getBoundingClientRect();
+   const sx=box.width/canvas.width,sy=box.height/canvas.height;
+   const center=matrix.transformPoint({x:x+width/2,y:y+height/2});
+   const size={width:Math.abs(matrix.a*width)*sx,height:Math.abs(matrix.d*height)*sy};
+   const bounds={x:box.left+center.x*sx,y:box.top+center.y*sy,...size};
+   if(!tracked&&near(bounds,source)&&size.width>0&&size.height>0){
+    tracked=image;original=bounds;
+   }
+   if(image===tracked)current=bounds;
+   if(returning&&near(bounds,source)&&sameSize(bounds,original))restored=true;
+   return result;
+  };
+  window.sudokuDragProbe={
+   ready:()=>!!original,
+   at:(x,y)=>!!current&&near(current,{x,y})&&sameSize(current,original),
+   expectReturn:()=>{returning=true},
+   restored:()=>restored,
+   stop:()=>{ctx.drawImage=draw;delete window.sudokuDragProbe}
+  };
+ })()`);
+ await api.until('window.sudokuDragProbe.ready()');
+ return {
+  at:({x,y})=>api.until(`window.sudokuDragProbe.at(${x},${y})`),
+  expectReturn:()=>api.evaluate('window.sudokuDragProbe.expectReturn()'),
+  restored:()=>api.until('window.sudokuDragProbe.restored()'),
+  stop:()=>api.evaluate('window.sudokuDragProbe?.stop()')
+ };
+}
+
 async function drag(api,from,to,scene){
  await api.evaluate('document.fonts.ready.then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))');
  const point=selector=>api.evaluate("(()=>{const b=document.querySelector("+JSON.stringify(selector)+").getBoundingClientRect();return {x:b.x+b.width/2,y:b.y+b.height/2}})()");
@@ -7,13 +49,21 @@ async function drag(api,from,to,scene){
  const hit=p=>api.evaluate("(()=>{const e=document.elementFromPoint("+p.x+","+p.y+");return [e?.tagName,e?.className?.toString(),e?.closest('button')?.className,e?.closest('[data-sudoku-target]')?.dataset.sudokuTarget]})()");
  console.log('Drag start, end',a,await hit(a),b,await hit(b));
  const mouse=(type,pos,buttons)=>api.cmd('Input.dispatchMouseEvent',{type,...pos,buttons,button:'left',clickCount:1});
- await mouse('mousePressed',a,1);
- for(let i=1;i<=8;i++)await mouse('mouseMoved',{x:a.x+(b.x-a.x)*i/8,y:a.y+(b.y-a.y)*i/8},1);
- console.log('Drag target',await hit(b),await api.evaluate("document.querySelector('[data-scene-drag-card]')?.className"));
- const floating="document.querySelector("+JSON.stringify("[data-play-scene="+scene+"] [data-scene-drag-card]")+")";
- if(scene)await api.until("(()=>{const e="+floating+";if(!e)return false;const r=e.getBoundingClientRect();return Math.abs(r.x+r.width/2-"+b.x+")<3&&Math.abs(r.y+r.height/2-"+b.y+")<3})()");
- await mouse('mouseReleased',b,0);
- if(scene)await api.until('!'+floating);
+ const trace=scene==='sudoku'?await traceCanvasCard(api,scene,a):null;
+ try{
+  await mouse('mousePressed',a,1);
+  for(let i=1;i<=8;i++)await mouse('mouseMoved',{x:a.x+(b.x-a.x)*i/8,y:a.y+(b.y-a.y)*i/8},1);
+  console.log('Drag target',await hit(b),await api.evaluate("document.querySelector('[data-scene-drag-card]')?.className"));
+  const floating="document.querySelector("+JSON.stringify("[data-play-scene="+scene+"] [data-scene-drag-card]")+")";
+  if(trace)await trace.at(b);
+  else if(scene)await api.until("(()=>{const e="+floating+";if(!e)return false;const r=e.getBoundingClientRect();return Math.abs(r.x+r.width/2-"+b.x+")<3&&Math.abs(r.y+r.height/2-"+b.y+")<3})()");
+  if(trace)await trace.expectReturn();
+  await mouse('mouseReleased',b,0);
+  if(trace)await trace.restored();
+  else if(scene)await api.until('!'+floating);
+ }finally{
+  await trace?.stop();
+ }
 }
 async function chooseSample(api,label,kind='lexical'){
  const {cmd,evaluate,until}=api;
