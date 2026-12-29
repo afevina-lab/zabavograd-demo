@@ -32,17 +32,25 @@ const placedCardLimit=useCallback((width:number,height:number)=>sortingPlacedCar
 function card(item:SortItem){const w=item.word,v=w.variants?.[0];return <CardButton surface={surfaceForWord(w,pictures&&!!v)} feedback={wrong.includes(w.id)||verdict[w.id]===false?"wrong":verdict[w.id]===true?"correct":"idle"} aria-pressed={selected===w.id} data-motion-id={w.id} data-palette-card data-palette-id={w.id} key={w.id} draggable={false} onPointerDown={e=>drag.begin(e,'[data-sort-group]',target=>place(w.id,Number(target.dataset.sortGroup)),controller.runtime.beginCardDrag)} onClick={e=>{e.stopPropagation();if(drag.suppressClick())return;if(placements[w.id]!==undefined){setPlacements(p=>{const n={...p};delete n[w.id];return n})}else setSelected(w.id)}} disabled={paused||!!result||checking} aria-label={w.label} className={'sort-card '+(pictures&&captions?'has-caption ':'')+(selected===w.id?'chosen ':'')+(wrong.includes(w.id)?'sort-wrong':'')+(verdict[w.id]===true?' verdict-good':verdict[w.id]===false?' verdict-bad':'')}>{w.exercise?<ExerciseFace word={w}/>:pictures&&v?<CardArtwork image={v} label={w.label}/>:<FitCopy game>{readingLabel(w.label,groups[item.accepted[0]]?.learning||initialLearning)}</FitCopy>}{pictures&&captions&&<small><CaptionText>{readingLabel(w.label,groups[item.accepted[0]]?.learning||initialLearning)}</CaptionText></small>}</CardButton>}
 useLayoutEffect(()=>{
  const boardElement=root.current?.querySelector<HTMLDivElement>('.v-sorting-board');
- if(!boardElement||!controller.runtime.placePalette)return;
+ if(!boardElement)return;
+ let cancelled=false;
+ let removePalette:(()=>void)|undefined;
+ let removeFeedback:(()=>void)|undefined;
+ const install=()=>{
+  if(cancelled)return;
+  if(!controller.runtime.placePalette){requestAnimationFrame(install);return;}
  boardElement.dataset.phaserOwned='true';
  const buttons=Array.from(boardElement.querySelectorAll<HTMLButtonElement>('[data-palette-card]'));
  const byId=new Map(items.map(item=>[item.word.id,item.word]));
  const faces=buttons.map(button=>{const word=byId.get(button.dataset.paletteId||'');return {text:word?.label||button.getAttribute('aria-label')||'',image:pictures?word?.variants?.[0]:undefined}});
- const removePalette=controller.runtime.placePalette(boardElement,faces);
- const removeFeedback=controller.runtime.paintBoard?.(boardElement,(graphics,color,radius,pulse,border)=>{
+ removePalette=controller.runtime.placePalette(boardElement,faces);
+ removeFeedback=controller.runtime.paintBoard?.(boardElement,(graphics,color,radius,pulse,border)=>{
   const root=boardElement.getBoundingClientRect();
   buttons.forEach(button=>{const rect=button.getBoundingClientRect(),left=rect.left-root.left,top=rect.top-root.top;const tone=button.classList.contains('chosen')?'--ui-accent':button.classList.contains('sort-wrong')||button.classList.contains('verdict-bad')?'--ui-required':button.classList.contains('verdict-good')?'--ui-positive':undefined;if(tone)graphics.lineStyle(Math.max(2,border+1),color(tone)).strokeRoundedRect(left+2,top+2,rect.width-4,rect.height-4,Math.max(2,radius-2));});
  });
- return ()=>{boardElement.dataset.phaserOwned='';removeFeedback?.();removePalette?.()};
+ };
+ install();
+ return ()=>{cancelled=true;boardElement.dataset.phaserOwned='';removeFeedback?.();removePalette?.()};
 },[controller.runtime,items,placements,selected,wrong,verdict,pictures,captions]);
 return <GameScreen theme={theme} active={running} ref={root}>{roundPlan.confirmation}<main>{!running?<GameSettings game="sorting" context={controller}/>:<section className="v-play-area play-area"><GameToolbar tip={'Сначала выбери одну карточку. Сравни её с названиями групп и найди подходящую.'} help={!paused&&!checking&&!result?{
  quantity:controller.quantity,
