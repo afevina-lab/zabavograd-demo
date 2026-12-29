@@ -7,7 +7,7 @@ import {clientToBoard} from './boardGeometry.ts';
 import {createSceneCardMotion} from './sceneCardMotion.ts';
 import {createSceneCardDrag,type BeginSceneCardDrag,type LiftSceneCard} from './sceneCardDrag.ts';
 
-type BoardPainter=(graphics:GameObjects.Graphics,color:(token:string)=>number,radius:number,pulse:number)=>void;
+type BoardPainter=(graphics:GameObjects.Graphics,color:(token:string)=>number,radius:number,pulse:number,border:number)=>void;
 
 type BoardRect={left:number;top:number;width:number;height:number};
 type BoardLabel=BoardRect&{text:string;color?:string};
@@ -358,11 +358,12 @@ export function PlayScene({runtime,children}:{runtime:PlayRuntime;children:React
        colors.set(token,value);
        return value;
       };
-      const radius=Math.max(0,parseFloat(styles.borderTopLeftRadius)-element.clientLeft);
       let phase=0;
       const render=()=>{
        graphics.clear();
-       paint(graphics,color,radius,phase);
+       const border=element.clientLeft;
+       const radius=Math.max(0,parseFloat(styles.borderTopLeftRadius)-border);
+       paint(graphics,color,radius,phase,border);
       };
       const align=()=>{
        alignLayer(element,graphics);

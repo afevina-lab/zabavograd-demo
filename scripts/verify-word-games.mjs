@@ -90,6 +90,28 @@ async function chooseSample(api,label,kind='lexical'){
  await evaluate(choice+'.click()');
  await until("!document.querySelector('.scene-sample .v-face-menu:popover-open')");
 }
+export async function verifySudokuBoard({evaluate,until}){
+ const painted=(selected=false)=>`(()=>{
+  const grid=document.querySelector('.sudoku-grid');
+  const cell=grid.querySelector('[data-sudoku-target]');
+  const canvas=document.querySelector('[data-play-scene=sudoku] canvas');
+  const box=grid.getBoundingClientRect(),tile=cell.getBoundingClientRect(),view=canvas.getBoundingClientRect();
+  const ctx=canvas.getContext('2d'),styles=getComputedStyle(grid);
+  const matches=(x,y,token)=>{
+   const color=styles.getPropertyValue(token).trim().slice(1);
+   const px=Math.floor((x-view.left)*canvas.width/view.width);
+   const py=Math.floor((y-view.top)*canvas.height/view.height);
+   const [r,g,b,a]=ctx.getImageData(px,py,1,1).data;
+   return a===255&&[r,g,b].every((n,i)=>Math.abs(n-parseInt(color.slice(2*i,2*i+2),16))<=2);
+  };
+  return styles.borderTopColor==='rgba(0, 0, 0, 0)'
+   && matches(box.left+box.width/2,box.top+1,'--ui-outline')
+   && matches(tile.left+${selected?1.5:6},tile.top+tile.height/2,${JSON.stringify(selected?'--ui-accent':'--ui-paper')});
+ })()`;
+ await until(painted());
+ await evaluate("document.querySelector('.sudoku-grid [data-sudoku-target]').click()");
+ await until(painted(true));
+}
 export async function verifyWordGames(api){
  const {cmd,evaluate,until,screenshot,origin}=api;
  for(const game of ['eye','domino','odd','sudoku']){
@@ -141,6 +163,7 @@ export async function verifyWordGames(api){
    await until("!!document.querySelector('[data-play-scene=sudoku] .sudoku-choice')");
    await until("document.querySelectorAll('.sudoku-cell').length===9");
    assert(await evaluate("(()=>{const grid=document.querySelector('.sudoku-grid'),r=grid.getBoundingClientRect();return [...grid.querySelectorAll('.sudoku-cell')].every((e,i)=>{const b=e.getBoundingClientRect();return Math.abs(b.left-r.left-grid.clientLeft-i%3*grid.clientWidth/3)<1&&Math.abs(b.top-r.top-grid.clientTop-Math.floor(i/3)*grid.clientHeight/3)<1&&Math.abs(b.width-grid.clientWidth/3)<1&&Math.abs(b.height-grid.clientHeight/3)<1})})()"),'Sudoku cells must fill the scene board in row order');
+   await verifySudokuBoard(api);
    const clock="Number(document.querySelector('.toolbar-timer')?.dateTime.match(/^PT(\\d+)S$/)?.[1])";
    await evaluate("document.querySelector('button[aria-label=Пауза]').click()");
    const resume="document.querySelector('.overlay button[aria-label=Продолжить]')";

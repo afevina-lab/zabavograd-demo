@@ -103,15 +103,25 @@ const {words:library,omit,restore}=useMaterialOmissions(allWords,learning);
    return {r,c,rect:geometry(r,c),fixed:!!puzzle?.grid[r][c],selected:selectedCell?.[0]===r&&selectedCell?.[1]===c,
     hovered:!blocked&&hoveredCell===key,conflict:conflicts.includes(key),drop:dropCell===key};
   }));
-  return runtime.paintBoard?.(element,(graphics,color,radius,pulse)=>{
+  const last=geometry(size-1,size-1);
+  const boardWidth=last.left+last.width,boardHeight=last.top+last.height;
+  return runtime.paintBoard?.(element,(graphics,color,radius,pulse,border)=>{
    const paper=color('--ui-paper'),accent=color('--ui-accent'),outline=color('--ui-outline');
+   const outerRadius=radius+border;
+   const outerWidth=boardWidth+2*border,outerHeight=boardHeight+2*border;
+   for(const spread of [12,8,4]){
+    graphics.fillStyle(0x26384a,.04).fillRoundedRect(-border-spread,8-border-spread,
+     outerWidth+2*spread,outerHeight+2*spread,outerRadius+spread);
+   }
+   graphics.fillStyle(outline).fillRoundedRect(-border,-border,outerWidth,outerHeight,outerRadius);
+   graphics.fillStyle(paper).fillRoundedRect(0,0,boardWidth,boardHeight,radius);
    for(const {r,c,rect,fixed,selected,hovered,conflict,drop} of cells){
     const {left,top,width,height}=rect,corner=Math.min(radius,width/2,height/2);
     const corners={tl:r===0&&c===0?corner:0,tr:r===0&&c===size-1?corner:0,
      bl:r===size-1&&c===0?corner:0,br:r===size-1&&c===size-1?corner:0};
-    graphics.fillStyle(drop?color('--ui-pale'):conflict?0xffdddd:paper).fillRoundedRect(left,top,width,height,corners);
     const tint=selected ? .23 : fixed ? .13 : hovered ? .18 : 0;
-    if(!drop&&!conflict&&tint)graphics.fillStyle(accent,tint).fillRoundedRect(left,top,width,height,corners);
+    if(drop||conflict)graphics.fillStyle(drop?color('--ui-pale'):0xffdddd).fillRoundedRect(left,top,width,height,corners);
+    else if(tint)graphics.fillStyle(accent,tint).fillRoundedRect(left,top,width,height,corners);
    }
    for(const {x,y,width,height,alpha} of lines)graphics.fillStyle(outline,alpha).fillRect(x,y,width,height);
    const outlineCell=(coordinates:[number,number],weight:number,color:number)=>{
