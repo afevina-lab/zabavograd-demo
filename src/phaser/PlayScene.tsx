@@ -41,13 +41,21 @@ export function usePlayScene(key:string,frame:(ms:number)=>void=()=>{}){
  current.current.frame=frame;
  if(!current.current.beginCardDrag){
   current.current.beginCardDrag=(source,x,y)=>{
-   let active=current.current.beginCardDragImpl?.(source,x,y);
+   let active=current.current.beginCardDragImpl?.(source,x,y),ended=false,raf=0,lastX=x,lastY=y;
+   const tryStart=()=>{
+    if(ended||active)return;
+    active=current.current.beginCardDragImpl?.(source,x,y);
+    if(active)active.move(lastX,lastY);
+    else raf=requestAnimationFrame(tryStart);
+   };
+   if(!active)raf=requestAnimationFrame(tryStart);
    return {
     move:(nextX,nextY)=>{
-     active??=(current.current.beginCardDragImpl?.(source,x,y));
+     lastX=nextX;lastY=nextY;
+     tryStart();
      active?.move(nextX,nextY);
     },
-    end:()=>active?.end()
+    end:()=>{ended=true;cancelAnimationFrame(raf);active?.end()}
    };
   };
  }
