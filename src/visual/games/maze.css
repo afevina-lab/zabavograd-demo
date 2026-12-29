@@ -6,6 +6,8 @@
 .v-maze-cell[data-feedback=wrong]::after{content:'';position:absolute;inset:2px;border:3px solid var(--ui-required);border-radius:var(--v-card-radius);pointer-events:none}
 .v-maze-grid[data-phaser-owned=true] .v-maze-cell{background:transparent;border-color:transparent;color:transparent}
 .v-maze-grid[data-phaser-owned=true] .v-maze-cell>*{visibility:hidden}
+.v-maze-commands[data-phaser-owned=true]{background:transparent;color:transparent}
+.v-maze-commands[data-phaser-owned=true] li{border-color:transparent;background:transparent;color:transparent}
 .v-maze-traveller{position:absolute;pointer-events:none;z-index:3;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 2px 3px var(--ui-paper))}
 .v-maze-traveller>.v-bounded-artwork,.v-maze-traveller>.v-artwork{width:80%;height:80%}
 .v-maze-commands{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;list-style:none;padding:4px;margin:0;max-width:100%;max-height:76px;overflow:auto;background:var(--ui-setup-paper);border-radius:var(--v-card-radius);color:var(--ui-text)}
@@ -16,6 +18,7 @@
 .v-maze-arrival{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;gap:clamp(12px,5vw,70px);pointer-events:none}
 .v-maze-arrival>div{width:min(38vw,320px);height:min(45vh,320px);display:flex;align-items:center;justify-content:center}
 .v-maze-arrival .v-bounded-artwork,.v-maze-arrival .v-artwork{width:100%;height:100%}
+.v-maze-map[data-phaser-arrival=true] .v-maze-arrival{visibility:hidden}
 @media (max-width:700px){.maze-stage{padding:2px}.v-maze-map{width:min(100%,calc((100dvh - 180px)*var(--maze-columns)/var(--maze-rows)))}}
 /* Compact landscape: allocate room for the shared toolbar and one command row. */
 @media (orientation:landscape) and (max-height:500px){.maze-stage{gap:4px;padding:2px}.v-maze-map{width:min(100%,calc((100dvh - 116px)*var(--maze-columns)/var(--maze-rows)))}.v-maze-commands{flex-wrap:nowrap;justify-content:flex-start;max-height:42px;padding:2px;gap:2px;overflow-x:auto;overflow-y:hidden}.v-maze-commands li{flex:none;min-height:32px;min-width:28px;padding:1px 3px;font-size:20px}}
