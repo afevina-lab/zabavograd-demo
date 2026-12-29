@@ -115,7 +115,12 @@ const {words:library,omit,restore}=useMaterialOmissions(allWords,learning);
   }));
   const last=geometry(size-1,size-1);
   const boardWidth=last.left+last.width,boardHeight=last.top+last.height;
-  return runtime.paintBoard?.(element,(graphics,color,radius,pulse,border)=>{
+  let cancelled=false;
+  let removePaint:(()=>void)|undefined;
+  const paint=()=>{
+   if(cancelled)return;
+   if(!runtime.paintBoard){requestAnimationFrame(paint);return;}
+   removePaint=runtime.paintBoard(element,(graphics,color,radius,pulse,border)=>{
    const paper=color('--ui-paper'),accent=color('--ui-accent'),outline=color('--ui-outline');
    const outerRadius=radius+border;
    const outerWidth=boardWidth+2*border,outerHeight=boardHeight+2*border;
@@ -141,7 +146,10 @@ const {words:library,omit,restore}=useMaterialOmissions(allWords,learning);
    if(selectedCell)outlineCell(selectedCell,3,accent);
    if(hintCell)outlineCell(hintCell,2+3*pulse,0xf0bf37);
    if(dropCell){const [row,column]=dropCell.split('-').map(Number);outlineCell([row,column],3,accent)}
-  },!!hintCell);
+   },!!hintCell);
+  };
+  paint();
+  return ()=>{cancelled=true;removePaint?.()};
  },[runtime,element,geometry,size,notice,grid,puzzle,selectedCell,hintCell,hoveredCell,conflicts,blocked,theme,dropCell]);
  const imageOptions=pictures&&learning.mode!=='math';
  const faces=useMemo(()=>selected.map(word=>({
