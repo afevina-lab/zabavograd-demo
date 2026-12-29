@@ -5,13 +5,14 @@ import {artworkSource,detectedArtworkBounds} from '../CardArtwork.tsx';
 import type {ImageVariant} from '../model.ts';
 import {clientToBoard} from './boardGeometry.ts';
 import {createSceneCardMotion} from './sceneCardMotion.ts';
-import {createSceneCardDrag,type BeginSceneCardDrag} from './sceneCardDrag.ts';
+import {createSceneCardDrag,type BeginSceneCardDrag,type LiftSceneCard} from './sceneCardDrag.ts';
 
 type BoardPainter=(graphics:GameObjects.Graphics,color:(token:string)=>number,radius:number,pulse:number)=>void;
 
 type BoardRect={left:number;top:number;width:number;height:number};
 type BoardLabel=BoardRect&{text:string;color?:string};
 type BoardArtwork=BoardRect&{image:ImageVariant;fallback:string};
+type PaletteFace={text:string;image?:ImageVariant};
 
 export type PlayRuntime={
  key:string;
@@ -21,6 +22,7 @@ export type PlayRuntime={
  beginCardDrag?:BeginSceneCardDrag;
  skipCardLayoutMotion?:()=>boolean;
  refreshCardLayout?:()=>void;
+ placePalette?:(element:HTMLElement,faces:PaletteFace[])=>()=>void;
  placeBoardArtwork?:(element:HTMLElement,artwork:BoardArtwork[])=>()=>void;
  placeBoardLabels?:(element:HTMLElement,labels:BoardLabel[])=>()=>void;
  paintBoard?:(element:HTMLElement,paint:BoardPainter,pulse?:boolean)=>()=>void;
@@ -121,29 +123,29 @@ export function PlayScene({runtime,children}:{runtime:PlayRuntime;children:React
       const origin=toBoard(rect.left,rect.top);
       layer.setPosition(origin.x+element.clientLeft,origin.y+element.clientTop);
      };
+     const makeLabel=(x:number,y:number,text:string,styles:CSSStyleDeclaration,color?:string)=>
+      this.add.text(x,y,text,{fontFamily:styles.getPropertyValue('--v-font-display').trim(),
+       fontStyle:styles.getPropertyValue('--v-reading-weight').trim(),align:'center',color:color??styles.color}).setOrigin(.5);
+     const fitLabel=(item:GameObjects.Text,width:number,height:number,fontSize:number)=>{
+      let size=fontSize;
+      item.setWordWrapWidth(width,false).setFontSize(size);
+      while(size>8&&item.getWrappedText().length>2)item.setFontSize(--size);
+      item.updateText();
+      item.setScale(Math.min(1,width/Math.max(1,item.width),height/Math.max(1,item.height)));
+     };
      runtime.placeBoardLabels=(element,labels)=>{
       const layer=this.add.container().setDepth(1);
       const styles=getComputedStyle(element);
       const texts=labels.map(label=>{
        const {left,top,width,height,text,color}=label;
-       const item=this.add.text(left+width/2,top+height/2,text,{
-        fontFamily:styles.getPropertyValue('--v-font-display').trim(),
-        fontStyle:styles.getPropertyValue('--v-reading-weight').trim(),
-        align:'center',color:color??styles.color
-       }).setOrigin(.5);
+       const item=makeLabel(left+width/2,top+height/2,text,styles,color);
        layer.add(item);
        return {item,width:Math.max(1,width-8),height:Math.max(1,height-8)};
       });
       const align=()=>{
        alignLayer(element,layer);
        const fontSize=Math.max(1,Math.floor(parseFloat(styles.fontSize)));
-       for(const {item,width,height} of texts){
-        let size=fontSize;
-        item.setWordWrapWidth(width,false).setFontSize(size);
-        while(size>8&&item.getWrappedText().length>2)item.setFontSize(--size);
-        item.updateText();
-        item.setScale(Math.min(1,width/Math.max(1,item.width),height/Math.max(1,item.height)));
-       }
+       for(const {item,width,height} of texts)fitLabel(item,width,height,fontSize);
       };
       this.scale.on('resize',align);
       document.fonts.addEventListener('loadingdone',align);
@@ -167,6 +169,23 @@ export function PlayScene({runtime,children}:{runtime:PlayRuntime;children:React
       loadedArtwork.set(src,loading);
       return loading;
      };
+     const artworkTexture=(src:string,image:ImageVariant,source:HTMLImageElement)=>{
+      const texture=this.textures.exists(src)?this.textures.get(src):this.textures.addImage(src,source);
+      if(!texture)return undefined;
+      const bounds=image.bounds??detectedArtworkBounds(src,source);
+      let frame:string|undefined;
+      if(bounds){
+       const sx=source.naturalWidth/bounds.sourceWidth,sy=source.naturalHeight/bounds.sourceHeight;
+       const x=Math.max(0,Math.floor(bounds.x*sx)),y=Math.max(0,Math.floor(bounds.y*sy));
+       const w=Math.min(source.naturalWidth-x,Math.ceil(bounds.width*sx));
+       const h=Math.min(source.naturalHeight-y,Math.ceil(bounds.height*sy));
+       if(w>0&&h>0){
+        frame=[x,y,w,h].join(':');
+        if(!texture.has(frame))texture.add(frame,0,x,y,w,h);
+       }
+      }
+      return {texture,frame};
+     };
      runtime.placeBoardArtwork=(element,artwork)=>{
       const layer=this.add.container().setDepth(1);
       const cleanups:(()=>void)[]=[];
@@ -183,20 +202,9 @@ export function PlayScene({runtime,children}:{runtime:PlayRuntime;children:React
          if(cleanup)cleanups.push(cleanup);
          return;
         }
-        const texture=this.textures.exists(src)?this.textures.get(src):this.textures.addImage(src,source);
-        if(!texture)return;
-        const bounds=image.bounds??detectedArtworkBounds(src,source);
-        let frame:string|undefined;
-        if(bounds){
-         const sx=source.naturalWidth/bounds.sourceWidth,sy=source.naturalHeight/bounds.sourceHeight;
-         const x=Math.max(0,Math.floor(bounds.x*sx)),y=Math.max(0,Math.floor(bounds.y*sy));
-         const w=Math.min(source.naturalWidth-x,Math.ceil(bounds.width*sx));
-         const h=Math.min(source.naturalHeight-y,Math.ceil(bounds.height*sy));
-         if(w>0&&h>0){
-          frame=[x,y,w,h].join(':');
-          if(!texture.has(frame))texture.add(frame,0,x,y,w,h);
-         }
-        }
+        const resolved=artworkTexture(src,image,source);
+        if(!resolved)return;
+        const {texture,frame}=resolved;
         const item=this.add.image(left+width/2,top+height/2,texture,frame).setOrigin(.5);
         item.setScale(Math.min(width/item.width,height/item.height));
         layer.add(item);
@@ -207,6 +215,93 @@ export function PlayScene({runtime,children}:{runtime:PlayRuntime;children:React
        this.scale.off('resize',align);
        cleanups.forEach(cleanup=>cleanup());
        layer.destroy();
+      };
+     };
+     const paletteDrags=new WeakMap<HTMLElement,()=>ReturnType<LiftSceneCard>>();
+     runtime.placePalette=(element,faces)=>{
+      const maskShape=this.make.graphics({},false);
+      const mask=maskShape.createGeometryMask();
+      const buttons=Array.from(element.querySelectorAll<HTMLButtonElement>('[data-palette-card]'));
+      let active=true;
+      const views=buttons.map((button,index)=>{
+       const face=faces[index],styles=getComputedStyle(button);
+       const layer=this.add.container().setDepth(1).setMask(mask);
+       const background=this.add.graphics();
+       const label=makeLabel(0,0,face.text,styles);
+       layer.add([background,label]);
+       const view={button,styles,layer,background,label,art:undefined as GameObjects.Image|undefined,held:false};
+       if(face.image){
+        const image=face.image,src=artworkSource(image);
+        void loadArtwork(src).then(source=>{
+         if(!active||disposed||!source)return;
+         const resolved=artworkTexture(src,image,source);
+         if(!resolved)return;
+         view.art=this.add.image(0,0,resolved.texture,resolved.frame).setOrigin(.5);
+         layer.add(view.art);
+         label.setVisible(false);
+         align();
+        });
+       }
+       return view;
+      });
+      const align=()=>{
+       const rect=element.getBoundingClientRect();
+       const start=toBoard(rect.left+element.clientLeft,rect.top+element.clientTop);
+       const end=toBoard(rect.left+element.clientLeft+element.clientWidth,rect.top+element.clientTop+element.clientHeight);
+       maskShape.clear().fillStyle(0xffffff).fillRect(start.x,start.y,end.x-start.x,end.y-start.y);
+       for(const view of views){
+        const {button,styles,layer,background,label,art,held}=view;
+        const rect=button.getBoundingClientRect();
+        const start=toBoard(rect.left,rect.top),end=toBoard(rect.right,rect.bottom);
+        const width=end.x-start.x,height=end.y-start.y;
+        if(!held)layer.setPosition(start.x,start.y);
+        layer.setAlpha(button.disabled ? .78 : 1);
+        const token=styles.getPropertyValue('--ui-paper').trim();
+        const paper=/^#[0-9a-f]{6}$/i.test(token)?parseInt(token.slice(1),16):0xfffdf6;
+        const accent=styles.getPropertyValue('--ui-accent').trim();
+        const radius=parseFloat(styles.borderTopLeftRadius)||0;
+        const border=held?0:button.clientLeft;
+        background.clear().fillStyle(paper).fillRoundedRect(border,border,width-2*border,height-2*border,radius);
+        if(!held&&!button.disabled&&button.matches(':hover')&&/^#[0-9a-f]{6}$/i.test(accent))
+         background.fillStyle(parseInt(accent.slice(1),16),.18)
+          .fillRoundedRect(border,border,width-2*border,height-2*border,radius);
+        if(art)art.setPosition(width/2,height/2).setScale(Math.min((width-8)/art.width,(height-8)/art.height));
+        else {
+         label.setPosition(width/2,height/2);
+         fitLabel(label,Math.max(1,width-8),Math.max(1,height-8),Math.floor(parseFloat(styles.fontSize)));
+        }
+       }
+      };
+      for(const view of views)paletteDrags.set(view.button,()=>{
+       if(!active)return;
+       view.held=true;
+       view.layer.clearMask().setDepth(10);
+       align();
+       return {
+        move:(x,y)=>{if(active)view.layer.setPosition(x,y)},
+        end:()=>{if(active){view.held=false;view.layer.setMask(mask).setDepth(1);align()}}
+       };
+      });
+      const observer=new ResizeObserver(align);
+      observer.observe(element);
+      for(const {button} of views)observer.observe(button);
+      this.scale.on('resize',align);
+      element.addEventListener('scroll',align);
+      element.addEventListener('pointerover',align);
+      element.addEventListener('pointerout',align);
+      document.fonts.addEventListener('loadingdone',align);
+      align();
+      return ()=>{
+       active=false;
+       observer.disconnect();
+       this.scale.off('resize',align);
+       element.removeEventListener('scroll',align);
+       element.removeEventListener('pointerover',align);
+       element.removeEventListener('pointerout',align);
+       document.fonts.removeEventListener('loadingdone',align);
+       for(const {button,layer} of views){paletteDrags.delete(button);layer.destroy()}
+       mask.destroy();
+       maskShape.destroy();
       };
      };
      runtime.paintBoard=(element,paint,pulse)=>{
@@ -262,7 +357,7 @@ export function PlayScene({runtime,children}:{runtime:PlayRuntime;children:React
      board.addEventListener('pointerup',ripple,true);
      this.events.on('play-command',(apply:()=>void)=>apply());
      runtime.dispatch=apply=>{this.events.emit('play-command',apply)};
-     runtime.beginCardDrag=createSceneCardDrag(this,board);
+     runtime.beginCardDrag=createSceneCardDrag(this,board,source=>paletteDrags.get(source)?.());
      runtime.schedule=(delay,command)=>{
       const event=this.time.delayedCall(delay,command);
       return ()=>event.remove(false);
@@ -281,7 +376,7 @@ export function PlayScene({runtime,children}:{runtime:PlayRuntime;children:React
    game=new Game({type:CANVAS,parent:el,width:Math.max(1,el.clientWidth),height:Math.max(1,el.clientHeight),
     transparent:true,scale:{mode:Scale.RESIZE},dom:{createContainer:true},audio:{noAudio:true},scene:[new Board()]});
   });
-  return ()=>{disposed=true;runtime.dispatch=null;runtime.schedule=undefined;runtime.beginCardDrag=undefined;runtime.refreshCardLayout=undefined;runtime.paintBoard=undefined;runtime.placeBoardLabels=undefined;runtime.placeBoardArtwork=undefined;game?.destroy(true)};
+  return ()=>{disposed=true;runtime.dispatch=null;runtime.schedule=undefined;runtime.beginCardDrag=undefined;runtime.refreshCardLayout=undefined;runtime.paintBoard=undefined;runtime.placeBoardLabels=undefined;runtime.placeBoardArtwork=undefined;runtime.placePalette=undefined;game?.destroy(true)};
  },[runtime]);
  return <div ref={host} className="zg-play-scene" data-play-scene={runtime.key}>{root&&createPortal(children,root)}</div>;
 }
