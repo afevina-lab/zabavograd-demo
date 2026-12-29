@@ -7,7 +7,10 @@ import {clientToBoard} from './boardGeometry.ts';
 import {createSceneCardMotion} from './sceneCardMotion.ts';
 import {createSceneCardDrag,type BeginSceneCardDrag,type LiftSceneCard} from './sceneCardDrag.ts';
 
-type PlayBackdrop={src:string;fill:number;driftMs:number};
+import {PORTRAIT_SCENE_QUERY,renderSeasonalScenery} from '../design-system/SeasonalScenery.tsx';
+import type {ForestSeason} from '../design-system/themes.ts';
+
+type PlayBackdrop={src:string;fill:number;driftMs:number;portraitSrc?:string;season?:ForestSeason};
 
 type BoardPainter=(graphics:GameObjects.Graphics,color:(token:string)=>number,radius:number,pulse:number,border:number)=>void;
 
@@ -177,30 +180,66 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
       this.scale.on('resize',fitBase);
       this.events.once('shutdown',()=>this.scale.off('resize',fitBase));
       fitBase();
-      void loadArtwork(backdrop.src).then(source=>{
-       if(disposed||!source)return;
-       const texture=this.textures.addImage(backdrop.src,source);
-       if(!texture)return;
-       const picture=this.add.image(0,0,texture).setOrigin(0).setDepth(-1);
-       const drift=motion&&backdrop.driftMs>0;
-       const position={progress:0};
-       const fitPicture=()=>{
-        const {width,height}=this.scale;
-        if(drift){
-         picture.setDisplaySize(width/.9,height/.9);
-         picture.setPosition((width-picture.displayWidth)*(.4+.2*position.progress),
-          (height-picture.displayHeight)*(.45+.1*position.progress));
-        }else{
-         picture.setScale(Math.max(width/picture.width,height/picture.height));
-         picture.setPosition((width-picture.displayWidth)/2,(height-picture.displayHeight)/2);
-        }
-       };
-       this.scale.on('resize',fitPicture);
-       this.events.once('shutdown',()=>this.scale.off('resize',fitPicture));
-       fitPicture();
-       if(drift)this.tweens.add({targets:position,progress:1,duration:backdrop.driftMs/2,
-        ease:'Sine.easeInOut',yoyo:true,repeat:-1,onUpdate:fitPicture});
+      const portrait=matchMedia(PORTRAIT_SCENE_QUERY);
+      const drift=motion&&backdrop.driftMs>0;
+      const position={progress:0};
+      let picture:GameObjects.Image|undefined;
+      const fitPicture=()=>{
+       if(!picture)return;
+       const {width,height}=this.scale;
+       if(drift){
+        picture.setDisplaySize(width/.9,height/.9);
+        picture.setPosition((width-picture.displayWidth)*(.4+.2*position.progress),
+         (height-picture.displayHeight)*(.45+.1*position.progress));
+       }else{
+        picture.setScale(Math.max(width/picture.width,height/picture.height));
+        picture.setPosition((width-picture.displayWidth)/2,(height-picture.displayHeight)/2);
+       }
+      };
+      const currentSource=()=>portrait.matches&&backdrop.portraitSrc?backdrop.portraitSrc:backdrop.src;
+      const loadPicture=()=>{
+       const src=currentSource();
+       void loadArtwork(src).then(source=>{
+        if(disposed||!source||src!==currentSource())return;
+        const texture=this.textures.exists(src)?this.textures.get(src):this.textures.addImage(src,source);
+        if(!texture)return;
+        if(picture)picture.setTexture(src);
+        else picture=this.add.image(0,0,texture).setOrigin(0).setDepth(-1);
+        fitPicture();
+       });
+      };
+      this.scale.on('resize',fitPicture);
+      if(backdrop.portraitSrc)portrait.addEventListener('change',loadPicture);
+      this.events.once('shutdown',()=>{
+       this.scale.off('resize',fitPicture);
+       portrait.removeEventListener('change',loadPicture);
       });
+      loadPicture();
+      if(drift)this.tweens.add({targets:position,progress:1,duration:backdrop.driftMs/2,
+       ease:'Sine.easeInOut',yoyo:true,repeat:-1,onUpdate:fitPicture});
+      if(backdrop.season){
+       const texture=this.textures.createCanvas('seasonal-scenery',1,1);
+       const scenery=texture&&renderSeasonalScenery(texture.getCanvas(),backdrop.season,portrait);
+       if(texture&&scenery){
+        const layer=this.add.image(0,0,texture).setOrigin(0).setDepth(-.5);
+        const resize=()=>{
+         const {width,height}=this.scale;
+         texture.setSize(width,height);
+         layer.setSizeToFrame().setDisplaySize(width,height);
+         scenery.resize(width,height);
+        };
+        this.scale.on('resize',resize);
+        portrait.addEventListener('change',resize);
+        this.events.on('update',scenery.advance);
+        this.events.once('shutdown',()=>{
+         scenery.destroy();
+         this.scale.off('resize',resize);
+         portrait.removeEventListener('change',resize);
+         this.events.off('update',scenery.advance);
+        });
+        resize();
+       }
+      }
      }
      const artworkTexture=(src:string,image:ImageVariant,source:HTMLImageElement)=>{
       const texture=this.textures.exists(src)?this.textures.get(src):this.textures.addImage(src,source);

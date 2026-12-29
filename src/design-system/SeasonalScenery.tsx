@@ -47,12 +47,11 @@ function skyOutline(image:HTMLImageElement){
  return sky;
 }
 type Particle={x:number;y:number;vx:number;vy:number;size:number;angle:number;spin:number;kind:number;age:number;life:number};
-export function SeasonalScenery({season}:{season:ForestSeason}){
- const ref=useRef<HTMLCanvasElement>(null);
- useEffect(()=>{
-  const canvas=ref.current;if(!canvas)return;
+export const PORTRAIT_SCENE_QUERY='(aspect-ratio < 1/1)';
+
+export function renderSeasonalScenery(canvas:HTMLCanvasElement,season:ForestSeason,portrait:MediaQueryList){
   const g=canvas.getContext('2d');if(!g)return;
-  let disposed=false,frame=0,last=0,t=0,w=0,h=0,dpr=1,nextSpawn=1.5;
+  let disposed=false,last=0,t=0,w=0,h=0,dpr=1,nextSpawn=1.5;
   let trees:HTMLImageElement[]=[],masks:HTMLCanvasElement[]=[],leaves:HTMLImageElement[]=[];
   let particles:Particle[]=[];
   const mq=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -63,7 +62,6 @@ export function SeasonalScenery({season}:{season:ForestSeason}){
    if(season==='winter')for(let i=0;i<32;i++)particles.push({x:Math.random(),y:Math.random(),vx:.013+Math.random()*.018,vy:.035+Math.random()*.055,size:1.3+Math.random()*2.2,angle:0,spin:0,kind:0,age:0,life:1000});
   }
   // Match the static, centered cover image behind this transparent animation layer.
-  const portrait=window.matchMedia('(aspect-ratio < 1/1)');
   let ground=0,sceneWidth=0;
   let sky:Path2D|undefined,cloud:HTMLImageElement|undefined,requested=false;
   function loadSky(){
@@ -74,9 +72,11 @@ export function SeasonalScenery({season}:{season:ForestSeason}){
     sky=skyOutline(image);cloud=sprite;draw(0);
    }).catch(()=>{/* The clearing can render without clouds. */});
   }
-  function resize(){
-   const rect=canvas!.getBoundingClientRect();w=Math.max(1,rect.width);h=Math.max(1,rect.height);
-   dpr=Math.min(window.devicePixelRatio||1,2);canvas!.width=Math.round(w*dpr);canvas!.height=Math.round(h*dpr);
+  function resize(width:number,height:number,pixelRatio=1){
+   w=Math.max(1,width);h=Math.max(1,height);dpr=pixelRatio;
+   const pixelsWide=Math.round(w*dpr),pixelsHigh=Math.round(h*dpr);
+   if(canvas.width!==pixelsWide)canvas.width=pixelsWide;
+   if(canvas.height!==pixelsHigh)canvas.height=pixelsHigh;
    loadSky();
    const ratio=portrait.matches?821/1916:1672/941;
    const line=(portrait.matches?horizon:wideHorizon)[season];
@@ -150,18 +150,39 @@ export function SeasonalScenery({season}:{season:ForestSeason}){
    }
    if(season!=='winter')particles=particles.filter(p=>p.age<p.life&&p.x<1.10&&p.y<1.10);
   }
-  function loop(now:number){
-   if(disposed)return;frame=requestAnimationFrame(loop);
+  function advance(now:number){
+   if(disposed)return;
    if(mq.matches||!trees.length||document.hidden){last=now;return;}
    if(now-last<33)return;const dt=last?Math.min(.075,(now-last)/1000):0;last=now;t+=dt;draw(dt);
   }
   const motion=()=>{reset();draw(0);};
-  const observer=new ResizeObserver(resize);observer.observe(canvas);portrait.addEventListener('change',resize);mq.addEventListener('change',motion);
+  mq.addEventListener('change',motion);
   Promise.all([Promise.all([1,2,3,4].map(i=>load(treePath(i)))),loadLeaves]).then(([images,leafImages])=>{
-   if(disposed)return;trees=images;masks=images.map(i=>silhouette(i,season));leaves=leafImages;reset();resize();
+   if(disposed)return;trees=images;masks=images.map(i=>silhouette(i,season));leaves=leafImages;reset();draw(0);
   }).catch(()=>{/* The underlying theme background remains available on load failure. */});
-  frame=requestAnimationFrame(loop);
-  return()=>{disposed=true;cancelAnimationFrame(frame);observer.disconnect();portrait.removeEventListener('change',resize);mq.removeEventListener('change',motion);};
+  return {resize,advance,destroy(){disposed=true;mq.removeEventListener('change',motion);}};
+}
+
+export function SeasonalScenery({season}:{season:ForestSeason}){
+ const ref=useRef<HTMLCanvasElement>(null);
+ useEffect(()=>{
+  const canvas=ref.current;if(!canvas)return;
+  const portrait=matchMedia(PORTRAIT_SCENE_QUERY);
+  const scenery=renderSeasonalScenery(canvas,season,portrait);if(!scenery)return;
+  const resize=()=>{
+   const {width,height}=canvas.getBoundingClientRect();
+   scenery.resize(width,height,Math.min(window.devicePixelRatio||1,2));
+  };
+  const observer=new ResizeObserver(resize);observer.observe(canvas);
+  portrait.addEventListener('change',resize);
+  resize();
+  let frame=requestAnimationFrame(function loop(now){
+   scenery.advance(now);frame=requestAnimationFrame(loop);
+  });
+  return()=>{
+   cancelAnimationFrame(frame);scenery.destroy();observer.disconnect();
+   portrait.removeEventListener('change',resize);
+  };
  },[season]);
  return <div className="v-scene-layers" aria-hidden="true"><canvas ref={ref} style={{display:'block',width:'100%',height:'100%'}}/></div>;
 }
