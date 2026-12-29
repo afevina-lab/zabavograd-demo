@@ -1,5 +1,5 @@
 import {RoundProgress} from './visual/compositions/RoundStatus.tsx';
-import {useCallback,useEffect,useState,type CSSProperties} from 'react';
+import {useCallback,useEffect,useLayoutEffect,useState,type CSSProperties} from 'react';
 import {mazeCellBoxes,mazeDirection,mazeDirectionLabel} from './maze.ts';
 import {usePlayLayout} from './phaser/PlayScene.tsx';
 import {useMazeController} from './game-controllers/MazeController.tsx';
@@ -23,7 +23,33 @@ export function Maze(){
  useEffect(()=>{const media=matchMedia('(orientation:portrait)'),update=()=>setPortrait(media.matches);media.addEventListener('change',update);return()=>media.removeEventListener('change',update)},[]);
  const vertical=portrait,dim=board||c.dimensions,columns=vertical?dim.rows:dim.columns,rows=vertical?dim.columns:dim.rows;
  const layout=useCallback((width:number,height:number)=>mazeCellBoxes(dim,vertical,width,height),[dim,vertical]);
- const {setElement,geometry}=usePlayLayout(c.runtime,layout);
+ const {element,setElement,geometry}=usePlayLayout(c.runtime,layout);
+ useLayoutEffect(()=>{
+  if(!element||!geometry||!board)return;
+  element.dataset.phaserOwned='true';
+  const rectOf=(index:number)=>{const style=geometry[index].style as CSSProperties;return {left:Number(style.left)||0,top:Number(style.top)||0,width:Number(style.width)||0,height:Number(style.height)||0}};
+  const labels:Parameters<NonNullable<typeof c.runtime.placeBoardLabels>>[1]=[];
+  const artwork:Parameters<NonNullable<typeof c.runtime.placeBoardArtwork>>[1]=[];
+  board.cells.forEach(({item},index)=>{
+   const rect=rectOf(index),word=item.word;
+   if(word?.variants?.[0])artwork.push({...rect,image:word.variants[0],fallback:item.text});
+   else labels.push({...rect,text:item.text});
+  });
+  const travellerWord=c.words.find(word=>word.label===MAZE_ACTORS[c.theme][0]&&word.variants?.length);
+  if(travellerWord?.variants?.[0]&&progress.current>0)artwork.push({...rectOf(progress.current),image:travellerWord.variants[0],fallback:MAZE_ACTORS[c.theme][0]});
+  const removeLabels=labels.length?c.runtime.placeBoardLabels?.(element,labels):undefined;
+  const removeArtwork=artwork.length?c.runtime.placeBoardArtwork?.(element,artwork):undefined;
+  const removeBoard=c.runtime.paintBoard?.(element,(graphics,color,radius,pulse,border)=>{
+   board.cells.forEach((cell,index)=>{
+    const rect=rectOf(index),visited=progress.visited.includes(index),wrong=feedback?.target===index&&!feedback.correct,current=progress.current===index;
+    const fill=wrong?color('--ui-required'):visited?color('--ui-positive-soft'):color('--ui-setup-paper');
+    graphics.fillStyle(fill,wrong?.18:1).fillRoundedRect(rect.left,rect.top,rect.width,rect.height,radius);
+    if(visited)graphics.lineStyle(Math.max(2,border+1),color('--ui-positive')).strokeRoundedRect(rect.left+2,rect.top+2,rect.width-4,rect.height-4,Math.max(2,radius-2));
+    if(current)graphics.lineStyle(Math.max(2,border+1),color('--ui-accent')).strokeRoundedRect(rect.left+2,rect.top+2,rect.width-4,rect.height-4,Math.max(2,radius-2));
+   });
+  });
+  return ()=>{element.dataset.phaserOwned='';removeBoard?.();removeArtwork?.();removeLabels?.()};
+ },[c.runtime,element,geometry,board,c.words,c.theme,progress.current,progress.visited,feedback]);
  const actors=MAZE_ACTORS[c.theme],traveller=c.words.find(w=>w.label===actors[0]&&w.variants?.length),goal=c.words.find(w=>w.label===actors[1]&&w.variants?.length);
  const actor=(word:typeof traveller,label:string)=>word?.variants?.[0]?<CardArtwork image={word.variants[0]} label={label}/>:<span>{label}</span>;
  const ruleLabel=c.target?'Найди звук '+c.target.toUpperCase():c.learning.mode==='lexical'?[...new Set((c.learning.categoryPaths||[]).map(p=>p.split('/').at(-1)))].join(', '):c.learning.mode==='reading'&&contentKinds(c.learning).length===1&&contentKinds(c.learning).includes('letters')?'буквы: '+(readingOptions(c.learning).required.length?readingOptions(c.learning).required:readingOptions(c.learning).available).map(s=>s.toUpperCase()).join(', '):c.learning.mode==='math'?'верные равенства':c.learning.mode==='exercise'?exerciseRuleTitle(c.learning.exercise):c.learning.sounds.length?'Звуки: '+c.learning.sounds.map(s=>s.toUpperCase()).join(', '):'выбранное условие';
@@ -36,7 +62,7 @@ export function Maze(){
   status={<><RoundProgress value={c.roundPlan.index+1} total={c.roundPlan.count} label="Раунд"/>{c.limits.status}</>}/>
   <GameStage runtime={c.runtime} theme={c.theme} className="maze-stage" data-command-position={c.mode==='rule'?'none':!vertical&&(columns===rows||columns===8&&rows===5)?'side':'below'} celebrate={c.result} overlay={(paused||c.result||c.limits.lost)&&<GameDialog title={c.limits.lost||(c.result?'Добрались до цели!':'Пауза')} stars={c.result?c.roundPlan.award:c.limits.lost?starsForScore(new Set(progress.visited).size,(progress.finished?new Set(progress.visited).size:Math.max(board.path.length,new Set(progress.visited).size))+progress.errors):undefined} onContinue={paused&&!c.result&&!c.limits.lost?()=>c.setPaused(false):undefined} onNew={c.start} onRepeat={c.repeat} onSettings={c.settings}/>}>
    <div className="v-maze-map" data-vertical={vertical} data-arrival={progress.finished||undefined} style={{'--maze-columns':columns,'--maze-rows':rows} as CSSProperties}>
-    <div ref={setElement} className="v-maze-grid" aria-label="Клетки лабиринта">{geometry&&board.cells.map(({item},i)=>{const box=geometry[i],atFinish=i===finish&&progress.current===finish;return <CardButton framed={false} key={i} className="v-maze-cell" data-maze-cell={i} data-maze-start={i===0?0:undefined} data-maze-goal={atFinish?i:undefined} data-maze-row={box.row} data-maze-column={box.column} style={box.style} data-visited={progress.visited.includes(i)||undefined} feedback={feedback?.target===i?(feedback.correct?'correct':'wrong'):'idle'} aria-label={i===0?'Старт':atFinish?'Финиш':`Строка ${box.row+1}, столбец ${box.column+1}: ${item.text}`} disabled={blocked||i===0||atFinish||progress.visited.includes(i)} onClick={()=>c.choose(i)}>{i===0||atFinish?<>{progress.current===i&&actor(traveller,actors[0])}<small>{i===0?'Старт':'Финиш'}</small></>:item.word?.exercise?<ExerciseFace word={item.word}/>:c.material!=='words'&&item.word?.variants?.[0]?<CardArtwork image={item.word.variants[0]} label={item.text}/>:<FitCopy game>{readingLabel(item.text,c.learning)}</FitCopy>}</CardButton>})}
+   <div ref={setElement} className="v-maze-grid" data-phaser-owned={geometry?'true':undefined} aria-label="Клетки лабиринта">{geometry&&board.cells.map(({item},i)=>{const box=geometry[i],atFinish=i===finish&&progress.current===finish;return <CardButton framed={false} key={i} className="v-maze-cell" data-maze-cell={i} data-maze-start={i===0?0:undefined} data-maze-goal={atFinish?i:undefined} data-maze-row={box.row} data-maze-column={box.column} style={box.style} data-visited={progress.visited.includes(i)||undefined} feedback={feedback?.target===i?(feedback.correct?'correct':'wrong'):'idle'} aria-label={i===0?'Старт':atFinish?'Финиш':`Строка ${box.row+1}, столбец ${box.column+1}: ${item.text}`} disabled={blocked||i===0||atFinish||progress.visited.includes(i)} onClick={()=>c.choose(i)}>{i===0||atFinish?<>{progress.current===i&&actor(traveller,actors[0])}<small>{i===0?'Старт':'Финиш'}</small></>:item.word?.exercise?<ExerciseFace word={item.word}/>:c.material!=='words'&&item.word?.variants?.[0]?<CardArtwork image={item.word.variants[0]} label={item.text}/>:<FitCopy game>{readingLabel(item.text,c.learning)}</FitCopy>}</CardButton>})}
      {geometry&&progress.current>0&&progress.current<finish&&!progress.finished&&<div className="v-maze-traveller" aria-label={actors[0]} style={geometry[progress.current].style}>{actor(traveller,actors[0])}</div>}
     </div>
    </div>
