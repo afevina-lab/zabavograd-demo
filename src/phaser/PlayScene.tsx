@@ -27,6 +27,7 @@ export type PlayRuntime={
  dispatch:((command:()=>void)=>void)|null;
  schedule?:(delayMs:number,command:()=>void)=>()=>void;
  beginCardDrag?:BeginSceneCardDrag;
+ beginCardDragImpl?:BeginSceneCardDrag;
  skipCardLayoutMotion?:()=>boolean;
  refreshCardLayout?:()=>void;
  placePalette?:(element:HTMLElement,faces:PaletteFace[])=>()=>void;
@@ -38,6 +39,18 @@ export type PlayRuntime={
 export function usePlayScene(key:string,frame:(ms:number)=>void=()=>{}){
  const current=useRef<PlayRuntime>({key,frame,dispatch:null});
  current.current.frame=frame;
+ if(!current.current.beginCardDrag){
+  current.current.beginCardDrag=(source,x,y)=>{
+   let active=current.current.beginCardDragImpl?.(source,x,y);
+   return {
+    move:(nextX,nextY)=>{
+     active??=(current.current.beginCardDragImpl?.(source,x,y));
+     active?.move(nextX,nextY);
+    },
+    end:()=>active?.end()
+   };
+  };
+ }
  return current.current;
 }
 /** Read the board slot and publish geometry through the active scene. */
@@ -518,7 +531,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
      board.addEventListener('pointerup',ripple,true);
      this.events.on('play-command',(apply:()=>void)=>apply());
      runtime.dispatch=apply=>{this.events.emit('play-command',apply)};
-     runtime.beginCardDrag=createSceneCardDrag(this,board,source=>paletteDrags.get(source)?.());
+     runtime.beginCardDragImpl=createSceneCardDrag(this,board,source=>paletteDrags.get(source)?.());
      runtime.schedule=(delay,command)=>{
       const event=this.time.delayedCall(delay,command);
       return ()=>event.remove(false);
@@ -537,7 +550,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
    game=new Game({type:CANVAS,parent:el,width:Math.max(1,el.clientWidth),height:Math.max(1,el.clientHeight),
     transparent:true,scale:{mode:Scale.RESIZE},dom:{createContainer:true},audio:{noAudio:true},scene:[new Board()]});
   });
-  return ()=>{disposed=true;runtime.dispatch=null;runtime.schedule=undefined;runtime.beginCardDrag=undefined;runtime.refreshCardLayout=undefined;runtime.paintBoard=undefined;runtime.placeBoardLabels=undefined;runtime.placeBoardNotice=undefined;runtime.placeBoardArtwork=undefined;runtime.placePalette=undefined;game?.destroy(true)};
+  return ()=>{disposed=true;runtime.dispatch=null;runtime.schedule=undefined;runtime.beginCardDragImpl=undefined;runtime.refreshCardLayout=undefined;runtime.paintBoard=undefined;runtime.placeBoardLabels=undefined;runtime.placeBoardNotice=undefined;runtime.placeBoardArtwork=undefined;runtime.placePalette=undefined;game?.destroy(true)};
  },[runtime,backdrop]);
  return <div ref={host} className="zg-play-scene" data-play-scene={runtime.key}>{root&&createPortal(children,root)}</div>;
 }
