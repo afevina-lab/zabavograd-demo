@@ -1,5 +1,6 @@
 .sudoku-play-area{display:flex;flex:1;flex-direction:column;min-width:0;min-height:0}
 .sudoku-stage{align-items:center;justify-content:center}
+.v-root[data-scene-motion] .sudoku-stage[data-phaser-background]{background:none;animation:none}
 .sudoku-stage .zg-play-scene>canvas{z-index:0}
 .sudoku-stage .zg-play-scene>div{z-index:1}
 .sudoku-play-content{position:relative;z-index:var(--v-layer-board);display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:var(--v-space-2);width:100%;min-width:0;min-height:0;padding:var(--v-space-2)}

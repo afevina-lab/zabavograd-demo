@@ -1,4 +1,4 @@
-import {setDifficulty,initialSettings} from './browser-game-setup.mjs';
+import {setDifficulty,initialSettings,setThemeChoice} from './browser-game-setup.mjs';
 import assert from 'node:assert/strict';
 async function traceCanvasCard(api,scene,source){
  const host=JSON.stringify(`[data-play-scene=${scene}] canvas`);
@@ -127,6 +127,7 @@ export async function verifyWordGames(api){
   const play="document.querySelector('.v-settings-footer [data-size=launch]:enabled')";
   await until('!!'+play);
   if(game==='sudoku'){
+   if(api.themeIndex===0)await setThemeChoice(api,0);
    await evaluate("document.querySelector('.v-board-picker button').scrollIntoView({block:'center',behavior:'instant'})");
    const click=async expression=>{
     const point=await evaluate("(()=>{const b=("+expression+").getBoundingClientRect();return {x:b.x+b.width/2,y:b.y+b.height/2}})()");
@@ -163,6 +164,24 @@ export async function verifyWordGames(api){
    await until("!!document.querySelector('[data-play-scene=sudoku] .sudoku-choice')");
    await until("document.querySelectorAll('.sudoku-cell').length===9");
    assert(await evaluate("(()=>{const grid=document.querySelector('.sudoku-grid'),r=grid.getBoundingClientRect();return [...grid.querySelectorAll('.sudoku-cell')].every((e,i)=>{const b=e.getBoundingClientRect();return Math.abs(b.left-r.left-grid.clientLeft-i%3*grid.clientWidth/3)<1&&Math.abs(b.top-r.top-grid.clientTop-Math.floor(i/3)*grid.clientHeight/3)<1&&Math.abs(b.width-grid.clientWidth/3)<1&&Math.abs(b.height-grid.clientHeight/3)<1})})()"),'Sudoku cells must fill the scene board in row order');
+   if(api.themeIndex===0){
+    assert(await evaluate(`(()=>{
+     const stage=document.querySelector('.sudoku-stage');
+     return stage.hasAttribute('data-phaser-background')&&getComputedStyle(stage).backgroundImage==='none';
+    })()`),'Neutral Sudoku backdrop must be drawn by Phaser');
+    await evaluate(`(()=>{
+     const ctx=document.querySelector('[data-play-scene=sudoku] canvas').getContext('2d');
+     const draw=ctx.drawImage;
+     ctx.drawImage=function(image,...args){
+      if(image.src?.endsWith('/assets/neutral/approved-paper-4k.webp')){
+       this.drawImage=draw;
+       this.canvas.dataset.testBackdropDrawn='true';
+      }
+      return draw.call(this,image,...args);
+     };
+    })()`);
+    await until("!!document.querySelector('[data-play-scene=sudoku] canvas[data-test-backdrop-drawn]')");
+   }
    await verifySudokuBoard(api);
    const clock="Number(document.querySelector('.toolbar-timer')?.dateTime.match(/^PT(\\d+)S$/)?.[1])";
    await evaluate("document.querySelector('button[aria-label=Пауза]').click()");

@@ -7,6 +7,8 @@ import {clientToBoard} from './boardGeometry.ts';
 import {createSceneCardMotion} from './sceneCardMotion.ts';
 import {createSceneCardDrag,type BeginSceneCardDrag,type LiftSceneCard} from './sceneCardDrag.ts';
 
+type PlayBackdrop={src:string;fill:number;driftMs:number};
+
 type BoardPainter=(graphics:GameObjects.Graphics,color:(token:string)=>number,radius:number,pulse:number,border:number)=>void;
 
 type BoardRect={left:number;top:number;width:number;height:number};
@@ -95,7 +97,7 @@ export function useSceneRoundClock(active:boolean,timed:boolean,initialSeconds:n
 
 /** One Phaser scene owns the measured board, commands, animation and update
  * loop. React renders the accessible contents of its DOM game object. */
-export function PlayScene({runtime,children}:{runtime:PlayRuntime;children:ReactNode}){
+export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backdrop?:PlayBackdrop;children:ReactNode}){
  const host=useRef<HTMLDivElement>(null);
  const [root,setRoot]=useState<HTMLElement>();
  useEffect(()=>{
@@ -169,6 +171,37 @@ export function PlayScene({runtime,children}:{runtime:PlayRuntime;children:React
       loadedArtwork.set(src,loading);
       return loading;
      };
+     if(backdrop){
+      const base=this.add.rectangle(0,0,1,1,backdrop.fill).setOrigin(0).setDepth(-2);
+      const fitBase=()=>base.setSize(this.scale.width,this.scale.height);
+      this.scale.on('resize',fitBase);
+      this.events.once('shutdown',()=>this.scale.off('resize',fitBase));
+      fitBase();
+      void loadArtwork(backdrop.src).then(source=>{
+       if(disposed||!source)return;
+       const texture=this.textures.addImage(backdrop.src,source);
+       if(!texture)return;
+       const picture=this.add.image(0,0,texture).setOrigin(0).setDepth(-1);
+       const drift=motion&&backdrop.driftMs>0;
+       const position={progress:0};
+       const fitPicture=()=>{
+        const {width,height}=this.scale;
+        if(drift){
+         picture.setDisplaySize(width/.9,height/.9);
+         picture.setPosition((width-picture.displayWidth)*(.4+.2*position.progress),
+          (height-picture.displayHeight)*(.45+.1*position.progress));
+        }else{
+         picture.setScale(Math.max(width/picture.width,height/picture.height));
+         picture.setPosition((width-picture.displayWidth)/2,(height-picture.displayHeight)/2);
+        }
+       };
+       this.scale.on('resize',fitPicture);
+       this.events.once('shutdown',()=>this.scale.off('resize',fitPicture));
+       fitPicture();
+       if(drift)this.tweens.add({targets:position,progress:1,duration:backdrop.driftMs/2,
+        ease:'Sine.easeInOut',yoyo:true,repeat:-1,onUpdate:fitPicture});
+      });
+     }
      const artworkTexture=(src:string,image:ImageVariant,source:HTMLImageElement)=>{
       const texture=this.textures.exists(src)?this.textures.get(src):this.textures.addImage(src,source);
       if(!texture)return undefined;
@@ -420,6 +453,6 @@ export function PlayScene({runtime,children}:{runtime:PlayRuntime;children:React
     transparent:true,scale:{mode:Scale.RESIZE},dom:{createContainer:true},audio:{noAudio:true},scene:[new Board()]});
   });
   return ()=>{disposed=true;runtime.dispatch=null;runtime.schedule=undefined;runtime.beginCardDrag=undefined;runtime.refreshCardLayout=undefined;runtime.paintBoard=undefined;runtime.placeBoardLabels=undefined;runtime.placeBoardArtwork=undefined;runtime.placePalette=undefined;game?.destroy(true)};
- },[runtime]);
+ },[runtime,backdrop]);
  return <div ref={host} className="zg-play-scene" data-play-scene={runtime.key}>{root&&createPortal(children,root)}</div>;
 }
