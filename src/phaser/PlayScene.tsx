@@ -379,11 +379,11 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
        const face=faces[index],styles=getComputedStyle(button);
        const layer=this.add.container().setDepth(1).setMask(mask);
        const background=this.add.graphics();
-       const label=makeLabel(0,0,face.text,styles);
+       const label=makeLabel(0,0,face.text,styles,button.matches('.v-card')?styles.getPropertyValue('--setup-type').trim()||styles.color:styles.color);
        if(face.action)label.setFontFamily(styles.fontFamily).setFontStyle(styles.fontWeight);
        layer.add([background,label]);
        const iconSlot=face.icon?button.querySelector<HTMLElement>('.garden-icon'):null;
-       const view={button,face,iconSlot,styles,layer,background,label,art:undefined as GameObjects.Image|undefined,held:false};
+       const view={button,face,iconSlot,styles,layer,background,label,art:undefined as GameObjects.Image|undefined,held:false,width:0,height:0};
        if(face.icon){
         const src=face.icon;
         void loadArtwork(src).then(source=>{
@@ -408,6 +408,16 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
        }
        return view;
       });
+      // Expose the position of the actual lifted scene object on its accessible source.
+      // No DOM rendering copy is needed for palette cards.
+      const showDragCenter=(view:(typeof views)[number])=>{
+       if(view.held&&view.layer.visible&&view.layer.alpha>0&&view.layer.depth===10&&!view.layer.mask){
+        view.button.dataset.scenePaletteDragCenter=JSON.stringify({
+         x:(view.layer.x+view.width/2)/this.scale.width,
+         y:(view.layer.y+view.height/2)/this.scale.height
+        });
+       }else delete view.button.dataset.scenePaletteDragCenter;
+      };
       const align=()=>{
        const rect=element.getBoundingClientRect();
        const start=toBoard(rect.left+element.clientLeft,rect.top+element.clientTop);
@@ -418,6 +428,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
         const rect=button.getBoundingClientRect();
         const start=toBoard(rect.left,rect.top),end=toBoard(rect.right,rect.bottom);
         const width=end.x-start.x,height=end.y-start.y;
+        view.width=width;view.height=height;
         if(!held)layer.setPosition(start.x,start.y);
         layer.setAlpha(button.disabled ? .78 : 1);
         const color=(token:string,fallback:number)=>{
@@ -446,6 +457,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
          label.setPosition(width/2,height/2);
          fitLabel(label,Math.max(1,width-8),Math.max(1,height-8),Math.floor(parseFloat(styles.fontSize)));
         }
+        showDragCenter(view);
        }
       };
       for(const view of views.filter(({face})=>!face.action))paletteDrags.set(view.button,()=>{
@@ -454,10 +466,19 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
        view.layer.clearMask().setDepth(10);
        align();
        return {
-        move:(x,y)=>{if(active)view.layer.setPosition(x,y)},
+        move:(x,y)=>{if(active){view.layer.setPosition(x,y);showDragCenter(view)}},
         end:()=>{if(active){view.held=false;view.layer.setMask(mask).setDepth(1);align()}}
        };
       });
+      // Card motion changes position without changing the observed dimensions.
+      // Follow the shared scene layout animation, including its final frame.
+      let wasMoving=false;
+      const syncMoving=()=>{
+       const moving=views.some(({button})=>button.hasAttribute('data-scene-card-moving'));
+       if(moving||wasMoving)align();
+       wasMoving=moving;
+      };
+      this.events.on('postupdate',syncMoving);
       const observer=new ResizeObserver(align);
       observer.observe(element);
       const disabled=new MutationObserver(align);
@@ -480,7 +501,8 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
        element.removeEventListener('pointerover',align);
        element.removeEventListener('pointerout',align);
        document.fonts.removeEventListener('loadingdone',align);
-       for(const {button,layer} of views){paletteDrags.delete(button);layer.destroy()}
+       this.events.off('postupdate',syncMoving);
+       for(const {button,layer} of views){delete button.dataset.scenePaletteDragCenter;paletteDrags.delete(button);layer.destroy()}
        mask.destroy();
        maskShape.destroy();
       };

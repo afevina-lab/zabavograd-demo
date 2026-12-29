@@ -287,10 +287,18 @@ export async function verifyTaskGateways(api){
  await cmd('Input.dispatchMouseEvent',{type:'mousePressed',...sortFrom,button:'left',buttons:1,clickCount:1});
  await cmd('Input.dispatchMouseEvent',{type:'mouseMoved',...sortTo,button:'left',buttons:1});
  const sortFloating="document.querySelector('[data-play-scene=sorting] [data-scene-drag-card]')";
- await until('!!'+sortFloating+'&&'+sortTarget+".hasAttribute('data-card-drop-hover')");
- assert(await evaluate("!"+sortFloating+".hasAttribute('data-motion-id')"),'Only the original participates in card layout animation');
+ // Sorting lifts its existing Phaser palette object, rather than cloning DOM.
+ // Check the rendered object's position, its unique source and the actual drop.
+ await until(`(()=>{
+  const card=${returnedSortCard},board=card?.closest('.zg-play-layer');
+  if(!card?.dataset.scenePaletteDragCenter||!board||!${sortTarget}.hasAttribute('data-card-drop-hover'))return false;
+  const center=JSON.parse(card.dataset.scenePaletteDragCenter),r=board.getBoundingClientRect();
+  return Math.abs(r.left+center.x*r.width-${sortTo.x})<4&&Math.abs(r.top+center.y*r.height-${sortTo.y})<4;
+ })()`);
+ assert(!await evaluate(sortFloating),'A Phaser-owned palette card must not create a DOM drag copy');
+ assert.equal(await evaluate("document.querySelectorAll('[data-play-scene=sorting] '+ "+placedSortCard+").length"),1,'Only the original participates in card layout animation');
  await cmd('Input.dispatchMouseEvent',{type:'mouseReleased',...sortTo,button:'left',buttons:0,clickCount:1});
- await until("!"+sortFloating+"&&!!"+sortTarget+".querySelector("+placedSortCard+")");
+ await until("!"+sortFloating+"&&!document.querySelector('[data-play-scene=sorting] [data-scene-palette-drag-center]')&&!"+sortTarget+".hasAttribute('data-card-drop-hover')&&!!"+placedSortElement);
  await cmd('Emulation.setDeviceMetricsOverride',{...sortingViewport,width:390,height:844});
  try{
   await until(`(()=>{
