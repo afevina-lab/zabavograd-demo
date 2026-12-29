@@ -8,10 +8,11 @@ import {createSceneCardMotion} from './sceneCardMotion.ts';
 import {createSceneCardDrag,type BeginSceneCardDrag,type LiftSceneCard} from './sceneCardDrag.ts';
 
 import {PORTRAIT_SCENE_QUERY,renderSeasonalScenery} from '../design-system/SeasonalScenery.tsx';
+import {mountLocationScenery} from './locationScenery.ts';
 import {mountSpaceScenery,type SpaceScenery} from './spaceScenery.ts';
 import type {ForestSeason} from '../design-system/themes.ts';
 
-type PlayBackdrop={src:string;fill:number;driftMs:number;portraitSrc?:string;season?:ForestSeason;space?:SpaceScenery};
+type PlayBackdrop={src:string;fill:number;driftMs:number;portraitSrc?:string;season?:ForestSeason;space?:SpaceScenery;location?:string};
 
 type BoardPainter=(graphics:GameObjects.Graphics,color:(token:string)=>number,radius:number,pulse:number,border:number)=>void;
 
@@ -175,7 +176,8 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
       loadedArtwork.set(src,loading);
       return loading;
      };
-     if(backdrop){
+     if(backdrop?.location)mountLocationScenery(this,backdrop.location,loadArtwork);
+     else if(backdrop){
       const base=this.add.rectangle(0,0,1,1,backdrop.fill).setOrigin(0).setDepth(-2);
       const fitBase=()=>base.setSize(this.scale.width,this.scale.height);
       this.scale.on('resize',fitBase);
