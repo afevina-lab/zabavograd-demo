@@ -6,3 +6,7 @@
 .v-matching-layout[data-direction=column]{grid-template-areas:"groups" "bank" "actions"}
 .v-matching-layout[data-direction=row]{grid-template-areas:"groups bank" "actions actions"}
 .v-matching-layout-actions{grid-area:actions}
+
+/* Gameplay only: the conveyor's accessible slots share geometry with its Phaser paint. */
+.conveyor-stage .conveyor-belt[data-phaser-owned]{background:none}
+.conveyor-stage [data-phaser-owned] :is([data-palette-card],[data-palette-action]){opacity:0!important;animation:none!important;transition:none!important}

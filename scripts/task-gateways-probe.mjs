@@ -512,6 +512,7 @@ export async function verifyTaskGateways(api){
  const playComparison='.conveyor-stage .v-conveyor-card';
  await until('!!'+countPair(playComparison),30000);
  const [left,sign,right]=await evaluate(countPair(playComparison));
+ await until(`(()=>{const card=document.querySelector('${playComparison}'),parts=JSON.parse(card?.dataset.scenePaletteParts||'null');return parts&&parts.images===${left+right}&&parts.texts===1&&!parts.fallback&&getComputedStyle(card).opacity==='0'&&[...document.querySelectorAll('.conveyor-answer [data-palette-action]')].length===2&&[...document.querySelectorAll('.conveyor-answer [data-palette-action]')].every(b=>{const art=JSON.parse(b.dataset.scenePaletteArtwork||'null');return art&&!art.fallback&&art.width>0&&art.height>0})})()`,30000);
  assert(['<','=','>'].includes(sign));
  const yes=sign==='<'?left<right:sign==='>'?left>right:left===right;
  const answerSelector='button[aria-label="'+(yes?'Да, подходит или верно':'Нет, не подходит или неверно')+'"]';
@@ -519,11 +520,13 @@ export async function verifyTaskGateways(api){
  await evaluate('document.querySelector('+JSON.stringify(answerSelector)+').click()');
  await until("!!document.querySelector('.conveyor-stage .conveyor-correct')");
 
- const beltPositions="[...document.querySelectorAll('.conveyor-stage .v-conveyor-card')].map(card=>card.style.left).join('|')";
+ await until("!!document.querySelector('.conveyor-belt[data-phaser-owned] .conveyor-correct[data-scene-palette-position][data-scene-palette-paint]')");
+ const beltPositions="[...document.querySelectorAll('.conveyor-stage .v-conveyor-card')].map(card=>card.dataset.scenePalettePosition).join('|')";
  const conveyorSnapshot=`({seconds:${roundSeconds},positions:${beltPositions}})`;
  await evaluate("document.querySelector('button[aria-label=Пауза]').click()");
  const resumeConveyor="document.querySelector('.overlay button[aria-label=Продолжить]')";
  await until('!!'+resumeConveyor);
+ await evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))');
  const pausedBelt=await evaluate(conveyorSnapshot);
  assert(pausedBelt.positions,'Expected cards on the paused belt');
  await new Promise(resolve=>setTimeout(resolve,1150));
@@ -535,6 +538,7 @@ export async function verifyTaskGateways(api){
  await evaluate(conveyorTimeRange+'.focus()');
  for(const key of ['Home','ArrowRight'])for(const type of ['keyDown','keyUp'])await cmd('Input.dispatchKeyEvent',{type,key});
  await until("document.querySelector('.overlay')?.textContent.includes('Время закончилось')",8000);
+ await evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))');
  const stoppedBelt=await evaluate(conveyorSnapshot);
  assert.equal(stoppedBelt.seconds,0,'The expired belt must keep its timer at zero');
  assert(stoppedBelt.positions,'Expected cards on the expired belt');

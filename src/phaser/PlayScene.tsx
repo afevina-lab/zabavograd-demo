@@ -34,7 +34,7 @@ type BoardRect={left:number;top:number;width:number;height:number};
 type BoardLabel=BoardRect&{text:string;color?:string};
 type BoardArtwork=BoardRect&{image:ImageVariant;fallback:string};
 export type PaletteFace={text:string;image?:ImageVariant;source?:string;display?:Display;caption?:string;material?:true;action?:true;icon?:string;slot?:true;notice?:true;static?:true};
-export type PalettePanel={element:HTMLElement;heading:HTMLElement;text:string;hoverOnly?:true;hoverTarget?:HTMLElement};
+export type PalettePanel={element:HTMLElement;heading:HTMLElement;text:string;hoverOnly?:true;hoverTarget?:HTMLElement;field?:true};
 export const paletteSelector='[data-palette-card],[data-palette-action],[data-palette-notice]';
 
 export type PlayRuntime={
@@ -422,7 +422,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
       const panelViews=panels.map(panel=>{
        const styles=getComputedStyle(panel.element),headingStyle=getComputedStyle(panel.heading);
        const graphics=this.add.graphics().setDepth(0);
-       const schema=panel.heading.querySelector<SVGSVGElement>('svg.exercise-schema');
+       const schema=panel.field?null:panel.heading.querySelector<SVGSVGElement>('svg.exercise-schema');
        const label=makeLabel(0,0,schema?'…':panel.text,headingStyle,headingStyle.getPropertyValue('--setup-accent').trim()).setDepth(1);
        return {...panel,styles,headingStyle,graphics,label,schema,art:undefined as GameObjects.Image|undefined};
       });
@@ -486,6 +486,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
          if(!texture)return;
          view.art=this.add.image(0,0,texture).setOrigin(.5);
          layer.add(view.art);
+         label.setVisible(false);
          align();
         });
        }else if(face.display&&face.display.kind!=='text'&&face.display.kind!=='image'){
@@ -527,6 +528,11 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
         const hovering=(panel.hoverTarget??slot).hasAttribute('data-card-drop-hover');
         const edge=hovering?'--ui-accent':slot.classList.contains('drop-ready')?'--ui-deep':'--ui-field-edge';
         graphics.clear().setPosition(a.x,a.y);
+        if(panel.field){
+         label.setVisible(false);
+         graphics.fillStyle(cssColor(styles.getPropertyValue('--ui-paper'),0xfffdf6),.45).fillRoundedRect(0,0,w,h,r);
+         continue;
+        }
         if(panel.hoverOnly){
          label.setVisible(false);
          if(hovering){graphics.lineStyle(2,cssColor(styles.getPropertyValue('--ui-accent'),0x635b4a)).strokeRoundedRect(0,0,w,h,r);slot.dataset.scenePaletteHover='true'}else delete slot.dataset.scenePaletteHover;
@@ -559,7 +565,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
         };
         const paper=color('--ui-paper',0xfffdf6);
         const outline=color('--ui-outline',0x635b4a);
-        const fill=face.icon||face.material&&face.action?color('--ui-deep',outline):paper;
+        const fill=button.dataset.answer==='negative'?color('--ui-required',outline):face.icon||face.material&&face.action?color('--ui-deep',outline):paper;
         const radius=parseFloat(styles.borderTopLeftRadius)||0;
         const border=held?0:button.clientLeft;
         const insetRadius=face.action?Math.max(0,radius-border):radius;
@@ -586,6 +592,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
          const slot=iconSlot.getBoundingClientRect();
          const topLeft=toBoard(slot.left,slot.top),bottomRight=toBoard(slot.right,slot.bottom);
          art.setPosition(width/2,height/2).setScale(Math.min((bottomRight.x-topLeft.x)/art.width,(bottomRight.y-topLeft.y)/art.height));
+         button.dataset.scenePaletteArtwork=JSON.stringify({width:art.displayWidth,height:art.displayHeight,fallback:label.visible,prepared:false});
         }
         else {
          const localBox=(slot:Element|null)=>{
@@ -634,8 +641,14 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
           }else delete button.dataset.scenePaletteContentBounds;
          }
         }
-        const tone=button.classList.contains('sort-wrong')||button.classList.contains('verdict-bad')?'--ui-required':button.classList.contains('verdict-good')?'--ui-positive':button.classList.contains('chosen')?'--ui-accent':undefined;
-        if(tone)background.lineStyle(2,color(tone,outline)).strokeRoundedRect(1,1,width-2,height-2,Math.max(2,radius-1));
+        const movingFeedback=button.hasAttribute('data-palette-moving')?button.dataset.feedback:undefined;
+        const tone=movingFeedback==='wrong'?'--ui-required':movingFeedback==='correct'?'--ui-positive':button.classList.contains('sort-wrong')||button.classList.contains('verdict-bad')?'--ui-required':button.classList.contains('verdict-good')?'--ui-positive':button.classList.contains('chosen')?'--ui-accent':undefined;
+        if(tone){
+         const phase=Number(button.dataset.paletteFeedback)||0;
+         if(movingFeedback&&phase>0&&motion)background.lineStyle(5,color(tone,outline),Math.sin(phase*Math.PI)*.65).strokeRoundedRect(3,3,width-6,height-6,Math.max(2,radius-3));
+         background.lineStyle(2,color(tone,outline)).strokeRoundedRect(1,1,width-2,height-2,Math.max(2,radius-1));
+        }
+        if(button.hasAttribute('data-palette-moving'))button.dataset.scenePalettePosition=String(layer.x);
         button.dataset.scenePalettePaint=JSON.stringify({width,height,kind:face.slot?'slot':face.notice?'notice':face.action?'action':'card',visible:layer.visible&&background.visible&&layer.alpha>0&&background.alpha>0,alpha:layer.alpha*background.alpha});
         showDragCenter(view);
        }
@@ -698,7 +711,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
        element.removeEventListener('pointerout',align);
        document.fonts.removeEventListener('loadingdone',align);
        this.events.off('postupdate',syncMoving);
-       for(const {button,layer} of views){delete button.dataset.scenePaletteDragCenter;delete button.dataset.scenePaletteContentBounds;delete button.dataset.scenePaletteParts;delete button.dataset.scenePaletteArtwork;delete button.dataset.scenePalettePaint;paletteDrags.delete(button);layer.destroy()}
+       for(const {button,layer} of views){delete button.dataset.scenePaletteDragCenter;delete button.dataset.scenePaletteContentBounds;delete button.dataset.scenePaletteParts;delete button.dataset.scenePaletteArtwork;delete button.dataset.scenePalettePaint;delete button.dataset.scenePalettePosition;paletteDrags.delete(button);layer.destroy()}
        for(const panel of panelViews){delete panel.element.dataset.scenePaletteHeading;delete panel.element.dataset.scenePaletteHover;panel.art?.destroy();panel.label.destroy();panel.graphics.destroy()}
        mask.destroy();
        maskShape.destroy();
