@@ -420,8 +420,11 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
        const captionSlot=face.caption?button.querySelector<HTMLElement>('small'):null;
        const caption=captionSlot?makeLabel(0,0,face.caption!,getComputedStyle(captionSlot),styles.getPropertyValue('--setup-type').trim()):undefined;
        if(caption)layer.add(caption);
-       const mainSlot=face.material?button.querySelector<HTMLElement>('.exercise-face,.v-bounded-artwork,.v-game-copy'):null;
-       const view={button,face,iconSlot,styles,layer,background,label,caption,captionSlot,mainSlot,art:undefined as GameObjects.Image|undefined,parts:[] as {slot:Element;item:GameObjects.Image|GameObjects.Text}[],held:false,width:0,height:0};
+       // Both renderer branches of BoundedArtwork occupy the same live slot.
+       // Re-resolve it on alignment: crop detection can replace IMG with SVG.
+       const findMainSlot=()=>face.material?button.querySelector('.exercise-face,.v-bounded-artwork,.v-artwork,.v-game-copy'):null;
+       const mainSlot=findMainSlot();
+       const view={button,face,iconSlot,styles,layer,background,label,caption,captionSlot,mainSlot,findMainSlot,art:undefined as GameObjects.Image|undefined,parts:[] as {slot:Element;item:GameObjects.Image|GameObjects.Text}[],held:false,width:0,height:0};
        const addParts=async()=>{
         const d=face.display;
         if(!d)return;
@@ -559,7 +562,13 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
           const box=slot.getBoundingClientRect(),p=toBoard(box.left,box.top),q=toBoard(box.right,box.bottom);
           return {x:p.x-start.x,y:p.y-start.y,w:Math.max(1,q.x-p.x),h:Math.max(1,q.y-p.y)};
          };
-         const content=localBox(view.mainSlot);
+         const currentSlot=view.findMainSlot();
+         if(currentSlot!==view.mainSlot){
+          if(view.mainSlot)observer.unobserve(view.mainSlot);
+          view.mainSlot=currentSlot;
+          if(currentSlot)observer.observe(currentSlot);
+         }
+         const content=localBox(currentSlot);
          const scale=face.display?.kind==='image'?(face.display.scale??1):1;
          if(art)art.setPosition(content.x+content.w/2,content.y+content.h/2).setScale(scale*Math.min(content.w/art.width,content.h/art.height));
          else{
@@ -573,9 +582,22 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
           else item.setScale(Math.min(box.w/item.width,box.h/item.height));
          }
          if(view.caption&&view.captionSlot){
+          // While an artwork texture loads, its textual fallback already
+          // identifies the item. Never render that same word twice.
+          const waitingForArtwork=!!(face.image||face.display?.kind==='image')&&!art;
+          view.caption.setVisible(!waitingForArtwork);
           const box=localBox(view.captionSlot);
           view.caption.setPosition(box.x+box.w/2,box.y+box.h/2);
           fitLabel(view.caption,box.w,box.h,Math.max(1,parseFloat(getComputedStyle(view.captionSlot.querySelector('span')||view.captionSlot).fontSize)));
+          if(art&&currentSlot&&view.caption.visible){
+           // Report real, placed scene object bounds (not a second geometry
+           // formula), so a browser probe can assert separation and containment.
+           const bounds=(item:GameObjects.Image|GameObjects.Text)=>({
+            left:item.x-item.displayWidth/2,top:item.y-item.displayHeight/2,
+            right:item.x+item.displayWidth/2,bottom:item.y+item.displayHeight/2
+           });
+           button.dataset.scenePaletteContentBounds=JSON.stringify({art:bounds(art),caption:bounds(view.caption)});
+          }else delete button.dataset.scenePaletteContentBounds;
          }
         }
         const tone=button.classList.contains('sort-wrong')||button.classList.contains('verdict-bad')?'--ui-required':button.classList.contains('verdict-good')?'--ui-positive':button.classList.contains('chosen')?'--ui-accent':undefined;
@@ -605,10 +627,17 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
       const observer=new ResizeObserver(align);
       observer.observe(element);
       const disabled=new MutationObserver(align);
-      for(const {button} of views){
+      for(const {button,mainSlot,captionSlot} of views){
        observer.observe(button);
+       if(mainSlot)observer.observe(mainSlot);
+       if(captionSlot)observer.observe(captionSlot);
        disabled.observe(button,{attributes:true,attributeFilter:['disabled','class','aria-pressed']});
-       if(button.closest('.v-sorting-board'))for(const text of button.querySelectorAll('.v-game-copy-text,.v-caption-text span'))disabled.observe(text,{attributes:true,attributeFilter:['style']});
+       if(button.closest('.v-sorting-board')){
+        // BoundedArtwork asynchronously replaces the fallback image. The
+        // same palette object must follow its new slot without losing drag.
+        disabled.observe(button,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled','class','aria-pressed']});
+        for(const text of button.querySelectorAll('.v-game-copy-text,.v-caption-text span'))disabled.observe(text,{attributes:true,attributeFilter:['style']});
+       }
       }
       for(const panel of panelViews){observer.observe(panel.element);observer.observe(panel.heading);for(const text of panel.heading.querySelectorAll('.v-game-copy-text'))disabled.observe(text,{attributes:true,attributeFilter:['style']});disabled.observe(panel.element,{attributes:true,attributeFilter:['class','data-card-drop-hover']});}
       this.scale.on('resize',align);
@@ -627,7 +656,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
        element.removeEventListener('pointerout',align);
        document.fonts.removeEventListener('loadingdone',align);
        this.events.off('postupdate',syncMoving);
-       for(const {button,layer} of views){delete button.dataset.scenePaletteDragCenter;paletteDrags.delete(button);layer.destroy()}
+       for(const {button,layer} of views){delete button.dataset.scenePaletteDragCenter;delete button.dataset.scenePaletteContentBounds;paletteDrags.delete(button);layer.destroy()}
        for(const panel of panelViews){panel.label.destroy();panel.graphics.destroy()}
        mask.destroy();
        maskShape.destroy();

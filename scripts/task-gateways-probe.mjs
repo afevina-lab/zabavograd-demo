@@ -372,6 +372,42 @@ export async function verifyTaskGateways(api){
  await evaluate(checkSort+'.click()');
  await until("document.querySelector('.overlay')?.textContent.includes('Все карточки на своих местах!')");
 
+
+ // Captioned Sorting cards must use the live artwork slot for both the
+ // uncropped IMG and the asynchronously cropped SVG renderer. This probes
+ // actual Phaser object extents, not a second layout calculation.
+ await cmd('Page.navigate',{url:origin+'?game=sorting'});await initialSettings(api);
+ await setDifficulty(api,'Сложность материала',6);await setDifficulty(api,'Сложность игры',2);
+ await evaluate("document.querySelector('input[aria-label=\"Поиск задачи\"]').focus()");
+ await cmd('Input.insertText',{text:'Домашние животные Дикие животные'});
+ const animalSortTask="([...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent==='Сортировка · Домашние животные / Дикие животные'))";
+ await until('!!'+animalSortTask);await evaluate(animalSortTask+'.click()');
+ await until("!!document.querySelector('.v-sample-caption')");
+ await evaluate("(()=>{const caption=document.querySelector('.v-sample-caption');if(caption.getAttribute('aria-pressed')!=='true')caption.click()})()");
+ await until(`(()=>{const launch=${sortLaunch};if(!launch)return false;launch.click();return true})()`);
+ const separatedArtwork=`(()=>{
+  const scene=document.querySelector('[data-play-scene=sorting]'),canvas=scene?.querySelector('canvas');
+  const cards=[...document.querySelectorAll('.v-sorting-bank .sort-card.has-caption')];
+  if(!canvas||cards.length<2)return false;
+  const viewport=canvas.getBoundingClientRect(),sx=canvas.width/viewport.width,sy=canvas.height/viewport.height;
+  return cards.every(card=>{
+   if(card.hasAttribute('data-scene-card-moving')||!card.dataset.scenePaletteContentBounds)return false;
+   const source=card.querySelector('.v-bounded-artwork,.v-artwork'),caption=card.querySelector('small');
+   if(!source||!caption)return false;
+   const base=card.getBoundingClientRect(),box=source.getBoundingClientRect(),cap=caption.getBoundingClientRect();
+   const {art,caption:renderedCaption}=JSON.parse(card.dataset.scenePaletteContentBounds);
+   const within=(a,b)=>a.left>=(b.left-base.left)*sx-2&&a.top>=(b.top-base.top)*sy-2
+    &&a.right<=(b.right-base.left)*sx+2&&a.bottom<=(b.bottom-base.top)*sy+2;
+   return art.right>art.left&&art.bottom>art.top&&renderedCaption.right>renderedCaption.left
+    &&art.bottom<=renderedCaption.top+1&&within(art,box)&&within(renderedCaption,cap);
+  });
+ })()`;
+ await until(separatedArtwork,60000);
+ await evaluate("document.querySelector('button[aria-label=\"Скрыть подписи к картинкам\"]').click()");
+ await until("!document.querySelector('.v-sorting-bank [data-scene-palette-content-bounds]')");
+ await evaluate("document.querySelector('button[aria-label=\"Показать подписи к картинкам\"]').click()");
+ await until(separatedArtwork,60000);
+
  // A numeric comparison uses the common presentation control. Count the
  // objects in both the actual preview and the launched true/false card.
  await cmd('Page.navigate',{url:origin+'?game=conveyor'});await initialSettings(api);
