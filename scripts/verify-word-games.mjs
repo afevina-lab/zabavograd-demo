@@ -356,6 +356,17 @@ export async function verifyWordGames(api){
  await screenshot('riddle-preview');
  await evaluate("document.querySelector('.v-settings-footer [data-size=launch]').click()");
  await until("!!document.querySelector('.v-matching-group .v-card-slot')");
- assert(await evaluate("Number(getComputedStyle(document.querySelector('.v-matching-group .v-card-slot')).opacity)>.8"));
+ // Empty response slots are now painted in Phaser, not by the transparent
+ // accessible DOM button. Preserve the visibility/opacity requirement on the
+ // actual scene graphics, including disabled slots before a card is selected.
+ await until(`(()=>{
+  const slots=[...document.querySelectorAll('.v-matching-group .v-card-slot')];
+  return slots.length>0&&slots.every(slot=>{
+   const paint=JSON.parse(slot.dataset.scenePalettePaint||'null');
+   return slot.disabled&&paint?.kind==='slot'&&paint.visible&&paint.alpha>.8
+    &&paint.width>0&&paint.height>0&&Number(getComputedStyle(slot).opacity)===0;
+  });
+ })()`,60000);
+
  await screenshot('riddle-round');
 }

@@ -636,7 +636,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
         }
         const tone=button.classList.contains('sort-wrong')||button.classList.contains('verdict-bad')?'--ui-required':button.classList.contains('verdict-good')?'--ui-positive':button.classList.contains('chosen')?'--ui-accent':undefined;
         if(tone)background.lineStyle(2,color(tone,outline)).strokeRoundedRect(1,1,width-2,height-2,Math.max(2,radius-1));
-        button.dataset.scenePalettePaint=JSON.stringify({width,height,kind:face.slot?'slot':face.notice?'notice':face.action?'action':'card',visible:layer.visible&&layer.alpha>0});
+        button.dataset.scenePalettePaint=JSON.stringify({width,height,kind:face.slot?'slot':face.notice?'notice':face.action?'action':'card',visible:layer.visible&&background.visible&&layer.alpha>0&&background.alpha>0,alpha:layer.alpha*background.alpha});
         showDragCenter(view);
        }
       };
