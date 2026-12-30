@@ -90,27 +90,41 @@ async function chooseSample(api,label,kind='lexical'){
  await evaluate(choice+'.click()');
  await until("!document.querySelector('.scene-sample .v-face-menu:popover-open')");
 }
-export async function verifySudokuBoard({evaluate,until}){
- const painted=(selected=false)=>`(()=>{
+export async function verifySudokuBoard({cmd,evaluate,until}){
+ const painted=(state='idle')=>`(()=>{
   const grid=document.querySelector('.sudoku-grid');
   const cell=grid.querySelector('[data-sudoku-target]');
   const canvas=document.querySelector('[data-play-scene=sudoku] canvas');
   const box=grid.getBoundingClientRect(),tile=cell.getBoundingClientRect(),view=canvas.getBoundingClientRect();
   const ctx=canvas.getContext('2d'),styles=getComputedStyle(grid);
-  const matches=(x,y,token)=>{
+  const rgb=token=>{
    const color=styles.getPropertyValue(token).trim().slice(1);
+   return [0,2,4].map(i=>parseInt(color.slice(i,i+2),16));
+  };
+  const matches=(x,y,token,hover=false)=>{
+   const color=rgb(token),accent=rgb('--ui-accent');
+   const expected=hover?color.map((n,i)=>Math.round(n*.82+accent[i]*.18)):color;
    const px=Math.floor((x-view.left)*canvas.width/view.width);
    const py=Math.floor((y-view.top)*canvas.height/view.height);
    const [r,g,b,a]=ctx.getImageData(px,py,1,1).data;
-   return a===255&&[r,g,b].every((n,i)=>Math.abs(n-parseInt(color.slice(2*i,2*i+2),16))<=2);
+   return a===255&&[r,g,b].every((n,i)=>Math.abs(n-expected[i])<=2);
   };
   return styles.borderTopColor==='rgba(0, 0, 0, 0)'
    && matches(box.left+box.width/2,box.top+1,'--ui-outline')
-   && matches(tile.left+${selected?1.5:6},tile.top+tile.height/2,${JSON.stringify(selected?'--ui-accent':'--ui-paper')});
+   && matches(tile.left+${state==='selected'?1.5:6},tile.top+tile.height/2,${JSON.stringify(state==='selected'?'--ui-accent':'--ui-paper')},${state==='hover'});
  })()`;
+ // The setup pointer can be over a newly mounted empty cell. Establish
+ // idle explicitly, then exercise the actual hover and selection states.
+ const move=point=>cmd('Input.dispatchMouseEvent',{type:'mouseMoved',...point,button:'none',buttons:0});
+ await move({x:1,y:1});
+ await until(painted());
+ const target=await evaluate("(()=>{const r=document.querySelector('.sudoku-grid [data-sudoku-target]').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()");
+ await move(target);
+ await until(painted('hover'));
+ await move({x:1,y:1});
  await until(painted());
  await evaluate("document.querySelector('.sudoku-grid [data-sudoku-target]').click()");
- await until(painted(true));
+ await until(painted('selected'));
 }
 export async function verifyWordGames(api){
  const {cmd,evaluate,until,screenshot,origin}=api;
