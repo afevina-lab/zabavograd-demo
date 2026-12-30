@@ -376,12 +376,22 @@ export async function verifyTaskGateways(api){
  // Captioned Sorting cards must use the live artwork slot for both the
  // uncropped IMG and the asynchronously cropped SVG renderer. This probes
  // actual Phaser object extents, not a second layout calculation.
- await cmd('Page.navigate',{url:origin+'?game=sorting'});await initialSettings(api);
+ // Return from the result using the actual settings action. A same-URL
+ // navigation can restore the previous task or leave its dialog in focus.
+ await until('!!'+sortingSettings);await evaluate(sortingSettings+'.click()');
+ const animalSearch='input[aria-label="Поиск задачи"]';
+ await until('!!document.querySelector('+JSON.stringify(animalSearch)+')&&!document.querySelector("dialog[open]")');
  await setDifficulty(api,'Сложность материала',6);await setDifficulty(api,'Сложность игры',2);
- await evaluate("document.querySelector('input[aria-label=\"Поиск задачи\"]').focus()");
- await cmd('Input.insertText',{text:'Домашние животные Дикие животные'});
- const animalSortTask="([...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent==='Сортировка · Домашние животные / Дикие животные'))";
- await until('!!'+animalSortTask);await evaluate(animalSortTask+'.click()');
+ await evaluate('document.querySelector('+JSON.stringify(animalSearch)+').focus()');
+ await until('document.activeElement===document.querySelector('+JSON.stringify(animalSearch)+')');
+ // This is the existing catalog preset with multiple picture groups; the
+ // caption test must not depend on compound-search completion aliases.
+ await cmd('Input.insertText',{text:'Домашние животные'});
+ const animalSortTask="([...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent?.trim()==='Домашние животные'))";
+ try{await until('!!'+animalSortTask);}catch(error){
+  throw Error(error.message+'; search state: '+JSON.stringify(await evaluate(`({query:document.querySelector(${JSON.stringify(animalSearch)})?.value,options:[...document.querySelectorAll('.v-task-suggestions strong')].map(e=>e.textContent),groups:[...document.querySelectorAll('.v-group-title-edit strong')].map(e=>e.textContent)})`)));
+ }
+ await evaluate(animalSortTask+'.click()');
  await until("!!document.querySelector('.v-sample-caption')");
  await evaluate("(()=>{const caption=document.querySelector('.v-sample-caption');if(caption.getAttribute('aria-pressed')!=='true')caption.click()})()");
  await until(`(()=>{const launch=${sortLaunch};if(!launch)return false;launch.click();return true})()`);
