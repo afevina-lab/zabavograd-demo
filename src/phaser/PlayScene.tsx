@@ -5,7 +5,7 @@ import {artworkSource,detectedArtworkBounds} from '../CardArtwork.tsx';
 import type {ImageVariant} from '../model.ts';
 import type {Display} from '../material-types.ts';
 import {clientToBoard} from './boardGeometry.ts';
-import {createSceneCardMotion} from './sceneCardMotion.ts';
+import {createSceneCardMotion,type SceneCardMotionRefresh} from './sceneCardMotion.ts';
 import {createSceneCardDrag,type BeginSceneCardDrag,type LiftSceneCard} from './sceneCardDrag.ts';
 
 import {PORTRAIT_SCENE_QUERY,renderSeasonalScenery} from '../design-system/SeasonalScenery.tsx';
@@ -48,7 +48,7 @@ export type PlayRuntime={
  beginCardDrag?:BeginSceneCardDrag;
  beginCardDragImpl?:BeginSceneCardDrag;
  skipCardLayoutMotion?:()=>boolean;
- refreshCardLayout?:()=>void;
+ refreshCardLayout?:SceneCardMotionRefresh;
  placePalette?:(element:HTMLElement,faces:PaletteFace[],panels?:PalettePanel[])=>()=>void;
  placeBoardArtwork?:(element:HTMLElement,artwork:BoardArtwork[])=>()=>void;
  placeBoardLabels?:(element:HTMLElement,labels:BoardLabel[])=>()=>void;
@@ -780,7 +780,12 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
      board.addEventListener('pointerup',ripple,true);
      this.events.on('play-command',(apply:()=>void)=>apply());
      runtime.dispatch=apply=>{this.events.emit('play-command',apply)};
-     runtime.setPaused=paused=>{this.tweens.timeScale=paused?0:1;this.time.timeScale=paused?0:1};
+     runtime.setPaused=paused=>{
+      runtime.paused=paused;
+      runtime.refreshCardLayout?.setPaused(paused);
+      this.tweens.timeScale=paused?0:1;
+      this.time.timeScale=paused?0:1;
+     };
      runtime.setPaused(runtime.paused??false);
      runtime.beginCardDragImpl=createSceneCardDrag(this,board,source=>paletteDrags.get(source)?.());
      runtime.schedule=(delay,command)=>{
@@ -794,7 +799,10 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
      const content=document.createElement('div');
      content.className='zg-play-content';board.className='zg-play-layer';
      board.append(content);
-     if(runtime.skipCardLayoutMotion)runtime.refreshCardLayout=createSceneCardMotion(this,board,()=>runtime.skipCardLayoutMotion?.()??false);
+     if(runtime.skipCardLayoutMotion){
+      runtime.refreshCardLayout=createSceneCardMotion(this,board,()=>runtime.skipCardLayoutMotion?.()??false);
+      runtime.refreshCardLayout.setPaused(runtime.paused??false);
+     }
      setRoot(content);
     }
     update(_time:number,delta:number){if(!disposed&&!document.hidden)runtime.frame(Math.min(100,delta))}

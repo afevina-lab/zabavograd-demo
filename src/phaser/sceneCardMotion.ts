@@ -5,12 +5,13 @@ import {clientToBoard} from './boardGeometry.ts';
 type Point={x:number;y:number};
 type Motion={offset:Point;tween:Tweens.Tween};
 type CardPosition=Point&{element:HTMLElement};
+export type SceneCardMotionRefresh=(()=>void)&{setPaused:(paused:boolean)=>void};
 
 /** Animate the DOM cards hosted by the scene without changing their grid slots. */
 export function createSceneCardMotion(scene:Scene,board:HTMLElement,skip:()=>boolean){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const active=new Map<HTMLElement,Motion>();
- let previous=new Map<string,CardPosition>(),frames=2;
+ let previous=new Map<string,CardPosition>(),frames=2,paused=false;
  function clear(element:HTMLElement){
   active.get(element)?.tween.remove();
   active.delete(element);
@@ -27,7 +28,7 @@ export function createSceneCardMotion(scene:Scene,board:HTMLElement,skip:()=>boo
    const offset=active.get(element)?.offset;
    next.set(element.dataset.motionId!,{element,x:point.x-(offset?.x??0),y:point.y-(offset?.y??0)});
   }
-  const skipMotion=skip()||reduced.matches;
+  const skipMotion=paused||skip()||reduced.matches;
   for(const element of active.keys())if(!board.contains(element)||skipMotion)clear(element);
   if(!skipMotion)for(const [id,{element,x,y}] of next){
    const old=previous.get(id);
@@ -59,5 +60,19 @@ export function createSceneCardMotion(scene:Scene,board:HTMLElement,skip:()=>boo
   scene.events.off('postupdate',update);
   for(const element of active.keys())clear(element);
  });
- return ()=>{frames=2};
+ const refresh=(()=>{frames=2}) as SceneCardMotionRefresh;
+ refresh.setPaused=next=>{
+  if(paused===next)return;
+  paused=next;
+  if(paused){
+   // CSS translate is outside Phaser's tween clock. Remove it synchronously
+   // when the teacher pauses, rather than waiting for another postupdate.
+   for(const element of [...active.keys()])clear(element);
+  }else{
+   // Re-measure after resume; never animate from coordinates captured pre-pause.
+   previous.clear();
+   frames=2;
+  }
+ };
+ return refresh;
 }
