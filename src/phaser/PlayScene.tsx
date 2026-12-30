@@ -130,6 +130,15 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
  useEffect(()=>{
   const el=host.current!;
   let disposed=false,game:import('phaser').Game|undefined;
+  // React can remove the scene before its children's effect cleanups run.
+  // Dispose external observers and scene resources before destroying Phaser.
+  const sceneResources=new Set<()=>void>();
+  const ownResource=(release:()=>void)=>{
+   const cleanup=()=>{if(sceneResources.delete(cleanup))release()};
+   sceneResources.add(cleanup);
+   return cleanup;
+  };
+  const releaseResources=()=>{for(const cleanup of [...sceneResources].reverse())cleanup()};
   void import('phaser').then(({Game,Scene,Scale,CANVAS})=>{
    if(disposed)return;
    class Board extends Scene{
@@ -156,6 +165,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
       this.add.text(x,y,text,{fontFamily:styles.getPropertyValue('--v-font-display').trim(),
        fontStyle:styles.getPropertyValue('--v-reading-weight').trim(),align:'center',color:color??styles.color}).setOrigin(.5);
      const fitLabel=(item:GameObjects.Text,width:number,height:number,fontSize:number)=>{
+      if(disposed||!item.scene)return;
       let size=fontSize;
       item.setWordWrapWidth(width,false).setFontSize(size);
       while(size>8&&item.getWrappedText().length>2)item.setFontSize(--size);
@@ -179,10 +189,20 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
        return {item,width:Math.max(1,width-8),height:Math.max(1,height-8)};
       });
       const align=()=>{
+       if(disposed||!layer.scene)return;
        alignLayer(element,layer);
        const fontSize=Math.max(1,Math.floor(parseFloat(styles.fontSize)));
        for(const {item,width,height} of texts)fitLabel(item,width,height,fontSize);
       };
+      this.scale.on('resize',align);
+      document.fonts.addEventListener('loadingdone',align);
+      align();
+      return ownResource(()=>{
+       this.scale.off('resize',align);
+       document.fonts.removeEventListener('loadingdone',align);
+       layer.destroy();
+      });
+     };
      runtime.placeBoardNotice=(element,text)=>{
       const layer=this.add.container().setDepth(2);
       const styles=getComputedStyle(element);
@@ -195,6 +215,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
       const paddingX=(parseFloat(styles.paddingLeft)||0)+(parseFloat(styles.paddingRight)||0);
       const paddingY=(parseFloat(styles.paddingTop)||0)+(parseFloat(styles.paddingBottom)||0);
       const align=()=>{
+       if(disposed||!layer.scene)return;
        const rect=element.getBoundingClientRect();
        const origin=toBoard(rect.left,rect.top);
        const width=Math.max(1,rect.width),height=Math.max(1,rect.height);
@@ -209,22 +230,13 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
       this.scale.on('resize',align);
       document.fonts.addEventListener('loadingdone',align);
       align();
-      return ()=>{
+      return ownResource(()=>{
        this.scale.off('resize',align);
        document.fonts.removeEventListener('loadingdone',align);
        element.style.color=previous.color;
        element.style.background=previous.background;
        layer.destroy();
-      };
-     };
-      this.scale.on('resize',align);
-      document.fonts.addEventListener('loadingdone',align);
-      align();
-      return ()=>{
-       this.scale.off('resize',align);
-       document.fonts.removeEventListener('loadingdone',align);
-       layer.destroy();
-      };
+      });
      };
      const loadedArtwork=new Map<string,Promise<HTMLImageElement|null>>();
      const loadArtwork=(src:string)=>{
@@ -329,13 +341,13 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
       const layer=this.add.container().setDepth(1);
       const cleanups:(()=>void)[]=[];
       let active=true;
-      const align=()=>alignLayer(element,layer);
+      const align=()=>{if(active&&!disposed&&layer.scene)alignLayer(element,layer)};
       this.scale.on('resize',align);
       align();
       for(const {image,left,top,width,height,fallback} of artwork){
        const src=artworkSource(image);
        void loadArtwork(src).then(source=>{
-        if(!active||disposed)return;
+        if(!active||disposed||!layer.scene)return;
         if(!source){
          const cleanup=runtime.placeBoardLabels?.(element,[{left,top,width,height,text:fallback}]);
          if(cleanup)cleanups.push(cleanup);
@@ -349,12 +361,12 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
         layer.add(item);
        });
       }
-      return ()=>{
+      return ownResource(()=>{
        active=false;
        this.scale.off('resize',align);
        cleanups.forEach(cleanup=>cleanup());
        layer.destroy();
-      };
+      });
      };
      const paletteDrags=new WeakMap<HTMLElement,()=>ReturnType<LiftSceneCard>>();
      runtime.placePalette=(element,faces)=>{
@@ -387,7 +399,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
        if(face.icon){
         const src=face.icon;
         void loadArtwork(src).then(source=>{
-         if(!active||disposed||!source)return;
+         if(!active||disposed||!layer.scene||!source)return;
          const texture=iconTexture(src,styles.color,source);
          if(!texture)return;
          view.art=this.add.image(0,0,texture).setOrigin(.5);
@@ -397,7 +409,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
        }else if(face.image){
         const image=face.image,src=artworkSource(image);
         void loadArtwork(src).then(source=>{
-         if(!active||disposed||!source)return;
+         if(!active||disposed||!layer.scene||!source)return;
          const resolved=artworkTexture(src,image,source);
          if(!resolved)return;
          view.art=this.add.image(0,0,resolved.texture,resolved.frame).setOrigin(.5);
@@ -419,12 +431,14 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
        }else delete view.button.dataset.scenePaletteDragCenter;
       };
       const align=()=>{
+       if(!active||disposed)return;
        const rect=element.getBoundingClientRect();
        const start=toBoard(rect.left+element.clientLeft,rect.top+element.clientTop);
        const end=toBoard(rect.left+element.clientLeft+element.clientWidth,rect.top+element.clientTop+element.clientHeight);
        maskShape.clear().fillStyle(0xffffff).fillRect(start.x,start.y,end.x-start.x,end.y-start.y);
        for(const view of views){
         const {button,face,iconSlot,styles,layer,background,label,art,held}=view;
+        if(!layer.scene||!label.scene)continue;
         const rect=button.getBoundingClientRect();
         const start=toBoard(rect.left,rect.top),end=toBoard(rect.right,rect.bottom);
         const width=end.x-start.x,height=end.y-start.y;
@@ -461,13 +475,13 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
        }
       };
       for(const view of views.filter(({face})=>!face.action))paletteDrags.set(view.button,()=>{
-       if(!active)return;
+       if(!active||disposed||!view.layer.scene)return;
        view.held=true;
        view.layer.clearMask().setDepth(10);
        align();
        return {
-        move:(x,y)=>{if(active){view.layer.setPosition(x,y);showDragCenter(view)}},
-        end:()=>{if(active){view.held=false;view.layer.setMask(mask).setDepth(1);align()}}
+        move:(x,y)=>{if(active&&!disposed&&view.layer.scene){view.layer.setPosition(x,y);showDragCenter(view)}},
+        end:()=>{if(active&&!disposed&&view.layer.scene){view.held=false;view.layer.setMask(mask).setDepth(1);align()}}
        };
       });
       // Card motion changes position without changing the observed dimensions.
@@ -492,7 +506,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
       element.addEventListener('pointerout',align);
       document.fonts.addEventListener('loadingdone',align);
       align();
-      return ()=>{
+      return ownResource(()=>{
        active=false;
        observer.disconnect();
        disabled.disconnect();
@@ -505,7 +519,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
        for(const {button,layer} of views){delete button.dataset.scenePaletteDragCenter;paletteDrags.delete(button);layer.destroy()}
        mask.destroy();
        maskShape.destroy();
-      };
+      });
      };
      runtime.paintBoard=(element,paint,pulse)=>{
       const graphics=this.add.graphics();
@@ -521,12 +535,14 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
       };
       let phase=0;
       const render=()=>{
+       if(disposed||!graphics.scene)return;
        graphics.clear();
        const border=element.clientLeft;
        const radius=Math.max(0,parseFloat(styles.borderTopLeftRadius)-border);
        paint(graphics,color,radius,phase,border);
       };
       const align=()=>{
+       if(disposed||!graphics.scene)return;
        alignLayer(element,graphics);
        render();
       };
@@ -536,7 +552,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
        from:0,to:1,duration:1100,yoyo:true,repeat:-1,ease:'Sine.easeInOut',
        onUpdate:counter=>{phase=counter.getValue()??0;render()}
       }):undefined;
-      return ()=>{this.scale.off('resize',align);tween?.remove();graphics.destroy()};
+      return ownResource(()=>{this.scale.off('resize',align);tween?.remove();graphics.destroy()});
      };
      if(motion){
       surface.setAlpha(.2);
@@ -567,6 +583,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
       return ()=>event.remove(false);
      };
      this.events.once('shutdown',()=>{
+      releaseResources();
       this.scale.off('resize',size);board.removeEventListener('pointerup',ripple,true);
      });
      const content=document.createElement('div');
@@ -580,7 +597,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
    game=new Game({type:CANVAS,parent:el,width:Math.max(1,el.clientWidth),height:Math.max(1,el.clientHeight),
     transparent:true,scale:{mode:Scale.RESIZE},dom:{createContainer:true},audio:{noAudio:true},scene:[new Board()]});
   });
-  return ()=>{disposed=true;runtime.dispatch=null;runtime.schedule=undefined;runtime.beginCardDragImpl=undefined;runtime.refreshCardLayout=undefined;runtime.paintBoard=undefined;runtime.placeBoardLabels=undefined;runtime.placeBoardNotice=undefined;runtime.placeBoardArtwork=undefined;runtime.placePalette=undefined;game?.destroy(true)};
+  return ()=>{disposed=true;releaseResources();runtime.dispatch=null;runtime.schedule=undefined;runtime.beginCardDragImpl=undefined;runtime.refreshCardLayout=undefined;runtime.paintBoard=undefined;runtime.placeBoardLabels=undefined;runtime.placeBoardNotice=undefined;runtime.placeBoardArtwork=undefined;runtime.placePalette=undefined;game?.destroy(true)};
  },[runtime,backdrop]);
  return <div ref={host} className="zg-play-scene" data-play-scene={runtime.key}>{root&&createPortal(children,root)}</div>;
 }
