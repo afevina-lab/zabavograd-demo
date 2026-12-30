@@ -114,10 +114,14 @@ export function useSceneDeadline<Key>(key:Key|null,paused:boolean,duration:numbe
 /** Publish whole seconds to the toolbar while retaining partial seconds in the scene. */
 export function useSceneRoundClock(active:boolean,timed:boolean,initialSeconds:number){
  const time=useRef({elapsedMs:0,remainingMs:initialSeconds*1000});
+ const activeRef=useRef(active);
+ activeRef.current=active;
  const [seconds,setSeconds]=useState({elapsed:0,remaining:initialSeconds});
  const read=()=>({elapsed:Math.floor(time.current.elapsedMs/1000),remaining:Math.ceil(time.current.remainingMs/1000)});
  function advance(ms:number){
-  if(!active)return;
+  // The Phaser frame callback can retain an older render closure. Read the
+  // latest active flag through a stable ref before consuming queued frame time.
+  if(!activeRef.current)return;
   const before=read();
   const elapsed=timed?Math.min(ms,time.current.remainingMs):ms;
   time.current.elapsedMs+=elapsed;
