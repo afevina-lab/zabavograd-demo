@@ -116,6 +116,7 @@ export function useSceneRoundClock(active:boolean,timed:boolean,initialSeconds:n
  const time=useRef({elapsedMs:0,remainingMs:initialSeconds*1000});
  const activeRef=useRef(active);
  activeRef.current=active;
+ function setActive(next:boolean){activeRef.current=next;}
  const [seconds,setSeconds]=useState({elapsed:0,remaining:initialSeconds});
  const read=()=>({elapsed:Math.floor(time.current.elapsedMs/1000),remaining:Math.ceil(time.current.remainingMs/1000)});
  function advance(ms:number){
@@ -142,7 +143,7 @@ export function useSceneRoundClock(active:boolean,timed:boolean,initialSeconds:n
   time.current.remainingMs+=extra*1000;
   setSeconds(read());
  }
- return {...seconds,advance,reset,setRemaining,addTime};
+ return {...seconds,advance,reset,setRemaining,addTime,setActive};
 }
 
 /** One Phaser scene owns the measured board, commands, animation and update

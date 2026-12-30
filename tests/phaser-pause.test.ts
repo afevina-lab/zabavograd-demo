@@ -10,6 +10,13 @@ const scene=readFileSync('src/phaser/PlayScene.tsx','utf8');
  assert.match(scene,/function advance\(ms:number\)\{\s*\/\/ The Phaser frame callback can retain an older render closure\.[\s\S]*?if\(!activeRef\.current\)return;/);
 });
 
+test('Sorting closes the Phaser round-clock gate synchronously before React renders pause state',()=>{
+ assert.match(scene,/function setActive\\(next:boolean\\)\\{activeRef\\.current=next;\\}/);
+ assert.match(scene,/return \\{\\.\\.\\.seconds,advance,reset,setRemaining,addTime,setActive\\}/);
+ assert.match(controller,/function changePaused\\(value:boolean\\)\\{clock\\.setActive\\(running&&!result&&!checking&&!value\\);setPaused\\(value\\)\\}/);
+ assert.match(controller,/paused,setPaused:changePaused,result,setResult/);
+});
+
 test('Conveyor pause freezes Phaser time and rejects a frame updater queued before the pause',()=>{
  assert.match(controller,/pausedRef\.current=value;runtime\.paused=value;runtime\.setPaused\?\.\(value\)/);
  assert.match(controller,/setState\(s=>!pausedRef\.current&&s\?stepConveyor\(/);
