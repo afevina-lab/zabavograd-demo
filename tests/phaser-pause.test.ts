@@ -11,9 +11,9 @@ const scene=readFileSync('src/phaser/PlayScene.tsx','utf8');
 });
 
 test('Sorting closes the Phaser round-clock gate synchronously before React renders pause state',()=>{
- assert.match(scene,/function setActive\\(next:boolean\\)\\{activeRef\\.current=next;\\}/);
- assert.match(scene,/return \\{\\.\\.\\.seconds,advance,reset,setRemaining,addTime,setActive\\}/);
- assert.match(controller,/function changePaused\\(value:boolean\\)\\{clock\\.setActive\\(running&&!result&&!checking&&!value\\);setPaused\\(value\\)\\}/);
+ assert.match(scene,/function setActive\(next:boolean\)\{activeRef\.current=next;\}/);
+ assert.match(scene,/return \{\.\.\.seconds,advance,reset,setRemaining,addTime,setActive\}/);
+ assert.match(controller,/function changePaused\(value:boolean\)\{clock\.setActive\(running&&!result&&!checking&&!value\);setPaused\(value\)\}/);
  assert.match(controller,/paused,setPaused:changePaused,result,setResult/);
 });
 
