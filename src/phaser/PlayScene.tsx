@@ -33,8 +33,9 @@ type BoardPainter=(graphics:GameObjects.Graphics,color:(token:string)=>number,ra
 type BoardRect={left:number;top:number;width:number;height:number};
 type BoardLabel=BoardRect&{text:string;color?:string};
 type BoardArtwork=BoardRect&{image:ImageVariant;fallback:string};
-type PaletteFace={text:string;image?:ImageVariant;display?:Display;caption?:string;material?:true;action?:true;icon?:string};
-type PalettePanel={element:HTMLElement;heading:HTMLElement;text:string};
+export type PaletteFace={text:string;image?:ImageVariant;source?:string;display?:Display;caption?:string;material?:true;action?:true;icon?:string;slot?:true;notice?:true;static?:true};
+export type PalettePanel={element:HTMLElement;heading:HTMLElement;text:string;hoverOnly?:true;hoverTarget?:HTMLElement};
+export const paletteSelector='[data-palette-card],[data-palette-action],[data-palette-notice]';
 
 export type PlayRuntime={
  key:string;
@@ -180,11 +181,11 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
      const makeLabel=(x:number,y:number,text:string,styles:CSSStyleDeclaration,color?:string)=>
       this.add.text(x,y,text,{fontFamily:styles.getPropertyValue('--v-font-display').trim(),
        fontStyle:styles.getPropertyValue('--v-reading-weight').trim(),align:'center',color:color??styles.color}).setOrigin(.5);
-     const fitLabel=(item:GameObjects.Text,width:number,height:number,fontSize:number)=>{
+     const fitLabel=(item:GameObjects.Text,width:number,height:number,fontSize:number,maxLines=2)=>{
       if(disposed||!item.scene)return;
       let size=fontSize;
       item.setWordWrapWidth(width,false).setFontSize(size);
-      while(size>8&&item.getWrappedText().length>2)item.setFontSize(--size);
+      while(size>8&&item.getWrappedText().length>maxLines)item.setFontSize(--size);
       item.updateText();
       item.setScale(Math.min(1,width/Math.max(1,item.width),height/Math.max(1,item.height)));
      };
@@ -388,7 +389,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
      runtime.placePalette=(element,faces,panels=[])=>{
       const maskShape=this.make.graphics({},false);
       const mask=maskShape.createGeometryMask();
-      const buttons=Array.from(element.querySelectorAll<HTMLButtonElement>('[data-palette-card],[data-palette-action]'));
+      const buttons=Array.from(element.querySelectorAll<HTMLElement>(paletteSelector));
       let active=true;
       const iconTexture=(src:string,color:string,source:HTMLImageElement)=>{
        const key=src+':'+color;
@@ -432,8 +433,8 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
        const d=face.display;
        const graphical=d&&d.kind!=='text'&&d.kind!=='image'&&(d.kind!=='comparison'||!!d.srcs?.length);
        // A graphical task must never reveal its number or scheme as a loading fallback.
-       const label=makeLabel(0,0,graphical?'…':face.text,styles,button.matches('.v-card')?styles.getPropertyValue('--setup-type').trim()||styles.color:face.material?styles.getPropertyValue('--ui-paper').trim():styles.color);
-       if(face.action)label.setFontFamily(styles.fontFamily).setFontStyle(styles.fontWeight);
+       const label=makeLabel(0,0,graphical?'…':face.text,styles,button.matches('.v-card,.v-card-surface')?styles.getPropertyValue('--setup-type').trim()||styles.color:face.material?styles.getPropertyValue('--ui-paper').trim():styles.color);
+       if(face.action||face.notice||face.slot)label.setFontFamily(styles.fontFamily).setFontStyle(styles.fontWeight);
        layer.add([background,label]);
        const iconSlot=face.icon?button.querySelector<HTMLElement>('.garden-icon'):null;
        const captionSlot=face.caption?button.querySelector<HTMLElement>('small'):null;
@@ -490,7 +491,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
        }else if(face.display&&face.display.kind!=='text'&&face.display.kind!=='image'){
         void addParts();
        }else if(face.image||face.display?.kind==='image'){
-        const image=face.display?.kind==='image'?{id:face.display.src,src:face.display.src}:face.image!,src=artworkSource(image);
+        const image=face.display?.kind==='image'?{id:face.display.src,src:face.display.src}:face.image!,src=face.source??artworkSource(image);
         void loadArtwork(src).then(source=>{
          if(!active||disposed||!layer.scene||!source)return;
          const resolved=artworkTexture(src,image,source);
@@ -523,9 +524,14 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
         const {element:slot,heading,styles,headingStyle,graphics,label}=panel;
         const bounds=slot.getBoundingClientRect(),a=toBoard(bounds.left,bounds.top),b=toBoard(bounds.right,bounds.bottom);
         const w=b.x-a.x,h=b.y-a.y,r=parseFloat(styles.borderTopLeftRadius)||0;
-        const hovering=slot.hasAttribute('data-card-drop-hover');
+        const hovering=(panel.hoverTarget??slot).hasAttribute('data-card-drop-hover');
         const edge=hovering?'--ui-accent':slot.classList.contains('drop-ready')?'--ui-deep':'--ui-field-edge';
         graphics.clear().setPosition(a.x,a.y);
+        if(panel.hoverOnly){
+         label.setVisible(false);
+         if(hovering){graphics.lineStyle(2,cssColor(styles.getPropertyValue('--ui-accent'),0x635b4a)).strokeRoundedRect(0,0,w,h,r);slot.dataset.scenePaletteHover='true'}else delete slot.dataset.scenePaletteHover;
+         continue;
+        }
         graphics.fillStyle(cssColor(styles.getPropertyValue(hovering?'--ui-pale':'--ui-paper'),0xfffdf6),hovering?1:.45).fillRoundedRect(0,0,w,h,r);
         graphics.lineStyle(hovering?2:1,cssColor(styles.getPropertyValue(edge),0x635b4a)).strokeRoundedRect(0,0,w,h,r);
         const head=heading.getBoundingClientRect(),p=toBoard(head.left,head.top),q=toBoard(head.right,head.bottom);
@@ -545,7 +551,8 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
         const width=end.x-start.x,height=end.y-start.y;
         view.width=width;view.height=height;
         if(!held)layer.setPosition(start.x,start.y);
-        layer.setAlpha(button.disabled ? .78 : 1);
+        const disabled=button.matches(':disabled');
+        layer.setAlpha(disabled&&!face.slot ? .78 : 1);
         const color=(token:string,fallback:number)=>{
          const hex=styles.getPropertyValue(token).trim();
          return /^#[0-9a-f]{6}$/i.test(hex)?parseInt(hex.slice(1),16):fallback;
@@ -557,11 +564,24 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
         const border=held?0:button.clientLeft;
         const insetRadius=face.action?Math.max(0,radius-border):radius;
         background.clear();
+        if(face.notice){
+         background.fillStyle(paper,.86).fillRoundedRect(0,0,width,height,radius);
+         label.setColor(styles.getPropertyValue('--setup-type').trim()||styles.color);
+        }else if(face.slot){
+         const ink=color('--ui-deep',outline);
+         background.fillStyle(paper,.84).fillRoundedRect(0,0,width,height,radius);
+         background.lineStyle(2,ink);
+         // The same measured response slot owns both its resting and drag-hover outline.
+         for(let x=2;x<width-2;x+=10){background.lineBetween(x,1,Math.min(x+5,width-2),1);background.lineBetween(x,height-1,Math.min(x+5,width-2),height-1)}
+         for(let y=2;y<height-2;y+=10){background.lineBetween(1,y,1,Math.min(y+5,height-2));background.lineBetween(width-1,y,width-1,Math.min(y+5,height-2))}
+         label.setColor(styles.getPropertyValue('--ui-deep').trim());
+        }else{
         if(face.action)background.fillStyle(face.icon||face.material?fill:outline).fillRoundedRect(0,0,width,height,radius);
         background.fillStyle(fill).fillRoundedRect(border,border,width-2*border,height-2*border,insetRadius);
-        if(!held&&!button.disabled&&button.matches(':hover'))
+        if(!held&&!disabled&&!face.static&&button.matches(':hover'))
          background.fillStyle(face.icon?0xffffff:color('--ui-accent',paper),face.icon ? .08 : .18)
           .fillRoundedRect(border,border,width-2*border,height-2*border,insetRadius);
+        }
         if(art&&iconSlot){
          const slot=iconSlot.getBoundingClientRect();
          const topLeft=toBoard(slot.left,slot.top),bottomRight=toBoard(slot.right,slot.bottom);
@@ -581,10 +601,10 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
          }
          const content=localBox(currentSlot);
          const scale=face.display?.kind==='image'?(face.display.scale??1):1;
-         if(art)art.setPosition(content.x+content.w/2,content.y+content.h/2).setScale(scale*Math.min(content.w/art.width,content.h/art.height));
+         if(art){art.setPosition(content.x+content.w/2,content.y+content.h/2).setScale(scale*Math.min(content.w/art.width,content.h/art.height));button.dataset.scenePaletteArtwork=JSON.stringify({width:art.displayWidth,height:art.displayHeight,fallback:label.visible,prepared:!!face.source});}
          else{
           label.setPosition(content.x+content.w/2,content.y+content.h/2);
-          fitLabel(label,content.w,content.h,Math.max(1,Math.floor(parseFloat(getComputedStyle(button.querySelector('.v-game-copy-text')||button).fontSize))));
+          fitLabel(label,content.w,content.h,Math.max(1,Math.floor(parseFloat(getComputedStyle(button.querySelector('.v-game-copy-text')||button).fontSize))),face.display?.kind==='text'&&face.text.length>45?Infinity:2);
          }
          for(const {slot,item} of view.parts){
           const box=localBox(slot);
@@ -616,6 +636,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
         }
         const tone=button.classList.contains('sort-wrong')||button.classList.contains('verdict-bad')?'--ui-required':button.classList.contains('verdict-good')?'--ui-positive':button.classList.contains('chosen')?'--ui-accent':undefined;
         if(tone)background.lineStyle(2,color(tone,outline)).strokeRoundedRect(1,1,width-2,height-2,Math.max(2,radius-1));
+        button.dataset.scenePalettePaint=JSON.stringify({width,height,kind:face.slot?'slot':face.notice?'notice':face.action?'action':'card',visible:layer.visible&&layer.alpha>0});
         showDragCenter(view);
        }
       };
@@ -626,7 +647,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
         panel.label.setVisible(false);align();
        });
       }
-      for(const view of views.filter(({face})=>!face.action))paletteDrags.set(view.button,()=>{
+      for(const view of views.filter(({face})=>!face.action&&!face.static&&!face.slot&&!face.notice))paletteDrags.set(view.button,()=>{
        if(!active||disposed||!view.layer.scene)return;
        view.held=true;
        view.layer.clearMask().setDepth(10);
@@ -653,14 +674,14 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
        if(mainSlot)observer.observe(mainSlot);
        if(captionSlot)observer.observe(captionSlot);
        disabled.observe(button,{attributes:true,attributeFilter:['disabled','class','aria-pressed']});
-       if(button.closest('.v-sorting-board')){
+       if(button.hasAttribute('data-palette-card')){
         // BoundedArtwork asynchronously replaces the fallback image. The
         // same palette object must follow its new slot without losing drag.
         disabled.observe(button,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled','class','aria-pressed']});
         for(const text of button.querySelectorAll('.v-game-copy-text,.v-caption-text span'))disabled.observe(text,{attributes:true,attributeFilter:['style']});
        }
       }
-      for(const panel of panelViews){observer.observe(panel.element);observer.observe(panel.heading);for(const text of panel.heading.querySelectorAll('.v-game-copy-text'))disabled.observe(text,{attributes:true,attributeFilter:['style']});disabled.observe(panel.element,{attributes:true,attributeFilter:['class','data-card-drop-hover']});}
+      for(const panel of panelViews){observer.observe(panel.element);observer.observe(panel.heading);for(const text of panel.heading.querySelectorAll('.v-game-copy-text'))disabled.observe(text,{attributes:true,attributeFilter:['style']});disabled.observe(panel.hoverTarget??panel.element,{attributes:true,attributeFilter:['class','data-card-drop-hover']});}
       this.scale.on('resize',align);
       element.addEventListener('scroll',align);
       element.addEventListener('pointerover',align);
@@ -677,8 +698,8 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
        element.removeEventListener('pointerout',align);
        document.fonts.removeEventListener('loadingdone',align);
        this.events.off('postupdate',syncMoving);
-       for(const {button,layer} of views){delete button.dataset.scenePaletteDragCenter;delete button.dataset.scenePaletteContentBounds;delete button.dataset.scenePaletteParts;paletteDrags.delete(button);layer.destroy()}
-       for(const panel of panelViews){delete panel.element.dataset.scenePaletteHeading;panel.art?.destroy();panel.label.destroy();panel.graphics.destroy()}
+       for(const {button,layer} of views){delete button.dataset.scenePaletteDragCenter;delete button.dataset.scenePaletteContentBounds;delete button.dataset.scenePaletteParts;delete button.dataset.scenePaletteArtwork;delete button.dataset.scenePalettePaint;paletteDrags.delete(button);layer.destroy()}
+       for(const panel of panelViews){delete panel.element.dataset.scenePaletteHeading;delete panel.element.dataset.scenePaletteHover;panel.art?.destroy();panel.label.destroy();panel.graphics.destroy()}
        mask.destroy();
        maskShape.destroy();
       });

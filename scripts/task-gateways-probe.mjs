@@ -181,6 +181,7 @@ export async function verifyTaskGateways(api){
   await evaluate("document.querySelector('.v-settings-footer [data-size=launch]:enabled').click()");
   const schema=JSON.stringify(`[data-play-scene=matching] [data-task="${task}"][data-material-format="${format}"][data-material-variant="${variant}"][data-material-unit=word] svg.exercise-schema`);
   await until(`!!document.querySelector(${schema}+' path')`);
+  await until(`(()=>{const schema=document.querySelector(${schema}),scene=schema?.closest('[data-play-scene=matching]'),card=schema?.closest('[data-palette-card]');if(!scene||!card?.dataset.scenePaletteParts)return false;const parts=JSON.parse(card.dataset.scenePaletteParts);return parts.images===1&&!parts.fallback&&!!scene.closest('[data-phaser-background=true]')&&[...scene.querySelectorAll('[data-palette-card],[data-palette-action]')].every(e=>{const paint=JSON.parse(e.dataset.scenePalettePaint||'null');return paint?.visible&&paint.width>0&&paint.height>0})})()`,60000);
  }
 
  // Number/quantity remains symmetric in memory and directional only in matching.
@@ -762,8 +763,8 @@ export async function verifyTaskGateways(api){
  await until('!!'+answer+'&&'+group+".hasAttribute('data-match-drop-ready')");
  const targetSlot=group+".querySelector('.matching-response-slot')";
  const viewport=await evaluate('({width:innerWidth,height:innerHeight,deviceScaleFactor:1,mobile:false})');
- const floating="document.querySelector('[data-play-scene=matching] [data-scene-drag-card]')";
- const follows=point=>"(()=>{const e="+floating+";if(!e)return false;const r=e.getBoundingClientRect();return Math.abs(r.x+r.width/2-"+point.x+")<3&&Math.abs(r.y+r.height/2-"+point.y+")<3})()";
+ const floating="document.querySelector('[data-play-scene=matching] [data-scene-palette-drag-center]')";
+ const follows=point=>"(()=>{const e="+floating+";if(!e||document.querySelector('[data-play-scene=matching] [data-scene-drag-card]'))return false;const p=JSON.parse(e.dataset.scenePaletteDragCenter),r=e.closest('[data-play-scene=matching]').querySelector('canvas').getBoundingClientRect();return Math.abs(r.x+p.x*r.width-"+point.x+")<3&&Math.abs(r.y+p.y*r.height-"+point.y+")<3})()";
  const touchPoint=(element,hitArea=element)=>until(`(()=>{
   const card=${element},hitArea=${hitArea};
   if(!card||!hitArea||card.getAnimations().some(animation=>animation.pending||animation.playState==='running'))return null;
@@ -779,7 +780,7 @@ export async function verifyTaskGateways(api){
   await cmd('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:(from.x+to.x)/2,y:(from.y+to.y)/2}]});
   await until('!!'+floating);
   await cmd('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[to]});
-  await until(group+".hasAttribute('data-card-drop-hover')");
+  await until(group+".hasAttribute('data-card-drop-hover')&&"+group+".querySelector('.matching-response-slots')?.dataset.scenePaletteHover==='true'");
   await until(follows(to));
   await cmd('Emulation.setDeviceMetricsOverride',{...viewport,width:viewport.width-120});
   await until('innerWidth==='+String(viewport.width-120));
@@ -787,7 +788,7 @@ export async function verifyTaskGateways(api){
   const resizedTarget=await touchPoint(targetSlot,group);
   await cmd('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[resizedTarget]});
   await until(follows(resizedTarget));
-  await until(group+".hasAttribute('data-card-drop-hover')");
+  await until(group+".hasAttribute('data-card-drop-hover')&&"+group+".querySelector('.matching-response-slots')?.dataset.scenePaletteHover==='true'");
   await cmd('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
   await until('!!'+placedRiddleAnswer+"?.querySelector('[data-material-unit=word]')");
   await until('!'+floating);
@@ -993,7 +994,10 @@ export async function verifyTaskGateways(api){
   await until('!!document.querySelector('+JSON.stringify(faces)+')',30000);
   assert(await evaluate('[...document.querySelectorAll('+JSON.stringify(faces)+')].some(e=>e.getAttribute("href")==='+JSON.stringify(artwork)+')'),game+' launched a different noisy image from its preview');
   if(game==='memory')assert(await evaluate("document.querySelectorAll('[data-face=noise]').length===document.querySelectorAll('[data-face=image]').length"));
-  else assert(await evaluate("document.querySelectorAll('[data-appearance=noise]').length===document.querySelectorAll('[data-match-card]').length"));
+  else {
+   assert(await evaluate("document.querySelectorAll('[data-appearance=noise]').length===document.querySelectorAll('[data-match-card]').length"));
+   await until("(()=>{const anchors=[...document.querySelectorAll('[data-appearance=noise]')];return anchors.length>0&&anchors.every(e=>{const art=JSON.parse(e.dataset.scenePaletteArtwork||'null');return art?.prepared&&!art.fallback&&art.width>0&&art.height>0})})()",60000);
+  }
  }
 
 }

@@ -13,7 +13,7 @@ import {attachMaterialProfile} from '../material-difficulty-profile.ts';
 import { initialLearning, learningPool, balancedPick } from "../learning.ts";
 import { defaultFilters } from "../model.ts";
 import { useCardDrag } from "../design-system/useCardDrag.tsx";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useLibrary, useFamilies } from "../useLibrary.ts";
 import {useLearningJob} from "../design-system/useMaterialJob.ts";
 import { familyGroups, matchingAnswerGroup, visualGroups, preparedVisualGroups, validateGroups, checkMatching, shuffled, type MatchGroup, type MatchElement } from "../matching.ts";
@@ -76,6 +76,8 @@ const quantity=roundPlan.count===1&&!kind&&mode!=='manual'?{
  }
 }:undefined;
 const runtime=usePlayScene('matching',limits.advance);
+runtime.skipCardLayoutMotion=drag.suppressClick;
+useLayoutEffect(()=>{runtime.refreshCardLayout?.()});
 function place(id:string,groupId:string){
  if(paused||finished||limits.lost)return;
  const existing=placements[groupId]||[],g=session.find(g=>g.id===groupId);

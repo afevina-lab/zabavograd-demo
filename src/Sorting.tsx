@@ -7,6 +7,7 @@ import { FitCopy } from "./visual/primitives/FitCopy.tsx";
 import { ExerciseFace, TaskDisplay } from "./ExerciseFace.tsx";
 import {resolveExerciseFace} from "./settings/format-registry.ts";
 import {displayText} from "./exercise-generator.ts";
+import {mountScenePalette} from './phaser/mountScenePalette.ts';
 import { sortingPlacedCardLimit } from "./visual/games/geometry.ts";
 import { FittedGrid } from "./visual/games/FittedGrid.tsx";
 import { ModalWindow } from "./visual/compositions/ModalWindow.tsx";
@@ -34,40 +35,17 @@ const placedCardLimit=useCallback((width:number,height:number)=>sortingPlacedCar
 function card(item:SortItem){const w=item.word,v=w.variants?.[0];return <CardButton surface={surfaceForWord(w,pictures&&!!v)} feedback={wrong.includes(w.id)||verdict[w.id]===false?"wrong":verdict[w.id]===true?"correct":"idle"} aria-pressed={selected===w.id} data-motion-id={w.id} data-palette-card data-palette-id={w.id} key={w.id} draggable={false} onPointerDownCapture={e=>drag.begin(e,'[data-sort-group]',target=>place(w.id,Number(target.dataset.sortGroup)),(source,x,y)=>controller.runtime.beginCardDrag?.(source,x,y)??{move(){},end(){}})} onClick={e=>{e.stopPropagation();if(drag.suppressClick())return;if(placements[w.id]!==undefined){setPlacements(p=>{const n={...p};delete n[w.id];return n})}else setSelected(w.id)}} disabled={paused||!!result||checking} aria-label={w.label} className={'sort-card '+(pictures&&captions?'has-caption ':'')+(selected===w.id?'chosen ':'')+(wrong.includes(w.id)?'sort-wrong':'')+(verdict[w.id]===true?' verdict-good':verdict[w.id]===false?' verdict-bad':'')}>{w.exercise?<ExerciseFace word={w}/>:pictures&&v?<CardArtwork image={v} label={w.label}/>:<FitCopy game>{readingLabel(w.label,groups[item.accepted[0]]?.learning||initialLearning)}</FitCopy>}{pictures&&captions&&<small><CaptionText>{readingLabel(w.label,groups[item.accepted[0]]?.learning||initialLearning)}</CaptionText></small>}</CardButton>}
 useLayoutEffect(()=>{
  if(!running)return;
- let boardElement:HTMLDivElement|null|undefined;
- let cancelled=false;
- let removePalette:(()=>void)|undefined;
- let observeSlots:MutationObserver|undefined;
- const install=()=>{
-  if(cancelled)return;
-  boardElement=root.current?.querySelector<HTMLDivElement>('.v-sorting-board');
-  if(!boardElement||!controller.runtime.placePalette){requestAnimationFrame(install);return;}
- observeSlots?.disconnect();
- removePalette?.();
- boardElement.dataset.phaserOwned='true';
- const buttons=Array.from(boardElement.querySelectorAll<HTMLButtonElement>('[data-palette-card],[data-palette-action]'));
  const byId=new Map(items.map(item=>[item.word.id,item]));
- const faces=buttons.map(button=>{
-  if(button.hasAttribute('data-palette-action'))return {text:button.textContent?.trim()||'',action:true as const,material:true as const};
+ return mountScenePalette(controller.runtime,()=>root.current?.querySelector<HTMLDivElement>('.v-sorting-board'),button=>{
+  if(button.hasAttribute('data-palette-action'))return {text:button.textContent?.trim()||'',action:true,material:true};
   const item=byId.get(button.dataset.paletteId||''),word=item?.word;
   const label=word?readingLabel(word.label,groups[item?.accepted[0]??0]?.learning||initialLearning):button.getAttribute('aria-label')||'';
   const display=resolveExerciseFace(word)?.display;
-  return {text:display?displayText(display):label,image:!display&&pictures?word?.variants?.[0]:undefined,display,caption:pictures&&captions?label:undefined,material:true as const};
- });
- const panels=Array.from(boardElement.querySelectorAll<HTMLElement>('[data-sort-group]')).flatMap(element=>{
+  return {text:display?displayText(display):label,image:!display&&pictures?word?.variants?.[0]:undefined,display,caption:pictures&&captions?label:undefined,material:true};
+ },board=>Array.from(board.querySelectorAll<HTMLElement>('[data-sort-group]')).flatMap(element=>{
   const heading=element.querySelector<HTMLElement>('.v-sort-heading');
   return heading?[{element,heading,text:heading.title}]:[];
- });
- removePalette=controller.runtime.placePalette(boardElement,faces,panels);
- const board=boardElement;
- observeSlots=new MutationObserver(()=>{
-  const current=Array.from(board.querySelectorAll<HTMLButtonElement>('[data-palette-card],[data-palette-action]'));
-  if(current.length!==buttons.length||current.some((button,i)=>button!==buttons[i]))install();
- });
- observeSlots.observe(board,{childList:true,subtree:true});
- };
- install();
- return ()=>{cancelled=true;observeSlots?.disconnect();if(boardElement)boardElement.dataset.phaserOwned='';removePalette?.()};
+ }));
 },[controller.runtime,items,placements,selected,wrong,verdict,pictures,captions,groups,pools,instant,running,bankLayout.visibleCount]);
 return <GameScreen theme={theme} active={running} ref={root}>{roundPlan.confirmation}<main>{!running?<GameSettings game="sorting" context={controller}/>:<section className="v-play-area play-area"><GameToolbar tip={'Сначала выбери одну карточку. Сравни её с названиями групп и найди подходящую.'} help={!paused&&!checking&&!result?{
  quantity:controller.quantity,

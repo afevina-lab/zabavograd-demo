@@ -1,5 +1,7 @@
 import {useFreshRound} from './useFreshRound.tsx';
-import {useCallback,useState} from 'react';
+import {useCallback,useLayoutEffect,useRef,useState} from 'react';
+import {mountScenePalette} from './phaser/mountScenePalette.ts';
+import {displayText} from './exercise-generator.ts';
 import {boardRectContains,matchingGroupLayout} from './phaser/boardGeometry.ts';
 import {CaptionText} from './visual/primitives/CaptionText.tsx';
 import {RoundProgress} from './visual/compositions/RoundStatus.tsx';
@@ -39,6 +41,7 @@ function matchingDropTarget(board:HTMLElement,x:number,y:number){
 }
 export function Matching(){
 const controller=useMatchingController();
+const root=useRef<HTMLDivElement>(null);
 const riddles=controller.learning.exercise?.task==='riddles';
 const pictureBank=controller.bank.some(e=>e.word.exercise?.response.kind==='image');
 const [answerHeight,setAnswerHeight]=useState(0);
@@ -59,28 +62,51 @@ function artwork(e:MatchElement){if(e.word.exercise)return <ExerciseFace word={e
  const face=readingFace(e.word.label,learning,e.word);
  return <FitCopy game material={displayDescriptor(face)}>{face.text}</FitCopy>;
 }const image=e.appearance==='word'?undefined:e.word.variants?.[0];return <>{image?(isDerivedFormat(e.appearance)?<DerivedArtwork image={image} kind={e.appearance}/>:<CardArtwork image={image} label={e.word.label}/>):<FitCopy game>{readingLabel(e.word.label,learning)}</FitCopy>}{captions&&displayMode==='image-image'&&!kind&&image&&e.appearance==='original'&&<small><CaptionText>{readingLabel(e.word.label,learning)}</CaptionText></small>}</>;}
-function card(e:MatchElement,isPlaced=false){return <CardButton surface={surfaceForWord(e.word,e.appearance!=='word')} feedback={verdict[e.id]===false?"wrong":verdict[e.id]===true?"correct":"idle"} type="button" key={e.id} aria-pressed={selected===e.id} data-match-card={e.id} disabled={paused||finished||!!limits.lost} className={'matching-card '+(e.appearance==='word'?'matching-word-card ':'')+(selected===e.id?'chosen ':'')+(verdict[e.id]===false?'verdict-bad':verdict[e.id]===true?'verdict-good':'')} aria-label={isDerivedFormat(e.appearance)?formatLabel(e.appearance):e.word.label} onClick={()=>{if(drag.suppressClick())return;if(isPlaced)remove(e.id);else setSelected(e.id)}} onPointerDown={event=>{
+function card(e:MatchElement,isPlaced=false){return <CardButton surface={surfaceForWord(e.word,e.appearance!=='word')} feedback={verdict[e.id]===false?"wrong":verdict[e.id]===true?"correct":"idle"} type="button" key={e.id} aria-pressed={selected===e.id} data-match-card={e.id} data-motion-id={e.id} data-palette-card data-palette-id={e.id} disabled={paused||finished||!!limits.lost} className={'matching-card '+(e.appearance==='word'?'matching-word-card ':'')+(selected===e.id?'chosen ':'')+(verdict[e.id]===false?'verdict-bad':verdict[e.id]===true?'verdict-good':'')} aria-label={isDerivedFormat(e.appearance)?formatLabel(e.appearance):e.word.label} onClick={()=>{if(drag.suppressClick())return;if(isPlaced)remove(e.id);else setSelected(e.id)}} onPointerDown={event=>{
   if(isPlaced)return;
   const board=event.currentTarget.closest<HTMLElement>('.v-matching-layout');
   if(board)drag.begin(event,(x,y)=>matchingDropTarget(board,x,y),target=>place(e.id,target.dataset.matchGroup!),controller.runtime.beginCardDrag);
  }} draggable={false}>{artwork(e)}</CardButton>;}
-return <GameScreen theme={theme} active={session.length>0} >
+useLayoutEffect(()=>{
+ if(!session.length)return;
+ const elements=new Map(session.flatMap(group=>group.elements).map(element=>[element.id,element]));
+ return mountScenePalette(controller.runtime,()=>root.current?.querySelector<HTMLElement>('.v-matching-layout'),slot=>{
+  const text=slot.textContent?.trim()||'';
+  if(slot.hasAttribute('data-palette-notice'))return {text,notice:true,static:true};
+  if(slot.hasAttribute('data-palette-action'))return {text,action:true,material:true};
+  if(slot.hasAttribute('data-palette-slot'))return {text,slot:true,static:true};
+  const item=elements.get(slot.dataset.paletteId||'');
+  if(!item)return {text,material:true,static:true};
+  const {word,appearance}=item;
+  const display=resolveExerciseFace(word)?.display??(learning.mode==='math'?readingFace(word.label,learning,word):undefined);
+  const image=!display&&appearance!=='word'?word.variants?.[0]:undefined;
+  const derived=isDerivedFormat(appearance);
+  const caption=captions&&displayMode==='image-image'&&!kind&&image&&appearance==='original'?readingLabel(word.label,learning):undefined;
+  const label=display?displayText(display):derived?formatLabel(appearance):readingLabel(word.label,learning);
+  const source=derived?image?.derived?.[appearance]:undefined;
+  return {text:label,display,image:derived&&!source?undefined:image,source,caption,material:true,static:slot.hasAttribute('data-palette-anchor')?true:undefined};
+ },board=>Array.from(board.querySelectorAll<HTMLElement>('[data-match-group]')).flatMap(group=>{
+  const slots=group.querySelector<HTMLElement>('.matching-response-slots');
+  return slots?[{element:slots,heading:slots,text:'',hoverOnly:true,hoverTarget:group}]:[];
+ }));
+},[controller.runtime,session,bank,placements,selected,verdict,learning,displayMode,captions,kind,paused,finished,message,checkMode,limits.lost]);
+return <GameScreen theme={theme} active={session.length>0} ref={root}>
  {roundPlan.confirmation}{!session.length?<GameSettings game="matching" context={controller}/>:<section className="v-play-area play-area"><GameToolbar tip={'Выбери одно задание. Сравни с ним варианты по очереди и найди пару.'} help={!paused&&!finished&&!limits.lost?{...limits.help,quantity:controller.quantity,
  captions:displayMode==='image-image'&&!kind&&learning.mode!=='math'&&learning.mode!=='exercise'?{enabled:captions,toggle:()=>setCaptions(v=>!v)}:undefined}:undefined} task={learning.mode==='exercise'?(taskById(learning.exercise?.task||'')?.title||'Упражнение'):learning.mode==='math'?'Реши и соотнеси':learning.mode==='reading'?'Прочитай и соотнеси':'Найди пару'}
  pause={<IconButton size="toolbar" label={paused?'Продолжить':'Пауза'} icon={paused?'Play':'Pause'} className="icon-button toolbar-pause"  onClick={()=>setPaused(v=>!v)}/>}
  status={<><RoundProgress value={placed.size} total={bank.length}/>{limits.status}</>}
  />
- <GameStage runtime={controller.runtime} theme={theme}  className={'matching-stage '+(captionMode?'matching-stage-caption ':'')+(displayMode==='image-word'?'matching-bank-words':'')}>{(paused||finished&&roundPlan.isLast||limits.lost)&&<GameDialog stars={limits.lost?limits.stars(Math.min(Object.values(checkMatching(session,placements)).filter(Boolean).length,bank.length-errorIds.current.size),bank.length):finished?roundPlan.award:undefined} onNew={fresh} onRepeat={()=>roundPlan.repeat(loadRound)} title={limits.lost||(finished?(roundPlan.count>1?'Игра завершена':message):'Пауза')} onContinue={paused&&!finished&&!limits.lost?()=>setPaused(false):undefined} onSettings={()=>{setSession([]);setMessage('')}}/>}<MatchingLayout count={session.length} longest={Math.max(1,...session.flatMap(g=>g.elements.map(e=>e.word.label.length)))} runtime={controller.runtime} wordBank={wordBank} groups={<><FittedGrid runtime={controller.runtime} onCellSize={setBankLimit} groups items={session} label="Группы соотнесения" render={(g,_index,_total,groupWidth,_size,groupHeight)=>{
+ <GameStage runtime={controller.runtime} theme={theme} phaserBackground celebrate={finished&&!limits.lost&&!Object.values(verdict).some(ok=>!ok)} className={'matching-stage '+(captionMode?'matching-stage-caption ':'')+(displayMode==='image-word'?'matching-bank-words':'')} overlay={(paused||finished&&roundPlan.isLast||limits.lost)&&<GameDialog stars={limits.lost?limits.stars(Math.min(Object.values(checkMatching(session,placements)).filter(Boolean).length,bank.length-errorIds.current.size),bank.length):finished?roundPlan.award:undefined} onNew={fresh} onRepeat={()=>roundPlan.repeat(loadRound)} title={limits.lost||(finished?(roundPlan.count>1?'Игра завершена':message):'Пауза')} onContinue={paused&&!finished&&!limits.lost?()=>setPaused(false):undefined} onSettings={()=>{setSession([]);setMessage('')}}/>}><MatchingLayout count={session.length} longest={Math.max(1,...session.flatMap(g=>g.elements.map(e=>e.word.label.length)))} runtime={controller.runtime} wordBank={wordBank} groups={<><FittedGrid runtime={controller.runtime} onCellSize={setBankLimit} groups items={session} label="Группы соотнесения" render={(g,_index,_total,groupWidth,_size,groupHeight)=>{
   const anchor=g.elements[0], responses=g.elements.slice(1), wordAnchor=anchor.appearance==='word';
   const {columns,gap,padding,sectionGap,anchorWidth,anchorHeight,responseGridWidth,responseHeight}=groupLayout(g,groupWidth,groupHeight);
   return <MatchingGroup captionPosition={captionMode?(displayMode==="word-image"?"above":"below"):undefined} className={'matching-group '+(captionMode?'matching-group-caption '+(displayMode==='word-image'?'caption-above':'caption-below'):'')} key={g.id} data-match-group={g.id} data-match-drop-ready={(placements[g.id]?.length??0)<responses.length||undefined} style={{padding,gap:sectionGap}}>
-   <CardSurface surface={surfaceForWord(anchor.word,!wordAnchor)} data-compact={!!placements[g.id]?.length} data-appearance={anchor.appearance} className="matching-anchor" style={{width:anchorWidth,height:anchorHeight}}>{artwork(anchor)}</CardSurface>
+   <CardSurface surface={surfaceForWord(anchor.word,!wordAnchor)} data-palette-card data-palette-id={anchor.id} data-palette-anchor data-compact={!!placements[g.id]?.length} data-appearance={anchor.appearance} className="matching-anchor" style={{width:anchorWidth,height:anchorHeight}}>{artwork(anchor)}</CardSurface>
    <div className="matching-response-slots" style={{gridTemplateColumns:'repeat('+columns+',minmax(0,1fr))',gap,width:responseGridWidth}}>
-    {responses.map((_,i)=>{const id=placements[g.id]?.[i], response=id?bank.find(e=>e.id===id):undefined;return <div key={i} className="matching-response-slot" style={{height:responseHeight}}>{response?card(response,true):<CardSlot aria-label={'Поместить под '+anchor.word.label} disabled={!selected||paused||finished||!!limits.lost} onClick={()=>selected&&place(selected,g.id)}>+</CardSlot>}</div>})}
+    {responses.map((_,i)=>{const id=placements[g.id]?.[i], response=id?bank.find(e=>e.id===id):undefined;return <div key={i} className="matching-response-slot" style={{height:responseHeight}}>{response?card(response,true):<CardSlot data-palette-card data-palette-slot aria-label={'Поместить под '+anchor.word.label} disabled={!selected||paused||finished||!!limits.lost} onClick={()=>selected&&place(selected,g.id)}>+</CardSlot>}</div>})}
    </div>
   </MatchingGroup>
  }}/></>} bank={<> {!finished&&<MatchingBank><FittedGrid runtime={controller.runtime} items={bank} preferred={(answerHeight||280)*bankAspectRatio} aspectRatio={bankAspectRatio} label="Банк карточек" render={e=>placed.has(e.id)?<span aria-hidden="true"/>:card(e)}/></MatchingBank>}
- </>} actions={<> {!paused&&!finished&&!limits.lost&&message&&<p role="status">{message}</p>}{checkMode!=='instant'&&!finished&&<button className="v-control-button v-button v-button--primary primary" disabled={!complete||paused||!!limits.lost||Object.keys(verdict).length>0} onClick={check}>Проверить</button>}{checkMode==='correct'&&Object.values(verdict).some(v=>!v)&&<button className="v-control-button v-button v-button--primary primary" disabled={paused} onClick={retry}>Вернуть ошибки в банк</button>}
+ </>} actions={<> {!paused&&!finished&&!limits.lost&&message&&<p role="status" data-palette-notice>{message}</p>}{checkMode!=='instant'&&!finished&&<button className="v-control-button v-button v-button--primary primary" data-palette-action disabled={!complete||paused||!!limits.lost||Object.keys(verdict).length>0} onClick={check}>Проверить</button>}{checkMode==='correct'&&Object.values(verdict).some(v=>!v)&&<button className="v-control-button v-button v-button--primary primary" data-palette-action disabled={paused} onClick={retry}>Вернуть ошибки в банк</button>}
 </>}/></GameStage></section>}
  </GameScreen>;
 }
