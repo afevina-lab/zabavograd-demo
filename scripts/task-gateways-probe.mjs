@@ -468,7 +468,7 @@ export async function verifyTaskGateways(api){
  await until("!!"+sortLaunch);
  await evaluate("document.querySelector('button[aria-label=\\\"Закрыть выбор задачи\\\"]')?.click()");
  await until(`(()=>{const launch=${sortLaunch};if(!launch)return false;launch.click();return true})()`);
- await until(`(()=>{
+ try{await until(`(()=>{
   const groups=[...document.querySelectorAll('[data-play-scene=sorting] [data-sort-group]')];
   return groups.length>=2&&groups.every(group=>{
    const schema=group.querySelector('.v-sort-heading svg.exercise-schema');
@@ -477,7 +477,9 @@ export async function verifyTaskGateways(api){
    return art.width>0&&art.height>0&&!art.fallback&&Math.abs(art.width/art.height-box.width/box.height)<.02
     &&schema.querySelectorAll('rect').length===box.width/54;
   })&&groups.some(group=>group.querySelector('.v-sort-heading svg.exercise-schema path'));
- })()`,60000);
+ })()`,60000);}catch(error){
+  throw Error(error.message+'; sorting schema state: '+JSON.stringify(await evaluate(`({groups:[...document.querySelectorAll('[data-sort-group]')].map(g=>({title:g.querySelector('.v-sort-heading')?.title,svg:g.querySelector('.v-sort-heading svg')?.outerHTML,art:g.dataset.scenePaletteHeading})),settings:[...document.querySelectorAll('.v-group-title-edit strong')].map(e=>e.textContent),dialogs:[...document.querySelectorAll('dialog[open],[role=dialog]')].map(e=>e.getAttribute('aria-label'))})`)));
+ }
 
 
  // A numeric comparison uses the common presentation control. Count the

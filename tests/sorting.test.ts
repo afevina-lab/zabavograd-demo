@@ -48,6 +48,9 @@ test('generated sorting headings reuse the actual scheme response and preserve m
   g.learning={...g.learning,mode:'exercise',exercise:{task,game:'sorting',target}};
   const material:Word={...w('мак'),exercise:{task,prompt:{kind:'text',text:'мак'},response,group:target}};
   assert.strictEqual(groupSchemaDisplay(g,[material]),response);
+  // Catalog presets saved before schema headings marked every generated title as edited.
+  assert.strictEqual(groupSchemaDisplay({...g,edited:['name','count'],name:target},[material]),response);
+  assert.equal(groupSchemaDisplay({...g,edited:['name','name.manual'],name:target},[material]),undefined);
   assert.equal(groupSchemaDisplay({...g,edited:['name'],name:'Моя группа'},[material]),undefined);
   assert.equal(groupSchemaDisplay(g,[{...material,exercise:{...material.exercise!,group:'другая группа'}}]),undefined);
  }

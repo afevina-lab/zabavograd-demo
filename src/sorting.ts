@@ -81,7 +81,11 @@ export function groupTitle(g:SortGroup){
  */
 export function groupSchemaDisplay(group:SortGroup,material:readonly Word[]){
  const task=group.learning.exercise;
- if(group.edited.includes('name')||group.learning.mode!=='exercise'||!task?.target)return undefined;
+ if(group.learning.mode!=='exercise'||!task?.target)return undefined;
+ // Legacy presets pinned their generated answer label as an edited name.
+ // It is not a custom heading; retain genuine manual titles, including new
+ // explicit edits whose text happens to equal the generated answer.
+ if(group.edited.includes('name.manual')||group.edited.includes('name')&&group.name!==task.target)return undefined;
  for(const word of material){
   const exercise=word.exercise;
   if(exercise?.task!==task.task||exercise.group!==task.target)continue;
