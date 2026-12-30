@@ -118,7 +118,7 @@ function start(){if(preparation.error)return;loadRound(preparation.deck);}
 const runtime=usePlayScene('conveyor',ms=>{
  if(!trackLayout||!state||state.finished||pausedRef.current||limits.lost)return;
  limits.advance(ms);
- setState(s=>s?stepConveyor(s,deck,level,ms/(slow?2000:1000),learning.mode==='exercise'||condition!=='none',stopCenter):s);
+ setState(s=>!pausedRef.current&&s?stepConveyor(s,deck,level,ms/(slow?2000:1000),learning.mode==='exercise'||condition!=='none',stopCenter):s);
 });
 const {setElement:trackRef,geometry:trackLayout}=usePlayLayout(runtime,conveyorTrackLayout);
 useEffect(()=>{const handler=()=>{if(document.hidden)changePaused(true)};document.addEventListener('visibilitychange',handler);return()=>document.removeEventListener('visibilitychange',handler)},[]);
