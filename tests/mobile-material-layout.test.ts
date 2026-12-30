@@ -30,3 +30,16 @@ test('sorting bank reserves exactly the space used by the same measured card gri
   assert(bankHeight<=height*(height<400?.28:.45));
  }
 });
+
+test('two-sided quantity cards reserve a wide slot, not tiny groups in square cards',()=>{
+ for(const [width,height] of [[320,240],[390,844],[844,270],[1440,820]])for(const all of [false,true]){
+  const {grid,visibleCount,boardPadding,bankPadding,bankHeight}=sortingBankLayout(12,width,height,!all,2);
+  assert.equal(grid.width/grid.height,2);
+  assert(grid.lengths.every(n=>n*grid.width+(n-1)*grid.gap+2*(boardPadding+bankPadding)<=width+.01));
+  assert(bankHeight<=height*(height<400?.28:.45)+.01);
+  if(!all)assert.deepEqual(grid.lengths,[visibleCount]);
+ }
+ const square=sortingBankLayout(12,1363,854,true),wide=sortingBankLayout(12,1363,854,true,2);
+ assert(wide.visibleCount<square.visibleCount);
+ assert(wide.grid.width>=square.grid.width*1.8);
+});

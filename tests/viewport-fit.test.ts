@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {fittedGrid,memoryLayout,balancedRows,cardGap,sortingPlacedCardLimit,fittedGridGeometry} from '../src/visual/games/geometry.ts';
+import {fittedGrid,memoryLayout,balancedRows,cardGap,sortingPlacedCardLimit,fittedGridGeometry,materialDisplayAspectRatio} from '../src/visual/games/geometry.ts';
 test('Every offered card fits the field with proportional gaps, including maximum desktop material',()=>{
  for(const [width,height,count] of [[1904,380,40],[936,480,20],[1424,310,40],[374,240,40],[304,140,20],[820,115,40],[180,80,5]]){
   const grid=fittedGrid(count,width,height);
@@ -31,5 +31,18 @@ test('Placed sorting cards fit the measured group area and leave room to grow',(
    assert(grid.lengths.every(n=>n*grid.width+(n-1)*grid.gap<=width));
    assert(grid.lengths.length*grid.height+(grid.lengths.length-1)*grid.gap<=height);
   }
+ }
+});
+
+test('wide material cards remain wide in groups, without changing ordinary cards',()=>{
+ assert.equal(materialDisplayAspectRatio({kind:'comparison',left:3,right:4,srcs:['a'],seed:1}),2);
+ assert.equal(materialDisplayAspectRatio({kind:'comparison',left:3,right:4,seed:1}),1);
+ assert.equal(materialDisplayAspectRatio({kind:'quantity',count:3,srcs:['a'],seed:1}),1);
+ for(const [width,height,bankSize] of [[440,500,360],[170,180,280],[280,82,120]])for(const count of [1,3,18]){
+  const limit=sortingPlacedCardLimit(width,height,bankSize,2);
+  const grid=fittedGridGeometry(count,width,height,limit,false,2);
+  assert.equal(grid.width/grid.height,2);
+  assert(grid.lengths.every(n=>n*grid.width+(n-1)*grid.gap<=width+.01));
+  assert(grid.lengths.length*grid.height+(grid.lengths.length-1)*grid.gap<=height+.01);
  }
 });

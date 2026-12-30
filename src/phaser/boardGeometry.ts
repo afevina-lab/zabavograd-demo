@@ -10,16 +10,16 @@ export function clientToBoard(rect:{left:number;top:number;width:number;height:n
  return {x:(x-rect.left)*width/(rect.width||1),y:(y-rect.top)*height/(rect.height||1)};
 }
 
-export function sortingBankLayout(count:number,width:number,height:number,singleRow=false){
+export function sortingBankLayout(count:number,width:number,height:number,singleRow=false,aspectRatio=1){
  const boardPadding=12,bankPadding=8;
  const availableWidth=width-2*(boardPadding+bankPadding);
  const availableHeight=height*(height<400?.28:.45)-2*bankPadding;
  const rowHeight=Math.min(180,availableHeight);
- const rowCardSize=Math.max(BOARD_METRICS.bankMinimum,rowHeight);
+ const rowCardSize=Math.max(BOARD_METRICS.bankMinimum,rowHeight*aspectRatio);
  const rowGap=cardGap(rowCardSize);
  const capacity=Math.max(1,Math.floor((availableWidth+rowGap)/(rowCardSize+rowGap)));
  const visibleCount=singleRow?Math.min(count,capacity):count;
- const grid=fittedGridGeometry(visibleCount,availableWidth,singleRow?rowHeight:availableHeight);
+ const grid=fittedGridGeometry(visibleCount,availableWidth,singleRow?rowHeight:availableHeight,360,false,aspectRatio);
  const rows=grid.lengths.length;
  const bankHeight=rows*grid.height+Math.max(0,rows-1)*grid.gap+2*bankPadding;
  return {grid,visibleCount,boardPadding,bankPadding,bankHeight};

@@ -1,4 +1,5 @@
 import type {CSSProperties} from 'react';
+import type {Display} from '../../material-types.ts';
 import {BOARD_METRICS} from '../foundation/geometry.ts';
 const memoryGap=12;
 export function memoryLayout(count:number,width:number,height:number){
@@ -49,7 +50,12 @@ export function fittedGrid(count:number,width:number,height:number,preferred=360
  return {...best,size:Math.max(1,Math.floor(best.size*64)/64)};
 }
 /** Leave space for a second row and column in the measured area below the title. */
-export function sortingPlacedCardLimit(width:number,height:number,bankSize:number){
+/** A two-sided quantity presentation needs horizontal space for both sets and the operator. */
+export function materialDisplayAspectRatio(display?:Display){
+ return display?.kind==='comparison'&&display.srcs?.length?2:1;
+}
+export function sortingPlacedCardLimit(width:number,height:number,bankSize:number,aspectRatio=1){
+ if(aspectRatio>1)return Math.max(1,Math.min(360,bankSize*.9,width,height*aspectRatio));
  const limit=Math.min(200,bankSize*.78);
  return Math.max(1,Math.min(limit,(Math.min(width,height)-cardGap(limit))/2));
 }

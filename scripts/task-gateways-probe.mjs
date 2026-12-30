@@ -418,6 +418,44 @@ export async function verifyTaskGateways(api){
  await evaluate("document.querySelector('button[aria-label=\"Показать подписи к картинкам\"]').click()");
  await until(separatedArtwork,60000);
 
+ // Sorting compares two graphical sets in a wide material slot. Verify the
+ // actual Phaser images (not merely the hidden React quantity markup).
+ await evaluate("document.querySelector('button[aria-label=Пауза]').click()");
+ await until('!!'+sortingSettings);await evaluate(sortingSettings+'.click()');
+ await until('!!document.querySelector('+JSON.stringify(animalSearch)+')&&!document.querySelector("dialog[open]")');
+ await evaluate('document.querySelector('+JSON.stringify(animalSearch)+').focus()');
+ await until('document.activeElement===document.querySelector('+JSON.stringify(animalSearch)+')');
+ await cmd('Input.insertText',{text:'Чётные и нечётные'});
+ await until('!!'+parityTask);await evaluate(parityTask+'.click()');
+ const comparisonSubtask="document.querySelector('select[aria-label=Подзадача]')";
+ await until("!!"+comparisonSubtask+"?.querySelector('option[value=\\\"exercise:comparison\\\"]')");
+ await evaluate(`(()=>{const s=${comparisonSubtask};s.value='exercise:comparison';s.dispatchEvent(new Event('change',{bubbles:true}))})()`);
+ const sortingFormat="document.querySelector('button[aria-label=\\\"Материал задания\\\"]')";
+ await until('!!'+sortingFormat);
+ await evaluate(sortingFormat+'.click()');
+ const sortingQuantity="([...document.querySelectorAll('.v-face-menu:popover-open button')].find(e=>e.textContent.trim()==='Количество'))";
+ await until(sortingQuantity+"?.getAttribute('aria-disabled')==='false'");
+ await evaluate(sortingQuantity+'.click()');
+ await until(`(()=>{const display=${sortDisplay};if(!display)return false;display.value='row';display.dispatchEvent(new Event('change',{bubbles:true}));return true})()`);
+ await evaluate(`(()=>{const timer=${sortTimed};if(timer?.checked)timer.click();const checking=${sortChecking};checking.value='correct';checking.dispatchEvent(new Event('change',{bubbles:true}))})()`);
+ await until("!!document.querySelector('.v-sort-scene .exercise-comparison .exercise-quantity')");
+ await until(`(()=>{const launch=${sortLaunch};if(!launch)return false;launch.click();return true})()`);
+ const wideQuantityCards=scope=>`(()=>{
+  const cards=[...document.querySelectorAll(${JSON.stringify(scope+' [data-palette-card]')})];
+  return cards.length>0&&cards.every(card=>{
+   const sets=[...card.querySelectorAll('.exercise-comparison .exercise-quantity')];
+   if(sets.length!==2||!card.dataset.scenePaletteParts)return false;
+   const bounds=card.getBoundingClientRect(),parts=JSON.parse(card.dataset.scenePaletteParts);
+   const count=sets.reduce((n,set)=>n+set.children.length,0);
+   return Math.abs(bounds.width/bounds.height-2)<.05&&parts.images===count&&parts.texts===1&&!parts.fallback;
+  });
+ })()`;
+ await until(wideQuantityCards('.v-sorting-bank'),60000);
+ await evaluate(sortCard+'.click()');
+ await until("!!document.querySelector('.v-sort-target:enabled')");
+ await evaluate("document.querySelector('.v-sort-target:enabled').click()");
+ await until(wideQuantityCards('.v-sort-placed'),60000);
+
  // A numeric comparison uses the common presentation control. Count the
  // objects in both the actual preview and the launched true/false card.
  await cmd('Page.navigate',{url:origin+'?game=conveyor'});await initialSettings(api);

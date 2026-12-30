@@ -2,6 +2,8 @@ import {requiresTextMaterial} from '../reading.ts';
 import {usePlayLayout,usePlayScene,useSceneRoundClock} from '../phaser/PlayScene.tsx';
 import {useSetting} from '../gamePreferences.tsx';
 import {useMaterialOmissions} from '../design-system/useMaterialOmissions.ts';
+import {materialDisplayAspectRatio} from '../visual/games/geometry.ts';
+import {resolveExerciseFace} from '../settings/format-registry.ts';
 import {sortingBankLayout} from "../phaser/boardGeometry.ts";
 import { shuffled } from "../matching.ts";
 import { useRoundPlan } from "../design-system/useRoundPlan.tsx";
@@ -116,10 +118,11 @@ const quantity=roundPlan.count===1?{value:items.length,min:Math.max(groups.lengt
 const remainingItems=items.filter(i=>placements[i.word.id]===undefined);
 const {width,height}=fieldSize??{width:1200,height:650};
 const requestedCount=display==='all'||display==='row'?remainingItems.length:Math.min(remainingItems.length,Number(display)||0);
-const bankLayout=sortingBankLayout(requestedCount,width,height,display==='row');
+const materialAspect=items.reduce((ratio,item)=>Math.max(ratio,materialDisplayAspectRatio(resolveExerciseFace(item.word)?.display)),1);
+const bankLayout=sortingBankLayout(requestedCount,width,height,display==='row',materialAspect);
 const visible=remainingItems.slice(0,bankLayout.visibleCount);
 useGameViewport(running);
-return {poolBusy,poolError,runtime,quantity,fresh,omit,restore,roundPlan,words,loadError,actionError,setError,error,groups,setGroups,exclusions,setExclusions,theme,setTheme,categoryStep,setCategoryStep,pictures,setPictures,checkingMode,setCheckingMode,display,setDisplay,lifeCount,setLifeCount,timed,setTimed,seconds,setSeconds,configuredLives,free,setFree,withLives,setWithLives,remaining,lives,setLives,items,setItems,placements,setPlacements,selected,setSelected,wrong,setWrong,running,setRunning,paused,setPaused,result,setResult,sound,setSound,lifeMode,setLifeMode,instant,captions,setCaptions,previewOverride,setPreviewOverride,picker,setPicker,chosen,setChosen,search,setSearch,editName,setEditName,checking,setChecking,verdict,setVerdict,stars,setStars,score,setScore,drag,root,undo,clock,pools,preparation,selectionError,previewItems,candidates,applyManual,audio,loadRound,start,place:(id:string,target:number)=>runtime.dispatch?.(()=>place(id,target)),check,remainingItems,layoutRef,visible,bankLayout};
+return {poolBusy,poolError,runtime,quantity,fresh,omit,restore,roundPlan,words,loadError,actionError,setError,error,groups,setGroups,exclusions,setExclusions,theme,setTheme,categoryStep,setCategoryStep,pictures,setPictures,checkingMode,setCheckingMode,display,setDisplay,lifeCount,setLifeCount,timed,setTimed,seconds,setSeconds,configuredLives,free,setFree,withLives,setWithLives,remaining,lives,setLives,items,setItems,placements,setPlacements,selected,setSelected,wrong,setWrong,running,setRunning,paused,setPaused,result,setResult,sound,setSound,lifeMode,setLifeMode,instant,captions,setCaptions,previewOverride,setPreviewOverride,picker,setPicker,chosen,setChosen,search,setSearch,editName,setEditName,checking,setChecking,verdict,setVerdict,stars,setStars,score,setScore,drag,root,undo,clock,pools,preparation,selectionError,previewItems,candidates,applyManual,audio,loadRound,start,place:(id:string,target:number)=>runtime.dispatch?.(()=>place(id,target)),check,remainingItems,layoutRef,visible,bankLayout,materialAspect};
 }
 const measureSortingField=(width:number,height:number)=>({width,height});
 

@@ -413,7 +413,10 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
        const face=faces[index],styles=getComputedStyle(button);
        const layer=this.add.container().setDepth(1).setMask(mask);
        const background=this.add.graphics();
-       const label=makeLabel(0,0,face.text,styles,button.matches('.v-card')?styles.getPropertyValue('--setup-type').trim()||styles.color:face.material?styles.getPropertyValue('--ui-paper').trim():styles.color);
+       const d=face.display;
+       const graphical=d&&d.kind!=='text'&&d.kind!=='image'&&(d.kind!=='comparison'||!!d.srcs?.length);
+       // A graphical task must never reveal its number or scheme as a loading fallback.
+       const label=makeLabel(0,0,graphical?'…':face.text,styles,button.matches('.v-card')?styles.getPropertyValue('--setup-type').trim()||styles.color:face.material?styles.getPropertyValue('--ui-paper').trim():styles.color);
        if(face.action)label.setFontFamily(styles.fontFamily).setFontStyle(styles.fontWeight);
        layer.add([background,label]);
        const iconSlot=face.icon?button.querySelector<HTMLElement>('.garden-icon'):null;
@@ -581,6 +584,9 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
           if(item.type==='Text')fitLabel(item as GameObjects.Text,box.w,box.h,Math.max(1,Math.floor(parseFloat(styles.fontSize))));
           else item.setScale(Math.min(box.w/item.width,box.h/item.height));
          }
+         if(view.parts.length){
+          button.dataset.scenePaletteParts=JSON.stringify({images:view.parts.filter(p=>p.item.type==='Image'&&p.item.visible).length,texts:view.parts.filter(p=>p.item.type==='Text'&&p.item.visible).length,fallback:label.visible});
+         }else delete button.dataset.scenePaletteParts;
          if(view.caption&&view.captionSlot){
           // While an artwork texture loads, its textual fallback already
           // identifies the item. Never render that same word twice.
@@ -656,7 +662,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
        element.removeEventListener('pointerout',align);
        document.fonts.removeEventListener('loadingdone',align);
        this.events.off('postupdate',syncMoving);
-       for(const {button,layer} of views){delete button.dataset.scenePaletteDragCenter;delete button.dataset.scenePaletteContentBounds;paletteDrags.delete(button);layer.destroy()}
+       for(const {button,layer} of views){delete button.dataset.scenePaletteDragCenter;delete button.dataset.scenePaletteContentBounds;delete button.dataset.scenePaletteParts;paletteDrags.delete(button);layer.destroy()}
        for(const panel of panelViews){panel.label.destroy();panel.graphics.destroy()}
        mask.destroy();
        maskShape.destroy();
