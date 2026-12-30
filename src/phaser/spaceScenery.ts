@@ -21,7 +21,7 @@ const wave=(progress:number)=>(1-Math.cos(2*Math.PI*progress))/2;
 const ease=(progress:number)=>(1-Math.cos(Math.PI*progress))/2;
 const clamp=(progress:number)=>Math.max(0,Math.min(1,progress));
 
-export function mountSpaceScenery(scene:Scene,config:SpaceScenery,load:(src:string)=>Promise<HTMLImageElement|null>){
+export function mountSpaceScenery(scene:Scene,config:SpaceScenery,load:(src:string)=>Promise<HTMLImageElement|null>,celebrating:()=>boolean=()=>false){
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
  const sprites:{spec:SceneSprite;image:GameObjects.Image}[]=[];
  const stars=Array.from({length:config.stars},(_,index)=>{
@@ -68,7 +68,8 @@ export function mountSpaceScenery(scene:Scene,config:SpaceScenery,load:(src:stri
    const sway=animate?wave(cycle(clock+swayOffset,MOTION.ambientSwayMs)):0;
    const twinkle=cycle(clock-twinkleDelay,MOTION.ambientTwinkleMs);
    const glow=animate?Math.max(0,1-Math.abs(twinkle-.82)/.12):0;
-   object.setPosition(x*width/100+size/2,y*height/100+size/2).setAngle(animate?-10+20*sway:0).setAlpha(animate ? .3+.2*glow : .5);
+   const celebration=animate&&celebrating()?wave(cycle(clock+twinkleDelay,MOTION.ambientCelebrateMs)):0;
+   object.setPosition(x*width/100+size/2,y*height/100+size/2).setAngle(animate?-10+20*sway:0).setAlpha(animate ? .3+.2*glow+.45*celebration : .5).setScale(1+.25*celebration);
   }
   comets.forEach((comet,index)=>{
    const second=index%2===1,delay=second?MOTION.cometDelayMs:0;

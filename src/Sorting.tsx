@@ -5,6 +5,8 @@ import {GameScreen,GameStage} from './design-system/GameShell.tsx';
 import { surfaceForWord } from "./visual/primitives/cardSurface.ts";
 import { FitCopy } from "./visual/primitives/FitCopy.tsx";
 import { ExerciseFace } from "./ExerciseFace.tsx";
+import {resolveExerciseFace} from "./settings/format-registry.ts";
+import {displayText} from "./exercise-generator.ts";
 import { sortingPlacedCardLimit } from "./visual/games/geometry.ts";
 import { FittedGrid } from "./visual/games/FittedGrid.tsx";
 import { ModalWindow } from "./visual/compositions/ModalWindow.tsx";
@@ -31,27 +33,42 @@ const bankCardSize=bankLayout.grid.size;
 const placedCardLimit=useCallback((width:number,height:number)=>sortingPlacedCardLimit(width,height,bankCardSize),[bankCardSize]);
 function card(item:SortItem){const w=item.word,v=w.variants?.[0];return <CardButton surface={surfaceForWord(w,pictures&&!!v)} feedback={wrong.includes(w.id)||verdict[w.id]===false?"wrong":verdict[w.id]===true?"correct":"idle"} aria-pressed={selected===w.id} data-motion-id={w.id} data-palette-card data-palette-id={w.id} key={w.id} draggable={false} onPointerDownCapture={e=>drag.begin(e,'[data-sort-group]',target=>place(w.id,Number(target.dataset.sortGroup)),(source,x,y)=>controller.runtime.beginCardDrag?.(source,x,y)??{move(){},end(){}})} onClick={e=>{e.stopPropagation();if(drag.suppressClick())return;if(placements[w.id]!==undefined){setPlacements(p=>{const n={...p};delete n[w.id];return n})}else setSelected(w.id)}} disabled={paused||!!result||checking} aria-label={w.label} className={'sort-card '+(pictures&&captions?'has-caption ':'')+(selected===w.id?'chosen ':'')+(wrong.includes(w.id)?'sort-wrong':'')+(verdict[w.id]===true?' verdict-good':verdict[w.id]===false?' verdict-bad':'')}>{w.exercise?<ExerciseFace word={w}/>:pictures&&v?<CardArtwork image={v} label={w.label}/>:<FitCopy game>{readingLabel(w.label,groups[item.accepted[0]]?.learning||initialLearning)}</FitCopy>}{pictures&&captions&&<small><CaptionText>{readingLabel(w.label,groups[item.accepted[0]]?.learning||initialLearning)}</CaptionText></small>}</CardButton>}
 useLayoutEffect(()=>{
- const boardElement=root.current?.querySelector<HTMLDivElement>('.v-sorting-board');
- if(!boardElement)return;
+ if(!running)return;
+ let boardElement:HTMLDivElement|null|undefined;
  let cancelled=false;
  let removePalette:(()=>void)|undefined;
- let removeFeedback:(()=>void)|undefined;
+ let observeSlots:MutationObserver|undefined;
  const install=()=>{
   if(cancelled)return;
-  if(!controller.runtime.placePalette){requestAnimationFrame(install);return;}
+  boardElement=root.current?.querySelector<HTMLDivElement>('.v-sorting-board');
+  if(!boardElement||!controller.runtime.placePalette){requestAnimationFrame(install);return;}
+ observeSlots?.disconnect();
+ removePalette?.();
  boardElement.dataset.phaserOwned='true';
- const buttons=Array.from(boardElement.querySelectorAll<HTMLButtonElement>('[data-palette-card]'));
- const byId=new Map(items.map(item=>[item.word.id,item.word]));
- const faces=buttons.map(button=>{const word=byId.get(button.dataset.paletteId||'');return {text:word?.label||button.getAttribute('aria-label')||'',image:pictures?word?.variants?.[0]:undefined}});
- removePalette=controller.runtime.placePalette(boardElement,faces);
- removeFeedback=controller.runtime.paintBoard?.(boardElement,(graphics,color,radius,pulse,border)=>{
-  const root=boardElement.getBoundingClientRect();
-  buttons.forEach(button=>{const rect=button.getBoundingClientRect(),left=rect.left-root.left,top=rect.top-root.top;const tone=button.classList.contains('chosen')?'--ui-accent':button.classList.contains('sort-wrong')||button.classList.contains('verdict-bad')?'--ui-required':button.classList.contains('verdict-good')?'--ui-positive':undefined;if(tone)graphics.lineStyle(Math.max(2,border+1),color(tone)).strokeRoundedRect(left+2,top+2,rect.width-4,rect.height-4,Math.max(2,radius-2));});
+ const buttons=Array.from(boardElement.querySelectorAll<HTMLButtonElement>('[data-palette-card],[data-palette-action]'));
+ const byId=new Map(items.map(item=>[item.word.id,item]));
+ const faces=buttons.map(button=>{
+  if(button.hasAttribute('data-palette-action'))return {text:button.textContent?.trim()||'',action:true as const,material:true as const};
+  const item=byId.get(button.dataset.paletteId||''),word=item?.word;
+  const label=word?readingLabel(word.label,groups[item?.accepted[0]??0]?.learning||initialLearning):button.getAttribute('aria-label')||'';
+  const display=resolveExerciseFace(word)?.display;
+  return {text:display?displayText(display):label,image:!display&&pictures?word?.variants?.[0]:undefined,display,caption:pictures&&captions?label:undefined,material:true as const};
  });
+ const panels=Array.from(boardElement.querySelectorAll<HTMLElement>('[data-sort-group]')).flatMap(element=>{
+  const heading=element.querySelector<HTMLElement>('.v-sort-heading');
+  return heading?[{element,heading,text:heading.title}]:[];
+ });
+ removePalette=controller.runtime.placePalette(boardElement,faces,panels);
+ const board=boardElement;
+ observeSlots=new MutationObserver(()=>{
+  const current=Array.from(board.querySelectorAll<HTMLButtonElement>('[data-palette-card],[data-palette-action]'));
+  if(current.length!==buttons.length||current.some((button,i)=>button!==buttons[i]))install();
+ });
+ observeSlots.observe(board,{childList:true,subtree:true});
  };
  install();
- return ()=>{cancelled=true;boardElement.dataset.phaserOwned='';removeFeedback?.();removePalette?.()};
-},[controller.runtime,items,placements,selected,wrong,verdict,pictures,captions]);
+ return ()=>{cancelled=true;observeSlots?.disconnect();if(boardElement)boardElement.dataset.phaserOwned='';removePalette?.()};
+},[controller.runtime,items,placements,selected,wrong,verdict,pictures,captions,groups,instant,running,bankLayout.visibleCount]);
 return <GameScreen theme={theme} active={running} ref={root}>{roundPlan.confirmation}<main>{!running?<GameSettings game="sorting" context={controller}/>:<section className="v-play-area play-area"><GameToolbar tip={'Сначала выбери одну карточку. Сравни её с названиями групп и найди подходящую.'} help={!paused&&!checking&&!result?{
  quantity:controller.quantity,
  time:{value:timed?remaining:0,change:(n:number)=>{setTimed(n>0);clock.setRemaining(n);if(n)setSeconds(n)}},
@@ -65,7 +82,7 @@ return <GameScreen theme={theme} active={running} ref={root}>{roundPlan.confirma
  hint={pictures?<IconButton size="toolbar" label={captions?'Скрыть подписи к картинкам':'Показать подписи к картинкам'} icon="RoundCaptions" className="icon-button zg-caption-toggle"  title="Подписи к картинкам" aria-pressed={captions} onClick={()=>setCaptions(value=>!value)}/>:null}
  fullscreen={<IconButton size="toolbar" label="Полный экран" icon="Sight" className="icon-button"  onClick={()=>document.fullscreenElement?document.exitFullscreen():root.current?.requestFullscreen()}/>}
  status={<><RoundProgress value={items.length-remainingItems.length} total={items.length}/>{timed?<RoundTimer remaining={remaining} elapsed={clock.elapsed}/>:<SessionTime seconds={clock.elapsed} className="toolbar-session-progress"/>}{withLives&&<LifeControls maximum={lifeCount} lives={lives} mode={lifeMode} disabled={paused||!!result||checking} onSpend={()=>{undo.current=lives;setLives(spendLives(lives))}} onUndo={()=>{if(undo.current!==null&&result!=='Все карточки на своих местах!'&&remaining>0){setLives(undo.current);undo.current=null;setResult('')}}}/>} </>}
- /><GameStage runtime={controller.runtime} theme={theme} celebrate={result==='Все карточки на своих местах!'} className="sorting-stage"><SortingLayout boardRef={layoutRef} style={{padding:bankLayout.boardPadding,'--v-sort-bank-height':bankLayout.bankHeight+'px'} as React.CSSProperties} bankStyle={{padding:bankLayout.bankPadding}} bankLabel="Выберите карточку, затем группу. Можно перетаскивать." bank={<>{<FittedGrid grid={bankLayout.grid} items={visible} label="Банк карточек" render={card}/>}</>} groups={<><FittedGrid runtime={controller.runtime} groups items={groups.map((g,i)=>({g,i}))} label="Группы" render={({g,i})=>{const placed=items.filter(x=>placements[x.word.id]===i);return <SortingGroup title={groupTitle(g)} targetDisabled={!selected||paused||!!result||checking} onPlace={()=>{if(selected)place(selected,i)}} className={'sort-bin '+(selected&&!paused&&!checking&&!result?'drop-ready ':'')} key={i} data-sort-group={i} onClick={()=>selected&&place(selected,i)}><FittedGrid runtime={controller.runtime} align="start" preferred={placedCardLimit} items={placed} label={groupTitle(g)} render={card}/></SortingGroup>}}/></>} actions={<> {!instant&&<button className="v-control-button v-button v-button--primary primary" disabled={!!remainingItems.length||paused||!!result||checking} onClick={check}>Проверить</button>}</>}/>{paused&&!result&&<GameDialog title="Небольшая пауза" description="Карточки и время подождут." onContinue={()=>setPaused(false)} onSettings={()=>setRunning(false)}/>}{result&&(roundPlan.isLast||withLives&&lives===0||timed&&remaining===0)&&<GameDialog stars={timed&&remaining===0||withLives&&lives===0?0:roundPlan.award} title={result} description={roundPlan.count===1&&score?score:undefined} onNew={controller.fresh} onRepeat={()=>roundPlan.repeat(loadRound)} onSettings={()=>setRunning(false)}/>}</GameStage></section>}{picker&&<ModalWindow className="modal word-selection-dialog" label="Карточки" onDismiss={()=>{setPicker(false);setError('')}}><WordSelectionBody words={candidates} selected={chosen} onChange={setChosen} search={search} setSearch={setSearch} max={groups.reduce((n,g)=>n+g.count,0)} disabled={chosen.length!==groups.reduce((n,g)=>n+g.count,0)} onConfirm={applyManual} onCancel={()=>{setPicker(false);setError('')}}/>{error&&<p role="status">{error}</p>}</ModalWindow>}</main></GameScreen>;
+ /><GameStage runtime={controller.runtime} theme={theme} phaserBackground celebrate={result==='Все карточки на своих местах!'} className="sorting-stage" overlay={<>{paused&&!result&&<GameDialog title="Небольшая пауза" description="Карточки и время подождут." onContinue={()=>setPaused(false)} onSettings={()=>setRunning(false)}/>}{result&&(roundPlan.isLast||withLives&&lives===0||timed&&remaining===0)&&<GameDialog stars={timed&&remaining===0||withLives&&lives===0?0:roundPlan.award} title={result} description={roundPlan.count===1&&score?score:undefined} onNew={controller.fresh} onRepeat={()=>roundPlan.repeat(loadRound)} onSettings={()=>setRunning(false)}/>}</>}><SortingLayout boardRef={layoutRef} style={{padding:bankLayout.boardPadding,'--v-sort-bank-height':bankLayout.bankHeight+'px'} as React.CSSProperties} bankStyle={{padding:bankLayout.bankPadding}} bankLabel="Выберите карточку, затем группу. Можно перетаскивать." bank={<>{<FittedGrid grid={bankLayout.grid} items={visible} label="Банк карточек" render={card}/>}</>} groups={<><FittedGrid runtime={controller.runtime} groups items={groups.map((g,i)=>({g,i}))} label="Группы" render={({g,i})=>{const placed=items.filter(x=>placements[x.word.id]===i);return <SortingGroup title={groupTitle(g)} targetDisabled={!selected||paused||!!result||checking} onPlace={()=>{if(selected)place(selected,i)}} className={'sort-bin '+(selected&&!paused&&!checking&&!result?'drop-ready ':'')} key={i} data-sort-group={i} onClick={()=>selected&&place(selected,i)}><FittedGrid runtime={controller.runtime} align="start" preferred={placedCardLimit} items={placed} label={groupTitle(g)} render={card}/></SortingGroup>}}/></>} actions={<> {!instant&&<button className="v-control-button v-button v-button--primary primary" data-palette-action disabled={!!remainingItems.length||paused||!!result||checking} onClick={check}>Проверить</button>}</>}/></GameStage></section>}{picker&&<ModalWindow className="modal word-selection-dialog" label="Карточки" onDismiss={()=>{setPicker(false);setError('')}}><WordSelectionBody words={candidates} selected={chosen} onChange={setChosen} search={search} setSearch={setSearch} max={groups.reduce((n,g)=>n+g.count,0)} disabled={chosen.length!==groups.reduce((n,g)=>n+g.count,0)} onConfirm={applyManual} onCancel={()=>{setPicker(false);setError('')}}/>{error&&<p role="status">{error}</p>}</ModalWindow>}</main></GameScreen>;
 }
 
 

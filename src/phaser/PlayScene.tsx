@@ -1,8 +1,9 @@
-import {useEffect,useLayoutEffect,useRef,useState,type ReactNode} from 'react';
+import {useEffect,useLayoutEffect,useMemo,useRef,useState,type ReactNode} from 'react';
 import {createPortal} from 'react-dom';
 import type {GameObjects} from 'phaser';
 import {artworkSource,detectedArtworkBounds} from '../CardArtwork.tsx';
 import type {ImageVariant} from '../model.ts';
+import type {Display} from '../material-types.ts';
 import {clientToBoard} from './boardGeometry.ts';
 import {createSceneCardMotion} from './sceneCardMotion.ts';
 import {createSceneCardDrag,type BeginSceneCardDrag,type LiftSceneCard} from './sceneCardDrag.ts';
@@ -10,19 +11,34 @@ import {createSceneCardDrag,type BeginSceneCardDrag,type LiftSceneCard} from './
 import {PORTRAIT_SCENE_QUERY,renderSeasonalScenery} from '../design-system/SeasonalScenery.tsx';
 import {mountLocationScenery} from './locationScenery.ts';
 import {mountSpaceScenery,type SpaceScenery} from './spaceScenery.ts';
-import type {ForestSeason} from '../design-system/themes.ts';
+import {THEMES,assetUrl,type ThemeId,type ForestSeason} from '../design-system/themes.ts';
+import {MOTION} from '../design-system/motion.ts';
 
 type PlayBackdrop={src:string;fill:number;driftMs:number;portraitSrc?:string;season?:ForestSeason;space?:SpaceScenery;location?:string};
 
+/** The same theme configuration drives the approved preview and the live scene. */
+export function useSceneBackdrop(theme:ThemeId){
+ return useMemo(()=>{
+  const scene=THEMES[theme].scene;
+  if(!scene.background)return;
+  const base=import.meta.env.BASE_URL;
+  return {src:assetUrl(scene.background,base),fill:parseInt(scene.fill.slice(1),16),
+   driftMs:scene.motion==='drift'?MOTION.backgroundDriftMs:0,season:scene.season,location:scene.location,
+   space:theme==='space'?{...scene.effects,sprites:scene.sprites.map(sprite=>({...sprite,src:assetUrl(sprite.src,base)}))}:undefined,
+   portraitSrc:scene.portraitBackground?assetUrl(scene.portraitBackground,base):undefined};
+ },[theme]);
+}
 type BoardPainter=(graphics:GameObjects.Graphics,color:(token:string)=>number,radius:number,pulse:number,border:number)=>void;
 
 type BoardRect={left:number;top:number;width:number;height:number};
 type BoardLabel=BoardRect&{text:string;color?:string};
 type BoardArtwork=BoardRect&{image:ImageVariant;fallback:string};
-type PaletteFace={text:string;image?:ImageVariant;action?:true;icon?:string};
+type PaletteFace={text:string;image?:ImageVariant;display?:Display;caption?:string;material?:true;action?:true;icon?:string};
+type PalettePanel={element:HTMLElement;heading:HTMLElement;text:string};
 
 export type PlayRuntime={
  key:string;
+ celebrating?:boolean;
  frame:(ms:number)=>void;
  dispatch:((command:()=>void)=>void)|null;
  schedule?:(delayMs:number,command:()=>void)=>()=>void;
@@ -30,7 +46,7 @@ export type PlayRuntime={
  beginCardDragImpl?:BeginSceneCardDrag;
  skipCardLayoutMotion?:()=>boolean;
  refreshCardLayout?:()=>void;
- placePalette?:(element:HTMLElement,faces:PaletteFace[])=>()=>void;
+ placePalette?:(element:HTMLElement,faces:PaletteFace[],panels?:PalettePanel[])=>()=>void;
  placeBoardArtwork?:(element:HTMLElement,artwork:BoardArtwork[])=>()=>void;
  placeBoardLabels?:(element:HTMLElement,labels:BoardLabel[])=>()=>void;
  placeBoardNotice?:(element:HTMLElement,text:string)=>()=>void;
@@ -295,7 +311,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
       loadPicture();
       if(drift)this.tweens.add({targets:position,progress:1,duration:backdrop.driftMs/2,
        ease:'Sine.easeInOut',yoyo:true,repeat:-1,onUpdate:fitPicture});
-      if(backdrop.space)mountSpaceScenery(this,backdrop.space,loadArtwork);
+      if(backdrop.space)mountSpaceScenery(this,backdrop.space,loadArtwork,()=>runtime.celebrating===true);
       if(backdrop.season){
        const texture=this.textures.createCanvas('seasonal-scenery',1,1);
        const scenery=texture&&renderSeasonalScenery(texture.getCanvas(),backdrop.season,portrait);
@@ -369,7 +385,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
       });
      };
      const paletteDrags=new WeakMap<HTMLElement,()=>ReturnType<LiftSceneCard>>();
-     runtime.placePalette=(element,faces)=>{
+     runtime.placePalette=(element,faces,panels=[])=>{
       const maskShape=this.make.graphics({},false);
       const mask=maskShape.createGeometryMask();
       const buttons=Array.from(element.querySelectorAll<HTMLButtonElement>('[data-palette-card],[data-palette-action]'));
@@ -387,15 +403,71 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
        texture.refresh();
        return key;
       };
+      const panelViews=panels.map(panel=>{
+       const styles=getComputedStyle(panel.element),headingStyle=getComputedStyle(panel.heading);
+       const graphics=this.add.graphics().setDepth(0);
+       const label=makeLabel(0,0,panel.text,headingStyle,headingStyle.getPropertyValue('--setup-accent').trim()).setDepth(1);
+       return {...panel,styles,headingStyle,graphics,label};
+      });
       const views=buttons.map((button,index)=>{
        const face=faces[index],styles=getComputedStyle(button);
        const layer=this.add.container().setDepth(1).setMask(mask);
        const background=this.add.graphics();
-       const label=makeLabel(0,0,face.text,styles,button.matches('.v-card')?styles.getPropertyValue('--setup-type').trim()||styles.color:styles.color);
+       const label=makeLabel(0,0,face.text,styles,button.matches('.v-card')?styles.getPropertyValue('--setup-type').trim()||styles.color:face.material?styles.getPropertyValue('--ui-paper').trim():styles.color);
        if(face.action)label.setFontFamily(styles.fontFamily).setFontStyle(styles.fontWeight);
        layer.add([background,label]);
        const iconSlot=face.icon?button.querySelector<HTMLElement>('.garden-icon'):null;
-       const view={button,face,iconSlot,styles,layer,background,label,art:undefined as GameObjects.Image|undefined,held:false,width:0,height:0};
+       const captionSlot=face.caption?button.querySelector<HTMLElement>('small'):null;
+       const caption=captionSlot?makeLabel(0,0,face.caption!,getComputedStyle(captionSlot),styles.getPropertyValue('--setup-type').trim()):undefined;
+       if(caption)layer.add(caption);
+       const mainSlot=face.material?button.querySelector<HTMLElement>('.exercise-face,.v-bounded-artwork,.v-game-copy'):null;
+       const view={button,face,iconSlot,styles,layer,background,label,caption,captionSlot,mainSlot,art:undefined as GameObjects.Image|undefined,parts:[] as {slot:Element;item:GameObjects.Image|GameObjects.Text}[],held:false,width:0,height:0};
+       const addParts=async()=>{
+        const d=face.display;
+        if(!d)return;
+        const svg=button.querySelector<SVGSVGElement>('svg.exercise-schema');
+        if(svg){
+         // Reuse the approved scheme artwork, including its precise viewBox and symbols.
+         // It is a texture, not an independently laid-out game element.
+         const copy=svg.cloneNode(true) as SVGSVGElement;
+         const box=svg.viewBox.baseVal;
+         if(!box.width||!box.height)return;
+         copy.setAttribute('width',String(box.width*3));copy.setAttribute('height',String(box.height*3));
+         const ink=styles.getPropertyValue('--setup-type').trim()||'#334559';
+         const markup=new XMLSerializer().serializeToString(copy)
+          .replaceAll('currentColor',ink)
+          .replace(/var\((--[\w-]+)\)/g,(_,token)=>styles.getPropertyValue(token).trim()||ink);
+         const src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(markup);
+         const source=await loadArtwork(src);
+         if(!active||disposed||!layer.scene||!source)return;
+         const texture=this.textures.exists(src)?this.textures.get(src):this.textures.addImage(src,source);
+         if(!texture)return;
+         const item=this.add.image(0,0,texture).setOrigin(.5);
+         layer.add(item);view.parts.push({slot:svg,item});label.setVisible(false);align();
+        }else if(d.kind==='quantity'||d.kind==='comparison'&&d.srcs?.length){
+         const slots=Array.from(button.querySelectorAll<HTMLElement>('.exercise-quantity>div'));
+         const sources=d.srcs??[];
+         const plans=slots.map((slot,i)=>{
+          const src=sources[(d.kind==='comparison'&&i>=d.left?i-d.left:i)%sources.length];
+          return {slot,image:src?{id:src,src}:undefined};
+         });
+         const loaded=await Promise.all(plans.map(async({slot,image})=>({slot,image,source:image?await loadArtwork(artworkSource(image)):null})));
+         if(!active||disposed||!layer.scene||loaded.some(({source})=>!source))return;
+         for(const {slot,image,source} of loaded){
+          if(!image||!source)continue;
+          const resolved=artworkTexture(artworkSource(image),image,source);
+          if(!resolved)continue;
+          const item=this.add.image(0,0,resolved.texture,resolved.frame).setOrigin(.5);
+          layer.add(item);view.parts.push({slot,item});
+         }
+         const operator=button.querySelector('.exercise-operator');
+         if(operator&&d.kind==='comparison'){
+          const item=makeLabel(0,0,d.operator||'?',styles,styles.getPropertyValue('--setup-type').trim());
+          layer.add(item);view.parts.push({slot:operator,item});
+         }
+         label.setVisible(false);align();
+        }
+       };
        if(face.icon){
         const src=face.icon;
         void loadArtwork(src).then(source=>{
@@ -406,8 +478,10 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
          layer.add(view.art);
          align();
         });
-       }else if(face.image){
-        const image=face.image,src=artworkSource(image);
+       }else if(face.display&&face.display.kind!=='text'&&face.display.kind!=='image'){
+        void addParts();
+       }else if(face.image||face.display?.kind==='image'){
+        const image=face.display?.kind==='image'?{id:face.display.src,src:face.display.src}:face.image!,src=artworkSource(image);
         void loadArtwork(src).then(source=>{
          if(!active||disposed||!layer.scene||!source)return;
          const resolved=artworkTexture(src,image,source);
@@ -436,6 +510,19 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
        const start=toBoard(rect.left+element.clientLeft,rect.top+element.clientTop);
        const end=toBoard(rect.left+element.clientLeft+element.clientWidth,rect.top+element.clientTop+element.clientHeight);
        maskShape.clear().fillStyle(0xffffff).fillRect(start.x,start.y,end.x-start.x,end.y-start.y);
+       for(const panel of panelViews){
+        const {element:slot,heading,styles,headingStyle,graphics,label}=panel;
+        const bounds=slot.getBoundingClientRect(),a=toBoard(bounds.left,bounds.top),b=toBoard(bounds.right,bounds.bottom);
+        const w=b.x-a.x,h=b.y-a.y,r=parseFloat(styles.borderTopLeftRadius)||0;
+        const hovering=slot.hasAttribute('data-card-drop-hover');
+        const edge=hovering?'--ui-accent':slot.classList.contains('drop-ready')?'--ui-deep':'--ui-field-edge';
+        graphics.clear().setPosition(a.x,a.y);
+        graphics.fillStyle(cssColor(styles.getPropertyValue(hovering?'--ui-pale':'--ui-paper'),0xfffdf6),hovering?1:.45).fillRoundedRect(0,0,w,h,r);
+        graphics.lineStyle(hovering?2:1,cssColor(styles.getPropertyValue(edge),0x635b4a)).strokeRoundedRect(0,0,w,h,r);
+        const head=heading.getBoundingClientRect(),p=toBoard(head.left,head.top),q=toBoard(head.right,head.bottom);
+        label.setPosition((p.x+q.x)/2,(p.y+q.y)/2);
+        fitLabel(label,Math.max(1,q.x-p.x),Math.max(1,q.y-p.y),Math.max(1,parseFloat(getComputedStyle(heading.querySelector('.v-game-copy-text')||heading).fontSize)));
+       }
        for(const view of views){
         const {button,face,iconSlot,styles,layer,background,label,art,held}=view;
         if(!layer.scene||!label.scene)continue;
@@ -451,12 +538,12 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
         };
         const paper=color('--ui-paper',0xfffdf6);
         const outline=color('--ui-outline',0x635b4a);
-        const fill=face.icon?color('--ui-deep',outline):paper;
+        const fill=face.icon||face.material&&face.action?color('--ui-deep',outline):paper;
         const radius=parseFloat(styles.borderTopLeftRadius)||0;
         const border=held?0:button.clientLeft;
         const insetRadius=face.action?Math.max(0,radius-border):radius;
         background.clear();
-        if(face.action)background.fillStyle(face.icon?fill:outline).fillRoundedRect(0,0,width,height,radius);
+        if(face.action)background.fillStyle(face.icon||face.material?fill:outline).fillRoundedRect(0,0,width,height,radius);
         background.fillStyle(fill).fillRoundedRect(border,border,width-2*border,height-2*border,insetRadius);
         if(!held&&!button.disabled&&button.matches(':hover'))
          background.fillStyle(face.icon?0xffffff:color('--ui-accent',paper),face.icon ? .08 : .18)
@@ -466,11 +553,33 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
          const topLeft=toBoard(slot.left,slot.top),bottomRight=toBoard(slot.right,slot.bottom);
          art.setPosition(width/2,height/2).setScale(Math.min((bottomRight.x-topLeft.x)/art.width,(bottomRight.y-topLeft.y)/art.height));
         }
-        else if(art)art.setPosition(width/2,height/2).setScale(Math.min((width-8)/art.width,(height-8)/art.height));
         else {
-         label.setPosition(width/2,height/2);
-         fitLabel(label,Math.max(1,width-8),Math.max(1,height-8),Math.floor(parseFloat(styles.fontSize)));
+         const localBox=(slot:Element|null)=>{
+          if(!slot)return {x:4,y:4,w:Math.max(1,width-8),h:Math.max(1,height-8)};
+          const box=slot.getBoundingClientRect(),p=toBoard(box.left,box.top),q=toBoard(box.right,box.bottom);
+          return {x:p.x-start.x,y:p.y-start.y,w:Math.max(1,q.x-p.x),h:Math.max(1,q.y-p.y)};
+         };
+         const content=localBox(view.mainSlot);
+         const scale=face.display?.kind==='image'?(face.display.scale??1):1;
+         if(art)art.setPosition(content.x+content.w/2,content.y+content.h/2).setScale(scale*Math.min(content.w/art.width,content.h/art.height));
+         else{
+          label.setPosition(content.x+content.w/2,content.y+content.h/2);
+          fitLabel(label,content.w,content.h,Math.max(1,Math.floor(parseFloat(getComputedStyle(button.querySelector('.v-game-copy-text')||button).fontSize))));
+         }
+         for(const {slot,item} of view.parts){
+          const box=localBox(slot);
+          item.setPosition(box.x+box.w/2,box.y+box.h/2);
+          if(item.type==='Text')fitLabel(item as GameObjects.Text,box.w,box.h,Math.max(1,Math.floor(parseFloat(styles.fontSize))));
+          else item.setScale(Math.min(box.w/item.width,box.h/item.height));
+         }
+         if(view.caption&&view.captionSlot){
+          const box=localBox(view.captionSlot);
+          view.caption.setPosition(box.x+box.w/2,box.y+box.h/2);
+          fitLabel(view.caption,box.w,box.h,Math.max(1,parseFloat(getComputedStyle(view.captionSlot.querySelector('span')||view.captionSlot).fontSize)));
+         }
         }
+        const tone=button.classList.contains('sort-wrong')||button.classList.contains('verdict-bad')?'--ui-required':button.classList.contains('verdict-good')?'--ui-positive':button.classList.contains('chosen')?'--ui-accent':undefined;
+        if(tone)background.lineStyle(2,color(tone,outline)).strokeRoundedRect(1,1,width-2,height-2,Math.max(2,radius-1));
         showDragCenter(view);
        }
       };
@@ -498,8 +607,10 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
       const disabled=new MutationObserver(align);
       for(const {button} of views){
        observer.observe(button);
-       disabled.observe(button,{attributes:true,attributeFilter:['disabled']});
+       disabled.observe(button,{attributes:true,attributeFilter:['disabled','class','aria-pressed']});
+       if(button.closest('.v-sorting-board'))for(const text of button.querySelectorAll('.v-game-copy-text,.v-caption-text span'))disabled.observe(text,{attributes:true,attributeFilter:['style']});
       }
+      for(const panel of panelViews){observer.observe(panel.element);observer.observe(panel.heading);for(const text of panel.heading.querySelectorAll('.v-game-copy-text'))disabled.observe(text,{attributes:true,attributeFilter:['style']});disabled.observe(panel.element,{attributes:true,attributeFilter:['class','data-card-drop-hover']});}
       this.scale.on('resize',align);
       element.addEventListener('scroll',align);
       element.addEventListener('pointerover',align);
@@ -517,6 +628,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
        document.fonts.removeEventListener('loadingdone',align);
        this.events.off('postupdate',syncMoving);
        for(const {button,layer} of views){delete button.dataset.scenePaletteDragCenter;paletteDrags.delete(button);layer.destroy()}
+       for(const panel of panelViews){panel.label.destroy();panel.graphics.destroy()}
        mask.destroy();
        maskShape.destroy();
       });

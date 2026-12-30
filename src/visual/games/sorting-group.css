@@ -6,7 +6,12 @@
 .v-sort-group[data-card-drop-hover]{background:var(--ui-pale);outline:2px solid var(--ui-accent);outline-offset:-2px}
 .v-sorting-board .v-fitted-grid-cell>.sort-card{height:100%}
 .v-sorting-board .sort-card{touch-action:none}
-.v-sorting-board[data-phaser-owned=true] .sort-card{background:transparent;border-color:transparent;color:transparent}
+.v-sorting-board[data-phaser-owned=true] .sort-card{background:transparent;border-color:transparent;color:transparent;box-shadow:none;outline-color:transparent}
 .v-sorting-board[data-phaser-owned=true] .sort-card>*{visibility:hidden}
 
 @media(max-height:500px){.v-sort-group{padding:var(--v-space-1);gap:var(--v-space-1)}.v-sort-target{min-height:32px;padding:var(--v-space-1)}}
+
+.v-sorting-board[data-phaser-owned=true] .v-sort-group{background:transparent;border-color:transparent;outline-color:transparent}
+.v-sorting-board[data-phaser-owned=true] .v-sort-heading{opacity:0}
+.v-sorting-board[data-phaser-owned=true] [data-palette-action]{background:transparent;border-color:transparent;color:transparent;box-shadow:none;text-shadow:none}
+.sorting-stage[data-phaser-background=true]{background:none;animation:none}

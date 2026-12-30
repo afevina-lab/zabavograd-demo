@@ -4,7 +4,7 @@ import {useSettingsAlbum} from './settings/SettingsAlbumContext.tsx';
 import {acceptsSceneTask} from './settings/sceneTasks.ts';
 import type {TaskPreset} from './task-presets.ts';
 const acceptsSudoku=(p:TaskPreset)=>acceptsSceneTask('sudoku',p);
-import {PlayScene,usePlayLayout,usePlayScene} from './phaser/PlayScene.tsx';
+import {PlayScene,usePlayLayout,usePlayScene,useSceneBackdrop} from './phaser/PlayScene.tsx';
 import {boardGrid,sudokuGridLines} from './phaser/boardGeometry.ts';
 import {useCardDrag} from './design-system/useCardDrag.tsx';
 import {useGameLimits} from './design-system/GameLimits.tsx';
@@ -34,8 +34,7 @@ import {AnswerButton} from './visual/primitives/AnswerButton.tsx';
 import {useTheme} from './design-system/useTheme.ts';
 import {useGameViewport,enterGameViewport} from './design-system/useGameViewport.ts';
 import {visualThemeVars} from './visual/foundation/visualThemeVars.ts';
-import {MOTION} from './design-system/motion.ts';
-import {THEMES,assetUrl,themeAttributes} from './design-system/themes.ts';
+import {themeAttributes} from './design-system/themes.ts';
 import {defaultFilters,type Filters,type Word} from './model.ts';
 import {initialLearning,learningPool,balancedPick,type Learning} from './learning.ts';
 import {availableMaterial,canSelectAutomatically,distinctCaptions} from './material-policy.ts';
@@ -92,16 +91,7 @@ const {words:library,omit,restore}=useMaterialOmissions(allWords,learning);
   limits.reset();enterGameViewport();const next=generateSudoku(size,difficulty);setPuzzle(next);setGrid(next.grid.map(row=>[...row]));setSelectedCell(null);setHintCell(null);setHoveredCell(null);setConflicts([]);setNotice('');setPaused(false);setComplete(false);setStarted(true);
  }
  function reset(){setStarted(false);setPaused(false);setComplete(false);setPuzzle(null);setSelectedCell(null);setHintCell(null);setHoveredCell(null);setConflicts([]);setNotice('');}
- const backdrop=useMemo(()=>{
-  const scene=THEMES[theme].scene;
-  if(!scene.background)return;
-  const base=import.meta.env.BASE_URL;
-  return {src:assetUrl(scene.background,base),fill:parseInt(scene.fill.slice(1),16),
-   driftMs:scene.motion==='drift'?MOTION.backgroundDriftMs:0,season:scene.season,
-   location:scene.location,
-   space:theme==='space'?{...scene.effects,sprites:scene.sprites.map(sprite=>({...sprite,src:assetUrl(sprite.src,base)}))}:undefined,
-   portraitSrc:scene.portraitBackground?assetUrl(scene.portraitBackground,base):undefined};
- },[theme]);
+ const backdrop=useSceneBackdrop(theme);
  const runtime=usePlayScene("sudoku",limits.advance);
  const layout=useCallback((width:number,height:number)=>boardGrid(width,height,size,size),[size]);
  const {element,setElement,geometry}=usePlayLayout(runtime,layout);
