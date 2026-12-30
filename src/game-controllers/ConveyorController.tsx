@@ -37,7 +37,7 @@ const material=learning.mode==='math'?'math':speechUnit||condition==='correct'?'
 const [count,setCount]=useSetting('count',12),[max,setMax]=useSetting('max',10);
 const [deck,setDeck]=useState<ConveyorCard[]>([]),[state,setState]=useState<ConveyorState|null>(null),[paused,setPaused]=useState(false),[message,setMessage]=useState('');
 const pausedRef=useRef(false);
-const changePaused=(next:boolean|((current:boolean)=>boolean))=>{const value=typeof next==='function'?next(pausedRef.current):next;pausedRef.current=value;setPaused(value);};
+const changePaused=(next:boolean|((current:boolean)=>boolean))=>{const value=typeof next==='function'?next(pausedRef.current):next;pausedRef.current=value;runtime.paused=value;runtime.setPaused?.(value);setPaused(value);};
 const limits=useGameLimits(!!state&&!state.finished,paused,'scene');
 const [shuffleKey,setShuffleKey]=useState(0),[manualIds,setManualIds]=useState<string[]|null>(null);
 const latest=useRef(state);

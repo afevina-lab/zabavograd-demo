@@ -39,6 +39,8 @@ export const paletteSelector='[data-palette-card],[data-palette-action],[data-pa
 
 export type PlayRuntime={
  key:string;
+ paused?:boolean;
+ setPaused?:(paused:boolean)=>void;
  celebrating?:boolean;
  frame:(ms:number)=>void;
  dispatch:((command:()=>void)=>void)|null;
@@ -773,6 +775,8 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
      board.addEventListener('pointerup',ripple,true);
      this.events.on('play-command',(apply:()=>void)=>apply());
      runtime.dispatch=apply=>{this.events.emit('play-command',apply)};
+     runtime.setPaused=paused=>{this.tweens.timeScale=paused?0:1;this.time.timeScale=paused?0:1};
+     runtime.setPaused(runtime.paused??false);
      runtime.beginCardDragImpl=createSceneCardDrag(this,board,source=>paletteDrags.get(source)?.());
      runtime.schedule=(delay,command)=>{
       const event=this.time.delayedCall(delay,command);
@@ -793,7 +797,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
    game=new Game({type:CANVAS,parent:el,width:Math.max(1,el.clientWidth),height:Math.max(1,el.clientHeight),
     transparent:true,scale:{mode:Scale.RESIZE},dom:{createContainer:true},audio:{noAudio:true},scene:[new Board()]});
   });
-  return ()=>{disposed=true;releaseResources();runtime.dispatch=null;runtime.schedule=undefined;runtime.beginCardDragImpl=undefined;runtime.refreshCardLayout=undefined;runtime.paintBoard=undefined;runtime.placeBoardLabels=undefined;runtime.placeBoardNotice=undefined;runtime.placeBoardArtwork=undefined;runtime.placePalette=undefined;game?.destroy(true)};
+  return ()=>{disposed=true;releaseResources();runtime.dispatch=null;runtime.setPaused=undefined;runtime.schedule=undefined;runtime.beginCardDragImpl=undefined;runtime.refreshCardLayout=undefined;runtime.paintBoard=undefined;runtime.placeBoardLabels=undefined;runtime.placeBoardNotice=undefined;runtime.placeBoardArtwork=undefined;runtime.placePalette=undefined;game?.destroy(true)};
  },[runtime,backdrop]);
  return <div ref={host} className="zg-play-scene" data-play-scene={runtime.key}>{root&&createPortal(children,root)}</div>;
 }
