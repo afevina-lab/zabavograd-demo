@@ -403,11 +403,27 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
        texture.refresh();
        return key;
       };
+      // Both card faces and group headings use the existing SVG representation.
+      // Its viewBox, symbols and colors come from TaskDisplay, not a second geometry engine.
+      const schemaTexture=async(svg:SVGSVGElement,styles:CSSStyleDeclaration,ink:string)=>{
+       const copy=svg.cloneNode(true) as SVGSVGElement;
+       const box=svg.viewBox.baseVal;
+       if(!box.width||!box.height)return;
+       copy.setAttribute('width',String(box.width*3));copy.setAttribute('height',String(box.height*3));
+       const markup=new XMLSerializer().serializeToString(copy)
+        .replaceAll('currentColor',ink)
+        .replace(/var\((--[\w-]+)\)/g,(_,token)=>styles.getPropertyValue(token).trim()||ink);
+       const src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(markup);
+       const source=await loadArtwork(src);
+       if(!active||disposed||!source)return;
+       return this.textures.exists(src)?this.textures.get(src):this.textures.addImage(src,source);
+      };
       const panelViews=panels.map(panel=>{
        const styles=getComputedStyle(panel.element),headingStyle=getComputedStyle(panel.heading);
        const graphics=this.add.graphics().setDepth(0);
-       const label=makeLabel(0,0,panel.text,headingStyle,headingStyle.getPropertyValue('--setup-accent').trim()).setDepth(1);
-       return {...panel,styles,headingStyle,graphics,label};
+       const schema=panel.heading.querySelector<SVGSVGElement>('svg.exercise-schema');
+       const label=makeLabel(0,0,schema?'…':panel.text,headingStyle,headingStyle.getPropertyValue('--setup-accent').trim()).setDepth(1);
+       return {...panel,styles,headingStyle,graphics,label,schema,art:undefined as GameObjects.Image|undefined};
       });
       const views=buttons.map((button,index)=>{
        const face=faces[index],styles=getComputedStyle(button);
@@ -433,21 +449,8 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
         if(!d)return;
         const svg=button.querySelector<SVGSVGElement>('svg.exercise-schema');
         if(svg){
-         // Reuse the approved scheme artwork, including its precise viewBox and symbols.
-         // It is a texture, not an independently laid-out game element.
-         const copy=svg.cloneNode(true) as SVGSVGElement;
-         const box=svg.viewBox.baseVal;
-         if(!box.width||!box.height)return;
-         copy.setAttribute('width',String(box.width*3));copy.setAttribute('height',String(box.height*3));
-         const ink=styles.getPropertyValue('--setup-type').trim()||'#334559';
-         const markup=new XMLSerializer().serializeToString(copy)
-          .replaceAll('currentColor',ink)
-          .replace(/var\((--[\w-]+)\)/g,(_,token)=>styles.getPropertyValue(token).trim()||ink);
-         const src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(markup);
-         const source=await loadArtwork(src);
-         if(!active||disposed||!layer.scene||!source)return;
-         const texture=this.textures.exists(src)?this.textures.get(src):this.textures.addImage(src,source);
-         if(!texture)return;
+         const texture=await schemaTexture(svg,styles,styles.getPropertyValue('--setup-type').trim()||'#334559');
+         if(!texture||!active||disposed||!layer.scene)return;
          const item=this.add.image(0,0,texture).setOrigin(.5);
          layer.add(item);view.parts.push({slot:svg,item});label.setVisible(false);align();
         }else if(d.kind==='quantity'||d.kind==='comparison'&&d.srcs?.length){
@@ -528,6 +531,11 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
         const head=heading.getBoundingClientRect(),p=toBoard(head.left,head.top),q=toBoard(head.right,head.bottom);
         label.setPosition((p.x+q.x)/2,(p.y+q.y)/2);
         fitLabel(label,Math.max(1,q.x-p.x),Math.max(1,q.y-p.y),Math.max(1,parseFloat(getComputedStyle(heading.querySelector('.v-game-copy-text')||heading).fontSize)));
+        if(panel.art&&panel.schema){
+         const rect=panel.schema.getBoundingClientRect(),a=toBoard(rect.left,rect.top),b=toBoard(rect.right,rect.bottom);
+         panel.art.setPosition((a.x+b.x)/2,(a.y+b.y)/2).setScale(Math.min((b.x-a.x)/panel.art.width,(b.y-a.y)/panel.art.height));
+         slot.dataset.scenePaletteHeading=JSON.stringify({width:panel.art.displayWidth,height:panel.art.displayHeight,fallback:label.visible});
+        }else delete slot.dataset.scenePaletteHeading;
        }
        for(const view of views){
         const {button,face,iconSlot,styles,layer,background,label,art,held}=view;
@@ -611,6 +619,13 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
         showDragCenter(view);
        }
       };
+      for(const panel of panelViews)if(panel.schema){
+       void schemaTexture(panel.schema,panel.headingStyle,panel.headingStyle.getPropertyValue('--setup-accent').trim()||'#334559').then(texture=>{
+        if(!texture||!active||disposed||!panel.label.scene)return;
+        panel.art=this.add.image(0,0,texture).setOrigin(.5).setDepth(1).setMask(mask);
+        panel.label.setVisible(false);align();
+       });
+      }
       for(const view of views.filter(({face})=>!face.action))paletteDrags.set(view.button,()=>{
        if(!active||disposed||!view.layer.scene)return;
        view.held=true;
@@ -663,7 +678,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
        document.fonts.removeEventListener('loadingdone',align);
        this.events.off('postupdate',syncMoving);
        for(const {button,layer} of views){delete button.dataset.scenePaletteDragCenter;delete button.dataset.scenePaletteContentBounds;delete button.dataset.scenePaletteParts;paletteDrags.delete(button);layer.destroy()}
-       for(const panel of panelViews){panel.label.destroy();panel.graphics.destroy()}
+       for(const panel of panelViews){delete panel.element.dataset.scenePaletteHeading;panel.art?.destroy();panel.label.destroy();panel.graphics.destroy()}
        mask.destroy();
        maskShape.destroy();
       });

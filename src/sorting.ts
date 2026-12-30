@@ -74,3 +74,19 @@ export function groupTitle(g:SortGroup){
  return l.mode==='reading'?'Чтение':l.mode==='structure'?'Слоговая структура':g.name;
 }
 
+
+/** A generated group schema comes from the same response Display as its material.
+ * Do not interpret text labels as a schema or override a teacher's title.
+ * Position groups keep their established verbal labels (Начало/Середина/Конец).
+ */
+export function groupSchemaDisplay(group:SortGroup,material:readonly Word[]){
+ const task=group.learning.exercise;
+ if(group.edited.includes('name')||group.learning.mode!=='exercise'||!task?.target)return undefined;
+ for(const word of material){
+  const exercise=word.exercise;
+  if(exercise?.task!==task.task||exercise.group!==task.target)continue;
+  const response=exercise.response;
+  if(response.kind==='syllables'||response.kind==='sounds'&&response.level!=='positions')return response;
+ }
+ return undefined;
+}

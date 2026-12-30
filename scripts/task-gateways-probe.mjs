@@ -455,6 +455,30 @@ export async function verifyTaskGateways(api){
  await until("!!document.querySelector('.v-sort-target:enabled')");
  await evaluate("document.querySelector('.v-sort-target:enabled').click()");
  await until(wideQuantityCards('.v-sort-placed'),60000);
+ // Sorting answer groups must display the canonical generated syllable scheme,
+ // not approximate glyphs in a Phaser text label. Observe the actual image.
+ await evaluate("document.querySelector('button[aria-label=Пауза]').click()");
+ await until('!!'+sortingSettings);await evaluate(sortingSettings+'.click()');
+ await until('!!document.querySelector('+JSON.stringify(animalSearch)+')&&!document.querySelector("dialog[open]")');
+ await evaluate('document.querySelector('+JSON.stringify(animalSearch)+').focus()');
+ await until('document.activeElement===document.querySelector('+JSON.stringify(animalSearch)+')');
+ await cmd('Input.insertText',{text:'Схема слогов'});
+ const syllableSortTask="([...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent?.trim()==='Схема слогов и ударения'))";
+ await until('!!'+syllableSortTask);await evaluate(syllableSortTask+'.click()');
+ await until("!!"+sortLaunch);
+ await evaluate("document.querySelector('button[aria-label=\\\"Закрыть выбор задачи\\\"]')?.click()");
+ await until(`(()=>{const launch=${sortLaunch};if(!launch)return false;launch.click();return true})()`);
+ await until(`(()=>{
+  const groups=[...document.querySelectorAll('[data-play-scene=sorting] [data-sort-group]')];
+  return groups.length>=2&&groups.every(group=>{
+   const schema=group.querySelector('.v-sort-heading svg.exercise-schema');
+   if(!schema||!group.dataset.scenePaletteHeading)return false;
+   const box=schema.viewBox.baseVal,art=JSON.parse(group.dataset.scenePaletteHeading);
+   return art.width>0&&art.height>0&&!art.fallback&&Math.abs(art.width/art.height-box.width/box.height)<.02
+    &&schema.querySelectorAll('rect').length===box.width/54;
+  })&&groups.some(group=>group.querySelector('.v-sort-heading svg.exercise-schema path'));
+ })()`,60000);
+
 
  // A numeric comparison uses the common presentation control. Count the
  // objects in both the actual preview and the launched true/false card.
