@@ -784,8 +784,8 @@ export async function verifyTaskGateways(api){
   await cmd('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[from]});
   await cmd('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:(from.x+to.x)/2,y:(from.y+to.y)/2}]});
   try{await until('!!'+floating)}catch(error){
-   console.error('Matching returned-card drag diagnostics',await evaluate(`({trace:window.__matchingDragTrace,source:(${answer})?.outerHTML?.slice(0,900),center:(${answer})?.dataset.scenePaletteDragCenter,sceneDrag:!!document.querySelector('[data-play-scene=matching] [data-scene-drag-card]'),paletteOwned:document.querySelector('[data-play-scene=matching] .v-matching-layout')?.dataset.phaserOwned,board:(${group})?.outerHTML?.slice(0,1200)})`));
-   throw error;
+   const diagnostics=await evaluate(`({trace:window.__matchingDragTrace,source:(${answer})?.outerHTML?.slice(0,900),center:(${answer})?.dataset.scenePaletteDragCenter,sceneDrag:!!document.querySelector('[data-play-scene=matching] [data-scene-drag-card]'),paletteOwned:document.querySelector('[data-play-scene=matching] .v-matching-layout')?.dataset.phaserOwned,board:(${group})?.outerHTML?.slice(0,1200)})`);
+   throw new Error('Matching returned-card drag diagnostics: '+JSON.stringify(diagnostics)+'; original: '+error.message);
   }
   await cmd('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[to]});
   await until(group+".hasAttribute('data-card-drop-hover')&&"+group+".querySelector('.matching-response-slots')?.dataset.scenePaletteHover==='true'");
