@@ -24,4 +24,5 @@ test('Conveyor pause freezes Phaser time and rejects a frame updater queued befo
  assert.match(scene,/setPaused\?\:\(paused:boolean\)=>void/);
  assert.match(scene,/runtime\.setPaused=paused=>\{\s*runtime\.paused=paused;\s*runtime\.refreshCardLayout\?\.setPaused\(paused\);\s*this\.tweens\.timeScale=paused\?0:1;\s*this\.time\.timeScale=paused\?0:1;\s*\}/);
  assert.match(scene,/runtime\.setPaused\(runtime\.paused\?\?false\)/);
+ assert.match(scene,/runtime\.placePalette=\(element,faces,panels=\[\]\)=>\{[\s\S]*?const align=\(\)=>\{[\s\S]*?if\(!active\|\|disposed\|\|runtime\.paused\)return;/);
 });

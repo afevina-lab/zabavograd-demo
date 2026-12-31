@@ -523,7 +523,10 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
        }else delete view.button.dataset.scenePaletteDragCenter;
       };
       const align=()=>{
-       if(!active||disposed)return;
+       // Conveyor keeps its accessible DOM anchors in layout while Phaser paints
+       // the visible cards. Ignore DOM position drift during pause; resume will
+       // re-measure on the next scene frame instead of moving the frozen palette.
+       if(!active||disposed||runtime.paused)return;
        const rect=element.getBoundingClientRect();
        const start=toBoard(rect.left+element.clientLeft,rect.top+element.clientTop);
        const end=toBoard(rect.left+element.clientLeft+element.clientWidth,rect.top+element.clientTop+element.clientHeight);
