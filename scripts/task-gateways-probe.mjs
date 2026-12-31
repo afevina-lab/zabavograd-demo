@@ -780,7 +780,7 @@ export async function verifyTaskGateways(api){
  try{
   const to=await touchPoint(targetSlot,group);
   const from=await touchPoint(answer);
-  await evaluate(`(()=>{window.__matchingDragTrace=[];for(const type of ['pointerdown','pointermove','pointerup','pointercancel','lostpointercapture'])document.addEventListener(type,event=>window.__matchingDragTrace.push({type,pointerType:event.pointerType,pointerId:event.pointerId,button:event.button,isPrimary:event.isPrimary,target:event.target?.outerHTML?.slice(0,240)}),true);return {source:document.elementFromPoint(${from.x},${from.y})?.outerHTML?.slice(0,500),paletteCenter:document.querySelector('[data-palette-id='+JSON.stringify(renderedPair[1])+']')?.dataset.scenePaletteDragCenter}})()`);
+  await evaluate(`(()=>{window.__matchingDragTrace=[];for(const type of ['pointerdown','pointermove','pointerup','pointercancel','lostpointercapture'])document.addEventListener(type,event=>window.__matchingDragTrace.push({type,pointerType:event.pointerType,pointerId:event.pointerId,button:event.button,isPrimary:event.isPrimary,target:event.target?.outerHTML?.slice(0,240)}),true);return {source:document.elementFromPoint(${from.x},${from.y})?.outerHTML?.slice(0,500),paletteCenter:document.querySelector('[data-palette-id='+${JSON.stringify(renderedPair[1])} +']')?.dataset.scenePaletteDragCenter}})()`);
   await cmd('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[from]});
   await cmd('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:(from.x+to.x)/2,y:(from.y+to.y)/2}]});
   try{await until('!!'+floating)}catch(error){
