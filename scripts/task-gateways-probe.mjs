@@ -780,7 +780,7 @@ export async function verifyTaskGateways(api){
  try{
   const to=await touchPoint(targetSlot,group);
   const from=await touchPoint(answer);
-  await evaluate(`(()=>{window.__matchingDragTrace=[];for(const type of ['pointerdown','pointermove','pointerup','pointercancel','lostpointercapture'])document.addEventListener(type,event=>window.__matchingDragTrace.push({type,pointerType:event.pointerType,pointerId:event.pointerId,button:event.button,isPrimary:event.isPrimary,target:event.target?.outerHTML?.slice(0,240)}),true);return {source:document.elementFromPoint(${from.x},${from.y})?.outerHTML?.slice(0,500),paletteCenter:document.querySelector('[data-palette-id='+${JSON.stringify(renderedPair[1])} +']')?.dataset.scenePaletteDragCenter}})()`);
+  await evaluate(`(()=>{window.__matchingDragTrace=[];for(const type of ['pointerdown','pointermove','pointerup','pointercancel','lostpointercapture'])document.addEventListener(type,event=>window.__matchingDragTrace.push({type,pointerType:event.pointerType,pointerId:event.pointerId,button:event.button,isPrimary:event.isPrimary,x:event.clientX,y:event.clientY,target:event.target?.outerHTML?.slice(0,240)}),true);return {source:document.elementFromPoint(${from.x},${from.y})?.outerHTML?.slice(0,500),paletteCenter:document.querySelector('[data-palette-id='+${JSON.stringify(renderedPair[1])} +']')?.dataset.scenePaletteDragCenter}})()`);
   await cmd('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[from]});
   await cmd('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:(from.x+to.x)/2,y:(from.y+to.y)/2}]});
   try{await until('!!'+floating)}catch(error){
@@ -789,7 +789,11 @@ export async function verifyTaskGateways(api){
   }
   await cmd('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[to]});
   await until(group+".hasAttribute('data-card-drop-hover')&&"+group+".querySelector('.matching-response-slots')?.dataset.scenePaletteHover==='true'");
-  await until(follows(to));
+  try{await until(follows(to))}catch(error){
+   let diagnostics;
+   try{diagnostics=await evaluate(`({trace:window.__matchingDragTrace,source:(${answer})?.outerHTML?.slice(0,900),center:(${answer})?.dataset.scenePaletteDragCenter,sceneDrag:!!document.querySelector('[data-play-scene=matching] [data-scene-drag-card]'),paletteOwned:document.querySelector('[data-play-scene=matching] .v-matching-layout')?.dataset.phaserOwned,target:${JSON.stringify(to)},canvas:document.querySelector('[data-play-scene=matching] canvas')?.getBoundingClientRect().toJSON()})`)}catch(snapshotError){diagnostics={snapshotError:snapshotError.message,trace:await evaluate('window.__matchingDragTrace||null')}}
+   throw new Error('Matching touch drag follow diagnostics: '+JSON.stringify(diagnostics)+'; original: '+error.message);
+  }
   await cmd('Emulation.setDeviceMetricsOverride',{...viewport,width:viewport.width-120});
   await until('innerWidth==='+String(viewport.width-120));
   await until(follows(to));
