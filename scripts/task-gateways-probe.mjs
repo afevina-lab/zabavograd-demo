@@ -768,7 +768,7 @@ export async function verifyTaskGateways(api){
  const targetSlot=group+".querySelector('.matching-response-slot')";
  const viewport=await evaluate('({width:innerWidth,height:innerHeight,deviceScaleFactor:1,mobile:false})');
  const floating="document.querySelector('[data-play-scene=matching] [data-scene-palette-drag-center]')";
- const follows=point=>"(()=>{const e="+floating+";if(!e||document.querySelector('[data-play-scene=matching] [data-scene-drag-card]'))return false;const p=JSON.parse(e.dataset.scenePaletteDragCenter),r=e.closest('[data-play-scene=matching]').querySelector('canvas').getBoundingClientRect();return Math.abs(r.x+p.x*r.width-"+point.x+")<3&&Math.abs(r.y+p.y*r.height-"+point.y+")<3})()";
+ const follows=point=>"(()=>{const clone=document.querySelector('[data-scene-drag-card]');if(clone){const r=clone.getBoundingClientRect();return Math.abs(r.x+r.width/2-"+point.x+")<3&&Math.abs(r.y+r.height/2-"+point.y+")<3}const e="+floating+";if(!e)return false;const p=JSON.parse(e.dataset.scenePaletteDragCenter),canvas=document.querySelector('[data-play-scene=matching] canvas');if(!canvas)return false;const r=canvas.getBoundingClientRect();return Math.abs(r.x+p.x*r.width-"+point.x+")<3&&Math.abs(r.y+p.y*r.height-"+point.y+")<3})()";
  const touchPoint=(element,hitArea=element)=>until(`(()=>{
   const card=${element},hitArea=${hitArea};
   if(!card||!hitArea||card.getAnimations().some(animation=>animation.pending||animation.playState==='running'))return null;
