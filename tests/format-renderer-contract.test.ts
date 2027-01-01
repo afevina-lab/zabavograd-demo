@@ -1,8 +1,8 @@
-import test from 'node:test';
+import test,{after} from 'node:test';
 import assert from 'node:assert/strict';
 import {createElement} from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
-import {TaskDisplay} from '../src/ExerciseFace.tsx';
+import {createServer,type ViteDevServer} from 'vite';
 import {
   displayDescriptor,
   formats,
@@ -28,13 +28,18 @@ const cases: Array<{display:Display;expected:DisplayDescriptor}> = [
   {display:{kind:'shape',shape:'triangle'},expected:{unit:'figure',format:'image',variant:'shape'}}
 ];
 
+let server:ViteDevServer|undefined;
+after(async()=>{await server?.close()});
+
 test('the nine-format registry remains separate from material unit and display variant',()=>{
   assert.deepEqual(Object.keys(formats),['image','word','outline','silhouette','noise','sounds','syllables','number','quantity']);
   assert(Object.values(formats).every(format=>format.implemented));
   for(const {display,expected} of cases)assert.deepEqual(displayDescriptor(display),expected);
 });
 
-test('the shared exercise renderer handles every concrete Display branch',()=>{
+test('the shared exercise renderer handles every concrete Display branch',async()=>{
+  server=await createServer({configFile:false,server:{middlewareMode:true},appType:'custom'});
+  const {TaskDisplay}=await server.ssrLoadModule('/src/ExerciseFace.tsx');
   const rendered=cases.map(({display})=>renderToStaticMarkup(createElement(TaskDisplay,{display})));
   assert(rendered.every(markup=>markup.length>0));
   assert.match(rendered[0],/А/);
