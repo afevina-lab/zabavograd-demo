@@ -671,7 +671,8 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
        });
       }
       for(const view of views.filter(({face})=>!face.action&&!face.static&&!face.slot&&!face.notice))paletteDrags.set(view.button,()=>{
-       if(!active||disposed||!view.layer.scene)return;
+       if(!active||disposed||!view.layer.scene){view.button.dataset.scenePaletteDragLiftState=!active?'inactive':disposed?'disposed':'detached-layer';return;}
+       view.button.dataset.scenePaletteDragLiftState='ready';
        view.held=true;
        view.layer.clearMask().setDepth(10);
        align();
