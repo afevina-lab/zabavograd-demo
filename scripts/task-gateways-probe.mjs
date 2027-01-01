@@ -55,8 +55,9 @@ export async function verifyTaskGateways(api){
   await evaluate("document.querySelector('.v-task-search input').focus()");
   await cmd('Input.insertText',{text:title});
   const suggestion=`[...document.querySelectorAll('.v-task-suggestions button')].find(e=>e.querySelector('strong')?.textContent===${JSON.stringify(title)})`;
-  await until('!!'+suggestion);
-  await evaluate(suggestion+'.click()');
+  // Keep the presence check and click in one browser evaluation: the suggestion
+  // list can be replaced by React between separate CDP evaluations.
+  await until(`(()=>{const item=${suggestion};if(!item)return false;item.click();return true})()`);
   await until("!!document.querySelector('.v-settings-footer [data-size=launch]:enabled')");
   if(title==='Арифметические действия')await verifyNumberPicker('[data-sample=matching]');
   await evaluate("document.querySelector('.v-settings-footer [data-size=launch]:enabled').click()");
