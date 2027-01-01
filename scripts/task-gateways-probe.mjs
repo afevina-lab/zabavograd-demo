@@ -316,9 +316,13 @@ export async function verifyTaskGateways(api){
  }
 
  const roundSeconds="Number(document.querySelector('.toolbar-timer')?.dateTime.match(/^PT(\\d+)S$/)?.[1])";
- const pausedSeconds=await evaluate(`(()=>{const seconds=${roundSeconds};document.querySelector('button[aria-label=Пауза]').click();return seconds})()`);
+ const pauseSort="document.querySelector('button[aria-label=Пауза]')";
  const resumeSort="document.querySelector('.overlay button[aria-label=Продолжить]')";
+ await evaluate(pauseSort+'.click()');
  await until('!!'+resumeSort);
+ // Read the baseline only after the pause overlay is committed. Sampling before
+ // the click can race the one-second clock tick and produce a false failure.
+ const pausedSeconds=await evaluate(roundSeconds);
  await new Promise(resolve=>setTimeout(resolve,1150));
  assert.equal(await evaluate(roundSeconds),pausedSeconds,'Sorting clock must stop while paused');
  await evaluate(resumeSort+'.click()');
