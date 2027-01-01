@@ -25,7 +25,7 @@ const cases: Array<{display:Display;expected:DisplayDescriptor}> = [
   {display:{kind:'composition',whole:7,parts:[3,4]},expected:{unit:'expression',format:'number',variant:'composition'}},
   {display:{kind:'comparison',left:3,right:4,operator:'<',seed:1},expected:{unit:'expression',format:'number',variant:'comparison'}},
   {display:{kind:'comparison',left:3,right:4,operator:'<',srcs:['/cat.webp'],seed:1},expected:{unit:'expression',format:'quantity',variant:'comparison'}},
-  {display:{kind:'shape',shape:'triangle'},expected:{unit:'figure',format:'image',variant:'shape'}}}
+  {display:{kind:'shape',shape:'triangle'},expected:{unit:'figure',format:'image',variant:'shape'}}
 ];
 
 test('the nine-format registry remains separate from material unit and display variant',()=>{
