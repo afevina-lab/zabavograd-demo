@@ -311,6 +311,7 @@ function O(e, t) {
 		}
 	} : e;
 }
+[...b], [...b];
 // src/schema-presentation.ts
 function _e(e) {
 	let t = e.replace(/[’']/g, "");
