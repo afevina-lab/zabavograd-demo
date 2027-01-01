@@ -299,3 +299,18 @@ test('material descriptors keep unit, face and rendering variant independent',()
  assert.equal(displayUnit({kind:'text',text:'чистоговорка',unit:'purePhrase'}),'purePhrase');
  assert.equal(displayVariant({kind:'syllables',count:2}),'count');
 });
+
+
+import {derivedPerceptionCapabilities} from '../src/derived-formats.ts';
+test('derived perception capability registry matches the real game-specific modes',()=>{
+ assert.deepEqual(derivedPerceptionCapabilities.memory,['same','outline','silhouette','noise']);
+ assert.deepEqual(derivedPerceptionCapabilities.matching,['same','outline','silhouette','noise']);
+ assert.deepEqual(derivedPerceptionCapabilities.eye,['same','outline','silhouette']);
+ assert.deepEqual(derivedPerceptionCapabilities.domino,['same','outline','silhouette']);
+ for(const game of ['sorting','conveyor','transformations','maze','sudoku','odd','unknown']){
+  assert.equal(supportsPerception(game,'same'),false);
+  for(const kind of ['outline','silhouette','noise'] as const)assert.equal(supportsPerception(game,kind),false);
+ }
+ assert.equal(supportsPerception('eye','noise'),false);
+ assert.equal(supportsPerception('domino','noise'),false);
+});

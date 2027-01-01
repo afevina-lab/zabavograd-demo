@@ -9,8 +9,19 @@ export function memoryDerivedFormat(mode:string):DerivedFormat|null{
 }
 export const matchingModes={outline:'outline',silhouette:'shadow',noise:'noise'} as const satisfies Record<DerivedFormat,string>;
 export function matchingDerivedFormat(mode:string):DerivedFormat|null{return derivedFormats.find(kind=>matchingModes[kind]===mode)||null}
+/** Exact support for derived/same-picture perception modes. This is deliberately
+ * separate from the nine-format face registry: it does not imply support for
+ * exercise, numeric or lexical render paths. */
+export const derivedPerceptionCapabilities={
+ memory:['same',...derivedFormats],
+ matching:['same',...derivedFormats],
+ eye:['same','outline','silhouette'],
+ domino:['same','outline','silhouette']
+} as const satisfies Record<string,readonly Perception[]>;
+
 export function supportsPerception(game:string,kind:Perception){
- return game==='memory'||game==='matching'||kind!=='noise'&&(game==='eye'||game==='domino');
+ if(!Object.hasOwn(derivedPerceptionCapabilities,game))return false;
+ return (derivedPerceptionCapabilities[game as keyof typeof derivedPerceptionCapabilities] as readonly Perception[]).includes(kind);
 }
 export function derivedGroupFormats(kind:DerivedFormat,size:number):DerivedFormat[]{
  return size===3&&kind!=='noise'?[kind,kind==='outline'?'silhouette':'outline']:[kind];
