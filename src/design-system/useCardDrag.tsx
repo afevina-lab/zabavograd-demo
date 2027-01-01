@@ -16,11 +16,13 @@ export function useCardDrag(disabled:boolean){
   const resolveTarget=(x:number,y:number)=>typeof targetAt==='string'?document.elementFromPoint(x,y)?.closest<HTMLElement>(targetAt)??null:targetAt(x,y);
   const indicate=()=>{const target=resolveTarget(pointerX,pointerY);if(target!==highlight){highlight?.removeAttribute('data-card-drop-hover');highlight=target;highlight?.setAttribute('data-card-drop-hover','true');onTargetChange?.(target)}};
   const scroll=()=>{if(ended||!sceneDrag)return;if(scrollArea){const r=scrollArea.getBoundingClientRect();if(pointerX>=r.left&&pointerX<=r.right&&pointerY>=r.top&&pointerY<=r.bottom){const dy=pointerY<r.top+48?-6:pointerY>r.bottom-48?6:0;if(dy)scrollArea.scrollTop+=dy;}}indicate();frame=requestAnimationFrame(scroll)};
-  el.setPointerCapture(event.pointerId);
+  try{el.setPointerCapture(event.pointerId);el.dataset.cardDragCapture=String(el.hasPointerCapture(event.pointerId));}catch(error){el.dataset.cardDragCapture='error:'+String(error);}
   const move=(ev:PointerEvent)=>{
    if(ev.pointerId!==event.pointerId||(!sceneDrag&&Math.hypot(ev.clientX-x,ev.clientY-y)<6))return;
    if(!sceneDrag){
+    el.dataset.cardDragBridge='called';
     sceneDrag=beginSceneDrag(el,x,y);
+    el.dataset.cardDragBridgeResult=sceneDrag?'started':'missing';
     el.style.opacity='0';el.style.pointerEvents='none';
     playGameSound('move');frame=requestAnimationFrame(scroll);
    }
