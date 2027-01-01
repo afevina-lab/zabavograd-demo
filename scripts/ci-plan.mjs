@@ -56,7 +56,7 @@ export function planChecks(paths,requested='AUTO'){
  return {schema:2,mode,kind,requested,paths:changed,games:[...affected].sort(),themes:affected.size?(skins.size?[...skins]:['neutral']):[],
   sizes:affected.size?[[1440,900],[390,844]]:[],tests:[...new Set(tests)].sort(),library:library||mode==='FULL',
   libraryChanged:active.some(p=>p.startsWith('outputs/library-modules/')),architecture:mode==='FULL',design:runtime.some(p=>/visual\/|design-system\//.test(p))||mode==='FULL',
-  typescript:runtime.length>0||kind==='ui'||tests.some(p=>/from\\s+['\"]react(?:-dom\\/server)?['\"]/.test(fs.readFileSync(p,'utf8'))),build:kind==='ui',publish:!['docs','none'].includes(kind),editor,
+  typescript:runtime.length>0||kind==='ui'||tests.some(p=>/from\s+['"]react(?:-dom\/server)?['"]/.test(fs.readFileSync(p,'utf8'))),build:kind==='ui',publish:!['docs','none'].includes(kind),editor,
   exercises:mode==='FULL'||library||active.some(p=>/exercise|task-registry|counting|quantity|phonetic/.test(p)),
   phonetics:active.some(p=>/phonetic|sound|reading/.test(p)),search:active.some(p=>/TaskSearch|task-presets|MaterialSettings/.test(p)),
   reasons:mode==='FULL'?['Broad change or explicit full validation']:mode==='DOCS'?['Documentation only: no install, build or publication']:['Only affected consumers and tests'],deploymentEnabled:true};
