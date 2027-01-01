@@ -675,9 +675,11 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
        view.held=true;
        view.layer.clearMask().setDepth(10);
        align();
+       view.button.dataset.scenePaletteDragLifecycle='lift-start';
+       view.button.dataset.scenePaletteDragMoves='0';
        return {
-        move:(x,y)=>{if(active&&!disposed&&view.layer.scene){view.layer.setPosition(x,y);showDragCenter(view)}},
-        end:()=>{if(active&&!disposed&&view.layer.scene){view.held=false;view.layer.setMask(mask).setDepth(1);align()}}
+        move:(x,y)=>{if(active&&!disposed&&view.layer.scene){view.layer.setPosition(x,y);view.button.dataset.scenePaletteDragMoves=String(Number(view.button.dataset.scenePaletteDragMoves||0)+1);view.button.dataset.scenePaletteDragLastPosition=JSON.stringify({x:view.layer.x,y:view.layer.y,held:view.held,depth:view.layer.depth,visible:view.layer.visible,alpha:view.layer.alpha,masked:!!view.layer.mask});showDragCenter(view)}},
+        end:()=>{if(active&&!disposed&&view.layer.scene){view.button.dataset.scenePaletteDragLifecycle='lift-end';view.held=false;view.layer.setMask(mask).setDepth(1);align()}}
        };
       });
       // Card motion changes position without changing the observed dimensions.
@@ -790,7 +792,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
       this.time.timeScale=paused?0:1;
      };
      runtime.setPaused(runtime.paused??false);
-     runtime.beginCardDragImpl=createSceneCardDrag(this,board,source=>paletteDrags.get(source)?.());
+     runtime.beginCardDragImpl=createSceneCardDrag(this,board,source=>{const lift=paletteDrags.get(source);source.dataset.scenePaletteDragLookup=lift?'hit':'miss';return lift?.()});
      runtime.schedule=(delay,command)=>{
       const event=this.time.delayedCall(delay,command);
       return ()=>event.remove(false);
