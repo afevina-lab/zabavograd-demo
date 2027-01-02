@@ -60,10 +60,10 @@ export function usePlayScene(key:string,frame:(ms:number)=>void=()=>{}){
  current.current.frame=frame;
  if(!current.current.beginCardDrag){
   current.current.beginCardDrag=(source,x,y)=>{
-   let active=current.current.beginCardDragImpl?.(source,x,y),ended=false,raf=0,lastX=x,lastY=y;
+   let attempts=0;const start=()=>{attempts++;source.dataset.sceneCardDragImplAttempts=String(attempts);const impl=current.current.beginCardDragImpl;source.dataset.sceneCardDragImplReady=String(!!impl);return impl?.(source,x,y)};let active=start(),ended=false,raf=0,lastX=x,lastY=y;
    const tryStart=()=>{
     if(ended||active)return;
-    active=current.current.beginCardDragImpl?.(source,x,y);
+    active=start();
     if(active)active.move(lastX,lastY);
     else raf=requestAnimationFrame(tryStart);
    };
@@ -393,6 +393,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
       });
      };
      const paletteDrags=new WeakMap<HTMLElement,()=>ReturnType<LiftSceneCard>>();
+     let paletteDragRegistrations=0;
      runtime.placePalette=(element,faces,panels=[])=>{
       const maskShape=this.make.graphics({},false);
       const mask=maskShape.createGeometryMask();
@@ -670,7 +671,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
         panel.label.setVisible(false);align();
        });
       }
-      for(const view of views.filter(({face})=>!face.action&&!face.static&&!face.slot&&!face.notice))paletteDrags.set(view.button,()=>{
+      for(const view of views.filter(({face})=>!face.action&&!face.static&&!face.slot&&!face.notice)){paletteDrags.set(view.button,()=>{
        if(!active||disposed||!view.layer.scene){view.button.dataset.scenePaletteDragLiftState=!active?'inactive':disposed?'disposed':'detached-layer';return;}
        view.button.dataset.scenePaletteDragLiftState='ready';
        view.held=true;
@@ -682,7 +683,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
         move:(x,y)=>{if(active&&!disposed&&view.layer.scene){view.layer.setPosition(x,y);view.button.dataset.scenePaletteDragMoves=String(Number(view.button.dataset.scenePaletteDragMoves||0)+1);view.button.dataset.scenePaletteDragLastPosition=JSON.stringify({x:view.layer.x,y:view.layer.y,held:view.held,depth:view.layer.depth,visible:view.layer.visible,alpha:view.layer.alpha,masked:!!view.layer.mask});showDragCenter(view)}},
         end:()=>{if(active&&!disposed&&view.layer.scene){view.button.dataset.scenePaletteDragLifecycle='lift-end';view.held=false;view.layer.setMask(mask).setDepth(1);align()}}
        };
-      });
+      });paletteDragRegistrations++;}
       // Card motion changes position without changing the observed dimensions.
       // Follow the shared scene layout animation, including its final frame.
       let wasMoving=false;
@@ -724,7 +725,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
        element.removeEventListener('pointerout',align);
        document.fonts.removeEventListener('loadingdone',align);
        this.events.off('postupdate',syncMoving);
-       for(const {button,layer} of views){delete button.dataset.scenePaletteDragCenter;delete button.dataset.scenePaletteContentBounds;delete button.dataset.scenePaletteParts;delete button.dataset.scenePaletteArtwork;delete button.dataset.scenePalettePaint;delete button.dataset.scenePalettePosition;paletteDrags.delete(button);layer.destroy()}
+       for(const {button,layer} of views){delete button.dataset.scenePaletteDragCenter;delete button.dataset.scenePaletteContentBounds;delete button.dataset.scenePaletteParts;delete button.dataset.scenePaletteArtwork;delete button.dataset.scenePalettePaint;delete button.dataset.scenePalettePosition;if(paletteDrags.delete(button))paletteDragRegistrations=Math.max(0,paletteDragRegistrations-1);layer.destroy()}
        for(const panel of panelViews){delete panel.element.dataset.scenePaletteHeading;delete panel.element.dataset.scenePaletteHover;panel.art?.destroy();panel.label.destroy();panel.graphics.destroy()}
        mask.destroy();
        maskShape.destroy();
@@ -793,7 +794,7 @@ export function PlayScene({runtime,backdrop,children}:{runtime:PlayRuntime;backd
       this.time.timeScale=paused?0:1;
      };
      runtime.setPaused(runtime.paused??false);
-     runtime.beginCardDragImpl=createSceneCardDrag(this,board,source=>{const lift=paletteDrags.get(source);source.dataset.scenePaletteDragLookup=lift?'hit':'miss';return lift?.()});
+     runtime.beginCardDragImpl=createSceneCardDrag(this,board,source=>{const lift=paletteDrags.get(source);source.dataset.scenePaletteDragSource=source.dataset.paletteId||'missing-id';source.dataset.scenePaletteDragRegisteredCount=String(paletteDragRegistrations);source.dataset.scenePaletteDragLookup=lift?'hit':'miss';return lift?.()});
      runtime.schedule=(delay,command)=>{
       const event=this.time.delayedCall(delay,command);
       return ()=>event.remove(false);
