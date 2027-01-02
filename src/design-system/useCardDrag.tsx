@@ -5,10 +5,10 @@ import {useEffect,useRef,type PointerEvent as ReactPointerEvent} from 'react';
 export function useCardDrag(disabled:boolean){
  const active=useRef<(()=>void)|null>(null),suppressUntil=useRef(0);
  useEffect(()=>{if(disabled)active.current?.();return()=>active.current?.()},[disabled]);
- function begin(event:ReactPointerEvent<HTMLElement>,targetAt:string|((x:number,y:number)=>HTMLElement|null),onDrop:(target:HTMLElement,event:PointerEvent)=>void,beginSceneDrag:BeginSceneCardDrag|undefined,onTargetChange?:(target:HTMLElement|null)=>void){
+ function begin(event:ReactPointerEvent<HTMLElement>,targetAt:string|((x:number,y:number)=>HTMLElement|null),onDrop:(target:HTMLElement,event:PointerEvent)=>void,beginSceneDrag:BeginSceneCardDrag|undefined,onTargetChange?:(target:HTMLElement|null)=>void,sourceOverride?:HTMLElement){
   if(disabled||!beginSceneDrag||event.button!==0||!event.isPrimary)return;
   active.current?.();
-  const el=event.currentTarget,x=event.clientX,y=event.clientY,nativeTarget=event.nativeEvent.target;el.dataset.cardDragPointerDownCurrentTarget=[el.tagName,el.dataset.matchCard||el.dataset.paletteId||'',el.className].join('|');el.dataset.cardDragPointerDownNativeTarget=nativeTarget instanceof Element?[nativeTarget.tagName,nativeTarget.className,nativeTarget.closest<HTMLElement>('[data-match-card],[data-palette-card]')?.getAttribute('data-match-card')||nativeTarget.closest<HTMLElement>('[data-match-card],[data-palette-card]')?.getAttribute('data-palette-id')||''].join('|'):'';
+  const el=sourceOverride??event.currentTarget,x=event.clientX,y=event.clientY,nativeTarget=event.nativeEvent.target;el.dataset.cardDragPointerDownCurrentTarget=[el.tagName,el.dataset.matchCard||el.dataset.paletteId||'',el.className].join('|');el.dataset.cardDragPointerDownNativeTarget=nativeTarget instanceof Element?[nativeTarget.tagName,nativeTarget.className,nativeTarget.closest<HTMLElement>('[data-match-card],[data-palette-card]')?.getAttribute('data-match-card')||nativeTarget.closest<HTMLElement>('[data-match-card],[data-palette-card]')?.getAttribute('data-palette-id')||''].join('|'):'';
   const {opacity,pointerEvents}=el.style;
   let ended=false,frame=0,highlight:HTMLElement|null=null,pointerX=x,pointerY=y;
   let sceneDrag:SceneCardDrag|undefined;

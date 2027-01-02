@@ -1,5 +1,5 @@
 import {useFreshRound} from './useFreshRound.tsx';
-import {useCallback,useLayoutEffect,useRef,useState} from 'react';
+import {useCallback,useLayoutEffect,useRef,useState,type PointerEvent as ReactPointerEvent} from 'react';
 import {mountScenePalette} from './phaser/mountScenePalette.ts';
 import {displayText} from './exercise-generator.ts';
 import {boardRectContains,matchingGroupLayout} from './phaser/boardGeometry.ts';
@@ -58,6 +58,19 @@ const {errorIds,roundPlan,words,error,families,familyError,learning,setLearning,
   if(firstGroup)setAnswerHeight(groupLayout(firstGroup,width,height).responseHeight);
  },[firstGroup,groupLayout]);
 
+const beginBankDrag=useCallback((event:ReactPointerEvent<HTMLDivElement>)=>{
+ const hit=event.target;
+ if(hit instanceof Element&&hit.closest('[data-match-card]'))return;
+ const x=event.clientX,y=event.clientY;
+ const source=Array.from(event.currentTarget.querySelectorAll<HTMLElement>('[data-match-card][data-palette-card]')).find(button=>{
+  const rect=button.getBoundingClientRect();
+  return x>=rect.left&&x<=rect.right&&y>=rect.top&&y<=rect.bottom;
+ });
+ if(!source)return;
+ const board=source.closest<HTMLElement>('.v-matching-layout');
+ const id=source.dataset.matchCard;
+ if(board&&id)drag.begin(event,(px,py)=>matchingDropTarget(board,px,py),target=>place(id,target.dataset.matchGroup!),controller.runtime.beginCardDrag,undefined,source);
+},[drag,place,controller.runtime]);
 function artwork(e:MatchElement){if(e.word.exercise)return <ExerciseFace word={e.word}/>;if(learning.mode==='math'){
  const face=readingFace(e.word.label,learning,e.word);
  return <FitCopy game material={displayDescriptor(face)}>{face.text}</FitCopy>;
@@ -105,7 +118,7 @@ return <GameScreen theme={theme} active={session.length>0} ref={root}>
     {responses.map((_,i)=>{const id=placements[g.id]?.[i], response=id?bank.find(e=>e.id===id):undefined;return <div key={i} className="matching-response-slot" style={{height:responseHeight}}>{response?card(response,true):<CardSlot data-palette-card data-palette-slot aria-label={'Поместить под '+anchor.word.label} disabled={!selected||paused||finished||!!limits.lost} onClick={()=>selected&&place(selected,g.id)}>+</CardSlot>}</div>})}
    </div>
   </MatchingGroup>
- }}/></>} bank={<> {!finished&&<MatchingBank><FittedGrid runtime={controller.runtime} items={bank} preferred={(answerHeight||280)*bankAspectRatio} aspectRatio={bankAspectRatio} label="Банк карточек" render={e=>placed.has(e.id)?<span aria-hidden="true"/>:card(e)}/></MatchingBank>}
+ }}/></>} bank={<> {!finished&&<MatchingBank><FittedGrid runtime={controller.runtime} items={bank} preferred={(answerHeight||280)*bankAspectRatio} aspectRatio={bankAspectRatio} label="Банк карточек" onPointerDownCapture={beginBankDrag} render={e=>placed.has(e.id)?<span aria-hidden="true"/>:card(e)}/></MatchingBank>}
  </>} actions={<> {!paused&&!finished&&!limits.lost&&message&&<p role="status" data-palette-notice>{message}</p>}{checkMode!=='instant'&&!finished&&<button className="v-control-button v-button v-button--primary primary" data-palette-action disabled={!complete||paused||!!limits.lost||Object.keys(verdict).length>0} onClick={check}>Проверить</button>}{checkMode==='correct'&&Object.values(verdict).some(v=>!v)&&<button className="v-control-button v-button v-button--primary primary" data-palette-action disabled={paused} onClick={retry}>Вернуть ошибки в банк</button>}
 </>}/></GameStage></section>}
  </GameScreen>;
