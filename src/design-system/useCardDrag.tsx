@@ -31,7 +31,7 @@ export function useCardDrag(disabled:boolean){
   };
   const cleanup=()=>{
    if(ended)return;ended=true;
-   el.removeEventListener('pointermove',move);el.removeEventListener('pointerup',end);el.removeEventListener('pointercancel',cancel);el.removeEventListener('lostpointercapture',cancel);
+   document.removeEventListener('pointermove',move,true);document.removeEventListener('pointerup',end,true);document.removeEventListener('pointercancel',cancel,true);el.removeEventListener('lostpointercapture',cancel);
    cancelAnimationFrame(frame);sceneDrag?.end();highlight?.removeAttribute('data-card-drop-hover');if(highlight)onTargetChange?.(null);document.removeEventListener('keydown',escape);
    if(sceneDrag){el.style.opacity=opacity;el.style.pointerEvents=pointerEvents;suppressUntil.current=performance.now()+250;}
    if(el.hasPointerCapture(event.pointerId))el.releasePointerCapture(event.pointerId);
@@ -42,7 +42,10 @@ export function useCardDrag(disabled:boolean){
   const escape=(event:KeyboardEvent)=>{if(event.key==='Escape'){event.preventDefault();cleanup()}};
   document.addEventListener('keydown',escape);
   active.current=cleanup;
-  el.addEventListener('pointermove',move);el.addEventListener('pointerup',end);el.addEventListener('pointercancel',cancel);el.addEventListener('lostpointercapture',cancel);
+  // Track the pointer at document capture level: hiding the source card or a
+  // React replacement must not detach the active drag from subsequent moves.
+  document.addEventListener('pointermove',move,true);document.addEventListener('pointerup',end,true);document.addEventListener('pointercancel',cancel,true);
+  el.addEventListener('lostpointercapture',cancel);
  }
  return {begin,suppressClick:()=>active.current!==null||performance.now()<suppressUntil.current};
 }
